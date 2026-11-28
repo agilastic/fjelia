@@ -15,7 +15,8 @@ import 'config/fjelia_pro.dart' show proAiModel;
 import 'config/secrets.dart';
 import 'providers/activity_file_import_provider.dart';
 import 'providers/coach_link_inbox.dart';
-import 'providers/messages_provider.dart' show messagesProvider;
+import 'providers/messages_provider.dart'
+    show messagesProvider, openMessagesProvider;
 import 'providers/ai_coach_provider.dart' show aiCoachSettingsProvider;
 import 'services/ai_coach_settings.dart' show AiProvider;
 import 'providers/auth_provider.dart';
@@ -541,6 +542,11 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       if (call.method == 'wake') {
         return ref.read(messagesProvider.notifier).relay().then((_) => true);
       }
+      // A tap on the relay's "new message" push.
+      if (call.method == 'messagesOpened') {
+        ref.read(openMessagesProvider.notifier).state++;
+        return null;
+      }
       if (call.method != 'received' && call.method != 'opened') return null;
       if (call.method == 'opened') {
         await ref.read(polarPushServiceProvider).takeOpened();
@@ -549,6 +555,12 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       return null;
     });
     unawaited(ref.read(polarPushServiceProvider).takeOpened());
+    // A "new message" push whose tap launched the app.
+    unawaited(
+      polarPushChannel.invokeMethod<bool>('takeMessagesOpened').then((opened) {
+        if (opened == true) ref.read(openMessagesProvider.notifier).state++;
+      }, onError: (Object _) {}),
+    );
   }
 
   void _triggerSync() {

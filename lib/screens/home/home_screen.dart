@@ -84,6 +84,8 @@ class _HomeState extends ConsumerState<HomeScreen> {
       });
       ref.read(coachRequestProvider.notifier).state = null;
     });
+    // A tap on a "new message" push: the Coach tab, with its conversations.
+    ref.listen<int>(openMessagesProvider, (_, _) => setState(() => tab = 4));
     final sync = ref.watch(syncProvider),
             // The switch lives in the developer menu: without it the stored
             // setting cannot be turned off again, so it does not count.

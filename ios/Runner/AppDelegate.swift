@@ -75,6 +75,7 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
   private var channel: FlutterMethodChannel?
   private var tokenResult: FlutterResult?
   private var pendingOpen = false
+  private var pendingMessagesOpen = false
 
   static func register(with registrar: FlutterPluginRegistrar) {}
 
@@ -95,6 +96,9 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
       case "takeOpened":
         result(self.pendingOpen)
         self.pendingOpen = false
+      case "takeMessagesOpened":
+        result(self.pendingMessagesOpen)
+        self.pendingMessagesOpen = false
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -153,6 +157,11 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     notification.request.content.userInfo["type"] as? String == "polar_exercise"
   }
 
+  /// The relay's "new message" push: says only that a message came.
+  private static func isRelayMessage(_ notification: UNNotification) -> Bool {
+    notification.request.content.userInfo["relay"] as? String == "message"
+  }
+
   // flutter_local_notifications ignores pushes that are not its own and
   // leaves the completion handler to us.
   func userNotificationCenter(
@@ -160,6 +169,11 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
+    // In front the app is listening and shows the message itself.
+    if PolarPushChannel.isRelayMessage(notification) {
+      completionHandler([])
+      return
+    }
     guard PolarPushChannel.isPolar(notification) else { return }
     channel?.invokeMethod("received", arguments: nil)
     completionHandler([.banner, .list, .sound])
@@ -170,6 +184,14 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
+    if PolarPushChannel.isRelayMessage(response.notification) {
+      // A running app switches at once; one this tap launched asks for it
+      // (twice is harmless: the same tab).
+      pendingMessagesOpen = true
+      channel?.invokeMethod("messagesOpened", arguments: nil)
+      completionHandler()
+      return
+    }
     guard PolarPushChannel.isPolar(response.notification) else { return }
     pendingOpen = true
     channel?.invokeMethod("opened", arguments: nil)

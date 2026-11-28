@@ -1,3 +1,6 @@
 /* Polar workout push from push.fjelia.com (loc-key). */
 "PUSH_POLAR_EXERCISE_TITLE" = "Nouvel entraînement Polar";
 "PUSH_POLAR_EXERCISE_BODY" = "Ta montre a synchronisé un entraînement. Fjelia le charge.";
+
+/* Relay push for a chat message: only that one came (no sender, no content). */
+"RELAY_NEW_MESSAGE" = "Nouveau message";

@@ -13,6 +13,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/polar_push_service.dart' show polarPushChannel;
 import 'database_provider.dart';
+import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
+import '../services/notifications/local_notification_gateway.dart'
+    show NotificationPermission;
 import 'nearby_sync_provider.dart' show NearbySyncNotifier, secureSecrets;
 
 /// Messages with the coach (and the coach's groups): this phone's person,
@@ -411,6 +414,7 @@ class MessagesNotifier extends Notifier<MessagesState>
   }
 
   Future<void> send(String thread, String text) async {
+    unawaited(_askToNotify());
     await _open();
     await views.sendText(ref.read(databaseProvider), thread, text);
     changed();
@@ -422,6 +426,7 @@ class MessagesNotifier extends Notifier<MessagesState>
     Uint8List bytes, {
     String text = '',
   }) async {
+    unawaited(_askToNotify());
     await _open();
     await views.sendPhoto(
       ref.read(databaseProvider),
@@ -468,6 +473,20 @@ class MessagesNotifier extends Notifier<MessagesState>
   /// Asks the relay for a silent push when something waits for this phone,
   /// once per token and environment (iOS only, where Fjelia otherwise
   /// sleeps). Never throws.
+  /// The first message this person writes is the moment to ask whether
+  /// Fjelia may say when an answer came (the relay's "new message" push).
+  /// Asked once: after a no, iOS does not ask again.
+  Future<void> _askToNotify() async {
+    try {
+      final gateway = ref.read(localNotificationGatewayProvider);
+      if (await gateway.permission() == NotificationPermission.notDetermined) {
+        await gateway.requestPermission();
+      }
+    } on Object catch (e) {
+      log('[Messages] notification permission: $e');
+    }
+  }
+
   Future<void> _registerWake() async {
     if (!Platform.isIOS) return;
     try {
@@ -546,6 +565,10 @@ class MessagesNotifier extends Notifier<MessagesState>
     }
   }
 }
+
+/// Bumped by a tap on a "new message" push: the home screen shows the Coach
+/// tab.
+final openMessagesProvider = StateProvider<int>((ref) => 0);
 
 final messagesProvider = NotifierProvider<MessagesNotifier, MessagesState>(
   MessagesNotifier.new,
