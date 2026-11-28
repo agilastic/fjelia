@@ -52,6 +52,9 @@ if [ -z "$build_number" ]; then
   build_number=$(( commits > last ? commits : last + 1 ))
 fi
 echo "Build number: $build_number"
+# flutter build ipa picks a team by itself when the project names none (it
+# once chose one Xcode had no account for); the team from above wins.
+[ -n "$team" ] && export FLUTTER_XCODE_DEVELOPMENT_TEAM="$team"
 command -v flutter >/dev/null
 command -v xcodebuild >/dev/null
 bash scripts/ensure-metal-toolchain.sh
