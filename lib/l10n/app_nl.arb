@@ -5770,5 +5770,7 @@
   "coachPlanChanged": "Gewijzigd: {title}, {day}",
   "coachPlanRemoved": "Geschrapt: {title}, {day}",
   "coachPlanGotIt": "Begrepen",
-  "coachPlanReply": "Antwoorden"
+  "coachPlanReply": "Antwoorden",
+  "notificationChannelMessages": "Berichten",
+  "relayNotificationPhoto": "Foto"
 }

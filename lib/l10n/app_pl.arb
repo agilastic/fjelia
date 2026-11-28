@@ -5770,5 +5770,7 @@
   "coachPlanChanged": "Zmieniono: {title}, {day}",
   "coachPlanRemoved": "Usunięto: {title}, {day}",
   "coachPlanGotIt": "Rozumiem",
-  "coachPlanReply": "Odpowiedz"
+  "coachPlanReply": "Odpowiedz",
+  "notificationChannelMessages": "Wiadomości",
+  "relayNotificationPhoto": "Zdjęcie"
 }

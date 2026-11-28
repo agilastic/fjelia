@@ -19,6 +19,30 @@ enum NotificationFeature {
   shortSession,
   weeklyReview,
   hrZones,
+  relay,
+}
+
+/// A message or a coach's plan change, told on a phone without the relay's
+/// push (Android): [kind] `message` or `plan`.
+class RelayNotificationPayload {
+  const RelayNotificationPayload(this.kind);
+  final String kind;
+
+  String encode() => jsonEncode({'v': 1, 'feature': 'relay', 'kind': kind});
+
+  static RelayNotificationPayload? decode(String? raw) {
+    if (raw == null || raw.length > 200) return null;
+    try {
+      final j = jsonDecode(raw);
+      if (j is! Map || j['v'] != 1 || j['feature'] != 'relay') return null;
+      final kind = j['kind'];
+      return kind == 'message' || kind == 'plan'
+          ? RelayNotificationPayload(kind as String)
+          : null;
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 class NutritionNotificationPayload {

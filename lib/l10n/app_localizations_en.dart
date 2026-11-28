@@ -10748,4 +10748,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachPlanReply => 'Reply';
+
+  @override
+  String get notificationChannelMessages => 'Messages';
+
+  @override
+  String get relayNotificationPhoto => 'Photo';
 }

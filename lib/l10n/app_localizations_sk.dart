@@ -10788,4 +10788,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coachPlanReply => 'Odpovedať';
+
+  @override
+  String get notificationChannelMessages => 'Správy';
+
+  @override
+  String get relayNotificationPhoto => 'Fotka';
 }

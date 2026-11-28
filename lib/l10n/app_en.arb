@@ -5919,5 +5919,7 @@
   "@coachPlanAdded": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
   "@coachPlanMoved": {"placeholders": {"title": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
   "@coachPlanChanged": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
-  "@coachPlanRemoved": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}}
+  "@coachPlanRemoved": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
+  "notificationChannelMessages": "Messages",
+  "relayNotificationPhoto": "Photo"
 }

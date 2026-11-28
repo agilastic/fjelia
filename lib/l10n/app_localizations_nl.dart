@@ -10814,4 +10814,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get coachPlanReply => 'Antwoorden';
+
+  @override
+  String get notificationChannelMessages => 'Berichten';
+
+  @override
+  String get relayNotificationPhoto => 'Foto';
 }

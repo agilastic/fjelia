@@ -84,6 +84,7 @@ void hrvNotificationBackgroundHandler(fln.NotificationResponse response) {
       NutritionNotificationPayload.decode(response.payload) == null &&
       MissedWorkoutPayload.decode(response.payload) == null &&
       PlanProposalPayload.decode(response.payload) == null &&
+      RelayNotificationPayload.decode(response.payload) == null &&
       WeeklyReviewPayload.decode(response.payload) == null) {
     return;
   }
@@ -303,6 +304,9 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     if (n.feature == NotificationFeature.hrZones) {
       return _scheduleHrZones(n);
     }
+    if (n.feature == NotificationFeature.relay) {
+      return _scheduleRelay(n);
+    }
     final nutrition = n.feature == NotificationFeature.nutrition;
     await _plugin.zonedSchedule(
       id: n.id,
@@ -453,6 +457,31 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
         iOS: const fln.DarwinNotificationDetails(
           threadIdentifier: 'hr_zones',
           presentBadge: false,
+        ),
+      ),
+    );
+  }
+
+  /// A message or a coach's plan change (Android, where the relay has no
+  /// push): shown at once, in Messages.
+  Future<void> _scheduleRelay(ScheduledNotification n) async {
+    await _plugin.zonedSchedule(
+      id: n.id,
+      title: n.title,
+      body: n.body,
+      payload: n.payload,
+      scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
+      androidScheduleMode: fln.AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: fln.NotificationDetails(
+        android: fln.AndroidNotificationDetails(
+          'messages',
+          tr.notificationChannelMessages,
+          importance: fln.Importance.high,
+          priority: fln.Priority.high,
+          category: fln.AndroidNotificationCategory.message,
+        ),
+        iOS: const fln.DarwinNotificationDetails(
+          threadIdentifier: 'fjelia-messages',
         ),
       ),
     );

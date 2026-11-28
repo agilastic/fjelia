@@ -4607,5 +4607,7 @@
   "coachPlanChanged": "Muutettu: {title}, {day}",
   "coachPlanRemoved": "Poistettu: {title}, {day}",
   "coachPlanGotIt": "Selvä",
-  "coachPlanReply": "Vastaa"
+  "coachPlanReply": "Vastaa",
+  "notificationChannelMessages": "Viestit",
+  "relayNotificationPhoto": "Kuva"
 }

@@ -10736,4 +10736,10 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get coachPlanReply => 'Svar';
+
+  @override
+  String get notificationChannelMessages => 'Beskeder';
+
+  @override
+  String get relayNotificationPhoto => 'Foto';
 }

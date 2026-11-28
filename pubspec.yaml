@@ -120,6 +120,7 @@ dependencies:
   flutter_onnxruntime: ^1.9.0
   mobile_scanner: ^7.5.0
   bonsoir: ^7.1.6
+  workmanager: ^0.10.10
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -44,6 +44,7 @@ import 'screens/planner/missed_workout_sheet.dart';
 import 'screens/planner/plan_proposal_cards.dart';
 import 'services/missed_workout_reminder_service.dart';
 import 'services/plan_proposal_notifications.dart' show PlanProposalPayload;
+import 'services/relay_background.dart' show scheduleRelayInBackground;
 import 'services/short_session_reminder.dart' show ShortSessionPayload;
 import 'services/weekly_review_scheduler.dart' show WeeklyReviewPayload;
 import 'services/hr_zone_change_notice.dart' show HrZonesPayload;
@@ -192,6 +193,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       _listenForActivityFiles();
       _listenForCoachLinks();
       _listenForPolarPush();
+    // Android: messages and plan changes are told from the background.
+    unawaited(scheduleRelayInBackground());
       _triggerSync();
       unawaited(_startHrvReminders());
       _extendOpenAbsences();
@@ -256,6 +259,12 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
           ? _onWeeklyReviewAction(r)
           : HrZonesPayload.decode(r.payload) != null
           ? _onHrZonesAction()
+          : notifications.RelayNotificationPayload.decode(r.payload) != null
+          ? Future<void>.sync(
+              () => _openRelay(
+                notifications.RelayNotificationPayload.decode(r.payload)!.kind,
+              ),
+            )
           : _onNutritionAction(r);
       await Future.wait([
         ref

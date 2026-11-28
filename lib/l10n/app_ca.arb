@@ -4607,5 +4607,7 @@
   "coachPlanChanged": "Canviat: {title}, {day}",
   "coachPlanRemoved": "Tret: {title}, {day}",
   "coachPlanGotIt": "Entesos",
-  "coachPlanReply": "Respon"
+  "coachPlanReply": "Respon",
+  "notificationChannelMessages": "Missatges",
+  "relayNotificationPhoto": "Foto"
 }

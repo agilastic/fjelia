@@ -4607,5 +4607,7 @@
   "coachPlanChanged": "Zmenené: {title}, {day}",
   "coachPlanRemoved": "Zrušené: {title}, {day}",
   "coachPlanGotIt": "Rozumiem",
-  "coachPlanReply": "Odpovedať"
+  "coachPlanReply": "Odpovedať",
+  "notificationChannelMessages": "Správy",
+  "relayNotificationPhoto": "Fotka"
 }

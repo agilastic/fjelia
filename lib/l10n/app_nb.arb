@@ -4607,5 +4607,7 @@
   "coachPlanChanged": "Endret: {title}, {day}",
   "coachPlanRemoved": "Fjernet: {title}, {day}",
   "coachPlanGotIt": "Skjønner",
-  "coachPlanReply": "Svar"
+  "coachPlanReply": "Svar",
+  "notificationChannelMessages": "Meldinger",
+  "relayNotificationPhoto": "Bilde"
 }

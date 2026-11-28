@@ -4607,5 +4607,7 @@
   "coachPlanChanged": "Modifié : {title}, {day}",
   "coachPlanRemoved": "Supprimé : {title}, {day}",
   "coachPlanGotIt": "Compris",
-  "coachPlanReply": "Répondre"
+  "coachPlanReply": "Répondre",
+  "notificationChannelMessages": "Messages",
+  "relayNotificationPhoto": "Photo"
 }

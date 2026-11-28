@@ -18518,6 +18518,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reply'**
   String get coachPlanReply;
+
+  /// No description provided for @notificationChannelMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get notificationChannelMessages;
+
+  /// No description provided for @relayNotificationPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get relayNotificationPhoto;
 }
 
 class _AppLocalizationsDelegate

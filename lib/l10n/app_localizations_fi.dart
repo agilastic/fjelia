@@ -10778,4 +10778,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get coachPlanReply => 'Vastaa';
+
+  @override
+  String get notificationChannelMessages => 'Viestit';
+
+  @override
+  String get relayNotificationPhoto => 'Kuva';
 }

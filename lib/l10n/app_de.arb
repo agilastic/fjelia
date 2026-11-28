@@ -4640,5 +4640,7 @@
   "coachPlanChanged": "Geändert: {title}, {day}",
   "coachPlanRemoved": "Gestrichen: {title}, {day}",
   "coachPlanGotIt": "Verstanden",
-  "coachPlanReply": "Antworten"
+  "coachPlanReply": "Antworten",
+  "notificationChannelMessages": "Nachrichten",
+  "relayNotificationPhoto": "Foto"
 }

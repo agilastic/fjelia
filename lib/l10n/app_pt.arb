@@ -5770,5 +5770,7 @@
   "coachPlanChanged": "Alterado: {title}, {day}",
   "coachPlanRemoved": "Retirado: {title}, {day}",
   "coachPlanGotIt": "Percebi",
-  "coachPlanReply": "Responder"
+  "coachPlanReply": "Responder",
+  "notificationChannelMessages": "Mensagens",
+  "relayNotificationPhoto": "Fotografia"
 }
