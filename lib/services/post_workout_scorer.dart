@@ -11,6 +11,7 @@ import '../models/strength_workout.dart';
 import '../providers/training_load_provider.dart';
 
 import 'package:fjelia_core/utils/log.dart';
+import 'package:fjelia_views/coach/plan_marks.dart';
 
 import 'athlete_thresholds_service.dart';
 import 'hr_zone_history.dart';
@@ -18,13 +19,7 @@ import 'hr_zone_history.dart';
 import 'package:fjelia_core/services/control/execution.dart';
 import 'package:fjelia_core/services/control/stimulus.dart';
 
-/// The reason stored for a past session nothing was recorded for. It is not
-/// something the athlete decided.
-const noActivityReason = 'No matching activity';
-
-/// `modifiedBy` of a session the athlete marked as not done: no activity
-/// completes it by itself any more, only by hand.
-const undoneByAthlete = 'athlete_undone';
+export 'package:fjelia_views/coach/plan_marks.dart';
 
 /// After a workout syncs: match it to the planned session, score execution,
 /// record zone time / XP / normalized training stress and refresh the week.
