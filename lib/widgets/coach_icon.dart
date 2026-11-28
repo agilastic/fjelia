@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// A coach: head with a cap, shoulders, a lanyard and a whistle, in one
-/// colour like an icon. Material has no such icon.
+/// A coach: head with a cap, shoulders, a lanyard and a whistle, drawn in
+/// outline on Material's 24-unit grid with its 2-unit line, so it sits with
+/// the outlined icons around it. Material has no such icon.
 class CoachIcon extends StatelessWidget {
   const CoachIcon({super.key, required this.color, this.size = 24});
   final Color color;
@@ -20,53 +21,60 @@ class _CoachPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final s = size.width;
-    final fill = Paint()..color = color;
-    final clear = Paint()..blendMode = BlendMode.clear;
-    canvas.saveLayer(Offset.zero & size, Paint());
-    // Head and cap: the crown over the head, the brim to the right.
-    canvas.drawCircle(Offset(.46 * s, .33 * s), .15 * s, fill);
-    canvas.drawArc(
-      Rect.fromLTWH(.29 * s, .11 * s, .34 * s, .30 * s),
-      3.14159,
-      3.14159,
-      true,
-      fill,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(.42 * s, .22 * s, .38 * s, .06 * s),
-        Radius.circular(.03 * s),
-      ),
-      fill,
-    );
-    // A gap between the cap and the face.
-    canvas.drawRect(Rect.fromLTWH(.29 * s, .255 * s, .13 * s, .025 * s), clear);
-    // Shoulders.
-    canvas.drawRRect(
-      RRect.fromRectAndCorners(
-        Rect.fromLTWH(.12 * s, .54 * s, .70 * s, .46 * s),
-        topLeft: Radius.circular(.22 * s),
-        topRight: Radius.circular(.22 * s),
-      ),
-      fill,
-    );
-    // The lanyard and the whistle, cut out of the shirt.
-    final lanyard = Paint()
-      ..blendMode = BlendMode.clear
+    canvas.scale(size.width / 24);
+    final line = Paint()
+      ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = .05 * s
-      ..strokeCap = StrokeCap.round;
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = color;
+    // Head.
+    canvas.drawCircle(const Offset(11, 8.6), 3.8, line);
+    // Cap: the crown over the head, the brim forward.
     canvas.drawPath(
       Path()
-        ..moveTo(.33 * s, .58 * s)
-        ..lineTo(.47 * s, .80 * s)
-        ..lineTo(.61 * s, .58 * s),
-      lanyard,
+        ..moveTo(6.8, 7.2)
+        ..arcToPoint(
+          const Offset(15.2, 7.2),
+          radius: const Radius.circular(4.3),
+        )
+        ..lineTo(20.5, 7.2),
+      line,
     );
-    canvas.drawCircle(Offset(.47 * s, .87 * s), .075 * s, clear);
-    canvas.drawCircle(Offset(.47 * s, .87 * s), .04 * s, fill);
-    canvas.restore();
+    canvas.drawLine(const Offset(6.8, 7.2), const Offset(15.2, 7.2), line);
+    // Shoulders.
+    canvas.drawPath(
+      Path()
+        ..moveTo(3, 22)
+        ..lineTo(3, 20.2)
+        ..arcToPoint(
+          const Offset(9.4, 14.2),
+          radius: const Radius.circular(6),
+        )
+        ..lineTo(12.6, 14.2)
+        ..arcToPoint(
+          const Offset(19, 20.2),
+          radius: const Radius.circular(6),
+        )
+        ..lineTo(19, 22),
+      line,
+    );
+    // Lanyard and whistle.
+    final thin = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      Path()
+        ..moveTo(8.7, 14.9)
+        ..lineTo(11, 18.4)
+        ..lineTo(13.3, 14.9),
+      thin,
+    );
+    canvas.drawCircle(const Offset(11, 20), 1.8, fill);
   }
 
   @override
