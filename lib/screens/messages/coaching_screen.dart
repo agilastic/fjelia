@@ -191,6 +191,19 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                           value: link.scopes.contains(c),
                           onChanged: (on) => _toggle(link, c, on),
                         ),
+                      // Health data to an AI provider: the athlete's own
+                      // choice, per coach, off by default.
+                      SwitchListTile(
+                        title: Text(l10n.coachingAi(row.coach.shownName)),
+                        subtitle: Text(
+                          l10n.coachingAiHelp(row.coach.shownName),
+                        ),
+                        value: link.aiAllowed,
+                        onChanged: (on) async {
+                          await _messages.share(link, link.scopes, ai: on);
+                          await _load();
+                        },
+                      ),
                       ListTile(
                         leading: const Icon(Icons.link_off),
                         title: Text(l10n.coachingEnd),

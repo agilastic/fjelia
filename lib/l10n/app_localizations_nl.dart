@@ -10773,4 +10773,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'Niet bewaard. Fjelia heeft mogelijk toestemming nodig om foto’s toe te voegen (Instellingen › Fjelia › Foto’s).';
+
+  @override
+  String coachingAi(String name) {
+    return 'FjeliaAI mag het voor $name analyseren';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Je gedeelde gegevens gaan dan via Fjelia naar een AI-aanbieder, alleen als $name FjeliaAI naar jou vraagt. Uit tot je het aanzet.';
+  }
 }

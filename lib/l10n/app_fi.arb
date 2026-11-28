@@ -4598,5 +4598,7 @@
   "messagesShare": "Jaa",
   "messagesSavePhoto": "Tallenna Kuviin",
   "messagesPhotoSaved": "Tallennettu Kuviin.",
-  "messagesPhotoNotSaved": "Ei tallennettu. Fjelia saattaa tarvita luvan lisätä kuvia (Asetukset › Fjelia › Kuvat)."
+  "messagesPhotoNotSaved": "Ei tallennettu. Fjelia saattaa tarvita luvan lisätä kuvia (Asetukset › Fjelia › Kuvat).",
+  "coachingAi": "Anna FjeliaAI:n analysoida se valmentajalle {name}",
+  "coachingAiHelp": "Jakamasi tiedot menevät silloin Fjelian kautta tekoälypalvelulle, vain kun {name} kysyy FjeliaAI:lta sinusta. Pois päältä, kunnes kytket sen päälle."
 }

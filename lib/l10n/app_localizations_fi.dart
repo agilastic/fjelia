@@ -10737,4 +10737,14 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'Ei tallennettu. Fjelia saattaa tarvita luvan lisätä kuvia (Asetukset › Fjelia › Kuvat).';
+
+  @override
+  String coachingAi(String name) {
+    return 'Anna FjeliaAI:n analysoida se valmentajalle $name';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Jakamasi tiedot menevät silloin Fjelian kautta tekoälypalvelulle, vain kun $name kysyy FjeliaAI:lta sinusta. Pois päältä, kunnes kytket sen päälle.';
+  }
 }

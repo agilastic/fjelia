@@ -10803,4 +10803,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'Nie zachowano. Fjelia może potrzebować zgody na dodawanie zdjęć (Ustawienia › Fjelia › Zdjęcia).';
+
+  @override
+  String coachingAi(String name) {
+    return 'Pozwól FjeliaAI analizować je dla: $name';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Udostępniane dane trafiają wtedy przez Fjelia do dostawcy AI, tylko gdy $name pyta FjeliaAI o Ciebie. Wyłączone, dopóki tego nie włączysz.';
+  }
 }

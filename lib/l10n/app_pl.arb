@@ -5761,5 +5761,7 @@
   "messagesShare": "Udostępnij",
   "messagesSavePhoto": "Zachowaj w Zdjęciach",
   "messagesPhotoSaved": "Zachowano w Zdjęciach.",
-  "messagesPhotoNotSaved": "Nie zachowano. Fjelia może potrzebować zgody na dodawanie zdjęć (Ustawienia › Fjelia › Zdjęcia)."
+  "messagesPhotoNotSaved": "Nie zachowano. Fjelia może potrzebować zgody na dodawanie zdjęć (Ustawienia › Fjelia › Zdjęcia).",
+  "coachingAi": "Pozwól FjeliaAI analizować je dla: {name}",
+  "coachingAiHelp": "Udostępniane dane trafiają wtedy przez Fjelia do dostawcy AI, tylko gdy {name} pyta FjeliaAI o Ciebie. Wyłączone, dopóki tego nie włączysz."
 }

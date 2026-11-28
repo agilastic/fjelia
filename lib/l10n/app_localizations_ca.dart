@@ -10780,4 +10780,14 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'No s’ha desat. Pot ser que Fjelia necessiti permís per afegir fotos (Configuració › Fjelia › Fotos).';
+
+  @override
+  String coachingAi(String name) {
+    return 'Deixa que FjeliaAI ho analitzi per a $name';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Les dades compartides van llavors a un proveïdor d’IA a través de Fjelia, només quan $name pregunta a FjeliaAI per tu. Desactivat fins que ho activis.';
+  }
 }

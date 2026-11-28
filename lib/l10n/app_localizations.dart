@@ -18464,6 +18464,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos).'**
   String get messagesPhotoNotSaved;
+
+  /// No description provided for @coachingAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Let FjeliaAI analyse it for {name}'**
+  String coachingAi(String name);
+
+  /// No description provided for @coachingAiHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared data then goes to an AI provider through Fjelia, only when {name} asks FjeliaAI about you. Off unless you turn it on.'**
+  String coachingAiHelp(String name);
 }
 
 class _AppLocalizationsDelegate

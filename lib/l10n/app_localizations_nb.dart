@@ -10701,4 +10701,14 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'Ikke lagret. Fjelia trenger kanskje tillatelse til å legge til bilder (Innstillinger › Fjelia › Bilder).';
+
+  @override
+  String coachingAi(String name) {
+    return 'La FjeliaAI analysere det for $name';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Dataene du deler går da gjennom Fjelia til en AI-leverandør, bare når $name spør FjeliaAI om deg. Av til du slår det på.';
+  }
 }

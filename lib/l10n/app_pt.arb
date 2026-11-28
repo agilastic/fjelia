@@ -5761,5 +5761,7 @@
   "messagesShare": "Partilhar",
   "messagesSavePhoto": "Guardar nas Fotografias",
   "messagesPhotoSaved": "Guardada nas Fotografias.",
-  "messagesPhotoNotSaved": "Não guardada. A Fjelia pode precisar de autorização para adicionar fotografias (Definições › Fjelia › Fotografias)."
+  "messagesPhotoNotSaved": "Não guardada. A Fjelia pode precisar de autorização para adicionar fotografias (Definições › Fjelia › Fotografias).",
+  "coachingAi": "Deixar a FjeliaAI analisar para {name}",
+  "coachingAiHelp": "Os teus dados partilhados vão então, através da Fjelia, para um fornecedor de IA, só quando {name} pergunta à FjeliaAI sobre ti. Desligado até o ativares."
 }

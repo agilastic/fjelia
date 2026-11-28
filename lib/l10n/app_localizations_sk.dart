@@ -10747,4 +10747,14 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get messagesPhotoNotSaved =>
       'Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky).';
+
+  @override
+  String coachingAi(String name) {
+    return 'Nechať FjeliaAI analyzovať to pre: $name';
+  }
+
+  @override
+  String coachingAiHelp(String name) {
+    return 'Zdieľané údaje potom idú cez Fjeliu k poskytovateľovi AI, len keď sa $name spýta FjeliaAI na teba. Vypnuté, kým to nezapneš.';
+  }
 }

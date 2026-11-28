@@ -4598,5 +4598,7 @@
   "messagesShare": "Del",
   "messagesSavePhoto": "Gem i Fotos",
   "messagesPhotoSaved": "Gemt i Fotos.",
-  "messagesPhotoNotSaved": "Ikke gemt. Fjelia skal måske have tilladelse til at tilføje fotos (Indstillinger › Fjelia › Fotos)."
+  "messagesPhotoNotSaved": "Ikke gemt. Fjelia skal måske have tilladelse til at tilføje fotos (Indstillinger › Fjelia › Fotos).",
+  "coachingAi": "Lad FjeliaAI analysere det for {name}",
+  "coachingAiHelp": "Dine delte data går så gennem Fjelia til en AI-udbyder, kun når {name} spørger FjeliaAI om dig. Slået fra, indtil du slår det til."
 }

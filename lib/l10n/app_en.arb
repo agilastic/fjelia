@@ -5903,5 +5903,9 @@
   "messagesShare": "Share",
   "messagesSavePhoto": "Save to Photos",
   "messagesPhotoSaved": "Saved to Photos.",
-  "messagesPhotoNotSaved": "Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos)."
+  "messagesPhotoNotSaved": "Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos).",
+  "coachingAi": "Let FjeliaAI analyse it for {name}",
+  "coachingAiHelp": "Your shared data then goes to an AI provider through Fjelia, only when {name} asks FjeliaAI about you. Off unless you turn it on.",
+  "@coachingAi": {"placeholders": {"name": {"type": "String"}}},
+  "@coachingAiHelp": {"placeholders": {"name": {"type": "String"}}}
 }

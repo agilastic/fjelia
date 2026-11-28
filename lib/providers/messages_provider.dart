@@ -296,10 +296,15 @@ class MessagesNotifier extends Notifier<MessagesState>
     return sent;
   }
 
-  /// From now on [link] shares [scopes].
-  Future<void> share(CoachLink link, Set<SyncCategory> scopes) async {
+  /// From now on [link] shares [scopes]; [ai]: whether FjeliaAI may analyse
+  /// it for the coach (null keeps the answer).
+  Future<void> share(
+    CoachLink link,
+    Set<SyncCategory> scopes, {
+    bool? ai,
+  }) async {
     await _open();
-    await _book.changeSharing(link.id, scopes);
+    await _book.changeSharing(link.id, scopes, ai: ai);
     changed();
   }
 

@@ -4598,5 +4598,7 @@
   "messagesShare": "Zdieľať",
   "messagesSavePhoto": "Uložiť do Fotiek",
   "messagesPhotoSaved": "Uložené do Fotiek.",
-  "messagesPhotoNotSaved": "Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky)."
+  "messagesPhotoNotSaved": "Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky).",
+  "coachingAi": "Nechať FjeliaAI analyzovať to pre: {name}",
+  "coachingAiHelp": "Zdieľané údaje potom idú cez Fjeliu k poskytovateľovi AI, len keď sa {name} spýta FjeliaAI na teba. Vypnuté, kým to nezapneš."
 }
