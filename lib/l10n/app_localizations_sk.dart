@@ -10720,4 +10720,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.';
+
+  @override
+  String get sessionComments => 'Komentáre s trénerom';
+
+  @override
+  String get sessionCommentHint => 'Napíš trénerovi o tomto tréningu';
 }

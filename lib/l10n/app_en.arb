@@ -5894,5 +5894,7 @@
   "coachingScopeMedia": "Photos and files",
   "messagesChoosePhoto": "Choose photo",
   "messagesRemovePhoto": "Remove photo",
-  "messagesRelayProblem": "Fjelia's server cannot pass messages right now. They wait on this phone and go out by themselves once it can."
+  "messagesRelayProblem": "Fjelia's server cannot pass messages right now. They wait on this phone and go out by themselves once it can.",
+  "sessionComments": "Comments with your coach",
+  "sessionCommentHint": "Write to your coach about this session"
 }

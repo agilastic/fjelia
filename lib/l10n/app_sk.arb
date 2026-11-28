@@ -4590,5 +4590,7 @@
   "coachingScopeMedia": "Fotky a súbory",
   "messagesChoosePhoto": "Vybrať fotku",
   "messagesRemovePhoto": "Odstrániť fotku",
-  "messagesRelayProblem": "Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde."
+  "messagesRelayProblem": "Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.",
+  "sessionComments": "Komentáre s trénerom",
+  "sessionCommentHint": "Napíš trénerovi o tomto tréningu"
 }

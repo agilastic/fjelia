@@ -5753,5 +5753,7 @@
   "coachingScopeMedia": "Zdjęcia i pliki",
   "messagesChoosePhoto": "Wybierz zdjęcie",
   "messagesRemovePhoto": "Usuń zdjęcie",
-  "messagesRelayProblem": "Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe."
+  "messagesRelayProblem": "Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe.",
+  "sessionComments": "Komentarze z trenerem",
+  "sessionCommentHint": "Napisz do trenera o tej sesji"
 }

@@ -9,6 +9,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fjelia_views/fjelia_views.dart' show ThreadAbout, maxTitleLength;
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -45,6 +46,7 @@ import 'workout_delivery_setup.dart';
 import '../../providers/media_provider.dart';
 import '../../widgets/media_gallery.dart';
 import '../../widgets/manual_activity_sheet.dart';
+import 'session_comments.dart';
 
 class PlanSessionSheet extends ConsumerStatefulWidget {
   const PlanSessionSheet({super.key, required this.session});
@@ -1011,6 +1013,17 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                 ],
               );
             },
+          ),
+          // Talking it over with the coach, when there is one.
+          SessionComments(
+            about: ThreadAbout(
+              kind: 'session',
+              id: s.id,
+              title: s.title.length > maxTitleLength
+                  ? s.title.substring(0, maxTitleLength)
+                  : s.title,
+              day: DateFormat('yyyy-MM-dd').format(s.sessionDate),
+            ),
           ),
         ],
       ),

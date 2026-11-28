@@ -10767,4 +10767,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Fjelias Server kann gerade keine Nachrichten weitergeben. Sie warten auf diesem Telefon und gehen von selbst raus, sobald es wieder geht.';
+
+  @override
+  String get sessionComments => 'Kommentare mit deinem Coach';
+
+  @override
+  String get sessionCommentHint => 'Schreib deinem Coach zu dieser Einheit';
 }

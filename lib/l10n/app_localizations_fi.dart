@@ -10709,4 +10709,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Fjelian palvelin ei voi välittää viestejä juuri nyt. Ne odottavat tässä puhelimessa ja lähtevät itsestään heti, kun se onnistuu.';
+
+  @override
+  String get sessionComments => 'Kommentit valmentajasi kanssa';
+
+  @override
+  String get sessionCommentHint =>
+      'Kirjoita valmentajallesi tästä harjoituksesta';
 }

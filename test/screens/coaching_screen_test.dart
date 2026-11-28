@@ -6,6 +6,8 @@ import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/messages_provider.dart';
 import 'package:fjelia/screens/messages/coaching_screen.dart';
+import 'package:fjelia/screens/planner/session_comments.dart';
+import 'package:fjelia_views/fjelia_views.dart' show ThreadAbout;
 import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_data/messages.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
@@ -257,6 +259,79 @@ void main() {
     await open(tester, invite: invite.appUri().toString());
     await settle(tester);
     expect(find.text('Be coached by Kim Berg?'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a comment on a session goes to the coach', (tester) async {
+    await tester.runAsync(() async {
+      final store = _Memory();
+      final me = (await PersonIdentity.create(
+        store,
+        deviceName: 'Ana phone',
+        platform: 'ios',
+      )).identity;
+      FlutterSecureStorage.setMockInitialValues(store.values);
+      final coach = (await PersonIdentity.create(
+        _Memory(),
+        deviceName: 'Kim Mac',
+        platform: 'macos',
+      )).identity;
+      final record = CoachLink.record(
+        coach: coach.personId,
+        athlete: me.personId,
+      );
+      final link = CoachLink.verified(
+        jsonDecode(
+          jsonEncode({
+            'link': record,
+            'coach_sig': CoachLink.sign(coach.person, record),
+            'athlete_sig': CoachLink.sign(me.person, record),
+          }),
+        ),
+        coachKey: coach.person.spki,
+        athleteKey: me.person.spki,
+      )!;
+      await db.installMessages();
+      await db.savePerson(
+        MessagePerson(
+          person: coach.personId,
+          name: 'Kim',
+          role: PersonRole.coach,
+          deviceList: jsonEncode(coach.signedList),
+          listVersion: 1,
+        ),
+      );
+      await db.saveSyncLink(link.toStored());
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SessionComments(
+              about: ThreadAbout(
+                kind: 'session',
+                id: 's-42',
+                title: 'Long run',
+                day: '2026-11-29',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Comments with your coach'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Knee is better');
+    await tester.tap(find.byIcon(Icons.send));
+    await settle(tester);
+    expect(find.text('Knee is better'), findsOneWidget);
+    expect(find.textContaining('waiting to send'), findsOneWidget);
+    // It is in the conversation with Kim too.
+    final threads = await tester.runAsync(() => db.threads());
+    expect(threads!.single.lastText, 'Knee is better');
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -10776,4 +10776,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe.';
+
+  @override
+  String get sessionComments => 'Komentarze z trenerem';
+
+  @override
+  String get sessionCommentHint => 'Napisz do trenera o tej sesji';
 }

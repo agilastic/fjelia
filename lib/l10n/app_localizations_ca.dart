@@ -10752,4 +10752,11 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'El servidor de Fjelia no pot passar missatges ara mateix. Esperen en aquest telèfon i surten sols tan aviat com pugui.';
+
+  @override
+  String get sessionComments => 'Comentaris amb el teu entrenador';
+
+  @override
+  String get sessionCommentHint =>
+      'Escriu al teu entrenador sobre aquesta sessió';
 }

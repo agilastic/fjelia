@@ -10674,4 +10674,10 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Fjelias server kan ikke sende meldinger videre akkurat nå. De venter på denne telefonen og sendes av seg selv så snart det går.';
+
+  @override
+  String get sessionComments => 'Kommentarer med treneren din';
+
+  @override
+  String get sessionCommentHint => 'Skriv til treneren din om denne økta';
 }

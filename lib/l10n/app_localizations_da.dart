@@ -10668,4 +10668,10 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Fjelias server kan ikke sende beskeder videre lige nu. De venter på denne telefon og sendes af sig selv, så snart det går.';
+
+  @override
+  String get sessionComments => 'Kommentarer med din coach';
+
+  @override
+  String get sessionCommentHint => 'Skriv til din coach om denne træning';
 }

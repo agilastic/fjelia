@@ -4590,5 +4590,7 @@
   "coachingScopeMedia": "Foto e file",
   "messagesChoosePhoto": "Scegli foto",
   "messagesRemovePhoto": "Rimuovi foto",
-  "messagesRelayProblem": "Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile."
+  "messagesRelayProblem": "Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile.",
+  "sessionComments": "Commenti con il tuo coach",
+  "sessionCommentHint": "Scrivi al tuo coach su questa sessione"
 }

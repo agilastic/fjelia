@@ -18416,6 +18416,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fjelia\'s server cannot pass messages right now. They wait on this phone and go out by themselves once it can.'**
   String get messagesRelayProblem;
+
+  /// No description provided for @sessionComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments with your coach'**
+  String get sessionComments;
+
+  /// No description provided for @sessionCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to your coach about this session'**
+  String get sessionCommentHint;
 }
 
 class _AppLocalizationsDelegate

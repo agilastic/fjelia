@@ -10746,4 +10746,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan.';
+
+  @override
+  String get sessionComments => 'Opmerkingen met je coach';
+
+  @override
+  String get sessionCommentHint => 'Schrijf je coach over deze training';
 }

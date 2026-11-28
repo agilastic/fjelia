@@ -4623,5 +4623,7 @@
   "coachingScopeMedia": "Fotos und Dateien",
   "messagesChoosePhoto": "Foto wählen",
   "messagesRemovePhoto": "Foto entfernen",
-  "messagesRelayProblem": "Fjelias Server kann gerade keine Nachrichten weitergeben. Sie warten auf diesem Telefon und gehen von selbst raus, sobald es wieder geht."
+  "messagesRelayProblem": "Fjelias Server kann gerade keine Nachrichten weitergeben. Sie warten auf diesem Telefon und gehen von selbst raus, sobald es wieder geht.",
+  "sessionComments": "Kommentare mit deinem Coach",
+  "sessionCommentHint": "Schreib deinem Coach zu dieser Einheit"
 }

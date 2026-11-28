@@ -10735,4 +10735,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get messagesRelayProblem =>
       'Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile.';
+
+  @override
+  String get sessionComments => 'Commenti con il tuo coach';
+
+  @override
+  String get sessionCommentHint => 'Scrivi al tuo coach su questa sessione';
 }

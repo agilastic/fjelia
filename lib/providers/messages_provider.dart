@@ -200,6 +200,27 @@ class MessagesNotifier extends Notifier<MessagesState>
     return code != null;
   }
 
+  /// The comments on the session or activity [id].
+  Future<List<views.Comment>> comments(String id) async {
+    await _open();
+    return views.loadComments(ref.read(databaseProvider), id);
+  }
+
+  /// [text] about [about] to each coach this athlete is linked with; false
+  /// when there is none.
+  Future<bool> comment(views.ThreadAbout about, String text) async {
+    final rows = await coachRows();
+    final db = ref.read(databaseProvider);
+    var sent = false;
+    for (final r in rows) {
+      if (r.link?.active != true) continue;
+      await views.sendComment(db, r.coach, about, text);
+      sent = true;
+    }
+    if (sent) changed();
+    return sent;
+  }
+
   /// From now on [link] shares [scopes].
   Future<void> share(CoachLink link, Set<SyncCategory> scopes) async {
     await _open();
