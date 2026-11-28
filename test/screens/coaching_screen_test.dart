@@ -157,7 +157,22 @@ void main() {
     final shared = await tester.runAsync(() => db.syncLink(linkId));
     expect(shared!.scopes, contains(SyncCategory.health));
 
+    // FjeliaAI on her data: off until she turns it on.
+    final ai = find.widgetWithText(
+      SwitchListTile,
+      'Let FjeliaAI analyse it for Kim',
+    );
+    await tester.scrollUntilVisible(ai, 100);
+    await tester.ensureVisible(ai);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(ai).value, isFalse);
+    await tester.tap(find.descendant(of: ai, matching: find.byType(Switch)));
+    await settle(tester, 2);
+    expect(tester.widget<SwitchListTile>(ai).value, isTrue);
+
     await tester.scrollUntilVisible(find.text('End coaching'), 100);
+    await tester.ensureVisible(find.text('End coaching'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('End coaching'));
     await settle(tester, 2);
     expect(find.text('End coaching with Kim?'), findsOneWidget);
