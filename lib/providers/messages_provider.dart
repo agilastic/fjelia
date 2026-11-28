@@ -340,6 +340,22 @@ class MessagesNotifier extends Notifier<MessagesState>
     changed();
   }
 
+  /// [bytes] (a JPEG, made small) to [thread], with [text] or without.
+  Future<void> sendPhoto(
+    String thread,
+    Uint8List bytes, {
+    String text = '',
+  }) async {
+    await _open();
+    await views.sendPhoto(
+      ref.read(databaseProvider),
+      thread,
+      views.ThreadPhoto(bytes: bytes, type: 'image/jpeg'),
+      text: text,
+    );
+    changed();
+  }
+
   Future<void> leave(String thread) async {
     await _open();
     await views.leaveGroup(ref.read(databaseProvider), thread);
