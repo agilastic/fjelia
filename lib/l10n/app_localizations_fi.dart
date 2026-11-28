@@ -4101,7 +4101,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get aiSettings => 'Tekoälyasetukset';
 
   @override
-  String get askYourCoach => 'Kysy valmentajaltasi…';
+  String get askYourCoach => 'Kysy FjeliaAI:lta…';
 
   @override
   String get sendMessage => 'Lähetä viesti';

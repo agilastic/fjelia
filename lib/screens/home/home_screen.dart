@@ -668,31 +668,63 @@ class _CoachTab extends ConsumerWidget {
     final unread = ref.watch(messagesProvider).unread;
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-          child: SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<bool>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: false,
-                  icon: const Icon(Icons.smart_toy_outlined),
-                  label: Text(l10n.aiCoach),
-                ),
-                ButtonSegment(
-                  value: true,
-                  icon: Badge(
-                    isLabelVisible: unread > 0,
-                    label: Text('$unread'),
-                    child: const Icon(Icons.chat_bubble_outline),
+        // Slim, as the tab bar: the AI and the people, one tap apart.
+        Container(
+          height: 38,
+          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: panel.withValues(alpha: .94),
+            borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: duo(0xFF333333, 0xFFE3E7EC)),
+          ),
+          child: Row(
+            children: [
+              for (final (value, label, icon) in [
+                (false, l10n.aiCoach, Icons.smart_toy_outlined),
+                (true, l10n.messagesTitle, Icons.chat_bubble_outline),
+              ])
+                Expanded(
+                  child: InkWell(
+                    onTap: () => onChoose(value),
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: messages == value
+                            ? mint.withValues(alpha: .13)
+                            : null,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Badge(
+                            isLabelVisible: value && unread > 0,
+                            label: Text('$unread'),
+                            child: Icon(
+                              icon,
+                              size: 16,
+                              color: messages == value ? mint : muted,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: messages == value
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: messages == value ? mint : muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  label: Text(l10n.messagesTitle),
                 ),
-              ],
-              selected: {messages},
-              onSelectionChanged: (s) => onChoose(s.first),
-            ),
+            ],
           ),
         ),
         Expanded(

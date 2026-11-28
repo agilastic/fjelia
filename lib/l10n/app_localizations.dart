@@ -7273,7 +7273,7 @@ abstract class AppLocalizations {
   /// No description provided for @askYourCoach.
   ///
   /// In en, this message translates to:
-  /// **'Ask your coach…'**
+  /// **'Ask FjeliaAI…'**
   String get askYourCoach;
 
   /// No description provided for @sendMessage.

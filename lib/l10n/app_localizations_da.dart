@@ -4077,7 +4077,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get aiSettings => 'AI-indstillinger';
 
   @override
-  String get askYourCoach => 'Spørg din træner …';
+  String get askYourCoach => 'Spørg FjeliaAI …';
 
   @override
   String get sendMessage => 'Send besked';

@@ -4110,7 +4110,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get aiSettings => 'Impostazioni IA';
 
   @override
-  String get askYourCoach => 'Chiedi al tuo coach…';
+  String get askYourCoach => 'Chiedi a FjeliaAI…';
 
   @override
   String get sendMessage => 'Invia messaggio';

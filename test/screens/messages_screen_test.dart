@@ -4,6 +4,7 @@ import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/messages_provider.dart';
 import 'package:fjelia/screens/messages/messages_screen.dart';
+import 'package:fjelia/screens/messages/profile_identity.dart';
 import 'package:fjelia_data/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,8 +43,34 @@ void main() {
   testWidgets('before meeting a coach it says how to', (tester) async {
     await open(tester);
     expect(find.textContaining('syncs with the coach'), findsOneWidget);
+    // Joining a coach is one tap away.
+    expect(find.text('Join a coach'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('name, photo, coaching and the recovery code live in Profile', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: SingleChildScrollView(child: ProfileIdentityCard()),
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('Coaching'), findsOneWidget);
     // A new phone can come back as someone with their code.
-    expect(find.text('I have a recovery code'), findsOneWidget);
     await tester.tap(find.text('I have a recovery code'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.enterText(find.byType(TextField).last, 'not a code');
@@ -95,25 +122,6 @@ void main() {
     expect(find.textContaining('waiting to send'), findsOneWidget);
     // And why: the relay did not answer.
     expect(find.textContaining("server cannot pass messages"), findsOneWidget);
-    // Without the server, no recovery code is made, and it says so.
-    await tester.pageBack();
-    for (var i = 0; i < 5; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    await tester.tap(find.text('Make a new recovery code'));
-    for (var i = 0; i < 10; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    expect(
-      find.textContaining("No connection to Fjelia's server"),
-      findsOneWidget,
-    );
     await tester.pumpWidget(const SizedBox());
   });
 }

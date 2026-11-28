@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/user_profile_provider.dart';
 import '../../providers/waist_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../messages/profile_identity.dart';
 import 'hr_zones_tab.dart';
 
 class ProfileTab extends ConsumerWidget {
@@ -68,6 +69,9 @@ class ProfileTab extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        // Coach and messages: name and photo, coaching, recovery code.
+        const ProfileIdentityCard(),
       ],
     ),
   );

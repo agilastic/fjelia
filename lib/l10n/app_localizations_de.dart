@@ -4111,7 +4111,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get aiSettings => 'KI-Einstellungen';
 
   @override
-  String get askYourCoach => 'Frag deinen Coach …';
+  String get askYourCoach => 'FjeliaAI fragen …';
 
   @override
   String get sendMessage => 'Nachricht senden';

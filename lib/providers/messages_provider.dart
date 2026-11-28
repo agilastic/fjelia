@@ -7,6 +7,7 @@ import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_data/messages.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
 import 'package:fjelia_views/fjelia_views.dart' as views;
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -133,9 +134,11 @@ class MessagesNotifier extends Notifier<MessagesState>
     final n = name.trim();
     final me = _me;
     if (n.isEmpty || n.length > 80 || me == null) return;
+    // Unchanged: nothing to send to anyone.
+    final self = await ref.read(databaseProvider).self();
+    if (n == _name && self?.profileVersion != 0) return;
     _name = n;
     // Signed, so the coach and this person's other devices take it.
-    final self = await ref.read(databaseProvider).self();
     await _book.publishProfile(name: n, photo: self?.photo);
     changed();
   }
@@ -316,6 +319,10 @@ class MessagesNotifier extends Notifier<MessagesState>
   /// on; it goes to the coach signed, with the name.
   Future<void> setPhoto(Uint8List? photo) async {
     await _open();
+    // Unchanged: nothing to send to anyone.
+    final current = (await ref.read(databaseProvider).self())?.photo;
+    if (current == null && photo == null) return;
+    if (current != null && photo != null && listEquals(current, photo)) return;
     await _book.publishProfile(name: _name, photo: photo);
     changed();
   }

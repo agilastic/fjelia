@@ -4119,7 +4119,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get aiSettings => 'Configuració d\'IA';
 
   @override
-  String get askYourCoach => 'Pregunta al teu entrenador…';
+  String get askYourCoach => 'Pregunta a FjeliaAI…';
 
   @override
   String get sendMessage => 'Envia el missatge';

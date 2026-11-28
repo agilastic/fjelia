@@ -4078,7 +4078,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get aiSettings => 'KI-innstillinger';
 
   @override
-  String get askYourCoach => 'Spør treneren din …';
+  String get askYourCoach => 'Spør FjeliaAI …';
 
   @override
   String get sendMessage => 'Send melding';

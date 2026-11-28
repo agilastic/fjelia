@@ -4096,7 +4096,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get aiSettings => 'Nastavenia AI';
 
   @override
-  String get askYourCoach => 'Opýtajte sa trénera…';
+  String get askYourCoach => 'Opýtaj sa FjeliaAI…';
 
   @override
   String get sendMessage => 'Odoslať správu';
