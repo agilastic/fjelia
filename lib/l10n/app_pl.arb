@@ -5756,5 +5756,6 @@
   "messagesRelayProblem": "Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe.",
   "sessionComments": "Komentarze z trenerem",
   "sessionCommentHint": "Napisz do trenera o tej sesji",
-  "coachingConsentAssistant": "{name} to asystent trenera: widzi to, co udostępniasz, i może komentować, ale nie zmienia Twojego planu."
+  "coachingConsentAssistant": "{name} to asystent trenera: widzi to, co udostępniasz, i może komentować, ale nie zmienia Twojego planu.",
+  "tabFjeliaAi": "FJELIA AI"
 }

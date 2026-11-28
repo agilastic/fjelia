@@ -10731,4 +10731,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String coachingConsentAssistant(String name) {
     return '$name je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení.';
   }
+
+  @override
+  String get tabFjeliaAi => 'FJELIA AI';
 }

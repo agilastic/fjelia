@@ -4593,5 +4593,6 @@
   "messagesRelayProblem": "Fjelias server kan ikke sende beskeder videre lige nu. De venter på denne telefon og sendes af sig selv, så snart det går.",
   "sessionComments": "Kommentarer med din coach",
   "sessionCommentHint": "Skriv til din coach om denne træning",
-  "coachingConsentAssistant": "{name} er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan."
+  "coachingConsentAssistant": "{name} er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan.",
+  "tabFjeliaAi": "FJELIA AI"
 }

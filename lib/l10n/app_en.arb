@@ -5898,5 +5898,6 @@
   "sessionComments": "Comments with your coach",
   "sessionCommentHint": "Write to your coach about this session",
   "coachingConsentAssistant": "{name} is an assistant coach: sees what you share and can comment, but does not change your plan.",
-  "@coachingConsentAssistant": {"placeholders": {"name": {"type": "String"}}}
+  "@coachingConsentAssistant": {"placeholders": {"name": {"type": "String"}}},
+  "tabFjeliaAi": "FJELIA AI"
 }

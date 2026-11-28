@@ -5756,5 +5756,6 @@
   "messagesRelayProblem": "De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan.",
   "sessionComments": "Opmerkingen met je coach",
   "sessionCommentHint": "Schrijf je coach over deze training",
-  "coachingConsentAssistant": "{name} is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet."
+  "coachingConsentAssistant": "{name} is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet.",
+  "tabFjeliaAi": "FJELIA AI"
 }

@@ -10778,4 +10778,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String coachingConsentAssistant(String name) {
     return '$name ist Assistenz-Coach: sieht, was du teilst, und kann kommentieren, ändert aber deinen Plan nicht.';
   }
+
+  @override
+  String get tabFjeliaAi => 'FJELIA AI';
 }

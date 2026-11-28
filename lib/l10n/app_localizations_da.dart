@@ -10679,4 +10679,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String coachingConsentAssistant(String name) {
     return '$name er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan.';
   }
+
+  @override
+  String get tabFjeliaAi => 'FJELIA AI';
 }

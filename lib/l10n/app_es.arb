@@ -4593,5 +4593,6 @@
   "messagesRelayProblem": "El servidor de Fjelia no puede pasar mensajes ahora mismo. Esperan en este teléfono y salen solos en cuanto pueda.",
   "sessionComments": "Comentarios con tu entrenador",
   "sessionCommentHint": "Escribe a tu entrenador sobre esta sesión",
-  "coachingConsentAssistant": "{name} es entrenador asistente: ve lo que compartes y puede comentar, pero no cambia tu plan."
+  "coachingConsentAssistant": "{name} es entrenador asistente: ve lo que compartes y puede comentar, pero no cambia tu plan.",
+  "tabFjeliaAi": "FJELIA AI"
 }

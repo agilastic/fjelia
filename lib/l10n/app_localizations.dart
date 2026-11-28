@@ -18434,6 +18434,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is an assistant coach: sees what you share and can comment, but does not change your plan.'**
   String coachingConsentAssistant(String name);
+
+  /// No description provided for @tabFjeliaAi.
+  ///
+  /// In en, this message translates to:
+  /// **'FJELIA AI'**
+  String get tabFjeliaAi;
 }
 
 class _AppLocalizationsDelegate

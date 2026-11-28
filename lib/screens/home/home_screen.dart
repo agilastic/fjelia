@@ -18,6 +18,7 @@ import '../../providers/grip_strength_provider.dart';
 import '../../widgets/home_sky.dart';
 import '../../widgets/absence_sheet.dart' show OpenAbsenceCard;
 import '../../widgets/app_widgets.dart';
+import '../../widgets/coach_icon.dart';
 import '../../widgets/history_sync_card.dart';
 import '../../widgets/recording_banner.dart';
 import '../../widgets/day_navigator.dart';
@@ -58,10 +59,6 @@ class _HomeState extends ConsumerState<HomeScreen> {
   /// Counts new chats, so each one starts with an empty conversation.
   int coachChat = 0;
 
-  /// The Coach tab's choice between the AI coach and messages with people;
-  /// null until chosen: then messages when there is someone to write to.
-  bool? coachMessages;
-
   @override
   void initState() {
     super.initState();
@@ -75,13 +72,6 @@ class _HomeState extends ConsumerState<HomeScreen> {
     }, fireImmediately: true);
   }
 
-  /// Someone to write to, or something unread: the Coach tab opens on
-  /// messages until the athlete chooses.
-  bool get _toPeopleFirst {
-    final m = ref.read(messagesProvider);
-    return m.unread > 0 || m.hasCoach;
-  }
-
   @override
   Widget build(BuildContext context) {
     // "Ask the coach about this session" from anywhere in the app: show the
@@ -91,7 +81,6 @@ class _HomeState extends ConsumerState<HomeScreen> {
       setState(() {
         coachRequest = next;
         tab = 3;
-        coachMessages = false;
       });
       ref.read(coachRequestProvider.notifier).state = null;
     });
@@ -101,11 +90,11 @@ class _HomeState extends ConsumerState<HomeScreen> {
             debug =
             developerMenuEnabled &&
             (ref.watch(userProfileProvider).valueOrNull?.debugMode ?? false);
-    final current = tab == 4 && !debug ? 0 : tab;
+    final current = tab == 5 && !debug ? 0 : tab;
     final unread = ref.watch(messagesProvider).unread;
     // The coach keeps its input at the bottom and its chat on its own: it
     // does not run under the bars.
-    final glass = current != 3 && current != 4;
+    final glass = current < 3;
     final header = MediaQuery.paddingOf(context).top + _headerHeight;
     // Today's weather as a soft sky behind the top of every main tab, the
     // header included: the coach does not run under the bars, so the sky
@@ -115,7 +104,7 @@ class _HomeState extends ConsumerState<HomeScreen> {
         Positioned.fill(
           child: ColoredBox(color: Theme.of(context).scaffoldBackgroundColor),
         ),
-        if (current != 4)
+        if (current != 5)
           Positioned(
             top: 0,
             left: 0,
@@ -298,22 +287,20 @@ class _HomeState extends ConsumerState<HomeScreen> {
                     ),
                     1 => const PlanScreen(),
                     2 => const StrainScreen(embedded: true),
-                    3 => _CoachTab(
-                      messages: coachMessages ?? _toPeopleFirst,
-                      onChoose: (m) => setState(() => coachMessages = m),
-                      ai: AiCoachScreen(
-                        key: ValueKey('${coachRequest?.id ?? 0}-$coachChat'),
-                        initialPrompt: coachRequest?.prompt,
-                        activity: coachRequest?.activity,
-                        contextCard: coachRequest?.card,
-                        autoSend: coachRequest?.autoSend ?? false,
-                        onAutoSent: () => coachRequest?.autoSend = false,
-                        onNewChat: () => setState(() {
-                          coachRequest = null;
-                          coachChat++;
-                        }),
-                      ),
+                    3 => AiCoachScreen(
+                      key: ValueKey('${coachRequest?.id ?? 0}-$coachChat'),
+                      initialPrompt: coachRequest?.prompt,
+                      activity: coachRequest?.activity,
+                      contextCard: coachRequest?.card,
+                      autoSend: coachRequest?.autoSend ?? false,
+                      onAutoSent: () => coachRequest?.autoSend = false,
+                      onNewChat: () => setState(() {
+                        coachRequest = null;
+                        coachChat++;
+                      }),
                     ),
+                    // The people: a coach, or the athletes one coaches.
+                    4 => const MessagesScreen(embedded: true),
                     _ => const DebugScreen(),
                   },
                 ),
@@ -412,11 +399,13 @@ class _HomeState extends ConsumerState<HomeScreen> {
                   ),
                   child: Row(
                     children: [
-                      for (final e in <(String, IconData)>[
+                      for (final e in <(String, IconData?)>[
                         (context.l10n.health2, Icons.favorite_border),
                         (context.l10n.tabPlan, Icons.calendar_month_outlined),
                         (context.l10n.tabLoad, Icons.bar_chart),
-                        (context.l10n.tabCoach, Icons.smart_toy_outlined),
+                        (context.l10n.tabFjeliaAi, Icons.smart_toy_outlined),
+                        // Drawn: a coach with cap and whistle.
+                        (context.l10n.tabCoach, null),
                         if (debug) ('DEBUG', Icons.bug_report_outlined),
                       ].indexed)
                         Expanded(
@@ -438,13 +427,23 @@ class _HomeState extends ConsumerState<HomeScreen> {
                                   if (e.$2.$1 != 'DEBUG') ...[
                                     Badge(
                                       // Unread messages wait in the Coach tab.
-                                      isLabelVisible: e.$1 == 3 && unread > 0,
+                                      isLabelVisible: e.$1 == 4 && unread > 0,
                                       label: Text('$unread'),
-                                      child: Icon(
-                                        e.$2.$2,
-                                        color: current == e.$1 ? mint : muted,
-                                        size: 20,
-                                      ),
+                                      child: switch (e.$2.$2) {
+                                        final icon? => Icon(
+                                          icon,
+                                          color: current == e.$1
+                                              ? mint
+                                              : muted,
+                                          size: 20,
+                                        ),
+                                        null => CoachIcon(
+                                          color: current == e.$1
+                                              ? mint
+                                              : muted,
+                                          size: 20,
+                                        ),
+                                      },
                                     ),
                                     const SizedBox(height: 3),
                                   ] else
@@ -643,92 +642,6 @@ class _HealthPage extends ConsumerWidget {
                   ),
             style: TextStyle(fontSize: 10, color: muted),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The Coach tab: the AI coach, and messages with the people coaching or
-/// coached by this athlete, both always one tap apart.
-class _CoachTab extends ConsumerWidget {
-  const _CoachTab({
-    required this.messages,
-    required this.onChoose,
-    required this.ai,
-  });
-
-  final bool messages;
-  final ValueChanged<bool> onChoose;
-  final Widget ai;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final unread = ref.watch(messagesProvider).unread;
-    return Column(
-      children: [
-        // Slim, as the tab bar: the AI and the people, one tap apart.
-        Container(
-          height: 38,
-          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-            color: panel.withValues(alpha: .94),
-            borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: duo(0xFF333333, 0xFFE3E7EC)),
-          ),
-          child: Row(
-            children: [
-              for (final (value, label, icon) in [
-                (false, l10n.aiCoach, Icons.smart_toy_outlined),
-                (true, l10n.messagesTitle, Icons.chat_bubble_outline),
-              ])
-                Expanded(
-                  child: InkWell(
-                    onTap: () => onChoose(value),
-                    borderRadius: BorderRadius.circular(16),
-                    child: Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: messages == value
-                            ? mint.withValues(alpha: .13)
-                            : null,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Badge(
-                            isLabelVisible: value && unread > 0,
-                            label: Text('$unread'),
-                            child: Icon(
-                              icon,
-                              size: 16,
-                              color: messages == value ? mint : muted,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            label,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: messages == value
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: messages == value ? mint : muted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: messages ? const MessagesScreen(embedded: true) : ai,
         ),
       ],
     );
