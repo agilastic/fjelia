@@ -1,3 +1,4 @@
+import 'package:fjelia_views/coach/plan_records.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -27,6 +28,8 @@ import 'user_profile_provider.dart';
 import 'week_start_provider.dart';
 import 'package:fjelia_core/utils/week.dart';
 import 'package:fjelia_core/utils/days.dart';
+
+export 'package:fjelia_views/coach/plan_records.dart';
 
 export 'package:fjelia_core/services/training_form.dart'
     show FormPoint, buildTrainingFormSeries;
@@ -709,11 +712,6 @@ final peakLoadProvider = FutureProvider<double>((ref) async {
   );
 });
 
-/// The daily CTL/ATL/TSB history through today, for code outside the
-/// providers (the coach context).
-Future<List<FormPoint>> readTrainingFormSeries(AppDatabase db) async =>
-    (await readTrainingLoadHistory(db)).points;
-
 /// CTL/ATL/TSB from the first available load through today. The card independently
 /// selects its display window (60 days by default), preserving all earlier load.
 final trainingFormSeriesProvider = FutureProvider<List<FormPoint>>((ref) async {
@@ -824,36 +822,6 @@ final trainingPlanMetaProvider = FutureProvider<TrainingPlanMeta?>((ref) async {
     return null;
   }
 });
-
-ScheduledWorkout scheduledWorkoutFromRecord(ScheduledWorkoutRecord r) {
-  var steps = <WorkoutStep>[];
-  final json = r.stepsJson;
-  if (json != null) {
-    try {
-      steps = (jsonDecode(json) as List)
-          .cast<Map<String, dynamic>>()
-          .map(WorkoutStep.fromJson)
-          .toList();
-    } catch (_) {}
-  }
-  return ScheduledWorkout(
-    workoutId: r.workoutId,
-    scheduleId: r.scheduleId,
-    trainingPlanId: r.trainingPlanId,
-    name: r.name,
-    sportType: r.sportType,
-    scheduledDate: r.scheduledDate,
-    estimatedDuration: r.estimatedDurationSeconds == null
-        ? null
-        : Duration(seconds: r.estimatedDurationSeconds!),
-    estimatedDistanceMeters: r.estimatedDistanceMeters,
-    description: r.description,
-    itemType: r.itemType,
-    seriesName: r.seriesName,
-    steps: steps,
-    userNote: r.userNote,
-  );
-}
 
 final scheduledWorkoutsProvider = FutureProvider<List<ScheduledWorkout>>((
   ref,
