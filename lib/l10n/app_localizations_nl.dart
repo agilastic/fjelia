@@ -10827,4 +10827,17 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Raak je deze telefoon kwijt, dan brengt de code je coachingverbindingen en gesprekken naar een nieuwe. Niemand anders kan ze voor je herstellen.';
+
+  @override
+  String get coachingNothingSent => 'Nog niets verzonden';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Laatst verzonden $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Delen gewijzigd op $day';
+  }
 }

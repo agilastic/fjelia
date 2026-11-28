@@ -4611,5 +4611,8 @@
   "notificationChannelMessages": "Meldinger",
   "relayNotificationPhoto": "Bilde",
   "coachingRecoveryNudgeTitle": "Ta vare på en gjenopprettingskode",
-  "coachingRecoveryNudge": "Mister du denne telefonen, tar koden med treningskoblingene og samtalene dine til en ny. Ingen andre kan gjenopprette dem for deg."
+  "coachingRecoveryNudge": "Mister du denne telefonen, tar koden med treningskoblingene og samtalene dine til en ny. Ingen andre kan gjenopprette dem for deg.",
+  "coachingNothingSent": "Ingenting sendt ennå",
+  "coachingLastSent": "Sist sendt {when}",
+  "coachingSharingChanged": "Deling endret {day}"
 }

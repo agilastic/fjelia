@@ -10749,4 +10749,17 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Mister du denne telefon, bringer koden dine træningsforbindelser og samtaler over på en ny. Ingen andre kan gendanne dem for dig.';
+
+  @override
+  String get coachingNothingSent => 'Intet sendt endnu';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Sidst sendt $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Deling ændret $day';
+  }
 }

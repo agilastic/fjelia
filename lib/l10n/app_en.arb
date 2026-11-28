@@ -5923,5 +5923,10 @@
   "notificationChannelMessages": "Messages",
   "relayNotificationPhoto": "Photo",
   "coachingRecoveryNudgeTitle": "Keep a recovery code",
-  "coachingRecoveryNudge": "If you lose this phone, the code brings your coaching links and conversations to a new one. Nobody else can restore them for you."
+  "coachingRecoveryNudge": "If you lose this phone, the code brings your coaching links and conversations to a new one. Nobody else can restore them for you.",
+  "coachingNothingSent": "Nothing sent yet",
+  "coachingLastSent": "Last sent {when}",
+  "coachingSharingChanged": "Sharing changed {day}",
+  "@coachingLastSent": {"placeholders": {"when": {"type": "String"}}},
+  "@coachingSharingChanged": {"placeholders": {"day": {"type": "String"}}}
 }

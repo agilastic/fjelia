@@ -10791,4 +10791,17 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Jos kadotat tämän puhelimen, koodi siirtää valmennusyhteytesi ja keskustelusi uuteen. Kukaan muu ei voi palauttaa niitä puolestasi.';
+
+  @override
+  String get coachingNothingSent => 'Mitään ei ole vielä lähetetty';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Viimeksi lähetetty $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Jakoa muutettu $day';
+  }
 }

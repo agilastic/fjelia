@@ -4611,5 +4611,8 @@
   "notificationChannelMessages": "Viestit",
   "relayNotificationPhoto": "Kuva",
   "coachingRecoveryNudgeTitle": "Säilytä palautuskoodi",
-  "coachingRecoveryNudge": "Jos kadotat tämän puhelimen, koodi siirtää valmennusyhteytesi ja keskustelusi uuteen. Kukaan muu ei voi palauttaa niitä puolestasi."
+  "coachingRecoveryNudge": "Jos kadotat tämän puhelimen, koodi siirtää valmennusyhteytesi ja keskustelusi uuteen. Kukaan muu ei voi palauttaa niitä puolestasi.",
+  "coachingNothingSent": "Mitään ei ole vielä lähetetty",
+  "coachingLastSent": "Viimeksi lähetetty {when}",
+  "coachingSharingChanged": "Jakoa muutettu {day}"
 }

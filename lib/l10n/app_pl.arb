@@ -5774,5 +5774,8 @@
   "notificationChannelMessages": "Wiadomości",
   "relayNotificationPhoto": "Zdjęcie",
   "coachingRecoveryNudgeTitle": "Zachowaj kod odzyskiwania",
-  "coachingRecoveryNudge": "Jeśli zgubisz ten telefon, kod przeniesie Twoje połączenia z trenerami i rozmowy na nowy. Nikt inny nie odtworzy ich za Ciebie."
+  "coachingRecoveryNudge": "Jeśli zgubisz ten telefon, kod przeniesie Twoje połączenia z trenerami i rozmowy na nowy. Nikt inny nie odtworzy ich za Ciebie.",
+  "coachingNothingSent": "Nic jeszcze nie wysłano",
+  "coachingLastSent": "Ostatnio wysłano {when}",
+  "coachingSharingChanged": "Udostępnianie zmieniono {day}"
 }

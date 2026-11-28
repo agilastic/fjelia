@@ -4644,5 +4644,8 @@
   "notificationChannelMessages": "Nachrichten",
   "relayNotificationPhoto": "Foto",
   "coachingRecoveryNudgeTitle": "Lege einen Wiederherstellungscode an",
-  "coachingRecoveryNudge": "Geht dieses Handy verloren, bringt der Code deine Coaching-Verbindungen und Unterhaltungen auf ein neues. Niemand sonst kann sie für dich wiederherstellen."
+  "coachingRecoveryNudge": "Geht dieses Handy verloren, bringt der Code deine Coaching-Verbindungen und Unterhaltungen auf ein neues. Niemand sonst kann sie für dich wiederherstellen.",
+  "coachingNothingSent": "Noch nichts gesendet",
+  "coachingLastSent": "Zuletzt gesendet {when}",
+  "coachingSharingChanged": "Freigabe geändert {day}"
 }

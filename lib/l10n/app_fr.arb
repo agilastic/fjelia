@@ -4611,5 +4611,8 @@
   "notificationChannelMessages": "Messages",
   "relayNotificationPhoto": "Photo",
   "coachingRecoveryNudgeTitle": "Garde un code de récupération",
-  "coachingRecoveryNudge": "Si tu perds ce téléphone, le code ramène tes liens de coaching et tes conversations sur un nouveau. Personne d’autre ne peut les restaurer pour toi."
+  "coachingRecoveryNudge": "Si tu perds ce téléphone, le code ramène tes liens de coaching et tes conversations sur un nouveau. Personne d’autre ne peut les restaurer pour toi.",
+  "coachingNothingSent": "Rien envoyé pour l’instant",
+  "coachingLastSent": "Dernier envoi {when}",
+  "coachingSharingChanged": "Partage modifié le {day}"
 }

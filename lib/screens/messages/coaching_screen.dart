@@ -151,6 +151,9 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     ref.listen(messagesProvider.select((s) => s.version), (_, _) => _load());
     final rows = _rows;
     final day = DateFormat.yMMMd(Localizations.localeOf(context).toString());
+    final stamp = DateFormat.yMMMd(
+      Localizations.localeOf(context).toString(),
+    ).add_Hm();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.coachingTitle)),
       body: rows == null
@@ -208,6 +211,23 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                         child: Text(
                           l10n.coachingShares(row.coach.name),
                           style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                      // What went to them and when the sharing changed: the
+                      // athlete's own record of it.
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+                        child: Text(
+                          [
+                            row.lastSent == null
+                                ? l10n.coachingNothingSent
+                                : l10n.coachingLastSent(
+                                    stamp.format(row.lastSent!),
+                                  ),
+                            if (row.sharingChanged case final at?)
+                              l10n.coachingSharingChanged(day.format(at)),
+                          ].join(' · '),
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
                       for (final c in _scopeOrder)

@@ -10801,4 +10801,17 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Ak stratíš tento telefón, kód prenesie tvoje trénerské prepojenia a konverzácie do nového. Nikto iný ti ich neobnoví.';
+
+  @override
+  String get coachingNothingSent => 'Zatiaľ nič neodoslané';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Naposledy odoslané $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Zdieľanie zmenené $day';
+  }
 }

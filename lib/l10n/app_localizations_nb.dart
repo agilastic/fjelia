@@ -10755,4 +10755,17 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Mister du denne telefonen, tar koden med treningskoblingene og samtalene dine til en ny. Ingen andre kan gjenopprette dem for deg.';
+
+  @override
+  String get coachingNothingSent => 'Ingenting sendt ennå';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Sist sendt $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Deling endret $day';
+  }
 }

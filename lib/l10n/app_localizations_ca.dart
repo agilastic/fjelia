@@ -10834,4 +10834,17 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Si perds aquest telèfon, el codi porta els teus vincles d’entrenament i converses a un de nou. Ningú més no els pot restaurar per tu.';
+
+  @override
+  String get coachingNothingSent => 'Encara no s’ha enviat res';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Últim enviament $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Compartició canviada el $day';
+  }
 }

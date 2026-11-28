@@ -10849,4 +10849,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Si tu perds ce téléphone, le code ramène tes liens de coaching et tes conversations sur un nouveau. Personne d’autre ne peut les restaurer pour toi.';
+
+  @override
+  String get coachingNothingSent => 'Rien envoyé pour l’instant';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Dernier envoi $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Partage modifié le $day';
+  }
 }

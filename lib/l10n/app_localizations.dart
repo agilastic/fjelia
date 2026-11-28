@@ -18542,6 +18542,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you lose this phone, the code brings your coaching links and conversations to a new one. Nobody else can restore them for you.'**
   String get coachingRecoveryNudge;
+
+  /// No description provided for @coachingNothingSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet'**
+  String get coachingNothingSent;
+
+  /// No description provided for @coachingLastSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent {when}'**
+  String coachingLastSent(String when);
+
+  /// No description provided for @coachingSharingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing changed {day}'**
+  String coachingSharingChanged(String day);
 }
 
 class _AppLocalizationsDelegate

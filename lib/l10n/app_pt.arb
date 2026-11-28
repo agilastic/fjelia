@@ -5774,5 +5774,8 @@
   "notificationChannelMessages": "Mensagens",
   "relayNotificationPhoto": "Fotografia",
   "coachingRecoveryNudgeTitle": "Guarda um código de recuperação",
-  "coachingRecoveryNudge": "Se perderes este telemóvel, o código leva as tuas ligações de treino e conversas para um novo. Mais ninguém as pode recuperar por ti."
+  "coachingRecoveryNudge": "Se perderes este telemóvel, o código leva as tuas ligações de treino e conversas para um novo. Mais ninguém as pode recuperar por ti.",
+  "coachingNothingSent": "Ainda nada enviado",
+  "coachingLastSent": "Último envio {when}",
+  "coachingSharingChanged": "Partilha alterada a {day}"
 }

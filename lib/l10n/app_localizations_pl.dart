@@ -10857,4 +10857,17 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get coachingRecoveryNudge =>
       'Jeśli zgubisz ten telefon, kod przeniesie Twoje połączenia z trenerami i rozmowy na nowy. Nikt inny nie odtworzy ich za Ciebie.';
+
+  @override
+  String get coachingNothingSent => 'Nic jeszcze nie wysłano';
+
+  @override
+  String coachingLastSent(String when) {
+    return 'Ostatnio wysłano $when';
+  }
+
+  @override
+  String coachingSharingChanged(String day) {
+    return 'Udostępnianie zmieniono $day';
+  }
 }

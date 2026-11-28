@@ -54,11 +54,21 @@ class InviteToAnswer {
 
 /// A coach of this athlete, with the link when one holds or held.
 class CoachRow {
-  const CoachRow(this.coach, this.link);
+  const CoachRow(this.coach, this.link, {this.lastSent});
   final MessagePerson coach;
 
   /// Null while the coach has not accepted yet.
   final CoachLink? link;
+
+  /// When this phone last sent the coach what it shares.
+  final DateTime? lastSent;
+
+  /// When the athlete last changed what the coach sees; null while the
+  /// agreement's sharing holds.
+  DateTime? get sharingChanged => switch (link?.sharing?['sharing']) {
+    final Map r => DateTime.tryParse('${r['at']}')?.toLocal(),
+    _ => null,
+  };
 }
 
 class MessagesNotifier extends Notifier<MessagesState>
@@ -235,10 +245,14 @@ class MessagesNotifier extends Notifier<MessagesState>
   Future<List<CoachRow>> coachRows() async {
     await _open();
     final links = await _book.links();
+    final db = ref.read(databaseProvider);
     return [
-      for (final c
-          in await ref.read(databaseProvider).people(role: PersonRole.coach))
-        CoachRow(c, links.where((l) => l.coach == c.person).firstOrNull),
+      for (final c in await db.people(role: PersonRole.coach))
+        CoachRow(
+          c,
+          links.where((l) => l.coach == c.person).firstOrNull,
+          lastSent: (await db.relayTimes(c.person)).sent,
+        ),
     ];
   }
 
