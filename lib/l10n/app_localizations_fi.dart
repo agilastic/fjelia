@@ -10784,4 +10784,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Kuva';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Säilytä palautuskoodi';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Jos kadotat tämän puhelimen, koodi siirtää valmennusyhteytesi ja keskustelusi uuteen. Kukaan muu ei voi palauttaa niitä puolestasi.';
 }

@@ -10742,4 +10742,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Foto';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Gem en gendannelseskode';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Mister du denne telefon, bringer koden dine træningsforbindelser og samtaler over på en ny. Ingen andre kan gendanne dem for dig.';
 }

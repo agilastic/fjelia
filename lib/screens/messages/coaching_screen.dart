@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
+import 'profile_identity.dart' show showNewRecoveryCode;
 
 /// The categories an athlete can share, in the order the switches show.
 const _scopeOrder = [
@@ -62,9 +63,19 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     }
   }
 
+  /// Whether a recovery code exists; until then a coached person is asked
+  /// to make one, or a lost phone takes the links with it.
+  var _hasCode = true;
+
   Future<void> _load() async {
     final rows = await _messages.coachRows();
-    if (mounted) setState(() => _rows = rows);
+    final hasCode = await _messages.hasRecoveryCode();
+    if (mounted) {
+      setState(() {
+        _rows = rows;
+        _hasCode = hasCode;
+      });
+    }
   }
 
   Future<void> _join() async {
@@ -152,6 +163,20 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 children: [
+                  if (!_hasCode && rows.any((r) => r.link?.active == true))
+                    Card(
+                      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                      child: ListTile(
+                        leading: const Icon(Icons.key_outlined),
+                        title: Text(l10n.coachingRecoveryNudgeTitle),
+                        subtitle: Text(l10n.coachingRecoveryNudge),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          await showNewRecoveryCode(context, ref);
+                          await _load();
+                        },
+                      ),
+                    ),
                   if (rows.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(24),

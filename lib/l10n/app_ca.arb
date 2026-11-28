@@ -4609,5 +4609,7 @@
   "coachPlanGotIt": "Entesos",
   "coachPlanReply": "Respon",
   "notificationChannelMessages": "Missatges",
-  "relayNotificationPhoto": "Foto"
+  "relayNotificationPhoto": "Foto",
+  "coachingRecoveryNudgeTitle": "Desa un codi de recuperació",
+  "coachingRecoveryNudge": "Si perds aquest telèfon, el codi porta els teus vincles d’entrenament i converses a un de nou. Ningú més no els pot restaurar per tu."
 }

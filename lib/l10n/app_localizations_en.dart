@@ -10754,4 +10754,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Photo';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Keep a recovery code';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'If you lose this phone, the code brings your coaching links and conversations to a new one. Nobody else can restore them for you.';
 }

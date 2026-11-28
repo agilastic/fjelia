@@ -10827,4 +10827,11 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Foto';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Desa un codi de recuperació';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Si perds aquest telèfon, el codi porta els teus vincles d’entrenament i converses a un de nou. Ningú més no els pot restaurar per tu.';
 }

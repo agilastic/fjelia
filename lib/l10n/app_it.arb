@@ -4609,5 +4609,7 @@
   "coachPlanGotIt": "Ok",
   "coachPlanReply": "Rispondi",
   "notificationChannelMessages": "Messaggi",
-  "relayNotificationPhoto": "Foto"
+  "relayNotificationPhoto": "Foto",
+  "coachingRecoveryNudgeTitle": "Conserva un codice di recupero",
+  "coachingRecoveryNudge": "Se perdi questo telefono, il codice porta i tuoi legami di coaching e le conversazioni su uno nuovo. Nessun altro può ripristinarli per te."
 }

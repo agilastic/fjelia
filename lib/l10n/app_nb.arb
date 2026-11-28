@@ -4609,5 +4609,7 @@
   "coachPlanGotIt": "Skjønner",
   "coachPlanReply": "Svar",
   "notificationChannelMessages": "Meldinger",
-  "relayNotificationPhoto": "Bilde"
+  "relayNotificationPhoto": "Bilde",
+  "coachingRecoveryNudgeTitle": "Ta vare på en gjenopprettingskode",
+  "coachingRecoveryNudge": "Mister du denne telefonen, tar koden med treningskoblingene og samtalene dine til en ny. Ingen andre kan gjenopprette dem for deg."
 }

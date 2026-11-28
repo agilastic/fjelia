@@ -10830,4 +10830,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Fotografia';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Guarda um código de recuperação';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Se perderes este telemóvel, o código leva as tuas ligações de treino e conversas para um novo. Mais ninguém as pode recuperar por ti.';
 }

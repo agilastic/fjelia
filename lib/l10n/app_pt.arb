@@ -5772,5 +5772,7 @@
   "coachPlanGotIt": "Percebi",
   "coachPlanReply": "Responder",
   "notificationChannelMessages": "Mensagens",
-  "relayNotificationPhoto": "Fotografia"
+  "relayNotificationPhoto": "Fotografia",
+  "coachingRecoveryNudgeTitle": "Guarda um código de recuperação",
+  "coachingRecoveryNudge": "Se perderes este telemóvel, o código leva as tuas ligações de treino e conversas para um novo. Mais ninguém as pode recuperar por ti."
 }

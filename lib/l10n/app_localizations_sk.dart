@@ -10794,4 +10794,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Fotka';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Uchovaj si kód na obnovenie';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Ak stratíš tento telefón, kód prenesie tvoje trénerské prepojenia a konverzácie do nového. Nikto iný ti ich neobnoví.';
 }

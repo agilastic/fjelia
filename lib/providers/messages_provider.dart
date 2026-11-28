@@ -318,9 +318,23 @@ class MessagesNotifier extends Notifier<MessagesState>
 
   /// A new recovery code, to show once; the previous one stops working.
   /// Null when Fjelia's server cannot be reached.
+  static const _recoveryKey = 'fjelia.identity.recovery_made';
+
+  /// Whether this person made a recovery code on this phone.
+  Future<bool> hasRecoveryCode() async =>
+      await secureSecrets.read(_recoveryKey) != null;
+
   Future<String?> newRecoveryCode() async {
     try {
-      return await makeRecoveryCode(await _open(), _relay, secureSecrets);
+      final code = await makeRecoveryCode(await _open(), _relay, secureSecrets);
+      await secureSecrets.write(_recoveryKey, '1');
+      state = MessagesState(
+        unread: state.unread,
+        hasCoach: state.hasCoach,
+        relayProblem: state.relayProblem,
+        version: state.version + 1,
+      );
+      return code;
     } on Object catch (e) {
       log('[Messages] recovery code: $e');
       return null;

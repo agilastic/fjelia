@@ -4609,5 +4609,7 @@
   "coachPlanGotIt": "Rozumiem",
   "coachPlanReply": "Odpovedať",
   "notificationChannelMessages": "Správy",
-  "relayNotificationPhoto": "Fotka"
+  "relayNotificationPhoto": "Fotka",
+  "coachingRecoveryNudgeTitle": "Uchovaj si kód na obnovenie",
+  "coachingRecoveryNudge": "Ak stratíš tento telefón, kód prenesie tvoje trénerské prepojenia a konverzácie do nového. Nikto iný ti ich neobnoví."
 }

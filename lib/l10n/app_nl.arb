@@ -5772,5 +5772,7 @@
   "coachPlanGotIt": "Begrepen",
   "coachPlanReply": "Antwoorden",
   "notificationChannelMessages": "Berichten",
-  "relayNotificationPhoto": "Foto"
+  "relayNotificationPhoto": "Foto",
+  "coachingRecoveryNudgeTitle": "Bewaar een herstelcode",
+  "coachingRecoveryNudge": "Raak je deze telefoon kwijt, dan brengt de code je coachingverbindingen en gesprekken naar een nieuwe. Niemand anders kan ze voor je herstellen."
 }

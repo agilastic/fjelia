@@ -10748,4 +10748,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Bilde';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Ta vare på en gjenopprettingskode';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Mister du denne telefonen, tar koden med treningskoblingene og samtalene dine til en ny. Ingen andre kan gjenopprette dem for deg.';
 }

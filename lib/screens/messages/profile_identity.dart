@@ -13,6 +13,53 @@ import '../../widgets/app_widgets.dart';
 import '../../widgets/person_avatar.dart';
 import 'coaching_screen.dart';
 
+/// Makes a recovery code and shows it once, to write down.
+Future<void> showNewRecoveryCode(BuildContext context, WidgetRef ref) async {
+  final l10n = context.l10n;
+  final code = await ref.read(messagesProvider.notifier).newRecoveryCode();
+  if (!context.mounted) return;
+  if (code == null) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.messagesRecoveryUnreachable)));
+    return;
+  }
+  await showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.messagesRecovery),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SelectableText(
+            code,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Menlo',
+              fontSize: 18,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(l10n.messagesRecoveryShown),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Clipboard.setData(ClipboardData(text: code)),
+          child: Text(l10n.messagesCopy),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.messagesDone),
+        ),
+      ],
+    ),
+  );
+}
+
+
 /// Settings › Profile: what coaches and athletes see of this person (name,
 /// photo), their coaches, and the recovery code. Name and photo go out only
 /// when they changed, never while typing.
@@ -99,50 +146,7 @@ class _ProfileIdentityCardState extends ConsumerState<ProfileIdentityCard> {
     await _load();
   }
 
-  Future<void> _newCode() async {
-    final l10n = context.l10n;
-    final code = await _messages.newRecoveryCode();
-    if (!mounted) return;
-    if (code == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.messagesRecoveryUnreachable)));
-      return;
-    }
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.messagesRecovery),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SelectableText(
-              code,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontFamily: 'Menlo',
-                fontSize: 18,
-                letterSpacing: 1,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(l10n.messagesRecoveryShown),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Clipboard.setData(ClipboardData(text: code)),
-            child: Text(l10n.messagesCopy),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.messagesDone),
-          ),
-        ],
-      ),
-    );
-  }
+  Future<void> _newCode() => showNewRecoveryCode(context, ref);
 
   Future<void> _restore() async {
     final l10n = context.l10n;

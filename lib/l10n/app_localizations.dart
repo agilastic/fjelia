@@ -18530,6 +18530,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo'**
   String get relayNotificationPhoto;
+
+  /// No description provided for @coachingRecoveryNudgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a recovery code'**
+  String get coachingRecoveryNudgeTitle;
+
+  /// No description provided for @coachingRecoveryNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lose this phone, the code brings your coaching links and conversations to a new one. Nobody else can restore them for you.'**
+  String get coachingRecoveryNudge;
 }
 
 class _AppLocalizationsDelegate

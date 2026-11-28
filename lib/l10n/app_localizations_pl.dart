@@ -10850,4 +10850,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get relayNotificationPhoto => 'Zdjęcie';
+
+  @override
+  String get coachingRecoveryNudgeTitle => 'Zachowaj kod odzyskiwania';
+
+  @override
+  String get coachingRecoveryNudge =>
+      'Jeśli zgubisz ten telefon, kod przeniesie Twoje połączenia z trenerami i rozmowy na nowy. Nikt inny nie odtworzy ich za Ciebie.';
 }
