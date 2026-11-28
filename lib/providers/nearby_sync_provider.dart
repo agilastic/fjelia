@@ -90,6 +90,17 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
           ? access.pass
           : null;
     },
+    // The Pro AI key only for this person's own computer, never a coach's.
+    proKey: (peer) async {
+      final access = ref.read(fjeliaProProvider).access;
+      final me = ref.read(messagesProvider.notifier).personId;
+      return access != null &&
+              access.activeAt(DateTime.now()) &&
+              me != null &&
+              peer.person == me
+          ? access.key
+          : null;
+    },
     // Meets the computer's person: a coach, or this athlete's own computer.
     person: await ref.read(messagesProvider.notifier).side(),
   );
