@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.3.3+66
+version: 1.4.0+210
 
 environment:
   sdk: ^3.13.0
@@ -78,27 +78,27 @@ dependencies:
   fjelia_core:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 3895e179e5996cd0690f4c50cc318d1d2a9424df # v0.16.0
+      ref: af92a2a87156665cdecac95118db62f4bcd4e7fb # v0.17.0
       path: packages/fjelia_core
   fjelia_data:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 3895e179e5996cd0690f4c50cc318d1d2a9424df # v0.16.0
+      ref: af92a2a87156665cdecac95118db62f4bcd4e7fb # v0.17.0
       path: packages/fjelia_data
   fjelia_sync:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 3895e179e5996cd0690f4c50cc318d1d2a9424df # v0.16.0
+      ref: af92a2a87156665cdecac95118db62f4bcd4e7fb # v0.17.0
       path: packages/fjelia_sync
   fjelia_views:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 3895e179e5996cd0690f4c50cc318d1d2a9424df # v0.16.0
+      ref: af92a2a87156665cdecac95118db62f4bcd4e7fb # v0.17.0
       path: packages/fjelia_views
   fjelia_service_api:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 3895e179e5996cd0690f4c50cc318d1d2a9424df # v0.16.0
+      ref: af92a2a87156665cdecac95118db62f4bcd4e7fb # v0.17.0
       path: packages/fjelia_service_api
   # Stub without Aktiia / Hilo. Private builds override this with the real
   # package, see pubspec_overrides.yaml (git-ignored) and the README.
