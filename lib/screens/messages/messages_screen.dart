@@ -17,7 +17,10 @@ import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
 class MessagesScreen extends ConsumerStatefulWidget {
-  const MessagesScreen({super.key});
+  const MessagesScreen({super.key, this.embedded = false});
+
+  /// Inside the Coach tab, under its own switch: no title bar of its own.
+  final bool embedded;
 
   @override
   ConsumerState<MessagesScreen> createState() => _MessagesScreenState();
@@ -210,7 +213,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     };
     final day = DateFormat.MMMd();
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.messagesTitle)),
+      appBar: widget.embedded
+          ? null
+          : AppBar(title: Text(l10n.messagesTitle)),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(),
         child: ListView(

@@ -58,6 +58,10 @@ class _HomeState extends ConsumerState<HomeScreen> {
   /// Counts new chats, so each one starts with an empty conversation.
   int coachChat = 0;
 
+  /// The Coach tab's choice between the AI coach and messages with people;
+  /// null until chosen: then messages when there is someone to write to.
+  bool? coachMessages;
+
   @override
   void initState() {
     super.initState();
@@ -71,6 +75,13 @@ class _HomeState extends ConsumerState<HomeScreen> {
     }, fireImmediately: true);
   }
 
+  /// Someone to write to, or something unread: the Coach tab opens on
+  /// messages until the athlete chooses.
+  bool get _toPeopleFirst {
+    final m = ref.read(messagesProvider);
+    return m.unread > 0 || m.hasCoach;
+  }
+
   @override
   Widget build(BuildContext context) {
     // "Ask the coach about this session" from anywhere in the app: show the
@@ -80,6 +91,7 @@ class _HomeState extends ConsumerState<HomeScreen> {
       setState(() {
         coachRequest = next;
         tab = 3;
+        coachMessages = false;
       });
       ref.read(coachRequestProvider.notifier).state = null;
     });
@@ -90,6 +102,7 @@ class _HomeState extends ConsumerState<HomeScreen> {
             developerMenuEnabled &&
             (ref.watch(userProfileProvider).valueOrNull?.debugMode ?? false);
     final current = tab == 4 && !debug ? 0 : tab;
+    final unread = ref.watch(messagesProvider).unread;
     // The coach keeps its input at the bottom and its chat on its own: it
     // does not run under the bars.
     final glass = current != 3 && current != 4;
@@ -193,29 +206,6 @@ class _HomeState extends ConsumerState<HomeScreen> {
                         // What you can do: report, add, sync.
                         _GlassPill(
                           children: [
-                            // Messages, once there is a coach to write to.
-                            if (ref.watch(messagesProvider).hasCoach)
-                              IconButton(
-                                tooltip: context.l10n.messagesTitle,
-                                visualDensity: VisualDensity.compact,
-                                icon: Badge(
-                                  isLabelVisible:
-                                      ref.watch(messagesProvider).unread > 0,
-                                  label: Text(
-                                    '${ref.watch(messagesProvider).unread}',
-                                  ),
-                                  child: Icon(
-                                    Icons.chat_bubble_outline,
-                                    size: 20,
-                                    color: muted,
-                                  ),
-                                ),
-                                onPressed: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => const MessagesScreen(),
-                                  ),
-                                ),
-                              ),
                             IconButton(
                               tooltip: context.l10n.sendFeedbackOrReportA,
                               visualDensity: VisualDensity.compact,
@@ -308,17 +298,21 @@ class _HomeState extends ConsumerState<HomeScreen> {
                     ),
                     1 => const PlanScreen(),
                     2 => const StrainScreen(embedded: true),
-                    3 => AiCoachScreen(
-                      key: ValueKey('${coachRequest?.id ?? 0}-$coachChat'),
-                      initialPrompt: coachRequest?.prompt,
-                      activity: coachRequest?.activity,
-                      contextCard: coachRequest?.card,
-                      autoSend: coachRequest?.autoSend ?? false,
-                      onAutoSent: () => coachRequest?.autoSend = false,
-                      onNewChat: () => setState(() {
-                        coachRequest = null;
-                        coachChat++;
-                      }),
+                    3 => _CoachTab(
+                      messages: coachMessages ?? _toPeopleFirst,
+                      onChoose: (m) => setState(() => coachMessages = m),
+                      ai: AiCoachScreen(
+                        key: ValueKey('${coachRequest?.id ?? 0}-$coachChat'),
+                        initialPrompt: coachRequest?.prompt,
+                        activity: coachRequest?.activity,
+                        contextCard: coachRequest?.card,
+                        autoSend: coachRequest?.autoSend ?? false,
+                        onAutoSent: () => coachRequest?.autoSend = false,
+                        onNewChat: () => setState(() {
+                          coachRequest = null;
+                          coachChat++;
+                        }),
+                      ),
                     ),
                     _ => const DebugScreen(),
                   },
@@ -442,10 +436,15 @@ class _HomeState extends ConsumerState<HomeScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   if (e.$2.$1 != 'DEBUG') ...[
-                                    Icon(
-                                      e.$2.$2,
-                                      color: current == e.$1 ? mint : muted,
-                                      size: 20,
+                                    Badge(
+                                      // Unread messages wait in the Coach tab.
+                                      isLabelVisible: e.$1 == 3 && unread > 0,
+                                      label: Text('$unread'),
+                                      child: Icon(
+                                        e.$2.$2,
+                                        color: current == e.$1 ? mint : muted,
+                                        size: 20,
+                                      ),
                                     ),
                                     const SizedBox(height: 3),
                                   ] else
@@ -644,6 +643,60 @@ class _HealthPage extends ConsumerWidget {
                   ),
             style: TextStyle(fontSize: 10, color: muted),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The Coach tab: the AI coach, and messages with the people coaching or
+/// coached by this athlete, both always one tap apart.
+class _CoachTab extends ConsumerWidget {
+  const _CoachTab({
+    required this.messages,
+    required this.onChoose,
+    required this.ai,
+  });
+
+  final bool messages;
+  final ValueChanged<bool> onChoose;
+  final Widget ai;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final unread = ref.watch(messagesProvider).unread;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: false,
+                  icon: const Icon(Icons.smart_toy_outlined),
+                  label: Text(l10n.aiCoach),
+                ),
+                ButtonSegment(
+                  value: true,
+                  icon: Badge(
+                    isLabelVisible: unread > 0,
+                    label: Text('$unread'),
+                    child: const Icon(Icons.chat_bubble_outline),
+                  ),
+                  label: Text(l10n.messagesTitle),
+                ),
+              ],
+              selected: {messages},
+              onSelectionChanged: (s) => onChoose(s.first),
+            ),
+          ),
+        ),
+        Expanded(
+          child: messages ? const MessagesScreen(embedded: true) : ai,
         ),
       ],
     );
