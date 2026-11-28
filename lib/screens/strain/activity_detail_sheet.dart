@@ -12,7 +12,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart' as geo;
+import 'package:fjelia_views/fjelia_views.dart'
+    show ThreadAbout, maxTitleLength;
 import 'package:intl/intl.dart';
+
+import '../planner/session_comments.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -531,6 +535,17 @@ class ActivityDetailSheet extends ConsumerWidget {
                 ),
               ),
             ],
+          ),
+          // Talking it over with the coach, when there is one.
+          SessionComments(
+            about: ThreadAbout(
+              kind: 'activity',
+              id: activity.activityId,
+              title: a.name.length > maxTitleLength
+                  ? a.name.substring(0, maxTitleLength)
+                  : a.name,
+              day: DateFormat('yyyy-MM-dd').format(activity.startDate),
+            ),
           ),
         ],
       ),
