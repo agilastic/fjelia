@@ -100,10 +100,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get reportBug => 'Rapportér en fejl';
 
   @override
-  String get aiCoach => 'AI-træner';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Aktivér AI-træneren';
+  String get enableAiCoach => 'Aktivér FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'AI på enheden eller cloududbyder';
@@ -393,7 +393,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Bruges af AI-træneren og træningsplanen. Sportsgrene i planen er markeret med ✦.';
+      'Bruges af FjeliaAI og træningsplanen. Sportsgrene i planen er markeret med ✦.';
 
   @override
   String get calendarWeekStart => 'Ugestart i kalenderen';
@@ -537,7 +537,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Mål deles med AI-træneren. Prioritet A, B og C afgør, hvordan planen vægter dine løb mod hinanden.';
+      'Mål deles med FjeliaAI. Prioritet A, B og C afgør, hvordan planen vægter dine løb mod hinanden.';
 
   @override
   String get deletingWorkouts => 'Sletter træninger';
@@ -4071,7 +4071,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get yourNote => 'Din note';
 
   @override
-  String get askAiCoach => 'Spørg AI-træneren';
+  String get askAiCoach => 'Spørg FjeliaAI';
 
   @override
   String get aiSettings => 'AI-indstillinger';
@@ -7877,14 +7877,14 @@ class AppLocalizationsDa extends AppLocalizations {
       'Optagelsen fortsætter med slukket skærm';
 
   @override
-  String get ecgAskCoach => 'Tal med AI-træneren om det';
+  String get ecgAskCoach => 'Tal med FjeliaAI om det';
 
   @override
   String get ecgCoachWarningTitle => 'Ikke medicinsk rådgivning';
 
   @override
   String get ecgCoachWarningBody =>
-      'AI-træneren er ikke læge og kan ikke stille en diagnose. Et EKG fra brystbælte har kun én afledning: det kan ikke udelukke et hjerteanfald eller anden hjertesygdom, og analysen kan være forkert.\n\nBrystsmerter eller trykken i brystet, åndenød, smerter i arm, kæbe eller ryg, koldsved eller besvimelse: ring 112 nu. Vent ikke på svar fra AI\'en.\n\nDe analyserede værdier og 10 sekunder af råsignalet sendes til den AI-model, der er valgt i AI-indstillinger.';
+      'FjeliaAI er ikke læge og kan ikke stille en diagnose. Et EKG fra brystbælte har kun én afledning: det kan ikke udelukke et hjerteanfald eller anden hjertesygdom, og analysen kan være forkert.\n\nBrystsmerter eller trykken i brystet, åndenød, smerter i arm, kæbe eller ryg, koldsved eller besvimelse: ring 112 nu. Vent ikke på svar fra AI\'en.\n\nDe analyserede værdier og 10 sekunder af råsignalet sendes til den AI-model, der er valgt i AI-indstillinger.';
 
   @override
   String get ecgCoachUnderstood => 'Jeg forstår';
@@ -8510,7 +8510,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'AI-coach med Pro-modellen: hurtigere, grundigere, egen kvote';
+      'FjeliaAI med Pro-modellen: hurtigere, grundigere, egen kvote';
 
   @override
   String get proBenefitMemory => 'Memory-kort: det din coach altid skal vide';
@@ -10654,7 +10654,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get coachingScopeNutrition => 'Ernæring';
 
   @override
-  String get coachingScopeAiCoach => 'AI-coachnoter';
+  String get coachingScopeAiCoach => 'FjeliaAI-noter';
 
   @override
   String get coachingScopeMedia => 'Fotos og filer';
@@ -10664,4 +10664,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Fjern foto';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelias server kan ikke sende beskeder videre lige nu. De venter på denne telefon og sendes af sig selv, så snart det går.';
+
+  @override
+  String get sessionComments => 'Kommentarer med din coach';
+
+  @override
+  String get sessionCommentHint => 'Skriv til din coach om denne træning';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan.';
+  }
 }

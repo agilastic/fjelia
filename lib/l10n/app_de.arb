@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Zeigt den DEBUG-Tab",
   "support": "Support",
   "reportBug": "Fehler melden",
-  "aiCoach": "KI-Coach",
-  "enableAiCoach": "KI-Coach aktivieren",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "FjeliaAI aktivieren",
   "onDeviceAiOrCloud": "KI auf dem Gerät oder Cloud-Anbieter",
   "provider": "Anbieter",
   "model": "Modell",
@@ -160,7 +160,7 @@
   "casualNone": "Keins",
   "casualGoalAfterRace": "Gilt, sobald kein Wettkampfziel mehr eingetragen ist.",
   "yourActivities": "Deine Aktivitäten",
-  "usedByAiCoachAnd": "Wird vom KI-Coach und vom Trainingsplan genutzt. Sportarten im Plan sind mit ✦ markiert.",
+  "usedByAiCoachAnd": "Wird von FjeliaAI und vom Trainingsplan genutzt. Sportarten im Plan sind mit ✦ markiert.",
   "calendarWeekStart": "Wochenbeginn im Kalender",
   "trainingSecGoals": "Ziele & Sportarten",
   "trainingSecGoalsHint": "Wettkampfziele und deine Sportarten",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Ziele werden mit dem KI-Coach geteilt. Die Priorität A, B oder C bestimmt, wie der Plan deine Wettkämpfe gegeneinander gewichtet.",
+  "goalsAreSharedWithAi": "Ziele werden mit FjeliaAI geteilt. Die Priorität A, B oder C bestimmt, wie der Plan deine Wettkämpfe gegeneinander gewichtet.",
   "deletingWorkouts": "Trainings werden gelöscht",
   "cityOrTown": "Stadt oder Ort",
   "eGHannoverOrPalma": "z. B. Hannover oder Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Deine Notiz",
-  "askAiCoach": "KI-Coach fragen",
+  "askAiCoach": "FjeliaAI fragen",
   "aiSettings": "KI-Einstellungen",
   "askYourCoach": "Frag deinen Coach …",
   "sendMessage": "Nachricht senden",
@@ -3795,9 +3795,9 @@
       }
     }
   },
-  "ecgAskCoach": "Mit KI-Coach besprechen",
+  "ecgAskCoach": "Mit FjeliaAI besprechen",
   "ecgCoachWarningTitle": "Keine medizinische Beratung",
-  "ecgCoachWarningBody": "Der KI-Coach ist kein Arzt und kann keine Diagnose stellen. Ein Brustgurt-EKG hat nur eine Ableitung: Es kann einen Herzinfarkt oder andere Herzerkrankungen nicht ausschließen, und die Auswertung kann falsch sein.\n\nBrustschmerz oder Druck auf der Brust, Atemnot, Schmerzen in Arm, Kiefer oder Rücken, kalter Schweiß oder Ohnmacht: Ruf jetzt die 112 an. Warte nicht auf eine Antwort der KI.\n\nDie ausgewerteten Werte und 10 Sekunden Rohsignal gehen an das KI-Modell, das in den KI-Einstellungen gewählt ist.",
+  "ecgCoachWarningBody": "FjeliaAI ist kein Arzt und kann keine Diagnose stellen. Ein Brustgurt-EKG hat nur eine Ableitung: Es kann einen Herzinfarkt oder andere Herzerkrankungen nicht ausschließen, und die Auswertung kann falsch sein.\n\nBrustschmerz oder Druck auf der Brust, Atemnot, Schmerzen in Arm, Kiefer oder Rücken, kalter Schweiß oder Ohnmacht: Ruf jetzt die 112 an. Warte nicht auf eine Antwort der KI.\n\nDie ausgewerteten Werte und 10 Sekunden Rohsignal gehen an das KI-Modell, das in den KI-Einstellungen gewählt ist.",
   "ecgCoachUnderstood": "Verstanden",
   "ecgCoachBanner": "Keine medizinische Beratung. Die KI ist kein Arzt und kann einen Herzinfarkt nicht ausschließen. Notfall: 112 anrufen.",
   "ecgCoachCardTitle": "EKG-Vorabanalyse",
@@ -3984,7 +3984,7 @@
   "weatherDayPeak": "Spitze des Tages",
   "weatherDayTotal": "Summe des Tages",
   "proTagline": "Dein Coach. Auf Pro-Level.",
-  "proBenefitCoach": "KI-Coach mit dem Pro-Modell: schneller, gründlicher, eigenes Kontingent",
+  "proBenefitCoach": "FjeliaAI mit dem Pro-Modell: schneller, gründlicher, eigenes Kontingent",
   "proBenefitMemory": "Memory Cards: was dein Coach immer wissen soll",
   "proBenefitEcg": "Ausführliche EKG-Auswertung",
   "proBenefitCopy": "Antworten mit einem Tipp kopieren",
@@ -4619,8 +4619,12 @@
   "coachingScopeHealth": "Gesundheit",
   "coachingScopeEcg": "EKG",
   "coachingScopeNutrition": "Ernährung",
-  "coachingScopeAiCoach": "KI-Coach-Notizen",
+  "coachingScopeAiCoach": "FjeliaAI-Notizen",
   "coachingScopeMedia": "Fotos und Dateien",
   "messagesChoosePhoto": "Foto wählen",
-  "messagesRemovePhoto": "Foto entfernen"
+  "messagesRemovePhoto": "Foto entfernen",
+  "messagesRelayProblem": "Fjelias Server kann gerade keine Nachrichten weitergeben. Sie warten auf diesem Telefon und gehen von selbst raus, sobald es wieder geht.",
+  "sessionComments": "Kommentare mit deinem Coach",
+  "sessionCommentHint": "Schreib deinem Coach zu dieser Einheit",
+  "coachingConsentAssistant": "{name} ist Assistenz-Coach: sieht, was du teilst, und kann kommentieren, ändert aber deinen Plan nicht."
 }

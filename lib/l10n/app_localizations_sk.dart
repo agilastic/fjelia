@@ -100,10 +100,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get reportBug => 'Nahlásiť chybu';
 
   @override
-  String get aiCoach => 'AI tréner';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Zapnúť AI trénera';
+  String get enableAiCoach => 'Zapnúť FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'AI v zariadení alebo cloudový poskytovateľ';
@@ -397,7 +397,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Používa ho AI tréner a tréningový plán. Športy v pláne sú označené ✦.';
+      'Používa ho FjeliaAI a tréningový plán. Športy v pláne sú označené ✦.';
 
   @override
   String get calendarWeekStart => 'Začiatok týždňa v kalendári';
@@ -547,7 +547,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Ciele sa zdieľajú s AI trénerom. Priorita A, B alebo C určuje, ako plán váži vaše preteky voči sebe.';
+      'Ciele sa zdieľajú s FjeliaAI. Priorita A, B alebo C určuje, ako plán váži vaše preteky voči sebe.';
 
   @override
   String get deletingWorkouts => 'Odstraňovanie tréningov';
@@ -4090,7 +4090,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get yourNote => 'Vaša poznámka';
 
   @override
-  String get askAiCoach => 'Opýtať sa AI trénera';
+  String get askAiCoach => 'Opýtať sa FjeliaAI';
 
   @override
   String get aiSettings => 'Nastavenia AI';
@@ -7908,14 +7908,14 @@ class AppLocalizationsSk extends AppLocalizations {
       'Záznam pokračuje pri vypnutej obrazovke';
 
   @override
-  String get ecgAskCoach => 'Prebrať s AI trénerom';
+  String get ecgAskCoach => 'Prebrať s FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'Nie je to lekárska rada';
 
   @override
   String get ecgCoachWarningBody =>
-      'AI tréner nie je lekár a nemôže stanoviť diagnózu. EKG z hrudného pásu má iba jeden zvod: nedokáže vylúčiť infarkt ani iné ochorenie srdca a analýza môže byť nesprávna.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ruke, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112. Nečakaj na odpoveď AI.\n\nAnalyzované hodnoty a 10 sekúnd surového signálu idú do AI modelu zvoleného v nastaveniach AI.';
+      'FjeliaAI nie je lekár a nemôže stanoviť diagnózu. EKG z hrudného pásu má iba jeden zvod: nedokáže vylúčiť infarkt ani iné ochorenie srdca a analýza môže byť nesprávna.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ruke, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112. Nečakaj na odpoveď AI.\n\nAnalyzované hodnoty a 10 sekúnd surového signálu idú do AI modelu zvoleného v nastaveniach AI.';
 
   @override
   String get ecgCoachUnderstood => 'Rozumiem';
@@ -8551,7 +8551,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'AI tréner s modelom Pro: rýchlejší, dôkladnejší, vlastná kvóta';
+      'FjeliaAI s modelom Pro: rýchlejší, dôkladnejší, vlastná kvóta';
 
   @override
   String get proBenefitMemory =>
@@ -10706,7 +10706,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get coachingScopeNutrition => 'Výživa';
 
   @override
-  String get coachingScopeAiCoach => 'Poznámky AI trénera';
+  String get coachingScopeAiCoach => 'Poznámky FjeliaAI';
 
   @override
   String get coachingScopeMedia => 'Fotky a súbory';
@@ -10716,4 +10716,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Odstrániť fotku';
+
+  @override
+  String get messagesRelayProblem =>
+      'Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.';
+
+  @override
+  String get sessionComments => 'Komentáre s trénerom';
+
+  @override
+  String get sessionCommentHint => 'Napíš trénerovi o tomto tréningu';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení.';
+  }
 }

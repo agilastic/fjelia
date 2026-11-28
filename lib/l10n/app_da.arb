@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Viser fanen DEBUG",
   "support": "Support",
   "reportBug": "Rapportér en fejl",
-  "aiCoach": "AI-træner",
-  "enableAiCoach": "Aktivér AI-træneren",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Aktivér FjeliaAI",
   "onDeviceAiOrCloud": "AI på enheden eller cloududbyder",
   "provider": "Udbyder",
   "model": "Model",
@@ -160,7 +160,7 @@
   "casualNone": "Intet",
   "casualGoalAfterRace": "Gælder, når der ikke er et løbsmål.",
   "yourActivities": "Dine aktiviteter",
-  "usedByAiCoachAnd": "Bruges af AI-træneren og træningsplanen. Sportsgrene i planen er markeret med ✦.",
+  "usedByAiCoachAnd": "Bruges af FjeliaAI og træningsplanen. Sportsgrene i planen er markeret med ✦.",
   "calendarWeekStart": "Ugestart i kalenderen",
   "trainingSecGoals": "Mål og sportsgrene",
   "trainingSecGoalsHint": "Løbsmål og dine sportsgrene",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Mål deles med AI-træneren. Prioritet A, B og C afgør, hvordan planen vægter dine løb mod hinanden.",
+  "goalsAreSharedWithAi": "Mål deles med FjeliaAI. Prioritet A, B og C afgør, hvordan planen vægter dine løb mod hinanden.",
   "deletingWorkouts": "Sletter træninger",
   "cityOrTown": "By eller stad",
   "eGHannoverOrPalma": "fx Hannover eller Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Din note",
-  "askAiCoach": "Spørg AI-træneren",
+  "askAiCoach": "Spørg FjeliaAI",
   "aiSettings": "AI-indstillinger",
   "askYourCoach": "Spørg din træner …",
   "sendMessage": "Send besked",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Tal med AI-træneren om det",
+  "ecgAskCoach": "Tal med FjeliaAI om det",
   "ecgCoachWarningTitle": "Ikke medicinsk rådgivning",
-  "ecgCoachWarningBody": "AI-træneren er ikke læge og kan ikke stille en diagnose. Et EKG fra brystbælte har kun én afledning: det kan ikke udelukke et hjerteanfald eller anden hjertesygdom, og analysen kan være forkert.\n\nBrystsmerter eller trykken i brystet, åndenød, smerter i arm, kæbe eller ryg, koldsved eller besvimelse: ring 112 nu. Vent ikke på svar fra AI'en.\n\nDe analyserede værdier og 10 sekunder af råsignalet sendes til den AI-model, der er valgt i AI-indstillinger.",
+  "ecgCoachWarningBody": "FjeliaAI er ikke læge og kan ikke stille en diagnose. Et EKG fra brystbælte har kun én afledning: det kan ikke udelukke et hjerteanfald eller anden hjertesygdom, og analysen kan være forkert.\n\nBrystsmerter eller trykken i brystet, åndenød, smerter i arm, kæbe eller ryg, koldsved eller besvimelse: ring 112 nu. Vent ikke på svar fra AI'en.\n\nDe analyserede værdier og 10 sekunder af råsignalet sendes til den AI-model, der er valgt i AI-indstillinger.",
   "ecgCoachUnderstood": "Jeg forstår",
   "ecgCoachBanner": "Ikke medicinsk rådgivning. AI'en er ikke læge og kan ikke udelukke et hjerteanfald. Nødsituation: ring 112.",
   "ecgCoachCardTitle": "EKG-forhåndsanalyse",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Dagens top",
   "weatherDayTotal": "Samlet for dagen",
   "proTagline": "Din coach. På pro-niveau.",
-  "proBenefitCoach": "AI-coach med Pro-modellen: hurtigere, grundigere, egen kvote",
+  "proBenefitCoach": "FjeliaAI med Pro-modellen: hurtigere, grundigere, egen kvote",
   "proBenefitMemory": "Memory-kort: det din coach altid skal vide",
   "proBenefitEcg": "Detaljeret EKG-analyse",
   "proBenefitCopy": "Kopiér svar med ét tryk",
@@ -4586,8 +4586,12 @@
   "coachingScopeHealth": "Sundhed",
   "coachingScopeEcg": "EKG",
   "coachingScopeNutrition": "Ernæring",
-  "coachingScopeAiCoach": "AI-coachnoter",
+  "coachingScopeAiCoach": "FjeliaAI-noter",
   "coachingScopeMedia": "Fotos og filer",
   "messagesChoosePhoto": "Vælg foto",
-  "messagesRemovePhoto": "Fjern foto"
+  "messagesRemovePhoto": "Fjern foto",
+  "messagesRelayProblem": "Fjelias server kan ikke sende beskeder videre lige nu. De venter på denne telefon og sendes af sig selv, så snart det går.",
+  "sessionComments": "Kommentarer med din coach",
+  "sessionCommentHint": "Skriv til din coach om denne træning",
+  "coachingConsentAssistant": "{name} er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan."
 }

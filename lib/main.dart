@@ -15,6 +15,7 @@ import 'config/fjelia_pro.dart' show proAiModel;
 import 'config/secrets.dart';
 import 'providers/activity_file_import_provider.dart';
 import 'providers/coach_link_inbox.dart';
+import 'providers/messages_provider.dart' show messagesProvider;
 import 'providers/ai_coach_provider.dart' show aiCoachSettingsProvider;
 import 'services/ai_coach_settings.dart' show AiProvider;
 import 'providers/auth_provider.dart';
@@ -536,6 +537,10 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
   /// by the startup sync; taking it only clears the flag.
   void _listenForPolarPush() {
     polarPushChannel.setMethodCallHandler((call) async {
+      // The relay's silent push: a message, a link or training data waits.
+      if (call.method == 'wake') {
+        return ref.read(messagesProvider.notifier).relay().then((_) => true);
+      }
       if (call.method != 'received' && call.method != 'opened') return null;
       if (call.method == 'opened') {
         await ref.read(polarPushServiceProvider).takeOpened();

@@ -134,6 +134,21 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     return entitlements["aps-environment"] as? String == "development" ? "sandbox" : "production"
   }()
 
+  /// A silent push from the relay (no content, only content-available):
+  /// something waits for this device. Dart fetches it; iOS gives about 30
+  /// seconds.
+  func application(
+    _ application: UIApplication,
+    didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+  ) -> Bool {
+    guard userInfo["type"] == nil, let channel else { return false }
+    channel.invokeMethod("wake", arguments: nil) { result in
+      completionHandler((result as? Bool) == true ? .newData : .noData)
+    }
+    return true
+  }
+
   private static func isPolar(_ notification: UNNotification) -> Bool {
     notification.request.content.userInfo["type"] as? String == "polar_exercise"
   }

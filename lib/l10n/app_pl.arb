@@ -42,8 +42,8 @@
   "debugModeSubtitle": "Pokazuje kartę DEBUG",
   "support": "Pomoc",
   "reportBug": "Zgłoś błąd",
-  "aiCoach": "Trener AI",
-  "enableAiCoach": "Włącz trenera AI",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Włącz FjeliaAI",
   "onDeviceAiOrCloud": "AI na urządzeniu lub dostawca w chmurze",
   "provider": "Dostawca",
   "model": "Model",
@@ -174,7 +174,7 @@
   "casualNone": "Brak",
   "casualGoalAfterRace": "Obowiązuje, gdy nie ma celu startowego.",
   "yourActivities": "Twoje aktywności",
-  "usedByAiCoachAnd": "Używane przez trenera AI i plan treningowy. Sporty z planu są oznaczone ✦.",
+  "usedByAiCoachAnd": "Używane przez FjeliaAI i plan treningowy. Sporty z planu są oznaczone ✦.",
   "calendarWeekStart": "Początek tygodnia w kalendarzu",
   "trainingSecGoals": "Cele i sporty",
   "trainingSecGoalsHint": "Cele startowe i twoje sporty",
@@ -252,7 +252,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Cele są udostępniane trenerowi AI. Priorytety A, B i C decydują, jak plan waży Twoje starty względem siebie.",
+  "goalsAreSharedWithAi": "Cele są udostępniane FjeliaAI. Priorytety A, B i C decydują, jak plan waży Twoje starty względem siebie.",
   "deletingWorkouts": "Usuwanie treningów",
   "cityOrTown": "Miasto lub miejscowość",
   "eGHannoverOrPalma": "np. Hanower lub Palma",
@@ -2075,7 +2075,7 @@
     }
   },
   "yourNote": "Twoja notatka",
-  "askAiCoach": "Zapytaj trenera AI",
+  "askAiCoach": "Zapytaj FjeliaAI",
   "aiSettings": "Ustawienia AI",
   "askYourCoach": "Zapytaj trenera…",
   "sendMessage": "Wyślij wiadomość",
@@ -4637,9 +4637,9 @@
       }
     }
   },
-  "ecgAskCoach": "Omów z trenerem AI",
+  "ecgAskCoach": "Omów z FjeliaAI",
   "ecgCoachWarningTitle": "To nie jest porada medyczna",
-  "ecgCoachWarningBody": "Trener AI nie jest lekarzem i nie może postawić diagnozy. EKG z pasa piersiowego ma tylko jedno odprowadzenie: nie wyklucza zawału ani innej choroby serca, a analiza może być błędna.\n\nBól lub ucisk w klatce piersiowej, duszność, ból ręki, żuchwy lub pleców, zimny pot albo omdlenie: zadzwoń teraz pod 112 lub 999. Nie czekaj na odpowiedź AI.\n\nPrzeanalizowane wartości i 10 sekund surowego sygnału trafiają do modelu AI wybranego w ustawieniach AI.",
+  "ecgCoachWarningBody": "FjeliaAI nie jest lekarzem i nie może postawić diagnozy. EKG z pasa piersiowego ma tylko jedno odprowadzenie: nie wyklucza zawału ani innej choroby serca, a analiza może być błędna.\n\nBól lub ucisk w klatce piersiowej, duszność, ból ręki, żuchwy lub pleców, zimny pot albo omdlenie: zadzwoń teraz pod 112 lub 999. Nie czekaj na odpowiedź AI.\n\nPrzeanalizowane wartości i 10 sekund surowego sygnału trafiają do modelu AI wybranego w ustawieniach AI.",
   "ecgCoachUnderstood": "Rozumiem",
   "ecgCoachBanner": "To nie jest porada medyczna. AI nie jest lekarzem i nie wykluczy zawału. W nagłym przypadku zadzwoń pod 112 lub 999.",
   "ecgCoachCardTitle": "Wstępna analiza EKG",
@@ -5043,7 +5043,7 @@
   "weatherDayPeak": "Szczyt dnia",
   "weatherDayTotal": "Suma dnia",
   "proTagline": "Twój trener. Na poziomie pro.",
-  "proBenefitCoach": "Trener AI z modelem Pro: szybszy, dokładniejszy, z własnym budżetem",
+  "proBenefitCoach": "FjeliaAI z modelem Pro: szybszy, dokładniejszy, z własnym budżetem",
   "proBenefitMemory": "Memory Cards: co Twój trener zawsze powinien wiedzieć",
   "proBenefitEcg": "Szczegółowa analiza EKG",
   "proBenefitCopy": "Kopiowanie odpowiedzi jednym dotknięciem",
@@ -5749,8 +5749,12 @@
   "coachingScopeHealth": "Zdrowie",
   "coachingScopeEcg": "EKG",
   "coachingScopeNutrition": "Odżywianie",
-  "coachingScopeAiCoach": "Notatki trenera AI",
+  "coachingScopeAiCoach": "Notatki FjeliaAI",
   "coachingScopeMedia": "Zdjęcia i pliki",
   "messagesChoosePhoto": "Wybierz zdjęcie",
-  "messagesRemovePhoto": "Usuń zdjęcie"
+  "messagesRemovePhoto": "Usuń zdjęcie",
+  "messagesRelayProblem": "Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe.",
+  "sessionComments": "Komentarze z trenerem",
+  "sessionCommentHint": "Napisz do trenera o tej sesji",
+  "coachingConsentAssistant": "{name} to asystent trenera: widzi to, co udostępniasz, i może komentować, ale nie zmienia Twojego planu."
 }

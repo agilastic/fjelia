@@ -10,6 +10,7 @@ import 'package:fjelia_views/fjelia_views.dart' as views;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../services/polar_push_service.dart' show polarPushChannel;
 import 'database_provider.dart';
 import 'nearby_sync_provider.dart' show NearbySyncNotifier, secureSecrets;
 
@@ -199,6 +200,27 @@ class MessagesNotifier extends Notifier<MessagesState>
     return code != null;
   }
 
+  /// The comments on the session or activity [id].
+  Future<List<views.Comment>> comments(String id) async {
+    await _open();
+    return views.loadComments(ref.read(databaseProvider), id);
+  }
+
+  /// [text] about [about] to each coach this athlete is linked with; false
+  /// when there is none.
+  Future<bool> comment(views.ThreadAbout about, String text) async {
+    final rows = await coachRows();
+    final db = ref.read(databaseProvider);
+    var sent = false;
+    for (final r in rows) {
+      if (r.link?.active != true) continue;
+      await views.sendComment(db, r.coach, about, text);
+      sent = true;
+    }
+    if (sent) changed();
+    return sent;
+  }
+
   /// From now on [link] shares [scopes].
   Future<void> share(CoachLink link, Set<SyncCategory> scopes) async {
     await _open();
@@ -318,6 +340,22 @@ class MessagesNotifier extends Notifier<MessagesState>
     changed();
   }
 
+  /// [bytes] (a JPEG, made small) to [thread], with [text] or without.
+  Future<void> sendPhoto(
+    String thread,
+    Uint8List bytes, {
+    String text = '',
+  }) async {
+    await _open();
+    await views.sendPhoto(
+      ref.read(databaseProvider),
+      thread,
+      views.ThreadPhoto(bytes: bytes, type: 'image/jpeg'),
+      text: text,
+    );
+    changed();
+  }
+
   Future<void> leave(String thread) async {
     await _open();
     await views.leaveGroup(ref.read(databaseProvider), thread);
@@ -348,6 +386,28 @@ class MessagesNotifier extends Notifier<MessagesState>
     );
   }
 
+  static const _wakeKey = 'fjelia.identity.relay_wake';
+
+  /// Asks the relay for a silent push when something waits for this phone,
+  /// once per token and environment (iOS only, where Fjelia otherwise
+  /// sleeps). Never throws.
+  Future<void> _registerWake() async {
+    if (!Platform.isIOS) return;
+    try {
+      final token = await polarPushChannel.invokeMethod<String>('register');
+      final environment =
+          await polarPushChannel.invokeMethod<String>('environment') ??
+          'production';
+      if (token == null) return;
+      final registered = '$token/$environment';
+      if (await secureSecrets.read(_wakeKey) == registered) return;
+      await _relay.registerWake(token, environment: environment);
+      await secureSecrets.write(_wakeKey, registered);
+    } on Object catch (e) {
+      log('[Messages] wake: $e');
+    }
+  }
+
   /// Sends what waits and takes what arrived.
   Future<void> relay() async {
     if (_running) return;
@@ -369,6 +429,7 @@ class MessagesNotifier extends Notifier<MessagesState>
           databaseOf: (athlete) => athlete == me.personId ? db : null,
         ),
       ).run();
+      unawaited(_registerWake());
     } on Object catch (e) {
       problem = '$e';
       log('[Messages] relay: $e');

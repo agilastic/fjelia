@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Mostra la scheda DEBUG",
   "support": "Supporto",
   "reportBug": "Segnala un bug",
-  "aiCoach": "Coach IA",
-  "enableAiCoach": "Attiva il coach IA",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Attiva FjeliaAI",
   "onDeviceAiOrCloud": "IA sul dispositivo o provider cloud",
   "provider": "Provider",
   "model": "Modello",
@@ -160,7 +160,7 @@
   "casualNone": "Nessuno",
   "casualGoalAfterRace": "Vale quando non c’è un obiettivo di gara.",
   "yourActivities": "Le tue attività",
-  "usedByAiCoachAnd": "Usato dal coach IA e dal piano di allenamento. Gli sport del piano sono contrassegnati con ✦.",
+  "usedByAiCoachAnd": "Usato da FjeliaAI e dal piano di allenamento. Gli sport del piano sono contrassegnati con ✦.",
   "calendarWeekStart": "Inizio settimana del calendario",
   "trainingSecGoals": "Obiettivi e sport",
   "trainingSecGoalsHint": "Obiettivi di gara e i tuoi sport",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Gli obiettivi sono condivisi con il coach IA. La priorità A, B o C decide come il piano pesa le gare tra loro.",
+  "goalsAreSharedWithAi": "Gli obiettivi sono condivisi con FjeliaAI. La priorità A, B o C decide come il piano pesa le gare tra loro.",
   "deletingWorkouts": "Eliminazione degli allenamenti",
   "cityOrTown": "Città o paese",
   "eGHannoverOrPalma": "ad es. Hannover o Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "La tua nota",
-  "askAiCoach": "Chiedi al coach IA",
+  "askAiCoach": "Chiedi a FjeliaAI",
   "aiSettings": "Impostazioni IA",
   "askYourCoach": "Chiedi al tuo coach…",
   "sendMessage": "Invia messaggio",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Parlane con il coach IA",
+  "ecgAskCoach": "Parlane con FjeliaAI",
   "ecgCoachWarningTitle": "Non è un consiglio medico",
-  "ecgCoachWarningBody": "Il coach IA non è un medico e non può fare diagnosi. Un ECG da fascia toracica ha una sola derivazione: non può escludere un infarto o altre malattie cardiache, e l'analisi può essere sbagliata.\n\nDolore o oppressione al petto, fiato corto, dolore al braccio, alla mandibola o alla schiena, sudore freddo o svenimento: chiama subito il 112. Non aspettare la risposta dell'IA.\n\nI valori analizzati e 10 secondi del segnale grezzo vanno al modello IA scelto nelle impostazioni IA.",
+  "ecgCoachWarningBody": "FjeliaAI non è un medico e non può fare diagnosi. Un ECG da fascia toracica ha una sola derivazione: non può escludere un infarto o altre malattie cardiache, e l'analisi può essere sbagliata.\n\nDolore o oppressione al petto, fiato corto, dolore al braccio, alla mandibola o alla schiena, sudore freddo o svenimento: chiama subito il 112. Non aspettare la risposta dell'IA.\n\nI valori analizzati e 10 secondi del segnale grezzo vanno al modello IA scelto nelle impostazioni IA.",
   "ecgCoachUnderstood": "Ho capito",
   "ecgCoachBanner": "Non è un consiglio medico. L'IA non è un medico e non può escludere un infarto. Emergenza: chiama il 112.",
   "ecgCoachCardTitle": "Pre-analisi ECG",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Picco del giorno",
   "weatherDayTotal": "Totale del giorno",
   "proTagline": "Il tuo coach. A livello pro.",
-  "proBenefitCoach": "Coach IA con il modello Pro: più veloce, più accurato, quota propria",
+  "proBenefitCoach": "FjeliaAI con il modello Pro: più veloce, più accurato, quota propria",
   "proBenefitMemory": "Memory card: ciò che il tuo coach deve sempre sapere",
   "proBenefitEcg": "Analisi dettagliata dell'ECG",
   "proBenefitCopy": "Copia le risposte con un tocco",
@@ -4586,8 +4586,12 @@
   "coachingScopeHealth": "Salute",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Alimentazione",
-  "coachingScopeAiCoach": "Note del coach IA",
+  "coachingScopeAiCoach": "Note di FjeliaAI",
   "coachingScopeMedia": "Foto e file",
   "messagesChoosePhoto": "Scegli foto",
-  "messagesRemovePhoto": "Rimuovi foto"
+  "messagesRemovePhoto": "Rimuovi foto",
+  "messagesRelayProblem": "Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile.",
+  "sessionComments": "Commenti con il tuo coach",
+  "sessionCommentHint": "Scrivi al tuo coach su questa sessione",
+  "coachingConsentAssistant": "{name} è un coach assistente: vede ciò che condividi e può commentare, ma non modifica il tuo piano."
 }

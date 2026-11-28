@@ -93,6 +93,8 @@ void main() {
     }
     expect(find.text('Knee hurts a bit'), findsOneWidget);
     expect(find.textContaining('waiting to send'), findsOneWidget);
+    // And why: the relay did not answer.
+    expect(find.textContaining("server cannot pass messages"), findsOneWidget);
     // Without the server, no recovery code is made, and it says so.
     await tester.pageBack();
     for (var i = 0; i < 5; i++) {

@@ -291,13 +291,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiCoach.
   ///
   /// In en, this message translates to:
-  /// **'AI Coach'**
+  /// **'FjeliaAI'**
   String get aiCoach;
 
   /// No description provided for @enableAiCoach.
   ///
   /// In en, this message translates to:
-  /// **'Enable AI Coach'**
+  /// **'Enable FjeliaAI'**
   String get enableAiCoach;
 
   /// No description provided for @onDeviceAiOrCloud.
@@ -813,7 +813,7 @@ abstract class AppLocalizations {
   /// No description provided for @usedByAiCoachAnd.
   ///
   /// In en, this message translates to:
-  /// **'Used by AI Coach and training plan. Plan sports marked with ✦.'**
+  /// **'Used by FjeliaAI and training plan. Plan sports marked with ✦.'**
   String get usedByAiCoachAnd;
 
   /// No description provided for @calendarWeekStart.
@@ -1029,7 +1029,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalsAreSharedWithAi.
   ///
   /// In en, this message translates to:
-  /// **'Goals are shared with AI Coach. Priority A, B and C decide how the plan weighs your races against each other.'**
+  /// **'Goals are shared with FjeliaAI. Priority A, B and C decide how the plan weighs your races against each other.'**
   String get goalsAreSharedWithAi;
 
   /// No description provided for @deletingWorkouts.
@@ -7261,7 +7261,7 @@ abstract class AppLocalizations {
   /// No description provided for @askAiCoach.
   ///
   /// In en, this message translates to:
-  /// **'Ask AI Coach'**
+  /// **'Ask FjeliaAI'**
   String get askAiCoach;
 
   /// No description provided for @aiSettings.
@@ -13676,7 +13676,7 @@ abstract class AppLocalizations {
   /// No description provided for @ecgAskCoach.
   ///
   /// In en, this message translates to:
-  /// **'Discuss with AI Coach'**
+  /// **'Discuss with FjeliaAI'**
   String get ecgAskCoach;
 
   /// No description provided for @ecgCoachWarningTitle.
@@ -13688,7 +13688,7 @@ abstract class AppLocalizations {
   /// No description provided for @ecgCoachWarningBody.
   ///
   /// In en, this message translates to:
-  /// **'The AI Coach is not a doctor and cannot make a diagnosis. A chest-strap ECG has only one lead: it cannot rule out a heart attack or other heart disease, and the analysis can be wrong.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now. Do not wait for an answer from the AI.\n\nThe analysed figures and 10 seconds of the raw signal go to the AI model chosen in AI settings.'**
+  /// **'FjeliaAI is not a doctor and cannot make a diagnosis. A chest-strap ECG has only one lead: it cannot rule out a heart attack or other heart disease, and the analysis can be wrong.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now. Do not wait for an answer from the AI.\n\nThe analysed figures and 10 seconds of the raw signal go to the AI model chosen in AI settings.'**
   String get ecgCoachWarningBody;
 
   /// No description provided for @ecgCoachUnderstood.
@@ -14768,7 +14768,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBenefitCoach.
   ///
   /// In en, this message translates to:
-  /// **'AI Coach with the Pro model: faster, more thorough, its own budget'**
+  /// **'FjeliaAI with the Pro model: faster, more thorough, its own budget'**
   String get proBenefitCoach;
 
   /// No description provided for @proBenefitMemory.
@@ -18390,7 +18390,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachingScopeAiCoach.
   ///
   /// In en, this message translates to:
-  /// **'AI coach notes'**
+  /// **'FjeliaAI notes'**
   String get coachingScopeAiCoach;
 
   /// No description provided for @coachingScopeMedia.
@@ -18410,6 +18410,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove photo'**
   String get messagesRemovePhoto;
+
+  /// No description provided for @messagesRelayProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia\'s server cannot pass messages right now. They wait on this phone and go out by themselves once it can.'**
+  String get messagesRelayProblem;
+
+  /// No description provided for @sessionComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments with your coach'**
+  String get sessionComments;
+
+  /// No description provided for @sessionCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to your coach about this session'**
+  String get sessionCommentHint;
+
+  /// No description provided for @coachingConsentAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is an assistant coach: sees what you share and can comment, but does not change your plan.'**
+  String coachingConsentAssistant(String name);
 }
 
 class _AppLocalizationsDelegate

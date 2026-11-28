@@ -101,10 +101,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get reportBug => 'Fout melden';
 
   @override
-  String get aiCoach => 'AI-coach';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'AI-coach inschakelen';
+  String get enableAiCoach => 'FjeliaAI inschakelen';
 
   @override
   String get onDeviceAiOrCloud => 'AI op het apparaat of cloudaanbieder';
@@ -399,7 +399,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Gebruikt door de AI-coach en het trainingsplan. Plansporten zijn gemarkeerd met ✦.';
+      'Gebruikt door FjeliaAI en het trainingsplan. Plansporten zijn gemarkeerd met ✦.';
 
   @override
   String get calendarWeekStart => 'Begin van de kalenderweek';
@@ -547,7 +547,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Doelen worden gedeeld met de AI-coach. Prioriteit A, B en C bepalen hoe het plan je wedstrijden tegen elkaar afweegt.';
+      'Doelen worden gedeeld met FjeliaAI. Prioriteit A, B en C bepalen hoe het plan je wedstrijden tegen elkaar afweegt.';
 
   @override
   String get deletingWorkouts => 'Trainingen verwijderen';
@@ -4100,7 +4100,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get yourNote => 'Je notitie';
 
   @override
-  String get askAiCoach => 'Vraag de AI-coach';
+  String get askAiCoach => 'Vraag het FjeliaAI';
 
   @override
   String get aiSettings => 'AI-instellingen';
@@ -7939,14 +7939,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'De opname loopt door met het scherm uit';
 
   @override
-  String get ecgAskCoach => 'Bespreken met de AI-coach';
+  String get ecgAskCoach => 'Bespreken met FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'Geen medisch advies';
 
   @override
   String get ecgCoachWarningBody =>
-      'De AI-coach is geen arts en kan geen diagnose stellen. Een ECG met borstband heeft maar één afleiding: het kan een hartaanval of een andere hartziekte niet uitsluiten, en de analyse kan fout zijn.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112. Wacht niet op een antwoord van de AI.\n\nDe geanalyseerde waarden en 10 seconden van het ruwe signaal gaan naar het AI-model dat in de AI-instellingen is gekozen.';
+      'FjeliaAI is geen arts en kan geen diagnose stellen. Een ECG met borstband heeft maar één afleiding: het kan een hartaanval of een andere hartziekte niet uitsluiten, en de analyse kan fout zijn.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112. Wacht niet op een antwoord van de AI.\n\nDe geanalyseerde waarden en 10 seconden van het ruwe signaal gaan naar het AI-model dat in de AI-instellingen is gekozen.';
 
   @override
   String get ecgCoachUnderstood => 'Ik begrijp het';
@@ -8580,7 +8580,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'AI-coach met het Pro-model: sneller, grondiger, met een eigen budget';
+      'FjeliaAI met het Pro-model: sneller, grondiger, met een eigen budget';
 
   @override
   String get proBenefitMemory => 'Memory Cards: wat je coach altijd moet weten';
@@ -10732,7 +10732,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get coachingScopeNutrition => 'Voeding';
 
   @override
-  String get coachingScopeAiCoach => 'AI-coachnotities';
+  String get coachingScopeAiCoach => 'FjeliaAI-notities';
 
   @override
   String get coachingScopeMedia => 'Foto\'s en bestanden';
@@ -10742,4 +10742,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Foto verwijderen';
+
+  @override
+  String get messagesRelayProblem =>
+      'De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan.';
+
+  @override
+  String get sessionComments => 'Opmerkingen met je coach';
+
+  @override
+  String get sessionCommentHint => 'Schrijf je coach over deze training';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet.';
+  }
 }

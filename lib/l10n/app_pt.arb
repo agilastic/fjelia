@@ -42,8 +42,8 @@
   "debugModeSubtitle": "Mostra o separador DEBUG",
   "support": "Suporte",
   "reportBug": "Comunicar um erro",
-  "aiCoach": "Treinador IA",
-  "enableAiCoach": "Ativar treinador IA",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Ativar FjeliaAI",
   "onDeviceAiOrCloud": "IA no dispositivo ou fornecedor na nuvem",
   "provider": "Fornecedor",
   "model": "Modelo",
@@ -174,7 +174,7 @@
   "casualNone": "Nenhum",
   "casualGoalAfterRace": "Aplica-se quando não há objetivo de prova.",
   "yourActivities": "As tuas atividades",
-  "usedByAiCoachAnd": "Usado pelo treinador IA e pelo plano de treino. Desportos do plano marcados com ✦.",
+  "usedByAiCoachAnd": "Usado pelo FjeliaAI e pelo plano de treino. Desportos do plano marcados com ✦.",
   "calendarWeekStart": "Início da semana no calendário",
   "trainingSecGoals": "Objetivos e desportos",
   "trainingSecGoalsHint": "Objetivos de prova e os teus desportos",
@@ -252,7 +252,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Os objetivos são partilhados com o treinador IA. As prioridades A, B e C definem como o plano pondera as tuas provas entre si.",
+  "goalsAreSharedWithAi": "Os objetivos são partilhados com o FjeliaAI. As prioridades A, B e C definem como o plano pondera as tuas provas entre si.",
   "deletingWorkouts": "A eliminar treinos",
   "cityOrTown": "Cidade ou localidade",
   "eGHannoverOrPalma": "p. ex. Hanôver ou Palma",
@@ -2075,7 +2075,7 @@
     }
   },
   "yourNote": "A tua nota",
-  "askAiCoach": "Perguntar ao treinador IA",
+  "askAiCoach": "Perguntar ao FjeliaAI",
   "aiSettings": "Definições de IA",
   "askYourCoach": "Pergunta ao teu treinador…",
   "sendMessage": "Enviar mensagem",
@@ -4637,9 +4637,9 @@
       }
     }
   },
-  "ecgAskCoach": "Falar com o treinador IA",
+  "ecgAskCoach": "Falar com o FjeliaAI",
   "ecgCoachWarningTitle": "Não é aconselhamento médico",
-  "ecgCoachWarningBody": "O treinador IA não é médico e não pode fazer diagnósticos. Um ECG de cinta peitoral tem apenas uma derivação: não exclui um ataque cardíaco nem outra doença cardíaca, e a análise pode estar errada.\n\nDor ou aperto no peito, falta de ar, dor no braço, maxilar ou costas, suores frios ou desmaio: liga já para o 112. Não esperes por uma resposta da IA.\n\nOs valores analisados e 10 segundos do sinal em bruto vão para o modelo de IA escolhido nas definições de IA.",
+  "ecgCoachWarningBody": "O FjeliaAI não é médico e não pode fazer diagnósticos. Um ECG de cinta peitoral tem apenas uma derivação: não exclui um ataque cardíaco nem outra doença cardíaca, e a análise pode estar errada.\n\nDor ou aperto no peito, falta de ar, dor no braço, maxilar ou costas, suores frios ou desmaio: liga já para o 112. Não esperes por uma resposta da IA.\n\nOs valores analisados e 10 segundos do sinal em bruto vão para o modelo de IA escolhido nas definições de IA.",
   "ecgCoachUnderstood": "Compreendo",
   "ecgCoachBanner": "Não é aconselhamento médico. A IA não é médica e não exclui um ataque cardíaco. Emergência: liga 112.",
   "ecgCoachCardTitle": "Pré-análise do ECG",
@@ -5043,7 +5043,7 @@
   "weatherDayPeak": "Pico do dia",
   "weatherDayTotal": "Total do dia",
   "proTagline": "O teu treinador. A nível pro.",
-  "proBenefitCoach": "Treinador IA com o modelo Pro: mais rápido, mais completo, com orçamento próprio",
+  "proBenefitCoach": "FjeliaAI com o modelo Pro: mais rápido, mais completo, com orçamento próprio",
   "proBenefitMemory": "Memory Cards: o que o teu treinador deve saber sempre",
   "proBenefitEcg": "Análise detalhada do ECG",
   "proBenefitCopy": "Copiar respostas com um toque",
@@ -5749,8 +5749,12 @@
   "coachingScopeHealth": "Saúde",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Nutrição",
-  "coachingScopeAiCoach": "Notas do treinador IA",
+  "coachingScopeAiCoach": "Notas do FjeliaAI",
   "coachingScopeMedia": "Fotos e ficheiros",
   "messagesChoosePhoto": "Escolher foto",
-  "messagesRemovePhoto": "Remover foto"
+  "messagesRemovePhoto": "Remover foto",
+  "messagesRelayProblem": "O servidor da Fjelia não consegue passar mensagens neste momento. Ficam neste telemóvel e saem sozinhas assim que possível.",
+  "sessionComments": "Comentários com o teu treinador",
+  "sessionCommentHint": "Escreve ao teu treinador sobre esta sessão",
+  "coachingConsentAssistant": "{name} é treinador assistente: vê o que partilhas e pode comentar, mas não altera o teu plano."
 }

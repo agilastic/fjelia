@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Affiche l'onglet DEBUG",
   "support": "Assistance",
   "reportBug": "Signaler un bogue",
-  "aiCoach": "Coach IA",
-  "enableAiCoach": "Activer le coach IA",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Activer FjeliaAI",
   "onDeviceAiOrCloud": "IA sur l'appareil ou fournisseur cloud",
   "provider": "Fournisseur",
   "model": "Modèle",
@@ -160,7 +160,7 @@
   "casualNone": "Aucun",
   "casualGoalAfterRace": "S’applique dès qu’aucun objectif de course n’est fixé.",
   "yourActivities": "Tes activités",
-  "usedByAiCoachAnd": "Utilisé par le coach IA et le plan d'entraînement. Les sports du plan sont marqués d'un ✦.",
+  "usedByAiCoachAnd": "Utilisé par FjeliaAI et le plan d'entraînement. Les sports du plan sont marqués d'un ✦.",
   "calendarWeekStart": "Début de semaine du calendrier",
   "trainingSecGoals": "Objectifs et sports",
   "trainingSecGoalsHint": "Objectifs de course et tes sports",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Les objectifs sont partagés avec le coach IA. La priorité A, B ou C détermine le poids de chaque course dans le plan.",
+  "goalsAreSharedWithAi": "Les objectifs sont partagés avec FjeliaAI. La priorité A, B ou C détermine le poids de chaque course dans le plan.",
   "deletingWorkouts": "Suppression des séances",
   "cityOrTown": "Ville ou commune",
   "eGHannoverOrPalma": "p. ex. Hanovre ou Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Ta note",
-  "askAiCoach": "Demander au coach IA",
+  "askAiCoach": "Demander à FjeliaAI",
   "aiSettings": "Réglages IA",
   "askYourCoach": "Pose ta question à ton coach…",
   "sendMessage": "Envoyer le message",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "En parler au coach IA",
+  "ecgAskCoach": "En parler à FjeliaAI",
   "ecgCoachWarningTitle": "Pas un avis médical",
-  "ecgCoachWarningBody": "Le coach IA n'est pas un médecin et ne peut pas poser de diagnostic. Un ECG de ceinture thoracique n'a qu'une seule dérivation : il ne peut pas exclure un infarctus ou une autre maladie cardiaque, et l'analyse peut être fausse.\n\nDouleur ou oppression dans la poitrine, essoufflement, douleur dans le bras, la mâchoire ou le dos, sueurs froides ou malaise : appelle le 112 maintenant. N'attends pas la réponse de l'IA.\n\nLes valeurs analysées et 10 secondes du signal brut sont envoyées au modèle d'IA choisi dans les réglages IA.",
+  "ecgCoachWarningBody": "FjeliaAI n'est pas un médecin et ne peut pas poser de diagnostic. Un ECG de ceinture thoracique n'a qu'une seule dérivation : il ne peut pas exclure un infarctus ou une autre maladie cardiaque, et l'analyse peut être fausse.\n\nDouleur ou oppression dans la poitrine, essoufflement, douleur dans le bras, la mâchoire ou le dos, sueurs froides ou malaise : appelle le 112 maintenant. N'attends pas la réponse de l'IA.\n\nLes valeurs analysées et 10 secondes du signal brut sont envoyées au modèle d'IA choisi dans les réglages IA.",
   "ecgCoachUnderstood": "J'ai compris",
   "ecgCoachBanner": "Pas un avis médical. L'IA n'est pas un médecin et ne peut pas exclure un infarctus. Urgence : appelle le 112.",
   "ecgCoachCardTitle": "Pré-analyse ECG",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Pic de la journée",
   "weatherDayTotal": "Total de la journée",
   "proTagline": "Ton coach. Niveau pro.",
-  "proBenefitCoach": "Coach IA avec le modèle Pro : plus rapide, plus complet, quota dédié",
+  "proBenefitCoach": "FjeliaAI avec le modèle Pro : plus rapide, plus complet, quota dédié",
   "proBenefitMemory": "Cartes mémoire : ce que ton coach doit toujours savoir",
   "proBenefitEcg": "Analyse détaillée de l'ECG",
   "proBenefitCopy": "Copie les réponses d'un geste",
@@ -4586,8 +4586,12 @@
   "coachingScopeHealth": "Santé",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Nutrition",
-  "coachingScopeAiCoach": "Notes du coach IA",
+  "coachingScopeAiCoach": "Notes de FjeliaAI",
   "coachingScopeMedia": "Photos et fichiers",
   "messagesChoosePhoto": "Choisir une photo",
-  "messagesRemovePhoto": "Supprimer la photo"
+  "messagesRemovePhoto": "Supprimer la photo",
+  "messagesRelayProblem": "Le serveur de Fjelia ne peut pas transmettre de messages pour le moment. Ils attendent sur ce téléphone et partent d'eux-mêmes dès que possible.",
+  "sessionComments": "Commentaires avec votre coach",
+  "sessionCommentHint": "Écrivez à votre coach à propos de cette séance",
+  "coachingConsentAssistant": "{name} est coach assistant : voit ce que vous partagez et peut commenter, mais ne modifie pas votre plan."
 }

@@ -1,11 +1,13 @@
 import 'package:fjelia_views/fjelia_views.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
+import 'messages_screen.dart' show RelayProblemNote;
 
 /// One conversation: with the coach, or a coach's group.
 class ThreadScreen extends ConsumerStatefulWidget {
@@ -59,6 +61,25 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     final text = _text.text;
     _text.clear();
     await ref.read(messagesProvider.notifier).send(widget.thread, text);
+    await _load();
+  }
+
+  /// A photo from the library, made small, with what is typed.
+  Future<void> _sendPhoto() async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1280,
+      maxHeight: 1280,
+      imageQuality: 75,
+    );
+    if (picked == null) return;
+    final bytes = await picked.readAsBytes();
+    if (bytes.length > maxPhotoBytes) return;
+    final text = _text.text;
+    _text.clear();
+    await ref
+        .read(messagesProvider.notifier)
+        .sendPhoto(widget.thread, bytes, text: text);
     await _load();
   }
 
@@ -126,6 +147,8 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
       ),
       body: Column(
         children: [
+          if (ref.watch(messagesProvider).relayProblem != null)
+            RelayProblemNote(l10n.messagesRelayProblem),
           Expanded(
             child: ListView(
               controller: _scroll,
@@ -161,7 +184,21 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                       context,
                                     ).textTheme.labelSmall,
                                   ),
-                                Text(s.event.text!),
+                                if (s.event.photo case final photo?)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 4,
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.memory(
+                                        photo.bytes,
+                                        gaplessPlayback: true,
+                                      ),
+                                    ),
+                                  ),
+                                if ((s.event.text ?? '').isNotEmpty)
+                                  Text(s.event.text!),
                                 Text(
                                   s.outgoing && !s.relayed
                                       ? '${time.format(s.event.sent.toLocal())} · ${l10n.messagesWaiting}'
@@ -193,6 +230,11 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                     padding: const EdgeInsets.fromLTRB(12, 4, 8, 8),
                     child: Row(
                       children: [
+                        IconButton(
+                          tooltip: l10n.messagesChoosePhoto,
+                          icon: const Icon(Icons.photo_outlined),
+                          onPressed: _sendPhoto,
+                        ),
                         Expanded(
                           child: TextField(
                             controller: _text,

@@ -17,7 +17,10 @@ import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
 class MessagesScreen extends ConsumerStatefulWidget {
-  const MessagesScreen({super.key});
+  const MessagesScreen({super.key, this.embedded = false});
+
+  /// Inside the Coach tab, under its own switch: no title bar of its own.
+  final bool embedded;
 
   @override
   ConsumerState<MessagesScreen> createState() => _MessagesScreenState();
@@ -210,12 +213,16 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     };
     final day = DateFormat.MMMd();
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.messagesTitle)),
+      appBar: widget.embedded
+          ? null
+          : AppBar(title: Text(l10n.messagesTitle)),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(),
         child: ListView(
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
+            if (ref.watch(messagesProvider).relayProblem != null)
+              RelayProblemNote(l10n.messagesRelayProblem),
             if (_threads.isEmpty && _contacts.isEmpty)
               Padding(
                 padding: const EdgeInsets.all(24),
@@ -332,3 +339,39 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     );
   }
 }
+
+/// Why messages wait: Fjelia's server did not answer the last time.
+class RelayProblemNote extends StatelessWidget {
+  const RelayProblemNote(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.errorContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      children: [
+        Icon(
+          Icons.cloud_off_outlined,
+          size: 18,
+          color: Theme.of(context).colorScheme.onErrorContainer,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onErrorContainer,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+

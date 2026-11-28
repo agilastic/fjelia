@@ -102,10 +102,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get reportBug => 'Informa d\'un error';
 
   @override
-  String get aiCoach => 'Entrenador IA';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Activa l\'entrenador IA';
+  String get enableAiCoach => 'Activa FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'IA al dispositiu o proveïdor al núvol';
@@ -400,7 +400,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'L\'utilitzen l\'entrenador IA i el pla d\'entrenament. Els esports del pla es marquen amb ✦.';
+      'L\'utilitzen FjeliaAI i el pla d\'entrenament. Els esports del pla es marquen amb ✦.';
 
   @override
   String get calendarWeekStart => 'Inici de setmana del calendari';
@@ -548,7 +548,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Els objectius es comparteixen amb l\'entrenador IA. La prioritat A, B o C decideix com pondera el pla les teves curses.';
+      'Els objectius es comparteixen amb FjeliaAI. La prioritat A, B o C decideix com pondera el pla les teves curses.';
 
   @override
   String get deletingWorkouts => 'S\'estan eliminant els entrenaments';
@@ -4113,7 +4113,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get yourNote => 'La teva nota';
 
   @override
-  String get askAiCoach => 'Pregunta a l\'entrenador IA';
+  String get askAiCoach => 'Pregunta a FjeliaAI';
 
   @override
   String get aiSettings => 'Configuració d\'IA';
@@ -7934,14 +7934,14 @@ class AppLocalizationsCa extends AppLocalizations {
       'L’enregistrament continua amb la pantalla apagada';
 
   @override
-  String get ecgAskCoach => 'Parlar-ne amb l\'entrenador IA';
+  String get ecgAskCoach => 'Parlar-ne amb FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'No és consell mèdic';
 
   @override
   String get ecgCoachWarningBody =>
-      'L\'entrenador IA no és un metge i no pot fer cap diagnòstic. Un ECG de cinta pectoral només té una derivació: no pot descartar un infart ni altres malalties del cor, i l\'anàlisi pot ser errònia.\n\nDolor o pressió al pit, falta d\'aire, dolor al braç, la mandíbula o l\'esquena, suor freda o desmai: truca ara al 112. No esperis la resposta de la IA.\n\nEls valors analitzats i 10 segons del senyal en brut van al model d\'IA triat a la configuració d\'IA.';
+      'FjeliaAI no és un metge i no pot fer cap diagnòstic. Un ECG de cinta pectoral només té una derivació: no pot descartar un infart ni altres malalties del cor, i l\'anàlisi pot ser errònia.\n\nDolor o pressió al pit, falta d\'aire, dolor al braç, la mandíbula o l\'esquena, suor freda o desmai: truca ara al 112. No esperis la resposta de la IA.\n\nEls valors analitzats i 10 segons del senyal en brut van al model d\'IA triat a la configuració d\'IA.';
 
   @override
   String get ecgCoachUnderstood => 'Entesos';
@@ -8575,7 +8575,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'Coach d\'IA amb el model Pro: més ràpid, més complet, quota pròpia';
+      'FjeliaAI amb el model Pro: més ràpid, més complet, quota pròpia';
 
   @override
   String get proBenefitMemory =>
@@ -10738,7 +10738,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get coachingScopeNutrition => 'Nutrició';
 
   @override
-  String get coachingScopeAiCoach => 'Notes de l\'entrenador IA';
+  String get coachingScopeAiCoach => 'Notes de FjeliaAI';
 
   @override
   String get coachingScopeMedia => 'Fotos i fitxers';
@@ -10748,4 +10748,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Elimina la foto';
+
+  @override
+  String get messagesRelayProblem =>
+      'El servidor de Fjelia no pot passar missatges ara mateix. Esperen en aquest telèfon i surten sols tan aviat com pugui.';
+
+  @override
+  String get sessionComments => 'Comentaris amb el teu entrenador';
+
+  @override
+  String get sessionCommentHint =>
+      'Escriu al teu entrenador sobre aquesta sessió';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name és entrenador assistent: veu el que comparteixes i pot comentar, però no canvia el teu pla.';
+  }
 }

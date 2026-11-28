@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Zobrazí kartu DEBUG",
   "support": "Podpora",
   "reportBug": "Nahlásiť chybu",
-  "aiCoach": "AI tréner",
-  "enableAiCoach": "Zapnúť AI trénera",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Zapnúť FjeliaAI",
   "onDeviceAiOrCloud": "AI v zariadení alebo cloudový poskytovateľ",
   "provider": "Poskytovateľ",
   "model": "Model",
@@ -160,7 +160,7 @@
   "casualNone": "Žiadny",
   "casualGoalAfterRace": "Platí, keď nie je zadaný pretekársky cieľ.",
   "yourActivities": "Vaše aktivity",
-  "usedByAiCoachAnd": "Používa ho AI tréner a tréningový plán. Športy v pláne sú označené ✦.",
+  "usedByAiCoachAnd": "Používa ho FjeliaAI a tréningový plán. Športy v pláne sú označené ✦.",
   "calendarWeekStart": "Začiatok týždňa v kalendári",
   "trainingSecGoals": "Ciele a športy",
   "trainingSecGoalsHint": "Pretekárske ciele a tvoje športy",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Ciele sa zdieľajú s AI trénerom. Priorita A, B alebo C určuje, ako plán váži vaše preteky voči sebe.",
+  "goalsAreSharedWithAi": "Ciele sa zdieľajú s FjeliaAI. Priorita A, B alebo C určuje, ako plán váži vaše preteky voči sebe.",
   "deletingWorkouts": "Odstraňovanie tréningov",
   "cityOrTown": "Mesto alebo obec",
   "eGHannoverOrPalma": "napr. Hannover alebo Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Vaša poznámka",
-  "askAiCoach": "Opýtať sa AI trénera",
+  "askAiCoach": "Opýtať sa FjeliaAI",
   "aiSettings": "Nastavenia AI",
   "askYourCoach": "Opýtajte sa trénera…",
   "sendMessage": "Odoslať správu",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Prebrať s AI trénerom",
+  "ecgAskCoach": "Prebrať s FjeliaAI",
   "ecgCoachWarningTitle": "Nie je to lekárska rada",
-  "ecgCoachWarningBody": "AI tréner nie je lekár a nemôže stanoviť diagnózu. EKG z hrudného pásu má iba jeden zvod: nedokáže vylúčiť infarkt ani iné ochorenie srdca a analýza môže byť nesprávna.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ruke, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112. Nečakaj na odpoveď AI.\n\nAnalyzované hodnoty a 10 sekúnd surového signálu idú do AI modelu zvoleného v nastaveniach AI.",
+  "ecgCoachWarningBody": "FjeliaAI nie je lekár a nemôže stanoviť diagnózu. EKG z hrudného pásu má iba jeden zvod: nedokáže vylúčiť infarkt ani iné ochorenie srdca a analýza môže byť nesprávna.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ruke, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112. Nečakaj na odpoveď AI.\n\nAnalyzované hodnoty a 10 sekúnd surového signálu idú do AI modelu zvoleného v nastaveniach AI.",
   "ecgCoachUnderstood": "Rozumiem",
   "ecgCoachBanner": "Nie je to lekárska rada. AI nie je lekár a nemôže vylúčiť infarkt. Núdza: volaj 112.",
   "ecgCoachCardTitle": "Predbežná analýza EKG",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Maximum dňa",
   "weatherDayTotal": "Spolu za deň",
   "proTagline": "Tvoj tréner. Na úrovni pro.",
-  "proBenefitCoach": "AI tréner s modelom Pro: rýchlejší, dôkladnejší, vlastná kvóta",
+  "proBenefitCoach": "FjeliaAI s modelom Pro: rýchlejší, dôkladnejší, vlastná kvóta",
   "proBenefitMemory": "Pamäťové karty: čo má tvoj tréner vždy vedieť",
   "proBenefitEcg": "Podrobné vyhodnotenie EKG",
   "proBenefitCopy": "Kopíruj odpovede jedným ťuknutím",
@@ -4586,8 +4586,12 @@
   "coachingScopeHealth": "Zdravie",
   "coachingScopeEcg": "EKG",
   "coachingScopeNutrition": "Výživa",
-  "coachingScopeAiCoach": "Poznámky AI trénera",
+  "coachingScopeAiCoach": "Poznámky FjeliaAI",
   "coachingScopeMedia": "Fotky a súbory",
   "messagesChoosePhoto": "Vybrať fotku",
-  "messagesRemovePhoto": "Odstrániť fotku"
+  "messagesRemovePhoto": "Odstrániť fotku",
+  "messagesRelayProblem": "Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.",
+  "sessionComments": "Komentáre s trénerom",
+  "sessionCommentHint": "Napíš trénerovi o tomto tréningu",
+  "coachingConsentAssistant": "{name} je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení."
 }

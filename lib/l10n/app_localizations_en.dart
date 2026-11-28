@@ -100,10 +100,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportBug => 'Report a bug';
 
   @override
-  String get aiCoach => 'AI Coach';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Enable AI Coach';
+  String get enableAiCoach => 'Enable FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'On-device AI or cloud provider';
@@ -394,7 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Used by AI Coach and training plan. Plan sports marked with ✦.';
+      'Used by FjeliaAI and training plan. Plan sports marked with ✦.';
 
   @override
   String get calendarWeekStart => 'Calendar week start';
@@ -539,7 +539,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Goals are shared with AI Coach. Priority A, B and C decide how the plan weighs your races against each other.';
+      'Goals are shared with FjeliaAI. Priority A, B and C decide how the plan weighs your races against each other.';
 
   @override
   String get deletingWorkouts => 'Deleting workouts';
@@ -4061,7 +4061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourNote => 'Your note';
 
   @override
-  String get askAiCoach => 'Ask AI Coach';
+  String get askAiCoach => 'Ask FjeliaAI';
 
   @override
   String get aiSettings => 'AI settings';
@@ -7878,14 +7878,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recording continues with the screen off';
 
   @override
-  String get ecgAskCoach => 'Discuss with AI Coach';
+  String get ecgAskCoach => 'Discuss with FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'Not medical advice';
 
   @override
   String get ecgCoachWarningBody =>
-      'The AI Coach is not a doctor and cannot make a diagnosis. A chest-strap ECG has only one lead: it cannot rule out a heart attack or other heart disease, and the analysis can be wrong.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now. Do not wait for an answer from the AI.\n\nThe analysed figures and 10 seconds of the raw signal go to the AI model chosen in AI settings.';
+      'FjeliaAI is not a doctor and cannot make a diagnosis. A chest-strap ECG has only one lead: it cannot rule out a heart attack or other heart disease, and the analysis can be wrong.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now. Do not wait for an answer from the AI.\n\nThe analysed figures and 10 seconds of the raw signal go to the AI model chosen in AI settings.';
 
   @override
   String get ecgCoachUnderstood => 'I understand';
@@ -8517,7 +8517,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'AI Coach with the Pro model: faster, more thorough, its own budget';
+      'FjeliaAI with the Pro model: faster, more thorough, its own budget';
 
   @override
   String get proBenefitMemory =>
@@ -10666,7 +10666,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachingScopeNutrition => 'Nutrition';
 
   @override
-  String get coachingScopeAiCoach => 'AI coach notes';
+  String get coachingScopeAiCoach => 'FjeliaAI notes';
 
   @override
   String get coachingScopeMedia => 'Photos and files';
@@ -10676,4 +10676,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Remove photo';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelia\'s server cannot pass messages right now. They wait on this phone and go out by themselves once it can.';
+
+  @override
+  String get sessionComments => 'Comments with your coach';
+
+  @override
+  String get sessionCommentHint => 'Write to your coach about this session';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name is an assistant coach: sees what you share and can comment, but does not change your plan.';
+  }
 }

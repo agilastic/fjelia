@@ -102,6 +102,7 @@
 	<array>
 		<string>bluetooth-central</string>
 		<string>location</string>
+		<string>remote-notification</string>
 	</array>
 	<key>UTImportedTypeDeclarations</key>
 	<array>

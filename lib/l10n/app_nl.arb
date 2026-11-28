@@ -42,8 +42,8 @@
   "debugModeSubtitle": "Toont het tabblad DEBUG",
   "support": "Ondersteuning",
   "reportBug": "Fout melden",
-  "aiCoach": "AI-coach",
-  "enableAiCoach": "AI-coach inschakelen",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "FjeliaAI inschakelen",
   "onDeviceAiOrCloud": "AI op het apparaat of cloudaanbieder",
   "provider": "Aanbieder",
   "model": "Model",
@@ -174,7 +174,7 @@
   "casualNone": "Geen",
   "casualGoalAfterRace": "Geldt zodra er geen wedstrijddoel is.",
   "yourActivities": "Je activiteiten",
-  "usedByAiCoachAnd": "Gebruikt door de AI-coach en het trainingsplan. Plansporten zijn gemarkeerd met ✦.",
+  "usedByAiCoachAnd": "Gebruikt door FjeliaAI en het trainingsplan. Plansporten zijn gemarkeerd met ✦.",
   "calendarWeekStart": "Begin van de kalenderweek",
   "trainingSecGoals": "Doelen en sporten",
   "trainingSecGoalsHint": "Wedstrijddoelen en je sporten",
@@ -252,7 +252,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Doelen worden gedeeld met de AI-coach. Prioriteit A, B en C bepalen hoe het plan je wedstrijden tegen elkaar afweegt.",
+  "goalsAreSharedWithAi": "Doelen worden gedeeld met FjeliaAI. Prioriteit A, B en C bepalen hoe het plan je wedstrijden tegen elkaar afweegt.",
   "deletingWorkouts": "Trainingen verwijderen",
   "cityOrTown": "Stad of plaats",
   "eGHannoverOrPalma": "bijv. Hannover of Palma",
@@ -2075,7 +2075,7 @@
     }
   },
   "yourNote": "Je notitie",
-  "askAiCoach": "Vraag de AI-coach",
+  "askAiCoach": "Vraag het FjeliaAI",
   "aiSettings": "AI-instellingen",
   "askYourCoach": "Vraag je coach…",
   "sendMessage": "Bericht versturen",
@@ -4637,9 +4637,9 @@
       }
     }
   },
-  "ecgAskCoach": "Bespreken met de AI-coach",
+  "ecgAskCoach": "Bespreken met FjeliaAI",
   "ecgCoachWarningTitle": "Geen medisch advies",
-  "ecgCoachWarningBody": "De AI-coach is geen arts en kan geen diagnose stellen. Een ECG met borstband heeft maar één afleiding: het kan een hartaanval of een andere hartziekte niet uitsluiten, en de analyse kan fout zijn.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112. Wacht niet op een antwoord van de AI.\n\nDe geanalyseerde waarden en 10 seconden van het ruwe signaal gaan naar het AI-model dat in de AI-instellingen is gekozen.",
+  "ecgCoachWarningBody": "FjeliaAI is geen arts en kan geen diagnose stellen. Een ECG met borstband heeft maar één afleiding: het kan een hartaanval of een andere hartziekte niet uitsluiten, en de analyse kan fout zijn.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112. Wacht niet op een antwoord van de AI.\n\nDe geanalyseerde waarden en 10 seconden van het ruwe signaal gaan naar het AI-model dat in de AI-instellingen is gekozen.",
   "ecgCoachUnderstood": "Ik begrijp het",
   "ecgCoachBanner": "Geen medisch advies. De AI is geen arts en kan een hartaanval niet uitsluiten. Noodgeval: bel 112.",
   "ecgCoachCardTitle": "ECG-voorlopige analyse",
@@ -5043,7 +5043,7 @@
   "weatherDayPeak": "Hoogtepunt van de dag",
   "weatherDayTotal": "Totaal voor de dag",
   "proTagline": "Je coach. Op pro-niveau.",
-  "proBenefitCoach": "AI-coach met het Pro-model: sneller, grondiger, met een eigen budget",
+  "proBenefitCoach": "FjeliaAI met het Pro-model: sneller, grondiger, met een eigen budget",
   "proBenefitMemory": "Memory Cards: wat je coach altijd moet weten",
   "proBenefitEcg": "Gedetailleerde ECG-analyse",
   "proBenefitCopy": "Antwoorden kopiëren met één tik",
@@ -5749,8 +5749,12 @@
   "coachingScopeHealth": "Gezondheid",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Voeding",
-  "coachingScopeAiCoach": "AI-coachnotities",
+  "coachingScopeAiCoach": "FjeliaAI-notities",
   "coachingScopeMedia": "Foto's en bestanden",
   "messagesChoosePhoto": "Foto kiezen",
-  "messagesRemovePhoto": "Foto verwijderen"
+  "messagesRemovePhoto": "Foto verwijderen",
+  "messagesRelayProblem": "De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan.",
+  "sessionComments": "Opmerkingen met je coach",
+  "sessionCommentHint": "Schrijf je coach over deze training",
+  "coachingConsentAssistant": "{name} is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet."
 }

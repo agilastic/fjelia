@@ -100,10 +100,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportBug => 'Fehler melden';
 
   @override
-  String get aiCoach => 'KI-Coach';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'KI-Coach aktivieren';
+  String get enableAiCoach => 'FjeliaAI aktivieren';
 
   @override
   String get onDeviceAiOrCloud => 'KI auf dem Gerät oder Cloud-Anbieter';
@@ -399,7 +399,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Wird vom KI-Coach und vom Trainingsplan genutzt. Sportarten im Plan sind mit ✦ markiert.';
+      'Wird von FjeliaAI und vom Trainingsplan genutzt. Sportarten im Plan sind mit ✦ markiert.';
 
   @override
   String get calendarWeekStart => 'Wochenbeginn im Kalender';
@@ -548,7 +548,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Ziele werden mit dem KI-Coach geteilt. Die Priorität A, B oder C bestimmt, wie der Plan deine Wettkämpfe gegeneinander gewichtet.';
+      'Ziele werden mit FjeliaAI geteilt. Die Priorität A, B oder C bestimmt, wie der Plan deine Wettkämpfe gegeneinander gewichtet.';
 
   @override
   String get deletingWorkouts => 'Trainings werden gelöscht';
@@ -4105,7 +4105,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get yourNote => 'Deine Notiz';
 
   @override
-  String get askAiCoach => 'KI-Coach fragen';
+  String get askAiCoach => 'FjeliaAI fragen';
 
   @override
   String get aiSettings => 'KI-Einstellungen';
@@ -7945,14 +7945,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufzeichnung läuft bei ausgeschaltetem Bildschirm weiter';
 
   @override
-  String get ecgAskCoach => 'Mit KI-Coach besprechen';
+  String get ecgAskCoach => 'Mit FjeliaAI besprechen';
 
   @override
   String get ecgCoachWarningTitle => 'Keine medizinische Beratung';
 
   @override
   String get ecgCoachWarningBody =>
-      'Der KI-Coach ist kein Arzt und kann keine Diagnose stellen. Ein Brustgurt-EKG hat nur eine Ableitung: Es kann einen Herzinfarkt oder andere Herzerkrankungen nicht ausschließen, und die Auswertung kann falsch sein.\n\nBrustschmerz oder Druck auf der Brust, Atemnot, Schmerzen in Arm, Kiefer oder Rücken, kalter Schweiß oder Ohnmacht: Ruf jetzt die 112 an. Warte nicht auf eine Antwort der KI.\n\nDie ausgewerteten Werte und 10 Sekunden Rohsignal gehen an das KI-Modell, das in den KI-Einstellungen gewählt ist.';
+      'FjeliaAI ist kein Arzt und kann keine Diagnose stellen. Ein Brustgurt-EKG hat nur eine Ableitung: Es kann einen Herzinfarkt oder andere Herzerkrankungen nicht ausschließen, und die Auswertung kann falsch sein.\n\nBrustschmerz oder Druck auf der Brust, Atemnot, Schmerzen in Arm, Kiefer oder Rücken, kalter Schweiß oder Ohnmacht: Ruf jetzt die 112 an. Warte nicht auf eine Antwort der KI.\n\nDie ausgewerteten Werte und 10 Sekunden Rohsignal gehen an das KI-Modell, das in den KI-Einstellungen gewählt ist.';
 
   @override
   String get ecgCoachUnderstood => 'Verstanden';
@@ -8586,7 +8586,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'KI-Coach mit dem Pro-Modell: schneller, gründlicher, eigenes Kontingent';
+      'FjeliaAI mit dem Pro-Modell: schneller, gründlicher, eigenes Kontingent';
 
   @override
   String get proBenefitMemory =>
@@ -10753,7 +10753,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get coachingScopeNutrition => 'Ernährung';
 
   @override
-  String get coachingScopeAiCoach => 'KI-Coach-Notizen';
+  String get coachingScopeAiCoach => 'FjeliaAI-Notizen';
 
   @override
   String get coachingScopeMedia => 'Fotos und Dateien';
@@ -10763,4 +10763,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Foto entfernen';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelias Server kann gerade keine Nachrichten weitergeben. Sie warten auf diesem Telefon und gehen von selbst raus, sobald es wieder geht.';
+
+  @override
+  String get sessionComments => 'Kommentare mit deinem Coach';
+
+  @override
+  String get sessionCommentHint => 'Schreib deinem Coach zu dieser Einheit';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name ist Assistenz-Coach: sieht, was du teilst, und kann kommentieren, ändert aber deinen Plan nicht.';
+  }
 }
