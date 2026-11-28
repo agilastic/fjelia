@@ -18428,6 +18428,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write to your coach about this session'**
   String get sessionCommentHint;
+
+  /// No description provided for @coachingConsentAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is an assistant coach: sees what you share and can comment, but does not change your plan.'**
+  String coachingConsentAssistant(String name);
 }
 
 class _AppLocalizationsDelegate

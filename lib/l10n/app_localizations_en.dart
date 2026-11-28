@@ -10686,4 +10686,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionCommentHint => 'Write to your coach about this session';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name is an assistant coach: sees what you share and can comment, but does not change your plan.';
+  }
 }

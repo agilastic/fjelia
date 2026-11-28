@@ -315,6 +315,16 @@ class _ConsentScreenState extends ConsumerState<_ConsentScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(l10n.coachingConsentIntro(name)),
           ),
+          if (widget.answer.invite.assistant)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                l10n.coachingConsentAssistant(name),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           for (final c in _scopeOrder)
             SwitchListTile(
               title: Text(scopeName(l10n, c)),

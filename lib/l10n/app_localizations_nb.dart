@@ -10680,4 +10680,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get sessionCommentHint => 'Skriv til treneren din om denne økta';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name er assistenttrener: ser det du deler og kan kommentere, men endrer ikke planen din.';
+  }
 }

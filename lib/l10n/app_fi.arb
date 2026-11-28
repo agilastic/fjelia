@@ -4592,5 +4592,6 @@
   "messagesRemovePhoto": "Poista kuva",
   "messagesRelayProblem": "Fjelian palvelin ei voi välittää viestejä juuri nyt. Ne odottavat tässä puhelimessa ja lähtevät itsestään heti, kun se onnistuu.",
   "sessionComments": "Kommentit valmentajasi kanssa",
-  "sessionCommentHint": "Kirjoita valmentajallesi tästä harjoituksesta"
+  "sessionCommentHint": "Kirjoita valmentajallesi tästä harjoituksesta",
+  "coachingConsentAssistant": "{name} on apuvalmentaja: näkee, mitä jaat, ja voi kommentoida, mutta ei muuta suunnitelmaasi."
 }

@@ -10759,4 +10759,9 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get sessionCommentHint =>
       'Escriu al teu entrenador sobre aquesta sessió';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name és entrenador assistent: veu el que comparteixes i pot comentar, però no canvia el teu pla.';
+  }
 }

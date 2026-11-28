@@ -5755,5 +5755,6 @@
   "messagesRemovePhoto": "Remover foto",
   "messagesRelayProblem": "O servidor da Fjelia não consegue passar mensagens neste momento. Ficam neste telemóvel e saem sozinhas assim que possível.",
   "sessionComments": "Comentários com o teu treinador",
-  "sessionCommentHint": "Escreve ao teu treinador sobre esta sessão"
+  "sessionCommentHint": "Escreve ao teu treinador sobre esta sessão",
+  "coachingConsentAssistant": "{name} é treinador assistente: vê o que partilhas e pode comentar, mas não altera o teu plano."
 }

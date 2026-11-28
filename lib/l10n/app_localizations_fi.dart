@@ -10716,4 +10716,9 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get sessionCommentHint =>
       'Kirjoita valmentajallesi tästä harjoituksesta';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name on apuvalmentaja: näkee, mitä jaat, ja voi kommentoida, mutta ei muuta suunnitelmaasi.';
+  }
 }

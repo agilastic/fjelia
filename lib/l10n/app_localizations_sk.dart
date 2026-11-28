@@ -10726,4 +10726,9 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sessionCommentHint => 'Napíš trénerovi o tomto tréningu';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení.';
+  }
 }

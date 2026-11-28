@@ -4592,5 +4592,6 @@
   "messagesRemovePhoto": "Odstrániť fotku",
   "messagesRelayProblem": "Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.",
   "sessionComments": "Komentáre s trénerom",
-  "sessionCommentHint": "Napíš trénerovi o tomto tréningu"
+  "sessionCommentHint": "Napíš trénerovi o tomto tréningu",
+  "coachingConsentAssistant": "{name} je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení."
 }

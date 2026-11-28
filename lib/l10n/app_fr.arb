@@ -4592,5 +4592,6 @@
   "messagesRemovePhoto": "Supprimer la photo",
   "messagesRelayProblem": "Le serveur de Fjelia ne peut pas transmettre de messages pour le moment. Ils attendent sur ce téléphone et partent d'eux-mêmes dès que possible.",
   "sessionComments": "Commentaires avec votre coach",
-  "sessionCommentHint": "Écrivez à votre coach à propos de cette séance"
+  "sessionCommentHint": "Écrivez à votre coach à propos de cette séance",
+  "coachingConsentAssistant": "{name} est coach assistant : voit ce que vous partagez et peut commenter, mais ne modifie pas votre plan."
 }

@@ -10752,4 +10752,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sessionCommentHint => 'Schrijf je coach over deze training';
+
+  @override
+  String coachingConsentAssistant(String name) {
+    return '$name is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet.';
+  }
 }
