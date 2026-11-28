@@ -96,6 +96,19 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
       case "takeOpened":
         result(self.pendingOpen)
         self.pendingOpen = false
+      case "badge":
+        // The unread messages on the app icon; at zero the "new message"
+        // notifications leave Notification Center as well.
+        let count = (call.arguments as? Int) ?? 0
+        let center = UNUserNotificationCenter.current()
+        center.setBadgeCount(count)
+        if count == 0 {
+          center.getDeliveredNotifications { delivered in
+            let ids = delivered.filter(PolarPushChannel.isRelayMessage).map { $0.request.identifier }
+            center.removeDeliveredNotifications(withIdentifiers: ids)
+          }
+        }
+        result(nil)
       case "takeMessagesOpened":
         result(self.pendingMessagesOpen)
         self.pendingMessagesOpen = false

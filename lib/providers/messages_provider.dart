@@ -466,6 +466,22 @@ class MessagesNotifier extends Notifier<MessagesState>
       relayProblem: state.relayProblem,
       version: bump ? state.version + 1 : state.version,
     );
+    unawaited(_showBadge(state.unread));
+  }
+
+  int? _badge;
+
+  /// The unread count on the app icon (iOS): the relay cannot count what it
+  /// cannot read, so the phone sets it, also when a push woke it. At zero
+  /// the "new message" notifications leave Notification Center too.
+  Future<void> _showBadge(int unread) async {
+    if (!Platform.isIOS || unread == _badge) return;
+    _badge = unread;
+    try {
+      await polarPushChannel.invokeMethod<void>('badge', unread);
+    } on Object catch (e) {
+      log('[Messages] badge: $e');
+    }
   }
 
   static const _wakeKey = 'fjelia.identity.relay_wake';

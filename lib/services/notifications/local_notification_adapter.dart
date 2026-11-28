@@ -276,7 +276,8 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     await init();
     (await SharedPreferences.getInstance()).setBool(_askedKey, true);
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      await _ios?.requestPermissions(alert: true, sound: true);
+      // Badge: the app icon shows how many messages are unread.
+      await _ios?.requestPermissions(alert: true, sound: true, badge: true);
     } else if (defaultTargetPlatform == TargetPlatform.android) {
       await _android?.requestNotificationsPermission();
     }
