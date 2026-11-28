@@ -75,20 +75,88 @@ class MessagesNotifier extends Notifier<MessagesState>
   @override
   MessagesState build() {
     WidgetsBinding.instance.addObserver(this);
-    // Long-polling is primary; periodic relay is only a fallback backstop.
+    // Receiving is the listening loop's while the app is in front; the
+    // timer only sends what waits (training data) now and then.
     _timer = Timer.periodic(const Duration(minutes: 2), (_) => relay());
     ref.onDispose(() {
       _timer?.cancel();
+      _stopListening();
       WidgetsBinding.instance.removeObserver(this);
     });
-    unawaited(_open().then((_) => relay()));
+    unawaited(_open().then((_) => relay()).then((_) => _listen()));
     return const MessagesState();
   }
 
   @override
   // `state` here is the app's, not this notifier's.
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(relay());
+    switch (state) {
+      case AppLifecycleState.resumed:
+        unawaited(relay().then((_) => _listen()));
+      case AppLifecycleState.paused || AppLifecycleState.detached:
+        // In the background the relay's silent push wakes the phone.
+        _stopListening();
+      default:
+    }
+  }
+
+  /// While the app is in front, a fetch always waits at the relay (HTTP
+  /// long-polling): a message shows within a moment, and nothing is sent or
+  /// uploaded for it. After a failure it tries again in half a minute.
+  var _listening = false;
+  Timer? _retry;
+  Completer<void>? _resting;
+
+  void _stopListening() {
+    _listening = false;
+    _retry?.cancel();
+    if (_resting case final r? when !r.isCompleted) r.complete();
+    _resting = null;
+  }
+
+  Future<void> _listen() async {
+    if (_listening) return;
+    _listening = true;
+    while (_listening) {
+      String? problem;
+      var taken = 0;
+      try {
+        final me = await _open();
+        final db = ref.read(databaseProvider);
+        taken = await MessageRelay(
+          db,
+          me,
+          _relay,
+          secureSecrets,
+          links: _book,
+          changes: ChangeRelay(
+            me: me,
+            book: _book,
+            databaseOf: (athlete) => athlete == me.personId ? db : null,
+          ),
+        ).listen(wait: _longPollWait);
+      } on Object catch (e) {
+        problem = '$e';
+        log('[Messages] listen: $e');
+      }
+      if (!_listening) return;
+      if (taken > 0 || state.relayProblem != problem) {
+        await _refresh();
+        state = MessagesState(
+          unread: state.unread,
+          hasCoach: state.hasCoach,
+          relayProblem: problem,
+          version: state.version + 1,
+        );
+      }
+      if (problem != null) {
+        final resting = _resting = Completer<void>();
+        _retry = Timer(const Duration(seconds: 30), () {
+          if (!resting.isCompleted) resting.complete();
+        });
+        await resting.future;
+      }
+    }
   }
 
   Future<PersonIdentity>? _opening;
@@ -452,7 +520,9 @@ class MessagesNotifier extends Notifier<MessagesState>
               book: _book,
               databaseOf: (athlete) => athlete == me.personId ? db : null,
             ),
-          ).run(receiveWait: _longPollWait);
+            // Sending only while listening: what arrives is the loop's, and
+            // a message written now goes out now.
+          ).run(receive: !_listening);
           unawaited(_registerWake());
         } on Object catch (e) {
           problem = '$e';

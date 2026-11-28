@@ -10694,4 +10694,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabFjeliaAi => 'FJELIA AI';
+
+  @override
+  String get messagesShare => 'Share';
+
+  @override
+  String get messagesSavePhoto => 'Save to Photos';
+
+  @override
+  String get messagesPhotoSaved => 'Saved to Photos.';
+
+  @override
+  String get messagesPhotoNotSaved =>
+      'Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos).';
 }

@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia käyttää kameraa, kun otat kuvan tai videon harjoitukseen, kilpailutavoitteeseen tai suunniteltuun harjoitukseen sekä parikoodin skannaamiseen tietokoneen kanssa.";
 "NSLocalNetworkUsageDescription" = "Fjelia lähettää suorituksesi, suunnitelmasi ja terveystietosi paritetulle tietokoneelle lähiverkon kautta.";
 "NSMicrophoneUsageDescription" = "Fjelia käyttää mikrofonia harjoitukseen kuvaamiesi videoiden ääneen.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia voi tallentaa keskustelujen kuvia kuvakirjastoosi.";

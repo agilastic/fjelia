@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia utilise l’appareil photo lorsque vous prenez une photo ou une vidéo pour une séance, un objectif de course ou une séance prévue, et pour scanner le code qui le jumelle avec un ordinateur.";
 "NSLocalNetworkUsageDescription" = "Fjelia envoie vos activités, plans et données de santé à votre ordinateur jumelé via le réseau local.";
 "NSMicrophoneUsageDescription" = "Fjelia utilise le micro pour le son des vidéos que vous filmez pour une séance.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia peut enregistrer les photos des conversations dans votre photothèque.";

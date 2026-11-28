@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia używa aparatu, gdy robisz zdjęcie lub nagrywasz film do treningu, celu startowego lub zaplanowanej sesji oraz do zeskanowania kodu parowania z komputerem.";
 "NSLocalNetworkUsageDescription" = "Fjelia wysyła Twoje aktywności, plany i dane zdrowotne do sparowanego komputera przez sieć lokalną.";
 "NSMicrophoneUsageDescription" = "Fjelia używa mikrofonu do dźwięku w filmach nagrywanych podczas treningu.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia może zachowywać zdjęcia z czatów w Twojej bibliotece.";

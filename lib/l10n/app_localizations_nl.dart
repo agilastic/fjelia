@@ -10760,4 +10760,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tabFjeliaAi => 'FJELIA AI';
+
+  @override
+  String get messagesShare => 'Delen';
+
+  @override
+  String get messagesSavePhoto => 'Bewaar in Foto’s';
+
+  @override
+  String get messagesPhotoSaved => 'Bewaard in Foto’s.';
+
+  @override
+  String get messagesPhotoNotSaved =>
+      'Niet bewaard. Fjelia heeft mogelijk toestemming nodig om foto’s toe te voegen (Instellingen › Fjelia › Foto’s).';
 }

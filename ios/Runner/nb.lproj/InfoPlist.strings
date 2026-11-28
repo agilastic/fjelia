@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia bruker kameraet når du tar et bilde eller en video til en økt, et løpsmål eller en planlagt økt, og for å skanne koden som kobler den til en datamaskin.";
 "NSLocalNetworkUsageDescription" = "Fjelia sender aktivitetene, planene og helsedataene dine til den tilkoblede datamaskinen over det lokale nettverket.";
 "NSMicrophoneUsageDescription" = "Fjelia bruker mikrofonen til lyden i videoer du tar opp til en økt.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia kan lagre bilder fra chatter i biblioteket ditt.";

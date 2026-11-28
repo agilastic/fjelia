@@ -4627,5 +4627,9 @@
   "sessionComments": "Kommentare mit deinem Coach",
   "sessionCommentHint": "Schreib deinem Coach zu dieser Einheit",
   "coachingConsentAssistant": "{name} ist Assistenz-Coach: sieht, was du teilst, und kann kommentieren, ändert aber deinen Plan nicht.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Teilen",
+  "messagesSavePhoto": "In Fotos sichern",
+  "messagesPhotoSaved": "In Fotos gesichert.",
+  "messagesPhotoNotSaved": "Nicht gesichert. Fjelia braucht eventuell die Erlaubnis, Fotos hinzuzufügen (Einstellungen › Fjelia › Fotos)."
 }

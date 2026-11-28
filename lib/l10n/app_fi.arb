@@ -4594,5 +4594,9 @@
   "sessionComments": "Kommentit valmentajasi kanssa",
   "sessionCommentHint": "Kirjoita valmentajallesi tästä harjoituksesta",
   "coachingConsentAssistant": "{name} on apuvalmentaja: näkee, mitä jaat, ja voi kommentoida, mutta ei muuta suunnitelmaasi.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Jaa",
+  "messagesSavePhoto": "Tallenna Kuviin",
+  "messagesPhotoSaved": "Tallennettu Kuviin.",
+  "messagesPhotoNotSaved": "Ei tallennettu. Fjelia saattaa tarvita luvan lisätä kuvia (Asetukset › Fjelia › Kuvat)."
 }

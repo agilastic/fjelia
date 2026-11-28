@@ -5899,5 +5899,9 @@
   "sessionCommentHint": "Write to your coach about this session",
   "coachingConsentAssistant": "{name} is an assistant coach: sees what you share and can comment, but does not change your plan.",
   "@coachingConsentAssistant": {"placeholders": {"name": {"type": "String"}}},
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Share",
+  "messagesSavePhoto": "Save to Photos",
+  "messagesPhotoSaved": "Saved to Photos.",
+  "messagesPhotoNotSaved": "Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos)."
 }

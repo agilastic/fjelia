@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia používa fotoaparát, keď fotíš alebo nahrávaš video k tréningu, pretekárskemu cieľu alebo plánovanému tréningu a na naskenovanie kódu, ktorým ju spáruješ s počítačom.";
 "NSLocalNetworkUsageDescription" = "Fjelia posiela tvoje aktivity, plány a zdravotné údaje do spárovaného počítača cez lokálnu sieť.";
 "NSMicrophoneUsageDescription" = "Fjelia používa mikrofón na zvuk videí, ktoré nahráš k tréningu.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia môže ukladať fotky z četov do tvojej knižnice.";

@@ -4594,5 +4594,9 @@
   "sessionComments": "Komentáre s trénerom",
   "sessionCommentHint": "Napíš trénerovi o tomto tréningu",
   "coachingConsentAssistant": "{name} je asistent trénera: vidí, čo zdieľaš, a môže komentovať, ale tvoj plán nemení.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Zdieľať",
+  "messagesSavePhoto": "Uložiť do Fotiek",
+  "messagesPhotoSaved": "Uložené do Fotiek.",
+  "messagesPhotoNotSaved": "Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky)."
 }

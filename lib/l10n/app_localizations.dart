@@ -18440,6 +18440,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FJELIA AI'**
   String get tabFjeliaAi;
+
+  /// No description provided for @messagesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get messagesShare;
+
+  /// No description provided for @messagesSavePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Photos'**
+  String get messagesSavePhoto;
+
+  /// No description provided for @messagesPhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Photos.'**
+  String get messagesPhotoSaved;
+
+  /// No description provided for @messagesPhotoNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Fjelia may need permission to add photos (Settings › Fjelia › Photos).'**
+  String get messagesPhotoNotSaved;
 }
 
 class _AppLocalizationsDelegate

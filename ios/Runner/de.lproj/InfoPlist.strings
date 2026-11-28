@@ -8,3 +8,4 @@
 "NSCameraUsageDescription" = "Fjelia verwendet die Kamera, wenn du ein Foto oder Video für ein Training, ein Wettkampfziel oder eine geplante Einheit aufnimmst, und um den Code zu scannen, der es mit einem Computer koppelt.";
 "NSLocalNetworkUsageDescription" = "Fjelia sendet deine Aktivitäten, Pläne und Gesundheitsdaten über das lokale Netzwerk an deinen gekoppelten Computer.";
 "NSMicrophoneUsageDescription" = "Fjelia verwendet das Mikrofon für den Ton von Videos, die du zu einem Training aufnimmst.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia kann Fotos aus Chats in deiner Mediathek sichern.";

@@ -10734,4 +10734,17 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tabFjeliaAi => 'FJELIA AI';
+
+  @override
+  String get messagesShare => 'Zdieľať';
+
+  @override
+  String get messagesSavePhoto => 'Uložiť do Fotiek';
+
+  @override
+  String get messagesPhotoSaved => 'Uložené do Fotiek.';
+
+  @override
+  String get messagesPhotoNotSaved =>
+      'Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky).';
 }

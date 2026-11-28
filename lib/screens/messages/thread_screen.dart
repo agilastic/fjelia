@@ -1,8 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fjelia_views/fjelia_views.dart';
-import 'package:fjelia_views/image_actions.dart';
-import 'package:fjelia_views/image_viewer.dart';
+import 'package:fjelia_ui/fjelia_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -99,18 +98,28 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
       ),
   ];
 
-  /// Share (`share_plus`) + save-to-album (`image_gallery_saver`) actions for
-  /// the shared `FjeliaImageViewer`. Best-effort; no app-local viewer copy.
+  /// Share, and Save to Photos with a word on how it went.
   List<Widget> _imageActions(Uint8List bytes) => [
     IconButton(
-      tooltip: 'Share',
+      tooltip: context.l10n.messagesShare,
       icon: const Icon(Icons.share),
-      onPressed: () => fjeliaShareImage(bytes, name: 'fjelia_photo.jpg'),
+      onPressed: () => fjeliaShareImage(bytes),
     ),
     IconButton(
-      tooltip: 'Save to album',
+      tooltip: context.l10n.messagesSavePhoto,
       icon: const Icon(Icons.download),
-      onPressed: () => fjeliaSaveImageToGallery(bytes, name: 'fjelia_photo'),
+      onPressed: () async {
+        final l10n = context.l10n;
+        final messenger = ScaffoldMessenger.of(context);
+        final saved = await fjeliaSaveImageToGallery(bytes);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              saved ? l10n.messagesPhotoSaved : l10n.messagesPhotoNotSaved,
+            ),
+          ),
+        );
+      },
     ),
   ];
 

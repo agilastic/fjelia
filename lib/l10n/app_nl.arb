@@ -5757,5 +5757,9 @@
   "sessionComments": "Opmerkingen met je coach",
   "sessionCommentHint": "Schrijf je coach over deze training",
   "coachingConsentAssistant": "{name} is assistent-coach: ziet wat je deelt en kan reageren, maar verandert je plan niet.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Delen",
+  "messagesSavePhoto": "Bewaar in Foto’s",
+  "messagesPhotoSaved": "Bewaard in Foto’s.",
+  "messagesPhotoNotSaved": "Niet bewaard. Fjelia heeft mogelijk toestemming nodig om foto’s toe te voegen (Instellingen › Fjelia › Foto’s)."
 }

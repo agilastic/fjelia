@@ -17,6 +17,7 @@ import flutter_onnxruntime
 import flutter_secure_storage_darwin
 import flutter_web_auth_2
 import foundation_models_framework
+import gal
 import in_app_purchase_storekit
 import location
 import mobile_scanner
@@ -39,6 +40,7 @@ func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
   FlutterSecureStorageDarwinPlugin.register(with: registry.registrar(forPlugin: "FlutterSecureStorageDarwinPlugin"))
   FlutterWebAuth2Plugin.register(with: registry.registrar(forPlugin: "FlutterWebAuth2Plugin"))
   SwiftFoundationModelsFrameworkPlugin.register(with: registry.registrar(forPlugin: "SwiftFoundationModelsFrameworkPlugin"))
+  GalPlugin.register(with: registry.registrar(forPlugin: "GalPlugin"))
   InAppPurchasePlugin.register(with: registry.registrar(forPlugin: "InAppPurchasePlugin"))
   LocationPlugin.register(with: registry.registrar(forPlugin: "LocationPlugin"))
   MobileScannerPlugin.register(with: registry.registrar(forPlugin: "MobileScannerPlugin"))

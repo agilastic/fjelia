@@ -5757,5 +5757,9 @@
   "sessionComments": "Comentários com o teu treinador",
   "sessionCommentHint": "Escreve ao teu treinador sobre esta sessão",
   "coachingConsentAssistant": "{name} é treinador assistente: vê o que partilhas e pode comentar, mas não altera o teu plano.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Partilhar",
+  "messagesSavePhoto": "Guardar nas Fotografias",
+  "messagesPhotoSaved": "Guardada nas Fotografias.",
+  "messagesPhotoNotSaved": "Não guardada. A Fjelia pode precisar de autorização para adicionar fotografias (Definições › Fjelia › Fotografias)."
 }

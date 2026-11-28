@@ -4594,5 +4594,9 @@
   "sessionComments": "Kommentarer med din coach",
   "sessionCommentHint": "Skriv til din coach om denne træning",
   "coachingConsentAssistant": "{name} er assistenttræner: ser det, du deler, og kan kommentere, men ændrer ikke din plan.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Del",
+  "messagesSavePhoto": "Gem i Fotos",
+  "messagesPhotoSaved": "Gemt i Fotos.",
+  "messagesPhotoNotSaved": "Ikke gemt. Fjelia skal måske have tilladelse til at tilføje fotos (Indstillinger › Fjelia › Fotos)."
 }

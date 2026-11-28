@@ -4594,5 +4594,9 @@
   "sessionComments": "Kommentarer med treneren din",
   "sessionCommentHint": "Skriv til treneren din om denne økta",
   "coachingConsentAssistant": "{name} er assistenttrener: ser det du deler og kan kommentere, men endrer ikke planen din.",
-  "tabFjeliaAi": "FJELIA AI"
+  "tabFjeliaAi": "FJELIA AI",
+  "messagesShare": "Del",
+  "messagesSavePhoto": "Lagre i Bilder",
+  "messagesPhotoSaved": "Lagret i Bilder.",
+  "messagesPhotoNotSaved": "Ikke lagret. Fjelia trenger kanskje tillatelse til å legge til bilder (Innstillinger › Fjelia › Bilder)."
 }
