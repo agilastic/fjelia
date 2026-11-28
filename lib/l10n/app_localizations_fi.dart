@@ -101,10 +101,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reportBug => 'Ilmoita virheestä';
 
   @override
-  String get aiCoach => 'Tekoälyvalmentaja';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Ota tekoälyvalmentaja käyttöön';
+  String get enableAiCoach => 'Ota FjeliaAI käyttöön';
 
   @override
   String get onDeviceAiOrCloud => 'Laitteen tekoäly tai pilvipalvelu';
@@ -397,7 +397,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Tekoälyvalmentaja ja harjoitussuunnitelma käyttävät tätä. Suunnitelman lajit on merkitty ✦:lla.';
+      'FjeliaAI ja harjoitussuunnitelma käyttävät tätä. Suunnitelman lajit on merkitty ✦:lla.';
 
   @override
   String get calendarWeekStart => 'Kalenterin viikon alku';
@@ -546,7 +546,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Tavoitteet jaetaan tekoälyvalmentajalle. Prioriteetti A, B tai C ratkaisee, miten suunnitelma painottaa kilpailujasi.';
+      'Tavoitteet jaetaan FjeliaAI:lle. Prioriteetti A, B tai C ratkaisee, miten suunnitelma painottaa kilpailujasi.';
 
   @override
   String get deletingWorkouts => 'Poistetaan harjoituksia';
@@ -4095,7 +4095,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get yourNote => 'Muistiinpanosi';
 
   @override
-  String get askAiCoach => 'Kysy tekoälyvalmentajalta';
+  String get askAiCoach => 'Kysy FjeliaAI:lta';
 
   @override
   String get aiSettings => 'Tekoälyasetukset';
@@ -7906,14 +7906,14 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tallennus jatkuu näytön ollessa sammutettuna';
 
   @override
-  String get ecgAskCoach => 'Keskustele tekoälyvalmentajan kanssa';
+  String get ecgAskCoach => 'Keskustele FjeliaAI:n kanssa';
 
   @override
   String get ecgCoachWarningTitle => 'Ei lääketieteellinen neuvo';
 
   @override
   String get ecgCoachWarningBody =>
-      'Tekoälyvalmentaja ei ole lääkäri eikä voi tehdä diagnoosia. Rintavyön EKG:ssä on vain yksi kytkentä: se ei voi sulkea pois sydäninfarktia tai muuta sydänsairautta, ja analyysi voi olla väärä.\n\nRintakipu tai puristus rinnassa, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112. Älä odota tekoälyn vastausta.\n\nAnalysoidut arvot ja 10 sekuntia raakasignaalia menevät tekoälyasetuksissa valittuun tekoälymalliin.';
+      'FjeliaAI ei ole lääkäri eikä voi tehdä diagnoosia. Rintavyön EKG:ssä on vain yksi kytkentä: se ei voi sulkea pois sydäninfarktia tai muuta sydänsairautta, ja analyysi voi olla väärä.\n\nRintakipu tai puristus rinnassa, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112. Älä odota tekoälyn vastausta.\n\nAnalysoidut arvot ja 10 sekuntia raakasignaalia menevät tekoälyasetuksissa valittuun tekoälymalliin.';
 
   @override
   String get ecgCoachUnderstood => 'Ymmärrän';
@@ -8546,7 +8546,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'AI-valmentaja Pro-mallilla: nopeampi, perusteellisempi, oma kiintiö';
+      'FjeliaAI Pro-mallilla: nopeampi, perusteellisempi, oma kiintiö';
 
   @override
   String get proBenefitMemory =>
@@ -10695,7 +10695,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get coachingScopeNutrition => 'Ravinto';
 
   @override
-  String get coachingScopeAiCoach => 'AI-valmentajan muistiinpanot';
+  String get coachingScopeAiCoach => 'FjeliaAI:n muistiinpanot';
 
   @override
   String get coachingScopeMedia => 'Kuvat ja tiedostot';

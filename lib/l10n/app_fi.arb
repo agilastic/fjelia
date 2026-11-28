@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Näyttää DEBUG-välilehden",
   "support": "Tuki",
   "reportBug": "Ilmoita virheestä",
-  "aiCoach": "Tekoälyvalmentaja",
-  "enableAiCoach": "Ota tekoälyvalmentaja käyttöön",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Ota FjeliaAI käyttöön",
   "onDeviceAiOrCloud": "Laitteen tekoäly tai pilvipalvelu",
   "provider": "Palveluntarjoaja",
   "model": "Malli",
@@ -160,7 +160,7 @@
   "casualNone": "Ei mitään",
   "casualGoalAfterRace": "Käytössä, kun kilpailutavoitetta ei ole.",
   "yourActivities": "Aktiviteettisi",
-  "usedByAiCoachAnd": "Tekoälyvalmentaja ja harjoitussuunnitelma käyttävät tätä. Suunnitelman lajit on merkitty ✦:lla.",
+  "usedByAiCoachAnd": "FjeliaAI ja harjoitussuunnitelma käyttävät tätä. Suunnitelman lajit on merkitty ✦:lla.",
   "calendarWeekStart": "Kalenterin viikon alku",
   "trainingSecGoals": "Tavoitteet ja lajit",
   "trainingSecGoalsHint": "Kilpailutavoitteet ja lajisi",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Tavoitteet jaetaan tekoälyvalmentajalle. Prioriteetti A, B tai C ratkaisee, miten suunnitelma painottaa kilpailujasi.",
+  "goalsAreSharedWithAi": "Tavoitteet jaetaan FjeliaAI:lle. Prioriteetti A, B tai C ratkaisee, miten suunnitelma painottaa kilpailujasi.",
   "deletingWorkouts": "Poistetaan harjoituksia",
   "cityOrTown": "Kaupunki tai kunta",
   "eGHannoverOrPalma": "esim. Hannover tai Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Muistiinpanosi",
-  "askAiCoach": "Kysy tekoälyvalmentajalta",
+  "askAiCoach": "Kysy FjeliaAI:lta",
   "aiSettings": "Tekoälyasetukset",
   "askYourCoach": "Kysy valmentajaltasi…",
   "sendMessage": "Lähetä viesti",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Keskustele tekoälyvalmentajan kanssa",
+  "ecgAskCoach": "Keskustele FjeliaAI:n kanssa",
   "ecgCoachWarningTitle": "Ei lääketieteellinen neuvo",
-  "ecgCoachWarningBody": "Tekoälyvalmentaja ei ole lääkäri eikä voi tehdä diagnoosia. Rintavyön EKG:ssä on vain yksi kytkentä: se ei voi sulkea pois sydäninfarktia tai muuta sydänsairautta, ja analyysi voi olla väärä.\n\nRintakipu tai puristus rinnassa, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112. Älä odota tekoälyn vastausta.\n\nAnalysoidut arvot ja 10 sekuntia raakasignaalia menevät tekoälyasetuksissa valittuun tekoälymalliin.",
+  "ecgCoachWarningBody": "FjeliaAI ei ole lääkäri eikä voi tehdä diagnoosia. Rintavyön EKG:ssä on vain yksi kytkentä: se ei voi sulkea pois sydäninfarktia tai muuta sydänsairautta, ja analyysi voi olla väärä.\n\nRintakipu tai puristus rinnassa, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112. Älä odota tekoälyn vastausta.\n\nAnalysoidut arvot ja 10 sekuntia raakasignaalia menevät tekoälyasetuksissa valittuun tekoälymalliin.",
   "ecgCoachUnderstood": "Ymmärrän",
   "ecgCoachBanner": "Ei lääketieteellinen neuvo. Tekoäly ei ole lääkäri eikä voi sulkea pois sydäninfarktia. Hätätilanteessa soita 112.",
   "ecgCoachCardTitle": "EKG:n esianalyysi",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Päivän huippu",
   "weatherDayTotal": "Päivän yhteensä",
   "proTagline": "Valmentajasi. Pro-tasolla.",
-  "proBenefitCoach": "AI-valmentaja Pro-mallilla: nopeampi, perusteellisempi, oma kiintiö",
+  "proBenefitCoach": "FjeliaAI Pro-mallilla: nopeampi, perusteellisempi, oma kiintiö",
   "proBenefitMemory": "Muistikortit: mitä valmentajasi pitää aina tietää",
   "proBenefitEcg": "Yksityiskohtainen EKG-analyysi",
   "proBenefitCopy": "Kopioi vastaukset yhdellä napautuksella",
@@ -4586,7 +4586,7 @@
   "coachingScopeHealth": "Terveys",
   "coachingScopeEcg": "EKG",
   "coachingScopeNutrition": "Ravinto",
-  "coachingScopeAiCoach": "AI-valmentajan muistiinpanot",
+  "coachingScopeAiCoach": "FjeliaAI:n muistiinpanot",
   "coachingScopeMedia": "Kuvat ja tiedostot",
   "messagesChoosePhoto": "Valitse kuva",
   "messagesRemovePhoto": "Poista kuva"

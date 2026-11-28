@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Muestra la pestaña DEBUG",
   "support": "Soporte",
   "reportBug": "Informar de un error",
-  "aiCoach": "Entrenador IA",
-  "enableAiCoach": "Activar el entrenador IA",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Activar FjeliaAI",
   "onDeviceAiOrCloud": "IA en el dispositivo o proveedor en la nube",
   "provider": "Proveedor",
   "model": "Modelo",
@@ -160,7 +160,7 @@
   "casualNone": "Ninguno",
   "casualGoalAfterRace": "Se aplica cuando no hay ningún objetivo de carrera.",
   "yourActivities": "Tus actividades",
-  "usedByAiCoachAnd": "Lo usan el entrenador IA y el plan de entrenamiento. Los deportes del plan se marcan con ✦.",
+  "usedByAiCoachAnd": "Lo usan FjeliaAI y el plan de entrenamiento. Los deportes del plan se marcan con ✦.",
   "calendarWeekStart": "Inicio de semana del calendario",
   "trainingSecGoals": "Objetivos y deportes",
   "trainingSecGoalsHint": "Objetivos de carrera y tus deportes",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Los objetivos se comparten con el entrenador IA. La prioridad A, B o C decide cómo pondera el plan tus carreras entre sí.",
+  "goalsAreSharedWithAi": "Los objetivos se comparten con FjeliaAI. La prioridad A, B o C decide cómo pondera el plan tus carreras entre sí.",
   "deletingWorkouts": "Eliminando entrenamientos",
   "cityOrTown": "Ciudad o pueblo",
   "eGHannoverOrPalma": "p. ej. Hannover o Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "Tu nota",
-  "askAiCoach": "Preguntar al entrenador IA",
+  "askAiCoach": "Preguntar a FjeliaAI",
   "aiSettings": "Ajustes de IA",
   "askYourCoach": "Pregunta a tu entrenador…",
   "sendMessage": "Enviar mensaje",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Comentarlo con el entrenador IA",
+  "ecgAskCoach": "Comentarlo con FjeliaAI",
   "ecgCoachWarningTitle": "No es consejo médico",
-  "ecgCoachWarningBody": "El entrenador IA no es un médico y no puede hacer un diagnóstico. Un ECG de banda pectoral tiene una sola derivación: no puede descartar un infarto ni otras enfermedades del corazón, y el análisis puede ser erróneo.\n\nDolor u opresión en el pecho, falta de aire, dolor en el brazo, la mandíbula o la espalda, sudor frío o desmayo: llama ahora al 112. No esperes la respuesta de la IA.\n\nLos valores analizados y 10 segundos de la señal en bruto van al modelo de IA elegido en los ajustes de IA.",
+  "ecgCoachWarningBody": "FjeliaAI no es un médico y no puede hacer un diagnóstico. Un ECG de banda pectoral tiene una sola derivación: no puede descartar un infarto ni otras enfermedades del corazón, y el análisis puede ser erróneo.\n\nDolor u opresión en el pecho, falta de aire, dolor en el brazo, la mandíbula o la espalda, sudor frío o desmayo: llama ahora al 112. No esperes la respuesta de la IA.\n\nLos valores analizados y 10 segundos de la señal en bruto van al modelo de IA elegido en los ajustes de IA.",
   "ecgCoachUnderstood": "Entendido",
   "ecgCoachBanner": "No es consejo médico. La IA no es un médico y no puede descartar un infarto. Emergencia: llama al 112.",
   "ecgCoachCardTitle": "Preanálisis del ECG",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Pico del día",
   "weatherDayTotal": "Total del día",
   "proTagline": "Tu coach. A nivel pro.",
-  "proBenefitCoach": "Coach de IA con el modelo Pro: más rápido, más completo, cuota propia",
+  "proBenefitCoach": "FjeliaAI con el modelo Pro: más rápido, más completo, cuota propia",
   "proBenefitMemory": "Tarjetas de memoria: lo que tu coach debe saber siempre",
   "proBenefitEcg": "Análisis detallado del ECG",
   "proBenefitCopy": "Copia respuestas con un toque",
@@ -4586,7 +4586,7 @@
   "coachingScopeHealth": "Salud",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Nutrición",
-  "coachingScopeAiCoach": "Notas del entrenador IA",
+  "coachingScopeAiCoach": "Notas de FjeliaAI",
   "coachingScopeMedia": "Fotos y archivos",
   "messagesChoosePhoto": "Elegir foto",
   "messagesRemovePhoto": "Quitar foto"

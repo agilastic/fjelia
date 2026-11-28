@@ -101,10 +101,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportBug => 'Segnala un bug';
 
   @override
-  String get aiCoach => 'Coach IA';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Attiva il coach IA';
+  String get enableAiCoach => 'Attiva FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'IA sul dispositivo o provider cloud';
@@ -397,7 +397,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Usato dal coach IA e dal piano di allenamento. Gli sport del piano sono contrassegnati con ✦.';
+      'Usato da FjeliaAI e dal piano di allenamento. Gli sport del piano sono contrassegnati con ✦.';
 
   @override
   String get calendarWeekStart => 'Inizio settimana del calendario';
@@ -544,7 +544,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Gli obiettivi sono condivisi con il coach IA. La priorità A, B o C decide come il piano pesa le gare tra loro.';
+      'Gli obiettivi sono condivisi con FjeliaAI. La priorità A, B o C decide come il piano pesa le gare tra loro.';
 
   @override
   String get deletingWorkouts => 'Eliminazione degli allenamenti';
@@ -4104,7 +4104,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get yourNote => 'La tua nota';
 
   @override
-  String get askAiCoach => 'Chiedi al coach IA';
+  String get askAiCoach => 'Chiedi a FjeliaAI';
 
   @override
   String get aiSettings => 'Impostazioni IA';
@@ -7922,14 +7922,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'La registrazione continua a schermo spento';
 
   @override
-  String get ecgAskCoach => 'Parlane con il coach IA';
+  String get ecgAskCoach => 'Parlane con FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'Non è un consiglio medico';
 
   @override
   String get ecgCoachWarningBody =>
-      'Il coach IA non è un medico e non può fare diagnosi. Un ECG da fascia toracica ha una sola derivazione: non può escludere un infarto o altre malattie cardiache, e l\'analisi può essere sbagliata.\n\nDolore o oppressione al petto, fiato corto, dolore al braccio, alla mandibola o alla schiena, sudore freddo o svenimento: chiama subito il 112. Non aspettare la risposta dell\'IA.\n\nI valori analizzati e 10 secondi del segnale grezzo vanno al modello IA scelto nelle impostazioni IA.';
+      'FjeliaAI non è un medico e non può fare diagnosi. Un ECG da fascia toracica ha una sola derivazione: non può escludere un infarto o altre malattie cardiache, e l\'analisi può essere sbagliata.\n\nDolore o oppressione al petto, fiato corto, dolore al braccio, alla mandibola o alla schiena, sudore freddo o svenimento: chiama subito il 112. Non aspettare la risposta dell\'IA.\n\nI valori analizzati e 10 secondi del segnale grezzo vanno al modello IA scelto nelle impostazioni IA.';
 
   @override
   String get ecgCoachUnderstood => 'Ho capito';
@@ -8560,7 +8560,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'Coach IA con il modello Pro: più veloce, più accurato, quota propria';
+      'FjeliaAI con il modello Pro: più veloce, più accurato, quota propria';
 
   @override
   String get proBenefitMemory =>
@@ -10721,7 +10721,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get coachingScopeNutrition => 'Alimentazione';
 
   @override
-  String get coachingScopeAiCoach => 'Note del coach IA';
+  String get coachingScopeAiCoach => 'Note di FjeliaAI';
 
   @override
   String get coachingScopeMedia => 'Foto e file';

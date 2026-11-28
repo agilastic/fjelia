@@ -28,8 +28,8 @@
   "debugModeSubtitle": "Mostra la pestanya DEBUG",
   "support": "Assistència",
   "reportBug": "Informa d'un error",
-  "aiCoach": "Entrenador IA",
-  "enableAiCoach": "Activa l'entrenador IA",
+  "aiCoach": "FjeliaAI",
+  "enableAiCoach": "Activa FjeliaAI",
   "onDeviceAiOrCloud": "IA al dispositiu o proveïdor al núvol",
   "provider": "Proveïdor",
   "model": "Model",
@@ -160,7 +160,7 @@
   "casualNone": "Cap",
   "casualGoalAfterRace": "S'aplica quan no hi ha cap objectiu de cursa.",
   "yourActivities": "Les teves activitats",
-  "usedByAiCoachAnd": "L'utilitzen l'entrenador IA i el pla d'entrenament. Els esports del pla es marquen amb ✦.",
+  "usedByAiCoachAnd": "L'utilitzen FjeliaAI i el pla d'entrenament. Els esports del pla es marquen amb ✦.",
   "calendarWeekStart": "Inici de setmana del calendari",
   "trainingSecGoals": "Objectius i esports",
   "trainingSecGoalsHint": "Objectius de cursa i els teus esports",
@@ -238,7 +238,7 @@
       }
     }
   },
-  "goalsAreSharedWithAi": "Els objectius es comparteixen amb l'entrenador IA. La prioritat A, B o C decideix com pondera el pla les teves curses.",
+  "goalsAreSharedWithAi": "Els objectius es comparteixen amb FjeliaAI. La prioritat A, B o C decideix com pondera el pla les teves curses.",
   "deletingWorkouts": "S'estan eliminant els entrenaments",
   "cityOrTown": "Ciutat o poble",
   "eGHannoverOrPalma": "p. ex. Hannover o Palma",
@@ -2046,7 +2046,7 @@
     }
   },
   "yourNote": "La teva nota",
-  "askAiCoach": "Pregunta a l'entrenador IA",
+  "askAiCoach": "Pregunta a FjeliaAI",
   "aiSettings": "Configuració d'IA",
   "askYourCoach": "Pregunta al teu entrenador…",
   "sendMessage": "Envia el missatge",
@@ -3788,9 +3788,9 @@
       }
     }
   },
-  "ecgAskCoach": "Parlar-ne amb l'entrenador IA",
+  "ecgAskCoach": "Parlar-ne amb FjeliaAI",
   "ecgCoachWarningTitle": "No és consell mèdic",
-  "ecgCoachWarningBody": "L'entrenador IA no és un metge i no pot fer cap diagnòstic. Un ECG de cinta pectoral només té una derivació: no pot descartar un infart ni altres malalties del cor, i l'anàlisi pot ser errònia.\n\nDolor o pressió al pit, falta d'aire, dolor al braç, la mandíbula o l'esquena, suor freda o desmai: truca ara al 112. No esperis la resposta de la IA.\n\nEls valors analitzats i 10 segons del senyal en brut van al model d'IA triat a la configuració d'IA.",
+  "ecgCoachWarningBody": "FjeliaAI no és un metge i no pot fer cap diagnòstic. Un ECG de cinta pectoral només té una derivació: no pot descartar un infart ni altres malalties del cor, i l'anàlisi pot ser errònia.\n\nDolor o pressió al pit, falta d'aire, dolor al braç, la mandíbula o l'esquena, suor freda o desmai: truca ara al 112. No esperis la resposta de la IA.\n\nEls valors analitzats i 10 segons del senyal en brut van al model d'IA triat a la configuració d'IA.",
   "ecgCoachUnderstood": "Entesos",
   "ecgCoachBanner": "No és consell mèdic. La IA no és un metge i no pot descartar un infart. Emergència: truca al 112.",
   "ecgCoachCardTitle": "Preanàlisi de l'ECG",
@@ -3977,7 +3977,7 @@
   "weatherDayPeak": "Màxim del dia",
   "weatherDayTotal": "Total del dia",
   "proTagline": "El teu coach. A nivell pro.",
-  "proBenefitCoach": "Coach d'IA amb el model Pro: més ràpid, més complet, quota pròpia",
+  "proBenefitCoach": "FjeliaAI amb el model Pro: més ràpid, més complet, quota pròpia",
   "proBenefitMemory": "Targetes de memòria: el que el teu coach ha de saber sempre",
   "proBenefitEcg": "Anàlisi detallada de l'ECG",
   "proBenefitCopy": "Copia respostes amb un toc",
@@ -4586,7 +4586,7 @@
   "coachingScopeHealth": "Salut",
   "coachingScopeEcg": "ECG",
   "coachingScopeNutrition": "Nutrició",
-  "coachingScopeAiCoach": "Notes de l'entrenador IA",
+  "coachingScopeAiCoach": "Notes de FjeliaAI",
   "coachingScopeMedia": "Fotos i fitxers",
   "messagesChoosePhoto": "Tria una foto",
   "messagesRemovePhoto": "Elimina la foto"

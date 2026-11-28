@@ -100,10 +100,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportBug => 'Zgłoś błąd';
 
   @override
-  String get aiCoach => 'Trener AI';
+  String get aiCoach => 'FjeliaAI';
 
   @override
-  String get enableAiCoach => 'Włącz trenera AI';
+  String get enableAiCoach => 'Włącz FjeliaAI';
 
   @override
   String get onDeviceAiOrCloud => 'AI na urządzeniu lub dostawca w chmurze';
@@ -396,7 +396,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get usedByAiCoachAnd =>
-      'Używane przez trenera AI i plan treningowy. Sporty z planu są oznaczone ✦.';
+      'Używane przez FjeliaAI i plan treningowy. Sporty z planu są oznaczone ✦.';
 
   @override
   String get calendarWeekStart => 'Początek tygodnia w kalendarzu';
@@ -551,7 +551,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get goalsAreSharedWithAi =>
-      'Cele są udostępniane trenerowi AI. Priorytety A, B i C decydują, jak plan waży Twoje starty względem siebie.';
+      'Cele są udostępniane FjeliaAI. Priorytety A, B i C decydują, jak plan waży Twoje starty względem siebie.';
 
   @override
   String get deletingWorkouts => 'Usuwanie treningów';
@@ -4100,7 +4100,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get yourNote => 'Twoja notatka';
 
   @override
-  String get askAiCoach => 'Zapytaj trenera AI';
+  String get askAiCoach => 'Zapytaj FjeliaAI';
 
   @override
   String get aiSettings => 'Ustawienia AI';
@@ -7956,14 +7956,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nagrywanie trwa przy wyłączonym ekranie';
 
   @override
-  String get ecgAskCoach => 'Omów z trenerem AI';
+  String get ecgAskCoach => 'Omów z FjeliaAI';
 
   @override
   String get ecgCoachWarningTitle => 'To nie jest porada medyczna';
 
   @override
   String get ecgCoachWarningBody =>
-      'Trener AI nie jest lekarzem i nie może postawić diagnozy. EKG z pasa piersiowego ma tylko jedno odprowadzenie: nie wyklucza zawału ani innej choroby serca, a analiza może być błędna.\n\nBól lub ucisk w klatce piersiowej, duszność, ból ręki, żuchwy lub pleców, zimny pot albo omdlenie: zadzwoń teraz pod 112 lub 999. Nie czekaj na odpowiedź AI.\n\nPrzeanalizowane wartości i 10 sekund surowego sygnału trafiają do modelu AI wybranego w ustawieniach AI.';
+      'FjeliaAI nie jest lekarzem i nie może postawić diagnozy. EKG z pasa piersiowego ma tylko jedno odprowadzenie: nie wyklucza zawału ani innej choroby serca, a analiza może być błędna.\n\nBól lub ucisk w klatce piersiowej, duszność, ból ręki, żuchwy lub pleców, zimny pot albo omdlenie: zadzwoń teraz pod 112 lub 999. Nie czekaj na odpowiedź AI.\n\nPrzeanalizowane wartości i 10 sekund surowego sygnału trafiają do modelu AI wybranego w ustawieniach AI.';
 
   @override
   String get ecgCoachUnderstood => 'Rozumiem';
@@ -8604,7 +8604,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get proBenefitCoach =>
-      'Trener AI z modelem Pro: szybszy, dokładniejszy, z własnym budżetem';
+      'FjeliaAI z modelem Pro: szybszy, dokładniejszy, z własnym budżetem';
 
   @override
   String get proBenefitMemory =>
@@ -10762,7 +10762,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get coachingScopeNutrition => 'Odżywianie';
 
   @override
-  String get coachingScopeAiCoach => 'Notatki trenera AI';
+  String get coachingScopeAiCoach => 'Notatki FjeliaAI';
 
   @override
   String get coachingScopeMedia => 'Zdjęcia i pliki';
