@@ -11,14 +11,15 @@ import 'activity_coach_context_test.dart' show act;
 void main() {
   final day = DateTime(2026, 11, 2, 7, 5);
 
-  /// 60 minutes at a steady 3 m/s; heart rate rises from 140 to 150.
+  /// 60 minutes at a steady 3 m/s, a sample every 5 seconds; heart rate
+  /// rises from 140 to 150.
   String samples() => jsonEncode([
-    for (var i = 0; i <= 60; i++)
+    for (var i = 0; i <= 720; i++)
       {
-        't': day.add(Duration(minutes: i)).millisecondsSinceEpoch,
-        'd': i * 180.0,
+        't': day.add(Duration(seconds: 5 * i)).millisecondsSinceEpoch,
+        'd': i * 15.0,
         'spd': 3.0,
-        'hr': i < 30 ? 140 : 150,
+        'hr': i < 360 ? 140 : 150,
       },
   ]);
 
@@ -42,9 +43,10 @@ void main() {
     expect(toon, contains('RecoveryH:36'));
     // Seconds turned into percent.
     expect(toon, contains('[HRZones%:Z1:10,Z2:70,Z3:20,Z4:0,Z5:0]'));
-    // Same speed, higher heart rate: drift of +7.1 %.
+    // Same speed, higher heart rate.
     expect(toon, contains('[Halves:First:5:33/km,HR140;Second:5:33/km,HR150'));
-    expect(toon, contains('HRDrift:+7.1%'));
+    // Decoupling leaves the warm-up out (activity_metrics): +5.3 %.
+    expect(toon, contains('Decoupling:+5.3%'));
     expect(toon, contains('[Around:14dBefore..3dAfter,N:3]'));
     expect(toon, contains('(-1),Sport:ride'));
     expect(toon, contains('(+2),Sport:run'));

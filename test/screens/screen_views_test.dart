@@ -1722,7 +1722,8 @@ void main() {
   }
   testWidgets('all main tabs open and settings is reachable', (tester) async {
     await render(tester, const HomeScreen(), 'navigation');
-    for (final title in ['PLAN', 'LOAD', 'COACH', 'DEBUG', 'HEALTH']) {
+    // DEBUG only shows in developer mode.
+    for (final title in ['PLAN', 'LOAD', 'FJELIA AI', 'COACH', 'HEALTH']) {
       await tester.tap(find.text(title));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: title);
