@@ -16,7 +16,7 @@ import 'config/secrets.dart';
 import 'providers/activity_file_import_provider.dart';
 import 'providers/coach_link_inbox.dart';
 import 'providers/messages_provider.dart'
-    show messagesProvider, openMessagesProvider;
+    show messagesProvider, openMessagesProvider, openPlanProvider;
 import 'providers/ai_coach_provider.dart' show aiCoachSettingsProvider;
 import 'services/ai_coach_settings.dart' show AiProvider;
 import 'providers/auth_provider.dart';
@@ -542,9 +542,9 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       if (call.method == 'wake') {
         return ref.read(messagesProvider.notifier).relay().then((_) => true);
       }
-      // A tap on the relay's "new message" push.
+      // A tap on the relay's "new message" or "plan changed" push.
       if (call.method == 'messagesOpened') {
-        ref.read(openMessagesProvider.notifier).state++;
+        _openRelay(call.arguments);
         return null;
       }
       if (call.method != 'received' && call.method != 'opened') return null;
@@ -555,13 +555,20 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       return null;
     });
     unawaited(ref.read(polarPushServiceProvider).takeOpened());
-    // A "new message" push whose tap launched the app.
+    // A relay push whose tap launched the app.
     unawaited(
-      polarPushChannel.invokeMethod<bool>('takeMessagesOpened').then((opened) {
-        if (opened == true) ref.read(openMessagesProvider.notifier).state++;
-      }, onError: (Object _) {}),
+      polarPushChannel
+          .invokeMethod<String>('takeMessagesOpened')
+          .then(_openRelay, onError: (Object _) {}),
     );
   }
+
+  /// The tab a tapped relay push is about: `plan` the Plan, else Coach.
+  void _openRelay(Object? kind) => switch (kind) {
+    null => null,
+    'plan' => ref.read(openPlanProvider.notifier).state++,
+    _ => ref.read(openMessagesProvider.notifier).state++,
+  };
 
   void _triggerSync() {
     ref.read(syncServiceProvider).migrateStrainToTrimp();

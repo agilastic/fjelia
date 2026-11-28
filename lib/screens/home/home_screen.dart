@@ -86,6 +86,8 @@ class _HomeState extends ConsumerState<HomeScreen> {
     });
     // A tap on a "new message" push: the Coach tab, with its conversations.
     ref.listen<int>(openMessagesProvider, (_, _) => setState(() => tab = 4));
+    // A tap on a "your coach changed your plan" push: the Plan tab.
+    ref.listen<int>(openPlanProvider, (_, _) => setState(() => tab = 1));
     final sync = ref.watch(syncProvider),
             // The switch lives in the developer menu: without it the stored
             // setting cannot be turned off again, so it does not count.

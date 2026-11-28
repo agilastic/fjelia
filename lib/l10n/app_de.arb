@@ -4633,5 +4633,12 @@
   "messagesPhotoSaved": "In Fotos gesichert.",
   "messagesPhotoNotSaved": "Nicht gesichert. Fjelia braucht eventuell die Erlaubnis, Fotos hinzuzufügen (Einstellungen › Fjelia › Fotos).",
   "coachingAi": "FjeliaAI darf es für {name} auswerten",
-  "coachingAiHelp": "Deine geteilten Daten gehen dann über Fjelia an einen KI-Anbieter, nur wenn {name} FjeliaAI nach dir fragt. Aus, bis du es einschaltest."
+  "coachingAiHelp": "Deine geteilten Daten gehen dann über Fjelia an einen KI-Anbieter, nur wenn {name} FjeliaAI nach dir fragt. Aus, bis du es einschaltest.",
+  "coachPlanChangedTitle": "{name} hat deinen Plan geändert",
+  "coachPlanAdded": "Neu: {title}, {day}",
+  "coachPlanMoved": "Verschoben: {title}, {from} → {to}",
+  "coachPlanChanged": "Geändert: {title}, {day}",
+  "coachPlanRemoved": "Gestrichen: {title}, {day}",
+  "coachPlanGotIt": "Verstanden",
+  "coachPlanReply": "Antworten"
 }

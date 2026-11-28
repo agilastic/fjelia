@@ -4600,5 +4600,12 @@
   "messagesPhotoSaved": "Lagret i Bilder.",
   "messagesPhotoNotSaved": "Ikke lagret. Fjelia trenger kanskje tillatelse til å legge til bilder (Innstillinger › Fjelia › Bilder).",
   "coachingAi": "La FjeliaAI analysere det for {name}",
-  "coachingAiHelp": "Dataene du deler går da gjennom Fjelia til en AI-leverandør, bare når {name} spør FjeliaAI om deg. Av til du slår det på."
+  "coachingAiHelp": "Dataene du deler går da gjennom Fjelia til en AI-leverandør, bare når {name} spør FjeliaAI om deg. Av til du slår det på.",
+  "coachPlanChangedTitle": "{name} har endret planen din",
+  "coachPlanAdded": "Lagt til: {title}, {day}",
+  "coachPlanMoved": "Flyttet: {title}, {from} → {to}",
+  "coachPlanChanged": "Endret: {title}, {day}",
+  "coachPlanRemoved": "Fjernet: {title}, {day}",
+  "coachPlanGotIt": "Skjønner",
+  "coachPlanReply": "Svar"
 }

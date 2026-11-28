@@ -10757,4 +10757,35 @@ class AppLocalizationsSk extends AppLocalizations {
   String coachingAiHelp(String name) {
     return 'Zdieľané údaje potom idú cez Fjeliu k poskytovateľovi AI, len keď sa $name spýta FjeliaAI na teba. Vypnuté, kým to nezapneš.';
   }
+
+  @override
+  String coachPlanChangedTitle(String name) {
+    return '$name zmenil(a) tvoj plán';
+  }
+
+  @override
+  String coachPlanAdded(String title, String day) {
+    return 'Pridané: $title, $day';
+  }
+
+  @override
+  String coachPlanMoved(String title, String from, String to) {
+    return 'Presunuté: $title, $from → $to';
+  }
+
+  @override
+  String coachPlanChanged(String title, String day) {
+    return 'Zmenené: $title, $day';
+  }
+
+  @override
+  String coachPlanRemoved(String title, String day) {
+    return 'Zrušené: $title, $day';
+  }
+
+  @override
+  String get coachPlanGotIt => 'Rozumiem';
+
+  @override
+  String get coachPlanReply => 'Odpovedať';
 }

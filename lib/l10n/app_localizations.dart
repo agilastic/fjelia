@@ -18476,6 +18476,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your shared data then goes to an AI provider through Fjelia, only when {name} asks FjeliaAI about you. Off unless you turn it on.'**
   String coachingAiHelp(String name);
+
+  /// No description provided for @coachPlanChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed your plan'**
+  String coachPlanChangedTitle(String name);
+
+  /// No description provided for @coachPlanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {title}, {day}'**
+  String coachPlanAdded(String title, String day);
+
+  /// No description provided for @coachPlanMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved: {title}, {from} → {to}'**
+  String coachPlanMoved(String title, String from, String to);
+
+  /// No description provided for @coachPlanChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {title}, {day}'**
+  String coachPlanChanged(String title, String day);
+
+  /// No description provided for @coachPlanRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed: {title}, {day}'**
+  String coachPlanRemoved(String title, String day);
+
+  /// No description provided for @coachPlanGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get coachPlanGotIt;
+
+  /// No description provided for @coachPlanReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get coachPlanReply;
 }
 
 class _AppLocalizationsDelegate

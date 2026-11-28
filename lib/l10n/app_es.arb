@@ -4600,5 +4600,12 @@
   "messagesPhotoSaved": "Guardada en Fotos.",
   "messagesPhotoNotSaved": "No guardada. Fjelia puede necesitar permiso para añadir fotos (Ajustes › Fjelia › Fotos).",
   "coachingAi": "Dejar que FjeliaAI lo analice para {name}",
-  "coachingAiHelp": "Tus datos compartidos van entonces a un proveedor de IA a través de Fjelia, solo cuando {name} pregunta a FjeliaAI por ti. Desactivado hasta que lo actives."
+  "coachingAiHelp": "Tus datos compartidos van entonces a un proveedor de IA a través de Fjelia, solo cuando {name} pregunta a FjeliaAI por ti. Desactivado hasta que lo actives.",
+  "coachPlanChangedTitle": "{name} ha cambiado tu plan",
+  "coachPlanAdded": "Añadido: {title}, {day}",
+  "coachPlanMoved": "Movido: {title}, {from} → {to}",
+  "coachPlanChanged": "Cambiado: {title}, {day}",
+  "coachPlanRemoved": "Quitado: {title}, {day}",
+  "coachPlanGotIt": "Entendido",
+  "coachPlanReply": "Responder"
 }

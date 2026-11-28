@@ -10711,4 +10711,35 @@ class AppLocalizationsNb extends AppLocalizations {
   String coachingAiHelp(String name) {
     return 'Dataene du deler går da gjennom Fjelia til en AI-leverandør, bare når $name spør FjeliaAI om deg. Av til du slår det på.';
   }
+
+  @override
+  String coachPlanChangedTitle(String name) {
+    return '$name har endret planen din';
+  }
+
+  @override
+  String coachPlanAdded(String title, String day) {
+    return 'Lagt til: $title, $day';
+  }
+
+  @override
+  String coachPlanMoved(String title, String from, String to) {
+    return 'Flyttet: $title, $from → $to';
+  }
+
+  @override
+  String coachPlanChanged(String title, String day) {
+    return 'Endret: $title, $day';
+  }
+
+  @override
+  String coachPlanRemoved(String title, String day) {
+    return 'Fjernet: $title, $day';
+  }
+
+  @override
+  String get coachPlanGotIt => 'Skjønner';
+
+  @override
+  String get coachPlanReply => 'Svar';
 }

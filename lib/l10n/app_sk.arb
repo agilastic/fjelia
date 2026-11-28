@@ -4600,5 +4600,12 @@
   "messagesPhotoSaved": "Uložené do Fotiek.",
   "messagesPhotoNotSaved": "Neuložené. Fjelia možno potrebuje povolenie pridávať fotky (Nastavenia › Fjelia › Fotky).",
   "coachingAi": "Nechať FjeliaAI analyzovať to pre: {name}",
-  "coachingAiHelp": "Zdieľané údaje potom idú cez Fjeliu k poskytovateľovi AI, len keď sa {name} spýta FjeliaAI na teba. Vypnuté, kým to nezapneš."
+  "coachingAiHelp": "Zdieľané údaje potom idú cez Fjeliu k poskytovateľovi AI, len keď sa {name} spýta FjeliaAI na teba. Vypnuté, kým to nezapneš.",
+  "coachPlanChangedTitle": "{name} zmenil(a) tvoj plán",
+  "coachPlanAdded": "Pridané: {title}, {day}",
+  "coachPlanMoved": "Presunuté: {title}, {from} → {to}",
+  "coachPlanChanged": "Zmenené: {title}, {day}",
+  "coachPlanRemoved": "Zrušené: {title}, {day}",
+  "coachPlanGotIt": "Rozumiem",
+  "coachPlanReply": "Odpovedať"
 }

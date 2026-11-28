@@ -10747,4 +10747,35 @@ class AppLocalizationsFi extends AppLocalizations {
   String coachingAiHelp(String name) {
     return 'Jakamasi tiedot menevät silloin Fjelian kautta tekoälypalvelulle, vain kun $name kysyy FjeliaAI:lta sinusta. Pois päältä, kunnes kytket sen päälle.';
   }
+
+  @override
+  String coachPlanChangedTitle(String name) {
+    return '$name muutti suunnitelmaasi';
+  }
+
+  @override
+  String coachPlanAdded(String title, String day) {
+    return 'Lisätty: $title, $day';
+  }
+
+  @override
+  String coachPlanMoved(String title, String from, String to) {
+    return 'Siirretty: $title, $from → $to';
+  }
+
+  @override
+  String coachPlanChanged(String title, String day) {
+    return 'Muutettu: $title, $day';
+  }
+
+  @override
+  String coachPlanRemoved(String title, String day) {
+    return 'Poistettu: $title, $day';
+  }
+
+  @override
+  String get coachPlanGotIt => 'Selvä';
+
+  @override
+  String get coachPlanReply => 'Vastaa';
 }

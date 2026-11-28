@@ -4600,5 +4600,12 @@
   "messagesPhotoSaved": "Desada a Fotos.",
   "messagesPhotoNotSaved": "No s’ha desat. Pot ser que Fjelia necessiti permís per afegir fotos (Configuració › Fjelia › Fotos).",
   "coachingAi": "Deixa que FjeliaAI ho analitzi per a {name}",
-  "coachingAiHelp": "Les dades compartides van llavors a un proveïdor d’IA a través de Fjelia, només quan {name} pregunta a FjeliaAI per tu. Desactivat fins que ho activis."
+  "coachingAiHelp": "Les dades compartides van llavors a un proveïdor d’IA a través de Fjelia, només quan {name} pregunta a FjeliaAI per tu. Desactivat fins que ho activis.",
+  "coachPlanChangedTitle": "{name} ha canviat el teu pla",
+  "coachPlanAdded": "Afegit: {title}, {day}",
+  "coachPlanMoved": "Mogut: {title}, {from} → {to}",
+  "coachPlanChanged": "Canviat: {title}, {day}",
+  "coachPlanRemoved": "Tret: {title}, {day}",
+  "coachPlanGotIt": "Entesos",
+  "coachPlanReply": "Respon"
 }

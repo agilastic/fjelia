@@ -75,7 +75,8 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
   private var channel: FlutterMethodChannel?
   private var tokenResult: FlutterResult?
   private var pendingOpen = false
-  private var pendingMessagesOpen = false
+  /// The relay push ("message" or "plan") whose tap launched the app.
+  private var pendingRelayOpen: String?
 
   static func register(with registrar: FlutterPluginRegistrar) {}
 
@@ -110,8 +111,8 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
         }
         result(nil)
       case "takeMessagesOpened":
-        result(self.pendingMessagesOpen)
-        self.pendingMessagesOpen = false
+        result(self.pendingRelayOpen)
+        self.pendingRelayOpen = nil
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -172,7 +173,12 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
 
   /// The relay's "new message" push: says only that a message came.
   private static func isRelayMessage(_ notification: UNNotification) -> Bool {
-    notification.request.content.userInfo["relay"] as? String == "message"
+    relayKind(notification) == "message"
+  }
+
+  /// "message" or "plan" for the relay's visible pushes, else nil.
+  private static func relayKind(_ notification: UNNotification) -> String? {
+    notification.request.content.userInfo["relay"] as? String
   }
 
   // flutter_local_notifications ignores pushes that are not its own and
@@ -182,8 +188,8 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    // In front the app is listening and shows the message itself.
-    if PolarPushChannel.isRelayMessage(notification) {
+    // In front the app is listening and shows it itself.
+    if PolarPushChannel.relayKind(notification) != nil {
       completionHandler([])
       return
     }
@@ -197,11 +203,11 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
     didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
-    if PolarPushChannel.isRelayMessage(response.notification) {
+    if let kind = PolarPushChannel.relayKind(response.notification) {
       // A running app switches at once; one this tap launched asks for it
       // (twice is harmless: the same tab).
-      pendingMessagesOpen = true
-      channel?.invokeMethod("messagesOpened", arguments: nil)
+      pendingRelayOpen = kind
+      channel?.invokeMethod("messagesOpened", arguments: kind)
       completionHandler()
       return
     }

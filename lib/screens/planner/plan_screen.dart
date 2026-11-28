@@ -20,6 +20,7 @@ import '../../l10n/plan_text.dart' show absenceKindLabel;
 import '../../theme/fjelia_style.dart' show fjAccent;
 import '../../widgets/app_widgets.dart';
 import '../../widgets/plan_timeline.dart';
+import 'coach_plan_news_card.dart';
 import 'plan_adjustments_card.dart';
 import 'plan_overview_cards.dart';
 import 'plan_proposal_cards.dart';
@@ -73,7 +74,9 @@ class _PlanState extends ConsumerState<PlanScreen> {
           128,
         ),
         children: [
-          // Waiting for an answer: first, above everything else.
+          // What the coach changed, then what waits for an answer: first,
+          // above everything else.
+          const CoachPlanNewsCards(),
           const PlanProposalCards(),
           const OpenAbsenceCard(),
           const PlanWeatherStrip(),

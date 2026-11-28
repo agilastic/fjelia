@@ -10790,4 +10790,35 @@ class AppLocalizationsCa extends AppLocalizations {
   String coachingAiHelp(String name) {
     return 'Les dades compartides van llavors a un proveïdor d’IA a través de Fjelia, només quan $name pregunta a FjeliaAI per tu. Desactivat fins que ho activis.';
   }
+
+  @override
+  String coachPlanChangedTitle(String name) {
+    return '$name ha canviat el teu pla';
+  }
+
+  @override
+  String coachPlanAdded(String title, String day) {
+    return 'Afegit: $title, $day';
+  }
+
+  @override
+  String coachPlanMoved(String title, String from, String to) {
+    return 'Mogut: $title, $from → $to';
+  }
+
+  @override
+  String coachPlanChanged(String title, String day) {
+    return 'Canviat: $title, $day';
+  }
+
+  @override
+  String coachPlanRemoved(String title, String day) {
+    return 'Tret: $title, $day';
+  }
+
+  @override
+  String get coachPlanGotIt => 'Entesos';
+
+  @override
+  String get coachPlanReply => 'Respon';
 }

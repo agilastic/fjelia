@@ -4,3 +4,6 @@
 
 /* Relay push for a chat message: only that one came (no sender, no content). */
 "RELAY_NEW_MESSAGE" = "Nowa wiadomość";
+
+/* Relay push for a coach's plan change: only that (no content). */
+"RELAY_PLAN_CHANGED" = "Trener zmienił Twój plan";

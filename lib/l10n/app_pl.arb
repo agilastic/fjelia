@@ -5763,5 +5763,12 @@
   "messagesPhotoSaved": "Zachowano w Zdjęciach.",
   "messagesPhotoNotSaved": "Nie zachowano. Fjelia może potrzebować zgody na dodawanie zdjęć (Ustawienia › Fjelia › Zdjęcia).",
   "coachingAi": "Pozwól FjeliaAI analizować je dla: {name}",
-  "coachingAiHelp": "Udostępniane dane trafiają wtedy przez Fjelia do dostawcy AI, tylko gdy {name} pyta FjeliaAI o Ciebie. Wyłączone, dopóki tego nie włączysz."
+  "coachingAiHelp": "Udostępniane dane trafiają wtedy przez Fjelia do dostawcy AI, tylko gdy {name} pyta FjeliaAI o Ciebie. Wyłączone, dopóki tego nie włączysz.",
+  "coachPlanChangedTitle": "{name} zmienia Twój plan",
+  "coachPlanAdded": "Dodano: {title}, {day}",
+  "coachPlanMoved": "Przeniesiono: {title}, {from} → {to}",
+  "coachPlanChanged": "Zmieniono: {title}, {day}",
+  "coachPlanRemoved": "Usunięto: {title}, {day}",
+  "coachPlanGotIt": "Rozumiem",
+  "coachPlanReply": "Odpowiedz"
 }

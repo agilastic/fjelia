@@ -591,6 +591,10 @@ class MessagesNotifier extends Notifier<MessagesState>
 /// tab.
 final openMessagesProvider = StateProvider<int>((ref) => 0);
 
+/// Bumped by a tap on a "your coach changed your plan" push: the home
+/// screen shows the Plan tab.
+final openPlanProvider = StateProvider<int>((ref) => 0);
+
 final messagesProvider = NotifierProvider<MessagesNotifier, MessagesState>(
   MessagesNotifier.new,
 );

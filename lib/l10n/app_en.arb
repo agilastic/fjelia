@@ -5907,5 +5907,17 @@
   "coachingAi": "Let FjeliaAI analyse it for {name}",
   "coachingAiHelp": "Your shared data then goes to an AI provider through Fjelia, only when {name} asks FjeliaAI about you. Off unless you turn it on.",
   "@coachingAi": {"placeholders": {"name": {"type": "String"}}},
-  "@coachingAiHelp": {"placeholders": {"name": {"type": "String"}}}
+  "@coachingAiHelp": {"placeholders": {"name": {"type": "String"}}},
+  "coachPlanChangedTitle": "{name} changed your plan",
+  "coachPlanAdded": "Added: {title}, {day}",
+  "coachPlanMoved": "Moved: {title}, {from} → {to}",
+  "coachPlanChanged": "Changed: {title}, {day}",
+  "coachPlanRemoved": "Removed: {title}, {day}",
+  "coachPlanGotIt": "Got it",
+  "coachPlanReply": "Reply",
+  "@coachPlanChangedTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@coachPlanAdded": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
+  "@coachPlanMoved": {"placeholders": {"title": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
+  "@coachPlanChanged": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
+  "@coachPlanRemoved": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}}
 }
