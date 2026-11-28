@@ -1,4 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:fjelia_views/fjelia_views.dart';
+import 'package:fjelia_views/image_actions.dart';
+import 'package:fjelia_views/image_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +10,8 @@ import 'package:intl/intl.dart';
 
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
+import '../../theme/fjelia_style.dart';
+import '../../widgets/app_widgets.dart' show mint;
 import '../../widgets/person_avatar.dart';
 import 'messages_screen.dart' show RelayProblemNote;
 
@@ -83,6 +89,31 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     await _load();
   }
 
+  /// All group members: names + pictures (`MessagePerson.photo`).
+  List<FjeliaGroupMember> _groupMembers(ThreadRow row) => [
+    for (final m in row.members)
+      FjeliaGroupMember(
+        name: _people[m.person]?.shownName ?? m.name,
+        person: m.person,
+        photo: _people[m.person]?.photo,
+      ),
+  ];
+
+  /// Share (`share_plus`) + save-to-album (`image_gallery_saver`) actions for
+  /// the shared `FjeliaImageViewer`. Best-effort; no app-local viewer copy.
+  List<Widget> _imageActions(Uint8List bytes) => [
+    IconButton(
+      tooltip: 'Share',
+      icon: const Icon(Icons.share),
+      onPressed: () => fjeliaShareImage(bytes, name: 'fjelia_photo.jpg'),
+    ),
+    IconButton(
+      tooltip: 'Save to album',
+      icon: const Icon(Icons.download),
+      onPressed: () => fjeliaSaveImageToGallery(bytes, name: 'fjelia_photo'),
+    ),
+  ];
+
   Future<void> _leave() async {
     await ref.read(messagesProvider.notifier).leave(widget.thread);
     await _load();
@@ -122,7 +153,20 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
         title: Row(
           children: [
             if (row != null && row.kind == ThreadKind.direct) ...[
-              PersonAvatar(name: row.title, photo: row.photo, radius: 16),
+              // coach/owner picture on top of chat -> zoom
+              GestureDetector(
+                onTap: () {
+                  final photo = row.photo;
+                  if (photo == null) return;
+                  showFjeliaImageViewer(
+                    context,
+                    image: MemoryImage(photo),
+                    title: row.title,
+                    actions: _imageActions(photo),
+                  );
+                },
+                child: PersonAvatar(name: row.title, photo: row.photo, radius: 16),
+              ),
               const SizedBox(width: 10),
             ],
             Expanded(
@@ -130,6 +174,15 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
             ),
           ],
         ),
+        bottom: row?.kind == ThreadKind.group
+            ? PreferredSize(
+                preferredSize: const Size.fromHeight(52),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                  child: FjeliaGroupMembers(members: _groupMembers(row!)),
+                ),
+              )
+            : null,
         actions: [
           if (row != null &&
               row.kind == ThreadKind.group &&
@@ -156,56 +209,87 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               children: [
                 for (final s in _events)
                   if (s.event.type == EventType.text)
-                    Align(
-                      alignment: s.event.sender == me
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: MediaQuery.sizeOf(context).width * .78,
-                        ),
-                        child: Card(
-                          color: s.event.sender == me
-                              ? scheme.primaryContainer
-                              : scheme.surfaceContainerHighest,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (row?.kind == ThreadKind.group &&
-                                    s.event.sender != me)
-                                  Text(
-                                    nameOf(s.event.sender),
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.labelSmall,
-                                  ),
-                                if (s.event.photo case final photo?)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 4,
+                    Padding(
+                      // space between bubbles; CardTheme margin is zero
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Align(
+                        alignment: s.event.sender == me
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: MediaQuery.sizeOf(context).width * .78,
+                          ),
+                          child: Card(
+                            // Fjelia Aurora: calm panel, accent edge, readable
+                            // `fjInk`; no light-blue `primaryContainer`.
+                            color: s.event.sender == me
+                                ? fjPanel
+                                : scheme.surfaceContainerHighest,
+                            shape: s.event.sender == me
+                                ? RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                    side: fjEdge([fjAccent(mint)]),
+                                  )
+                                : null,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (row?.kind == ThreadKind.group &&
+                                      s.event.sender != me)
+                                    Text(
+                                      nameOf(s.event.sender),
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.labelSmall,
                                     ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
-                                      child: Image.memory(
-                                        photo.bytes,
-                                        gaplessPlayback: true,
+                                  if (s.event.photo case final photo?)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4,
+                                      ),
+                                      child: GestureDetector(
+                                        onTap: () => showFjeliaImageViewer(
+                                          context,
+                                          image: MemoryImage(photo.bytes),
+                                          title: nameOf(s.event.sender),
+                                          actions: _imageActions(photo.bytes),
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(8),
+                                          child: Image.memory(
+                                            photo.bytes,
+                                            gaplessPlayback: true,
+                                          ),
+                                        ),
                                       ),
                                     ),
+                                  if ((s.event.text ?? '').isNotEmpty)
+                                    Text(
+                                      s.event.text!,
+                                      style: s.event.sender == me
+                                          ? TextStyle(color: fjInk)
+                                          : null,
+                                    ),
+                                  Text(
+                                    s.outgoing && !s.relayed
+                                        ? '${time.format(s.event.sent.toLocal())} · ${l10n.messagesWaiting}'
+                                        : time.format(s.event.sent.toLocal()),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall?.copyWith(
+                                      color: s.event.sender == me
+                                          ? fjMuted
+                                          : null,
+                                    ),
                                   ),
-                                if ((s.event.text ?? '').isNotEmpty)
-                                  Text(s.event.text!),
-                                Text(
-                                  s.outgoing && !s.relayed
-                                      ? '${time.format(s.event.sent.toLocal())} · ${l10n.messagesWaiting}'
-                                      : time.format(s.event.sent.toLocal()),
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),

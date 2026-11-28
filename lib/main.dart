@@ -132,7 +132,7 @@ Future<void> healthBackgroundMain() async {
     final strings = await currentLocalizations();
     final language = strings.localeName;
     setActiveLocale(Locale(language));
-    final db = openAppDatabase();
+    final db = openAppDatabase(engine: 'healthBackground');
     try {
       final gateway = FlutterLocalNotificationGateway(language: language);
       final training = HrvTrainingService(db);

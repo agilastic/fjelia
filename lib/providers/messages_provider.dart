@@ -75,6 +75,7 @@ class MessagesNotifier extends Notifier<MessagesState>
   @override
   MessagesState build() {
     WidgetsBinding.instance.addObserver(this);
+    // Long-polling is primary; periodic relay is only a fallback backstop.
     _timer = Timer.periodic(const Duration(minutes: 2), (_) => relay());
     ref.onDispose(() {
       _timer?.cancel();
@@ -371,6 +372,7 @@ class MessagesNotifier extends Notifier<MessagesState>
 
   /// Something changed (a sync, a message written): show it, and send.
   void changed() {
+    _pending = true; // not lost if a relay is already in flight
     unawaited(_refresh());
     unawaited(relay());
   }
@@ -415,28 +417,48 @@ class MessagesNotifier extends Notifier<MessagesState>
     }
   }
 
-  /// Sends what waits and takes what arrived.
+  /// HTTP long-polling hold for relay receive; periodic relay is only a
+  /// fallback, not primary. Shared core; no app-local copy.
+  static const _longPollWait = Duration(seconds: 25);
+
+  bool _pending = false;
+
+  /// Sends what waits and takes what arrived. One at a time; if anything
+  /// changed while a relay was in flight, run once more (`_pending`) instead
+  /// of dropping it; receive uses HTTP long-polling ([_longPollWait]).
   Future<void> relay() async {
-    if (_running) return;
+    if (_running) {
+      _pending = true;
+      return;
+    }
     _running = true;
     String? problem;
     try {
       final me = await _open();
       final db = ref.read(databaseProvider);
-      await MessageRelay(
-        db,
-        me,
-        _relay,
-        secureSecrets,
-        links: _book,
-        // This athlete's training to their coaches, plan changes back.
-        changes: ChangeRelay(
-          me: me,
-          book: _book,
-          databaseOf: (athlete) => athlete == me.personId ? db : null,
-        ),
-      ).run();
-      unawaited(_registerWake());
+      do {
+        _pending = false;
+        problem = null;
+        try {
+          await MessageRelay(
+            db,
+            me,
+            _relay,
+            secureSecrets,
+            links: _book,
+            // This athlete's training to their coaches, plan changes back.
+            changes: ChangeRelay(
+              me: me,
+              book: _book,
+              databaseOf: (athlete) => athlete == me.personId ? db : null,
+            ),
+          ).run(receiveWait: _longPollWait);
+          unawaited(_registerWake());
+        } on Object catch (e) {
+          problem = '$e';
+          log('[Messages] relay: $e');
+        }
+      } while (_pending && problem == null);
     } on Object catch (e) {
       problem = '$e';
       log('[Messages] relay: $e');
