@@ -18410,6 +18410,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove photo'**
   String get messagesRemovePhoto;
+
+  /// No description provided for @messagesRelayProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia\'s server cannot pass messages right now. They wait on this phone and go out by themselves once it can.'**
+  String get messagesRelayProblem;
 }
 
 class _AppLocalizationsDelegate

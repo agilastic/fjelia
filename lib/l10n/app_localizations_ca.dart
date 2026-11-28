@@ -10748,4 +10748,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Elimina la foto';
+
+  @override
+  String get messagesRelayProblem =>
+      'El servidor de Fjelia no pot passar missatges ara mateix. Esperen en aquest telèfon i surten sols tan aviat com pugui.';
 }

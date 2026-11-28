@@ -221,6 +221,8 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
         child: ListView(
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
+            if (ref.watch(messagesProvider).relayProblem != null)
+              RelayProblemNote(l10n.messagesRelayProblem),
             if (_threads.isEmpty && _contacts.isEmpty)
               Padding(
                 padding: const EdgeInsets.all(24),
@@ -337,3 +339,39 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     );
   }
 }
+
+/// Why messages wait: Fjelia's server did not answer the last time.
+class RelayProblemNote extends StatelessWidget {
+  const RelayProblemNote(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.errorContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      children: [
+        Icon(
+          Icons.cloud_off_outlined,
+          size: 18,
+          color: Theme.of(context).colorScheme.onErrorContainer,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onErrorContainer,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+

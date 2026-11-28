@@ -10705,4 +10705,8 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Poista kuva';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelian palvelin ei voi välittää viestejä juuri nyt. Ne odottavat tässä puhelimessa ja lähtevät itsestään heti, kun se onnistuu.';
 }

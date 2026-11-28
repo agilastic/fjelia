@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
+import 'messages_screen.dart' show RelayProblemNote;
 
 /// One conversation: with the coach, or a coach's group.
 class ThreadScreen extends ConsumerStatefulWidget {
@@ -126,6 +127,8 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
       ),
       body: Column(
         children: [
+          if (ref.watch(messagesProvider).relayProblem != null)
+            RelayProblemNote(l10n.messagesRelayProblem),
           Expanded(
             child: ListView(
               controller: _scroll,

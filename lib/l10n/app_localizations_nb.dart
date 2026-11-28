@@ -10670,4 +10670,8 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Fjern bilde';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelias server kan ikke sende meldinger videre akkurat nå. De venter på denne telefonen og sendes av seg selv så snart det går.';
 }

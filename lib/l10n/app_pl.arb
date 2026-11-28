@@ -5752,5 +5752,6 @@
   "coachingScopeAiCoach": "Notatki FjeliaAI",
   "coachingScopeMedia": "Zdjęcia i pliki",
   "messagesChoosePhoto": "Wybierz zdjęcie",
-  "messagesRemovePhoto": "Usuń zdjęcie"
+  "messagesRemovePhoto": "Usuń zdjęcie",
+  "messagesRelayProblem": "Serwer Fjelii nie może teraz przekazywać wiadomości. Czekają na tym telefonie i wyjdą same, gdy tylko będzie to możliwe."
 }

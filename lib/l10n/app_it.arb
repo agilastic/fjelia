@@ -4589,5 +4589,6 @@
   "coachingScopeAiCoach": "Note di FjeliaAI",
   "coachingScopeMedia": "Foto e file",
   "messagesChoosePhoto": "Scegli foto",
-  "messagesRemovePhoto": "Rimuovi foto"
+  "messagesRemovePhoto": "Rimuovi foto",
+  "messagesRelayProblem": "Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile."
 }

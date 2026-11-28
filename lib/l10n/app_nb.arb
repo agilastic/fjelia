@@ -4589,5 +4589,6 @@
   "coachingScopeAiCoach": "FjeliaAI-notater",
   "coachingScopeMedia": "Bilder og filer",
   "messagesChoosePhoto": "Velg bilde",
-  "messagesRemovePhoto": "Fjern bilde"
+  "messagesRemovePhoto": "Fjern bilde",
+  "messagesRelayProblem": "Fjelias server kan ikke sende meldinger videre akkurat nå. De venter på denne telefonen og sendes av seg selv så snart det går."
 }

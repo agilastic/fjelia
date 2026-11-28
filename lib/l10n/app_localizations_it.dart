@@ -10731,4 +10731,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Rimuovi foto';
+
+  @override
+  String get messagesRelayProblem =>
+      'Il server di Fjelia al momento non può inoltrare messaggi. Restano su questo telefono e partono da soli appena possibile.';
 }

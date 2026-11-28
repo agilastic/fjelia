@@ -10716,4 +10716,8 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Odstrániť fotku';
+
+  @override
+  String get messagesRelayProblem =>
+      'Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde.';
 }

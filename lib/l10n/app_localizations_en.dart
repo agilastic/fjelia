@@ -10676,4 +10676,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Remove photo';
+
+  @override
+  String get messagesRelayProblem =>
+      'Fjelia\'s server cannot pass messages right now. They wait on this phone and go out by themselves once it can.';
 }

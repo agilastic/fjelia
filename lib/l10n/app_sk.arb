@@ -4589,5 +4589,6 @@
   "coachingScopeAiCoach": "Poznámky FjeliaAI",
   "coachingScopeMedia": "Fotky a súbory",
   "messagesChoosePhoto": "Vybrať fotku",
-  "messagesRemovePhoto": "Odstrániť fotku"
+  "messagesRemovePhoto": "Odstrániť fotku",
+  "messagesRelayProblem": "Server Fjelie teraz nemôže odovzdávať správy. Čakajú v tomto telefóne a odídu samé, len čo to pôjde."
 }

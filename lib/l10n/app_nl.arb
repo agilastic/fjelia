@@ -5752,5 +5752,6 @@
   "coachingScopeAiCoach": "FjeliaAI-notities",
   "coachingScopeMedia": "Foto's en bestanden",
   "messagesChoosePhoto": "Foto kiezen",
-  "messagesRemovePhoto": "Foto verwijderen"
+  "messagesRemovePhoto": "Foto verwijderen",
+  "messagesRelayProblem": "De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan."
 }

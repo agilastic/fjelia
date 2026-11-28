@@ -10742,4 +10742,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get messagesRemovePhoto => 'Foto verwijderen';
+
+  @override
+  String get messagesRelayProblem =>
+      'De server van Fjelia kan nu geen berichten doorgeven. Ze wachten op deze telefoon en gaan vanzelf weg zodra het weer kan.';
 }
