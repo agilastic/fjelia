@@ -79,7 +79,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     return Scaffold(
       appBar: widget.embedded ? null : AppBar(title: Text(l10n.messagesTitle)),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(messagesProvider.notifier).relay(),
+        onRefresh: () => ref.read(messagesProvider.notifier).relay(data: true),
         child: ListView(
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [

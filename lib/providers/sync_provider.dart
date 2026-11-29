@@ -17,7 +17,9 @@ import '../services/health_connect_service.dart' show HealthAccess;
 import '../services/sync_service.dart';
 import '../services/workout_background.dart';
 import '../services/widget_data_service.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'ai_coach_provider.dart';
 import 'auth_provider.dart';
 import 'coros_provider.dart';
@@ -32,6 +34,7 @@ import 'hilo_sync_provider.dart';
 import 'hr_zone_sync_provider.dart';
 import '../services/hr_zone_history.dart';
 import 'hrv_reminder_provider.dart';
+import 'messages_provider.dart';
 import 'missed_workout_provider.dart';
 import 'nearby_sync_provider.dart';
 import '../services/vitals_retention.dart';
@@ -728,12 +731,12 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // Heart rate and blood pressure older than two days keep one value per
     // 15 minutes. Never blocks the sync.
     unawaited(
-      VitalsRetentionService(_ref.read(databaseProvider)).run().catchError((
-        Object e,
-      ) {
-        log('[Retention] $e');
-        return (bpRemoved: 0, hrRemoved: 0);
-      }),
+      VitalsRetentionService(_ref.read(databaseProvider))
+          .run()
+          .catchError((Object e) {
+            log('[Retention] $e');
+            return (bpRemoved: 0, hrRemoved: 0);
+          }),
     );
     // The week's training is in: last week's review, if a new week began.
     unawaited(_ref.read(weeklyReviewSchedulerProvider).runIfDue());
@@ -748,6 +751,8 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // Something to ask about: told a few minutes later when the app is
     // already in the background.
     unawaited(_ref.read(planProposalLifecycleProvider).afterSync());
+    // What came in goes on to the athlete's coaches (summaries).
+    unawaited(_ref.read(messagesProvider.notifier).relay(data: true));
     // Imported exercise sets may have arrived with the activities.
     invalidateStrength(_ref.invalidate);
     // Check the actual briefing context after every sync. Import counts are too

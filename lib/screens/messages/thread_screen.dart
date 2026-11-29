@@ -197,7 +197,11 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                     actions: _imageActions(photo),
                   );
                 },
-                child: PersonAvatar(name: row.title, photo: row.photo, radius: 16),
+                child: PersonAvatar(
+                  name: row.title,
+                  photo: row.photo,
+                  radius: 16,
+                ),
               ),
               const SizedBox(width: 10),
             ],
@@ -276,9 +280,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                       s.event.sender != me)
                                     Text(
                                       nameOf(s.event.sender),
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.labelSmall,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
                                     ),
                                   if (s.event.photo case final photo?)
                                     Padding(
@@ -293,7 +297,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                           actions: _imageActions(photo.bytes),
                                         ),
                                         child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                           child: Image.memory(
                                             photo.bytes,
                                             gaplessPlayback: true,
@@ -312,13 +318,12 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                     s.outgoing && !s.relayed
                                         ? '${time.format(s.event.sent.toLocal())} · ${l10n.messagesWaiting}'
                                         : time.format(s.event.sent.toLocal()),
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.bodySmall?.copyWith(
-                                      color: s.event.sender == me
-                                          ? fjMuted
-                                          : null,
-                                    ),
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(
+                                          color: s.event.sender == me
+                                              ? fjMuted
+                                              : null,
+                                        ),
                                   ),
                                 ],
                               ),

@@ -281,7 +281,9 @@ class MessagesNotifier extends Notifier<MessagesState>
   /// directory cannot be reached.
   Future<List<ListingReview>> coachReviews(String coach) async {
     try {
-      return [for (final r in await _relay.reviews(coach)) ?ListingReview.read(r)];
+      return [
+        for (final r in await _relay.reviews(coach)) ?ListingReview.read(r),
+      ];
     } on Object {
       return const [];
     }
@@ -465,10 +467,8 @@ class MessagesNotifier extends Notifier<MessagesState>
     return raw == null ? <String>{} : {...(jsonDecode(raw) as List).cast()};
   }
 
-  Future<void> _markAsked(String coach) async => secureSecrets.write(
-    _askedKey,
-    jsonEncode([...await _asked(), coach]),
-  );
+  Future<void> _markAsked(String coach) async =>
+      secureSecrets.write(_askedKey, jsonEncode([...await _asked(), coach]));
 
   /// Coaches and athletes to write to; not a coach who was asked and has
   /// not said yes yet (what one writes would not reach them).
@@ -681,10 +681,16 @@ class MessagesNotifier extends Notifier<MessagesState>
 
   bool _pending = false;
 
+  /// Training data to coaches waits for this: set after a sync and on a
+  /// pull to refresh, not on every message, so the relay stays light.
+  bool _dataWaiting = true;
+
   /// Sends what waits and takes what arrived. One at a time; if anything
   /// changed while a relay was in flight, run once more (`_pending`) instead
   /// of dropping it; receive uses HTTP long-polling ([_longPollWait]).
-  Future<void> relay() async {
+  /// [data]: also the training data for coaches (after a sync).
+  Future<void> relay({bool data = false}) async {
+    if (data) _dataWaiting = true;
     if (_running) {
       _pending = true;
       return;
@@ -697,6 +703,8 @@ class MessagesNotifier extends Notifier<MessagesState>
       do {
         _pending = false;
         problem = null;
+        final data = _dataWaiting;
+        _dataWaiting = false;
         try {
           await MessageRelay(
             db,
@@ -712,9 +720,10 @@ class MessagesNotifier extends Notifier<MessagesState>
             ),
             // Sending only while listening: what arrives is the loop's, and
             // a message written now goes out now.
-          ).run(receive: !_listening);
+          ).run(receive: !_listening, data: data);
           unawaited(_registerWake());
         } on Object catch (e) {
+          if (data) _dataWaiting = true;
           problem = '$e';
           log('[Messages] relay: $e');
         }

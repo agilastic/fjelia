@@ -181,7 +181,7 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: () async {
-                await _messages.relay();
+                await _messages.relay(data: true);
                 await _load();
               },
               child: ListView(
