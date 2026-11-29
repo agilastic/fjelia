@@ -3258,7 +3258,7 @@
   "aiOnboardingStep": "Vaihe 2/3",
   "aiOnboardingTitle": "Valmentajasi.\nSinun tavallasi.",
   "aiOnboardingSubtitle": "Muuta terveystietosi vinkeiksi parempaan harjoitteluun ja palautumiseen.",
-  "aiOnboardingChoose": "VALITSE TEKOÄLYVALMENTAJASI",
+  "aiOnboardingChoose": "OTA FJELIAAI KÄYTTÖÖN",
   "aiOnboardingFreeDetail": "Maksuton · Ei tekoälytiliä",
   "aiOnboardingFreeBody": "Pilvitekoäly harjoitteluun ja palautumiseen.",
   "aiOnboardingRecommended": "Suositeltu",
@@ -4647,5 +4647,8 @@
   "addCoachFind": "Etsi valmentaja",
   "addCoachNotFound": "Millään valmentajalla ei ole tätä koodia. Tarkista se valmentajaltasi.",
   "addCoachUnreachable": "Fjeliaan ei saada nyt yhteyttä. Yritä myöhemmin uudelleen.",
-  "addCoachForCoaches": "Oletko valmentaja? Fjelia for Mac antaa sinulle valmentajakoodisi."
+  "addCoachForCoaches": "Oletko valmentaja? Fjelia for Mac antaa sinulle valmentajakoodisi.",
+  "inviteCoachTitle": "Eikö valmentajasi ole vielä Fjeliassa?",
+  "inviteCoach": "Kutsu valmentajasi",
+  "inviteCoachText": "Harjoittelen Fjelian kanssa ja haluaisin, että valmennat minua sillä. Se on minulle maksuton, Fjelia ei ota mitään palkkiostasi, ja näet harjoitustietoni suoraan. Näin se toimii: {link}"
 }

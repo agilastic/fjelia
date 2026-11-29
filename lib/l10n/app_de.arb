@@ -3265,7 +3265,7 @@
   "aiOnboardingStep": "Schritt 2 von 3",
   "aiOnboardingTitle": "Dein Coach.\nDein Weg.",
   "aiOnboardingSubtitle": "Mach mehr aus deinen Gesundheitsdaten – mit Impulsen für Training und Erholung.",
-  "aiOnboardingChoose": "WÄHLE DEINEN KI-COACH",
+  "aiOnboardingChoose": "FJELIAAI EINRICHTEN",
   "aiOnboardingFreeDetail": "Kostenlos · Kein KI-Konto nötig",
   "aiOnboardingFreeBody": "Cloud-KI für Training und Erholung.",
   "aiOnboardingRecommended": "Empfohlen",
@@ -4680,5 +4680,8 @@
   "addCoachFind": "Coach finden",
   "addCoachNotFound": "Kein Coach hat diesen Code. Prüfe ihn mit deinem Coach.",
   "addCoachUnreachable": "Fjelia ist gerade nicht erreichbar. Versuche es später noch einmal.",
-  "addCoachForCoaches": "Du bist Coach? Fjelia für Mac gibt dir deinen Coach-Code."
+  "addCoachForCoaches": "Du bist Coach? Fjelia für Mac gibt dir deinen Coach-Code.",
+  "inviteCoachTitle": "Dein Coach ist noch nicht bei Fjelia?",
+  "inviteCoach": "Coach einladen",
+  "inviteCoachText": "Ich trainiere mit Fjelia und möchte, dass du mich damit coachst. Für mich ist es kostenlos, Fjelia nimmt nichts von deinem Honorar, und du siehst meine Trainingsdaten direkt. So funktioniert es: {link}"
 }

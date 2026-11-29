@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fjelia_sync/fjelia_sync.dart' show CoachListing;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
@@ -59,6 +60,9 @@ class VerifiedBadge extends StatelessWidget {
     );
   }
 }
+
+/// Fjelia's page for coaches, where an invited coach starts.
+const coachesPage = 'https://www.fjelia.com/coaches/';
 
 /// Bring your own coach: the athlete types the code their coach gave
 /// them, sees who it is, and asks. There is no list to browse.
@@ -180,6 +184,27 @@ class _AddCoachScreenState extends ConsumerState<AddCoachScreen> {
             _Profile(listing: c, onAsk: () => _ask(c)),
           ],
           const SizedBox(height: 24),
+          // No coach code yet: the athlete brings their coach to Fjelia.
+          Text(l10n.inviteCoachTitle, style: text.titleSmall),
+          const SizedBox(height: 4),
+          Builder(
+            builder: (button) => OutlinedButton.icon(
+              icon: const Icon(Icons.ios_share),
+              label: Text(l10n.inviteCoach),
+              onPressed: () async {
+                final box = button.findRenderObject() as RenderBox?;
+                await SharePlus.instance.share(
+                  ShareParams(
+                    text: l10n.inviteCoachText(coachesPage),
+                    sharePositionOrigin: box == null
+                        ? null
+                        : box.localToGlobal(Offset.zero) & box.size,
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(l10n.addCoachForCoaches, style: text.bodySmall),
         ],
       ),

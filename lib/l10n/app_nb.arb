@@ -3258,7 +3258,7 @@
   "aiOnboardingStep": "Trinn 2 av 3",
   "aiOnboardingTitle": "Din coach.\nPå din måte.",
   "aiOnboardingSubtitle": "Gjør helsedataene dine til nyttige råd for trening og restitusjon.",
-  "aiOnboardingChoose": "VELG DIN KI-COACH",
+  "aiOnboardingChoose": "SETT OPP FJELIAAI",
   "aiOnboardingFreeDetail": "Gratis · Ingen KI-konto nødvendig",
   "aiOnboardingFreeBody": "KI i skyen for trening og restitusjon.",
   "aiOnboardingRecommended": "Anbefalt",
@@ -4647,5 +4647,8 @@
   "addCoachFind": "Finn trener",
   "addCoachNotFound": "Ingen trener har denne koden. Sjekk den med treneren din.",
   "addCoachUnreachable": "Fjelia kan ikke nås akkurat nå. Prøv igjen senere.",
-  "addCoachForCoaches": "Er du trener? Fjelia for Mac gir deg trenerkoden din."
+  "addCoachForCoaches": "Er du trener? Fjelia for Mac gir deg trenerkoden din.",
+  "inviteCoachTitle": "Er ikke treneren din på Fjelia ennå?",
+  "inviteCoach": "Inviter treneren din",
+  "inviteCoachText": "Jeg trener med Fjelia og vil gjerne at du trener meg med den. Det er gratis for meg, Fjelia tar ingenting av honoraret ditt, og du ser treningsdataene mine direkte. Slik fungerer det: {link}"
 }

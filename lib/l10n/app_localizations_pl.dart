@@ -6007,7 +6007,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zamień dane o zdrowiu we wnioski dla lepszego treningu i regeneracji.';
 
   @override
-  String get aiOnboardingChoose => 'WYBIERZ TRENERA AI';
+  String get aiOnboardingChoose => 'SKONFIGURUJ FJELIAAI';
 
   @override
   String get aiOnboardingFreeDetail => 'Bezpłatnie · bez konta AI';
@@ -10984,4 +10984,15 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get addCoachForCoaches =>
       'Jesteś trenerem? Fjelia na Maca da ci twój kod trenera.';
+
+  @override
+  String get inviteCoachTitle => 'Twojego trenera nie ma jeszcze w Fjelii?';
+
+  @override
+  String get inviteCoach => 'Zaproś trenera';
+
+  @override
+  String inviteCoachText(String link) {
+    return 'Trenuję z Fjelią i chcę, żebyś mnie w niej prowadził. Dla mnie jest darmowa, Fjelia nie bierze nic z twojego wynagrodzenia, a moje dane treningowe widzisz bezpośrednio. Tak to działa: $link';
+  }
 }

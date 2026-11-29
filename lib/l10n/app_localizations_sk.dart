@@ -5996,7 +5996,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Premeň svoje zdravotné údaje na tipy pre lepší tréning a regeneráciu.';
 
   @override
-  String get aiOnboardingChoose => 'VYBER SI AI TRÉNERA';
+  String get aiOnboardingChoose => 'NASTAV SI FJELIAAI';
 
   @override
   String get aiOnboardingFreeDetail => 'Zadarmo · Bez účtu AI';
@@ -10928,4 +10928,15 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get addCoachForCoaches =>
       'Si tréner? Fjelia pre Mac ti dá tvoj kód trénera.';
+
+  @override
+  String get inviteCoachTitle => 'Tvoj tréner ešte nie je vo Fjelii?';
+
+  @override
+  String get inviteCoach => 'Pozvi trénera';
+
+  @override
+  String inviteCoachText(String link) {
+    return 'Trénujem s Fjeliou a chcem, aby si ma v nej viedol. Pre mňa je zadarmo, Fjelia si z tvojho honorára nič neberie a moje tréningové dáta vidíš priamo. Takto to funguje: $link';
+  }
 }

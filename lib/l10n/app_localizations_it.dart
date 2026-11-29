@@ -6015,7 +6015,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Trasforma i tuoi dati sulla salute in consigli per allenarti e recuperare meglio.';
 
   @override
-  String get aiOnboardingChoose => 'SCEGLI IL TUO COACH IA';
+  String get aiOnboardingChoose => 'CONFIGURA FJELIAAI';
 
   @override
   String get aiOnboardingFreeDetail => 'Gratis · Nessun account IA richiesto';
@@ -10943,4 +10943,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get addCoachForCoaches =>
       'Sei un coach? Fjelia per Mac ti dà il tuo codice coach.';
+
+  @override
+  String get inviteCoachTitle => 'Il tuo coach non è ancora su Fjelia?';
+
+  @override
+  String get inviteCoach => 'Invita il tuo coach';
+
+  @override
+  String inviteCoachText(String link) {
+    return 'Mi alleno con Fjelia e vorrei che mi seguissi con questa app. Per me è gratuita, Fjelia non prende nulla del tuo compenso e vedi direttamente i miei dati di allenamento. Ecco come funziona: $link';
+  }
 }

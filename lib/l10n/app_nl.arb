@@ -3319,7 +3319,7 @@
   "aiOnboardingStep": "Stap 2 van 3",
   "aiOnboardingTitle": "Jouw coach.\nOp jouw manier.",
   "aiOnboardingSubtitle": "Maak van je gezondheidsgegevens inzichten voor betere training en beter herstel.",
-  "aiOnboardingChoose": "KIES JE AI-COACH",
+  "aiOnboardingChoose": "FJELIAAI INSTELLEN",
   "aiOnboardingFreeDetail": "Gratis · geen AI-account nodig",
   "aiOnboardingFreeBody": "Cloud-AI voor training en herstel.",
   "aiOnboardingRecommended": "Aanbevolen",
@@ -5810,5 +5810,8 @@
   "addCoachFind": "Coach zoeken",
   "addCoachNotFound": "Geen coach heeft deze code. Controleer hem met je coach.",
   "addCoachUnreachable": "Fjelia is nu niet bereikbaar. Probeer het later opnieuw.",
-  "addCoachForCoaches": "Ben je coach? Fjelia voor Mac geeft je je coachcode."
+  "addCoachForCoaches": "Ben je coach? Fjelia voor Mac geeft je je coachcode.",
+  "inviteCoachTitle": "Staat je coach nog niet op Fjelia?",
+  "inviteCoach": "Nodig je coach uit",
+  "inviteCoachText": "Ik train met Fjelia en wil graag dat je me daarmee coacht. Voor mij is het gratis, Fjelia houdt niets in op je tarief, en je ziet mijn trainingsgegevens direct. Zo werkt het: {link}"
 }

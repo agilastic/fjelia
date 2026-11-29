@@ -6007,7 +6007,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Maak van je gezondheidsgegevens inzichten voor betere training en beter herstel.';
 
   @override
-  String get aiOnboardingChoose => 'KIES JE AI-COACH';
+  String get aiOnboardingChoose => 'FJELIAAI INSTELLEN';
 
   @override
   String get aiOnboardingFreeDetail => 'Gratis · geen AI-account nodig';
@@ -10954,4 +10954,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get addCoachForCoaches =>
       'Ben je coach? Fjelia voor Mac geeft je je coachcode.';
+
+  @override
+  String get inviteCoachTitle => 'Staat je coach nog niet op Fjelia?';
+
+  @override
+  String get inviteCoach => 'Nodig je coach uit';
+
+  @override
+  String inviteCoachText(String link) {
+    return 'Ik train met Fjelia en wil graag dat je me daarmee coacht. Voor mij is het gratis, Fjelia houdt niets in op je tarief, en je ziet mijn trainingsgegevens direct. Zo werkt het: $link';
+  }
 }

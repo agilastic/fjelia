@@ -6002,7 +6002,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Muuta terveystietosi vinkeiksi parempaan harjoitteluun ja palautumiseen.';
 
   @override
-  String get aiOnboardingChoose => 'VALITSE TEKOÄLYVALMENTAJASI';
+  String get aiOnboardingChoose => 'OTA FJELIAAI KÄYTTÖÖN';
 
   @override
   String get aiOnboardingFreeDetail => 'Maksuton · Ei tekoälytiliä';
@@ -10919,4 +10919,15 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get addCoachForCoaches =>
       'Oletko valmentaja? Fjelia for Mac antaa sinulle valmentajakoodisi.';
+
+  @override
+  String get inviteCoachTitle => 'Eikö valmentajasi ole vielä Fjeliassa?';
+
+  @override
+  String get inviteCoach => 'Kutsu valmentajasi';
+
+  @override
+  String inviteCoachText(String link) {
+    return 'Harjoittelen Fjelian kanssa ja haluaisin, että valmennat minua sillä. Se on minulle maksuton, Fjelia ei ota mitään palkkiostasi, ja näet harjoitustietoni suoraan. Näin se toimii: $link';
+  }
 }

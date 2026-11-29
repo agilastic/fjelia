@@ -3258,7 +3258,7 @@
   "aiOnboardingStep": "Trin 2 af 3",
   "aiOnboardingTitle": "Din coach.\nPå din måde.",
   "aiOnboardingSubtitle": "Gør dine sundhedsdata til råd om bedre træning og restitution.",
-  "aiOnboardingChoose": "VÆLG DIN AI-COACH",
+  "aiOnboardingChoose": "KONFIGURER FJELIAAI",
   "aiOnboardingFreeDetail": "Gratis · Ingen AI-konto nødvendig",
   "aiOnboardingFreeBody": "AI i skyen til træning og restitution.",
   "aiOnboardingRecommended": "Anbefalet",
@@ -4647,5 +4647,8 @@
   "addCoachFind": "Find coach",
   "addCoachNotFound": "Ingen coach har denne kode. Tjek den med din coach.",
   "addCoachUnreachable": "Fjelia kan ikke nås lige nu. Prøv igen senere.",
-  "addCoachForCoaches": "Er du coach? Fjelia til Mac giver dig din coachkode."
+  "addCoachForCoaches": "Er du coach? Fjelia til Mac giver dig din coachkode.",
+  "inviteCoachTitle": "Er din coach ikke på Fjelia endnu?",
+  "inviteCoach": "Invitér din coach",
+  "inviteCoachText": "Jeg træner med Fjelia og vil gerne have, at du coacher mig med den. Det er gratis for mig, Fjelia tager intet af dit honorar, og du ser mine træningsdata direkte. Sådan virker det: {link}"
 }

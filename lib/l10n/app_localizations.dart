@@ -10532,7 +10532,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiOnboardingChoose.
   ///
   /// In en, this message translates to:
-  /// **'CHOOSE YOUR AI COACH'**
+  /// **'SET UP FJELIAAI'**
   String get aiOnboardingChoose;
 
   /// No description provided for @aiOnboardingFreeDetail.
@@ -18758,6 +18758,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you a coach? Fjelia for Mac gives you your coach code.'**
   String get addCoachForCoaches;
+
+  /// No description provided for @inviteCoachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach isn\'t on Fjelia yet?'**
+  String get inviteCoachTitle;
+
+  /// No description provided for @inviteCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your coach'**
+  String get inviteCoach;
+
+  /// No description provided for @inviteCoachText.
+  ///
+  /// In en, this message translates to:
+  /// **'I train with Fjelia and would like you to coach me with it. It\'s free for me, Fjelia takes nothing of your fees, and you see my training data directly. Here\'s how it works: {link}'**
+  String inviteCoachText(String link);
 }
 
 class _AppLocalizationsDelegate

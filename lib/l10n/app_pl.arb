@@ -3319,7 +3319,7 @@
   "aiOnboardingStep": "Krok 2 z 3",
   "aiOnboardingTitle": "Twój trener.\nPo Twojemu.",
   "aiOnboardingSubtitle": "Zamień dane o zdrowiu we wnioski dla lepszego treningu i regeneracji.",
-  "aiOnboardingChoose": "WYBIERZ TRENERA AI",
+  "aiOnboardingChoose": "SKONFIGURUJ FJELIAAI",
   "aiOnboardingFreeDetail": "Bezpłatnie · bez konta AI",
   "aiOnboardingFreeBody": "AI w chmurze do treningu i regeneracji.",
   "aiOnboardingRecommended": "Polecane",
@@ -5810,5 +5810,8 @@
   "addCoachFind": "Znajdź trenera",
   "addCoachNotFound": "Żaden trener nie ma tego kodu. Sprawdź go z trenerem.",
   "addCoachUnreachable": "Fjelia jest teraz niedostępna. Spróbuj później.",
-  "addCoachForCoaches": "Jesteś trenerem? Fjelia na Maca da ci twój kod trenera."
+  "addCoachForCoaches": "Jesteś trenerem? Fjelia na Maca da ci twój kod trenera.",
+  "inviteCoachTitle": "Twojego trenera nie ma jeszcze w Fjelii?",
+  "inviteCoach": "Zaproś trenera",
+  "inviteCoachText": "Trenuję z Fjelią i chcę, żebyś mnie w niej prowadził. Dla mnie jest darmowa, Fjelia nie bierze nic z twojego wynagrodzenia, a moje dane treningowe widzisz bezpośrednio. Tak to działa: {link}"
 }

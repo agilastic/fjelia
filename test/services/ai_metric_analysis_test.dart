@@ -152,7 +152,7 @@ void main() {
       '[HRV:Latest:2026-10-28,Night:40ms]\n'
       '[TodayWorkout:Status:rest_day]',
       briefingInstructions:
-          'You are Fjelia AI Coach. Generate a short evening briefing.',
+          'You are FjeliaAI. Generate a short evening briefing.',
       budget: 4600,
     );
     final prompt = request.prompt;
@@ -189,7 +189,7 @@ void main() {
         '${briefLines(trainingHrv: 'down').join('\n')}\n'
         '${'[Activities:today:${'run ' * 80}]\n' * 6}[TodayWorkout:Status:rest_day]',
         briefingInstructions:
-            'You are Fjelia AI Coach. Generate a short evening briefing.',
+            'You are FjeliaAI. Generate a short evening briefing.',
         budget: budget,
       );
       expect(request.inputBytes, lessThanOrEqualTo(budget));

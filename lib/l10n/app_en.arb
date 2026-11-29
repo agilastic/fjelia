@@ -3334,7 +3334,7 @@
   "aiOnboardingStep": "Step 2 of 3",
   "aiOnboardingTitle": "Your coach.\nYour way.",
   "aiOnboardingSubtitle": "Turn your health data into insights for better training and recovery.",
-  "aiOnboardingChoose": "CHOOSE YOUR AI COACH",
+  "aiOnboardingChoose": "SET UP FJELIAAI",
   "aiOnboardingFreeDetail": "Free · No AI account needed",
   "aiOnboardingFreeBody": "Cloud AI for training and recovery.",
   "aiOnboardingRecommended": "Recommended",
@@ -5965,5 +5965,9 @@
   "addCoachFind": "Find coach",
   "addCoachNotFound": "No coach has this code. Check it with your coach.",
   "addCoachUnreachable": "Fjelia cannot be reached right now. Try again later.",
-  "addCoachForCoaches": "Are you a coach? Fjelia for Mac gives you your coach code."
+  "addCoachForCoaches": "Are you a coach? Fjelia for Mac gives you your coach code.",
+  "inviteCoachTitle": "Your coach isn't on Fjelia yet?",
+  "inviteCoach": "Invite your coach",
+  "inviteCoachText": "I train with Fjelia and would like you to coach me with it. It's free for me, Fjelia takes nothing of your fees, and you see my training data directly. Here's how it works: {link}",
+  "@inviteCoachText": {"placeholders": {"link": {"type": "String"}}}
 }

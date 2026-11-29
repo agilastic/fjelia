@@ -3258,7 +3258,7 @@
   "aiOnboardingStep": "Paso 2 de 3",
   "aiOnboardingTitle": "Tu coach.\nA tu manera.",
   "aiOnboardingSubtitle": "Convierte tus datos de salud en consejos para entrenar y recuperarte mejor.",
-  "aiOnboardingChoose": "ELIGE TU COACH DE IA",
+  "aiOnboardingChoose": "CONFIGURA FJELIAAI",
   "aiOnboardingFreeDetail": "Gratis · Sin cuenta de IA",
   "aiOnboardingFreeBody": "IA en la nube para entrenamiento y recuperación.",
   "aiOnboardingRecommended": "Recomendado",
@@ -4647,5 +4647,8 @@
   "addCoachFind": "Buscar entrenador",
   "addCoachNotFound": "Ningún entrenador tiene este código. Compruébalo con tu entrenador.",
   "addCoachUnreachable": "No se puede conectar con Fjelia ahora. Inténtalo más tarde.",
-  "addCoachForCoaches": "¿Eres entrenador? Fjelia para Mac te da tu código de entrenador."
+  "addCoachForCoaches": "¿Eres entrenador? Fjelia para Mac te da tu código de entrenador.",
+  "inviteCoachTitle": "¿Tu entrenador aún no está en Fjelia?",
+  "inviteCoach": "Invitar a tu entrenador",
+  "inviteCoachText": "Entreno con Fjelia y me gustaría que me entrenaras con ella. Para mí es gratis, Fjelia no se queda nada de tus honorarios y ves mis datos de entrenamiento directamente. Así funciona: {link}"
 }

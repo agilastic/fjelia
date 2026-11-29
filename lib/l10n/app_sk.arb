@@ -3258,7 +3258,7 @@
   "aiOnboardingStep": "Krok 2 z 3",
   "aiOnboardingTitle": "Tvoj tréner.\nTvoja cesta.",
   "aiOnboardingSubtitle": "Premeň svoje zdravotné údaje na tipy pre lepší tréning a regeneráciu.",
-  "aiOnboardingChoose": "VYBER SI AI TRÉNERA",
+  "aiOnboardingChoose": "NASTAV SI FJELIAAI",
   "aiOnboardingFreeDetail": "Zadarmo · Bez účtu AI",
   "aiOnboardingFreeBody": "Cloudová AI pre tréning a regeneráciu.",
   "aiOnboardingRecommended": "Odporúčané",
@@ -4647,5 +4647,8 @@
   "addCoachFind": "Nájsť trénera",
   "addCoachNotFound": "Žiadny tréner nemá tento kód. Over si ho u trénera.",
   "addCoachUnreachable": "Fjelia teraz nie je dostupná. Skús to neskôr.",
-  "addCoachForCoaches": "Si tréner? Fjelia pre Mac ti dá tvoj kód trénera."
+  "addCoachForCoaches": "Si tréner? Fjelia pre Mac ti dá tvoj kód trénera.",
+  "inviteCoachTitle": "Tvoj tréner ešte nie je vo Fjelii?",
+  "inviteCoach": "Pozvi trénera",
+  "inviteCoachText": "Trénujem s Fjeliou a chcem, aby si ma v nej viedol. Pre mňa je zadarmo, Fjelia si z tvojho honorára nič neberie a moje tréningové dáta vidíš priamo. Takto to funguje: {link}"
 }
