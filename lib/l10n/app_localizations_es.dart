@@ -11126,4 +11126,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Valoraciones';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Lo que $name puede cambiar';
+  }
+
+  @override
+  String get coachingWritePlan => 'Sesiones, carreras, ausencias';
+
+  @override
+  String get coachingWriteActivities => 'Título, deporte, registros de fuerza';
+
+  @override
+  String get coachingWriteHealth => 'Zonas de frecuencia cardiaca y umbrales';
 }

@@ -4702,5 +4702,9 @@
   "reviewSent": "Gràcies, la teva valoració ja hi és.",
   "reviewTooEarly": "Pots valorar després de vuit setmanes d’entrenament.",
   "reviewNote": "Es mostra sense el teu nom, amb des de quan t’entrena.",
-  "reviewsTitle": "Valoracions"
+  "reviewsTitle": "Valoracions",
+  "coachingMayChange": "Què pot canviar {name}",
+  "coachingWritePlan": "Sessions, curses, absències",
+  "coachingWriteActivities": "Títol, esport, registres de força",
+  "coachingWriteHealth": "Zones cardíaques i llindars"
 }

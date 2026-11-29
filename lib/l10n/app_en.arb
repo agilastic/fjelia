@@ -6024,5 +6024,10 @@
   "reviewNote": "Shown without your name, with since when you were coached.",
   "reviewsTitle": "Reviews",
   "@coachPayment": {"placeholders": {"methods": {"type": "String"}}},
-  "@reviewWrite": {"placeholders": {"name": {"type": "String"}}}
+  "@reviewWrite": {"placeholders": {"name": {"type": "String"}}},
+  "coachingMayChange": "What {name} may change",
+  "coachingWritePlan": "Sessions, races, absences",
+  "coachingWriteActivities": "Title, sport, strength logs",
+  "coachingWriteHealth": "Heart-rate zones and thresholds",
+  "@coachingMayChange": {"placeholders": {"name": {"type": "String"}}}
 }

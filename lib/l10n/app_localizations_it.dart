@@ -11117,4 +11117,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Valutazioni';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Cosa può modificare $name';
+  }
+
+  @override
+  String get coachingWritePlan => 'Sedute, gare, assenze';
+
+  @override
+  String get coachingWriteActivities => 'Titolo, sport, registri di forza';
+
+  @override
+  String get coachingWriteHealth => 'Zone cardiache e soglie';
 }

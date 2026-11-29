@@ -5865,5 +5865,9 @@
   "reviewSent": "Obrigado, a tua avaliação já está.",
   "reviewTooEarly": "Podes avaliar após oito semanas de treino.",
   "reviewNote": "Mostrada sem o teu nome, com desde quando foste treinado.",
-  "reviewsTitle": "Avaliações"
+  "reviewsTitle": "Avaliações",
+  "coachingMayChange": "O que {name} pode alterar",
+  "coachingWritePlan": "Sessões, provas, ausências",
+  "coachingWriteActivities": "Título, desporto, registos de força",
+  "coachingWriteHealth": "Zonas cardíacas e limiares"
 }

@@ -4702,5 +4702,9 @@
   "reviewSent": "Grazie, la tua valutazione è arrivata.",
   "reviewTooEarly": "Puoi valutare dopo otto settimane di coaching.",
   "reviewNote": "Mostrata senza il tuo nome, con da quando sei seguito.",
-  "reviewsTitle": "Valutazioni"
+  "reviewsTitle": "Valutazioni",
+  "coachingMayChange": "Cosa può modificare {name}",
+  "coachingWritePlan": "Sedute, gare, assenze",
+  "coachingWriteActivities": "Titolo, sport, registri di forza",
+  "coachingWriteHealth": "Zone cardiache e soglie"
 }

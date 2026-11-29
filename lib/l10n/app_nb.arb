@@ -4702,5 +4702,9 @@
   "reviewSent": "Takk, vurderingen din er med.",
   "reviewTooEarly": "Du kan vurdere etter åtte uker med coaching.",
   "reviewNote": "Vises uten navnet ditt, med fra når du ble coachet.",
-  "reviewsTitle": "Vurderinger"
+  "reviewsTitle": "Vurderinger",
+  "coachingMayChange": "Hva {name} kan endre",
+  "coachingWritePlan": "Økter, løp, fravær",
+  "coachingWriteActivities": "Tittel, idrett, styrkelogger",
+  "coachingWriteHealth": "Pulssoner og terskler"
 }

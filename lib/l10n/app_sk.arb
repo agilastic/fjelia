@@ -4702,5 +4702,9 @@
   "reviewSent": "Ďakujeme, tvoje hodnotenie je zverejnené.",
   "reviewTooEarly": "Hodnotiť môžeš po ôsmich týždňoch trénovania.",
   "reviewNote": "Zobrazené bez tvojho mena, s dátumom, odkedy ťa trénuje.",
-  "reviewsTitle": "Hodnotenia"
+  "reviewsTitle": "Hodnotenia",
+  "coachingMayChange": "Čo môže meniť {name}",
+  "coachingWritePlan": "Tréningy, preteky, neprítomnosti",
+  "coachingWriteActivities": "Názov, šport, silové záznamy",
+  "coachingWriteHealth": "Tepové zóny a prahy"
 }

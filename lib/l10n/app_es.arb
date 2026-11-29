@@ -4702,5 +4702,9 @@
   "reviewSent": "Gracias, tu valoración ya está.",
   "reviewTooEarly": "Puedes valorar tras ocho semanas de entrenamiento.",
   "reviewNote": "Se muestra sin tu nombre, con desde cuándo te entrena.",
-  "reviewsTitle": "Valoraciones"
+  "reviewsTitle": "Valoraciones",
+  "coachingMayChange": "Lo que {name} puede cambiar",
+  "coachingWritePlan": "Sesiones, carreras, ausencias",
+  "coachingWriteActivities": "Título, deporte, registros de fuerza",
+  "coachingWriteHealth": "Zonas de frecuencia cardiaca y umbrales"
 }

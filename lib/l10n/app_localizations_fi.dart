@@ -11093,4 +11093,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Arviot';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Mitä $name saa muuttaa';
+  }
+
+  @override
+  String get coachingWritePlan => 'Harjoitukset, kilpailut, poissaolot';
+
+  @override
+  String get coachingWriteActivities =>
+      'Otsikko, laji, voimaharjoituskirjaukset';
+
+  @override
+  String get coachingWriteHealth => 'Sykealueet ja kynnykset';
 }

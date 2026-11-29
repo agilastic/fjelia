@@ -375,9 +375,10 @@ class MessagesNotifier extends Notifier<MessagesState>
     CoachLink link,
     Set<SyncCategory> scopes, {
     bool? ai,
+    Set<SyncCategory>? writes,
   }) async {
     await _open();
-    await _book.changeSharing(link.id, scopes, ai: ai);
+    await _book.changeSharing(link.id, scopes, ai: ai, writes: writes);
     changed();
   }
 

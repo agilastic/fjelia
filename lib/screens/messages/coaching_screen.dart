@@ -1,6 +1,6 @@
 import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_sync/fjelia_sync.dart'
-    show CoachLink, LinkInvite, RelayError, reviewAfter;
+    show CoachLink, LinkInvite, RelayError, coachWritable, reviewAfter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -173,9 +173,8 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     ref.listen(messagesProvider.select((s) => s.version), (_, _) => _load());
     final rows = _rows;
     final day = DateFormat.yMMMd(Localizations.localeOf(context).toString());
-    final stamp = DateFormat.yMMMd(
-      Localizations.localeOf(context).toString(),
-    ).add_Hm();
+    final stamp = DateFormat.yMMMd(Localizations.localeOf(context).toString())
+        .add_Hm();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.coachingMyCoaches)),
       body: rows == null
@@ -258,6 +257,40 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                           value: link.scopes.contains(c),
                           onChanged: (on) => _toggle(link, c, on),
                         ),
+                      // What the coach may change, of what is shared: the
+                      // athlete's choice; never a recording or a deletion.
+                      if (!link.assistant &&
+                          coachWritable.keys.any(link.scopes.contains)) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                          child: Text(
+                            l10n.coachingMayChange(row.coach.shownName),
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                        ),
+                        for (final c in coachWritable.keys)
+                          if (link.scopes.contains(c))
+                            SwitchListTile(
+                              title: Text(scopeName(l10n, c)),
+                              subtitle: Text(switch (c) {
+                                SyncCategory.plan => l10n.coachingWritePlan,
+                                SyncCategory.activities =>
+                                  l10n.coachingWriteActivities,
+                                _ => l10n.coachingWriteHealth,
+                              }),
+                              value: link.writes.contains(c),
+                              onChanged: (on) async {
+                                final next = {...link.writes};
+                                on ? next.add(c) : next.remove(c);
+                                await _messages.share(
+                                  link,
+                                  link.scopes,
+                                  writes: next,
+                                );
+                                await _load();
+                              },
+                            ),
+                      ],
                       // Health data to an AI provider: the athlete's own
                       // choice, per coach, off by default.
                       SwitchListTile(
@@ -297,7 +330,6 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                     subtitle: Text(l10n.coachingJoinHelp),
                     onTap: _join,
                   ),
-
                 ],
               ),
             ),

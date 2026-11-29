@@ -11127,4 +11127,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Beoordelingen';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Wat $name mag wijzigen';
+  }
+
+  @override
+  String get coachingWritePlan => 'Trainingen, wedstrijden, afwezigheden';
+
+  @override
+  String get coachingWriteActivities => 'Titel, sport, krachtlogboeken';
+
+  @override
+  String get coachingWriteHealth => 'Hartslagzones en drempels';
 }

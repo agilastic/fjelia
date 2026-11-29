@@ -4702,5 +4702,9 @@
   "reviewSent": "Merci, ton avis est enregistré.",
   "reviewTooEarly": "Les avis sont possibles après huit semaines de coaching.",
   "reviewNote": "Affiché sans ton nom, avec depuis quand tu es coaché.",
-  "reviewsTitle": "Avis"
+  "reviewsTitle": "Avis",
+  "coachingMayChange": "Ce que {name} peut modifier",
+  "coachingWritePlan": "Séances, courses, absences",
+  "coachingWriteActivities": "Titre, sport, séances de renfo",
+  "coachingWriteHealth": "Zones cardiaques et seuils"
 }

@@ -5865,5 +5865,9 @@
   "reviewSent": "Dank je, je beoordeling staat erin.",
   "reviewTooEarly": "Beoordelen kan na acht weken coaching.",
   "reviewNote": "Getoond zonder je naam, met sinds wanneer je gecoacht wordt.",
-  "reviewsTitle": "Beoordelingen"
+  "reviewsTitle": "Beoordelingen",
+  "coachingMayChange": "Wat {name} mag wijzigen",
+  "coachingWritePlan": "Trainingen, wedstrijden, afwezigheden",
+  "coachingWriteActivities": "Titel, sport, krachtlogboeken",
+  "coachingWriteHealth": "Hartslagzones en drempels"
 }

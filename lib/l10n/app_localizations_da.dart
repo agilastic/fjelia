@@ -11049,4 +11049,18 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Anmeldelser';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Hvad $name må ændre';
+  }
+
+  @override
+  String get coachingWritePlan => 'Træninger, løb, fravær';
+
+  @override
+  String get coachingWriteActivities => 'Titel, sport, styrkelogs';
+
+  @override
+  String get coachingWriteHealth => 'Pulszoner og tærskler';
 }

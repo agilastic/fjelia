@@ -5865,5 +5865,9 @@
   "reviewSent": "Dziękujemy, Twoja ocena jest już widoczna.",
   "reviewTooEarly": "Ocenić można po ośmiu tygodniach treningu.",
   "reviewNote": "Pokazywana bez Twojego imienia, z datą od kiedy byłeś trenowany.",
-  "reviewsTitle": "Oceny"
+  "reviewsTitle": "Oceny",
+  "coachingMayChange": "Co może zmieniać {name}",
+  "coachingWritePlan": "Treningi, starty, nieobecności",
+  "coachingWriteActivities": "Tytuł, sport, zapisy siłowe",
+  "coachingWriteHealth": "Strefy tętna i progi"
 }

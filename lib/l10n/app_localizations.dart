@@ -19088,6 +19088,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reviews'**
   String get reviewsTitle;
+
+  /// No description provided for @coachingMayChange.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} may change'**
+  String coachingMayChange(String name);
+
+  /// No description provided for @coachingWritePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions, races, absences'**
+  String get coachingWritePlan;
+
+  /// No description provided for @coachingWriteActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, sport, strength logs'**
+  String get coachingWriteActivities;
+
+  /// No description provided for @coachingWriteHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart-rate zones and thresholds'**
+  String get coachingWriteHealth;
 }
 
 class _AppLocalizationsDelegate

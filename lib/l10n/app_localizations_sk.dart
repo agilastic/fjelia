@@ -11101,4 +11101,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get reviewsTitle => 'Hodnotenia';
+
+  @override
+  String coachingMayChange(String name) {
+    return 'Čo môže meniť $name';
+  }
+
+  @override
+  String get coachingWritePlan => 'Tréningy, preteky, neprítomnosti';
+
+  @override
+  String get coachingWriteActivities => 'Názov, šport, silové záznamy';
+
+  @override
+  String get coachingWriteHealth => 'Tepové zóny a prahy';
 }

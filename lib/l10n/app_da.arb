@@ -4702,5 +4702,9 @@
   "reviewSent": "Tak, din anmeldelse er med.",
   "reviewTooEarly": "Du kan anmelde efter otte ugers coaching.",
   "reviewNote": "Vises uden dit navn, med hvornår du blev coachet fra.",
-  "reviewsTitle": "Anmeldelser"
+  "reviewsTitle": "Anmeldelser",
+  "coachingMayChange": "Hvad {name} må ændre",
+  "coachingWritePlan": "Træninger, løb, fravær",
+  "coachingWriteActivities": "Titel, sport, styrkelogs",
+  "coachingWriteHealth": "Pulszoner og tærskler"
 }

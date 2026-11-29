@@ -4702,5 +4702,9 @@
   "reviewSent": "Kiitos, arviosi on mukana.",
   "reviewTooEarly": "Voit arvioida kahdeksan valmennusviikon jälkeen.",
   "reviewNote": "Näytetään ilman nimeäsi, mukana mistä asti sinua valmennettiin.",
-  "reviewsTitle": "Arviot"
+  "reviewsTitle": "Arviot",
+  "coachingMayChange": "Mitä {name} saa muuttaa",
+  "coachingWritePlan": "Harjoitukset, kilpailut, poissaolot",
+  "coachingWriteActivities": "Otsikko, laji, voimaharjoituskirjaukset",
+  "coachingWriteHealth": "Sykealueet ja kynnykset"
 }
