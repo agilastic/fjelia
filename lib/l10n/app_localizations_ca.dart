@@ -10977,4 +10977,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Demana també a $name que esborri les meves dades';
   }
+
+  @override
+  String get bestPowerRide => 'Millor potència, bici';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year contra $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Potència crítica $cp W · W′ $wPrime kJ aquest any';
+  }
 }

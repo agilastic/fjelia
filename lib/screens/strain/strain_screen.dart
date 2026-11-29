@@ -18,6 +18,7 @@ import '../activities/weekly_load_card.dart';
 import '../activities/training_monitor_card.dart';
 import '../activities/training_form_card.dart';
 import '../activities/load_history_cards.dart';
+import '../activities/power_curve_card.dart';
 import '../activities/heat_weather_sheet.dart';
 import '../activities/load_visuals.dart';
 import '../activities/load_optional_cards.dart';
@@ -135,6 +136,7 @@ class StrainScreen extends ConsumerWidget {
         if (vis['diary'] ?? true) const DiaryCard(),
         if (vis['zone_polarization'] ?? true)
           const LoadHistoryCards(polarization: true),
+        if (vis['power_curve'] ?? true) const PowerCurveCard(),
         if (vis['elevation'] ?? true)
           const LoadHistoryCards(polarization: false),
         if (vis['strain'] ?? true) const TrainingMonitorCard(),

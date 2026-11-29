@@ -10944,4 +10944,17 @@ class AppLocalizationsSk extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Požiadať aj $name o vymazanie mojich údajov';
   }
+
+  @override
+  String get bestPowerRide => 'Najlepší výkon, bicykel';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year oproti $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Kritický výkon $cp W · W′ $wPrime kJ tento rok';
+  }
 }

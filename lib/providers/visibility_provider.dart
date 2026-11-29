@@ -21,6 +21,7 @@ const loadItemLabels = <String, String>{
   'gear': 'Gear',
   'diary': 'Diary',
   'zone_polarization': 'Zone Polarization',
+  'power_curve': 'Best Power, Ride',
   'elevation': 'Elevation Overview',
   'strain': 'Training Monitor',
   'form': 'ATL / CTL / TSB Form',

@@ -18782,6 +18782,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also ask {name} to delete my data'**
   String coachingEndForget(String name);
+
+  /// No description provided for @bestPowerRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Best power, ride'**
+  String get bestPowerRide;
+
+  /// No description provided for @bestPowerYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} against {last}'**
+  String bestPowerYears(String year, String last);
+
+  /// No description provided for @criticalPowerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical power {cp} W · W′ {wPrime} kJ this year'**
+  String criticalPowerLine(String cp, String wPrime);
 }
 
 class _AppLocalizationsDelegate

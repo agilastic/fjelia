@@ -10992,4 +10992,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Demander aussi à $name de supprimer mes données';
   }
+
+  @override
+  String get bestPowerRide => 'Meilleure puissance, vélo';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year contre $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Puissance critique $cp W · W′ $wPrime kJ cette année';
+  }
 }

@@ -4684,5 +4684,8 @@
   "inviteCoachTitle": "Dein Coach ist noch nicht bei Fjelia?",
   "inviteCoach": "Coach einladen",
   "inviteCoachText": "Ich trainiere mit Fjelia und möchte, dass du mich damit coachst. Für mich ist es kostenlos, Fjelia nimmt nichts von deinem Honorar, und du siehst meine Trainingsdaten direkt. So funktioniert es: {link}",
-  "coachingEndForget": "{name} auch bitten, meine Daten zu löschen"
+  "coachingEndForget": "{name} auch bitten, meine Daten zu löschen",
+  "bestPowerRide": "Beste Leistung, Rad",
+  "bestPowerYears": "{year} gegen {last}",
+  "criticalPowerLine": "Kritische Leistung {cp} W · W′ {wPrime} kJ in diesem Jahr"
 }

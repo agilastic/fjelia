@@ -11000,4 +11000,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Poproś też $name o usunięcie moich danych';
   }
+
+  @override
+  String get bestPowerRide => 'Najlepsza moc, rower';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year wobec $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Moc krytyczna $cp W · W′ $wPrime kJ w tym roku';
+  }
 }

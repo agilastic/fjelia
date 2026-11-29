@@ -10898,4 +10898,17 @@ class AppLocalizationsNb extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Be også $name om å slette dataene mine';
   }
+
+  @override
+  String get bestPowerRide => 'Beste effekt, sykkel';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year mot $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Kritisk effekt $cp W · W′ $wPrime kJ i år';
+  }
 }

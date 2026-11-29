@@ -10935,4 +10935,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String coachingEndForget(String name) {
     return 'Pyydä myös, että $name poistaa tietoni';
   }
+
+  @override
+  String get bestPowerRide => 'Paras teho, pyöräily';
+
+  @override
+  String bestPowerYears(String year, String last) {
+    return '$year vs. $last';
+  }
+
+  @override
+  String criticalPowerLine(String cp, String wPrime) {
+    return 'Kriittinen teho $cp W · W′ $wPrime kJ tänä vuonna';
+  }
 }

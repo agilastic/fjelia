@@ -190,6 +190,7 @@ String _visibilityLabel(BuildContext context, String key, String fallback) {
     'gear' => l10n.gearTitle,
     'diary' => l10n.diaryTitle,
     'zone_polarization' => l10n.zonePolarization,
+    'power_curve' => l10n.bestPowerRide,
     'elevation' => l10n.elevationOverview,
     'strain' => l10n.trainingMonitor,
     'form' => l10n.formAtlCtlTsb,

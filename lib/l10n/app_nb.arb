@@ -4651,5 +4651,8 @@
   "inviteCoachTitle": "Er ikke treneren din på Fjelia ennå?",
   "inviteCoach": "Inviter treneren din",
   "inviteCoachText": "Jeg trener med Fjelia og vil gjerne at du trener meg med den. Det er gratis for meg, Fjelia tar ingenting av honoraret ditt, og du ser treningsdataene mine direkte. Slik fungerer det: {link}",
-  "coachingEndForget": "Be også {name} om å slette dataene mine"
+  "coachingEndForget": "Be også {name} om å slette dataene mine",
+  "bestPowerRide": "Beste effekt, sykkel",
+  "bestPowerYears": "{year} mot {last}",
+  "criticalPowerLine": "Kritisk effekt {cp} W · W′ {wPrime} kJ i år"
 }

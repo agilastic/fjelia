@@ -5814,5 +5814,8 @@
   "inviteCoachTitle": "Staat je coach nog niet op Fjelia?",
   "inviteCoach": "Nodig je coach uit",
   "inviteCoachText": "Ik train met Fjelia en wil graag dat je me daarmee coacht. Voor mij is het gratis, Fjelia houdt niets in op je tarief, en je ziet mijn trainingsgegevens direct. Zo werkt het: {link}",
-  "coachingEndForget": "{name} ook vragen mijn gegevens te verwijderen"
+  "coachingEndForget": "{name} ook vragen mijn gegevens te verwijderen",
+  "bestPowerRide": "Beste vermogen, fiets",
+  "bestPowerYears": "{year} tegen {last}",
+  "criticalPowerLine": "Kritiek vermogen {cp} W · W′ {wPrime} kJ dit jaar"
 }

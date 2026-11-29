@@ -5971,5 +5971,10 @@
   "inviteCoachText": "I train with Fjelia and would like you to coach me with it. It's free for me, Fjelia takes nothing of your fees, and you see my training data directly. Here's how it works: {link}",
   "@inviteCoachText": {"placeholders": {"link": {"type": "String"}}},
   "coachingEndForget": "Also ask {name} to delete my data",
-  "@coachingEndForget": {"placeholders": {"name": {"type": "String"}}}
+  "@coachingEndForget": {"placeholders": {"name": {"type": "String"}}},
+  "bestPowerRide": "Best power, ride",
+  "bestPowerYears": "{year} against {last}",
+  "criticalPowerLine": "Critical power {cp} W · W′ {wPrime} kJ this year",
+  "@bestPowerYears": {"placeholders": {"year": {"type": "String"}, "last": {"type": "String"}}},
+  "@criticalPowerLine": {"placeholders": {"cp": {"type": "String"}, "wPrime": {"type": "String"}}}
 }
