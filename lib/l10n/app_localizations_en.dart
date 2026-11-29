@@ -10899,4 +10899,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String inviteCoachText(String link) {
     return 'I train with Fjelia and would like you to coach me with it. It\'s free for me, Fjelia takes nothing of your fees, and you see my training data directly. Here\'s how it works: $link';
   }
+
+  @override
+  String coachingEndForget(String name) {
+    return 'Also ask $name to delete my data';
+  }
 }

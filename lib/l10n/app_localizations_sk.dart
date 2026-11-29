@@ -10939,4 +10939,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String inviteCoachText(String link) {
     return 'Trénujem s Fjeliou a chcem, aby si ma v nej viedol. Pre mňa je zadarmo, Fjelia si z tvojho honorára nič neberie a moje tréningové dáta vidíš priamo. Takto to funguje: $link';
   }
+
+  @override
+  String coachingEndForget(String name) {
+    return 'Požiadať aj $name o vymazanie mojich údajov';
+  }
 }

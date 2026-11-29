@@ -5813,5 +5813,6 @@
   "addCoachForCoaches": "Jesteś trenerem? Fjelia na Maca da ci twój kod trenera.",
   "inviteCoachTitle": "Twojego trenera nie ma jeszcze w Fjelii?",
   "inviteCoach": "Zaproś trenera",
-  "inviteCoachText": "Trenuję z Fjelią i chcę, żebyś mnie w niej prowadził. Dla mnie jest darmowa, Fjelia nie bierze nic z twojego wynagrodzenia, a moje dane treningowe widzisz bezpośrednio. Tak to działa: {link}"
+  "inviteCoachText": "Trenuję z Fjelią i chcę, żebyś mnie w niej prowadził. Dla mnie jest darmowa, Fjelia nie bierze nic z twojego wynagrodzenia, a moje dane treningowe widzisz bezpośrednio. Tak to działa: {link}",
+  "coachingEndForget": "Poproś też {name} o usunięcie moich danych"
 }

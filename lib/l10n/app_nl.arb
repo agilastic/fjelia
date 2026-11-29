@@ -5813,5 +5813,6 @@
   "addCoachForCoaches": "Ben je coach? Fjelia voor Mac geeft je je coachcode.",
   "inviteCoachTitle": "Staat je coach nog niet op Fjelia?",
   "inviteCoach": "Nodig je coach uit",
-  "inviteCoachText": "Ik train met Fjelia en wil graag dat je me daarmee coacht. Voor mij is het gratis, Fjelia houdt niets in op je tarief, en je ziet mijn trainingsgegevens direct. Zo werkt het: {link}"
+  "inviteCoachText": "Ik train met Fjelia en wil graag dat je me daarmee coacht. Voor mij is het gratis, Fjelia houdt niets in op je tarief, en je ziet mijn trainingsgegevens direct. Zo werkt het: {link}",
+  "coachingEndForget": "{name} ook vragen mijn gegevens te verwijderen"
 }

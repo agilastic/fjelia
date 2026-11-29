@@ -4650,5 +4650,6 @@
   "addCoachForCoaches": "Oletko valmentaja? Fjelia for Mac antaa sinulle valmentajakoodisi.",
   "inviteCoachTitle": "Eikö valmentajasi ole vielä Fjeliassa?",
   "inviteCoach": "Kutsu valmentajasi",
-  "inviteCoachText": "Harjoittelen Fjelian kanssa ja haluaisin, että valmennat minua sillä. Se on minulle maksuton, Fjelia ei ota mitään palkkiostasi, ja näet harjoitustietoni suoraan. Näin se toimii: {link}"
+  "inviteCoachText": "Harjoittelen Fjelian kanssa ja haluaisin, että valmennat minua sillä. Se on minulle maksuton, Fjelia ei ota mitään palkkiostasi, ja näet harjoitustietoni suoraan. Näin se toimii: {link}",
+  "coachingEndForget": "Pyydä myös, että {name} poistaa tietoni"
 }

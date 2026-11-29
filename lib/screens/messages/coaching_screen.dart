@@ -119,25 +119,43 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
 
   Future<void> _end(CoachRow row) async {
     final l10n = context.l10n;
+    var forget = false;
     final sure = await showDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(l10n.coachingEndConfirm(row.coach.name)),
-        content: Text(l10n.coachingEndBody(row.coach.name)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, false),
-            child: Text(l10n.coachingCancel),
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialog, setState) => AlertDialog(
+          title: Text(l10n.coachingEndConfirm(row.coach.name)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.coachingEndBody(row.coach.name)),
+              const SizedBox(height: 8),
+              // Their copy is theirs to delete; Fjelia on their side does
+              // it when the end arrives.
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: forget,
+                onChanged: (v) => setState(() => forget = v ?? false),
+                title: Text(l10n.coachingEndForget(row.coach.name)),
+              ),
+            ],
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialog, true),
-            child: Text(l10n.coachingEndAction),
-          ),
-        ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(l10n.coachingCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(l10n.coachingEndAction),
+            ),
+          ],
+        ),
       ),
     );
     if (sure != true) return;
-    await _messages.endCoaching(row.link!);
+    await _messages.endCoaching(row.link!, forget: forget);
     await _load();
   }
 

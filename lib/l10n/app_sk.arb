@@ -4650,5 +4650,6 @@
   "addCoachForCoaches": "Si tréner? Fjelia pre Mac ti dá tvoj kód trénera.",
   "inviteCoachTitle": "Tvoj tréner ešte nie je vo Fjelii?",
   "inviteCoach": "Pozvi trénera",
-  "inviteCoachText": "Trénujem s Fjeliou a chcem, aby si ma v nej viedol. Pre mňa je zadarmo, Fjelia si z tvojho honorára nič neberie a moje tréningové dáta vidíš priamo. Takto to funguje: {link}"
+  "inviteCoachText": "Trénujem s Fjeliou a chcem, aby si ma v nej viedol. Pre mňa je zadarmo, Fjelia si z tvojho honorára nič neberie a moje tréningové dáta vidíš priamo. Takto to funguje: {link}",
+  "coachingEndForget": "Požiadať aj {name} o vymazanie mojich údajov"
 }

@@ -4650,5 +4650,6 @@
   "addCoachForCoaches": "Ets entrenador? Fjelia per a Mac et dona el teu codi d'entrenador.",
   "inviteCoachTitle": "El teu entrenador encara no és a Fjelia?",
   "inviteCoach": "Convida el teu entrenador",
-  "inviteCoachText": "M'entreno amb Fjelia i m'agradaria que m'entrenessis amb ella. Per a mi és gratuïta, Fjelia no es queda res dels teus honoraris i veus les meves dades d'entrenament directament. Així funciona: {link}"
+  "inviteCoachText": "M'entreno amb Fjelia i m'agradaria que m'entrenessis amb ella. Per a mi és gratuïta, Fjelia no es queda res dels teus honoraris i veus les meves dades d'entrenament directament. Així funciona: {link}",
+  "coachingEndForget": "Demana també a {name} que esborri les meves dades"
 }

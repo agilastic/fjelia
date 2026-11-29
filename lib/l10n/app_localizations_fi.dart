@@ -10930,4 +10930,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String inviteCoachText(String link) {
     return 'Harjoittelen Fjelian kanssa ja haluaisin, että valmennat minua sillä. Se on minulle maksuton, Fjelia ei ota mitään palkkiostasi, ja näet harjoitustietoni suoraan. Näin se toimii: $link';
   }
+
+  @override
+  String coachingEndForget(String name) {
+    return 'Pyydä myös, että $name poistaa tietoni';
+  }
 }

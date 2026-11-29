@@ -348,9 +348,11 @@ class MessagesNotifier extends Notifier<MessagesState>
     changed();
   }
 
-  Future<void> endCoaching(CoachLink link) async {
+  /// Ends coaching with [link]'s coach; [forget] asks them to delete this
+  /// athlete's data (their Fjelia does it when the end arrives).
+  Future<void> endCoaching(CoachLink link, {bool forget = false}) async {
     await _open();
-    await _book.endLink(link.id);
+    await _book.endLink(link.id, forget: forget);
     changed();
   }
 

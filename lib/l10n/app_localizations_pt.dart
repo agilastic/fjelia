@@ -10975,4 +10975,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String inviteCoachText(String link) {
     return 'Treino com a Fjelia e gostava que me treinasses com ela. Para mim é gratuita, a Fjelia não fica com nada dos teus honorários e vês os meus dados de treino diretamente. É assim que funciona: $link';
   }
+
+  @override
+  String coachingEndForget(String name) {
+    return 'Pedir também a $name que apague os meus dados';
+  }
 }

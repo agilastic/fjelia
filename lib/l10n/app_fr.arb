@@ -4650,5 +4650,6 @@
   "addCoachForCoaches": "Tu es coach ? Fjelia pour Mac te donne ton code coach.",
   "inviteCoachTitle": "Ton coach n'est pas encore sur Fjelia ?",
   "inviteCoach": "Inviter ton coach",
-  "inviteCoachText": "Je m'entraîne avec Fjelia et j'aimerais que tu me coaches avec. C'est gratuit pour moi, Fjelia ne prend rien sur tes honoraires, et tu vois directement mes données d'entraînement. Voici comment ça marche : {link}"
+  "inviteCoachText": "Je m'entraîne avec Fjelia et j'aimerais que tu me coaches avec. C'est gratuit pour moi, Fjelia ne prend rien sur tes honoraires, et tu vois directement mes données d'entraînement. Voici comment ça marche : {link}",
+  "coachingEndForget": "Demander aussi à {name} de supprimer mes données"
 }

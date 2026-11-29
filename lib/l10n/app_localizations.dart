@@ -18776,6 +18776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I train with Fjelia and would like you to coach me with it. It\'s free for me, Fjelia takes nothing of your fees, and you see my training data directly. Here\'s how it works: {link}'**
   String inviteCoachText(String link);
+
+  /// No description provided for @coachingEndForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Also ask {name} to delete my data'**
+  String coachingEndForget(String name);
 }
 
 class _AppLocalizationsDelegate
