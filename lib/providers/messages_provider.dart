@@ -521,10 +521,21 @@ class MessagesNotifier extends Notifier<MessagesState>
     _badge = unread;
     try {
       await polarPushChannel.invokeMethod<void>('badge', unread);
+      // The relay counts on from it for pushes while the app sleeps.
+      if (_wake case (final token, final environment)) {
+        await _relay.registerWake(
+          token,
+          environment: environment,
+          unread: unread,
+        );
+      }
     } on Object catch (e) {
       log('[Messages] badge: $e');
     }
   }
+
+  /// The token and environment registered with the relay, once known.
+  (String, String)? _wake;
 
   static const _wakeKey = 'fjelia.identity.relay_wake';
 
@@ -553,6 +564,7 @@ class MessagesNotifier extends Notifier<MessagesState>
           await polarPushChannel.invokeMethod<String>('environment') ??
           'production';
       if (token == null) return;
+      _wake = (token, environment);
       final registered = '$token/$environment';
       if (await secureSecrets.read(_wakeKey) == registered) return;
       await _relay.registerWake(token, environment: environment);
