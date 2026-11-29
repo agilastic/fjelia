@@ -11018,4 +11018,7 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Järjestys: urheilijoita ottavat valmentajat ensin, sitten sekoitettuna joka päivä uudelleen. Kukaan ei maksa paikastaan.';
+
+  @override
+  String get coachingMyCoaches => 'Valmentajani';
 }

@@ -11028,4 +11028,7 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Poradie: najprv tréneri, ktorí berú športovcov, potom každý deň nanovo zamiešaní. Nikto neplatí za miesto.';
+
+  @override
+  String get coachingMyCoaches => 'Moji tréneri';
 }

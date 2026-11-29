@@ -11084,4 +11084,7 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Kolejność: najpierw trenerzy przyjmujący sportowców, potem codziennie na nowo losowo. Nikt nie płaci za miejsce.';
+
+  @override
+  String get coachingMyCoaches => 'Moi trenerzy';
 }

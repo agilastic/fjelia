@@ -4714,5 +4714,6 @@
   "coachTakes": "Nimmt",
   "coachPriceRange": "{from}–{to} {currency} pro Monat",
   "coachPriceFrom": "ab {from} {currency} pro Monat",
-  "directoryOrder": "Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz."
+  "directoryOrder": "Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.",
+  "coachingMyCoaches": "Meine Coaches"
 }

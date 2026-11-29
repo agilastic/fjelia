@@ -18962,6 +18962,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.'**
   String get directoryOrder;
+
+  /// No description provided for @coachingMyCoaches.
+  ///
+  /// In en, this message translates to:
+  /// **'My coaches'**
+  String get coachingMyCoaches;
 }
 
 class _AppLocalizationsDelegate

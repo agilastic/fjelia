@@ -4681,5 +4681,6 @@
   "coachTakes": "Acepta",
   "coachPriceRange": "{from}–{to} {currency} al mes",
   "coachPriceFrom": "desde {from} {currency} al mes",
-  "directoryOrder": "Orden: primero los entrenadores que aceptan atletas, luego mezclados de nuevo cada día. Nadie paga por su puesto."
+  "directoryOrder": "Orden: primero los entrenadores que aceptan atletas, luego mezclados de nuevo cada día. Nadie paga por su puesto.",
+  "coachingMyCoaches": "Mis entrenadores"
 }

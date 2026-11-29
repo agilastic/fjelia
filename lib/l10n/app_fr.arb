@@ -4681,5 +4681,6 @@
   "coachTakes": "Prend",
   "coachPriceRange": "{from}–{to} {currency} par mois",
   "coachPriceFrom": "dès {from} {currency} par mois",
-  "directoryOrder": "Ordre : les coachs qui prennent des athlètes d’abord, puis mélangés chaque jour. Personne ne paie pour sa place."
+  "directoryOrder": "Ordre : les coachs qui prennent des athlètes d’abord, puis mélangés chaque jour. Personne ne paie pour sa place.",
+  "coachingMyCoaches": "Mes coachs"
 }

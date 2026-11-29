@@ -11054,4 +11054,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Volgorde: coaches die atleten aannemen eerst, daarna elke dag opnieuw geschud. Niemand betaalt voor een plek.';
+
+  @override
+  String get coachingMyCoaches => 'Mijn coaches';
 }

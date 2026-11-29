@@ -10987,4 +10987,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.';
+
+  @override
+  String get coachingMyCoaches => 'My coaches';
 }

@@ -43,14 +43,28 @@ void main() {
   testWidgets('before meeting a coach it says how to', (tester) async {
     await open(tester);
     expect(find.textContaining('syncs with the coach'), findsOneWidget);
-    // Joining a coach is one tap away.
-    expect(find.text('Join a coach'), findsOneWidget);
+    // Finding a coach is one tap away; coaching lives in this tab.
+    expect(find.text('Find a coach'), findsOneWidget);
+    expect(find.text('My coaches'), findsOneWidget);
+    // A new phone can come back as someone with their code, from here.
+    await tester.tap(find.text('I have a recovery code'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.enterText(find.byType(TextField).last, 'not a code');
+    await tester.tap(find.text('Done'));
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(
+      find.text('This code was not found or does not fit.'),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('name, photo, coaching and the recovery code live in Profile', (
-    tester,
-  ) async {
+  testWidgets('Profile is only the name and photo', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [databaseProvider.overrideWithValue(db)],
@@ -69,22 +83,9 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(find.text('Coaching'), findsOneWidget);
-    // A new phone can come back as someone with their code.
-    await tester.tap(find.text('I have a recovery code'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.enterText(find.byType(TextField).last, 'not a code');
-    await tester.tap(find.text('Done'));
-    for (var i = 0; i < 5; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    expect(
-      find.text('This code was not found or does not fit.'),
-      findsOneWidget,
-    );
+    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.text('Coaching'), findsNothing);
+    expect(find.text('I have a recovery code'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

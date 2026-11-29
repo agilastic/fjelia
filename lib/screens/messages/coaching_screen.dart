@@ -9,7 +9,6 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
-import 'find_coach_screen.dart';
 import 'profile_identity.dart' show showNewRecoveryCode;
 
 /// The categories an athlete can share, in the order the switches show.
@@ -156,7 +155,7 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
       Localizations.localeOf(context).toString(),
     ).add_Hm();
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.coachingTitle)),
+      appBar: AppBar(title: Text(l10n.coachingMyCoaches)),
       body: rows == null
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -264,16 +263,7 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                     subtitle: Text(l10n.coachingJoinHelp),
                     onTap: _join,
                   ),
-                  ListTile(
-                    leading: const Icon(Icons.person_search_outlined),
-                    title: Text(l10n.findCoach),
-                    subtitle: Text(l10n.findCoachHelp),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const FindCoachScreen(),
-                      ),
-                    ),
-                  ),
+
                 ],
               ),
             ),

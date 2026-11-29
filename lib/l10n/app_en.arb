@@ -5999,5 +5999,6 @@
   "@reasonPlaces": {"placeholders": {"n": {"type": "int"}}},
   "@coachYears": {"placeholders": {"n": {"type": "int"}}},
   "@coachPriceRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "currency": {"type": "String"}}},
-  "@coachPriceFrom": {"placeholders": {"from": {"type": "int"}, "currency": {"type": "String"}}}
+  "@coachPriceFrom": {"placeholders": {"from": {"type": "int"}, "currency": {"type": "String"}}},
+  "coachingMyCoaches": "My coaches"
 }

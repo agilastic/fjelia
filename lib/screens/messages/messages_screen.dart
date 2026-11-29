@@ -9,6 +9,7 @@ import '../../widgets/app_widgets.dart' show muted;
 import '../../widgets/person_avatar.dart';
 import 'coaching_screen.dart';
 import 'find_coach_screen.dart';
+import 'profile_identity.dart' show RecoveryTile;
 import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
@@ -51,6 +52,12 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     await _load();
   }
 
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => screen));
+    await _load();
+  }
+
   Future<void> _write(MessagePerson coach) async {
     final id = await ref.read(messagesProvider.notifier).startDirect(coach);
     await _open(id);
@@ -67,9 +74,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     };
     final day = DateFormat.MMMd();
     return Scaffold(
-      appBar: widget.embedded
-          ? null
-          : AppBar(title: Text(l10n.messagesTitle)),
+      appBar: widget.embedded ? null : AppBar(title: Text(l10n.messagesTitle)),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(),
         child: ListView(
@@ -109,39 +114,45 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                   title: Text(l10n.messagesWriteTo(c.shownName)),
                   onTap: () => _write(c),
                 ),
-            // Nobody to write to yet: a coach invites, the athlete joins.
+            // Nobody to write to yet: finding a coach comes first.
             if (_threads.isEmpty && _contacts.isEmpty)
-              Center(
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    TextButton.icon(
-                      icon: const Icon(Icons.add_link),
-                      label: Text(l10n.coachingJoin),
-                      onPressed: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const CoachingScreen(),
-                          ),
-                        );
-                        await _load();
-                      },
-                    ),
-                    TextButton.icon(
-                      icon: const Icon(Icons.person_search_outlined),
-                      label: Text(l10n.findCoach),
-                      onPressed: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const FindCoachScreen(),
-                          ),
-                        );
-                        await _load();
-                      },
-                    ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.person_search_outlined),
+                    title: Text(l10n.findCoach),
+                    subtitle: Text(l10n.findCoachHelp),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _push(const FindCoachScreen()),
+                  ),
                 ),
               ),
+            // Everything about coaching, in the Coach tab: coaches and what
+            // they see, finding one, the recovery code.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+              child: Text(
+                l10n.coachingTitle,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.sports),
+              title: Text(l10n.coachingMyCoaches),
+              subtitle: Text(l10n.coachingSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _push(const CoachingScreen()),
+            ),
+            if (_threads.isNotEmpty || _contacts.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.person_search_outlined),
+                title: Text(l10n.findCoach),
+                subtitle: Text(l10n.findCoachHelp),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _push(const FindCoachScreen()),
+              ),
+            const RecoveryTile(),
             const SizedBox(height: 24),
             Padding(
               padding: const EdgeInsets.all(16),

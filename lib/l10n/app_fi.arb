@@ -4681,5 +4681,6 @@
   "coachTakes": "Ottaa",
   "coachPriceRange": "{from}–{to} {currency} kuukaudessa",
   "coachPriceFrom": "alkaen {from} {currency} kuukaudessa",
-  "directoryOrder": "Järjestys: urheilijoita ottavat valmentajat ensin, sitten sekoitettuna joka päivä uudelleen. Kukaan ei maksa paikastaan."
+  "directoryOrder": "Järjestys: urheilijoita ottavat valmentajat ensin, sitten sekoitettuna joka päivä uudelleen. Kukaan ei maksa paikastaan.",
+  "coachingMyCoaches": "Valmentajani"
 }

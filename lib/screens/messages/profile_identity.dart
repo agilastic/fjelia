@@ -11,7 +11,53 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/person_avatar.dart';
-import 'coaching_screen.dart';
+
+/// Continues this phone as the person of a recovery code.
+Future<void> showRestoreDialog(BuildContext context, WidgetRef ref) async {
+  final l10n = context.l10n;
+  final code = await showDialog<String>(
+    context: context,
+    builder: (_) => const _RestoreDialog(),
+  );
+  if (code == null || code.trim().isEmpty) return;
+  final problem = await ref.read(messagesProvider.notifier).restore(code);
+  if (!context.mounted || problem == null) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        problem == RestoreProblem.unreachable
+            ? l10n.messagesRecoveryUnreachable
+            : l10n.messagesRestoreWrong,
+      ),
+    ),
+  );
+}
+
+/// The Coach tab's recovery row: make a code once someone coaches you, or
+/// continue as the person of one on a new phone.
+class RecoveryTile extends ConsumerWidget {
+  const RecoveryTile({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final hasPeople = ref.watch(messagesProvider).hasCoach;
+    return hasPeople
+        ? ListTile(
+            leading: const Icon(Icons.key_outlined),
+            title: Text(l10n.messagesRecoveryMake),
+            subtitle: Text(l10n.messagesRecoveryHelp),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showNewRecoveryCode(context, ref),
+          )
+        : ListTile(
+            leading: const Icon(Icons.restore),
+            title: Text(l10n.messagesRestore),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showRestoreDialog(context, ref),
+          );
+  }
+}
 
 /// Makes a recovery code and shows it once, to write down.
 Future<void> showNewRecoveryCode(BuildContext context, WidgetRef ref) async {
@@ -59,10 +105,9 @@ Future<void> showNewRecoveryCode(BuildContext context, WidgetRef ref) async {
   );
 }
 
-
-/// Settings › Profile: what coaches and athletes see of this person (name,
-/// photo), their coaches, and the recovery code. Name and photo go out only
-/// when they changed, never while typing.
+/// Settings › Profile: what coaches and athletes see of this person, their
+/// name and photo; going out only when they changed, never while typing.
+/// Coaching itself (coaches, sharing, the recovery code) is in the Coach tab.
 class ProfileIdentityCard extends ConsumerStatefulWidget {
   const ProfileIdentityCard({super.key});
 
@@ -146,33 +191,10 @@ class _ProfileIdentityCardState extends ConsumerState<ProfileIdentityCard> {
     await _load();
   }
 
-  Future<void> _newCode() => showNewRecoveryCode(context, ref);
-
-  Future<void> _restore() async {
-    final l10n = context.l10n;
-    final code = await showDialog<String>(
-      context: context,
-      builder: (_) => const _RestoreDialog(),
-    );
-    if (code == null || code.trim().isEmpty) return;
-    final problem = await _messages.restore(code);
-    if (!mounted || problem == null) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          problem == RestoreProblem.unreachable
-              ? l10n.messagesRecoveryUnreachable
-              : l10n.messagesRestoreWrong,
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     ref.listen(messagesProvider.select((s) => s.version), (_, _) => _load());
-    final hasPeople = ref.watch(messagesProvider).hasCoach;
     TextStyle small() => TextStyle(fontSize: 11, color: muted);
     return SectionCard(
       child: Column(
@@ -192,28 +214,6 @@ class _ProfileIdentityCardState extends ConsumerState<ProfileIdentityCard> {
             trailing: Icon(Icons.edit_outlined, size: 16, color: muted),
             onTap: _editName,
           ),
-          ListTile(
-            leading: const Icon(Icons.sports),
-            title: Text(l10n.coachingTitle),
-            subtitle: Text(l10n.coachingSubtitle, style: small()),
-            trailing: Icon(Icons.chevron_right, size: 16, color: muted),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const CoachingScreen()),
-            ),
-          ),
-          if (hasPeople)
-            ListTile(
-              leading: const Icon(Icons.key_outlined),
-              title: Text(l10n.messagesRecoveryMake),
-              subtitle: Text(l10n.messagesRecoveryHelp, style: small()),
-              onTap: _newCode,
-            )
-          else
-            ListTile(
-              leading: const Icon(Icons.restore),
-              title: Text(l10n.messagesRestore),
-              onTap: _restore,
-            ),
         ],
       ),
     );

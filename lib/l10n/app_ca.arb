@@ -4681,5 +4681,6 @@
   "coachTakes": "Accepta",
   "coachPriceRange": "{from}–{to} {currency} al mes",
   "coachPriceFrom": "des de {from} {currency} al mes",
-  "directoryOrder": "Ordre: primer els entrenadors que accepten atletes, després barrejats de nou cada dia. Ningú no paga pel lloc."
+  "directoryOrder": "Ordre: primer els entrenadors que accepten atletes, després barrejats de nou cada dia. Ningú no paga pel lloc.",
+  "coachingMyCoaches": "Els meus entrenadors"
 }

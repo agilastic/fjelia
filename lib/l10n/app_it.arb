@@ -4681,5 +4681,6 @@
   "coachTakes": "Segue",
   "coachPriceRange": "{from}–{to} {currency} al mese",
   "coachPriceFrom": "da {from} {currency} al mese",
-  "directoryOrder": "Ordine: prima i coach che prendono atleti, poi mescolati ogni giorno. Nessuno paga per il posto."
+  "directoryOrder": "Ordine: prima i coach che prendono atleti, poi mescolati ogni giorno. Nessuno paga per il posto.",
+  "coachingMyCoaches": "I miei coach"
 }

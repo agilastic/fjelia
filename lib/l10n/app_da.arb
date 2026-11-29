@@ -4681,5 +4681,6 @@
   "coachTakes": "Tager",
   "coachPriceRange": "{from}–{to} {currency} pr. måned",
   "coachPriceFrom": "fra {from} {currency} pr. måned",
-  "directoryOrder": "Rækkefølge: trænere der tager atleter først, derefter blandet på ny hver dag. Ingen betaler for en plads."
+  "directoryOrder": "Rækkefølge: trænere der tager atleter først, derefter blandet på ny hver dag. Ingen betaler for en plads.",
+  "coachingMyCoaches": "Mine trænere"
 }

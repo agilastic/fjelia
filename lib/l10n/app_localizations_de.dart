@@ -11077,4 +11077,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.';
+
+  @override
+  String get coachingMyCoaches => 'Meine Coaches';
 }

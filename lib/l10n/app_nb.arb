@@ -4681,5 +4681,6 @@
   "coachTakes": "Tar",
   "coachPriceRange": "{from}–{to} {currency} per måned",
   "coachPriceFrom": "fra {from} {currency} per måned",
-  "directoryOrder": "Rekkefølge: trenere som tar utøvere først, deretter stokket på nytt hver dag. Ingen betaler for en plass."
+  "directoryOrder": "Rekkefølge: trenere som tar utøvere først, deretter stokket på nytt hver dag. Ingen betaler for en plass.",
+  "coachingMyCoaches": "Mine trenere"
 }

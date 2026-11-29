@@ -10976,4 +10976,7 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get directoryOrder =>
       'Rækkefølge: trænere der tager atleter først, derefter blandet på ny hver dag. Ingen betaler for en plads.';
+
+  @override
+  String get coachingMyCoaches => 'Mine trænere';
 }

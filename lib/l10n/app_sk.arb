@@ -4681,5 +4681,6 @@
   "coachTakes": "Berie",
   "coachPriceRange": "{from}–{to} {currency} mesačne",
   "coachPriceFrom": "od {from} {currency} mesačne",
-  "directoryOrder": "Poradie: najprv tréneri, ktorí berú športovcov, potom každý deň nanovo zamiešaní. Nikto neplatí za miesto."
+  "directoryOrder": "Poradie: najprv tréneri, ktorí berú športovcov, potom každý deň nanovo zamiešaní. Nikto neplatí za miesto.",
+  "coachingMyCoaches": "Moji tréneri"
 }

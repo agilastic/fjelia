@@ -5844,5 +5844,6 @@
   "coachTakes": "Neemt",
   "coachPriceRange": "{from}–{to} {currency} per maand",
   "coachPriceFrom": "vanaf {from} {currency} per maand",
-  "directoryOrder": "Volgorde: coaches die atleten aannemen eerst, daarna elke dag opnieuw geschud. Niemand betaalt voor een plek."
+  "directoryOrder": "Volgorde: coaches die atleten aannemen eerst, daarna elke dag opnieuw geschud. Niemand betaalt voor een plek.",
+  "coachingMyCoaches": "Mijn coaches"
 }
