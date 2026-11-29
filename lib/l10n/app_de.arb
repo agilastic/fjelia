@@ -4660,5 +4660,7 @@
   "findCoachUnreachable": "Das Verzeichnis ist gerade nicht erreichbar.",
   "findCoachPrivacy": "Fjelia lädt das ganze Verzeichnis und durchsucht es auf diesem Handy: Niemand erfährt, wen du suchst. Ein Coach sieht deinen Namen erst, wenn du fragst.",
   "findCoachMyLanguage": "Spricht meine Sprache",
-  "messagesTakePhoto": "Foto aufnehmen"
+  "messagesTakePhoto": "Foto aufnehmen",
+  "findCoachQualifications": "Lizenzen & Qualifikationen",
+  "findCoachQualificationsNote": "Wie der Coach sie angibt; von Fjelia nicht geprüft."
 }

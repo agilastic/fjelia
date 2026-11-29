@@ -191,8 +191,9 @@ class _Detail extends ConsumerWidget {
     final l10n = context.l10n;
     final c = listing;
     final text = Theme.of(context).textTheme;
+    // Long qualifications scroll within the sheet.
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -213,6 +214,13 @@ class _Detail extends ConsumerWidget {
             if (c.about.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(c.about),
+            ],
+            if (c.qualifications.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.findCoachQualifications, style: text.titleSmall),
+              const SizedBox(height: 4),
+              Text(c.qualifications),
+              Text(l10n.findCoachQualificationsNote, style: text.bodySmall),
             ],
             if (c.price.isNotEmpty) ...[
               const SizedBox(height: 8),

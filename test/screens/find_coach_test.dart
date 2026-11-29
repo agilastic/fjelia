@@ -23,6 +23,7 @@ Map<String, Object> listing(String name, List<String> sports, String region) =>
         'about': '$name coaches.',
         'price': '€80',
         'taking': true,
+        'qualifications': 'DOSB Trainer B – Triathlon',
       },
       'sig': 'x',
     };
@@ -88,6 +89,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Kim coaches.'), findsOneWidget);
     expect(find.text('Ask to be coached'), findsOneWidget);
+    expect(find.text('Licenses & qualifications'), findsOneWidget);
+    expect(find.text('DOSB Trainer B – Triathlon'), findsOneWidget);
+    expect(find.textContaining('not checked by Fjelia'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

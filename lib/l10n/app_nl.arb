@@ -5790,5 +5790,7 @@
   "findCoachUnreachable": "De lijst is nu niet bereikbaar.",
   "findCoachPrivacy": "Fjelia laadt de hele lijst en doorzoekt die op deze telefoon: niemand weet wie je zoekt. Een coach ziet je naam pas als je het vraagt.",
   "findCoachMyLanguage": "Spreekt mijn taal",
-  "messagesTakePhoto": "Foto maken"
+  "messagesTakePhoto": "Foto maken",
+  "findCoachQualifications": "Licenties en kwalificaties",
+  "findCoachQualificationsNote": "Zoals de coach ze opgeeft; niet gecontroleerd door Fjelia."
 }

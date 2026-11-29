@@ -5790,5 +5790,7 @@
   "findCoachUnreachable": "Katalog jest teraz niedostępny.",
   "findCoachPrivacy": "Fjelia pobiera cały katalog i przeszukuje go na tym telefonie: nikt nie wie, kogo szukasz. Trener widzi Twoje imię dopiero, gdy zapytasz.",
   "findCoachMyLanguage": "Mówi moim językiem",
-  "messagesTakePhoto": "Zrób zdjęcie"
+  "messagesTakePhoto": "Zrób zdjęcie",
+  "findCoachQualifications": "Licencje i kwalifikacje",
+  "findCoachQualificationsNote": "Tak, jak podaje je trener; Fjelia ich nie sprawdza."
 }

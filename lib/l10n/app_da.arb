@@ -4627,5 +4627,7 @@
   "findCoachUnreachable": "Oversigten kan ikke nås lige nu.",
   "findCoachPrivacy": "Fjelia henter hele oversigten og søger i den på denne telefon: ingen får at vide, hvem du leder efter. En træner ser først dit navn, når du spørger.",
   "findCoachMyLanguage": "Taler mit sprog",
-  "messagesTakePhoto": "Tag et foto"
+  "messagesTakePhoto": "Tag et foto",
+  "findCoachQualifications": "Licenser og kvalifikationer",
+  "findCoachQualificationsNote": "Som træneren selv angiver dem; ikke tjekket af Fjelia."
 }

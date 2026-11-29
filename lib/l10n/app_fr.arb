@@ -4627,5 +4627,7 @@
   "findCoachUnreachable": "L’annuaire est injoignable pour l’instant.",
   "findCoachPrivacy": "Fjelia charge tout l’annuaire et le parcourt sur ce téléphone : personne ne sait qui tu cherches. Un coach ne voit ton nom que si tu demandes.",
   "findCoachMyLanguage": "Parle ma langue",
-  "messagesTakePhoto": "Prendre une photo"
+  "messagesTakePhoto": "Prendre une photo",
+  "findCoachQualifications": "Licences et qualifications",
+  "findCoachQualificationsNote": "Telles que le coach les indique ; non vérifiées par Fjelia."
 }

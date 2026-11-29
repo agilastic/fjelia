@@ -5790,5 +5790,7 @@
   "findCoachUnreachable": "O diretório não está acessível agora.",
   "findCoachPrivacy": "A Fjelia descarrega todo o diretório e procura-o neste telemóvel: ninguém sabe quem procuras. Um treinador só vê o teu nome quando pedes.",
   "findCoachMyLanguage": "Fala a minha língua",
-  "messagesTakePhoto": "Tirar uma fotografia"
+  "messagesTakePhoto": "Tirar uma fotografia",
+  "findCoachQualifications": "Licenças e qualificações",
+  "findCoachQualificationsNote": "Tal como o treinador as indica; não verificadas pela Fjelia."
 }

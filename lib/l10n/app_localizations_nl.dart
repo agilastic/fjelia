@@ -10880,4 +10880,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get messagesTakePhoto => 'Foto maken';
+
+  @override
+  String get findCoachQualifications => 'Licenties en kwalificaties';
+
+  @override
+  String get findCoachQualificationsNote =>
+      'Zoals de coach ze opgeeft; niet gecontroleerd door Fjelia.';
 }

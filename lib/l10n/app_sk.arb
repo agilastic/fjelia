@@ -4627,5 +4627,7 @@
   "findCoachUnreachable": "Zoznam je teraz nedostupný.",
   "findCoachPrivacy": "Fjelia stiahne celý zoznam a prehľadáva ho v tomto telefóne: nikto sa nedozvie, koho hľadáš. Tréner uvidí tvoje meno, až keď sa spýtaš.",
   "findCoachMyLanguage": "Hovorí mojím jazykom",
-  "messagesTakePhoto": "Odfotiť"
+  "messagesTakePhoto": "Odfotiť",
+  "findCoachQualifications": "Licencie a kvalifikácie",
+  "findCoachQualificationsNote": "Ako ich uvádza tréner; Fjelia ich nekontroluje."
 }

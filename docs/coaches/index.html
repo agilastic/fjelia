@@ -22,6 +22,8 @@
   .coach h2 { margin: 0 0 .2rem; font-size: 1.25rem; }
   .coach .meta { opacity: .75; font-size: .9em; margin: 0 0 .6rem; }
   .coach .price { font-weight: 600; }
+  .coach .quals { font-size: 1rem; margin: .8rem 0 .2rem; }
+  .coach .quals-text { white-space: pre-line; margin: 0; }
   .filters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
   .filters input, .filters select { padding: .5rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.4); font: inherit; }
 </style>
@@ -55,6 +57,7 @@
       loading: 'Loading…', unreachable: 'The directory cannot be reached now.',
       ask: 'Ask in Fjelia', notTaking: 'Not taking new athletes now', online: 'also from afar',
       all: 'All coaches', one: 'This coach is not listed (any more).',
+      quals: 'Licenses & qualifications', qualsNote: 'As the coach states them; not checked by Fjelia.',
       private: 'Fjelia takes nothing of what you pay your coach. Your data stays on your devices and theirs, end to end encrypted.',
       sports: { running: 'Running', trail_running: 'Trail running', cycling: 'Cycling', triathlon: 'Triathlon', swimming: 'Swimming', rowing: 'Rowing', cross_country_skiing: 'Cross-country skiing', strength: 'Strength' }
     },
@@ -64,6 +67,7 @@
       loading: 'Lädt…', unreachable: 'Das Verzeichnis ist gerade nicht erreichbar.',
       ask: 'In Fjelia fragen', notTaking: 'Nimmt gerade niemanden neu', online: 'auch aus der Ferne',
       all: 'Alle Coaches', one: 'Dieser Coach ist nicht (mehr) eingetragen.',
+      quals: 'Lizenzen & Qualifikationen', qualsNote: 'Wie der Coach sie angibt; von Fjelia nicht geprüft.',
       private: 'Fjelia nimmt nichts von dem, was du deinem Coach zahlst. Deine Daten bleiben auf deinen und seinen Geräten, Ende-zu-Ende-verschlüsselt.',
       sports: { running: 'Laufen', trail_running: 'Traillauf', cycling: 'Radfahren', triathlon: 'Triathlon', swimming: 'Schwimmen', rowing: 'Rudern', cross_country_skiing: 'Langlauf', strength: 'Kraft' }
     }
@@ -104,6 +108,11 @@
     if ((l.languages || []).length) meta += ' · ' + l.languages.join(' ').toUpperCase();
     c.appendChild(el('p', 'meta', meta));
     if (l.about) c.appendChild(el('p', '', l.about));
+    if (l.qualifications) {
+      c.appendChild(el('h3', 'quals', t.quals));
+      c.appendChild(el('p', 'quals-text', l.qualifications));
+      c.appendChild(el('p', 'meta', t.qualsNote));
+    }
     if (l.price) c.appendChild(el('p', 'price', l.price));
     if (l.taking === false) {
       c.appendChild(el('p', 'meta', t.notTaking));
@@ -122,7 +131,7 @@
       if (only) return l.person === only;
       if (s && (l.sports || []).indexOf(s) < 0) return false;
       if (!q) return true;
-      return [l.name, l.region, l.about].concat(l.sports || []).some(function (x) {
+      return [l.name, l.region, l.about, l.qualifications].concat(l.sports || []).some(function (x) {
         return String(x || '').toLowerCase().indexOf(q) >= 0;
       });
     });

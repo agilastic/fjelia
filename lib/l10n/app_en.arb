@@ -5941,5 +5941,7 @@
   "findCoachUnreachable": "The directory cannot be reached now.",
   "findCoachPrivacy": "Fjelia loads the whole directory and searches it on this phone: nobody learns whom you look for. A coach sees your name only when you ask.",
   "findCoachMyLanguage": "Speaks my language",
-  "messagesTakePhoto": "Take a photo"
+  "messagesTakePhoto": "Take a photo",
+  "findCoachQualifications": "Licenses & qualifications",
+  "findCoachQualificationsNote": "As the coach states them; not checked by Fjelia."
 }

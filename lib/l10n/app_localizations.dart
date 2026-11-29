@@ -18638,6 +18638,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take a photo'**
   String get messagesTakePhoto;
+
+  /// No description provided for @findCoachQualifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses & qualifications'**
+  String get findCoachQualifications;
+
+  /// No description provided for @findCoachQualificationsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As the coach states them; not checked by Fjelia.'**
+  String get findCoachQualificationsNote;
 }
 
 class _AppLocalizationsDelegate

@@ -10854,4 +10854,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get messagesTakePhoto => 'Odfotiť';
+
+  @override
+  String get findCoachQualifications => 'Licencie a kvalifikácie';
+
+  @override
+  String get findCoachQualificationsNote =>
+      'Ako ich uvádza tréner; Fjelia ich nekontroluje.';
 }

@@ -10903,4 +10903,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get messagesTakePhoto => 'Foto aufnehmen';
+
+  @override
+  String get findCoachQualifications => 'Lizenzen & Qualifikationen';
+
+  @override
+  String get findCoachQualificationsNote =>
+      'Wie der Coach sie angibt; von Fjelia nicht geprüft.';
 }

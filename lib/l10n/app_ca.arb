@@ -4627,5 +4627,7 @@
   "findCoachUnreachable": "El directori no està disponible ara.",
   "findCoachPrivacy": "Fjelia baixa tot el directori i el cerca en aquest telèfon: ningú no sap qui busques. Un entrenador només veu el teu nom quan li ho demanes.",
   "findCoachMyLanguage": "Parla la meva llengua",
-  "messagesTakePhoto": "Fes una foto"
+  "messagesTakePhoto": "Fes una foto",
+  "findCoachQualifications": "Llicències i titulacions",
+  "findCoachQualificationsNote": "Tal com les indica l’entrenador; Fjelia no les comprova."
 }

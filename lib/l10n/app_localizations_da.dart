@@ -10802,4 +10802,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get messagesTakePhoto => 'Tag et foto';
+
+  @override
+  String get findCoachQualifications => 'Licenser og kvalifikationer';
+
+  @override
+  String get findCoachQualificationsNote =>
+      'Som træneren selv angiver dem; ikke tjekket af Fjelia.';
 }

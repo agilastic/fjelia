@@ -10844,4 +10844,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get messagesTakePhoto => 'Ota kuva';
+
+  @override
+  String get findCoachQualifications => 'Lisenssit ja pätevyydet';
+
+  @override
+  String get findCoachQualificationsNote =>
+      'Valmentajan ilmoittamina; Fjelia ei tarkista niitä.';
 }
