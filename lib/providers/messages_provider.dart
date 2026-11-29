@@ -261,6 +261,21 @@ class MessagesNotifier extends Notifier<MessagesState>
     for (final l in await _relay.listings()) ?CoachListing.read(l),
   ];
 
+  final _listingPhotos = <String, Future<Uint8List?>>{};
+
+  /// [listing]'s photo, loaded once and only when shown; checked against
+  /// the hash the coach signed.
+  Future<Uint8List?> coachPhoto(CoachListing listing) {
+    final want = listing.photoSha256;
+    if (want == null) return Future.value();
+    return _listingPhotos[listing.person] ??= _relay
+        .listingPhoto(listing.person)
+        .then(
+          (p) => p != null && CoachListing.photoHash(p) == want ? p : null,
+          onError: (Object _) => null,
+        );
+  }
+
   /// Reports [person]'s listing for someone at Fjelia to look at.
   Future<void> reportCoach(String person, String reason) =>
       _relay.reportListing(person, reason);

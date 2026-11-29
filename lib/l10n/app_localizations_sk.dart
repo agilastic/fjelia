@@ -10861,4 +10861,171 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get findCoachQualificationsNote =>
       'Ako ich uvádza tréner; Fjelia ich nekontroluje.';
+
+  @override
+  String get levelStarting => 'Práve začínam';
+
+  @override
+  String get levelExperienced => 'Trochu skúseností';
+
+  @override
+  String get levelCommitted => 'Tréning je súčasť môjho života';
+
+  @override
+  String get levelCompeting => 'Chcem pretekať';
+
+  @override
+  String get focus5k => '5 km';
+
+  @override
+  String get focus10k => '10 km';
+
+  @override
+  String get focusHalf => 'Polmaratón';
+
+  @override
+  String get focusMarathon => 'Maratón';
+
+  @override
+  String get focusTrail => 'Trail';
+
+  @override
+  String get focusUltra => 'Ultra';
+
+  @override
+  String get focusSprint => 'Šprint';
+
+  @override
+  String get focusOlympic => 'Olympijský';
+
+  @override
+  String get focus703 => '70.3';
+
+  @override
+  String get focusFull => 'Dlhá trať';
+
+  @override
+  String get focusRoad => 'Cesta';
+
+  @override
+  String get focusGravel => 'Gravel';
+
+  @override
+  String get focusMtb => 'MTB';
+
+  @override
+  String get focusCx => 'Cyklokros';
+
+  @override
+  String get servicePlans => 'Tréningové plány';
+
+  @override
+  String get serviceCoaching => 'Osobný tréning';
+
+  @override
+  String get serviceAnalysis => 'Analýza tréningov';
+
+  @override
+  String get serviceStrength => 'Sila';
+
+  @override
+  String get serviceNutrition => 'Výživa';
+
+  @override
+  String get serviceInPerson => 'Osobne';
+
+  @override
+  String get genderAny => 'Bez preferencie';
+
+  @override
+  String get genderFemale => 'Žena';
+
+  @override
+  String get genderMale => 'Muž';
+
+  @override
+  String get coachMatch => 'Coach Match';
+
+  @override
+  String get coachMatchHelp =>
+      'Pár otázok; Fjelia porovná tvoje odpovede s každým trénerom v tomto telefóne. Nikto ich nečíta.';
+
+  @override
+  String get coachMatchSport => 'Tvoj šport';
+
+  @override
+  String get coachMatchFocus => 'Tvoje zameranie';
+
+  @override
+  String get coachMatchLevel => 'Kde si';
+
+  @override
+  String get coachMatchPlace => 'Kde trénuješ (miesto alebo región)';
+
+  @override
+  String get coachMatchGender => 'Pohlavie trénera';
+
+  @override
+  String get coachMatchBudget => 'Rozpočet na mesiac (nepovinné)';
+
+  @override
+  String get coachMatchShow => 'Zobraziť trénerov';
+
+  @override
+  String get coachMatchNone =>
+      'Zatiaľ nesedí žiadny tréner na všetko. Skús menej želaní.';
+
+  @override
+  String get reasonFocus => 'zameranie sedí';
+
+  @override
+  String get reasonLevel => 'berie tvoju úroveň';
+
+  @override
+  String get reasonLanguage => 'hovorí tvojím jazykom';
+
+  @override
+  String get reasonNear => 'blízko teba';
+
+  @override
+  String get reasonOnline => 'trénuje na diaľku';
+
+  @override
+  String get reasonBudget => 'v tvojom rozpočte';
+
+  @override
+  String get reasonFreeIntro => 'prvý rozhovor zdarma';
+
+  @override
+  String reasonPlaces(int n) {
+    return '$n voľných miest';
+  }
+
+  @override
+  String get reasonGender => 'podľa želania';
+
+  @override
+  String coachYears(int n) {
+    return '$n rokov trénovania';
+  }
+
+  @override
+  String get coachOffers => 'Ponúka';
+
+  @override
+  String get coachTakes => 'Berie';
+
+  @override
+  String coachPriceRange(int from, int to, String currency) {
+    return '$from–$to $currency mesačne';
+  }
+
+  @override
+  String coachPriceFrom(int from, String currency) {
+    return 'od $from $currency mesačne';
+  }
+
+  @override
+  String get directoryOrder =>
+      'Poradie: najprv tréneri, ktorí berú športovcov, potom každý deň nanovo zamiešaní. Nikto neplatí za miesto.';
 }

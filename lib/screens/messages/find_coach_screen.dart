@@ -1,4 +1,15 @@
-import 'package:fjelia_sync/fjelia_sync.dart' show CoachListing;
+import 'dart:typed_data';
+
+import 'package:fjelia_sync/fjelia_sync.dart'
+    show
+        CoachListing,
+        CoachMatch,
+        CoachMatchQuery,
+        MatchReason,
+        fairOrder,
+        listingFocus,
+        listingLevels,
+        matchCoaches;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +32,58 @@ String listingSportName(AppLocalizations l, String sport) => switch (sport) {
   _ => sport,
 };
 
+String listingLevelName(AppLocalizations l, String level) => switch (level) {
+  'starting' => l.levelStarting,
+  'experienced' => l.levelExperienced,
+  'committed' => l.levelCommitted,
+  'competing' => l.levelCompeting,
+  _ => level,
+};
+
+String listingFocusName(AppLocalizations l, String focus) => switch (focus) {
+  '5k' => l.focus5k,
+  '10k' => l.focus10k,
+  'half' => l.focusHalf,
+  'marathon' => l.focusMarathon,
+  'trail' => l.focusTrail,
+  'ultra' => l.focusUltra,
+  'sprint' => l.focusSprint,
+  'olympic' => l.focusOlympic,
+  '70.3' => l.focus703,
+  'full' => l.focusFull,
+  'road' => l.focusRoad,
+  'gravel' => l.focusGravel,
+  'mtb' => l.focusMtb,
+  'cx' => l.focusCx,
+  _ => focus,
+};
+
+String listingServiceName(AppLocalizations l, String s) => switch (s) {
+  'plans' => l.servicePlans,
+  'coaching' => l.serviceCoaching,
+  'analysis' => l.serviceAnalysis,
+  'strength' => l.serviceStrength,
+  'nutrition' => l.serviceNutrition,
+  'in_person' => l.serviceInPerson,
+  _ => s,
+};
+
+String _reasonText(AppLocalizations l, MatchReason r, CoachListing c) =>
+    switch (r) {
+      MatchReason.sport =>
+        c.sports.map((s) => listingSportName(l, s)).join(', '),
+      MatchReason.focus => l.reasonFocus,
+      MatchReason.level => l.reasonLevel,
+      MatchReason.language => l.reasonLanguage,
+      MatchReason.near => l.reasonNear,
+      MatchReason.online => l.reasonOnline,
+      MatchReason.budget => l.reasonBudget,
+      MatchReason.gender => l.reasonGender,
+      MatchReason.services => l.coachOffers,
+      MatchReason.freeIntro => l.reasonFreeIntro,
+      MatchReason.places => l.reasonPlaces(c.places ?? 0),
+    };
+
 const _sports = [
   'running',
   'trail_running',
@@ -33,9 +96,10 @@ const _sports = [
 ];
 
 /// Coach › Find a coach: everyone listed in Fjelia's coach directory,
-/// loaded whole and searched on this phone, so nobody learns whom the
-/// athlete looks for. Asking a coach answers their standing invitation;
-/// the coach says yes or no.
+/// loaded whole and searched on this phone, in a fair order (coaches taking
+/// athletes first, then shuffled anew each day), or matched to the
+/// athlete's answers by Coach Match, also on this phone. Asking a coach
+/// answers their standing invitation; the coach says yes or no.
 class FindCoachScreen extends ConsumerStatefulWidget {
   const FindCoachScreen({super.key});
 
@@ -49,6 +113,9 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
   final _query = TextEditingController();
   String? _sport;
   var _myLanguage = false;
+
+  /// Coach Match's answers, while its results are shown.
+  CoachMatchQuery? _match;
 
   @override
   void initState() {
@@ -71,6 +138,16 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
     }
   }
 
+  Future<void> _coachMatch() async {
+    final language = Localizations.localeOf(context).languageCode;
+    final q = await showModalBottomSheet<CoachMatchQuery>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _MatchSheet(language: language, initial: _match),
+    );
+    if (q != null && mounted) setState(() => _match = q);
+  }
+
   Future<void> _open(CoachListing c) async {
     final ask = await showModalBottomSheet<bool>(
       context: context,
@@ -90,53 +167,78 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
-    final shown = [
-      for (final c in _all ?? const <CoachListing>[])
-        if (c.matches(
-          query: _query.text,
-          sport: _sport,
-          language: _myLanguage ? language : null,
-        ))
-          c,
-    ]..sort((a, b) => (b.taking ? 1 : 0) - (a.taking ? 1 : 0));
+    final today = DateTime.now();
+    final all = _all ?? const <CoachListing>[];
+    final match = _match;
+    final List<CoachMatch> shown = match != null
+        ? matchCoaches(all, match, today)
+        : [
+            for (final c in fairOrder(all, today))
+              if (c.matches(
+                query: _query.text,
+                sport: _sport,
+                language: _myLanguage ? language : null,
+              ))
+                CoachMatch(c, 0, const []),
+          ];
     return Scaffold(
       appBar: AppBar(title: Text(l10n.findCoach)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              controller: _query,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.findCoachSearch,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.auto_awesome_outlined),
+                title: Text(l10n.coachMatch),
+                subtitle: Text(l10n.coachMatchHelp),
+                trailing: match == null
+                    ? const Icon(Icons.chevron_right)
+                    : IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () => setState(() => _match = null),
+                      ),
+                onTap: _coachMatch,
               ),
-              onChanged: (_) => setState(() {}),
             ),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Row(
-              children: [
-                FilterChip(
-                  label: Text(l10n.findCoachMyLanguage),
-                  selected: _myLanguage,
-                  onSelected: (v) => setState(() => _myLanguage = v),
+          if (match == null) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                controller: _query,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: l10n.findCoachSearch,
                 ),
-                for (final s in _sports)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: ChoiceChip(
-                      label: Text(listingSportName(l10n, s)),
-                      selected: _sport == s,
-                      onSelected: (v) => setState(() => _sport = v ? s : null),
-                    ),
-                  ),
-              ],
+                onChanged: (_) => setState(() {}),
+              ),
             ),
-          ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Row(
+                children: [
+                  FilterChip(
+                    label: Text(l10n.findCoachMyLanguage),
+                    selected: _myLanguage,
+                    onSelected: (v) => setState(() => _myLanguage = v),
+                  ),
+                  for (final s in _sports)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: ChoiceChip(
+                        label: Text(listingSportName(l10n, s)),
+                        selected: _sport == s,
+                        onSelected: (v) =>
+                            setState(() => _sport = v ? s : null),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           if (_unreachable)
             Padding(
               padding: const EdgeInsets.all(24),
@@ -150,24 +252,42 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
           else if (shown.isEmpty)
             Padding(
               padding: const EdgeInsets.all(24),
-              child: Text(l10n.findCoachNone, textAlign: TextAlign.center),
+              child: Text(
+                match == null ? l10n.findCoachNone : l10n.coachMatchNone,
+                textAlign: TextAlign.center,
+              ),
             ),
-          for (final c in shown)
+          for (final m in shown)
             ListTile(
-              leading: PersonAvatar(name: c.name, photo: null),
-              title: Text(c.name),
+              leading: _Photo(listing: m.listing),
+              title: Text(m.listing.name),
               subtitle: Text(
                 [
-                  c.sports.map((s) => listingSportName(l10n, s)).join(', '),
-                  if (c.region.isNotEmpty) c.region,
-                  if (!c.taking) l10n.findCoachNotTaking,
+                  if (m.reasons.isNotEmpty)
+                    m.reasons
+                        .map((r) => _reasonText(l10n, r, m.listing))
+                        .join(' · ')
+                  else ...[
+                    m.listing.sports
+                        .map((s) => listingSportName(l10n, s))
+                        .join(', '),
+                    if (m.listing.region.isNotEmpty) m.listing.region,
+                    if (!m.listing.taking) l10n.findCoachNotTaking,
+                  ],
                 ].join(' · '),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _open(c),
+              onTap: () => _open(m.listing),
             ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Text(
+              l10n.directoryOrder,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
@@ -176,6 +296,173 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A coach's photo, loaded only when shown; their initials without one.
+class _Photo extends ConsumerWidget {
+  const _Photo({required this.listing, this.radius = 20});
+  final CoachListing listing;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      FutureBuilder<Uint8List?>(
+        future: ref.read(messagesProvider.notifier).coachPhoto(listing),
+        builder: (context, photo) =>
+            PersonAvatar(name: listing.name, photo: photo.data, radius: radius),
+      );
+}
+
+/// Coach Match: a few questions, answered and compared on this phone.
+class _MatchSheet extends StatefulWidget {
+  const _MatchSheet({required this.language, this.initial});
+  final String language;
+  final CoachMatchQuery? initial;
+
+  @override
+  State<_MatchSheet> createState() => _MatchSheetState();
+}
+
+class _MatchSheetState extends State<_MatchSheet> {
+  late String? _sport = widget.initial?.sport;
+  late String? _focus = widget.initial?.focus;
+  late String? _level = widget.initial?.level;
+  late String _gender = widget.initial?.gender ?? '';
+  late final _place = TextEditingController(text: widget.initial?.place);
+  late final _budget = TextEditingController(
+    text: widget.initial?.budget?.toString(),
+  );
+
+  @override
+  void dispose() {
+    _place.dispose();
+    _budget.dispose();
+    super.dispose();
+  }
+
+  Widget _choices<T>(
+    String title,
+    List<T> values,
+    T? value,
+    String Function(T) name,
+    ValueChanged<T?> set,
+  ) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final v in values)
+              ChoiceChip(
+                label: Text(name(v)),
+                selected: value == v,
+                onSelected: (on) => set(on ? v : null),
+              ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final focus = listingFocus[_sport] ?? const <String>[];
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.coachMatch,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              Text(
+                l10n.coachMatchHelp,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              _choices(
+                l10n.coachMatchSport,
+                _sports,
+                _sport,
+                (s) => listingSportName(l10n, s),
+                (v) => setState(() {
+                  _sport = v;
+                  _focus = null;
+                }),
+              ),
+              if (focus.isNotEmpty)
+                _choices(
+                  l10n.coachMatchFocus,
+                  focus,
+                  _focus,
+                  (f) => listingFocusName(l10n, f),
+                  (v) => setState(() => _focus = v),
+                ),
+              _choices(
+                l10n.coachMatchLevel,
+                listingLevels,
+                _level,
+                (v) => listingLevelName(l10n, v),
+                (v) => setState(() => _level = v),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _place,
+                decoration: InputDecoration(labelText: l10n.coachMatchPlace),
+              ),
+              _choices(
+                l10n.coachMatchGender,
+                const ['', 'female', 'male'],
+                _gender,
+                (g) => switch (g) {
+                  'female' => l10n.genderFemale,
+                  'male' => l10n.genderMale,
+                  _ => l10n.genderAny,
+                },
+                (v) => setState(() => _gender = v ?? ''),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _budget,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l10n.coachMatchBudget),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(
+                    context,
+                    CoachMatchQuery(
+                      sport: _sport,
+                      focus: _focus,
+                      level: _level,
+                      language: widget.language,
+                      place: _place.text,
+                      gender: _gender,
+                      budget: int.tryParse(_budget.text.trim()),
+                    ),
+                  ),
+                  child: Text(l10n.coachMatchShow),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -191,6 +478,11 @@ class _Detail extends ConsumerWidget {
     final l10n = context.l10n;
     final c = listing;
     final text = Theme.of(context).textTheme;
+    final price = switch ((c.priceFrom, c.priceTo)) {
+      (final from?, final to?) => l10n.coachPriceRange(from, to, c.currency),
+      (final from?, null) => l10n.coachPriceFrom(from, c.currency),
+      _ => null,
+    };
     // Long qualifications scroll within the sheet.
     return SafeArea(
       child: SingleChildScrollView(
@@ -199,8 +491,23 @@ class _Detail extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(c.name, style: text.titleLarge),
-            const SizedBox(height: 4),
+            Row(
+              children: [
+                _Photo(listing: c, radius: 32),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(c.name, style: text.titleLarge),
+                      if (c.business.isNotEmpty)
+                        Text(c.business, style: text.bodyMedium),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
             Text(
               [
                 c.sports.map((s) => listingSportName(l10n, s)).join(', '),
@@ -208,9 +515,35 @@ class _Detail extends ConsumerWidget {
                 if (c.online) l10n.findCoachOnline,
                 if (c.languages.isNotEmpty)
                   c.languages.map((x) => x.toUpperCase()).join(' '),
+                if (c.experienceYears case final y?) l10n.coachYears(y),
+                if (c.places case final p? when p > 0) l10n.reasonPlaces(p),
+                if (c.freeIntro) l10n.reasonFreeIntro,
               ].join(' · '),
               style: text.bodySmall,
             ),
+            if (c.focus.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final f in c.focus)
+                    Chip(label: Text(listingFocusName(l10n, f))),
+                ],
+              ),
+            ],
+            if (c.levels.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(l10n.coachTakes, style: text.titleSmall),
+              Text(c.levels.map((v) => listingLevelName(l10n, v)).join(', ')),
+            ],
+            if (c.services.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(l10n.coachOffers, style: text.titleSmall),
+              Text(
+                c.services.map((s) => listingServiceName(l10n, s)).join(', '),
+              ),
+            ],
             if (c.about.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(c.about),
@@ -222,12 +555,16 @@ class _Detail extends ConsumerWidget {
               Text(c.qualifications),
               Text(l10n.findCoachQualificationsNote, style: text.bodySmall),
             ],
-            if (c.price.isNotEmpty) ...[
+            if (price != null || c.price.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(c.price, style: text.titleSmall),
+              if (price != null) Text(price, style: text.titleSmall),
+              if (c.price.isNotEmpty) Text(c.price),
             ],
             const SizedBox(height: 16),
-            Row(
+            // Wraps on a narrow phone or in a long language.
+            OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              overflowAlignment: OverflowBarAlignment.end,
               children: [
                 TextButton(
                   onPressed: () async {
@@ -248,7 +585,6 @@ class _Detail extends ConsumerWidget {
                   },
                   child: Text(l10n.findCoachReport),
                 ),
-                const Spacer(),
                 FilledButton(
                   onPressed: c.taking
                       ? () => Navigator.pop(context, true)

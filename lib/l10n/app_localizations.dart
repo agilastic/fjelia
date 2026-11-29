@@ -18650,6 +18650,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'As the coach states them; not checked by Fjelia.'**
   String get findCoachQualificationsNote;
+
+  /// No description provided for @levelStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Just getting started'**
+  String get levelStarting;
+
+  /// No description provided for @levelExperienced.
+  ///
+  /// In en, this message translates to:
+  /// **'Some experience'**
+  String get levelExperienced;
+
+  /// No description provided for @levelCommitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Training is part of my life'**
+  String get levelCommitted;
+
+  /// No description provided for @levelCompeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Here to compete'**
+  String get levelCompeting;
+
+  /// No description provided for @focus5k.
+  ///
+  /// In en, this message translates to:
+  /// **'5 km'**
+  String get focus5k;
+
+  /// No description provided for @focus10k.
+  ///
+  /// In en, this message translates to:
+  /// **'10 km'**
+  String get focus10k;
+
+  /// No description provided for @focusHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half marathon'**
+  String get focusHalf;
+
+  /// No description provided for @focusMarathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get focusMarathon;
+
+  /// No description provided for @focusTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail'**
+  String get focusTrail;
+
+  /// No description provided for @focusUltra.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra'**
+  String get focusUltra;
+
+  /// No description provided for @focusSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get focusSprint;
+
+  /// No description provided for @focusOlympic.
+  ///
+  /// In en, this message translates to:
+  /// **'Olympic'**
+  String get focusOlympic;
+
+  /// No description provided for @focus703.
+  ///
+  /// In en, this message translates to:
+  /// **'70.3'**
+  String get focus703;
+
+  /// No description provided for @focusFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full distance'**
+  String get focusFull;
+
+  /// No description provided for @focusRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Road'**
+  String get focusRoad;
+
+  /// No description provided for @focusGravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gravel'**
+  String get focusGravel;
+
+  /// No description provided for @focusMtb.
+  ///
+  /// In en, this message translates to:
+  /// **'MTB'**
+  String get focusMtb;
+
+  /// No description provided for @focusCx.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclocross'**
+  String get focusCx;
+
+  /// No description provided for @servicePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plans'**
+  String get servicePlans;
+
+  /// No description provided for @serviceCoaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal coaching'**
+  String get serviceCoaching;
+
+  /// No description provided for @serviceAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout analysis'**
+  String get serviceAnalysis;
+
+  /// No description provided for @serviceStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get serviceStrength;
+
+  /// No description provided for @serviceNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition'**
+  String get serviceNutrition;
+
+  /// No description provided for @serviceInPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'In person'**
+  String get serviceInPerson;
+
+  /// No description provided for @genderAny.
+  ///
+  /// In en, this message translates to:
+  /// **'No preference'**
+  String get genderAny;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @coachMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach Match'**
+  String get coachMatch;
+
+  /// No description provided for @coachMatchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A few questions; Fjelia compares your answers with every coach on this phone. Nobody reads them.'**
+  String get coachMatchHelp;
+
+  /// No description provided for @coachMatchSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sport'**
+  String get coachMatchSport;
+
+  /// No description provided for @coachMatchFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus'**
+  String get coachMatchFocus;
+
+  /// No description provided for @coachMatchLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are'**
+  String get coachMatchLevel;
+
+  /// No description provided for @coachMatchPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you train (town or region)'**
+  String get coachMatchPlace;
+
+  /// No description provided for @coachMatchGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s gender'**
+  String get coachMatchGender;
+
+  /// No description provided for @coachMatchBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget per month (optional)'**
+  String get coachMatchBudget;
+
+  /// No description provided for @coachMatchShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show coaches'**
+  String get coachMatchShow;
+
+  /// No description provided for @coachMatchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No coach fits all of it yet. Try fewer wishes.'**
+  String get coachMatchNone;
+
+  /// No description provided for @reasonFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'focus fits'**
+  String get reasonFocus;
+
+  /// No description provided for @reasonLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'takes your level'**
+  String get reasonLevel;
+
+  /// No description provided for @reasonLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'speaks your language'**
+  String get reasonLanguage;
+
+  /// No description provided for @reasonNear.
+  ///
+  /// In en, this message translates to:
+  /// **'near you'**
+  String get reasonNear;
+
+  /// No description provided for @reasonOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'coaches from afar'**
+  String get reasonOnline;
+
+  /// No description provided for @reasonBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'within your budget'**
+  String get reasonBudget;
+
+  /// No description provided for @reasonFreeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'first conversation free'**
+  String get reasonFreeIntro;
+
+  /// No description provided for @reasonPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} places free'**
+  String reasonPlaces(int n);
+
+  /// No description provided for @reasonGender.
+  ///
+  /// In en, this message translates to:
+  /// **'as you wished'**
+  String get reasonGender;
+
+  /// No description provided for @coachYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} years coaching'**
+  String coachYears(int n);
+
+  /// No description provided for @coachOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get coachOffers;
+
+  /// No description provided for @coachTakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes'**
+  String get coachTakes;
+
+  /// No description provided for @coachPriceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} {currency} a month'**
+  String coachPriceRange(int from, int to, String currency);
+
+  /// No description provided for @coachPriceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} {currency} a month'**
+  String coachPriceFrom(int from, String currency);
+
+  /// No description provided for @directoryOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.'**
+  String get directoryOrder;
 }
 
 class _AppLocalizationsDelegate

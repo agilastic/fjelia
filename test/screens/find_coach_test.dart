@@ -56,6 +56,8 @@ void main() {
   });
 
   testWidgets('every listed coach, searched on the phone', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2600);
+    addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [databaseProvider.overrideWithValue(db)],
@@ -92,6 +94,25 @@ void main() {
     expect(find.text('Licenses & qualifications'), findsOneWidget);
     expect(find.text('DOSB Trainer B – Triathlon'), findsOneWidget);
     expect(find.textContaining('not checked by Fjelia'), findsOneWidget);
+
+    // Coach Match: answered and compared on the phone.
+    Navigator.of(tester.element(find.text('Ask to be coached'))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Coach Match'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Triathlon').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, '70.3'));
+    await tester.tap(find.widgetWithText(ChoiceChip, '70.3'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Show coaches'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show coaches'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lee'), findsOneWidget);
+    expect(find.text('Kim'), findsNothing);
+    expect(find.textContaining('Triathlon'), findsWidgets);
+    expect(find.textContaining('Nobody pays for a place'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -10876,4 +10876,171 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get findCoachQualificationsNote =>
       'Come le indica il coach; non verificate da Fjelia.';
+
+  @override
+  String get levelStarting => 'Sto iniziando';
+
+  @override
+  String get levelExperienced => 'Un po’ di esperienza';
+
+  @override
+  String get levelCommitted => 'L’allenamento fa parte della mia vita';
+
+  @override
+  String get levelCompeting => 'Voglio gareggiare';
+
+  @override
+  String get focus5k => '5 km';
+
+  @override
+  String get focus10k => '10 km';
+
+  @override
+  String get focusHalf => 'Mezza maratona';
+
+  @override
+  String get focusMarathon => 'Maratona';
+
+  @override
+  String get focusTrail => 'Trail';
+
+  @override
+  String get focusUltra => 'Ultra';
+
+  @override
+  String get focusSprint => 'Sprint';
+
+  @override
+  String get focusOlympic => 'Olimpico';
+
+  @override
+  String get focus703 => '70.3';
+
+  @override
+  String get focusFull => 'Lunga distanza';
+
+  @override
+  String get focusRoad => 'Strada';
+
+  @override
+  String get focusGravel => 'Gravel';
+
+  @override
+  String get focusMtb => 'MTB';
+
+  @override
+  String get focusCx => 'Ciclocross';
+
+  @override
+  String get servicePlans => 'Piani di allenamento';
+
+  @override
+  String get serviceCoaching => 'Coaching personale';
+
+  @override
+  String get serviceAnalysis => 'Analisi degli allenamenti';
+
+  @override
+  String get serviceStrength => 'Forza';
+
+  @override
+  String get serviceNutrition => 'Nutrizione';
+
+  @override
+  String get serviceInPerson => 'Di persona';
+
+  @override
+  String get genderAny => 'Nessuna preferenza';
+
+  @override
+  String get genderFemale => 'Donna';
+
+  @override
+  String get genderMale => 'Uomo';
+
+  @override
+  String get coachMatch => 'Coach Match';
+
+  @override
+  String get coachMatchHelp =>
+      'Qualche domanda; Fjelia confronta le tue risposte con ogni coach su questo telefono. Nessuno le legge.';
+
+  @override
+  String get coachMatchSport => 'Il tuo sport';
+
+  @override
+  String get coachMatchFocus => 'Il tuo obiettivo';
+
+  @override
+  String get coachMatchLevel => 'A che punto sei';
+
+  @override
+  String get coachMatchPlace => 'Dove ti alleni (città o regione)';
+
+  @override
+  String get coachMatchGender => 'Genere del coach';
+
+  @override
+  String get coachMatchBudget => 'Budget al mese (facoltativo)';
+
+  @override
+  String get coachMatchShow => 'Mostra i coach';
+
+  @override
+  String get coachMatchNone =>
+      'Nessun coach corrisponde a tutto. Prova con meno desideri.';
+
+  @override
+  String get reasonFocus => 'obiettivo adatto';
+
+  @override
+  String get reasonLevel => 'segue il tuo livello';
+
+  @override
+  String get reasonLanguage => 'parla la tua lingua';
+
+  @override
+  String get reasonNear => 'vicino a te';
+
+  @override
+  String get reasonOnline => 'segue a distanza';
+
+  @override
+  String get reasonBudget => 'nel tuo budget';
+
+  @override
+  String get reasonFreeIntro => 'primo colloquio gratuito';
+
+  @override
+  String reasonPlaces(int n) {
+    return '$n posti liberi';
+  }
+
+  @override
+  String get reasonGender => 'come desiderato';
+
+  @override
+  String coachYears(int n) {
+    return '$n anni di coaching';
+  }
+
+  @override
+  String get coachOffers => 'Offre';
+
+  @override
+  String get coachTakes => 'Segue';
+
+  @override
+  String coachPriceRange(int from, int to, String currency) {
+    return '$from–$to $currency al mese';
+  }
+
+  @override
+  String coachPriceFrom(int from, String currency) {
+    return 'da $from $currency al mese';
+  }
+
+  @override
+  String get directoryOrder =>
+      'Ordine: prima i coach che prendono atleti, poi mescolati ogni giorno. Nessuno paga per il posto.';
 }
