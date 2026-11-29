@@ -8,7 +8,7 @@ import '../../providers/messages_provider.dart';
 import '../../widgets/app_widgets.dart' show muted;
 import '../../widgets/person_avatar.dart';
 import 'coaching_screen.dart';
-import 'find_coach_screen.dart';
+import 'add_coach_screen.dart';
 import 'profile_identity.dart' show RecoveryTile;
 import 'thread_screen.dart';
 
@@ -126,17 +126,17 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                 trailing: const Icon(Icons.hourglass_top, size: 18),
                 onTap: () => _push(const CoachingScreen()),
               ),
-            // Nobody to write to yet: finding a coach comes first.
+            // Nobody to write to yet: adding one's coach comes first.
             if (_threads.isEmpty && _contacts.isEmpty && _waiting.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: Card(
                   child: ListTile(
-                    leading: const Icon(Icons.person_search_outlined),
-                    title: Text(l10n.findCoach),
-                    subtitle: Text(l10n.findCoachHelp),
+                    leading: const Icon(Icons.person_add_alt),
+                    title: Text(l10n.addCoach),
+                    subtitle: Text(l10n.addCoachTile),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _push(const FindCoachScreen()),
+                    onTap: () => _push(const AddCoachScreen()),
                   ),
                 ),
               ),
@@ -158,11 +158,11 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
             ),
             if (_threads.isNotEmpty || _contacts.isNotEmpty)
               ListTile(
-                leading: const Icon(Icons.person_search_outlined),
-                title: Text(l10n.findCoach),
-                subtitle: Text(l10n.findCoachHelp),
+                leading: const Icon(Icons.person_add_alt),
+                title: Text(l10n.addCoach),
+                subtitle: Text(l10n.addCoachTile),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => _push(const FindCoachScreen()),
+                onTap: () => _push(const AddCoachScreen()),
               ),
             const RecoveryTile(),
             const SizedBox(height: 24),

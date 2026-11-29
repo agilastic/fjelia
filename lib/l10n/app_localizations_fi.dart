@@ -10806,41 +10806,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get findCoach => 'Etsi valmentaja';
-
-  @override
-  String get findCoachHelp => 'Fjeliaan ilmoittautuneet valmentajat';
-
-  @override
-  String get findCoachSearch => 'Hae nimeä, paikkaa tai lajia';
-
-  @override
-  String get findCoachNone => 'Yksikään valmentaja ei vielä sovi.';
-
-  @override
   String get findCoachAsk => 'Pyydä valmennusta';
-
-  @override
-  String get findCoachNotTaking => 'Ei ota nyt uusia urheilijoita';
-
-  @override
-  String get findCoachOnline => 'Myös etänä';
 
   @override
   String get findCoachReport => 'Ilmoita';
 
   @override
   String get findCoachReported => 'Kiitos, joku Fjeliasta katsoo sen.';
-
-  @override
-  String get findCoachUnreachable => 'Hakemistoon ei saada nyt yhteyttä.';
-
-  @override
-  String get findCoachPrivacy =>
-      'Fjelia lataa koko hakemiston ja hakee siitä tällä puhelimella: kukaan ei saa tietää, ketä etsit. Valmentaja näkee nimesi vasta kun kysyt.';
-
-  @override
-  String get findCoachMyLanguage => 'Puhuu kieltäni';
 
   @override
   String get messagesTakePhoto => 'Ota kuva';
@@ -10851,169 +10823,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get findCoachQualificationsNote =>
       'Valmentajan ilmoittamina; Fjelia ei tarkista niitä.';
-
-  @override
-  String get levelStarting => 'Vasta aloittamassa';
-
-  @override
-  String get levelExperienced => 'Jonkin verran kokemusta';
-
-  @override
-  String get levelCommitted => 'Harjoittelu on osa elämääni';
-
-  @override
-  String get levelCompeting => 'Haluan kilpailla';
-
-  @override
-  String get focus5k => '5 km';
-
-  @override
-  String get focus10k => '10 km';
-
-  @override
-  String get focusHalf => 'Puolimaraton';
-
-  @override
-  String get focusMarathon => 'Maraton';
-
-  @override
-  String get focusTrail => 'Polkujuoksu';
-
-  @override
-  String get focusUltra => 'Ultra';
-
-  @override
-  String get focusSprint => 'Sprintti';
-
-  @override
-  String get focusOlympic => 'Olympiamatka';
-
-  @override
-  String get focus703 => '70.3';
-
-  @override
-  String get focusFull => 'Täysmatka';
-
-  @override
-  String get focusRoad => 'Maantie';
-
-  @override
-  String get focusGravel => 'Gravel';
-
-  @override
-  String get focusMtb => 'Maastopyöräily';
-
-  @override
-  String get focusCx => 'Cyclocross';
-
-  @override
-  String get servicePlans => 'Harjoitusohjelmat';
-
-  @override
-  String get serviceCoaching => 'Henkilökohtainen valmennus';
-
-  @override
-  String get serviceAnalysis => 'Harjoitusanalyysi';
-
-  @override
-  String get serviceStrength => 'Voima';
-
-  @override
-  String get serviceNutrition => 'Ravinto';
-
-  @override
-  String get serviceInPerson => 'Paikan päällä';
-
-  @override
-  String get genderAny => 'Ei väliä';
-
-  @override
-  String get genderFemale => 'Nainen';
-
-  @override
-  String get genderMale => 'Mies';
-
-  @override
-  String get coachMatch => 'Coach Match';
-
-  @override
-  String get coachMatchHelp =>
-      'Muutama kysymys; Fjelia vertaa vastauksiasi jokaiseen valmentajaan tällä puhelimella. Kukaan ei lue niitä.';
-
-  @override
-  String get coachMatchSport => 'Lajisi';
-
-  @override
-  String get coachMatchFocus => 'Painopisteesi';
-
-  @override
-  String get coachMatchLevel => 'Tasosi';
-
-  @override
-  String get coachMatchPlace => 'Missä harjoittelet (paikkakunta tai alue)';
-
-  @override
-  String get coachMatchGender => 'Valmentajan sukupuoli';
-
-  @override
-  String get coachMatchBudget => 'Budjetti kuukaudessa (valinnainen)';
-
-  @override
-  String get coachMatchShow => 'Näytä valmentajat';
-
-  @override
-  String get coachMatchNone =>
-      'Mikään valmentaja ei vielä sovi kaikkeen. Kokeile vähemmillä toiveilla.';
-
-  @override
-  String get reasonFocus => 'painopiste sopii';
-
-  @override
-  String get reasonLevel => 'ottaa tasosi';
-
-  @override
-  String get reasonLanguage => 'puhuu kieltäsi';
-
-  @override
-  String get reasonNear => 'lähelläsi';
-
-  @override
-  String get reasonOnline => 'valmentaa etänä';
-
-  @override
-  String get reasonBudget => 'budjetissasi';
-
-  @override
-  String get reasonFreeIntro => 'ensimmäinen keskustelu ilmainen';
-
-  @override
-  String reasonPlaces(int n) {
-    return '$n paikkaa vapaana';
-  }
-
-  @override
-  String get reasonGender => 'kuten toivoit';
-
-  @override
-  String coachYears(int n) {
-    return '$n vuotta valmennusta';
-  }
-
-  @override
-  String get coachOffers => 'Tarjoaa';
-
-  @override
-  String get coachTakes => 'Ottaa';
-
-  @override
-  String coachPriceRange(int from, int to, String currency) {
-    return '$from–$to $currency kuukaudessa';
-  }
-
-  @override
-  String coachPriceFrom(int from, String currency) {
-    return 'alkaen $from $currency kuukaudessa';
-  }
 
   @override
   String get directoryOrder =>
@@ -11063,36 +10872,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get safePayBody =>
-      'Fjelia ei käsittele rahaa: maksat valmentajallesi suoraan. Käytä ilmainen ensimmäinen keskustelu, maksa kuukausi kerrallaan, älä koskaan suuria summia etukäteen, ja suosi ostajansuojallista maksua (PayPal tavarat ja palvelut, kortti).';
+      'Fjelia ei käsittele rahaa: maksat valmentajallesi suoraan. Maksa kuukausi kerrallaan, älä koskaan suuria summia etukäteen, ja suosi ostajansuojallista maksua (PayPal tavarat ja palvelut, kortti).';
 
   @override
   String get verifiedBadge => 'Fjelian tarkistama';
-
-  @override
-  String reviewWrite(String name) {
-    return 'Arvioi $name';
-  }
-
-  @override
-  String get reviewHint =>
-      'Mikä oli hyvää, mikä voisi olla paremmin (valinnainen)';
-
-  @override
-  String get reviewSend => 'Lähetä arvio';
-
-  @override
-  String get reviewSent => 'Kiitos, arviosi on mukana.';
-
-  @override
-  String get reviewTooEarly =>
-      'Voit arvioida kahdeksan valmennusviikon jälkeen.';
-
-  @override
-  String get reviewNote =>
-      'Näytetään ilman nimeäsi, mukana mistä asti sinua valmennettiin.';
-
-  @override
-  String get reviewsTitle => 'Arviot';
 
   @override
   String coachingMayChange(String name) {
@@ -11108,4 +10891,32 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get coachingWriteHealth => 'Sykealueet ja kynnykset';
+
+  @override
+  String get addCoach => 'Lisää valmentajasi';
+
+  @override
+  String get addCoachTile => 'Valmentajasi koodilla';
+
+  @override
+  String get addCoachHelp =>
+      'Valmentajasi antaa sinulle valmentajakoodinsa. Syötä se nähdäksesi, kuka se on, ja pyydä valmennusta.';
+
+  @override
+  String get addCoachCode => 'Valmentajakoodi';
+
+  @override
+  String get addCoachFind => 'Etsi valmentaja';
+
+  @override
+  String get addCoachNotFound =>
+      'Millään valmentajalla ei ole tätä koodia. Tarkista se valmentajaltasi.';
+
+  @override
+  String get addCoachUnreachable =>
+      'Fjeliaan ei saada nyt yhteyttä. Yritä myöhemmin uudelleen.';
+
+  @override
+  String get addCoachForCoaches =>
+      'Oletko valmentaja? Fjelia for Mac antaa sinulle valmentajakoodisi.';
 }

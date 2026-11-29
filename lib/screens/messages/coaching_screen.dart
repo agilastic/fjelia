@@ -1,6 +1,6 @@
 import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_sync/fjelia_sync.dart'
-    show CoachLink, LinkInvite, RelayError, coachWritable, reviewAfter;
+    show CoachLink, LinkInvite, coachWritable;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
+import 'add_coach_screen.dart';
 import 'profile_identity.dart' show showNewRecoveryCode;
 
 /// The categories an athlete can share, in the order the switches show.
@@ -138,26 +139,6 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     if (sure != true) return;
     await _messages.endCoaching(row.link!);
     await _load();
-  }
-
-  Future<void> _review(CoachLink link, String name) async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    final review = await showDialog<(int, String)>(
-      context: context,
-      builder: (_) => _ReviewDialog(name: name),
-    );
-    if (review == null) return;
-    final problem = await _messages.reviewCoach(link, review.$1, review.$2);
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(switch (problem) {
-          null => l10n.reviewSent,
-          RelayError(status: 403) => l10n.reviewTooEarly,
-          _ => l10n.findCoachUnreachable,
-        }),
-      ),
-    );
   }
 
   Future<void> _toggle(CoachLink link, SyncCategory c, bool on) async {
@@ -304,18 +285,6 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                           await _load();
                         },
                       ),
-                      // A review, once coached eight weeks: signed, with the
-                      // agreement, so the directory can check it.
-                      if (DateTime.now()
-                              .difference(DateTime.parse(link.since))
-                              .compareTo(reviewAfter) >=
-                          0)
-                        ListTile(
-                          leading: const Icon(Icons.star_outline),
-                          title: Text(l10n.reviewWrite(row.coach.shownName)),
-                          subtitle: Text(l10n.reviewNote),
-                          onTap: () => _review(link, row.coach.shownName),
-                        ),
                       ListTile(
                         leading: const Icon(Icons.link_off),
                         title: Text(l10n.coachingEnd),
@@ -325,6 +294,19 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                     const Divider(height: 24),
                   ],
                   ListTile(
+                    leading: const Icon(Icons.person_add_alt),
+                    title: Text(l10n.addCoach),
+                    subtitle: Text(l10n.addCoachTile),
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AddCoachScreen(),
+                        ),
+                      );
+                      await _load();
+                    },
+                  ),
+                  ListTile(
                     leading: const Icon(Icons.add_link),
                     title: Text(l10n.coachingJoin),
                     subtitle: Text(l10n.coachingJoinHelp),
@@ -333,68 +315,6 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                 ],
               ),
             ),
-    );
-  }
-}
-
-/// Stars and a few words for the coach.
-class _ReviewDialog extends StatefulWidget {
-  const _ReviewDialog({required this.name});
-  final String name;
-
-  @override
-  State<_ReviewDialog> createState() => _ReviewDialogState();
-}
-
-class _ReviewDialogState extends State<_ReviewDialog> {
-  var _stars = 5;
-  final _text = TextEditingController();
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.reviewWrite(widget.name)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 1; i <= 5; i++)
-                IconButton(
-                  icon: Icon(i <= _stars ? Icons.star : Icons.star_outline),
-                  color: Colors.amber,
-                  onPressed: () => setState(() => _stars = i),
-                ),
-            ],
-          ),
-          TextField(
-            controller: _text,
-            maxLength: 500,
-            minLines: 2,
-            maxLines: 5,
-            decoration: InputDecoration(hintText: l10n.reviewHint),
-          ),
-          Text(l10n.reviewNote, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.coachingCancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, (_stars, _text.text)),
-          child: Text(l10n.reviewSend),
-        ),
-      ],
     );
   }
 }

@@ -10816,41 +10816,13 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get findCoach => 'Nájdi trénera';
-
-  @override
-  String get findCoachHelp => 'Tréneri zapísaní vo Fjelii';
-
-  @override
-  String get findCoachSearch => 'Hľadaj meno, miesto alebo šport';
-
-  @override
-  String get findCoachNone => 'Zatiaľ nesedí žiadny tréner.';
-
-  @override
   String get findCoachAsk => 'Požiadať o trénovanie';
-
-  @override
-  String get findCoachNotTaking => 'Teraz neberie nových';
-
-  @override
-  String get findCoachOnline => 'Aj na diaľku';
 
   @override
   String get findCoachReport => 'Nahlásiť';
 
   @override
   String get findCoachReported => 'Ďakujeme, niekto z Fjelie sa na to pozrie.';
-
-  @override
-  String get findCoachUnreachable => 'Zoznam je teraz nedostupný.';
-
-  @override
-  String get findCoachPrivacy =>
-      'Fjelia stiahne celý zoznam a prehľadáva ho v tomto telefóne: nikto sa nedozvie, koho hľadáš. Tréner uvidí tvoje meno, až keď sa spýtaš.';
-
-  @override
-  String get findCoachMyLanguage => 'Hovorí mojím jazykom';
 
   @override
   String get messagesTakePhoto => 'Odfotiť';
@@ -10861,169 +10833,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get findCoachQualificationsNote =>
       'Ako ich uvádza tréner; Fjelia ich nekontroluje.';
-
-  @override
-  String get levelStarting => 'Práve začínam';
-
-  @override
-  String get levelExperienced => 'Trochu skúseností';
-
-  @override
-  String get levelCommitted => 'Tréning je súčasť môjho života';
-
-  @override
-  String get levelCompeting => 'Chcem pretekať';
-
-  @override
-  String get focus5k => '5 km';
-
-  @override
-  String get focus10k => '10 km';
-
-  @override
-  String get focusHalf => 'Polmaratón';
-
-  @override
-  String get focusMarathon => 'Maratón';
-
-  @override
-  String get focusTrail => 'Trail';
-
-  @override
-  String get focusUltra => 'Ultra';
-
-  @override
-  String get focusSprint => 'Šprint';
-
-  @override
-  String get focusOlympic => 'Olympijský';
-
-  @override
-  String get focus703 => '70.3';
-
-  @override
-  String get focusFull => 'Dlhá trať';
-
-  @override
-  String get focusRoad => 'Cesta';
-
-  @override
-  String get focusGravel => 'Gravel';
-
-  @override
-  String get focusMtb => 'MTB';
-
-  @override
-  String get focusCx => 'Cyklokros';
-
-  @override
-  String get servicePlans => 'Tréningové plány';
-
-  @override
-  String get serviceCoaching => 'Osobný tréning';
-
-  @override
-  String get serviceAnalysis => 'Analýza tréningov';
-
-  @override
-  String get serviceStrength => 'Sila';
-
-  @override
-  String get serviceNutrition => 'Výživa';
-
-  @override
-  String get serviceInPerson => 'Osobne';
-
-  @override
-  String get genderAny => 'Bez preferencie';
-
-  @override
-  String get genderFemale => 'Žena';
-
-  @override
-  String get genderMale => 'Muž';
-
-  @override
-  String get coachMatch => 'Coach Match';
-
-  @override
-  String get coachMatchHelp =>
-      'Pár otázok; Fjelia porovná tvoje odpovede s každým trénerom v tomto telefóne. Nikto ich nečíta.';
-
-  @override
-  String get coachMatchSport => 'Tvoj šport';
-
-  @override
-  String get coachMatchFocus => 'Tvoje zameranie';
-
-  @override
-  String get coachMatchLevel => 'Tvoja úroveň';
-
-  @override
-  String get coachMatchPlace => 'Kde trénuješ (miesto alebo región)';
-
-  @override
-  String get coachMatchGender => 'Pohlavie trénera';
-
-  @override
-  String get coachMatchBudget => 'Rozpočet na mesiac (nepovinné)';
-
-  @override
-  String get coachMatchShow => 'Zobraziť trénerov';
-
-  @override
-  String get coachMatchNone =>
-      'Zatiaľ nesedí žiadny tréner na všetko. Skús menej želaní.';
-
-  @override
-  String get reasonFocus => 'zameranie sedí';
-
-  @override
-  String get reasonLevel => 'berie tvoju úroveň';
-
-  @override
-  String get reasonLanguage => 'hovorí tvojím jazykom';
-
-  @override
-  String get reasonNear => 'blízko teba';
-
-  @override
-  String get reasonOnline => 'trénuje na diaľku';
-
-  @override
-  String get reasonBudget => 'v tvojom rozpočte';
-
-  @override
-  String get reasonFreeIntro => 'prvý rozhovor zdarma';
-
-  @override
-  String reasonPlaces(int n) {
-    return '$n voľných miest';
-  }
-
-  @override
-  String get reasonGender => 'podľa želania';
-
-  @override
-  String coachYears(int n) {
-    return '$n rokov trénovania';
-  }
-
-  @override
-  String get coachOffers => 'Ponúka';
-
-  @override
-  String get coachTakes => 'Berie';
-
-  @override
-  String coachPriceRange(int from, int to, String currency) {
-    return '$from–$to $currency mesačne';
-  }
-
-  @override
-  String coachPriceFrom(int from, String currency) {
-    return 'od $from $currency mesačne';
-  }
 
   @override
   String get directoryOrder =>
@@ -11073,34 +10882,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get safePayBody =>
-      'Fjelia nespracúva peniaze: trénerovi platíš priamo. Využi bezplatný prvý rozhovor, plať mesiac po mesiaci, nikdy veľké sumy vopred, a radšej plať s ochranou kupujúceho (PayPal tovar a služby, karta).';
+      'Fjelia nespravuje peniaze: trénerovi platíš priamo. Plať mesiac po mesiaci, nikdy veľké sumy vopred, a uprednostni platbu s ochranou kupujúceho (PayPal tovar a služby, karta).';
 
   @override
   String get verifiedBadge => 'Overené Fjeliou';
-
-  @override
-  String reviewWrite(String name) {
-    return 'Ohodnotiť $name';
-  }
-
-  @override
-  String get reviewHint => 'Čo bolo dobré, čo by mohlo byť lepšie (nepovinné)';
-
-  @override
-  String get reviewSend => 'Odoslať hodnotenie';
-
-  @override
-  String get reviewSent => 'Ďakujeme, tvoje hodnotenie je zverejnené.';
-
-  @override
-  String get reviewTooEarly => 'Hodnotiť môžeš po ôsmich týždňoch trénovania.';
-
-  @override
-  String get reviewNote =>
-      'Zobrazené bez tvojho mena, s dátumom, odkedy ťa trénuje.';
-
-  @override
-  String get reviewsTitle => 'Hodnotenia';
 
   @override
   String coachingMayChange(String name) {
@@ -11115,4 +10900,32 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coachingWriteHealth => 'Tepové zóny a prahy';
+
+  @override
+  String get addCoach => 'Pridať trénera';
+
+  @override
+  String get addCoachTile => 'Kódom od trénera';
+
+  @override
+  String get addCoachHelp =>
+      'Tvoj tréner ti dá svoj kód trénera. Zadaj ho, aby si videl, kto to je, a požiadaj ho o trénovanie.';
+
+  @override
+  String get addCoachCode => 'Kód trénera';
+
+  @override
+  String get addCoachFind => 'Nájsť trénera';
+
+  @override
+  String get addCoachNotFound =>
+      'Žiadny tréner nemá tento kód. Over si ho u trénera.';
+
+  @override
+  String get addCoachUnreachable =>
+      'Fjelia teraz nie je dostupná. Skús to neskôr.';
+
+  @override
+  String get addCoachForCoaches =>
+      'Si tréner? Fjelia pre Mac ti dá tvoj kód trénera.';
 }

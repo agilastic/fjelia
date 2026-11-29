@@ -10864,42 +10864,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get findCoach => 'Trouver un coach';
-
-  @override
-  String get findCoachHelp => 'Les coachs inscrits dans Fjelia';
-
-  @override
-  String get findCoachSearch => 'Chercher un nom, un lieu ou un sport';
-
-  @override
-  String get findCoachNone => 'Aucun coach ne correspond pour l’instant.';
-
-  @override
   String get findCoachAsk => 'Demander à être coaché';
-
-  @override
-  String get findCoachNotTaking => 'Ne prend pas de nouveaux athlètes';
-
-  @override
-  String get findCoachOnline => 'Aussi à distance';
 
   @override
   String get findCoachReport => 'Signaler';
 
   @override
   String get findCoachReported => 'Merci, quelqu’un chez Fjelia va regarder.';
-
-  @override
-  String get findCoachUnreachable =>
-      'L’annuaire est injoignable pour l’instant.';
-
-  @override
-  String get findCoachPrivacy =>
-      'Fjelia charge tout l’annuaire et le parcourt sur ce téléphone : personne ne sait qui tu cherches. Un coach ne voit ton nom que si tu demandes.';
-
-  @override
-  String get findCoachMyLanguage => 'Parle ma langue';
 
   @override
   String get messagesTakePhoto => 'Prendre une photo';
@@ -10910,169 +10881,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get findCoachQualificationsNote =>
       'Telles que le coach les indique ; non vérifiées par Fjelia.';
-
-  @override
-  String get levelStarting => 'Je débute';
-
-  @override
-  String get levelExperienced => 'Un peu d’expérience';
-
-  @override
-  String get levelCommitted => 'L’entraînement fait partie de ma vie';
-
-  @override
-  String get levelCompeting => 'Je veux faire de la compétition';
-
-  @override
-  String get focus5k => '5 km';
-
-  @override
-  String get focus10k => '10 km';
-
-  @override
-  String get focusHalf => 'Semi-marathon';
-
-  @override
-  String get focusMarathon => 'Marathon';
-
-  @override
-  String get focusTrail => 'Trail';
-
-  @override
-  String get focusUltra => 'Ultra';
-
-  @override
-  String get focusSprint => 'Sprint';
-
-  @override
-  String get focusOlympic => 'Olympique';
-
-  @override
-  String get focus703 => '70.3';
-
-  @override
-  String get focusFull => 'Longue distance';
-
-  @override
-  String get focusRoad => 'Route';
-
-  @override
-  String get focusGravel => 'Gravel';
-
-  @override
-  String get focusMtb => 'VTT';
-
-  @override
-  String get focusCx => 'Cyclo-cross';
-
-  @override
-  String get servicePlans => 'Plans d’entraînement';
-
-  @override
-  String get serviceCoaching => 'Coaching personnel';
-
-  @override
-  String get serviceAnalysis => 'Analyse des séances';
-
-  @override
-  String get serviceStrength => 'Renforcement';
-
-  @override
-  String get serviceNutrition => 'Nutrition';
-
-  @override
-  String get serviceInPerson => 'En personne';
-
-  @override
-  String get genderAny => 'Pas de préférence';
-
-  @override
-  String get genderFemale => 'Femme';
-
-  @override
-  String get genderMale => 'Homme';
-
-  @override
-  String get coachMatch => 'Coach Match';
-
-  @override
-  String get coachMatchHelp =>
-      'Quelques questions ; Fjelia compare tes réponses à chaque coach sur ce téléphone. Personne ne les lit.';
-
-  @override
-  String get coachMatchSport => 'Ton sport';
-
-  @override
-  String get coachMatchFocus => 'Ton objectif';
-
-  @override
-  String get coachMatchLevel => 'Ton niveau';
-
-  @override
-  String get coachMatchPlace => 'Où tu t’entraînes (ville ou région)';
-
-  @override
-  String get coachMatchGender => 'Genre du coach';
-
-  @override
-  String get coachMatchBudget => 'Budget par mois (facultatif)';
-
-  @override
-  String get coachMatchShow => 'Voir les coachs';
-
-  @override
-  String get coachMatchNone =>
-      'Aucun coach ne correspond à tout. Essaie avec moins de souhaits.';
-
-  @override
-  String get reasonFocus => 'objectif correspondant';
-
-  @override
-  String get reasonLevel => 'prend ton niveau';
-
-  @override
-  String get reasonLanguage => 'parle ta langue';
-
-  @override
-  String get reasonNear => 'près de chez toi';
-
-  @override
-  String get reasonOnline => 'coache à distance';
-
-  @override
-  String get reasonBudget => 'dans ton budget';
-
-  @override
-  String get reasonFreeIntro => 'premier échange gratuit';
-
-  @override
-  String reasonPlaces(int n) {
-    return '$n places libres';
-  }
-
-  @override
-  String get reasonGender => 'comme souhaité';
-
-  @override
-  String coachYears(int n) {
-    return '$n ans de coaching';
-  }
-
-  @override
-  String get coachOffers => 'Propose';
-
-  @override
-  String get coachTakes => 'Prend';
-
-  @override
-  String coachPriceRange(int from, int to, String currency) {
-    return '$from–$to $currency par mois';
-  }
-
-  @override
-  String coachPriceFrom(int from, String currency) {
-    return 'dès $from $currency par mois';
-  }
 
   @override
   String get directoryOrder =>
@@ -11122,36 +10930,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get safePayBody =>
-      'Fjelia ne gère pas d’argent : tu paies ton coach directement. Profite du premier échange gratuit, paie mois par mois, jamais de grosses sommes d’avance, et privilégie un paiement avec protection acheteur (PayPal biens et services, carte).';
+      'Fjelia ne gère aucun argent : tu paies ton coach directement. Paie mois par mois, jamais de grosses sommes à l\'avance, et préfère un paiement avec protection de l\'acheteur (PayPal biens et services, carte).';
 
   @override
   String get verifiedBadge => 'Vérifié par Fjelia';
-
-  @override
-  String reviewWrite(String name) {
-    return 'Évaluer $name';
-  }
-
-  @override
-  String get reviewHint =>
-      'Ce qui était bien, ce qui pourrait être mieux (facultatif)';
-
-  @override
-  String get reviewSend => 'Envoyer l’avis';
-
-  @override
-  String get reviewSent => 'Merci, ton avis est enregistré.';
-
-  @override
-  String get reviewTooEarly =>
-      'Les avis sont possibles après huit semaines de coaching.';
-
-  @override
-  String get reviewNote =>
-      'Affiché sans ton nom, avec depuis quand tu es coaché.';
-
-  @override
-  String get reviewsTitle => 'Avis';
 
   @override
   String coachingMayChange(String name) {
@@ -11166,4 +10948,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coachingWriteHealth => 'Zones cardiaques et seuils';
+
+  @override
+  String get addCoach => 'Ajouter ton coach';
+
+  @override
+  String get addCoachTile => 'Avec le code de ton coach';
+
+  @override
+  String get addCoachHelp =>
+      'Ton coach te donne son code coach. Saisis-le pour voir qui c\'est et lui demander de te coacher.';
+
+  @override
+  String get addCoachCode => 'Code coach';
+
+  @override
+  String get addCoachFind => 'Trouver le coach';
+
+  @override
+  String get addCoachNotFound =>
+      'Aucun coach n\'a ce code. Vérifie-le avec ton coach.';
+
+  @override
+  String get addCoachUnreachable =>
+      'Fjelia est injoignable pour l\'instant. Réessaie plus tard.';
+
+  @override
+  String get addCoachForCoaches =>
+      'Tu es coach ? Fjelia pour Mac te donne ton code coach.';
 }

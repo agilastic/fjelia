@@ -43,8 +43,8 @@ void main() {
   testWidgets('before meeting a coach it says how to', (tester) async {
     await open(tester);
     expect(find.textContaining('syncs with the coach'), findsOneWidget);
-    // Finding a coach is one tap away; coaching lives in this tab.
-    expect(find.text('Find a coach'), findsOneWidget);
+    // Adding one's coach is one tap away; coaching lives in this tab.
+    expect(find.text('Add your coach'), findsOneWidget);
     expect(find.text('My coaches'), findsOneWidget);
     // A new phone can come back as someone with their code, from here.
     await tester.tap(find.text('I have a recovery code'));
