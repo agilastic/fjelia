@@ -12,388 +12,85 @@
 </script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
-<meta content="Endurance coaches who coach with Fjelia: running, cycling, triathlon, swimming and more." name="description"/>
-<title>Coaches — Fjelia</title>
+<meta content="Coach your athletes with Fjelia: free for athletes, your coaching from the Mac, end-to-end encrypted." name="description"/>
+<title>Coach with Fjelia</title>
 <link href="../favicon.ico" rel="icon" sizes="any"/>
 <link href="../style.css?v=20261105experience3" rel="stylesheet"/>
 <style>
-  .coaches { display: grid; gap: 1rem; margin-top: 1.5rem; }
-  .coach { border: 1px solid rgba(127,127,127,.3); border-radius: 14px; padding: 1rem 1.2rem; text-align: left; }
-  .coach header { display: flex; gap: .9rem; align-items: center; margin-bottom: .4rem; }
-  .coach .photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: rgba(127,127,127,.25);
-    display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
-  .coach h2 { margin: 0; font-size: 1.25rem; }
-  .coach .business { opacity: .8; font-size: .95em; }
-  .coach .meta { opacity: .75; font-size: .9em; margin: 0 0 .6rem; }
-  .coach .why { color: #3ee0ff; font-size: .9em; margin: 0 0 .6rem; }
-  .coach .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .6rem; }
-  .coach .tag { border: 1px solid rgba(127,127,127,.4); border-radius: 999px; padding: .1rem .6rem; font-size: .85em; }
-  .coach .price { font-weight: 600; }
-  .coach .badge { color: #3ee0ff; font-weight: 600; font-size: .9em; }
-  .coach .stars { opacity: .9; font-size: .9em; }
-  .coach .safe { border-left: 3px solid #3ee0ff; padding: .4rem .7rem; font-size: .85em; opacity: .85; margin: .6rem 0; }
-  .coach .review { margin: .4rem 0; font-size: .92em; white-space: pre-line; }
-  .coach h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
-  .coach .quals-text { white-space: pre-line; margin: 0; }
-  .filters { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem 1rem; }
-  .filters input, .filters select { padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.45); font: inherit; width: 100%; box-sizing: border-box; }
-  @media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
-  .empty { opacity: .8; margin-top: 1.5rem; }
-  .tabs { display: inline-flex; margin-top: 1.4rem; border: 1px solid rgba(127,127,127,.35); border-radius: 999px; padding: 3px; }
-  .tabs button { font: inherit; font-weight: 600; border: 0; background: none; color: inherit; padding: .45rem 1.1rem; border-radius: 999px; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: #3ee0ff; color: #001; }
-  .panel { margin-top: 1rem; border: 1px solid rgba(127,127,127,.3); border-radius: 16px; padding: 1.1rem 1.2rem; text-align: left; }
-  .panel .help { opacity: .75; font-size: .9em; margin: 0 0 .9rem; }
-  .form { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
-  .form label { display: flex; flex-direction: column; gap: .3rem; font-size: .85em; font-weight: 600; opacity: .95; }
-  .form label[hidden] { display: none; }
-  .form select, .form input { font: inherit; font-weight: 400; padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.45); width: 100%; box-sizing: border-box; }
-  .money { position: relative; }
-  .money input { padding-right: 2.2rem; }
-  .money span { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: #556; font-weight: 600; }
-  .actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
-  .actions .btn { flex: 1; text-align: center; }
-  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
-  .order { opacity: .7; font-size: .85em; margin-top: 1.2rem; }
+  .steps { display: grid; gap: 1rem; margin-top: 1.6rem; text-align: left; counter-reset: step; }
+  .step { border: 1px solid rgba(127,127,127,.3); border-radius: 14px; padding: 1rem 1.2rem 1rem 3.4rem; position: relative; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; left: 1rem; top: 1rem;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #3ee0ff; color: #001; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; }
+  .step h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+  .step p { margin: 0; opacity: .85; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: .12em; }
+  .list { text-align: left; margin: 1.6rem 0 0; padding-left: 1.2rem; }
+  .list li { margin: .45rem 0; }
+  .founding { margin-top: 2rem; border: 1px solid #3ee0ff; border-radius: 16px; padding: 1.2rem; }
+  .founding h2 { margin-top: 0; }
+  .athlete { opacity: .8; font-size: .95em; margin-top: 2rem; }
 </style>
 </head>
 <body>
 <main class="page">
 <div class="wrap" style="text-align:center;padding-top:3rem;max-width:46rem">
 <img alt="" height="72" src="../img/logo-96.png" style="border-radius:18px" width="72"/>
-<h1 id="title">Coaches</h1>
-<p id="lead"></p>
-<div class="tabs" role="tablist">
-  <button aria-selected="true" id="tabMatch" role="tab" type="button"></button>
-  <button aria-selected="false" id="tabBrowse" role="tab" type="button"></button>
+<h1 data-t="title">Coach with Fjelia</h1>
+<p data-t="lead">Bring your athletes. Fjelia is free for them; you coach from your Mac. Their data, your plans and your messages are end-to-end encrypted.</p>
+
+<div class="steps">
+  <div class="step"><h2 data-t="s1h">Get your coach code</h2><p data-t="s1">In Fjelia for Mac: File › Coach Code &amp; Profile… Write a few lines about yourself and turn your code on, for example <span class="code">K7QM-4XPA</span>.</p></div>
+  <div class="step"><h2 data-t="s2h">Give it to your athletes</h2><p data-t="s2">They enter it in the Fjelia app under Coach › Add your coach, choose what you see, and ask. You say yes.</p></div>
+  <div class="step"><h2 data-t="s3h">Coach</h2><p data-t="s3">Plans and sessions straight onto their watch, their real training and recovery data, messages, and one overview of who needs you today.</p></div>
 </div>
-<section class="panel" id="match">
-  <p class="help" id="matchHelp"></p>
-  <div class="form">
-    <label><span id="lSport"></span><select id="mSport"></select></label>
-    <label hidden id="lFocusBox"><span id="lFocus"></span><select id="mFocus"></select></label>
-    <label><span id="lLevel"></span><select id="mLevel"></select></label>
-    <label><span id="lPlace"></span><input autocomplete="address-level2" id="mPlace" type="text"/></label>
-    <label><span id="lGender"></span><select id="mGender"></select></label>
-    <label><span id="lBudget"></span><span class="money"><input id="mBudget" inputmode="numeric" type="text"/><span>€</span></span></label>
-  </div>
-  <div class="actions">
-    <button class="btn primary" id="mGo" type="button"></button>
-  </div>
+
+<ul class="list">
+  <li data-t="l1">Athletes pay nothing for Fjelia, ever.</li>
+  <li data-t="l2">Fjelia takes nothing of what athletes pay you. You agree price and payment with them directly.</li>
+  <li data-t="l3">There is no public list of coaches: athletes find you only with your code, so nobody can outbid or copy you.</li>
+  <li data-t="l4">Each athlete decides what you see and what you may change, and can end it any time.</li>
+</ul>
+
+<section class="founding">
+  <h2 data-t="fh">Founding coaches</h2>
+  <p data-t="f1">We are looking for the first coaches in running, trail, triathlon and cycling. Founding coaches get Fjelia for Mac early, a lasting discount once coaching plans start, and a direct line to us.</p>
+  <p><a class="btn primary" data-t="fbtn" href="../impressum.html">Get in touch</a></p>
 </section>
-<section class="panel" hidden id="filters">
-  <div class="filters">
-    <input id="query" type="search"/>
-    <select id="sport"></select>
-  </div>
-</section>
-<p id="status"></p>
-<div class="coaches" id="list"></div>
-<p><a class="btn" hidden id="all" href="./"></a></p>
-<p class="order" id="order"></p>
-<p id="private" style="opacity:.7;font-size:.9em;margin-top:1rem"></p>
+
+<p class="athlete" data-t="ath">Athlete with a coach code? Enter it in the Fjelia app: Coach › Add your coach.</p>
+<p><a class="btn" data-t="app" href="https://apps.apple.com/app/fjelia/id6825674249">Fjelia on the App Store</a></p>
 </div>
 </main>
 <script>
-/* Fjelia's coach directory: what coaches chose to make public, signed by
-   them, read from Fjelia's relay in this browser. The order and Coach Match
-   are worked out here, as in the app; nothing about the visitor is sent.
-   Asking a coach opens Fjelia with their standing invitation. */
 (function () {
   'use strict';
-  var text = {
-    en: {
-      title: 'Coaches', lead: 'Endurance coaches who coach with Fjelia. Ask one in the app: they see your name only when you ask, and your training only what you choose to share.',
-      search: 'Name, place or sport', any: 'Every sport', none: 'No coach fits yet.',
-      loading: 'Loading…', unreachable: 'The directory cannot be reached now.',
-      ask: 'Ask in Fjelia', notTaking: 'Not taking new athletes now', online: 'also from afar',
-      all: 'All coaches', one: 'This coach is not listed (any more).',
-      quals: 'Licenses & qualifications', qualsNote: 'As the coach states them; not checked by Fjelia.',
-      verified: '✓ Verified by Fjelia', reviews: 'Reviews', since: 'coached since {d}', payment: 'Payment: {m}',
-      pay: { paypal: 'PayPal', card: 'Card', transfer: 'Bank transfer', invoice: 'Invoice', other: 'Other' },
-      safe: 'Pay safely: Fjelia handles no money, you pay the coach directly. Use the free first conversation, pay month by month, never large sums in advance, and prefer payment with buyer protection (PayPal goods and services, card).',
-      takes: 'Takes', offers: 'Offers', years: '{n} years coaching', places: '{n} places free', freeIntro: 'first conversation free',
-      priceRange: '{from}–{to} {cur} a month', priceFrom: 'from {from} {cur} a month',
-      order: 'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.',
-      tabMatch: 'Coach Match', tabBrowse: 'All coaches', matchHelp: 'Answer what matters to you; your browser compares it with every coach. Nothing is sent.',
-      lSport: 'Your sport', lFocus: 'Your focus', lLevel: 'Your level', lPlace: 'Where do you train?', lGender: 'Coach’s gender', lBudget: 'Budget per month',
-      any2: 'Any', mPlace: 'Town or region, e.g. Hannover', mBudget: 'optional, e.g. 120', noPref: 'No preference', mGo: 'Show matching coaches', matchNone: 'No coach fits all of it yet. Try fewer wishes.',
-      empty: 'No coaches are listed yet. Coaches list themselves in Fjelia on the Mac (File › Coach Directory…).',
-      female: 'Female', male: 'Male',
-      why: { focus: 'focus fits', level: 'takes your level', language: 'speaks your language', near: 'near you', online: 'coaches from afar', budget: 'within your budget', gender: 'as you wished', freeIntro: 'first conversation free', places: '{n} places free' },
-      private: 'Fjelia takes nothing of what you pay your coach. Your data stays on your devices and theirs, end to end encrypted.',
-      sports: { running: 'Running', trail_running: 'Trail running', cycling: 'Cycling', triathlon: 'Triathlon', swimming: 'Swimming', rowing: 'Rowing', cross_country_skiing: 'Cross-country skiing', strength: 'Strength' },
-      levels: { starting: 'Just getting started', experienced: 'Some experience', committed: 'Training is part of my life', competing: 'Here to compete' },
-      focus: { '5k': '5 km', '10k': '10 km', half: 'Half marathon', marathon: 'Marathon', trail: 'Trail', ultra: 'Ultra', sprint: 'Sprint', olympic: 'Olympic', '70.3': '70.3', full: 'Full distance', road: 'Road', gravel: 'Gravel', mtb: 'MTB', cx: 'Cyclocross' },
-      services: { plans: 'Training plans', coaching: 'Personal coaching', analysis: 'Workout analysis', strength: 'Strength', nutrition: 'Nutrition', in_person: 'In person' }
-    },
-    de: {
-      title: 'Coaches', lead: 'Ausdauer-Coaches, die mit Fjelia coachen. Frag einen in der App: Er sieht deinen Namen erst, wenn du fragst, und von deinem Training nur, was du teilst.',
-      search: 'Name, Ort oder Sport', any: 'Jeder Sport', none: 'Noch kein Coach passt.',
-      loading: 'Lädt…', unreachable: 'Das Verzeichnis ist gerade nicht erreichbar.',
-      ask: 'In Fjelia fragen', notTaking: 'Nimmt gerade niemanden neu', online: 'auch aus der Ferne',
-      all: 'Alle Coaches', one: 'Dieser Coach ist nicht (mehr) eingetragen.',
-      quals: 'Lizenzen & Qualifikationen', qualsNote: 'Wie der Coach sie angibt; von Fjelia nicht geprüft.',
-      verified: '✓ Von Fjelia geprüft', reviews: 'Bewertungen', since: 'gecoacht seit {d}', payment: 'Bezahlung: {m}',
-      pay: { paypal: 'PayPal', card: 'Karte', transfer: 'Überweisung', invoice: 'Rechnung', other: 'Anderes' },
-      safe: 'Sicher bezahlen: Fjelia wickelt kein Geld ab, du bezahlst den Coach direkt. Nutze das kostenlose Erstgespräch, zahle Monat für Monat, nie große Beträge im Voraus, und nimm am besten eine Zahlung mit Käuferschutz (PayPal Waren und Dienstleistungen, Karte).',
-      takes: 'Nimmt', offers: 'Bietet', years: '{n} Jahre Coaching', places: '{n} Plätze frei', freeIntro: 'Erstgespräch kostenlos',
-      priceRange: '{from}–{to} {cur} pro Monat', priceFrom: 'ab {from} {cur} pro Monat',
-      order: 'Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.',
-      tabMatch: 'Coach Match', tabBrowse: 'Alle Coaches', matchHelp: 'Beantworte, was dir wichtig ist; dein Browser vergleicht es mit jedem Coach. Nichts wird gesendet.',
-      lSport: 'Dein Sport', lFocus: 'Dein Schwerpunkt', lLevel: 'Dein Niveau', lPlace: 'Wo trainierst du?', lGender: 'Geschlecht des Coaches', lBudget: 'Budget pro Monat',
-      any2: 'Egal', mPlace: 'Ort oder Region, z. B. Hannover', mBudget: 'optional, z. B. 120', noPref: 'Egal', mGo: 'Passende Coaches zeigen', matchNone: 'Noch passt kein Coach zu allem. Versuch es mit weniger Wünschen.',
-      empty: 'Noch sind keine Coaches eingetragen. Coaches tragen sich in Fjelia auf dem Mac ein (Ablage › Coach-Verzeichnis…).',
-      female: 'Weiblich', male: 'Männlich',
-      why: { focus: 'Schwerpunkt passt', level: 'nimmt dein Niveau', language: 'spricht deine Sprache', near: 'in deiner Nähe', online: 'coacht aus der Ferne', budget: 'in deinem Budget', gender: 'wie gewünscht', freeIntro: 'Erstgespräch kostenlos', places: '{n} Plätze frei' },
-      private: 'Fjelia nimmt nichts von dem, was du deinem Coach zahlst. Deine Daten bleiben auf deinen und seinen Geräten, Ende-zu-Ende-verschlüsselt.',
-      sports: { running: 'Laufen', trail_running: 'Traillauf', cycling: 'Radfahren', triathlon: 'Triathlon', swimming: 'Schwimmen', rowing: 'Rudern', cross_country_skiing: 'Langlauf', strength: 'Kraft' },
-      levels: { starting: 'Gerade erst angefangen', experienced: 'Etwas Erfahrung', committed: 'Training gehört zu meinem Leben', competing: 'Ich will Wettkämpfe bestreiten' },
-      focus: { '5k': '5 km', '10k': '10 km', half: 'Halbmarathon', marathon: 'Marathon', trail: 'Trail', ultra: 'Ultra', sprint: 'Sprint', olympic: 'Olympisch', '70.3': '70.3', full: 'Langdistanz', road: 'Straße', gravel: 'Gravel', mtb: 'MTB', cx: 'Cyclocross' },
-      services: { plans: 'Trainingspläne', coaching: 'Persönliches Coaching', analysis: 'Trainingsanalyse', strength: 'Kraft', nutrition: 'Ernährung', in_person: 'Vor Ort' }
-    }
+  var de = {
+    title: 'Coachen mit Fjelia',
+    lead: 'Bring deine Athleten mit. Für sie ist Fjelia kostenlos; du coachst vom Mac aus. Ihre Daten, deine Pläne und eure Nachrichten sind Ende-zu-Ende-verschlüsselt.',
+    s1h: 'Hol dir deinen Coach-Code',
+    s1: 'In Fjelia für Mac: Ablage › Coach-Code & Profil… Schreib ein paar Zeilen über dich und schalte deinen Code ein, zum Beispiel <span class="code">K7QM-4XPA</span>.',
+    s2h: 'Gib ihn deinen Athleten',
+    s2: 'Sie geben ihn in der Fjelia-App unter Coach › Coach hinzufügen ein, wählen, was du siehst, und fragen dich. Du sagst ja.',
+    s3h: 'Coache',
+    s3: 'Pläne und Einheiten direkt auf ihre Uhr, ihre echten Trainings- und Erholungsdaten, Nachrichten und ein Überblick, wer dich heute braucht.',
+    l1: 'Athleten zahlen nie etwas für Fjelia.',
+    l2: 'Fjelia nimmt nichts von dem, was Athleten dir zahlen. Preis und Zahlung vereinbarst du direkt mit ihnen.',
+    l3: 'Es gibt keine öffentliche Liste von Coaches: Athleten finden dich nur mit deinem Code, niemand kann dich überbieten oder kopieren.',
+    l4: 'Jeder Athlet entscheidet, was du siehst und ändern darfst, und kann es jederzeit beenden.',
+    fh: 'Gründungs-Coaches',
+    f1: 'Wir suchen die ersten Coaches in Laufen, Trail, Triathlon und Radsport. Gründungs-Coaches bekommen Fjelia für Mac früh, einen dauerhaften Rabatt, sobald es Coaching-Abos gibt, und einen direkten Draht zu uns.',
+    fbtn: 'Kontakt aufnehmen',
+    ath: 'Athlet mit Coach-Code? Gib ihn in der Fjelia-App ein: Coach › Coach hinzufügen.',
+    app: 'Fjelia im App Store'
   };
-  var focusOf = { running: ['5k', '10k', 'half', 'marathon', 'trail', 'ultra'], triathlon: ['sprint', 'olympic', '70.3', 'full'], cycling: ['road', 'gravel', 'mtb', 'cx'] };
-  var API = 'https://push.fjelia.com/v1/directory/';
-  var lang = (navigator.language || 'en').slice(0, 2);
-  var t = text[lang] || text.en;
-  document.documentElement.lang = text[lang] ? lang : 'en';
-  function $(id) { return document.getElementById(id); }
-  function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); }
-  function options(sel, pairs) {
-    sel.textContent = '';
-    pairs.forEach(function (o) { var e = document.createElement('option'); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); });
-  }
-  ['title', 'lead', 'private', 'order', 'tabMatch', 'tabBrowse', 'matchHelp', 'mGo', 'lSport', 'lFocus', 'lLevel', 'lPlace', 'lGender', 'lBudget'].forEach(function (k) { $(k).textContent = t[k]; });
-  $('query').placeholder = t.search;
-  $('mPlace').placeholder = t.mPlace;
-  $('mBudget').placeholder = t.mBudget;
-  $('all').textContent = t.all;
-  var sportPairs = Object.keys(t.sports).map(function (k) { return [k, t.sports[k]]; });
-  options($('sport'), [['', t.any]].concat(sportPairs));
-  options($('mSport'), [['', t.any2]].concat(sportPairs));
-  options($('mLevel'), [['', t.any2]].concat(Object.keys(t.levels).map(function (k) { return [k, t.levels[k]]; })));
-  options($('mGender'), [['', t.noPref], ['female', t.female], ['male', t.male]]);
-  $('mSport').addEventListener('change', function () {
-    var f = focusOf[this.value] || [];
-    $('lFocusBox').hidden = !f.length;
-    options($('mFocus'), [['', t.any2]].concat(f.map(function (k) { return [k, t.focus[k]]; })));
+  if (!/^de\b/i.test(navigator.language || '')) return;
+  document.documentElement.lang = 'de';
+  document.title = de.title;
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var t = de[el.getAttribute('data-t')];
+    if (t) el.innerHTML = t;
   });
-  // Two ways in: Coach Match, or browsing every coach.
-  function tab(matching) {
-    $('tabMatch').setAttribute('aria-selected', String(matching));
-    $('tabBrowse').setAttribute('aria-selected', String(!matching));
-    $('match').hidden = !matching;
-    $('filters').hidden = matching;
-    if (!matching) match = null;
-    show();
-  }
-  $('tabMatch').addEventListener('click', function () { tab(true); });
-  $('tabBrowse').addEventListener('click', function () { tab(false); });
-
-  // One coach: coaches/#p=<their person id>, a page to share.
-  var only = (new URLSearchParams(location.hash.slice(1))).get('p');
-  var listings = [], ordered = [], match = null;
-
-  async function sha256Hex(bytes) {
-    var d = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(d)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-  // The same fair order as the app: taking first, then SHA-256 of the day
-  // and the coach, so it is new each day and the same everywhere.
-  async function fairOrder(list) {
-    var now = new Date();
-    var seed = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-    var draws = await Promise.all(list.map(function (l) {
-      return sha256Hex(new TextEncoder().encode(seed + ':' + l.person)).then(function (h) { return parseInt(h.slice(0, 8), 16); });
-    }));
-    return list.map(function (l, i) { return [l, draws[i]]; }).sort(function (a, b) {
-      if (a[0].taking !== b[0].taking) return a[0].taking === false ? 1 : -1;
-      return a[1] - b[1];
-    }).map(function (x) { return x[0]; });
-  }
-  // Coach Match, as in the app (matchCoaches).
-  function matchCoaches(list, q) {
-    var place = (q.place || '').trim().toLowerCase();
-    var out = [];
-    list.forEach(function (l) {
-      if (l.taking === false) return;
-      if (q.sport && (l.sports || []).indexOf(q.sport) < 0) return;
-      var region = (l.region || '').toLowerCase();
-      var near = !!place && !!region && (region.indexOf(place) >= 0 || place.indexOf(region) >= 0);
-      if (l.online === false && !near) return;
-      if (q.gender && l.gender !== q.gender) return;
-      var score = 0, why = [];
-      function add(fits, r, p) { if (fits) { why.push(r); score += p; } }
-      add(!!q.sport, 'sport', 10);
-      add(q.focus && (l.focus || []).indexOf(q.focus) >= 0, 'focus', 6);
-      add(q.level && (l.levels || []).indexOf(q.level) >= 0, 'level', 5);
-      add((l.languages || []).indexOf(lang) >= 0, 'language', 8);
-      add(near, 'near', 4);
-      add(!near && l.online !== false, 'online', 1);
-      add(q.budget != null && l.price_from != null && l.price_from <= q.budget, 'budget', 3);
-      add(!!q.gender, 'gender', 2);
-      add(l.free_intro === true, 'freeIntro', 1);
-      add(l.places > 0, 'places', 1);
-      out.push({ l: l, score: score, why: why });
-    });
-    return out.sort(function (a, b) { return b.score - a.score; });
-  }
-
-  function el(tag, cls, content) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (content) e.textContent = content;
-    return e;
-  }
-  function invite(l) {
-    var q = new URLSearchParams({ v: '1', c: l.person, n: l.name, t: l.token });
-    return '../link/#' + q.toString();
-  }
-  function photo(l) {
-    var box = el('div', 'photo', (l.name || '?').replace(/^[^\p{L}\p{N}]+/u, '').slice(0, 1).toUpperCase());
-    if (!l.photo_sha256) return box;
-    fetch(API + 'photos/' + l.person).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) return;
-      var bin = Uint8Array.from(atob(j.photo), function (c) { return c.charCodeAt(0); });
-      return sha256Hex(bin).then(function (h) {
-        if (h !== l.photo_sha256) return; // not the photo the coach signed
-        var img = el('img', 'photo');
-        img.alt = '';
-        img.src = 'data:image/jpeg;base64,' + j.photo;
-        box.replaceWith(img);
-      });
-    }).catch(function () {});
-    return box;
-  }
-  function card(l, why) {
-    var c = el('article', 'coach');
-    var head = el('header');
-    head.appendChild(photo(l));
-    var names = el('div');
-    names.appendChild(el('h2', '', l.name));
-    if (l.business) names.appendChild(el('div', 'business', l.business));
-    if (l._verified) names.appendChild(el('div', 'badge', t.verified));
-    if (l._rating) names.appendChild(el('div', 'stars', '★ ' + l._rating.avg.toFixed(1) + ' (' + l._rating.count + ')'));
-    head.appendChild(names);
-    c.appendChild(head);
-    var meta = [(l.sports || []).map(function (s) { return t.sports[s] || s; }).join(', ')];
-    if (l.region) meta.push(l.region);
-    if (l.online !== false) meta.push(t.online);
-    if ((l.languages || []).length) meta.push(l.languages.join(' ').toUpperCase());
-    if (l.experience_years != null) meta.push(fill(t.years, { n: l.experience_years }));
-    if (l.places > 0) meta.push(fill(t.places, { n: l.places }));
-    if (l.free_intro) meta.push(t.freeIntro);
-    c.appendChild(el('p', 'meta', meta.join(' · ')));
-    if (why && why.length) {
-      c.appendChild(el('p', 'why', why.filter(function (r) { return r !== 'sport'; }).map(function (r) {
-        return fill(t.why[r] || r, { n: l.places });
-      }).join(' · ')));
-    }
-    if ((l.focus || []).length) {
-      var tags = el('div', 'tags');
-      l.focus.forEach(function (f) { tags.appendChild(el('span', 'tag', t.focus[f] || f)); });
-      c.appendChild(tags);
-    }
-    if ((l.levels || []).length) {
-      c.appendChild(el('h3', '', t.takes));
-      c.appendChild(el('p', '', l.levels.map(function (v) { return t.levels[v] || v; }).join(', ')));
-    }
-    if ((l.services || []).length) {
-      c.appendChild(el('h3', '', t.offers));
-      c.appendChild(el('p', '', l.services.map(function (v) { return t.services[v] || v; }).join(', ')));
-    }
-    if (l.about) c.appendChild(el('p', '', l.about));
-    if (l.qualifications) {
-      c.appendChild(el('h3', '', t.quals));
-      c.appendChild(el('p', 'quals-text', l.qualifications));
-      c.appendChild(el('p', 'meta', t.qualsNote));
-    }
-    var cur = l.currency || 'EUR';
-    if (l.price_from != null && l.price_to != null) c.appendChild(el('p', 'price', fill(t.priceRange, { from: l.price_from, to: l.price_to, cur: cur })));
-    else if (l.price_from != null) c.appendChild(el('p', 'price', fill(t.priceFrom, { from: l.price_from, cur: cur })));
-    if (l.price) c.appendChild(el('p', '', l.price));
-    if ((l.payments || []).length) {
-      c.appendChild(el('p', 'meta', fill(t.payment, { m: l.payments.map(function (p) { return t.pay[p] || p; }).join(', ') })));
-    }
-    // A coach's own page lists their reviews.
-    if (only && l._rating) {
-      var box = el('div');
-      c.appendChild(box);
-      fetch(API + 'reviews/' + l.person).then(function (r) { return r.ok ? r.json() : { reviews: [] }; }).then(function (j) {
-        if (!(j.reviews || []).length) return;
-        box.appendChild(el('h3', '', t.reviews));
-        j.reviews.slice(0, 10).forEach(function (r) {
-          var d = (r.since || '').slice(0, 7);
-          box.appendChild(el('p', 'review', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) + ' · ' + fill(t.since, { d: d }) + (r.text ? '\n' + r.text : '')));
-        });
-      }).catch(function () {});
-    }
-    if (l.taking !== false) c.appendChild(el('p', 'safe', t.safe));
-    if (l.taking === false) {
-      c.appendChild(el('p', 'meta', t.notTaking));
-    } else {
-      var a = el('a', 'btn primary', t.ask);
-      a.href = invite(l);
-      c.appendChild(el('p')).appendChild(a);
-    }
-    return c;
-  }
-  function show() {
-    var list = $('list');
-    list.textContent = '';
-    var shown;
-    if (match) {
-      shown = matchCoaches(ordered, match);
-    } else if (!$('match').hidden && !only) {
-      shown = [];
-    } else {
-      var q = $('query').value.trim().toLowerCase(), s = $('sport').value;
-      shown = ordered.filter(function (l) {
-        if (only) return l.person === only;
-        if (s && (l.sports || []).indexOf(s) < 0) return false;
-        if (!q) return true;
-        return [l.name, l.business, l.region, l.about, l.qualifications].concat(l.sports || []).some(function (x) {
-          return String(x || '').toLowerCase().indexOf(q) >= 0;
-        });
-      }).map(function (l) { return { l: l, why: null }; });
-    }
-    shown.forEach(function (m) { list.appendChild(card(m.l, m.why)); });
-    // Before any answer, Coach Match shows nothing yet; an empty directory
-    // says how coaches get in.
-    var asking = !$('match').hidden && !match && !only;
-    $('status').className = 'empty';
-    $('status').textContent = shown.length || (asking && listings.length) ? '' :
-      (only ? t.one : !listings.length ? t.empty : match ? t.matchNone : t.none);
-  }
-  if (only) { $('filters').hidden = true; $('match').hidden = true; $('all').hidden = false; document.querySelector('.tabs').hidden = true; }
-  $('query').addEventListener('input', show);
-  $('sport').addEventListener('change', show);
-  $('mGo').addEventListener('click', function () {
-    var budget = parseInt($('mBudget').value, 10);
-    match = { sport: $('mSport').value, focus: $('mFocus').hidden ? '' : $('mFocus').value, level: $('mLevel').value,
-      place: $('mPlace').value, gender: $('mGender').value, budget: isNaN(budget) ? null : budget };
-    if ($('lFocusBox').hidden) match.focus = '';
-    show();
-    $('list').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  window.addEventListener('hashchange', function () { location.reload(); });
-  $('status').textContent = t.loading;
-  fetch(API + 'listings')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) {
-      // The badge and the rating are the directory's, outside the signed listing.
-      listings = (j.listings || []).map(function (x) {
-        var l = Object.assign({}, x.listing);
-        l._verified = x.verified === true;
-        l._rating = x.rating || null;
-        return l;
-      })
-        .filter(function (l) { return l && l.v === 1 && l.name && l.token; });
-      return fairOrder(listings);
-    })
-    .then(function (o) { ordered = o; show(); })
-    .catch(function () { $('status').textContent = t.unreachable; });
 })();
 </script>
 </body>
