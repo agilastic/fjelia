@@ -11071,4 +11071,59 @@ class AppLocalizationsEs extends AppLocalizations {
   String askSentBody(String name) {
     return '$name ya tiene tu solicitud. Recibirás un mensaje en cuanto $name acepte; mientras tanto aparece en Mis entrenadores.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Tarjeta';
+
+  @override
+  String get payTransfer => 'Transferencia';
+
+  @override
+  String get payInvoice => 'Factura';
+
+  @override
+  String get payOther => 'Otro';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Pago: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Paga con seguridad';
+
+  @override
+  String get safePayBody =>
+      'Fjelia no gestiona dinero: pagas a tu entrenador directamente. Aprovecha la primera conversación gratis, paga mes a mes, nunca grandes sumas por adelantado, y usa un pago con protección al comprador (PayPal bienes y servicios, tarjeta).';
+
+  @override
+  String get verifiedBadge => 'Verificado por Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Valorar a $name';
+  }
+
+  @override
+  String get reviewHint => 'Qué fue bien, qué podría mejorar (opcional)';
+
+  @override
+  String get reviewSend => 'Enviar valoración';
+
+  @override
+  String get reviewSent => 'Gracias, tu valoración ya está.';
+
+  @override
+  String get reviewTooEarly =>
+      'Puedes valorar tras ocho semanas de entrenamiento.';
+
+  @override
+  String get reviewNote =>
+      'Se muestra sin tu nombre, con desde cuándo te entrena.';
+
+  @override
+  String get reviewsTitle => 'Valoraciones';
 }

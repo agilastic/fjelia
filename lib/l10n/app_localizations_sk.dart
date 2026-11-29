@@ -11047,4 +11047,58 @@ class AppLocalizationsSk extends AppLocalizations {
   String askSentBody(String name) {
     return '$name už má tvoju žiadosť. Správu dostaneš, hneď ako $name súhlasí; dovtedy je v Moji tréneri.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Karta';
+
+  @override
+  String get payTransfer => 'Prevod';
+
+  @override
+  String get payInvoice => 'Faktúra';
+
+  @override
+  String get payOther => 'Iné';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Platba: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Plaťte bezpečne';
+
+  @override
+  String get safePayBody =>
+      'Fjelia nespracúva peniaze: trénerovi platíš priamo. Využi bezplatný prvý rozhovor, plať mesiac po mesiaci, nikdy veľké sumy vopred, a radšej plať s ochranou kupujúceho (PayPal tovar a služby, karta).';
+
+  @override
+  String get verifiedBadge => 'Overené Fjeliou';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Ohodnotiť $name';
+  }
+
+  @override
+  String get reviewHint => 'Čo bolo dobré, čo by mohlo byť lepšie (nepovinné)';
+
+  @override
+  String get reviewSend => 'Odoslať hodnotenie';
+
+  @override
+  String get reviewSent => 'Ďakujeme, tvoje hodnotenie je zverejnené.';
+
+  @override
+  String get reviewTooEarly => 'Hodnotiť môžeš po ôsmich týždňoch trénovania.';
+
+  @override
+  String get reviewNote =>
+      'Zobrazené bez tvojho mena, s dátumom, odkedy ťa trénuje.';
+
+  @override
+  String get reviewsTitle => 'Hodnotenia';
 }

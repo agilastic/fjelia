@@ -5849,5 +5849,21 @@
   "askSend": "Enviar pedido",
   "askNoteHint": "Algumas palavras para {name}: o teu objetivo, a tua experiência (opcional)",
   "askSentTitle": "Pedido enviado",
-  "askSentBody": "{name} já tem o teu pedido. Recebes uma mensagem assim que {name} aceitar; até lá fica em Os meus treinadores."
+  "askSentBody": "{name} já tem o teu pedido. Recebes uma mensagem assim que {name} aceitar; até lá fica em Os meus treinadores.",
+  "payPaypal": "PayPal",
+  "payCard": "Cartão",
+  "payTransfer": "Transferência",
+  "payInvoice": "Fatura",
+  "payOther": "Outro",
+  "coachPayment": "Pagamento: {methods}",
+  "safePayTitle": "Paga em segurança",
+  "safePayBody": "A Fjelia não gere dinheiro: pagas diretamente ao teu treinador. Aproveita a primeira conversa grátis, paga mês a mês, nunca grandes quantias adiantadas, e prefere pagamentos com proteção do comprador (PayPal bens e serviços, cartão).",
+  "verifiedBadge": "Verificado pela Fjelia",
+  "reviewWrite": "Avaliar {name}",
+  "reviewHint": "O que correu bem, o que podia ser melhor (opcional)",
+  "reviewSend": "Enviar avaliação",
+  "reviewSent": "Obrigado, a tua avaliação já está.",
+  "reviewTooEarly": "Podes avaliar após oito semanas de treino.",
+  "reviewNote": "Mostrada sem o teu nome, com desde quando foste treinado.",
+  "reviewsTitle": "Avaliações"
 }

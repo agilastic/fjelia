@@ -11073,4 +11073,58 @@ class AppLocalizationsNl extends AppLocalizations {
   String askSentBody(String name) {
     return '$name heeft je verzoek nu. Je krijgt een bericht zodra $name ja zegt; tot dan staat $name onder Mijn coaches.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Kaart';
+
+  @override
+  String get payTransfer => 'Overboeking';
+
+  @override
+  String get payInvoice => 'Factuur';
+
+  @override
+  String get payOther => 'Anders';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Betaling: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Veilig betalen';
+
+  @override
+  String get safePayBody =>
+      'Fjelia regelt geen geld: je betaalt je coach rechtstreeks. Gebruik het gratis eerste gesprek, betaal per maand, nooit grote bedragen vooruit, en kies bij voorkeur betalen met kopersbescherming (PayPal goederen en diensten, kaart).';
+
+  @override
+  String get verifiedBadge => 'Gecontroleerd door Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return '$name beoordelen';
+  }
+
+  @override
+  String get reviewHint => 'Wat was goed, wat kan beter (optioneel)';
+
+  @override
+  String get reviewSend => 'Beoordeling sturen';
+
+  @override
+  String get reviewSent => 'Dank je, je beoordeling staat erin.';
+
+  @override
+  String get reviewTooEarly => 'Beoordelen kan na acht weken coaching.';
+
+  @override
+  String get reviewNote =>
+      'Getoond zonder je naam, met sinds wanneer je gecoacht wordt.';
+
+  @override
+  String get reviewsTitle => 'Beoordelingen';
 }

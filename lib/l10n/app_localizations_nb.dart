@@ -11001,4 +11001,58 @@ class AppLocalizationsNb extends AppLocalizations {
   String askSentBody(String name) {
     return '$name har forespørselen din nå. Du får en melding så snart $name sier ja; til da står $name under Mine trenere.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Kort';
+
+  @override
+  String get payTransfer => 'Bankoverføring';
+
+  @override
+  String get payInvoice => 'Faktura';
+
+  @override
+  String get payOther => 'Annet';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Betaling: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Betal trygt';
+
+  @override
+  String get safePayBody =>
+      'Fjelia håndterer ingen penger: du betaler treneren din direkte. Bruk den gratis første samtalen, betal måned for måned, aldri store beløp på forhånd, og velg helst betaling med kjøperbeskyttelse (PayPal varer og tjenester, kort).';
+
+  @override
+  String get verifiedBadge => 'Sjekket av Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Vurder $name';
+  }
+
+  @override
+  String get reviewHint => 'Hva var bra, hva kunne vært bedre (valgfritt)';
+
+  @override
+  String get reviewSend => 'Send vurdering';
+
+  @override
+  String get reviewSent => 'Takk, vurderingen din er med.';
+
+  @override
+  String get reviewTooEarly => 'Du kan vurdere etter åtte uker med coaching.';
+
+  @override
+  String get reviewNote =>
+      'Vises uten navnet ditt, med fra når du ble coachet.';
+
+  @override
+  String get reviewsTitle => 'Vurderinger';
 }

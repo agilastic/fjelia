@@ -4686,5 +4686,21 @@
   "askSend": "Poslať žiadosť",
   "askNoteHint": "Pár slov pre {name}: tvoj cieľ, tvoje skúsenosti (nepovinné)",
   "askSentTitle": "Žiadosť odoslaná",
-  "askSentBody": "{name} už má tvoju žiadosť. Správu dostaneš, hneď ako {name} súhlasí; dovtedy je v Moji tréneri."
+  "askSentBody": "{name} už má tvoju žiadosť. Správu dostaneš, hneď ako {name} súhlasí; dovtedy je v Moji tréneri.",
+  "payPaypal": "PayPal",
+  "payCard": "Karta",
+  "payTransfer": "Prevod",
+  "payInvoice": "Faktúra",
+  "payOther": "Iné",
+  "coachPayment": "Platba: {methods}",
+  "safePayTitle": "Plaťte bezpečne",
+  "safePayBody": "Fjelia nespracúva peniaze: trénerovi platíš priamo. Využi bezplatný prvý rozhovor, plať mesiac po mesiaci, nikdy veľké sumy vopred, a radšej plať s ochranou kupujúceho (PayPal tovar a služby, karta).",
+  "verifiedBadge": "Overené Fjeliou",
+  "reviewWrite": "Ohodnotiť {name}",
+  "reviewHint": "Čo bolo dobré, čo by mohlo byť lepšie (nepovinné)",
+  "reviewSend": "Odoslať hodnotenie",
+  "reviewSent": "Ďakujeme, tvoje hodnotenie je zverejnené.",
+  "reviewTooEarly": "Hodnotiť môžeš po ôsmich týždňoch trénovania.",
+  "reviewNote": "Zobrazené bez tvojho mena, s dátumom, odkedy ťa trénuje.",
+  "reviewsTitle": "Hodnotenia"
 }

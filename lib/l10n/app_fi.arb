@@ -4686,5 +4686,21 @@
   "askSend": "Lähetä pyyntö",
   "askNoteHint": "Muutama sana valmentajalle {name}: tavoitteesi, kokemuksesi (valinnainen)",
   "askSentTitle": "Pyyntö lähetetty",
-  "askSentBody": "{name} on saanut pyyntösi. Saat viestin heti, kun {name} hyväksyy; siihen asti {name} odottaa kohdassa Valmentajani."
+  "askSentBody": "{name} on saanut pyyntösi. Saat viestin heti, kun {name} hyväksyy; siihen asti {name} odottaa kohdassa Valmentajani.",
+  "payPaypal": "PayPal",
+  "payCard": "Kortti",
+  "payTransfer": "Tilisiirto",
+  "payInvoice": "Lasku",
+  "payOther": "Muu",
+  "coachPayment": "Maksu: {methods}",
+  "safePayTitle": "Maksa turvallisesti",
+  "safePayBody": "Fjelia ei käsittele rahaa: maksat valmentajallesi suoraan. Käytä ilmainen ensimmäinen keskustelu, maksa kuukausi kerrallaan, älä koskaan suuria summia etukäteen, ja suosi ostajansuojallista maksua (PayPal tavarat ja palvelut, kortti).",
+  "verifiedBadge": "Fjelian tarkistama",
+  "reviewWrite": "Arvioi {name}",
+  "reviewHint": "Mikä oli hyvää, mikä voisi olla paremmin (valinnainen)",
+  "reviewSend": "Lähetä arvio",
+  "reviewSent": "Kiitos, arviosi on mukana.",
+  "reviewTooEarly": "Voit arvioida kahdeksan valmennusviikon jälkeen.",
+  "reviewNote": "Näytetään ilman nimeäsi, mukana mistä asti sinua valmennettiin.",
+  "reviewsTitle": "Arviot"
 }

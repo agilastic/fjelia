@@ -29,6 +29,10 @@
   .coach .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .6rem; }
   .coach .tag { border: 1px solid rgba(127,127,127,.4); border-radius: 999px; padding: .1rem .6rem; font-size: .85em; }
   .coach .price { font-weight: 600; }
+  .coach .badge { color: #3ee0ff; font-weight: 600; font-size: .9em; }
+  .coach .stars { opacity: .9; font-size: .9em; }
+  .coach .safe { border-left: 3px solid #3ee0ff; padding: .4rem .7rem; font-size: .85em; opacity: .85; margin: .6rem 0; }
+  .coach .review { margin: .4rem 0; font-size: .92em; white-space: pre-line; }
   .coach h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
   .coach .quals-text { white-space: pre-line; margin: 0; }
   .filters { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem 1rem; }
@@ -105,6 +109,9 @@
       ask: 'Ask in Fjelia', notTaking: 'Not taking new athletes now', online: 'also from afar',
       all: 'All coaches', one: 'This coach is not listed (any more).',
       quals: 'Licenses & qualifications', qualsNote: 'As the coach states them; not checked by Fjelia.',
+      verified: '✓ Verified by Fjelia', reviews: 'Reviews', since: 'coached since {d}', payment: 'Payment: {m}',
+      pay: { paypal: 'PayPal', card: 'Card', transfer: 'Bank transfer', invoice: 'Invoice', other: 'Other' },
+      safe: 'Pay safely: Fjelia handles no money, you pay the coach directly. Use the free first conversation, pay month by month, never large sums in advance, and prefer payment with buyer protection (PayPal goods and services, card).',
       takes: 'Takes', offers: 'Offers', years: '{n} years coaching', places: '{n} places free', freeIntro: 'first conversation free',
       priceRange: '{from}–{to} {cur} a month', priceFrom: 'from {from} {cur} a month',
       order: 'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.',
@@ -127,6 +134,9 @@
       ask: 'In Fjelia fragen', notTaking: 'Nimmt gerade niemanden neu', online: 'auch aus der Ferne',
       all: 'Alle Coaches', one: 'Dieser Coach ist nicht (mehr) eingetragen.',
       quals: 'Lizenzen & Qualifikationen', qualsNote: 'Wie der Coach sie angibt; von Fjelia nicht geprüft.',
+      verified: '✓ Von Fjelia geprüft', reviews: 'Bewertungen', since: 'gecoacht seit {d}', payment: 'Bezahlung: {m}',
+      pay: { paypal: 'PayPal', card: 'Karte', transfer: 'Überweisung', invoice: 'Rechnung', other: 'Anderes' },
+      safe: 'Sicher bezahlen: Fjelia wickelt kein Geld ab, du bezahlst den Coach direkt. Nutze das kostenlose Erstgespräch, zahle Monat für Monat, nie große Beträge im Voraus, und nimm am besten eine Zahlung mit Käuferschutz (PayPal Waren und Dienstleistungen, Karte).',
       takes: 'Nimmt', offers: 'Bietet', years: '{n} Jahre Coaching', places: '{n} Plätze frei', freeIntro: 'Erstgespräch kostenlos',
       priceRange: '{from}–{to} {cur} pro Monat', priceFrom: 'ab {from} {cur} pro Monat',
       order: 'Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.',
@@ -263,6 +273,8 @@
     var names = el('div');
     names.appendChild(el('h2', '', l.name));
     if (l.business) names.appendChild(el('div', 'business', l.business));
+    if (l._verified) names.appendChild(el('div', 'badge', t.verified));
+    if (l._rating) names.appendChild(el('div', 'stars', '★ ' + l._rating.avg.toFixed(1) + ' (' + l._rating.count + ')'));
     head.appendChild(names);
     c.appendChild(head);
     var meta = [(l.sports || []).map(function (s) { return t.sports[s] || s; }).join(', ')];
@@ -301,6 +313,23 @@
     if (l.price_from != null && l.price_to != null) c.appendChild(el('p', 'price', fill(t.priceRange, { from: l.price_from, to: l.price_to, cur: cur })));
     else if (l.price_from != null) c.appendChild(el('p', 'price', fill(t.priceFrom, { from: l.price_from, cur: cur })));
     if (l.price) c.appendChild(el('p', '', l.price));
+    if ((l.payments || []).length) {
+      c.appendChild(el('p', 'meta', fill(t.payment, { m: l.payments.map(function (p) { return t.pay[p] || p; }).join(', ') })));
+    }
+    // A coach's own page lists their reviews.
+    if (only && l._rating) {
+      var box = el('div');
+      c.appendChild(box);
+      fetch(API + 'reviews/' + l.person).then(function (r) { return r.ok ? r.json() : { reviews: [] }; }).then(function (j) {
+        if (!(j.reviews || []).length) return;
+        box.appendChild(el('h3', '', t.reviews));
+        j.reviews.slice(0, 10).forEach(function (r) {
+          var d = (r.since || '').slice(0, 7);
+          box.appendChild(el('p', 'review', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) + ' · ' + fill(t.since, { d: d }) + (r.text ? '\n' + r.text : '')));
+        });
+      }).catch(function () {});
+    }
+    if (l.taking !== false) c.appendChild(el('p', 'safe', t.safe));
     if (l.taking === false) {
       c.appendChild(el('p', 'meta', t.notTaking));
     } else {
@@ -353,7 +382,13 @@
   fetch(API + 'listings')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (j) {
-      listings = (j.listings || []).map(function (x) { return x.listing; })
+      // The badge and the rating are the directory's, outside the signed listing.
+      listings = (j.listings || []).map(function (x) {
+        var l = Object.assign({}, x.listing);
+        l._verified = x.verified === true;
+        l._rating = x.rating || null;
+        return l;
+      })
         .filter(function (l) { return l && l.v === 1 && l.name && l.token; });
       return fairOrder(listings);
     })

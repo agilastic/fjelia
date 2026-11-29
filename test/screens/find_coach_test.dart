@@ -24,8 +24,13 @@ Map<String, Object> listing(String name, List<String> sports, String region) =>
         'price': '€80',
         'taking': true,
         'qualifications': 'DOSB Trainer B – Triathlon',
+        'payments': ['paypal', 'transfer'],
       },
       'sig': 'x',
+      if (name == 'Kim') ...{
+        'verified': true,
+        'rating': {'avg': 4.5, 'count': 2},
+      },
     };
 
 void main() {
@@ -94,11 +99,15 @@ void main() {
     expect(find.text('Licenses & qualifications'), findsOneWidget);
     expect(find.text('DOSB Trainer B – Triathlon'), findsOneWidget);
     expect(find.textContaining('not checked by Fjelia'), findsOneWidget);
+    expect(find.text('Verified by Fjelia'), findsOneWidget);
+    expect(find.text('★ 4.5 (2)'), findsWidgets);
+    expect(find.text('Payment: PayPal, Bank transfer'), findsOneWidget);
 
     // Asking: what Kim will see, a few words, Send; no code to read.
     await tester.tap(find.text('Ask to be coached'));
     await tester.pumpAndSettle();
     expect(find.text('Send request'), findsOneWidget);
+    expect(find.text('Pay safely'), findsOneWidget);
     expect(find.widgetWithText(SwitchListTile, 'Plan'), findsOneWidget);
     expect(find.textContaining('your goal, your experience'), findsOneWidget);
     expect(find.textContaining(RegExp(r'\d{3} \d{3}')), findsNothing);

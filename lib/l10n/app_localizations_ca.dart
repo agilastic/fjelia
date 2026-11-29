@@ -11080,4 +11080,59 @@ class AppLocalizationsCa extends AppLocalizations {
   String askSentBody(String name) {
     return '$name ja té la teva sol·licitud. Rebràs un missatge tan bon punt $name accepti; mentrestant és a Els meus entrenadors.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Targeta';
+
+  @override
+  String get payTransfer => 'Transferència';
+
+  @override
+  String get payInvoice => 'Factura';
+
+  @override
+  String get payOther => 'Altres';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Pagament: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Paga amb seguretat';
+
+  @override
+  String get safePayBody =>
+      'Fjelia no gestiona diners: pagues el teu entrenador directament. Aprofita la primera conversa gratuïta, paga mes a mes, mai grans sumes per avançat, i tria un pagament amb protecció del comprador (PayPal béns i serveis, targeta).';
+
+  @override
+  String get verifiedBadge => 'Verificat per Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Valora $name';
+  }
+
+  @override
+  String get reviewHint => 'Què va anar bé, què podria millorar (opcional)';
+
+  @override
+  String get reviewSend => 'Envia la valoració';
+
+  @override
+  String get reviewSent => 'Gràcies, la teva valoració ja hi és.';
+
+  @override
+  String get reviewTooEarly =>
+      'Pots valorar després de vuit setmanes d’entrenament.';
+
+  @override
+  String get reviewNote =>
+      'Es mostra sense el teu nom, amb des de quan t’entrena.';
+
+  @override
+  String get reviewsTitle => 'Valoracions';
 }

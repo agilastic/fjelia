@@ -4686,5 +4686,21 @@
   "askSend": "Invia richiesta",
   "askNoteHint": "Qualche parola per {name}: il tuo obiettivo, la tua esperienza (facoltativo)",
   "askSentTitle": "Richiesta inviata",
-  "askSentBody": "{name} ha ricevuto la tua richiesta. Riceverai un messaggio appena {name} accetta; nel frattempo lo trovi in I miei coach."
+  "askSentBody": "{name} ha ricevuto la tua richiesta. Riceverai un messaggio appena {name} accetta; nel frattempo lo trovi in I miei coach.",
+  "payPaypal": "PayPal",
+  "payCard": "Carta",
+  "payTransfer": "Bonifico",
+  "payInvoice": "Fattura",
+  "payOther": "Altro",
+  "coachPayment": "Pagamento: {methods}",
+  "safePayTitle": "Paga in sicurezza",
+  "safePayBody": "Fjelia non gestisce denaro: paghi il tuo coach direttamente. Sfrutta il primo colloquio gratuito, paga mese per mese, mai grandi somme in anticipo, e preferisci un pagamento con protezione acquirenti (PayPal beni e servizi, carta).",
+  "verifiedBadge": "Verificato da Fjelia",
+  "reviewWrite": "Valuta {name}",
+  "reviewHint": "Cosa è andato bene, cosa potrebbe migliorare (facoltativo)",
+  "reviewSend": "Invia valutazione",
+  "reviewSent": "Grazie, la tua valutazione è arrivata.",
+  "reviewTooEarly": "Puoi valutare dopo otto settimane di coaching.",
+  "reviewNote": "Mostrata senza il tuo nome, con da quando sei seguito.",
+  "reviewsTitle": "Valutazioni"
 }

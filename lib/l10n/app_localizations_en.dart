@@ -11006,4 +11006,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String askSentBody(String name) {
     return '$name has your request now. You will get a message as soon as $name says yes; until then $name waits under My coaches.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Card';
+
+  @override
+  String get payTransfer => 'Bank transfer';
+
+  @override
+  String get payInvoice => 'Invoice';
+
+  @override
+  String get payOther => 'Other';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Payment: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Pay safely';
+
+  @override
+  String get safePayBody =>
+      'Fjelia handles no money: you pay your coach directly. Use the free first conversation, pay month by month, never large sums in advance, and prefer payment with buyer protection (PayPal goods and services, card).';
+
+  @override
+  String get verifiedBadge => 'Verified by Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Review $name';
+  }
+
+  @override
+  String get reviewHint => 'What was good, what could be better (optional)';
+
+  @override
+  String get reviewSend => 'Send review';
+
+  @override
+  String get reviewSent => 'Thanks, your review is in.';
+
+  @override
+  String get reviewTooEarly => 'Reviews come after eight weeks of coaching.';
+
+  @override
+  String get reviewNote =>
+      'Shown without your name, with since when you were coached.';
+
+  @override
+  String get reviewsTitle => 'Reviews';
 }

@@ -4719,5 +4719,21 @@
   "askSend": "Anfrage senden",
   "askNoteHint": "Ein paar Worte an {name}: dein Ziel, deine Erfahrung (optional)",
   "askSentTitle": "Anfrage gesendet",
-  "askSentBody": "{name} hat deine Anfrage jetzt. Du bekommst eine Nachricht, sobald {name} zusagt; bis dahin steht {name} unter Meine Coaches."
+  "askSentBody": "{name} hat deine Anfrage jetzt. Du bekommst eine Nachricht, sobald {name} zusagt; bis dahin steht {name} unter Meine Coaches.",
+  "payPaypal": "PayPal",
+  "payCard": "Karte",
+  "payTransfer": "Überweisung",
+  "payInvoice": "Rechnung",
+  "payOther": "Anderes",
+  "coachPayment": "Bezahlung: {methods}",
+  "safePayTitle": "Sicher bezahlen",
+  "safePayBody": "Fjelia wickelt kein Geld ab: Du bezahlst deinen Coach direkt. Nutze das kostenlose Erstgespräch, zahle Monat für Monat, nie große Beträge im Voraus, und nimm am besten eine Zahlung mit Käuferschutz (PayPal Waren und Dienstleistungen, Karte).",
+  "verifiedBadge": "Von Fjelia geprüft",
+  "reviewWrite": "{name} bewerten",
+  "reviewHint": "Was war gut, was könnte besser sein (optional)",
+  "reviewSend": "Bewertung senden",
+  "reviewSent": "Danke, deine Bewertung ist da.",
+  "reviewTooEarly": "Bewerten kannst du nach acht Wochen Coaching.",
+  "reviewNote": "Ohne deinen Namen gezeigt, mit seit wann du gecoacht wurdest.",
+  "reviewsTitle": "Bewertungen"
 }

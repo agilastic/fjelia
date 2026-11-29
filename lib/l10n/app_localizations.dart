@@ -18992,6 +18992,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} has your request now. You will get a message as soon as {name} says yes; until then {name} waits under My coaches.'**
   String askSentBody(String name);
+
+  /// No description provided for @payPaypal.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal'**
+  String get payPaypal;
+
+  /// No description provided for @payCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get payCard;
+
+  /// No description provided for @payTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get payTransfer;
+
+  /// No description provided for @payInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get payInvoice;
+
+  /// No description provided for @payOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get payOther;
+
+  /// No description provided for @coachPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment: {methods}'**
+  String coachPayment(String methods);
+
+  /// No description provided for @safePayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay safely'**
+  String get safePayTitle;
+
+  /// No description provided for @safePayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia handles no money: you pay your coach directly. Use the free first conversation, pay month by month, never large sums in advance, and prefer payment with buyer protection (PayPal goods and services, card).'**
+  String get safePayBody;
+
+  /// No description provided for @verifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by Fjelia'**
+  String get verifiedBadge;
+
+  /// No description provided for @reviewWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Review {name}'**
+  String reviewWrite(String name);
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What was good, what could be better (optional)'**
+  String get reviewHint;
+
+  /// No description provided for @reviewSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send review'**
+  String get reviewSend;
+
+  /// No description provided for @reviewSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, your review is in.'**
+  String get reviewSent;
+
+  /// No description provided for @reviewTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews come after eight weeks of coaching.'**
+  String get reviewTooEarly;
+
+  /// No description provided for @reviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown without your name, with since when you were coached.'**
+  String get reviewNote;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTitle;
 }
 
 class _AppLocalizationsDelegate

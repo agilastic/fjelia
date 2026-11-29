@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fjelia_sync/fjelia_sync.dart'
     show
         CoachListing,
+        ListingReview,
         CoachMatch,
         CoachMatchQuery,
         MatchReason,
@@ -12,6 +13,7 @@ import 'package:fjelia_sync/fjelia_sync.dart'
         matchCoaches;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
@@ -60,6 +62,40 @@ String listingFocusName(AppLocalizations l, String focus) => switch (focus) {
   'cx' => l.focusCx,
   _ => focus,
 };
+
+String listingPaymentName(AppLocalizations l, String p) => switch (p) {
+  'paypal' => l.payPaypal,
+  'card' => l.payCard,
+  'transfer' => l.payTransfer,
+  'invoice' => l.payInvoice,
+  _ => l.payOther,
+};
+
+/// Fjelia's verified badge, set by the directory after a check.
+class VerifiedBadge extends StatelessWidget {
+  const VerifiedBadge({super.key, this.label = false});
+  final bool label;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    final icon = Icon(Icons.verified, size: 18, color: color);
+    if (!label) return icon;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        icon,
+        const SizedBox(width: 4),
+        Text(
+          context.l10n.verifiedBadge,
+          style: TextStyle(color: color, fontWeight: FontWeight.w600),
+        ),
+      ],
+    );
+  }
+}
+
+String _stars(double rating) => '★ ${rating.toStringAsFixed(1)}';
 
 String listingServiceName(AppLocalizations l, String s) => switch (s) {
   'plans' => l.servicePlans,
@@ -281,7 +317,22 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
           for (final m in shown)
             ListTile(
               leading: _Photo(listing: m.listing),
-              title: Text(m.listing.name),
+              title: Row(
+                children: [
+                  Flexible(child: Text(m.listing.name)),
+                  if (m.listing.fjeliaVerified) ...[
+                    const SizedBox(width: 4),
+                    const VerifiedBadge(),
+                  ],
+                  if (m.listing.rating case final r?) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      '${_stars(r)} (${m.listing.reviews})',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ],
+              ),
               subtitle: Text(
                 [
                   if (m.reasons.isNotEmpty)
@@ -405,6 +456,15 @@ class _AskSheetState extends ConsumerState<_AskSheet> {
                 ],
               ),
               const SizedBox(height: 12),
+              // Fjelia handles no money: how to pay safely, before asking.
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.shield_outlined),
+                  title: Text(l10n.safePayTitle),
+                  subtitle: Text(l10n.safePayBody),
+                ),
+              ),
+              const SizedBox(height: 12),
               Text(
                 l10n.coachingShares(name),
                 style: Theme.of(context).textTheme.titleSmall,
@@ -455,6 +515,44 @@ class _AskSheetState extends ConsumerState<_AskSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What athletes coached at least eight weeks wrote, without their names.
+class _Reviews extends ConsumerWidget {
+  const _Reviews({required this.coach});
+  final String coach;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final day = DateFormat.yMMM(Localizations.localeOf(context).toString());
+    return FutureBuilder<List<ListingReview>>(
+      future: ref.read(messagesProvider.notifier).coachReviews(coach),
+      builder: (context, reviews) {
+        final list = reviews.data ?? const [];
+        if (list.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 12),
+            Text(
+              l10n.reviewsTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            for (final r in list.take(5))
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  '${'★' * r.stars}${'☆' * (5 - r.stars)} · '
+                  '${l10n.coachingSince(day.format(r.since))}'
+                  '${r.text.isEmpty ? '' : '\n${r.text}'}',
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -645,6 +743,12 @@ class _Detail extends ConsumerWidget {
                       Text(c.name, style: text.titleLarge),
                       if (c.business.isNotEmpty)
                         Text(c.business, style: text.bodyMedium),
+                      if (c.fjeliaVerified) const VerifiedBadge(label: true),
+                      if (c.rating case final r?)
+                        Text(
+                          '${_stars(r)} (${c.reviews})',
+                          style: text.bodyMedium,
+                        ),
                     ],
                   ),
                 ),
@@ -703,6 +807,14 @@ class _Detail extends ConsumerWidget {
               if (price != null) Text(price, style: text.titleSmall),
               if (c.price.isNotEmpty) Text(c.price),
             ],
+            if (c.payments.isNotEmpty)
+              Text(
+                l10n.coachPayment(
+                  c.payments.map((p) => listingPaymentName(l10n, p)).join(', '),
+                ),
+                style: text.bodySmall,
+              ),
+            if (c.reviews > 0) _Reviews(coach: c.person),
             const SizedBox(height: 16),
             // Wraps on a narrow phone or in a long language.
             OverflowBar(

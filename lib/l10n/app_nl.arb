@@ -5849,5 +5849,21 @@
   "askSend": "Verzoek sturen",
   "askNoteHint": "Een paar woorden voor {name}: je doel, je ervaring (optioneel)",
   "askSentTitle": "Verzoek verstuurd",
-  "askSentBody": "{name} heeft je verzoek nu. Je krijgt een bericht zodra {name} ja zegt; tot dan staat {name} onder Mijn coaches."
+  "askSentBody": "{name} heeft je verzoek nu. Je krijgt een bericht zodra {name} ja zegt; tot dan staat {name} onder Mijn coaches.",
+  "payPaypal": "PayPal",
+  "payCard": "Kaart",
+  "payTransfer": "Overboeking",
+  "payInvoice": "Factuur",
+  "payOther": "Anders",
+  "coachPayment": "Betaling: {methods}",
+  "safePayTitle": "Veilig betalen",
+  "safePayBody": "Fjelia regelt geen geld: je betaalt je coach rechtstreeks. Gebruik het gratis eerste gesprek, betaal per maand, nooit grote bedragen vooruit, en kies bij voorkeur betalen met kopersbescherming (PayPal goederen en diensten, kaart).",
+  "verifiedBadge": "Gecontroleerd door Fjelia",
+  "reviewWrite": "{name} beoordelen",
+  "reviewHint": "Wat was goed, wat kan beter (optioneel)",
+  "reviewSend": "Beoordeling sturen",
+  "reviewSent": "Dank je, je beoordeling staat erin.",
+  "reviewTooEarly": "Beoordelen kan na acht weken coaching.",
+  "reviewNote": "Getoond zonder je naam, met sinds wanneer je gecoacht wordt.",
+  "reviewsTitle": "Beoordelingen"
 }

@@ -11062,4 +11062,59 @@ class AppLocalizationsIt extends AppLocalizations {
   String askSentBody(String name) {
     return '$name ha ricevuto la tua richiesta. Riceverai un messaggio appena $name accetta; nel frattempo lo trovi in I miei coach.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Carta';
+
+  @override
+  String get payTransfer => 'Bonifico';
+
+  @override
+  String get payInvoice => 'Fattura';
+
+  @override
+  String get payOther => 'Altro';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Pagamento: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Paga in sicurezza';
+
+  @override
+  String get safePayBody =>
+      'Fjelia non gestisce denaro: paghi il tuo coach direttamente. Sfrutta il primo colloquio gratuito, paga mese per mese, mai grandi somme in anticipo, e preferisci un pagamento con protezione acquirenti (PayPal beni e servizi, carta).';
+
+  @override
+  String get verifiedBadge => 'Verificato da Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Valuta $name';
+  }
+
+  @override
+  String get reviewHint =>
+      'Cosa è andato bene, cosa potrebbe migliorare (facoltativo)';
+
+  @override
+  String get reviewSend => 'Invia valutazione';
+
+  @override
+  String get reviewSent => 'Grazie, la tua valutazione è arrivata.';
+
+  @override
+  String get reviewTooEarly => 'Puoi valutare dopo otto settimane di coaching.';
+
+  @override
+  String get reviewNote =>
+      'Mostrata senza il tuo nome, con da quando sei seguito.';
+
+  @override
+  String get reviewsTitle => 'Valutazioni';
 }

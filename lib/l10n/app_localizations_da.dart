@@ -10995,4 +10995,58 @@ class AppLocalizationsDa extends AppLocalizations {
   String askSentBody(String name) {
     return '$name har din anmodning nu. Du får en besked, så snart $name siger ja; indtil da står $name under Mine trænere.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Kort';
+
+  @override
+  String get payTransfer => 'Bankoverførsel';
+
+  @override
+  String get payInvoice => 'Faktura';
+
+  @override
+  String get payOther => 'Andet';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Betaling: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Betal sikkert';
+
+  @override
+  String get safePayBody =>
+      'Fjelia håndterer ingen penge: du betaler din træner direkte. Brug den gratis første samtale, betal måned for måned, aldrig store beløb på forhånd, og vælg helst betaling med køberbeskyttelse (PayPal varer og tjenester, kort).';
+
+  @override
+  String get verifiedBadge => 'Tjekket af Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Anmeld $name';
+  }
+
+  @override
+  String get reviewHint => 'Hvad var godt, hvad kunne være bedre (valgfrit)';
+
+  @override
+  String get reviewSend => 'Send anmeldelse';
+
+  @override
+  String get reviewSent => 'Tak, din anmeldelse er med.';
+
+  @override
+  String get reviewTooEarly => 'Du kan anmelde efter otte ugers coaching.';
+
+  @override
+  String get reviewNote =>
+      'Vises uden dit navn, med hvornår du blev coachet fra.';
+
+  @override
+  String get reviewsTitle => 'Anmeldelser';
 }

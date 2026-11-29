@@ -11037,4 +11037,60 @@ class AppLocalizationsFi extends AppLocalizations {
   String askSentBody(String name) {
     return '$name on saanut pyyntösi. Saat viestin heti, kun $name hyväksyy; siihen asti $name odottaa kohdassa Valmentajani.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Kortti';
+
+  @override
+  String get payTransfer => 'Tilisiirto';
+
+  @override
+  String get payInvoice => 'Lasku';
+
+  @override
+  String get payOther => 'Muu';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Maksu: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Maksa turvallisesti';
+
+  @override
+  String get safePayBody =>
+      'Fjelia ei käsittele rahaa: maksat valmentajallesi suoraan. Käytä ilmainen ensimmäinen keskustelu, maksa kuukausi kerrallaan, älä koskaan suuria summia etukäteen, ja suosi ostajansuojallista maksua (PayPal tavarat ja palvelut, kortti).';
+
+  @override
+  String get verifiedBadge => 'Fjelian tarkistama';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Arvioi $name';
+  }
+
+  @override
+  String get reviewHint =>
+      'Mikä oli hyvää, mikä voisi olla paremmin (valinnainen)';
+
+  @override
+  String get reviewSend => 'Lähetä arvio';
+
+  @override
+  String get reviewSent => 'Kiitos, arviosi on mukana.';
+
+  @override
+  String get reviewTooEarly =>
+      'Voit arvioida kahdeksan valmennusviikon jälkeen.';
+
+  @override
+  String get reviewNote =>
+      'Näytetään ilman nimeäsi, mukana mistä asti sinua valmennettiin.';
+
+  @override
+  String get reviewsTitle => 'Arviot';
 }

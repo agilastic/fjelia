@@ -1,5 +1,6 @@
 import 'package:fjelia_core/services/sync/sync_tables.dart';
-import 'package:fjelia_sync/fjelia_sync.dart' show CoachLink, LinkInvite;
+import 'package:fjelia_sync/fjelia_sync.dart'
+    show CoachLink, LinkInvite, RelayError, reviewAfter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,6 +140,26 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     await _load();
   }
 
+  Future<void> _review(CoachLink link, String name) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final review = await showDialog<(int, String)>(
+      context: context,
+      builder: (_) => _ReviewDialog(name: name),
+    );
+    if (review == null) return;
+    final problem = await _messages.reviewCoach(link, review.$1, review.$2);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(switch (problem) {
+          null => l10n.reviewSent,
+          RelayError(status: 403) => l10n.reviewTooEarly,
+          _ => l10n.findCoachUnreachable,
+        }),
+      ),
+    );
+  }
+
   Future<void> _toggle(CoachLink link, SyncCategory c, bool on) async {
     final next = {...link.scopes};
     on ? next.add(c) : next.remove(c);
@@ -250,6 +271,18 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                           await _load();
                         },
                       ),
+                      // A review, once coached eight weeks: signed, with the
+                      // agreement, so the directory can check it.
+                      if (DateTime.now()
+                              .difference(DateTime.parse(link.since))
+                              .compareTo(reviewAfter) >=
+                          0)
+                        ListTile(
+                          leading: const Icon(Icons.star_outline),
+                          title: Text(l10n.reviewWrite(row.coach.shownName)),
+                          subtitle: Text(l10n.reviewNote),
+                          onTap: () => _review(link, row.coach.shownName),
+                        ),
                       ListTile(
                         leading: const Icon(Icons.link_off),
                         title: Text(l10n.coachingEnd),
@@ -268,6 +301,68 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Stars and a few words for the coach.
+class _ReviewDialog extends StatefulWidget {
+  const _ReviewDialog({required this.name});
+  final String name;
+
+  @override
+  State<_ReviewDialog> createState() => _ReviewDialogState();
+}
+
+class _ReviewDialogState extends State<_ReviewDialog> {
+  var _stars = 5;
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.reviewWrite(widget.name)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 1; i <= 5; i++)
+                IconButton(
+                  icon: Icon(i <= _stars ? Icons.star : Icons.star_outline),
+                  color: Colors.amber,
+                  onPressed: () => setState(() => _stars = i),
+                ),
+            ],
+          ),
+          TextField(
+            controller: _text,
+            maxLength: 500,
+            minLines: 2,
+            maxLines: 5,
+            decoration: InputDecoration(hintText: l10n.reviewHint),
+          ),
+          Text(l10n.reviewNote, style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.coachingCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, (_stars, _text.text)),
+          child: Text(l10n.reviewSend),
+        ),
+      ],
     );
   }
 }

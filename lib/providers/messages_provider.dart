@@ -277,6 +277,39 @@ class MessagesNotifier extends Notifier<MessagesState>
         );
   }
 
+  /// What athletes wrote about [coach], newest first; none when the
+  /// directory cannot be reached.
+  Future<List<ListingReview>> coachReviews(String coach) async {
+    try {
+      return [for (final r in await _relay.reviews(coach)) ?ListingReview.read(r)];
+    } on Object {
+      return const [];
+    }
+  }
+
+  /// This athlete's review of the coach of [link]: [stars] and a few
+  /// words, signed, with the agreement both signed. Null when it is in;
+  /// [RelayError] 403 when it is too early (eight weeks).
+  Future<Object?> reviewCoach(CoachLink link, int stars, String text) async {
+    final me = await _open();
+    try {
+      await _relay.signIn(me);
+      await _relay.postReview(
+        signReview(
+          me.person,
+          agreement: link.agreement,
+          coach: link.coach,
+          stars: stars,
+          text: text,
+        ),
+      );
+      return null;
+    } on Object catch (e) {
+      log('[Messages] review: $e');
+      return e;
+    }
+  }
+
   /// Reports [person]'s listing for someone at Fjelia to look at.
   Future<void> reportCoach(String person, String reason) =>
       _relay.reportListing(person, reason);

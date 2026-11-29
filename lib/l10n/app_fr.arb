@@ -4686,5 +4686,21 @@
   "askSend": "Envoyer la demande",
   "askNoteHint": "Quelques mots pour {name} : ton objectif, ton expérience (facultatif)",
   "askSentTitle": "Demande envoyée",
-  "askSentBody": "{name} a reçu ta demande. Tu recevras un message dès que {name} accepte ; en attendant, {name} figure sous Mes coachs."
+  "askSentBody": "{name} a reçu ta demande. Tu recevras un message dès que {name} accepte ; en attendant, {name} figure sous Mes coachs.",
+  "payPaypal": "PayPal",
+  "payCard": "Carte",
+  "payTransfer": "Virement",
+  "payInvoice": "Facture",
+  "payOther": "Autre",
+  "coachPayment": "Paiement : {methods}",
+  "safePayTitle": "Payer en sécurité",
+  "safePayBody": "Fjelia ne gère pas d’argent : tu paies ton coach directement. Profite du premier échange gratuit, paie mois par mois, jamais de grosses sommes d’avance, et privilégie un paiement avec protection acheteur (PayPal biens et services, carte).",
+  "verifiedBadge": "Vérifié par Fjelia",
+  "reviewWrite": "Évaluer {name}",
+  "reviewHint": "Ce qui était bien, ce qui pourrait être mieux (facultatif)",
+  "reviewSend": "Envoyer l’avis",
+  "reviewSent": "Merci, ton avis est enregistré.",
+  "reviewTooEarly": "Les avis sont possibles après huit semaines de coaching.",
+  "reviewNote": "Affiché sans ton nom, avec depuis quand tu es coaché.",
+  "reviewsTitle": "Avis"
 }

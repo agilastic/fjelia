@@ -4686,5 +4686,21 @@
   "askSend": "Send forespørsel",
   "askNoteHint": "Noen ord til {name}: målet ditt, erfaringen din (valgfritt)",
   "askSentTitle": "Forespørsel sendt",
-  "askSentBody": "{name} har forespørselen din nå. Du får en melding så snart {name} sier ja; til da står {name} under Mine trenere."
+  "askSentBody": "{name} har forespørselen din nå. Du får en melding så snart {name} sier ja; til da står {name} under Mine trenere.",
+  "payPaypal": "PayPal",
+  "payCard": "Kort",
+  "payTransfer": "Bankoverføring",
+  "payInvoice": "Faktura",
+  "payOther": "Annet",
+  "coachPayment": "Betaling: {methods}",
+  "safePayTitle": "Betal trygt",
+  "safePayBody": "Fjelia håndterer ingen penger: du betaler treneren din direkte. Bruk den gratis første samtalen, betal måned for måned, aldri store beløp på forhånd, og velg helst betaling med kjøperbeskyttelse (PayPal varer og tjenester, kort).",
+  "verifiedBadge": "Sjekket av Fjelia",
+  "reviewWrite": "Vurder {name}",
+  "reviewHint": "Hva var bra, hva kunne vært bedre (valgfritt)",
+  "reviewSend": "Send vurdering",
+  "reviewSent": "Takk, vurderingen din er med.",
+  "reviewTooEarly": "Du kan vurdere etter åtte uker med coaching.",
+  "reviewNote": "Vises uten navnet ditt, med fra når du ble coachet.",
+  "reviewsTitle": "Vurderinger"
 }

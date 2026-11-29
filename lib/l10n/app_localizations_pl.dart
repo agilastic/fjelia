@@ -11103,4 +11103,58 @@ class AppLocalizationsPl extends AppLocalizations {
   String askSentBody(String name) {
     return '$name ma już Twoją prośbę. Dostaniesz wiadomość, gdy tylko $name się zgodzi; do tego czasu znajdziesz go w Moi trenerzy.';
   }
+
+  @override
+  String get payPaypal => 'PayPal';
+
+  @override
+  String get payCard => 'Karta';
+
+  @override
+  String get payTransfer => 'Przelew';
+
+  @override
+  String get payInvoice => 'Faktura';
+
+  @override
+  String get payOther => 'Inne';
+
+  @override
+  String coachPayment(String methods) {
+    return 'Płatność: $methods';
+  }
+
+  @override
+  String get safePayTitle => 'Płać bezpiecznie';
+
+  @override
+  String get safePayBody =>
+      'Fjelia nie obsługuje pieniędzy: płacisz trenerowi bezpośrednio. Skorzystaj z darmowej pierwszej rozmowy, płać co miesiąc, nigdy dużych kwot z góry, i wybieraj płatność z ochroną kupującego (PayPal towary i usługi, karta).';
+
+  @override
+  String get verifiedBadge => 'Zweryfikowany przez Fjelia';
+
+  @override
+  String reviewWrite(String name) {
+    return 'Oceń $name';
+  }
+
+  @override
+  String get reviewHint => 'Co było dobre, co mogłoby być lepsze (opcjonalnie)';
+
+  @override
+  String get reviewSend => 'Wyślij ocenę';
+
+  @override
+  String get reviewSent => 'Dziękujemy, Twoja ocena jest już widoczna.';
+
+  @override
+  String get reviewTooEarly => 'Ocenić można po ośmiu tygodniach treningu.';
+
+  @override
+  String get reviewNote =>
+      'Pokazywana bez Twojego imienia, z datą od kiedy byłeś trenowany.';
+
+  @override
+  String get reviewsTitle => 'Oceny';
 }
