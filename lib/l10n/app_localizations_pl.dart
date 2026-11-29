@@ -10907,4 +10907,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Mówi moim językiem';
+
+  @override
+  String get messagesTakePhoto => 'Zrób zdjęcie';
 }

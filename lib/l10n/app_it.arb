@@ -4626,5 +4626,6 @@
   "findCoachReported": "Grazie, qualcuno di Fjelia lo esaminerà.",
   "findCoachUnreachable": "L’elenco non è raggiungibile ora.",
   "findCoachPrivacy": "Fjelia scarica tutto l’elenco e lo cerca su questo telefono: nessuno sa chi cerchi. Un coach vede il tuo nome solo quando chiedi.",
-  "findCoachMyLanguage": "Parla la mia lingua"
+  "findCoachMyLanguage": "Parla la mia lingua",
+  "messagesTakePhoto": "Scatta una foto"
 }

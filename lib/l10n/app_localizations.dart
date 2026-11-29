@@ -18632,6 +18632,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speaks my language'**
   String get findCoachMyLanguage;
+
+  /// No description provided for @messagesTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get messagesTakePhoto;
 }
 
 class _AppLocalizationsDelegate

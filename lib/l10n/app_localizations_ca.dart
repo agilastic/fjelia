@@ -10884,4 +10884,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Parla la meva llengua';
+
+  @override
+  String get messagesTakePhoto => 'Fes una foto';
 }

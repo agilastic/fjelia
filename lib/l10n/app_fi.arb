@@ -4626,5 +4626,6 @@
   "findCoachReported": "Kiitos, joku Fjeliasta katsoo sen.",
   "findCoachUnreachable": "Hakemistoon ei saada nyt yhteyttä.",
   "findCoachPrivacy": "Fjelia lataa koko hakemiston ja hakee siitä tällä puhelimella: kukaan ei saa tietää, ketä etsit. Valmentaja näkee nimesi vasta kun kysyt.",
-  "findCoachMyLanguage": "Puhuu kieltäni"
+  "findCoachMyLanguage": "Puhuu kieltäni",
+  "messagesTakePhoto": "Ota kuva"
 }

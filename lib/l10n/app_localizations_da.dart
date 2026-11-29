@@ -10799,4 +10799,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Taler mit sprog';
+
+  @override
+  String get messagesTakePhoto => 'Tag et foto';
 }

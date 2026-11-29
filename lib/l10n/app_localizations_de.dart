@@ -10900,4 +10900,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Spricht meine Sprache';
+
+  @override
+  String get messagesTakePhoto => 'Foto aufnehmen';
 }

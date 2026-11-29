@@ -5789,5 +5789,6 @@
   "findCoachReported": "Dziękujemy, ktoś z Fjelia to sprawdzi.",
   "findCoachUnreachable": "Katalog jest teraz niedostępny.",
   "findCoachPrivacy": "Fjelia pobiera cały katalog i przeszukuje go na tym telefonie: nikt nie wie, kogo szukasz. Trener widzi Twoje imię dopiero, gdy zapytasz.",
-  "findCoachMyLanguage": "Mówi moim językiem"
+  "findCoachMyLanguage": "Mówi moim językiem",
+  "messagesTakePhoto": "Zrób zdjęcie"
 }

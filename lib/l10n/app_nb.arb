@@ -4626,5 +4626,6 @@
   "findCoachReported": "Takk, noen i Fjelia ser på det.",
   "findCoachUnreachable": "Oversikten kan ikke nås nå.",
   "findCoachPrivacy": "Fjelia laster hele oversikten og søker i den på denne telefonen: ingen får vite hvem du ser etter. En trener ser navnet ditt først når du spør.",
-  "findCoachMyLanguage": "Snakker språket mitt"
+  "findCoachMyLanguage": "Snakker språket mitt",
+  "messagesTakePhoto": "Ta et bilde"
 }

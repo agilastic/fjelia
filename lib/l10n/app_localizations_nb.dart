@@ -10805,4 +10805,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Snakker språket mitt';
+
+  @override
+  String get messagesTakePhoto => 'Ta et bilde';
 }

@@ -10851,4 +10851,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Hovorí mojím jazykom';
+
+  @override
+  String get messagesTakePhoto => 'Odfotiť';
 }

@@ -5940,5 +5940,6 @@
   "findCoachReported": "Thanks, someone at Fjelia will look at it.",
   "findCoachUnreachable": "The directory cannot be reached now.",
   "findCoachPrivacy": "Fjelia loads the whole directory and searches it on this phone: nobody learns whom you look for. A coach sees your name only when you ask.",
-  "findCoachMyLanguage": "Speaks my language"
+  "findCoachMyLanguage": "Speaks my language",
+  "messagesTakePhoto": "Take a photo"
 }

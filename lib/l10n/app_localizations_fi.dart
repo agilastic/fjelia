@@ -10841,4 +10841,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get findCoachMyLanguage => 'Puhuu kieltäni';
+
+  @override
+  String get messagesTakePhoto => 'Ota kuva';
 }

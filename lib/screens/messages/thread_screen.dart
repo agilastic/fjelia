@@ -71,8 +71,31 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
 
   /// A photo from the library, made small, with what is typed.
   Future<void> _sendPhoto() async {
+    final l10n = context.l10n;
+    // From the library, or taken now.
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.messagesChoosePhoto),
+              onTap: () => Navigator.pop(sheet, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.messagesTakePhoto),
+              onTap: () => Navigator.pop(sheet, ImageSource.camera),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null) return;
     final picked = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
+      source: source,
       maxWidth: 1280,
       maxHeight: 1280,
       imageQuality: 75,
