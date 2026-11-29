@@ -31,10 +31,25 @@
   .coach .price { font-weight: 600; }
   .coach h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
   .coach .quals-text { white-space: pre-line; margin: 0; }
-  .filters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
-  .filters input, .filters select { padding: .5rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.4); font: inherit; max-width: 100%; }
-  details.match { margin-top: 1.2rem; border: 1px solid rgba(127,127,127,.3); border-radius: 14px; padding: .8rem 1rem; text-align: left; }
-  details.match summary { cursor: pointer; font-weight: 700; }
+  .filters { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem 1rem; }
+  .filters input, .filters select { padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.45); font: inherit; width: 100%; box-sizing: border-box; }
+  @media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
+  .empty { opacity: .8; margin-top: 1.5rem; }
+  .tabs { display: inline-flex; margin-top: 1.4rem; border: 1px solid rgba(127,127,127,.35); border-radius: 999px; padding: 3px; }
+  .tabs button { font: inherit; font-weight: 600; border: 0; background: none; color: inherit; padding: .45rem 1.1rem; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #3ee0ff; color: #001; }
+  .panel { margin-top: 1rem; border: 1px solid rgba(127,127,127,.3); border-radius: 16px; padding: 1.1rem 1.2rem; text-align: left; }
+  .panel .help { opacity: .75; font-size: .9em; margin: 0 0 .9rem; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
+  .form label { display: flex; flex-direction: column; gap: .3rem; font-size: .85em; font-weight: 600; opacity: .95; }
+  .form label[hidden] { display: none; }
+  .form select, .form input { font: inherit; font-weight: 400; padding: .6rem .7rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.45); width: 100%; box-sizing: border-box; }
+  .money { position: relative; }
+  .money input { padding-right: 2.2rem; }
+  .money span { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: #556; font-weight: 600; }
+  .actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+  .actions .btn { flex: 1; text-align: center; }
+  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
   .order { opacity: .7; font-size: .85em; margin-top: 1.2rem; }
 </style>
 </head>
@@ -44,24 +59,30 @@
 <img alt="" height="72" src="../img/logo-96.png" style="border-radius:18px" width="72"/>
 <h1 id="title">Coaches</h1>
 <p id="lead"></p>
-<details class="match" id="match">
-  <summary id="matchTitle"></summary>
-  <p id="matchHelp" style="opacity:.75;font-size:.9em"></p>
-  <div class="filters" style="justify-content:flex-start">
-    <select id="mSport"></select>
-    <select id="mFocus" hidden></select>
-    <select id="mLevel"></select>
-    <input id="mPlace" type="text"/>
-    <select id="mGender"></select>
-    <input id="mBudget" inputmode="numeric" type="text"/>
-    <button class="btn primary" id="mGo" type="button"></button>
-    <button class="btn" hidden id="mClear" type="button"></button>
-  </div>
-</details>
-<div class="filters" id="filters">
-  <input id="query" type="search"/>
-  <select id="sport"></select>
+<div class="tabs" role="tablist">
+  <button aria-selected="true" id="tabMatch" role="tab" type="button"></button>
+  <button aria-selected="false" id="tabBrowse" role="tab" type="button"></button>
 </div>
+<section class="panel" id="match">
+  <p class="help" id="matchHelp"></p>
+  <div class="form">
+    <label><span id="lSport"></span><select id="mSport"></select></label>
+    <label hidden id="lFocusBox"><span id="lFocus"></span><select id="mFocus"></select></label>
+    <label><span id="lLevel"></span><select id="mLevel"></select></label>
+    <label><span id="lPlace"></span><input autocomplete="address-level2" id="mPlace" type="text"/></label>
+    <label><span id="lGender"></span><select id="mGender"></select></label>
+    <label><span id="lBudget"></span><span class="money"><input id="mBudget" inputmode="numeric" type="text"/><span>€</span></span></label>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="mGo" type="button"></button>
+  </div>
+</section>
+<section class="panel" hidden id="filters">
+  <div class="filters">
+    <input id="query" type="search"/>
+    <select id="sport"></select>
+  </div>
+</section>
 <p id="status"></p>
 <div class="coaches" id="list"></div>
 <p><a class="btn" hidden id="all" href="./"></a></p>
@@ -87,8 +108,10 @@
       takes: 'Takes', offers: 'Offers', years: '{n} years coaching', places: '{n} places free', freeIntro: 'first conversation free',
       priceRange: '{from}–{to} {cur} a month', priceFrom: 'from {from} {cur} a month',
       order: 'Order: coaches taking athletes first, then shuffled anew every day. Nobody pays for a place.',
-      matchTitle: 'Coach Match', matchHelp: 'A few questions; your browser compares your answers with every coach. Nothing is sent.',
-      mSport: 'Your sport', mFocus: 'Your focus (any)', mLevel: 'Where you are (any)', mPlace: 'Where you train', mGender: 'Coach’s gender: no preference', mBudget: 'Budget a month', mGo: 'Show coaches', mClear: 'All coaches again', matchNone: 'No coach fits all of it yet. Try fewer wishes.',
+      tabMatch: 'Coach Match', tabBrowse: 'All coaches', matchHelp: 'Answer what matters to you; your browser compares it with every coach. Nothing is sent.',
+      lSport: 'Your sport', lFocus: 'Your focus', lLevel: 'Your level', lPlace: 'Where do you train?', lGender: 'Coach’s gender', lBudget: 'Budget per month',
+      any2: 'Any', mPlace: 'Town or region, e.g. Hannover', mBudget: 'optional, e.g. 120', noPref: 'No preference', mGo: 'Show matching coaches', matchNone: 'No coach fits all of it yet. Try fewer wishes.',
+      empty: 'No coaches are listed yet. Coaches list themselves in Fjelia on the Mac (File › Coach Directory…).',
       female: 'Female', male: 'Male',
       why: { focus: 'focus fits', level: 'takes your level', language: 'speaks your language', near: 'near you', online: 'coaches from afar', budget: 'within your budget', gender: 'as you wished', freeIntro: 'first conversation free', places: '{n} places free' },
       private: 'Fjelia takes nothing of what you pay your coach. Your data stays on your devices and theirs, end to end encrypted.',
@@ -107,8 +130,10 @@
       takes: 'Nimmt', offers: 'Bietet', years: '{n} Jahre Coaching', places: '{n} Plätze frei', freeIntro: 'Erstgespräch kostenlos',
       priceRange: '{from}–{to} {cur} pro Monat', priceFrom: 'ab {from} {cur} pro Monat',
       order: 'Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.',
-      matchTitle: 'Coach Match', matchHelp: 'Ein paar Fragen; dein Browser vergleicht deine Antworten mit jedem Coach. Nichts wird gesendet.',
-      mSport: 'Dein Sport', mFocus: 'Dein Schwerpunkt (egal)', mLevel: 'Wo du stehst (egal)', mPlace: 'Wo du trainierst', mGender: 'Geschlecht des Coaches: egal', mBudget: 'Budget pro Monat', mGo: 'Coaches zeigen', mClear: 'Wieder alle Coaches', matchNone: 'Noch passt kein Coach zu allem. Versuch es mit weniger Wünschen.',
+      tabMatch: 'Coach Match', tabBrowse: 'Alle Coaches', matchHelp: 'Beantworte, was dir wichtig ist; dein Browser vergleicht es mit jedem Coach. Nichts wird gesendet.',
+      lSport: 'Dein Sport', lFocus: 'Dein Schwerpunkt', lLevel: 'Dein Niveau', lPlace: 'Wo trainierst du?', lGender: 'Geschlecht des Coaches', lBudget: 'Budget pro Monat',
+      any2: 'Egal', mPlace: 'Ort oder Region, z. B. Hannover', mBudget: 'optional, z. B. 120', noPref: 'Egal', mGo: 'Passende Coaches zeigen', matchNone: 'Noch passt kein Coach zu allem. Versuch es mit weniger Wünschen.',
+      empty: 'Noch sind keine Coaches eingetragen. Coaches tragen sich in Fjelia auf dem Mac ein (Ablage › Coach-Verzeichnis…).',
       female: 'Weiblich', male: 'Männlich',
       why: { focus: 'Schwerpunkt passt', level: 'nimmt dein Niveau', language: 'spricht deine Sprache', near: 'in deiner Nähe', online: 'coacht aus der Ferne', budget: 'in deinem Budget', gender: 'wie gewünscht', freeIntro: 'Erstgespräch kostenlos', places: '{n} Plätze frei' },
       private: 'Fjelia nimmt nichts von dem, was du deinem Coach zahlst. Deine Daten bleiben auf deinen und seinen Geräten, Ende-zu-Ende-verschlüsselt.',
@@ -129,21 +154,32 @@
     sel.textContent = '';
     pairs.forEach(function (o) { var e = document.createElement('option'); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); });
   }
-  ['title', 'lead', 'private', 'order', 'matchTitle', 'matchHelp', 'mGo', 'mClear'].forEach(function (k) { $(k).textContent = t[k]; });
+  ['title', 'lead', 'private', 'order', 'tabMatch', 'tabBrowse', 'matchHelp', 'mGo', 'lSport', 'lFocus', 'lLevel', 'lPlace', 'lGender', 'lBudget'].forEach(function (k) { $(k).textContent = t[k]; });
   $('query').placeholder = t.search;
   $('mPlace').placeholder = t.mPlace;
   $('mBudget').placeholder = t.mBudget;
   $('all').textContent = t.all;
   var sportPairs = Object.keys(t.sports).map(function (k) { return [k, t.sports[k]]; });
   options($('sport'), [['', t.any]].concat(sportPairs));
-  options($('mSport'), [['', t.mSport]].concat(sportPairs));
-  options($('mLevel'), [['', t.mLevel]].concat(Object.keys(t.levels).map(function (k) { return [k, t.levels[k]]; })));
-  options($('mGender'), [['', t.mGender], ['female', t.female], ['male', t.male]]);
+  options($('mSport'), [['', t.any2]].concat(sportPairs));
+  options($('mLevel'), [['', t.any2]].concat(Object.keys(t.levels).map(function (k) { return [k, t.levels[k]]; })));
+  options($('mGender'), [['', t.noPref], ['female', t.female], ['male', t.male]]);
   $('mSport').addEventListener('change', function () {
     var f = focusOf[this.value] || [];
-    $('mFocus').hidden = !f.length;
-    options($('mFocus'), [['', t.mFocus]].concat(f.map(function (k) { return [k, t.focus[k]]; })));
+    $('lFocusBox').hidden = !f.length;
+    options($('mFocus'), [['', t.any2]].concat(f.map(function (k) { return [k, t.focus[k]]; })));
   });
+  // Two ways in: Coach Match, or browsing every coach.
+  function tab(matching) {
+    $('tabMatch').setAttribute('aria-selected', String(matching));
+    $('tabBrowse').setAttribute('aria-selected', String(!matching));
+    $('match').hidden = !matching;
+    $('filters').hidden = matching;
+    if (!matching) match = null;
+    show();
+  }
+  $('tabMatch').addEventListener('click', function () { tab(true); });
+  $('tabBrowse').addEventListener('click', function () { tab(false); });
 
   // One coach: coaches/#p=<their person id>, a page to share.
   var only = (new URLSearchParams(location.hash.slice(1))).get('p');
@@ -280,6 +316,8 @@
     var shown;
     if (match) {
       shown = matchCoaches(ordered, match);
+    } else if (!$('match').hidden && !only) {
+      shown = [];
     } else {
       var q = $('query').value.trim().toLowerCase(), s = $('sport').value;
       shown = ordered.filter(function (l) {
@@ -292,24 +330,23 @@
       }).map(function (l) { return { l: l, why: null }; });
     }
     shown.forEach(function (m) { list.appendChild(card(m.l, m.why)); });
-    $('status').textContent = shown.length ? '' : (only ? t.one : match ? t.matchNone : t.none);
+    // Before any answer, Coach Match shows nothing yet; an empty directory
+    // says how coaches get in.
+    var asking = !$('match').hidden && !match && !only;
+    $('status').className = 'empty';
+    $('status').textContent = shown.length || (asking && listings.length) ? '' :
+      (only ? t.one : !listings.length ? t.empty : match ? t.matchNone : t.none);
   }
-  if (only) { $('filters').hidden = true; $('match').hidden = true; $('all').hidden = false; }
+  if (only) { $('filters').hidden = true; $('match').hidden = true; $('all').hidden = false; document.querySelector('.tabs').hidden = true; }
   $('query').addEventListener('input', show);
   $('sport').addEventListener('change', show);
   $('mGo').addEventListener('click', function () {
     var budget = parseInt($('mBudget').value, 10);
     match = { sport: $('mSport').value, focus: $('mFocus').hidden ? '' : $('mFocus').value, level: $('mLevel').value,
       place: $('mPlace').value, gender: $('mGender').value, budget: isNaN(budget) ? null : budget };
-    $('filters').hidden = true;
-    $('mClear').hidden = false;
+    if ($('lFocusBox').hidden) match.focus = '';
     show();
-  });
-  $('mClear').addEventListener('click', function () {
-    match = null;
-    $('filters').hidden = false;
-    this.hidden = true;
-    show();
+    $('list').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   window.addEventListener('hashchange', function () { location.reload(); });
   $('status').textContent = t.loading;
