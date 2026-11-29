@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.5.1+251
+version: 1.6.0+252
 
 environment:
   sdk: ^3.13.0
@@ -78,33 +78,33 @@ dependencies:
   fjelia_core:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_core
   fjelia_data:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_data
   fjelia_sync:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_sync
   # Flutter widgets and platform actions shared with the desktop app.
   fjelia_ui:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_ui
   fjelia_views:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_views
   fjelia_service_api:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: fa8959deda648f74f8450fc90e9bb7884b648530 # v0.18.1
+      ref: f237953cbf4c2a4196eac0ead510b4fbcc802cff # v0.19.0
       path: packages/fjelia_service_api
   # Stub without Aktiia / Hilo. Private builds override this with the real
   # package, see pubspec_overrides.yaml (git-ignored) and the README.
