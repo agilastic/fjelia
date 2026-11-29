@@ -1,4 +1,5 @@
 import 'package:fjelia_views/coach/plan_records.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -9,6 +10,7 @@ import 'package:health/health.dart';
 
 import '../api/garmin_client.dart';
 import '../db/database.dart' hide DailyBpSummary;
+
 import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/scores.dart';
 import 'package:fjelia_core/services/activity_decoder.dart';
@@ -16,9 +18,17 @@ import 'package:fjelia_core/services/score_calculator.dart';
 import 'package:fjelia_core/services/sleep_stage_estimate.dart';
 import 'package:fjelia_core/services/training_form.dart';
 import 'package:fjelia_views/fjelia_views.dart'
-    show TrainingLoadSummary, readTrainingLoadHistory;
+    show
+        TrainingLoadSummary,
+        buildBpSummaryFromRecords,
+        readTrainingLoadHistory;
+// The day's blood pressure summary is the core's, as on the computer.
+export 'package:fjelia_views/fjelia_views.dart' show buildBpSummaryFromRecords;
+
 import '../services/ecg_storage_service.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'auth_provider.dart';
 import 'health_connect_provider.dart';
 import 'database_provider.dart';
@@ -26,6 +36,7 @@ import 'source_priority_provider.dart';
 import 'training_load_provider.dart';
 import 'user_profile_provider.dart';
 import 'week_start_provider.dart';
+
 import 'package:fjelia_core/utils/week.dart';
 import 'package:fjelia_core/utils/days.dart';
 
@@ -315,9 +326,8 @@ final savedEcgSleepSummaryBackfillProvider = FutureProvider<void>((ref) async {
   if (priorityState.isLoading) {
     await ref.watch(sourcePriorityProvider.future);
   }
-  await EcgStorageService(
-    ref.read(databaseProvider),
-  ).reprocessSavedSleepStageSummaries();
+  await EcgStorageService(ref.read(databaseProvider))
+      .reprocessSavedSleepStageSummaries();
 });
 
 final sleepDataProvider = FutureProvider.family<SleepData?, DateTime>((
@@ -352,72 +362,6 @@ final sleepDataProvider = FutureProvider.family<SleepData?, DateTime>((
 // ---------------------------------------------------------------------------
 // Blood pressure
 // ---------------------------------------------------------------------------
-
-/// Aggregates raw readings into hourly segments and a daily summary.
-DailyBpSummary? buildBpSummaryFromRecords(
-  DateTime date,
-  List<BpMeasurement> readings,
-) {
-  readings = readings.where((r) => r.systolic > r.diastolic).toList();
-  if (readings.isEmpty) return null;
-  final byHour = <int, List<BpMeasurement>>{};
-  for (final m in readings) {
-    byHour.putIfAbsent(m.measuredAt.toLocal().hour, () => []).add(m);
-  }
-  final segments = byHour.entries.map((e) {
-    final list = e.value;
-    final sys = list.map((m) => m.systolic);
-    final heartRates = list
-        .map((m) => m.heartRate)
-        .where((hr) => hr > 0)
-        .toList();
-    final first = list.first.measuredAt.toLocal();
-    final night = e.key < 6 || e.key >= 22;
-    return BpSegment(
-      time: DateTime(first.year, first.month, first.day, e.key),
-      systolic: (sys.reduce((a, b) => a + b) / list.length).round(),
-      diastolic:
-          (list.map((m) => m.diastolic).reduce((a, b) => a + b) / list.length)
-              .round(),
-      heartRate: heartRates.isEmpty
-          ? 0
-          : (heartRates.reduce((a, b) => a + b) / heartRates.length).round(),
-      maxSystolic: sys.reduce(math.max),
-      minSystolic: sys.reduce(math.min),
-      count: list.length,
-      dayNightTag: night ? 'NIGHT' : 'DAY',
-    );
-  }).toList()..sort((a, b) => a.time.compareTo(b.time));
-
-  final n = readings.length;
-  double avg(int Function(BpMeasurement) f) =>
-      readings.map(f).reduce((a, b) => a + b) / n;
-  final availableHeartRates = readings
-      .map((m) => m.heartRate)
-      .where((hr) => hr > 0)
-      .toList();
-  final sys = readings.map((m) => m.systolic);
-  final dia = readings.map((m) => m.diastolic);
-  final normal = readings
-      .where((m) => m.systolic < 130 && m.diastolic < 85)
-      .length;
-  return DailyBpSummary(
-    date: date,
-    avgSystolic: avg((m) => m.systolic),
-    avgDiastolic: avg((m) => m.diastolic),
-    avgHeartRate: availableHeartRates.isEmpty
-        ? 0
-        : availableHeartRates.reduce((a, b) => a + b) /
-              availableHeartRates.length,
-    maxSystolic: sys.reduce(math.max),
-    minSystolic: sys.reduce(math.min),
-    maxDiastolic: dia.reduce(math.max),
-    minDiastolic: dia.reduce(math.min),
-    count: n,
-    normalBpPercent: normal / n * 100,
-    segments: segments,
-  );
-}
 
 /// Daily BP summary from stored readings; today's readings are refreshed
 /// from Aktiia in the background.
@@ -507,35 +451,6 @@ final bpWeekSummaryProvider =
 // Body battery
 // ---------------------------------------------------------------------------
 
-BodyBatteryReport? _bodyBatteryReportFromDb(DateTime date, String json) {
-  final samples = <BodyBatterySample>[];
-  try {
-    for (final e in jsonDecode(json) as List) {
-      if (e is! List || e.length < 2) continue;
-      final v = (e[1] as num).toDouble();
-      if (v < 0 || v > 100) continue;
-      samples.add(
-        BodyBatterySample(
-          DateTime.fromMillisecondsSinceEpoch(
-            (e[0] as num).toInt(),
-            isUtc: true,
-          ),
-          v.round(),
-        ),
-      );
-    }
-  } catch (_) {
-    return null;
-  }
-  if (samples.isEmpty) return null;
-  samples.sort((a, b) => a.timestamp.compareTo(b.timestamp));
-  log(
-    '[BB] _bodyBatteryReportFromDb: ${samples.length} samples, '
-    'currentValue=${samples.last.value}',
-  );
-  return BodyBatteryReport(date: date, samples: samples);
-}
-
 /// Garmin Body Battery for [date]; stored JSON first, then the API, then a
 /// single point from the computed Energie score.
 final bodyBatteryReportProvider =
@@ -546,15 +461,13 @@ final bodyBatteryReportProvider =
       log('[BB] bodyBatteryJson present: ${wellness?.bodyBatteryJson != null}');
       final stored = wellness?.bodyBatteryJson;
       if (stored != null) {
-        final report = _bodyBatteryReportFromDb(date, stored);
-        if (report != null) {
-          return BodyBatteryReport(
-            date: report.date,
-            samples: report.samples,
-            charged: wellness?.bodyBatteryCharged,
-            drained: wellness?.bodyBatteryDrained,
-          );
-        }
+        final report = BodyBatteryReport.fromStored(
+          date,
+          stored,
+          charged: wellness?.bodyBatteryCharged,
+          drained: wellness?.bodyBatteryDrained,
+        );
+        if (report != null) return report;
       }
 
       final garmin = ref.read(garminClientProvider);
