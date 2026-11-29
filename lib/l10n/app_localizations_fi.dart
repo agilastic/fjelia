@@ -10947,7 +10947,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get coachMatchFocus => 'Painopisteesi';
 
   @override
-  String get coachMatchLevel => 'Missä olet';
+  String get coachMatchLevel => 'Tasosi';
 
   @override
   String get coachMatchPlace => 'Missä harjoittelet (paikkakunta tai alue)';

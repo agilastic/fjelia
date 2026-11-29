@@ -10972,7 +10972,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get coachMatchFocus => 'Il tuo obiettivo';
 
   @override
-  String get coachMatchLevel => 'A che punto sei';
+  String get coachMatchLevel => 'Il tuo livello';
 
   @override
   String get coachMatchPlace => 'Dove ti alleni (città o regione)';

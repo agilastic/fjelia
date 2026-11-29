@@ -10957,7 +10957,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get coachMatchFocus => 'Tvoje zameranie';
 
   @override
-  String get coachMatchLevel => 'Kde si';
+  String get coachMatchLevel => 'Tvoja úroveň';
 
   @override
   String get coachMatchPlace => 'Kde trénuješ (miesto alebo región)';

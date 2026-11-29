@@ -18840,7 +18840,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachMatchLevel.
   ///
   /// In en, this message translates to:
-  /// **'Where you are'**
+  /// **'Your level'**
   String get coachMatchLevel;
 
   /// No description provided for @coachMatchPlace.

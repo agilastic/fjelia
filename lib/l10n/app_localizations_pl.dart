@@ -11013,7 +11013,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get coachMatchFocus => 'Twój cel';
 
   @override
-  String get coachMatchLevel => 'Na jakim jesteś etapie';
+  String get coachMatchLevel => 'Twój poziom';
 
   @override
   String get coachMatchPlace => 'Gdzie trenujesz (miejscowość lub region)';

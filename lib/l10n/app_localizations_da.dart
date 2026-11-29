@@ -10905,7 +10905,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get coachMatchFocus => 'Dit fokus';
 
   @override
-  String get coachMatchLevel => 'Hvor du står';
+  String get coachMatchLevel => 'Dit niveau';
 
   @override
   String get coachMatchPlace => 'Hvor du træner (by eller region)';

@@ -10983,7 +10983,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get coachMatchFocus => 'Je focus';
 
   @override
-  String get coachMatchLevel => 'Waar je staat';
+  String get coachMatchLevel => 'Je niveau';
 
   @override
   String get coachMatchPlace => 'Waar je traint (plaats of regio)';

@@ -10990,7 +10990,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get coachMatchFocus => 'El teu objectiu';
 
   @override
-  String get coachMatchLevel => 'On ets';
+  String get coachMatchLevel => 'El teu nivell';
 
   @override
   String get coachMatchPlace => 'On entrenes (poble o regió)';
