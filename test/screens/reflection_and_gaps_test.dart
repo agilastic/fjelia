@@ -182,9 +182,9 @@ void main() {
         const MetricDetailSheet(metric: HealthMetric.hrv),
         overrides: [
           selectedDateProvider.overrideWith((_) => DateTime(2026, 11, 9)),
-          metricHistoryProvider(HealthMetric.hrv).overrideWith(
-            (_) async => [ChartPoint(DateTime(2026, 11, 9), 52)],
-          ),
+          metricHistoryProvider(
+            HealthMetric.hrv,
+          ).overrideWith((_) async => [ChartPoint(DateTime(2026, 11, 9), 52)]),
         ],
       ),
     );

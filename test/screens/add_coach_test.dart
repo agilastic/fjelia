@@ -6,6 +6,7 @@ import 'package:fjelia/providers/messages_provider.dart';
 import 'package:fjelia/screens/messages/add_coach_screen.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -95,6 +96,23 @@ void main() {
     await tester.pump();
     expect(find.text('Kim'), findsNothing);
     expect(asked, isEmpty, reason: 'nothing loads before a code');
+
+    // No code yet: an invitation for one's coach, with the page for coaches.
+    final shared = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/share'),
+      (call) async {
+        shared.add(call);
+        return 'dev.fluttercommunity.plus/share/unavailable';
+      },
+    );
+    await tester.tap(find.text('Invite your coach'));
+    await settle(tester);
+    expect(shared, hasLength(1));
+    expect(
+      '${shared.single.arguments}',
+      contains('https://www.fjelia.com/coaches/'),
+    );
 
     // A code nobody has.
     await tester.enterText(find.byType(TextField), 'abcd efgh');

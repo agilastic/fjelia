@@ -98,9 +98,8 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
           home: RepaintBoundary(
@@ -134,9 +133,8 @@ void main() {
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       await Directory(_previewDir).create(recursive: true);
-      await File(
-        '$_previewDir/$name.png',
-      ).writeAsBytes(data!.buffer.asUint8List());
+      await File('$_previewDir/$name.png')
+          .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
     await tester.pumpAndSettle();

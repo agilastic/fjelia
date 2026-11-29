@@ -307,9 +307,8 @@ void main() {
     tester,
   ) async {
     // Tomorrow's hours: hours already past get no range.
-    final tomorrow = DateUtils.dateOnly(
-      DateTime.now(),
-    ).add(const Duration(days: 1));
+    final tomorrow = DateUtils.dateOnly(DateTime.now())
+        .add(const Duration(days: 1));
     final points = [
       for (final (i, p) in fixture().points.take(24).indexed)
         OpenMeteoPoint(

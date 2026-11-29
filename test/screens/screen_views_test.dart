@@ -279,9 +279,8 @@ void main() {
         final image = await boundary.toImage(pixelRatio: 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await Directory(output).create(recursive: true);
-        await File(
-          '$output/$name.png',
-        ).writeAsBytes(bytes!.buffer.asUint8List());
+        await File('$output/$name.png')
+            .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
       await tester.pumpAndSettle();
@@ -2369,9 +2368,8 @@ void main() {
       150,
       140,
     );
-    final tomorrow = DateUtils.dateOnly(
-      DateTime.now(),
-    ).add(const Duration(days: 1));
+    final tomorrow = DateUtils.dateOnly(DateTime.now())
+        .add(const Duration(days: 1));
     await (db.update(db.trainingSessions)
           ..where((t) => t.id.equals(session.id)))
         .write(TrainingSessionsCompanion(sessionDate: Value(tomorrow)));
@@ -2453,9 +2451,8 @@ void main() {
       40,
       43,
     );
-    var original = DateUtils.dateOnly(
-      DateTime.now(),
-    ).add(const Duration(days: 1));
+    var original = DateUtils.dateOnly(DateTime.now())
+        .add(const Duration(days: 1));
     while (original.weekday != DateTime.tuesday) {
       original = DateTime(original.year, original.month, original.day + 1);
     }

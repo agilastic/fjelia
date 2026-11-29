@@ -138,9 +138,8 @@ void main() {
         final image = await boundary.toImage(pixelRatio: 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await Directory(out).create(recursive: true);
-        await File(
-          '$out/missed_sheet.png',
-        ).writeAsBytes(bytes!.buffer.asUint8List());
+        await File('$out/missed_sheet.png')
+            .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
     }

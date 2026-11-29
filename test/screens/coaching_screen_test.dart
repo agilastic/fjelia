@@ -170,18 +170,26 @@ void main() {
     await settle(tester, 2);
     expect(tester.widget<SwitchListTile>(ai).value, isTrue);
 
+    // What Kim may change sits under what Kim sees, above the AI switch.
+    await tester.scrollUntilVisible(find.text('What Kim may change'), -100);
+    expect(find.text('What Kim may change'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('End coaching'), 100);
     await tester.ensureVisible(find.text('End coaching'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('End coaching'));
     await settle(tester, 2);
     expect(find.text('End coaching with Kim?'), findsOneWidget);
+    // Kim is asked to delete Ana's data, in Ana's signed end.
+    await tester.tap(find.text('Also ask Kim to delete my data'));
+    await tester.pump();
     await tester.tap(find.text('End'));
     await settle(tester);
     expect(find.textContaining('Ended'), findsOneWidget);
     expect(find.byType(SwitchListTile), findsNothing);
     final ended = await tester.runAsync(() => db.syncLink(linkId));
     expect(ended!.active, isFalse);
+    final end = (jsonDecode(ended.end!) as Map)['end'] as Map;
+    expect(end['forget'], isTrue);
     await tester.pumpWidget(const SizedBox());
   });
 

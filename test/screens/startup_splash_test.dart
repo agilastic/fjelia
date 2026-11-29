@@ -21,7 +21,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the decoded lockup stays visible for two seconds', (tester) async {
+  testWidgets('the decoded lockup stays visible for two seconds', (
+    tester,
+  ) async {
     var elapsed = false;
     await tester.pumpWidget(
       MaterialApp(
