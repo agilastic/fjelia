@@ -151,7 +151,8 @@ void main() {
 
   test('a triathlon tests running and cycling in turn', () async {
     await strapRun(3);
-    await strapRun(5, type: 'cycling');
+    // Thresholds only come from progressions: the ride is one.
+    await strapRun(5, type: 'cycling', progression: true);
     final ramps = rampsOf(await generate(sport: 'triathlon'));
     expect(ramps.length, greaterThanOrEqualTo(2));
     expect(ramps.any((r) => r.sport == 'running'), isTrue);
