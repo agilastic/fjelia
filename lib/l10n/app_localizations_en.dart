@@ -10917,4 +10917,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String criticalPowerLine(String cp, String wPrime) {
     return 'Critical power $cp W · W′ $wPrime kJ this year';
   }
+
+  @override
+  String get addCoachOwnCode =>
+      'That is your own coach code. Give it to your athletes.';
 }

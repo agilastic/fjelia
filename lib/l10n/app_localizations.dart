@@ -18800,6 +18800,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Critical power {cp} W · W′ {wPrime} kJ this year'**
   String criticalPowerLine(String cp, String wPrime);
+
+  /// No description provided for @addCoachOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your own coach code. Give it to your athletes.'**
+  String get addCoachOwnCode;
 }
 
 class _AppLocalizationsDelegate

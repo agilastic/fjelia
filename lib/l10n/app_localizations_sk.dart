@@ -10957,4 +10957,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String criticalPowerLine(String cp, String wPrime) {
     return 'Kritický výkon $cp W · W′ $wPrime kJ tento rok';
   }
+
+  @override
+  String get addCoachOwnCode =>
+      'To je tvoj vlastný kód trénera. Daj ho svojim športovcom.';
 }

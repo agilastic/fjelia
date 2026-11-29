@@ -4654,5 +4654,6 @@
   "coachingEndForget": "Pyydä myös, että {name} poistaa tietoni",
   "bestPowerRide": "Paras teho, pyöräily",
   "bestPowerYears": "{year} vs. {last}",
-  "criticalPowerLine": "Kriittinen teho {cp} W · W′ {wPrime} kJ tänä vuonna"
+  "criticalPowerLine": "Kriittinen teho {cp} W · W′ {wPrime} kJ tänä vuonna",
+  "addCoachOwnCode": "Tämä on oma valmentajakoodisi. Anna se urheilijoillesi."
 }

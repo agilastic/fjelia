@@ -95,8 +95,15 @@ class _AddCoachScreenState extends ConsumerState<AddCoachScreen> {
     String? problem;
     CoachListing? coach;
     try {
-      coach = await ref.read(messagesProvider.notifier).coachByCode(_code.text);
+      final messages = ref.read(messagesProvider.notifier);
+      coach = await messages.coachByCode(_code.text);
       if (coach == null) problem = l10n.addCoachNotFound;
+      // One's own code (the coach side of this same person): nothing to ask.
+      await messages.people(); // opens this person
+      if (coach != null && coach.person == messages.personId) {
+        coach = null;
+        problem = l10n.addCoachOwnCode;
+      }
     } on Object {
       problem = l10n.addCoachUnreachable;
     }

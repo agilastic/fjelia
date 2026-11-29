@@ -5817,5 +5817,6 @@
   "coachingEndForget": "Poproś też {name} o usunięcie moich danych",
   "bestPowerRide": "Najlepsza moc, rower",
   "bestPowerYears": "{year} wobec {last}",
-  "criticalPowerLine": "Moc krytyczna {cp} W · W′ {wPrime} kJ w tym roku"
+  "criticalPowerLine": "Moc krytyczna {cp} W · W′ {wPrime} kJ w tym roku",
+  "addCoachOwnCode": "To twój własny kod trenera. Daj go swoim zawodnikom."
 }

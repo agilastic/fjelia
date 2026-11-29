@@ -5976,5 +5976,6 @@
   "bestPowerYears": "{year} against {last}",
   "criticalPowerLine": "Critical power {cp} W · W′ {wPrime} kJ this year",
   "@bestPowerYears": {"placeholders": {"year": {"type": "String"}, "last": {"type": "String"}}},
-  "@criticalPowerLine": {"placeholders": {"cp": {"type": "String"}, "wPrime": {"type": "String"}}}
+  "@criticalPowerLine": {"placeholders": {"cp": {"type": "String"}, "wPrime": {"type": "String"}}},
+  "addCoachOwnCode": "That is your own coach code. Give it to your athletes."
 }

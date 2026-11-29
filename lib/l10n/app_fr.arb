@@ -4654,5 +4654,6 @@
   "coachingEndForget": "Demander aussi à {name} de supprimer mes données",
   "bestPowerRide": "Meilleure puissance, vélo",
   "bestPowerYears": "{year} contre {last}",
-  "criticalPowerLine": "Puissance critique {cp} W · W′ {wPrime} kJ cette année"
+  "criticalPowerLine": "Puissance critique {cp} W · W′ {wPrime} kJ cette année",
+  "addCoachOwnCode": "C'est ton propre code coach. Donne-le à tes athlètes."
 }

@@ -4654,5 +4654,6 @@
   "coachingEndForget": "Bed også {name} om at slette mine data",
   "bestPowerRide": "Bedste watt, cykel",
   "bestPowerYears": "{year} mod {last}",
-  "criticalPowerLine": "Kritisk effekt {cp} W · W′ {wPrime} kJ i år"
+  "criticalPowerLine": "Kritisk effekt {cp} W · W′ {wPrime} kJ i år",
+  "addCoachOwnCode": "Det er din egen coachkode. Giv den til dine atleter."
 }

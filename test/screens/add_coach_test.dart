@@ -182,4 +182,47 @@ void main() {
     expect(find.textContaining('No coach has this code'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('one\'s own code: said plainly, nothing to ask', (tester) async {
+    // This phone's person is the coach behind the code.
+    final store = _Memory();
+    final me = (await tester.runAsync(
+      () => PersonIdentity.create(store, deviceName: 'phone', platform: 'ios'),
+    ))!.identity;
+    FlutterSecureStorage.setMockInitialValues(store.values);
+    final own = CoachListing(
+      person: me.personId,
+      name: 'Coach Alex',
+      token: 'dG9r',
+    ).signed(me.person);
+    MessagesNotifier.relayTransport = (method, url, body, headers) async {
+      if (url.path.startsWith('/v1/directory/code/')) {
+        return (200, {'listing': own});
+      }
+      if (url.path == '/v1/relay/lists/${me.personId}') {
+        return (200, me.signedList);
+      }
+      return (503, {'detail': 'offline'});
+    };
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const AddCoachScreen(),
+        ),
+      ),
+    );
+    await tester.enterText(find.byType(TextField), coachCode(me.personId));
+    await tester.tap(find.text('Find coach'));
+    await settle(tester);
+    expect(
+      find.text('That is your own coach code. Give it to your athletes.'),
+      findsOneWidget,
+    );
+    expect(find.text('Ask to be coached'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

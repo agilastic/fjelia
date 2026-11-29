@@ -4654,5 +4654,6 @@
   "coachingEndForget": "Požiadať aj {name} o vymazanie mojich údajov",
   "bestPowerRide": "Najlepší výkon, bicykel",
   "bestPowerYears": "{year} oproti {last}",
-  "criticalPowerLine": "Kritický výkon {cp} W · W′ {wPrime} kJ tento rok"
+  "criticalPowerLine": "Kritický výkon {cp} W · W′ {wPrime} kJ tento rok",
+  "addCoachOwnCode": "To je tvoj vlastný kód trénera. Daj ho svojim športovcom."
 }

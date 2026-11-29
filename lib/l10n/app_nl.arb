@@ -5817,5 +5817,6 @@
   "coachingEndForget": "{name} ook vragen mijn gegevens te verwijderen",
   "bestPowerRide": "Beste vermogen, fiets",
   "bestPowerYears": "{year} tegen {last}",
-  "criticalPowerLine": "Kritiek vermogen {cp} W · W′ {wPrime} kJ dit jaar"
+  "criticalPowerLine": "Kritiek vermogen {cp} W · W′ {wPrime} kJ dit jaar",
+  "addCoachOwnCode": "Dat is je eigen coachcode. Geef hem aan je atleten."
 }
