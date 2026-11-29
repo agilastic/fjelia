@@ -4682,5 +4682,9 @@
   "coachPriceRange": "{from}–{to} {currency} al mese",
   "coachPriceFrom": "da {from} {currency} al mese",
   "directoryOrder": "Ordine: prima i coach che prendono atleti, poi mescolati ogni giorno. Nessuno paga per il posto.",
-  "coachingMyCoaches": "I miei coach"
+  "coachingMyCoaches": "I miei coach",
+  "askSend": "Invia richiesta",
+  "askNoteHint": "Qualche parola per {name}: il tuo obiettivo, la tua esperienza (facoltativo)",
+  "askSentTitle": "Richiesta inviata",
+  "askSentBody": "{name} ha ricevuto la tua richiesta. Riceverai un messaggio appena {name} accetta; nel frattempo lo trovi in I miei coach."
 }

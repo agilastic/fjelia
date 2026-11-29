@@ -11031,4 +11031,20 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Moji tréneri';
+
+  @override
+  String get askSend => 'Poslať žiadosť';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Pár slov pre $name: tvoj cieľ, tvoje skúsenosti (nepovinné)';
+  }
+
+  @override
+  String get askSentTitle => 'Žiadosť odoslaná';
+
+  @override
+  String askSentBody(String name) {
+    return '$name už má tvoju žiadosť. Správu dostaneš, hneď ako $name súhlasí; dovtedy je v Moji tréneri.';
+  }
 }

@@ -11087,4 +11087,20 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Moi trenerzy';
+
+  @override
+  String get askSend => 'Wyślij prośbę';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Kilka słów do $name: Twój cel, Twoje doświadczenie (opcjonalnie)';
+  }
+
+  @override
+  String get askSentTitle => 'Prośba wysłana';
+
+  @override
+  String askSentBody(String name) {
+    return '$name ma już Twoją prośbę. Dostaniesz wiadomość, gdy tylko $name się zgodzi; do tego czasu znajdziesz go w Moi trenerzy.';
+  }
 }

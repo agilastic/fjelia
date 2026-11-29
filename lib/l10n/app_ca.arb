@@ -4682,5 +4682,9 @@
   "coachPriceRange": "{from}–{to} {currency} al mes",
   "coachPriceFrom": "des de {from} {currency} al mes",
   "directoryOrder": "Ordre: primer els entrenadors que accepten atletes, després barrejats de nou cada dia. Ningú no paga pel lloc.",
-  "coachingMyCoaches": "Els meus entrenadors"
+  "coachingMyCoaches": "Els meus entrenadors",
+  "askSend": "Envia la sol·licitud",
+  "askNoteHint": "Unes paraules per a {name}: el teu objectiu, la teva experiència (opcional)",
+  "askSentTitle": "Sol·licitud enviada",
+  "askSentBody": "{name} ja té la teva sol·licitud. Rebràs un missatge tan bon punt {name} accepti; mentrestant és a Els meus entrenadors."
 }

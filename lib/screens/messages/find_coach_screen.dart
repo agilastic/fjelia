@@ -17,7 +17,10 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/person_avatar.dart';
-import 'coaching_screen.dart';
+
+import 'package:fjelia_core/services/sync/sync_tables.dart' show SyncCategory;
+
+import 'coaching_screen.dart' show coachingScopeOrder, scopeName;
 
 /// The sports a listing names, in the app's words.
 String listingSportName(AppLocalizations l, String sport) => switch (sport) {
@@ -154,13 +157,31 @@ class _FindCoachScreenState extends ConsumerState<FindCoachScreen> {
       isScrollControlled: true,
       builder: (_) => _Detail(listing: c),
     );
-    if (ask == true && mounted) {
-      await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => CoachingScreen(invite: c.invite.toUri().toString()),
-        ),
-      );
-    }
+    if (ask != true || !mounted) return;
+    // What they share and a few words, then the request goes out.
+    final sent = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _AskSheet(listing: c),
+    );
+    if (sent != true || !mounted) return;
+    final l10n = context.l10n;
+    await showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        icon: const Icon(Icons.mark_email_read_outlined),
+        title: Text(l10n.askSentTitle),
+        content: Text(l10n.askSentBody(c.name)),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: Text(l10n.messagesDone),
+          ),
+        ],
+      ),
+    );
+    // Back in the Coach tab, where the coach waits for their yes.
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -314,6 +335,128 @@ class _Photo extends ConsumerWidget {
         builder: (context, photo) =>
             PersonAvatar(name: listing.name, photo: photo.data, radius: radius),
       );
+}
+
+/// Asking a coach: what they will see, a few optional words, Send. No
+/// code: that is for invitations handed over in person.
+class _AskSheet extends ConsumerStatefulWidget {
+  const _AskSheet({required this.listing});
+  final CoachListing listing;
+
+  @override
+  ConsumerState<_AskSheet> createState() => _AskSheetState();
+}
+
+class _AskSheetState extends ConsumerState<_AskSheet> {
+  final _scopes = {SyncCategory.plan, SyncCategory.activities};
+  final _note = TextEditingController();
+  var _sending = false;
+  String? _problem;
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    setState(() {
+      _sending = true;
+      _problem = null;
+    });
+    final problem = await ref
+        .read(messagesProvider.notifier)
+        .askCoach(widget.listing, _scopes, note: _note.text);
+    if (!mounted) return;
+    if (problem == null) {
+      Navigator.pop(context, true);
+      return;
+    }
+    setState(() {
+      _sending = false;
+      _problem = context.l10n.findCoachUnreachable;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final name = widget.listing.name;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _Photo(listing: widget.listing),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.findCoachAsk,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                l10n.coachingShares(name),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (final c in coachingScopeOrder)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(scopeName(l10n, c)),
+                  value: _scopes.contains(c),
+                  onChanged: (on) =>
+                      setState(() => on ? _scopes.add(c) : _scopes.remove(c)),
+                ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _note,
+                maxLength: 500,
+                minLines: 2,
+                maxLines: 5,
+                decoration: InputDecoration(
+                  hintText: l10n.askNoteHint(name),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              if (_problem case final p?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    p,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  icon: _sending
+                      ? const SizedBox.square(
+                          dimension: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.send),
+                  label: Text(l10n.askSend),
+                  onPressed: _sending ? null : _send,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Coach Match: a few questions, answered and compared on this phone.

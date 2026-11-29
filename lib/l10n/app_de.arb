@@ -4715,5 +4715,9 @@
   "coachPriceRange": "{from}–{to} {currency} pro Monat",
   "coachPriceFrom": "ab {from} {currency} pro Monat",
   "directoryOrder": "Reihenfolge: Coaches, die Athleten nehmen, zuerst, dann jeden Tag neu gemischt. Niemand zahlt für einen Platz.",
-  "coachingMyCoaches": "Meine Coaches"
+  "coachingMyCoaches": "Meine Coaches",
+  "askSend": "Anfrage senden",
+  "askNoteHint": "Ein paar Worte an {name}: dein Ziel, deine Erfahrung (optional)",
+  "askSentTitle": "Anfrage gesendet",
+  "askSentBody": "{name} hat deine Anfrage jetzt. Du bekommst eine Nachricht, sobald {name} zusagt; bis dahin steht {name} unter Meine Coaches."
 }

@@ -95,9 +95,29 @@ void main() {
     expect(find.text('DOSB Trainer B – Triathlon'), findsOneWidget);
     expect(find.textContaining('not checked by Fjelia'), findsOneWidget);
 
-    // Coach Match: answered and compared on the phone.
-    Navigator.of(tester.element(find.text('Ask to be coached'))).pop();
+    // Asking: what Kim will see, a few words, Send; no code to read.
+    await tester.tap(find.text('Ask to be coached'));
     await tester.pumpAndSettle();
+    expect(find.text('Send request'), findsOneWidget);
+    expect(find.widgetWithText(SwitchListTile, 'Plan'), findsOneWidget);
+    expect(find.textContaining('your goal, your experience'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d{3} \d{3}')), findsNothing);
+    await tester.enterText(find.byType(TextField).last, 'First 70.3 in June');
+    await tester.ensureVisible(find.text('Send request'));
+    await tester.tap(find.text('Send request'));
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    // The relay is away in this test: it says so and keeps what was written.
+    expect(find.text('The directory cannot be reached now.'), findsOneWidget);
+    expect(find.text('First 70.3 in June'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Send request'))).pop();
+    await tester.pumpAndSettle();
+
+    // Coach Match: answered and compared on the phone.
     await tester.tap(find.text('Coach Match'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'Triathlon').last);

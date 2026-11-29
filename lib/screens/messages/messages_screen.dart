@@ -26,6 +26,7 @@ class MessagesScreen extends ConsumerStatefulWidget {
 class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   List<ThreadRow> _threads = const [];
   List<MessagePerson> _contacts = const [];
+  List<MessagePerson> _waiting = const [];
 
   @override
   void initState() {
@@ -38,10 +39,12 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     final messages = ref.read(messagesProvider.notifier);
     final threads = await messages.threads();
     final contacts = await messages.contacts();
+    final waiting = await messages.waitingCoaches();
     if (!mounted) return;
     setState(() {
       _threads = threads;
       _contacts = contacts;
+      _waiting = waiting;
     });
   }
 
@@ -114,8 +117,17 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                   title: Text(l10n.messagesWriteTo(c.shownName)),
                   onTap: () => _write(c),
                 ),
+            // Asked, not answered yet: their yes brings the conversation.
+            for (final c in _waiting)
+              ListTile(
+                leading: PersonAvatar(name: c.shownName, photo: c.photo),
+                title: Text(c.shownName),
+                subtitle: Text(l10n.coachingWaiting(c.shownName)),
+                trailing: const Icon(Icons.hourglass_top, size: 18),
+                onTap: () => _push(const CoachingScreen()),
+              ),
             // Nobody to write to yet: finding a coach comes first.
-            if (_threads.isEmpty && _contacts.isEmpty)
+            if (_threads.isEmpty && _contacts.isEmpty && _waiting.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: Card(

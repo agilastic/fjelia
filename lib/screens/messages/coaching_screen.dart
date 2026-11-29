@@ -12,7 +12,8 @@ import '../../widgets/person_avatar.dart';
 import 'profile_identity.dart' show showNewRecoveryCode;
 
 /// The categories an athlete can share, in the order the switches show.
-const _scopeOrder = [
+/// The order sharing is offered in.
+const coachingScopeOrder = [
   SyncCategory.plan,
   SyncCategory.activities,
   SyncCategory.health,
@@ -230,7 +231,7 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
-                      for (final c in _scopeOrder)
+                      for (final c in coachingScopeOrder)
                         SwitchListTile(
                           title: Text(scopeName(l10n, c)),
                           value: link.scopes.contains(c),
@@ -384,7 +385,7 @@ class _ConsentScreenState extends ConsumerState<_ConsentScreen> {
                 ),
               ),
             ),
-          for (final c in _scopeOrder)
+          for (final c in coachingScopeOrder)
             SwitchListTile(
               title: Text(scopeName(l10n, c)),
               value: _scopes.contains(c),

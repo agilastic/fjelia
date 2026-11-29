@@ -10990,4 +10990,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'My coaches';
+
+  @override
+  String get askSend => 'Send request';
+
+  @override
+  String askNoteHint(String name) {
+    return 'A few words for $name: your goal, your experience (optional)';
+  }
+
+  @override
+  String get askSentTitle => 'Request sent';
+
+  @override
+  String askSentBody(String name) {
+    return '$name has your request now. You will get a message as soon as $name says yes; until then $name waits under My coaches.';
+  }
 }

@@ -5845,5 +5845,9 @@
   "coachPriceRange": "{from}–{to} {currency} per maand",
   "coachPriceFrom": "vanaf {from} {currency} per maand",
   "directoryOrder": "Volgorde: coaches die atleten aannemen eerst, daarna elke dag opnieuw geschud. Niemand betaalt voor een plek.",
-  "coachingMyCoaches": "Mijn coaches"
+  "coachingMyCoaches": "Mijn coaches",
+  "askSend": "Verzoek sturen",
+  "askNoteHint": "Een paar woorden voor {name}: je doel, je ervaring (optioneel)",
+  "askSentTitle": "Verzoek verstuurd",
+  "askSentBody": "{name} heeft je verzoek nu. Je krijgt een bericht zodra {name} ja zegt; tot dan staat {name} onder Mijn coaches."
 }

@@ -6000,5 +6000,11 @@
   "@coachYears": {"placeholders": {"n": {"type": "int"}}},
   "@coachPriceRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "currency": {"type": "String"}}},
   "@coachPriceFrom": {"placeholders": {"from": {"type": "int"}, "currency": {"type": "String"}}},
-  "coachingMyCoaches": "My coaches"
+  "coachingMyCoaches": "My coaches",
+  "askSend": "Send request",
+  "askNoteHint": "A few words for {name}: your goal, your experience (optional)",
+  "askSentTitle": "Request sent",
+  "askSentBody": "{name} has your request now. You will get a message as soon as {name} says yes; until then {name} waits under My coaches.",
+  "@askNoteHint": {"placeholders": {"name": {"type": "String"}}},
+  "@askSentBody": {"placeholders": {"name": {"type": "String"}}}
 }

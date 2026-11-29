@@ -11064,4 +11064,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Els meus entrenadors';
+
+  @override
+  String get askSend => 'Envia la sol·licitud';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Unes paraules per a $name: el teu objectiu, la teva experiència (opcional)';
+  }
+
+  @override
+  String get askSentTitle => 'Sol·licitud enviada';
+
+  @override
+  String askSentBody(String name) {
+    return '$name ja té la teva sol·licitud. Rebràs un missatge tan bon punt $name accepti; mentrestant és a Els meus entrenadors.';
+  }
 }

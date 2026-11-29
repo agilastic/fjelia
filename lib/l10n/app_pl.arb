@@ -5845,5 +5845,9 @@
   "coachPriceRange": "{from}–{to} {currency} miesięcznie",
   "coachPriceFrom": "od {from} {currency} miesięcznie",
   "directoryOrder": "Kolejność: najpierw trenerzy przyjmujący sportowców, potem codziennie na nowo losowo. Nikt nie płaci za miejsce.",
-  "coachingMyCoaches": "Moi trenerzy"
+  "coachingMyCoaches": "Moi trenerzy",
+  "askSend": "Wyślij prośbę",
+  "askNoteHint": "Kilka słów do {name}: Twój cel, Twoje doświadczenie (opcjonalnie)",
+  "askSentTitle": "Prośba wysłana",
+  "askSentBody": "{name} ma już Twoją prośbę. Dostaniesz wiadomość, gdy tylko {name} się zgodzi; do tego czasu znajdziesz go w Moi trenerzy."
 }

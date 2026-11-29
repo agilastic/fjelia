@@ -18968,6 +18968,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My coaches'**
   String get coachingMyCoaches;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get askSend;
+
+  /// No description provided for @askNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few words for {name}: your goal, your experience (optional)'**
+  String askNoteHint(String name);
+
+  /// No description provided for @askSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get askSentTitle;
+
+  /// No description provided for @askSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has your request now. You will get a message as soon as {name} says yes; until then {name} waits under My coaches.'**
+  String askSentBody(String name);
 }
 
 class _AppLocalizationsDelegate

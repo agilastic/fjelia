@@ -4682,5 +4682,9 @@
   "coachPriceRange": "{from}–{to} {currency} mesačne",
   "coachPriceFrom": "od {from} {currency} mesačne",
   "directoryOrder": "Poradie: najprv tréneri, ktorí berú športovcov, potom každý deň nanovo zamiešaní. Nikto neplatí za miesto.",
-  "coachingMyCoaches": "Moji tréneri"
+  "coachingMyCoaches": "Moji tréneri",
+  "askSend": "Poslať žiadosť",
+  "askNoteHint": "Pár slov pre {name}: tvoj cieľ, tvoje skúsenosti (nepovinné)",
+  "askSentTitle": "Žiadosť odoslaná",
+  "askSentBody": "{name} už má tvoju žiadosť. Správu dostaneš, hneď ako {name} súhlasí; dovtedy je v Moji tréneri."
 }

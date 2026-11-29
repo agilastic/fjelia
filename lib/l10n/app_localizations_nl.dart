@@ -11057,4 +11057,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Mijn coaches';
+
+  @override
+  String get askSend => 'Verzoek sturen';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Een paar woorden voor $name: je doel, je ervaring (optioneel)';
+  }
+
+  @override
+  String get askSentTitle => 'Verzoek verstuurd';
+
+  @override
+  String askSentBody(String name) {
+    return '$name heeft je verzoek nu. Je krijgt een bericht zodra $name ja zegt; tot dan staat $name onder Mijn coaches.';
+  }
 }

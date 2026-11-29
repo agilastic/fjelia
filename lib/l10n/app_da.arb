@@ -4682,5 +4682,9 @@
   "coachPriceRange": "{from}–{to} {currency} pr. måned",
   "coachPriceFrom": "fra {from} {currency} pr. måned",
   "directoryOrder": "Rækkefølge: trænere der tager atleter først, derefter blandet på ny hver dag. Ingen betaler for en plads.",
-  "coachingMyCoaches": "Mine trænere"
+  "coachingMyCoaches": "Mine trænere",
+  "askSend": "Send anmodning",
+  "askNoteHint": "Et par ord til {name}: dit mål, din erfaring (valgfrit)",
+  "askSentTitle": "Anmodning sendt",
+  "askSentBody": "{name} har din anmodning nu. Du får en besked, så snart {name} siger ja; indtil da står {name} under Mine trænere."
 }

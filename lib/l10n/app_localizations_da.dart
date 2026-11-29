@@ -10979,4 +10979,20 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Mine trænere';
+
+  @override
+  String get askSend => 'Send anmodning';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Et par ord til $name: dit mål, din erfaring (valgfrit)';
+  }
+
+  @override
+  String get askSentTitle => 'Anmodning sendt';
+
+  @override
+  String askSentBody(String name) {
+    return '$name har din anmodning nu. Du får en besked, så snart $name siger ja; indtil da står $name under Mine trænere.';
+  }
 }

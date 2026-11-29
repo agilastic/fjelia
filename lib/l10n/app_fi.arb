@@ -4682,5 +4682,9 @@
   "coachPriceRange": "{from}–{to} {currency} kuukaudessa",
   "coachPriceFrom": "alkaen {from} {currency} kuukaudessa",
   "directoryOrder": "Järjestys: urheilijoita ottavat valmentajat ensin, sitten sekoitettuna joka päivä uudelleen. Kukaan ei maksa paikastaan.",
-  "coachingMyCoaches": "Valmentajani"
+  "coachingMyCoaches": "Valmentajani",
+  "askSend": "Lähetä pyyntö",
+  "askNoteHint": "Muutama sana valmentajalle {name}: tavoitteesi, kokemuksesi (valinnainen)",
+  "askSentTitle": "Pyyntö lähetetty",
+  "askSentBody": "{name} on saanut pyyntösi. Saat viestin heti, kun {name} hyväksyy; siihen asti {name} odottaa kohdassa Valmentajani."
 }

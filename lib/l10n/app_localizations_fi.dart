@@ -11021,4 +11021,20 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get coachingMyCoaches => 'Valmentajani';
+
+  @override
+  String get askSend => 'Lähetä pyyntö';
+
+  @override
+  String askNoteHint(String name) {
+    return 'Muutama sana valmentajalle $name: tavoitteesi, kokemuksesi (valinnainen)';
+  }
+
+  @override
+  String get askSentTitle => 'Pyyntö lähetetty';
+
+  @override
+  String askSentBody(String name) {
+    return '$name on saanut pyyntösi. Saat viestin heti, kun $name hyväksyy; siihen asti $name odottaa kohdassa Valmentajani.';
+  }
 }

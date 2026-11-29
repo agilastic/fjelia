@@ -5845,5 +5845,9 @@
   "coachPriceRange": "{from}–{to} {currency} por mês",
   "coachPriceFrom": "a partir de {from} {currency} por mês",
   "directoryOrder": "Ordem: primeiro os treinadores que aceitam atletas, depois misturados de novo todos os dias. Ninguém paga pelo lugar.",
-  "coachingMyCoaches": "Os meus treinadores"
+  "coachingMyCoaches": "Os meus treinadores",
+  "askSend": "Enviar pedido",
+  "askNoteHint": "Algumas palavras para {name}: o teu objetivo, a tua experiência (opcional)",
+  "askSentTitle": "Pedido enviado",
+  "askSentBody": "{name} já tem o teu pedido. Recebes uma mensagem assim que {name} aceitar; até lá fica em Os meus treinadores."
 }

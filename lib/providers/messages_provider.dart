@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:developer' show log;
 import 'dart:io';
@@ -309,6 +310,7 @@ class MessagesNotifier extends Notifier<MessagesState>
       name: _name,
       scopes: scopes,
     );
+    if (code != null) await _markAsked(answer.invite.coach);
     changed();
     return code != null;
   }
@@ -421,12 +423,62 @@ class MessagesNotifier extends Notifier<MessagesState>
 
   /// Everyone this person can write to directly: their coaches and, when
   /// they coach, their athletes.
+  static const _askedKey = 'fjelia.coaching.asked';
+
+  /// Coaches this phone sent a request to.
+  Future<Set<String>> _asked() async {
+    final raw = await secureSecrets.read(_askedKey);
+    return raw == null ? <String>{} : {...(jsonDecode(raw) as List).cast()};
+  }
+
+  Future<void> _markAsked(String coach) async => secureSecrets.write(
+    _askedKey,
+    jsonEncode([...await _asked(), coach]),
+  );
+
+  /// Coaches and athletes to write to; not a coach who was asked and has
+  /// not said yes yet (what one writes would not reach them).
   Future<List<MessagePerson>> contacts() async {
-    await _open();
+    final waiting = {for (final c in await waitingCoaches()) c.person};
     return [
       for (final p in await ref.read(databaseProvider).people())
-        if (p.role == PersonRole.coach || p.role == PersonRole.athlete) p,
+        if ((p.role == PersonRole.coach || p.role == PersonRole.athlete) &&
+            !waiting.contains(p.person))
+          p,
     ];
+  }
+
+  /// Coaches this athlete asked who have not said yes yet.
+  Future<List<MessagePerson>> waitingCoaches() async {
+    final asked = await _asked();
+    return [
+      for (final r in await coachRows())
+        if (r.link == null && asked.contains(r.coach.person)) r.coach,
+    ];
+  }
+
+  /// Asks [listing]'s coach to coach this athlete, sharing [scopes], with
+  /// [note]: their standing invitation, answered without a code (that is
+  /// for invitations handed over in person). Null when it went out.
+  Future<InviteProblem?> askCoach(
+    CoachListing listing,
+    Set<SyncCategory> scopes, {
+    String note = '',
+  }) async {
+    final (answer, problem) = await readInvite(
+      listing.invite.toUri().toString(),
+    );
+    if (answer == null) return problem;
+    final code = await _book.answer(
+      answer.invite,
+      answer.coachList,
+      name: _name,
+      scopes: scopes,
+      note: note,
+    );
+    if (code != null) await _markAsked(listing.person);
+    changed();
+    return code == null ? InviteProblem.coachUnknown : null;
   }
 
   /// Everyone known here by person id, this person too: names as this
