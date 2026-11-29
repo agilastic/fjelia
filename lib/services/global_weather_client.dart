@@ -5,6 +5,8 @@ import 'package:fjelia_core/models/heat_acclimation.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'bright_sky_client.dart';
 import 'open_meteo_client.dart';
+export 'package:fjelia_views/weather/open_meteo.dart'
+    show GlobalWeatherClient;
 import 'pirate_weather_client.dart';
 import 'weather_cache.dart';
 import 'weather_api_client.dart';
@@ -12,23 +14,6 @@ import 'weather_api_client.dart';
 export 'package:fjelia_core/models/heat_acclimation.dart' show WeatherSnapshotData;
 
 /// A weather provider with Open-Meteo-shaped hourly output.
-abstract class GlobalWeatherClient {
-  String get serviceName;
-
-  Future<WeatherSnapshotData> fetchSnapshot({
-    required double latitude,
-    required double longitude,
-    required DateTime at,
-  });
-
-  Future<OpenMeteoResult> fetchHourlyWeather({
-    required double latitude,
-    required double longitude,
-    required DateTime start,
-    required DateTime end,
-    double? elevation,
-  });
-}
 
 /// Spreads requests over several free weather APIs. A provider that errors
 /// is paused for 24 h; Bright Sky (DWD) is preferred inside Germany.

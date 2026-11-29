@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fjelia_core/models/weather_place.dart';
+import 'package:fjelia_views/weather/places.dart';
 
 class WeatherGeocodingService {
   WeatherGeocodingService({http.Client? client})
@@ -14,36 +15,8 @@ class WeatherGeocodingService {
   DateTime? _lastReverse;
   final _pending = <String, Future<String?>>{};
   void dispose() => _client.close();
-  Future<List<WeatherPlace>> search(String query) async {
-    final term = query.trim();
-    if (term.length < 2) return [];
-    final response = await _client
-        .get(
-          Uri.https('geocoding-api.open-meteo.com', '/v1/search', {
-            'name': term,
-            'count': '6',
-            'language': 'en',
-            'format': 'json',
-          }),
-        )
-        .timeout(const Duration(seconds: 12));
-    if (response.statusCode != 200) {
-      throw StateError('City search unavailable. Try again.');
-    }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return [
-      for (final row in json['results'] as List? ?? [])
-        WeatherPlace(
-          name: [
-            row['name'],
-            row['admin1'],
-            row['country'],
-          ].whereType<String>().where((s) => s.isNotEmpty).toSet().join(', '),
-          latitude: (row['latitude'] as num).toDouble(),
-          longitude: (row['longitude'] as num).toDouble(),
-        ),
-    ];
-  }
+  Future<List<WeatherPlace>> search(String query) =>
+      searchWeatherPlaces(query, client: _client);
 
   Future<String?> reverse(double latitude, double longitude) {
     final key =

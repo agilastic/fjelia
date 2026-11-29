@@ -1,24 +1,11 @@
 import '../theme/fjelia_style.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-
-/// What a weather symbol shows.
-enum WeatherKind { clear, partly, cloudy, fog, drizzle, rain, snow, thunder }
-
-/// The symbol for a WMO weather code; null without a code.
-WeatherKind? weatherKindOf(int? code) => switch (code) {
-  null => null,
-  0 || 1 => WeatherKind.clear,
-  2 => WeatherKind.partly,
-  3 => WeatherKind.cloudy,
-  45 || 48 => WeatherKind.fog,
-  >= 51 && <= 57 => WeatherKind.drizzle,
-  >= 61 && <= 67 || >= 80 && <= 82 => WeatherKind.rain,
-  >= 71 && <= 77 || 85 || 86 => WeatherKind.snow,
-  >= 95 => WeatherKind.thunder,
-  _ => WeatherKind.cloudy,
-};
+// The kinds and the WMO mapping live in fjelia_core, shared with the computer.
+import 'package:fjelia_core/services/weather/kind.dart';
+export 'package:fjelia_core/services/weather/kind.dart';
 
 /// The most telling weather of several hours: rain over cloud over sun.
 WeatherKind? dominantWeather(Iterable<WeatherKind?> kinds, {int minWet = 2}) {
