@@ -4614,5 +4614,17 @@
   "coachingRecoveryNudge": "Si perds aquest telèfon, el codi porta els teus vincles d’entrenament i converses a un de nou. Ningú més no els pot restaurar per tu.",
   "coachingNothingSent": "Encara no s’ha enviat res",
   "coachingLastSent": "Últim enviament {when}",
-  "coachingSharingChanged": "Compartició canviada el {day}"
+  "coachingSharingChanged": "Compartició canviada el {day}",
+  "findCoach": "Troba un entrenador",
+  "findCoachHelp": "Entrenadors inscrits a Fjelia",
+  "findCoachSearch": "Cerca nom, lloc o esport",
+  "findCoachNone": "Encara no hi ha cap entrenador que encaixi.",
+  "findCoachAsk": "Demana entrenament",
+  "findCoachNotTaking": "Ara no accepta atletes nous",
+  "findCoachOnline": "També a distància",
+  "findCoachReport": "Denuncia",
+  "findCoachReported": "Gràcies, algú de Fjelia ho revisarà.",
+  "findCoachUnreachable": "El directori no està disponible ara.",
+  "findCoachPrivacy": "Fjelia baixa tot el directori i el cerca en aquest telèfon: ningú no sap qui busques. Un entrenador només veu el teu nom quan li ho demanes.",
+  "findCoachMyLanguage": "Parla la meva llengua"
 }

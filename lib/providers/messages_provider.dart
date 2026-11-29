@@ -256,6 +256,15 @@ class MessagesNotifier extends Notifier<MessagesState>
     ];
   }
 
+  /// Every coach listed in the directory, to search on this phone.
+  Future<List<CoachListing>> coachDirectory() async => [
+    for (final l in await _relay.listings()) ?CoachListing.read(l),
+  ];
+
+  /// Reports [person]'s listing for someone at Fjelia to look at.
+  Future<void> reportCoach(String person, String reason) =>
+      _relay.reportListing(person, reason);
+
   /// The invitation in [text], with the coach's devices from the relay.
   Future<(InviteToAnswer?, InviteProblem?)> readInvite(String text) async {
     final invite = LinkInvite.parse(text);

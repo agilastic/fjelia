@@ -5777,5 +5777,17 @@
   "coachingRecoveryNudge": "Jeśli zgubisz ten telefon, kod przeniesie Twoje połączenia z trenerami i rozmowy na nowy. Nikt inny nie odtworzy ich za Ciebie.",
   "coachingNothingSent": "Nic jeszcze nie wysłano",
   "coachingLastSent": "Ostatnio wysłano {when}",
-  "coachingSharingChanged": "Udostępnianie zmieniono {day}"
+  "coachingSharingChanged": "Udostępnianie zmieniono {day}",
+  "findCoach": "Znajdź trenera",
+  "findCoachHelp": "Trenerzy wpisani w Fjelia",
+  "findCoachSearch": "Szukaj nazwy, miejsca lub sportu",
+  "findCoachNone": "Żaden trener jeszcze nie pasuje.",
+  "findCoachAsk": "Poproś o trening",
+  "findCoachNotTaking": "Nie przyjmuje teraz nowych",
+  "findCoachOnline": "Także zdalnie",
+  "findCoachReport": "Zgłoś",
+  "findCoachReported": "Dziękujemy, ktoś z Fjelia to sprawdzi.",
+  "findCoachUnreachable": "Katalog jest teraz niedostępny.",
+  "findCoachPrivacy": "Fjelia pobiera cały katalog i przeszukuje go na tym telefonie: nikt nie wie, kogo szukasz. Trener widzi Twoje imię dopiero, gdy zapytasz.",
+  "findCoachMyLanguage": "Mówi moim językiem"
 }

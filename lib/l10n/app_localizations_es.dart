@@ -10838,4 +10838,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String coachingSharingChanged(String day) {
     return 'Compartido cambiado el $day';
   }
+
+  @override
+  String get findCoach => 'Buscar entrenador';
+
+  @override
+  String get findCoachHelp => 'Entrenadores inscritos en Fjelia';
+
+  @override
+  String get findCoachSearch => 'Buscar nombre, lugar o deporte';
+
+  @override
+  String get findCoachNone => 'Ningún entrenador encaja todavía.';
+
+  @override
+  String get findCoachAsk => 'Pedir entrenamiento';
+
+  @override
+  String get findCoachNotTaking => 'No acepta atletas nuevos ahora';
+
+  @override
+  String get findCoachOnline => 'También a distancia';
+
+  @override
+  String get findCoachReport => 'Denunciar';
+
+  @override
+  String get findCoachReported => 'Gracias, alguien de Fjelia lo revisará.';
+
+  @override
+  String get findCoachUnreachable => 'El directorio no está disponible ahora.';
+
+  @override
+  String get findCoachPrivacy =>
+      'Fjelia descarga todo el directorio y lo busca en este teléfono: nadie sabe a quién buscas. Un entrenador solo ve tu nombre cuando le preguntas.';
+
+  @override
+  String get findCoachMyLanguage => 'Habla mi idioma';
 }

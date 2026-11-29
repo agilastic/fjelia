@@ -8,6 +8,7 @@ import '../../providers/messages_provider.dart';
 import '../../widgets/app_widgets.dart' show muted;
 import '../../widgets/person_avatar.dart';
 import 'coaching_screen.dart';
+import 'find_coach_screen.dart';
 import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
@@ -111,17 +112,34 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
             // Nobody to write to yet: a coach invites, the athlete joins.
             if (_threads.isEmpty && _contacts.isEmpty)
               Center(
-                child: TextButton.icon(
-                  icon: const Icon(Icons.add_link),
-                  label: Text(l10n.coachingJoin),
-                  onPressed: () async {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const CoachingScreen(),
-                      ),
-                    );
-                    await _load();
-                  },
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton.icon(
+                      icon: const Icon(Icons.add_link),
+                      label: Text(l10n.coachingJoin),
+                      onPressed: () async {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const CoachingScreen(),
+                          ),
+                        );
+                        await _load();
+                      },
+                    ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.person_search_outlined),
+                      label: Text(l10n.findCoach),
+                      onPressed: () async {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const FindCoachScreen(),
+                          ),
+                        );
+                        await _load();
+                      },
+                    ),
+                  ],
                 ),
               ),
             const SizedBox(height: 24),

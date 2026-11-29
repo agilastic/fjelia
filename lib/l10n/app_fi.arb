@@ -4614,5 +4614,17 @@
   "coachingRecoveryNudge": "Jos kadotat tämän puhelimen, koodi siirtää valmennusyhteytesi ja keskustelusi uuteen. Kukaan muu ei voi palauttaa niitä puolestasi.",
   "coachingNothingSent": "Mitään ei ole vielä lähetetty",
   "coachingLastSent": "Viimeksi lähetetty {when}",
-  "coachingSharingChanged": "Jakoa muutettu {day}"
+  "coachingSharingChanged": "Jakoa muutettu {day}",
+  "findCoach": "Etsi valmentaja",
+  "findCoachHelp": "Fjeliaan ilmoittautuneet valmentajat",
+  "findCoachSearch": "Hae nimeä, paikkaa tai lajia",
+  "findCoachNone": "Yksikään valmentaja ei vielä sovi.",
+  "findCoachAsk": "Pyydä valmennusta",
+  "findCoachNotTaking": "Ei ota nyt uusia urheilijoita",
+  "findCoachOnline": "Myös etänä",
+  "findCoachReport": "Ilmoita",
+  "findCoachReported": "Kiitos, joku Fjeliasta katsoo sen.",
+  "findCoachUnreachable": "Hakemistoon ei saada nyt yhteyttä.",
+  "findCoachPrivacy": "Fjelia lataa koko hakemiston ja hakee siitä tällä puhelimella: kukaan ei saa tietää, ketä etsit. Valmentaja näkee nimesi vasta kun kysyt.",
+  "findCoachMyLanguage": "Puhuu kieltäni"
 }

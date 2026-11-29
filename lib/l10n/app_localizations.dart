@@ -18560,6 +18560,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sharing changed {day}'**
   String coachingSharingChanged(String day);
+
+  /// No description provided for @findCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a coach'**
+  String get findCoach;
+
+  /// No description provided for @findCoachHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaches who list themselves in Fjelia'**
+  String get findCoachHelp;
+
+  /// No description provided for @findCoachSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, place or sport'**
+  String get findCoachSearch;
+
+  /// No description provided for @findCoachNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No coach fits yet.'**
+  String get findCoachNone;
+
+  /// No description provided for @findCoachAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to be coached'**
+  String get findCoachAsk;
+
+  /// No description provided for @findCoachNotTaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taking new athletes now'**
+  String get findCoachNotTaking;
+
+  /// No description provided for @findCoachOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Also from afar'**
+  String get findCoachOnline;
+
+  /// No description provided for @findCoachReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get findCoachReport;
+
+  /// No description provided for @findCoachReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, someone at Fjelia will look at it.'**
+  String get findCoachReported;
+
+  /// No description provided for @findCoachUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The directory cannot be reached now.'**
+  String get findCoachUnreachable;
+
+  /// No description provided for @findCoachPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia loads the whole directory and searches it on this phone: nobody learns whom you look for. A coach sees your name only when you ask.'**
+  String get findCoachPrivacy;
+
+  /// No description provided for @findCoachMyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaks my language'**
+  String get findCoachMyLanguage;
 }
 
 class _AppLocalizationsDelegate

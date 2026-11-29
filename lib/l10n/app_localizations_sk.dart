@@ -10814,4 +10814,41 @@ class AppLocalizationsSk extends AppLocalizations {
   String coachingSharingChanged(String day) {
     return 'Zdieľanie zmenené $day';
   }
+
+  @override
+  String get findCoach => 'Nájdi trénera';
+
+  @override
+  String get findCoachHelp => 'Tréneri zapísaní vo Fjelii';
+
+  @override
+  String get findCoachSearch => 'Hľadaj meno, miesto alebo šport';
+
+  @override
+  String get findCoachNone => 'Zatiaľ nesedí žiadny tréner.';
+
+  @override
+  String get findCoachAsk => 'Požiadať o trénovanie';
+
+  @override
+  String get findCoachNotTaking => 'Teraz neberie nových';
+
+  @override
+  String get findCoachOnline => 'Aj na diaľku';
+
+  @override
+  String get findCoachReport => 'Nahlásiť';
+
+  @override
+  String get findCoachReported => 'Ďakujeme, niekto z Fjelie sa na to pozrie.';
+
+  @override
+  String get findCoachUnreachable => 'Zoznam je teraz nedostupný.';
+
+  @override
+  String get findCoachPrivacy =>
+      'Fjelia stiahne celý zoznam a prehľadáva ho v tomto telefóne: nikto sa nedozvie, koho hľadáš. Tréner uvidí tvoje meno, až keď sa spýtaš.';
+
+  @override
+  String get findCoachMyLanguage => 'Hovorí mojím jazykom';
 }

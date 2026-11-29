@@ -5928,5 +5928,17 @@
   "coachingLastSent": "Last sent {when}",
   "coachingSharingChanged": "Sharing changed {day}",
   "@coachingLastSent": {"placeholders": {"when": {"type": "String"}}},
-  "@coachingSharingChanged": {"placeholders": {"day": {"type": "String"}}}
+  "@coachingSharingChanged": {"placeholders": {"day": {"type": "String"}}},
+  "findCoach": "Find a coach",
+  "findCoachHelp": "Coaches who list themselves in Fjelia",
+  "findCoachSearch": "Search name, place or sport",
+  "findCoachNone": "No coach fits yet.",
+  "findCoachAsk": "Ask to be coached",
+  "findCoachNotTaking": "Not taking new athletes now",
+  "findCoachOnline": "Also from afar",
+  "findCoachReport": "Report",
+  "findCoachReported": "Thanks, someone at Fjelia will look at it.",
+  "findCoachUnreachable": "The directory cannot be reached now.",
+  "findCoachPrivacy": "Fjelia loads the whole directory and searches it on this phone: nobody learns whom you look for. A coach sees your name only when you ask.",
+  "findCoachMyLanguage": "Speaks my language"
 }

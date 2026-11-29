@@ -5777,5 +5777,17 @@
   "coachingRecoveryNudge": "Raak je deze telefoon kwijt, dan brengt de code je coachingverbindingen en gesprekken naar een nieuwe. Niemand anders kan ze voor je herstellen.",
   "coachingNothingSent": "Nog niets verzonden",
   "coachingLastSent": "Laatst verzonden {when}",
-  "coachingSharingChanged": "Delen gewijzigd op {day}"
+  "coachingSharingChanged": "Delen gewijzigd op {day}",
+  "findCoach": "Coach zoeken",
+  "findCoachHelp": "Coaches die zich in Fjelia aanmelden",
+  "findCoachSearch": "Zoek naam, plaats of sport",
+  "findCoachNone": "Nog geen coach past.",
+  "findCoachAsk": "Vragen om coaching",
+  "findCoachNotTaking": "Neemt nu geen nieuwe atleten",
+  "findCoachOnline": "Ook op afstand",
+  "findCoachReport": "Melden",
+  "findCoachReported": "Dank je, iemand bij Fjelia kijkt ernaar.",
+  "findCoachUnreachable": "De lijst is nu niet bereikbaar.",
+  "findCoachPrivacy": "Fjelia laadt de hele lijst en doorzoekt die op deze telefoon: niemand weet wie je zoekt. Een coach ziet je naam pas als je het vraagt.",
+  "findCoachMyLanguage": "Spreekt mijn taal"
 }

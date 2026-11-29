@@ -10804,4 +10804,41 @@ class AppLocalizationsFi extends AppLocalizations {
   String coachingSharingChanged(String day) {
     return 'Jakoa muutettu $day';
   }
+
+  @override
+  String get findCoach => 'Etsi valmentaja';
+
+  @override
+  String get findCoachHelp => 'Fjeliaan ilmoittautuneet valmentajat';
+
+  @override
+  String get findCoachSearch => 'Hae nimeä, paikkaa tai lajia';
+
+  @override
+  String get findCoachNone => 'Yksikään valmentaja ei vielä sovi.';
+
+  @override
+  String get findCoachAsk => 'Pyydä valmennusta';
+
+  @override
+  String get findCoachNotTaking => 'Ei ota nyt uusia urheilijoita';
+
+  @override
+  String get findCoachOnline => 'Myös etänä';
+
+  @override
+  String get findCoachReport => 'Ilmoita';
+
+  @override
+  String get findCoachReported => 'Kiitos, joku Fjeliasta katsoo sen.';
+
+  @override
+  String get findCoachUnreachable => 'Hakemistoon ei saada nyt yhteyttä.';
+
+  @override
+  String get findCoachPrivacy =>
+      'Fjelia lataa koko hakemiston ja hakee siitä tällä puhelimella: kukaan ei saa tietää, ketä etsit. Valmentaja näkee nimesi vasta kun kysyt.';
+
+  @override
+  String get findCoachMyLanguage => 'Puhuu kieltäni';
 }

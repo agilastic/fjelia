@@ -10762,4 +10762,41 @@ class AppLocalizationsDa extends AppLocalizations {
   String coachingSharingChanged(String day) {
     return 'Deling ændret $day';
   }
+
+  @override
+  String get findCoach => 'Find en træner';
+
+  @override
+  String get findCoachHelp => 'Trænere der står i Fjelia';
+
+  @override
+  String get findCoachSearch => 'Søg navn, sted eller sport';
+
+  @override
+  String get findCoachNone => 'Ingen træner passer endnu.';
+
+  @override
+  String get findCoachAsk => 'Spørg om coaching';
+
+  @override
+  String get findCoachNotTaking => 'Tager ikke nye atleter nu';
+
+  @override
+  String get findCoachOnline => 'Også på afstand';
+
+  @override
+  String get findCoachReport => 'Anmeld';
+
+  @override
+  String get findCoachReported => 'Tak, nogen hos Fjelia ser på det.';
+
+  @override
+  String get findCoachUnreachable => 'Oversigten kan ikke nås lige nu.';
+
+  @override
+  String get findCoachPrivacy =>
+      'Fjelia henter hele oversigten og søger i den på denne telefon: ingen får at vide, hvem du leder efter. En træner ser først dit navn, når du spørger.';
+
+  @override
+  String get findCoachMyLanguage => 'Taler mit sprog';
 }

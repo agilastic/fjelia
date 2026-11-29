@@ -4614,5 +4614,17 @@
   "coachingRecoveryNudge": "Se perdi questo telefono, il codice porta i tuoi legami di coaching e le conversazioni su uno nuovo. Nessun altro può ripristinarli per te.",
   "coachingNothingSent": "Ancora niente inviato",
   "coachingLastSent": "Ultimo invio {when}",
-  "coachingSharingChanged": "Condivisione cambiata il {day}"
+  "coachingSharingChanged": "Condivisione cambiata il {day}",
+  "findCoach": "Trova un coach",
+  "findCoachHelp": "Coach iscritti in Fjelia",
+  "findCoachSearch": "Cerca nome, luogo o sport",
+  "findCoachNone": "Nessun coach adatto per ora.",
+  "findCoachAsk": "Chiedi di essere seguito",
+  "findCoachNotTaking": "Non prende nuovi atleti ora",
+  "findCoachOnline": "Anche a distanza",
+  "findCoachReport": "Segnala",
+  "findCoachReported": "Grazie, qualcuno di Fjelia lo esaminerà.",
+  "findCoachUnreachable": "L’elenco non è raggiungibile ora.",
+  "findCoachPrivacy": "Fjelia scarica tutto l’elenco e lo cerca su questo telefono: nessuno sa chi cerchi. Un coach vede il tuo nome solo quando chiedi.",
+  "findCoachMyLanguage": "Parla la mia lingua"
 }

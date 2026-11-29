@@ -4614,5 +4614,17 @@
   "coachingRecoveryNudge": "Ak stratíš tento telefón, kód prenesie tvoje trénerské prepojenia a konverzácie do nového. Nikto iný ti ich neobnoví.",
   "coachingNothingSent": "Zatiaľ nič neodoslané",
   "coachingLastSent": "Naposledy odoslané {when}",
-  "coachingSharingChanged": "Zdieľanie zmenené {day}"
+  "coachingSharingChanged": "Zdieľanie zmenené {day}",
+  "findCoach": "Nájdi trénera",
+  "findCoachHelp": "Tréneri zapísaní vo Fjelii",
+  "findCoachSearch": "Hľadaj meno, miesto alebo šport",
+  "findCoachNone": "Zatiaľ nesedí žiadny tréner.",
+  "findCoachAsk": "Požiadať o trénovanie",
+  "findCoachNotTaking": "Teraz neberie nových",
+  "findCoachOnline": "Aj na diaľku",
+  "findCoachReport": "Nahlásiť",
+  "findCoachReported": "Ďakujeme, niekto z Fjelie sa na to pozrie.",
+  "findCoachUnreachable": "Zoznam je teraz nedostupný.",
+  "findCoachPrivacy": "Fjelia stiahne celý zoznam a prehľadáva ho v tomto telefóne: nikto sa nedozvie, koho hľadáš. Tréner uvidí tvoje meno, až keď sa spýtaš.",
+  "findCoachMyLanguage": "Hovorí mojím jazykom"
 }

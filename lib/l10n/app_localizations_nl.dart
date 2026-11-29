@@ -10840,4 +10840,41 @@ class AppLocalizationsNl extends AppLocalizations {
   String coachingSharingChanged(String day) {
     return 'Delen gewijzigd op $day';
   }
+
+  @override
+  String get findCoach => 'Coach zoeken';
+
+  @override
+  String get findCoachHelp => 'Coaches die zich in Fjelia aanmelden';
+
+  @override
+  String get findCoachSearch => 'Zoek naam, plaats of sport';
+
+  @override
+  String get findCoachNone => 'Nog geen coach past.';
+
+  @override
+  String get findCoachAsk => 'Vragen om coaching';
+
+  @override
+  String get findCoachNotTaking => 'Neemt nu geen nieuwe atleten';
+
+  @override
+  String get findCoachOnline => 'Ook op afstand';
+
+  @override
+  String get findCoachReport => 'Melden';
+
+  @override
+  String get findCoachReported => 'Dank je, iemand bij Fjelia kijkt ernaar.';
+
+  @override
+  String get findCoachUnreachable => 'De lijst is nu niet bereikbaar.';
+
+  @override
+  String get findCoachPrivacy =>
+      'Fjelia laadt de hele lijst en doorzoekt die op deze telefoon: niemand weet wie je zoekt. Een coach ziet je naam pas als je het vraagt.';
+
+  @override
+  String get findCoachMyLanguage => 'Spreekt mijn taal';
 }
