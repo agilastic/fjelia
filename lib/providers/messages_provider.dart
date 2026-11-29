@@ -438,12 +438,20 @@ class MessagesNotifier extends Notifier<MessagesState>
 
   /// Coaches and athletes to write to; not a coach who was asked and has
   /// not said yes yet (what one writes would not reach them).
+  /// The people this person can write to now: coaches and athletes of a
+  /// link that holds. Once coaching ended, the chat stays (to read, archive
+  /// or delete), but nobody is offered to write to.
   Future<List<MessagePerson>> contacts() async {
-    final waiting = {for (final c in await waitingCoaches()) c.person};
+    final me = await _open();
+    final linked = {
+      for (final l in await _book.links())
+        if (l.active) l.other(me.personId),
+    };
     return [
       for (final p in await ref.read(databaseProvider).people())
         if ((p.role == PersonRole.coach || p.role == PersonRole.athlete) &&
-            !waiting.contains(p.person))
+            p.person != me.personId &&
+            linked.contains(p.person))
           p,
     ];
   }
