@@ -7,7 +7,8 @@ import 'package:fjelia/services/daily_readiness_service.dart';
 import 'package:fjelia/services/plan_session_actions.dart';
 import 'package:fjelia/services/session_adaptation_service.dart';
 import 'package:fjelia/services/training_plan_service.dart';
-import 'package:fjelia/services/workout_replacement_service.dart';
+import 'package:fjelia_views/fjelia_views.dart'
+    show WorkoutObjective, WorkoutReplacementPreview;
 import 'package:fjelia/services/workout_template_library.dart';
 
 import '../support/fake_workout_garmin.dart';

@@ -9,7 +9,15 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fjelia_views/fjelia_views.dart' show ThreadAbout, maxTitleLength;
+import 'package:fjelia_views/fjelia_views.dart'
+    show
+        ThreadAbout,
+        WorkoutObjective,
+        WorkoutReplacementPreview,
+        maxTitleLength,
+        replacementSportIds,
+        restInsteadOfReplacement,
+        supportsSportChange;
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -27,7 +35,6 @@ import '../../providers/workout_providers_provider.dart';
 import '../../providers/workout_push_provider.dart';
 import '../../providers/day_data_provider.dart';
 import '../../services/plan_session_actions.dart';
-import '../../services/workout_replacement_service.dart';
 import 'package:fjelia_core/services/season/goal_set.dart' show DayLoad;
 import 'package:fjelia_core/utils/target_time.dart';
 import '../../widgets/app_widgets.dart';
@@ -706,7 +713,7 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                     label: _oneLine(context.l10n.markAsRest),
                   ),
                 ),
-                if (_supportsSportChange(s.sport)) ...[
+                if (supportsSportChange(s.sport)) ...[
                   const SizedBox(width: 8),
                   Expanded(
                     // Rest and a sport change are equal choices (see
@@ -1420,112 +1427,15 @@ const _replacementSportOptions = <String, _ReplacementSport>{
 String _sportOptionLabel(BuildContext context, String sport) =>
     _replacementSportOptions[sport]?.label(context) ?? sportLabel(sport);
 
-/// The sports offered instead of [sourceSport], following the table in
-/// docs/workout-sport-replacement.md. Preferred sports only come first; they
-/// never add a sport the table does not list as suitable.
+/// The sports offered instead of [sourceSport]: core's table (shared with
+/// the computer), with the phone's labels.
 List<_ReplacementSport> _replacementSports(
   String sourceSport,
   List<String> preferences,
-) {
-  const supported = _replacementSportOptions;
-  final source = _sportFamily(sourceSport);
-  if (!_replaceableSportFamilies.contains(source)) return const [];
-  final suitable = switch (source) {
-    'run' when sourceSport == 'trail_running' => const [
-      'running',
-      'treadmill_running',
-      'hiking',
-      'stair_climbing',
-    ],
-    'run' => const [
-      'elliptical',
-      'cycling_road',
-      'indoor_cycling',
-      'indoor_rowing',
-    ],
-    'cycle' => const [
-      'indoor_cycling',
-      'cycling_road',
-      'running',
-      'elliptical',
-      'indoor_rowing',
-    ],
-    'swim' => const ['swimming', 'swimming_open_water'],
-    'row' => const ['rowing', 'indoor_rowing', 'nordic_skiing', 'cycling_road'],
-    'ski' => const [
-      'nordic_skiing',
-      'skate_skiing',
-      'rowing',
-      'indoor_rowing',
-      'cycling_road',
-      'running',
-    ],
-    'hike' when sourceSport == 'walking' => const [
-      'hiking',
-      'running',
-      'cycling_road',
-    ],
-    // Hill hikes indoors: the stepper climbs, the treadmill on an incline.
-    'hike' => const [
-      'walking',
-      'trail_running',
-      'treadmill_running',
-      'stair_climbing',
-    ],
-    'elliptical' => const ['running', 'cycling_road', 'indoor_rowing'],
-    _ => const <String>[],
-  };
-  final preferred = <String>{
-    for (final preference in preferences)
-      ...switch (preference) {
-        'triathlon' => const ['running', 'cycling_road', 'swimming'],
-        'cycling' => const ['cycling_road'],
-        _ => [preference],
-      },
-  };
-  final ordered = [
-    ...suitable.where(preferred.contains),
-    ...suitable.where((id) => !preferred.contains(id)),
-  ];
-  return [
-    for (final id in ordered)
-      if (supported.containsKey(id) && id != sourceSport) supported[id]!,
-  ];
-}
-
-/// The ids [_replacementSports] offers, for tests.
-@visibleForTesting
-List<String> replacementSportIds(
-  String sourceSport, [
-  List<String> preferences = const [],
-]) => [
-  for (final sport in _replacementSports(sourceSport, preferences)) sport.id,
+) => [
+  for (final id in replacementSportIds(sourceSport, preferences))
+    if (_replacementSportOptions[id] case final option?) option,
 ];
-
-const _replaceableSportFamilies = {
-  'run',
-  'cycle',
-  'swim',
-  'row',
-  'hike',
-  'ski',
-  'elliptical',
-};
-
-bool _supportsSportChange(String sport) =>
-    _replaceableSportFamilies.contains(_sportFamily(sport));
-
-String _sportFamily(String sport) {
-  final value = sport.toLowerCase();
-  if (value.contains('run')) return 'run';
-  if (value.contains('cycl') || value.contains('bik')) return 'cycle';
-  if (value.contains('swim')) return 'swim';
-  if (value.contains('row')) return 'row';
-  if (value.contains('ski')) return 'ski';
-  if (value.contains('ellipt')) return 'elliptical';
-  if (value.contains('hik') || value.contains('walk')) return 'hike';
-  return value;
-}
 
 String? _defaultReplacementSport(
   List<String> preferences,

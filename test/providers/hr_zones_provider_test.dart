@@ -3,7 +3,7 @@ import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/hr_zones_provider.dart';
-import 'package:fjelia/services/athlete_thresholds_service.dart';
+import 'package:fjelia_views/fjelia_views.dart' show AthleteThresholdsService;
 import 'package:fjelia/services/hr_zone_history.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';

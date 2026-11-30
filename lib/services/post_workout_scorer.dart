@@ -13,7 +13,8 @@ import '../providers/training_load_provider.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_views/coach/plan_marks.dart';
 
-import 'athlete_thresholds_service.dart';
+import 'package:fjelia_views/fjelia_views.dart' show AthleteThresholdsService;
+
 import 'hr_zone_history.dart';
 
 import 'package:fjelia_core/services/control/execution.dart';

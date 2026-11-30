@@ -1,5 +1,6 @@
 import '../services/plan_session_actions.dart';
-import '../services/workout_replacement_service.dart';
+import 'package:fjelia_views/fjelia_views.dart'
+    show AthleteThresholdsService, WorkoutReplacementService;
 import 'day_data_provider.dart'
     show syncStatusListenerProvider, scheduledWorkoutsProvider;
 import '../services/plan_day.dart';
@@ -10,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../db/database.dart';
-import '../services/athlete_thresholds_service.dart';
 import '../services/control/plan_reconciler.dart';
 import '../services/post_workout_scorer.dart';
 import '../services/session_adaptation_service.dart';
