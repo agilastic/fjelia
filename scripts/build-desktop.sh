@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build Fjelia desktop for this machine from the sibling fjelia-desktop
 # checkout; arguments go to its scripts/build.sh (e.g. --profile).
+killall fjelia-desktop
+rm -rf /Users/alex/workspace/fjelia-desktop/build/macos/Build/Products/Release/fjelia_desktop.app
 set -euo pipefail
 desktop="$(cd "$(dirname "$0")/../.." && pwd)/fjelia-desktop"
 case "${1:-}" in

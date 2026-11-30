@@ -3,6 +3,7 @@ import 'dart:developer' show log;
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:fjelia_data/sync_debug.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -105,8 +106,10 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
     person: await ref.read(messagesProvider.notifier).side(),
   );
 
-  void _set(String id, NearbySyncStatus status) =>
-      state = {...state, id: status};
+  void _set(String id, NearbySyncStatus status) {
+    syncDebugLog('[NearbySync] state id=$id status=$status');
+    state = {...state, id: status};
+  }
 
   /// Pairs with the computer that showed [offer] and sends it everything.
   /// Returns the problem when pairing failed.
@@ -164,6 +167,9 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
       } on Object catch (e) {
         log('[NearbySync] sync with ${peer.name} failed: $e');
         final problem = _problem(e);
+        syncDebugLog(
+          '[NearbySync] sync FAILED id=${peer.deviceId} name=${peer.name} address=${peer.address} problem=$problem error=$e',
+        );
         _set(peer.deviceId, NearbySyncFailed(problem));
         if (!retry ||
             problem != NearbySyncProblem.unreachable ||

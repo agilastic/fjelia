@@ -146,6 +146,37 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     ),
   ];
 
+  Future<void> _archive() async {
+    await ref.read(messagesProvider.notifier).archiveChat(
+      widget.thread,
+      archived: _row?.archived != true,
+    );
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  Future<void> _delete() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: const Text('Delete chat?'),
+        content: const Text('Delete this chat and its messages locally.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(d, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(d, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(messagesProvider.notifier).deleteChat(widget.thread);
+    if (mounted) Navigator.of(context).pop();
+  }
+
   Future<void> _leave() async {
     await ref.read(messagesProvider.notifier).leave(widget.thread);
     await _load();
@@ -220,18 +251,27 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               )
             : null,
         actions: [
-          if (row != null &&
-              row.kind == ThreadKind.group &&
-              member &&
-              !row.mine)
-            PopupMenuButton<void>(
-              itemBuilder: (_) => [
+          PopupMenuButton<void>(
+            itemBuilder: (_) => [
+              if (row != null &&
+                  row.kind == ThreadKind.group &&
+                  member &&
+                  !row.mine)
                 PopupMenuItem(
                   onTap: _leave,
                   child: Text(l10n.messagesLeaveGroup),
                 ),
-              ],
-            ),
+              // Ended coaching/chat: local archive or delete.
+              PopupMenuItem(
+                onTap: _archive,
+                child: Text(row?.archived == true ? 'Restore chat' : 'Archive chat'),
+              ),
+              PopupMenuItem(
+                onTap: _delete,
+                child: const Text('Delete chat'),
+              ),
+            ],
+          ),
         ],
       ),
       body: Column(

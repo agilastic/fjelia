@@ -14,10 +14,13 @@ import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
 class MessagesScreen extends ConsumerStatefulWidget {
-  const MessagesScreen({super.key, this.embedded = false});
+  const MessagesScreen({super.key, this.embedded = false, this.archive = false});
 
   /// Inside the Coach tab, under its own switch: no title bar of its own.
   final bool embedded;
+
+  /// Local Archive folder: archived chats only.
+  final bool archive;
 
   @override
   ConsumerState<MessagesScreen> createState() => _MessagesScreenState();
@@ -37,9 +40,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
 
   Future<void> _load() async {
     final messages = ref.read(messagesProvider.notifier);
-    final threads = await messages.threads();
-    final contacts = await messages.contacts();
-    final waiting = await messages.waitingCoaches();
+    final threads = await messages.threads(archived: widget.archive);
+    final contacts = widget.archive ? const <MessagePerson>[] : await messages.contacts();
+    final waiting = widget.archive ? const <MessagePerson>[] : await messages.waitingCoaches();
     if (!mounted) return;
     setState(() {
       _threads = threads;
@@ -77,7 +80,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     };
     final day = DateFormat.MMMd();
     return Scaffold(
-      appBar: widget.embedded ? null : AppBar(title: Text(l10n.messagesTitle)),
+      appBar: widget.embedded
+          ? null
+          : AppBar(title: Text(widget.archive ? 'Archive' : l10n.messagesTitle)),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(data: true),
         child: ListView(
@@ -105,7 +110,15 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                trailing: t.unread > 0
+                trailing: widget.archive
+                    ? IconButton(
+                        tooltip: 'Restore',
+                        icon: const Icon(Icons.unarchive_outlined),
+                        onPressed: () => ref
+                            .read(messagesProvider.notifier)
+                            .archiveChat(t.id, archived: false),
+                      )
+                    : t.unread > 0
                     ? Badge(label: Text('${t.unread}'))
                     : Text(day.format(t.lastAt)),
                 onTap: () => _open(t.id),
@@ -139,6 +152,14 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                     onTap: () => _push(const AddCoachScreen()),
                   ),
                 ),
+              ),
+            // Local Archive folder (not a relay feature).
+            if (!widget.archive)
+              ListTile(
+                leading: const Icon(Icons.archive_outlined),
+                title: const Text('Archive'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _push(const MessagesScreen(archive: true)),
               ),
             // Everything about coaching, in the Coach tab: coaches and what
             // they see, finding one, the recovery code.

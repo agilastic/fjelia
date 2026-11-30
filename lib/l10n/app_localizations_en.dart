@@ -10432,7 +10432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String crewFinishRange(String time, String from, String to) {
-    return 'Finish $time · $from ($to)';
+    return 'Finish $time ($from–$to)';
   }
 
   @override

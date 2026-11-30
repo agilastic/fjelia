@@ -249,11 +249,15 @@ class MessagesNotifier extends Notifier<MessagesState>
     final db = ref.read(databaseProvider);
     return [
       for (final c in await db.people(role: PersonRole.coach))
-        CoachRow(
-          c,
-          links.where((l) => l.coach == c.person).firstOrNull,
-          lastSent: (await db.relayTimes(c.person)).sent,
-        ),
+        // Ending coaching marks the link inactive; the person record may
+        // remain for history, but an ended coach must not stay in Meine
+        // Coaches. Keep `null` only while an invitation is still waiting.
+        if (!links.any((l) => l.coach == c.person && !l.active))
+          CoachRow(
+            c,
+            links.where((l) => l.coach == c.person && l.active).firstOrNull,
+            lastSent: (await db.relayTimes(c.person)).sent,
+          ),
     ];
   }
 
@@ -413,9 +417,23 @@ class MessagesNotifier extends Notifier<MessagesState>
     }
   }
 
-  Future<List<views.ThreadRow>> threads() async {
+  Future<List<views.ThreadRow>> threads({bool archived = false}) async {
     await _open();
-    return views.loadThreads(ref.read(databaseProvider));
+    return views.loadThreads(ref.read(databaseProvider), archived: archived);
+  }
+
+  /// Move a chat to local Archive (hidden from main list; restorable).
+  Future<void> archiveChat(String thread, {bool archived = true}) async {
+    await _open();
+    await ref.read(databaseProvider).setChatArchived(thread, archived);
+    changed();
+  }
+
+  /// Delete local chat + events. Not coaching-end relay; not removing person.
+  Future<void> deleteChat(String thread) async {
+    await _open();
+    await ref.read(databaseProvider).deleteChat(thread);
+    changed();
   }
 
   Future<List<MessagePerson>> coaches() async {
