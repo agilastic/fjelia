@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
@@ -6,10 +8,21 @@ import 'package:fjelia/providers/messages_provider.dart';
 import 'package:fjelia/screens/messages/messages_screen.dart';
 import 'package:fjelia/screens/messages/profile_identity.dart';
 import 'package:fjelia_data/messages.dart';
+import 'package:fjelia_sync/fjelia_sync.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+class _Memory implements SecretStore {
+  final values = <String, String>{};
+  @override
+  Future<String?> read(String key) async => values[key];
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+}
 
 void main() {
   late AppDatabase db;
@@ -93,14 +106,47 @@ void main() {
     tester,
   ) async {
     await tester.runAsync(() async {
+      // Only someone with a coaching link can be written to: Kim coaches
+      // this athlete, both signed.
+      final store = _Memory();
+      final me = (await PersonIdentity.create(
+        store,
+        deviceName: 'Ana phone',
+        platform: 'ios',
+      )).identity;
+      FlutterSecureStorage.setMockInitialValues(store.values);
+      final kim = (await PersonIdentity.create(
+        _Memory(),
+        deviceName: 'Kim Mac',
+        platform: 'macos',
+      )).identity;
+      final record = CoachLink.record(
+        coach: kim.personId,
+        athlete: me.personId,
+        now: DateTime.utc(2026, 11, 2),
+      );
+      final link = CoachLink.verified(
+        jsonDecode(
+          jsonEncode({
+            'link': record,
+            'coach_sig': CoachLink.sign(kim.person, record),
+            'athlete_sig': CoachLink.sign(me.person, record),
+          }),
+        ),
+        coachKey: kim.person.spki,
+        athleteKey: me.person.spki,
+      )!;
       await db.installMessages();
       await db.savePerson(
-        const MessagePerson(
-          person: 'p-kim',
+        MessagePerson(
+          person: kim.personId,
           name: 'Kim',
           role: PersonRole.coach,
+          deviceList: jsonEncode(kim.signedList),
+          listVersion: 1,
         ),
       );
+      await db.saveSyncLink(link.toStored());
     });
     await open(tester);
     await tester.tap(find.text('Write to Kim'));

@@ -66,7 +66,7 @@ class CoachDayMessageRunner {
           if (m.kind == coachDayKind)
             ?CoachDaySignal.values.where((s) => s.name == m.period).firstOrNull,
       };
-      final rows = await db.getHrvRange(8);
+      final rows = await db.getHrvRange(8, until: at);
       bool sameDay(HrvRecord r) =>
           r.date.year == day.year &&
           r.date.month == day.month &&

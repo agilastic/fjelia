@@ -184,7 +184,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('End'));
     await settle(tester);
-    expect(find.textContaining('Ended'), findsOneWidget);
+    // An ended coach leaves My Coaches, with everything Kim could see.
+    expect(find.text('Kim'), findsNothing);
     expect(find.byType(SwitchListTile), findsNothing);
     final ended = await tester.runAsync(() => db.syncLink(linkId));
     expect(ended!.active, isFalse);

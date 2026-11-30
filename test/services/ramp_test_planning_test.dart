@@ -14,7 +14,9 @@ import '../support/fake_workout_garmin.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late AppDatabase db;
-  final now = DateTime.now();
+  // A fixed day: where the weeks fall decides which ones have a ride, so a
+  // plan made on another day may place the tests differently.
+  final now = DateTime(2026, 11, 24, 9);
   final today = DateTime(now.year, now.month, now.day);
   DateTime day(int offset) =>
       DateTime(today.year, today.month, today.day + offset);
@@ -36,7 +38,11 @@ void main() {
   tearDown(() => db.close());
 
   TrainingPlanService service() =>
-      TrainingPlanService(db, garminProviders(db, FakeWorkoutGarmin()));
+      TrainingPlanService(
+        db,
+        garminProviders(db, FakeWorkoutGarmin()),
+        clock: () => now,
+      );
 
   /// A run [daysAgo] with chest-strap data: a progression or a steady run.
   Future<void> strapRun(
