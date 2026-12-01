@@ -30,7 +30,8 @@ class ProfileTab extends ConsumerWidget {
                         when p.birthYear != null) ...[
                       '${p.birthYear}',
                       if (p.age case final age?)
-                        context.l10n.ageRound(age.round()),
+                        // Completed years: mid-December 1982 is 44, not 45.
+                        context.l10n.ageRound(age.floor()),
                     ] else
                       context.l10n.birthYearHeightWaist,
                     context.l10n.hrZones,
@@ -153,7 +154,7 @@ class ProfileEditor extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 3),
                       child: Text(
-                        context.l10n.ageRound(p.age?.round() ?? ""),
+                        context.l10n.ageRound(p.age?.floor() ?? ""),
                         style: TextStyle(fontSize: 10, color: fjInk),
                       ),
                     ),
