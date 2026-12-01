@@ -12,6 +12,7 @@ import '../services/bonjour_peer_locator.dart';
 import '../services/synced_plan_followup.dart';
 import 'database_provider.dart';
 import 'fjelia_pro_provider.dart' show fjeliaProProvider;
+import 'media_provider.dart' show mediaServiceProvider;
 import 'messages_provider.dart' show messagesProvider;
 import 'planner_providers.dart' show trainingPlanServiceProvider;
 import 'workout_providers_provider.dart';
@@ -84,6 +85,9 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
     name: await _deviceName(),
     secrets: const _SecureSecrets(),
     locator: const BonjourPeerLocator(),
+    // The photos' and videos' files a computer asks for, from this phone's
+    // media folder.
+    mediaFile: (name) => ref.read(mediaServiceProvider).file(name),
     // FjeliaPro for the computers, while this phone has it.
     proPass: () async {
       final access = ref.read(fjeliaProProvider).access;
