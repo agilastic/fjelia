@@ -9820,6 +9820,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Avaa YouTuben liikkeen nimellä. Mitään muuta ei lähde sovelluksesta.';
 
   @override
+  String get exerciseVideos => 'Videot';
+
+  @override
+  String get exerciseVideosHint =>
+      'Löydetty YouTubesta pelkällä liikkeen nimellä. Napauta katsoaksesi.';
+
+  @override
   String get workoutNote => 'Treenin muistiinpano';
 
   @override

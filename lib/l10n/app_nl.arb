@@ -5499,6 +5499,8 @@
   "pinnedNoteHint": "Verschijnt elke keer dat je deze oefening doet, in elke training.",
   "searchYoutube": "Zoeken op YouTube",
   "searchYoutubeHint": "Opent YouTube met de naam van de oefening. Verder verlaat niets de app.",
+  "exerciseVideos": "Video's",
+  "exerciseVideosHint": "Op YouTube gevonden met alleen de naam van de oefening. Tik op een video om hem te bekijken.",
   "workoutNote": "Trainingsnotitie",
   "exerciseNoteToday": "Notitie voor vandaag",
   "routineNote": "Routinenotitie",

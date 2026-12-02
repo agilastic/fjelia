@@ -9786,6 +9786,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Opens YouTube with the exercise name. Nothing else leaves the app.';
 
   @override
+  String get exerciseVideos => 'Videos';
+
+  @override
+  String get exerciseVideosHint =>
+      'Found on YouTube by the exercise name alone. Tap one to watch it.';
+
+  @override
   String get workoutNote => 'Workout note';
 
   @override

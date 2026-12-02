@@ -4336,6 +4336,8 @@
   "pinnedNoteHint": "Zobrazí sa pri každom vykonaní tohto cviku, v každom tréningu.",
   "searchYoutube": "Hľadať na YouTube",
   "searchYoutubeHint": "Otvorí YouTube s názvom cviku. Nič iné neopustí aplikáciu.",
+  "exerciseVideos": "Videá",
+  "exerciseVideosHint": "Nájdené na YouTube iba podľa názvu cviku. Ťuknutím si video pozriete.",
   "workoutNote": "Poznámka k tréningu",
   "exerciseNoteToday": "Poznámka na dnes",
   "routineNote": "Poznámka k rutine",

@@ -9778,6 +9778,13 @@ class AppLocalizationsDa extends AppLocalizations {
       'Åbner YouTube med øvelsens navn. Intet andet forlader appen.';
 
   @override
+  String get exerciseVideos => 'Videoer';
+
+  @override
+  String get exerciseVideosHint =>
+      'Fundet på YouTube alene ud fra øvelsens navn. Tryk på en for at se den.';
+
+  @override
   String get workoutNote => 'Træningsnote';
 
   @override

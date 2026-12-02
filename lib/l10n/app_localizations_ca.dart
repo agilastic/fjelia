@@ -9856,6 +9856,13 @@ class AppLocalizationsCa extends AppLocalizations {
       'Obre YouTube amb el nom de l\'exercici. Res més surt de l\'app.';
 
   @override
+  String get exerciseVideos => 'Vídeos';
+
+  @override
+  String get exerciseVideosHint =>
+      'Trobats a YouTube només amb el nom de l\'exercici. Toca\'n un per veure\'l.';
+
+  @override
   String get workoutNote => 'Nota de l\'entrenament';
 
   @override

@@ -7,9 +7,13 @@ import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/screens/strength/strength_sections.dart';
 import 'package:fjelia/screens/strength/strength_focus_screen.dart';
 import 'package:fjelia/screens/strength/strength_trend_sheet.dart';
+import 'package:fjelia/widgets/exercise_videos.dart';
 import 'package:fjelia/widgets/strength_demo.dart';
 import 'package:fjelia/services/strength/strength_repository.dart';
 import 'package:fjelia_core/services/strength/strength_templates.dart';
+
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -236,6 +240,78 @@ void main() {
       findsOneWidget,
       reason: 'unknown load is a dash',
     );
+  });
+
+  testWidgets('three YouTube videos for each exercise, in the card and its '
+      'sheet', (tester) async {
+    // YouTube's search page for each exercise, cut down to what is read.
+    final asked = <String>[];
+    exerciseVideos.read = (uri) async {
+      final name = uri.queryParameters['search_query']!;
+      asked.add(name);
+      return 'var ytInitialData = ${jsonEncode({
+        'contents': {
+          'twoColumnSearchResultsRenderer': {
+            'primaryContents': {
+              'sectionListRenderer': {
+                'contents': [
+                  {
+                    'itemSectionRenderer': {
+                      'contents': [
+                        for (var i = 1; i <= 4; i++) {
+                            'lockupViewModel': {
+                              'contentId': 'v$i',
+                              'contentType': 'LOCKUP_CONTENT_TYPE_VIDEO',
+                              'metadata': {
+                                'lockupMetadataViewModel': {
+                                  'title': {'content': '$name video $i'},
+                                },
+                              },
+                            },
+                          },
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
+      })};</script>';
+    };
+    await show(
+      tester,
+      PlannedStrengthSection(
+        owner: StrengthPlanOwner.session('s'),
+        sessionDate: DateTime(2026, 10, 27),
+        fallback: full.build(),
+      ),
+    );
+    await tester.ensureVisible(find.byTooltip('Expand Back squat'));
+    await frames(tester);
+    await tester.tap(find.byTooltip('Expand Back squat'));
+    await frames(tester);
+    const squat = 'Back squat exercise technique';
+    expect(find.text('$squat video 1'), findsOneWidget);
+    expect(find.text('$squat video 3'), findsOneWidget);
+    expect(find.text('$squat video 4'), findsNothing);
+    // The sheet shows them too, without looking them up again.
+    final looked = asked.length;
+    final about = find.bySemanticsLabel('About: Back squat');
+    await tester.ensureVisible(about);
+    await frames(tester);
+    await tester.tap(about);
+    await frames(tester);
+    // Further down the sheet, built once scrolled to.
+    await tester.scrollUntilVisible(
+      find.text('VIDEOS'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await frames(tester);
+    expect(find.text('$squat video 1'), findsNWidgets(2));
+    expect(asked, hasLength(looked));
+    expect(tester.takeException(), isNull);
   });
 
   for (final (width, scale) in [(320.0, 2.0), (393.0, 1.0), (430.0, 1.3)]) {

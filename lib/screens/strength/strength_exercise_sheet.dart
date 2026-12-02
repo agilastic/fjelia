@@ -7,11 +7,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
+
 import 'package:fjelia_core/models/strength_muscles.dart';
+
 import '../../models/strength_workout.dart';
 import '../../providers/strength_provider.dart';
 import '../../theme/activity_colors.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/exercise_videos.dart';
 import '../../widgets/strength_demo.dart';
 import 'strength_forms.dart';
 import 'strength_trend_sheet.dart';
@@ -296,6 +299,21 @@ class StrengthExerciseSheet extends ConsumerWidget {
             ),
           ),
         ],
+        const SizedBox(height: 12),
+        SectionCard(
+          title: l.exerciseVideos,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ExerciseVideos(name),
+              const SizedBox(height: 8),
+              Text(
+                l.exerciseVideosHint,
+                style: TextStyle(fontSize: 11, color: muted),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 16),
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(

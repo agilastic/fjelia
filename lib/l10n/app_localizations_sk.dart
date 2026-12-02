@@ -9829,6 +9829,13 @@ class AppLocalizationsSk extends AppLocalizations {
       'Otvorí YouTube s názvom cviku. Nič iné neopustí aplikáciu.';
 
   @override
+  String get exerciseVideos => 'Videá';
+
+  @override
+  String get exerciseVideosHint =>
+      'Nájdené na YouTube iba podľa názvu cviku. Ťuknutím si video pozriete.';
+
+  @override
   String get workoutNote => 'Poznámka k tréningu';
 
   @override

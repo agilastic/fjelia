@@ -4336,6 +4336,8 @@
   "pinnedNoteHint": "Vises hver gang du laver denne øvelse, i hver træning.",
   "searchYoutube": "Søg på YouTube",
   "searchYoutubeHint": "Åbner YouTube med øvelsens navn. Intet andet forlader appen.",
+  "exerciseVideos": "Videoer",
+  "exerciseVideosHint": "Fundet på YouTube alene ud fra øvelsens navn. Tryk på en for at se den.",
   "workoutNote": "Træningsnote",
   "exerciseNoteToday": "Note for i dag",
   "routineNote": "Rutinenote",

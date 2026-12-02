@@ -4336,6 +4336,8 @@
   "pinnedNoteHint": "Apareix cada cop que fas aquest exercici, a cada entrenament.",
   "searchYoutube": "Cerca a YouTube",
   "searchYoutubeHint": "Obre YouTube amb el nom de l'exercici. Res més surt de l'app.",
+  "exerciseVideos": "Vídeos",
+  "exerciseVideosHint": "Trobats a YouTube només amb el nom de l'exercici. Toca'n un per veure'l.",
   "workoutNote": "Nota de l'entrenament",
   "exerciseNoteToday": "Nota d'avui",
   "routineNote": "Nota de la rutina",

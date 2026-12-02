@@ -16917,6 +16917,18 @@ abstract class AppLocalizations {
   /// **'Opens YouTube with the exercise name. Nothing else leaves the app.'**
   String get searchYoutubeHint;
 
+  /// No description provided for @exerciseVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get exerciseVideos;
+
+  /// No description provided for @exerciseVideosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on YouTube by the exercise name alone. Tap one to watch it.'**
+  String get exerciseVideosHint;
+
   /// No description provided for @workoutNote.
   ///
   /// In en, this message translates to:

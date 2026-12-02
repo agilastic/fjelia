@@ -5499,6 +5499,8 @@
   "pinnedNoteHint": "Aparece sempre que fazes este exercício, em cada treino.",
   "searchYoutube": "Pesquisar no YouTube",
   "searchYoutubeHint": "Abre o YouTube com o nome do exercício. Mais nada sai da app.",
+  "exerciseVideos": "Vídeos",
+  "exerciseVideosHint": "Encontrados no YouTube só com o nome do exercício. Toque num para o ver.",
   "workoutNote": "Nota do treino",
   "exerciseNoteToday": "Nota de hoje",
   "routineNote": "Nota da rotina",

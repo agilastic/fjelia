@@ -16,6 +16,7 @@ import '../../services/strength/strength_repository.dart';
 import '../../services/strength/strength_statistics.dart';
 import '../../theme/activity_colors.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/exercise_videos.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_focus_screen.dart';
@@ -586,6 +587,10 @@ class _PlannedExerciseCard extends ConsumerWidget {
             child: Text(e.notes!, style: TextStyle(fontSize: 12, color: muted)),
           ),
         PinnedNoteLine(variantId: e.variantId),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: ExerciseVideos(e.name),
+        ),
       ],
       footer: [
         _exerciseButtons(
