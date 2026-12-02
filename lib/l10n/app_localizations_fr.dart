@@ -10004,6 +10004,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quand votre ordinateur n\'est pas sur le même réseau, votre entraînement lui parvient par le relais de Fjelia, chiffré de bout en bout. Les photos et vidéos attendent le réseau local.';
 
   @override
+  String get syncViaInternet =>
+      'Pas sur le même réseau : votre entraînement lui parvient via Internet.';
+
+  @override
   String get syncPairComputer => 'Jumeler avec un ordinateur';
 
   @override

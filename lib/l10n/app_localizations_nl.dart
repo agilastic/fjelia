@@ -9986,6 +9986,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als je computer niet op hetzelfde netwerk zit, gaat je training via de relay van Fjelia naar hem toe, end-to-end versleuteld. Foto\'s en video\'s wachten op het lokale netwerk.';
 
   @override
+  String get syncViaInternet =>
+      'Niet op hetzelfde netwerk: je training gaat via internet naar hem toe.';
+
+  @override
   String get syncPairComputer => 'Koppelen met een computer';
 
   @override

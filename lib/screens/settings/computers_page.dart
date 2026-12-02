@@ -36,7 +36,12 @@ class ComputersPage extends ConsumerWidget {
                   leading: const SettingsIcon(Icons.computer, Colors.indigo),
                   title: Text(peer.name),
                   subtitle:
-                      _statusText(l10n, status[peer.deviceId]) ??
+                      _statusText(
+                        l10n,
+                        status[peer.deviceId],
+                        viaInternet:
+                            ref.watch(relayOwnDevicesProvider).value ?? true,
+                      ) ??
                       switch (peer.lastSynced) {
                         null => null,
                         final at => Text(
@@ -71,23 +76,28 @@ class ComputersPage extends ConsumerWidget {
     );
   }
 
-  static Widget? _statusText(AppLocalizations l10n, NearbySyncStatus? s) =>
-      switch (s) {
-        null => null,
-        NearbySyncing(:final sent, total: final total?) when total > 0 => Text(
-          l10n.syncProgress(sent, total),
-        ),
-        NearbySyncing(:final sent) => Text(l10n.syncInProgress(sent)),
-        NearbySynced(:final sent, :final received) => Text(
-          received == 0
-              ? l10n.syncDone(sent)
-              : l10n.syncDoneBoth(sent, received),
-        ),
-        NearbySyncFailed(:final problem) => Text(
-          problemText(l10n, problem),
-          style: const TextStyle(color: Colors.red),
-        ),
-      };
+  /// What the last sync with a computer did. Out of reach nearby is no
+  /// problem while [viaInternet]: the relay brings the training instead.
+  static Widget? _statusText(
+    AppLocalizations l10n,
+    NearbySyncStatus? s, {
+    bool viaInternet = false,
+  }) => switch (s) {
+    null => null,
+    NearbySyncing(:final sent, total: final total?) when total > 0 => Text(
+      l10n.syncProgress(sent, total),
+    ),
+    NearbySyncing(:final sent) => Text(l10n.syncInProgress(sent)),
+    NearbySynced(:final sent, :final received) => Text(
+      received == 0 ? l10n.syncDone(sent) : l10n.syncDoneBoth(sent, received),
+    ),
+    NearbySyncFailed(problem: NearbySyncProblem.unreachable) when viaInternet =>
+      Text(l10n.syncViaInternet),
+    NearbySyncFailed(:final problem) => Text(
+      problemText(l10n, problem),
+      style: const TextStyle(color: Colors.red),
+    ),
+  };
 
   static String problemText(AppLocalizations l10n, NearbySyncProblem p) =>
       switch (p) {

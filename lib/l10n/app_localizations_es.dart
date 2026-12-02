@@ -9982,6 +9982,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando tu ordenador no está en la misma red, tu entrenamiento le llega por el relé de Fjelia, cifrado de extremo a extremo. Las fotos y los vídeos esperan a la red local.';
 
   @override
+  String get syncViaInternet =>
+      'No está en la misma red: tu entrenamiento le llega por internet.';
+
+  @override
   String get syncPairComputer => 'Enlazar con un ordenador';
 
   @override

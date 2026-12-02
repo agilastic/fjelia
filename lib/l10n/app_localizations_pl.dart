@@ -10016,6 +10016,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Gdy komputer nie jest w tej samej sieci, Twój trening trafia do niego przez przekaźnik Fjelii, szyfrowany end-to-end. Zdjęcia i filmy czekają na sieć lokalną.';
 
   @override
+  String get syncViaInternet =>
+      'Nie w tej samej sieci: Twój trening trafia do niego przez internet.';
+
+  @override
   String get syncPairComputer => 'Sparuj z komputerem';
 
   @override

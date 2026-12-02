@@ -17139,6 +17139,12 @@ abstract class AppLocalizations {
   /// **'When your computer is not on the same network, your training goes to it through Fjelia\'s relay, end-to-end encrypted. Photos and videos wait for the local network.'**
   String get syncOverInternetHint;
 
+  /// No description provided for @syncViaInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this network: your training goes to it through the internet.'**
+  String get syncViaInternet;
+
   /// No description provided for @syncPairComputer.
   ///
   /// In en, this message translates to:

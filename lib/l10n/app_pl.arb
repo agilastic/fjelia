@@ -5541,6 +5541,7 @@
   "syncComputersFooter": "Komputer otrzymuje kopię Twoich aktywności, planów i danych zdrowotnych przez sieć lokalną, a jeśli zezwolisz poniżej, także przez internet.",
   "syncOverInternet": "Synchronizuj przez internet",
   "syncOverInternetHint": "Gdy komputer nie jest w tej samej sieci, Twój trening trafia do niego przez przekaźnik Fjelii, szyfrowany end-to-end. Zdjęcia i filmy czekają na sieć lokalną.",
+  "syncViaInternet": "Nie w tej samej sieci: Twój trening trafia do niego przez internet.",
   "syncPairComputer": "Sparuj z komputerem",
   "syncScanHint": "Na komputerze otwórz Fjelię i wybierz Sparuj telefon. Następnie zeskanuj wyświetlony kod.",
   "syncNotAPairingCode": "To nie jest kod parowania Fjelii.",

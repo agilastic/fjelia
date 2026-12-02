@@ -9993,6 +9993,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Quando o computador não está na mesma rede, o seu treino chega até ele pelo relay da Fjelia, com encriptação ponta a ponta. Fotos e vídeos esperam pela rede local.';
 
   @override
+  String get syncViaInternet =>
+      'Não está na mesma rede: o seu treino chega até ele pela internet.';
+
+  @override
   String get syncPairComputer => 'Emparelhar com um computador';
 
   @override

@@ -4411,6 +4411,7 @@
   "syncComputersFooter": "Dein Computer erhält eine Kopie deiner Aktivitäten, Pläne und Gesundheitsdaten über das lokale Netzwerk und, wenn du es unten erlaubst, über das Internet.",
   "syncOverInternet": "Über das Internet abgleichen",
   "syncOverInternetHint": "Ist dein Computer nicht im selben Netzwerk, geht dein Training über das Relay von Fjelia zu ihm, Ende-zu-Ende-verschlüsselt. Fotos und Videos warten auf das lokale Netzwerk.",
+  "syncViaInternet": "Nicht im selben Netzwerk: Dein Training geht über das Internet zu ihm.",
   "syncPairComputer": "Mit einem Computer koppeln",
   "syncScanHint": "Öffne Fjelia auf deinem Computer und wähle „Telefon koppeln“. Scanne dann den angezeigten Code.",
   "syncNotAPairingCode": "Das ist kein Fjelia-Kopplungscode.",

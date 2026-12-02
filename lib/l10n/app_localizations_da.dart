@@ -9909,6 +9909,10 @@ class AppLocalizationsDa extends AppLocalizations {
       'Når din computer ikke er på samme netværk, sendes din træning til den via Fjelias relæ, end-to-end-krypteret. Billeder og videoer venter på det lokale netværk.';
 
   @override
+  String get syncViaInternet =>
+      'Ikke på samme netværk: din træning sendes til den via internettet.';
+
+  @override
   String get syncPairComputer => 'Par med en computer';
 
   @override

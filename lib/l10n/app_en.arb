@@ -5637,6 +5637,7 @@
   "syncComputersFooter": "Your computer gets a copy of your activities, plans and health data over the local network, and through the internet if you allow it below.",
   "syncOverInternet": "Sync over the internet",
   "syncOverInternetHint": "When your computer is not on the same network, your training goes to it through Fjelia's relay, end-to-end encrypted. Photos and videos wait for the local network.",
+  "syncViaInternet": "Not on this network: your training goes to it through the internet.",
   "syncPairComputer": "Pair with a computer",
   "syncScanHint": "On your computer, open Fjelia and choose Pair Phone. Then scan the code it shows.",
   "syncNotAPairingCode": "This isn't a Fjelia pairing code.",

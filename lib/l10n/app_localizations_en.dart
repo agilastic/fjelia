@@ -9916,6 +9916,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'When your computer is not on the same network, your training goes to it through Fjelia\'s relay, end-to-end encrypted. Photos and videos wait for the local network.';
 
   @override
+  String get syncViaInternet =>
+      'Not on this network: your training goes to it through the internet.';
+
+  @override
   String get syncPairComputer => 'Pair with a computer';
 
   @override

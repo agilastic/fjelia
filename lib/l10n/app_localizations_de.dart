@@ -9999,6 +9999,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ist dein Computer nicht im selben Netzwerk, geht dein Training über das Relay von Fjelia zu ihm, Ende-zu-Ende-verschlüsselt. Fotos und Videos warten auf das lokale Netzwerk.';
 
   @override
+  String get syncViaInternet =>
+      'Nicht im selben Netzwerk: Dein Training geht über das Internet zu ihm.';
+
+  @override
   String get syncPairComputer => 'Mit einem Computer koppeln';
 
   @override

@@ -4378,6 +4378,7 @@
   "syncComputersFooter": "El teu ordinador rep una còpia de les activitats, els plans i les dades de salut per la xarxa local i, si ho permets a sota, per internet.",
   "syncOverInternet": "Sincronitza per internet",
   "syncOverInternetHint": "Quan l'ordinador no és a la mateixa xarxa, l'entrenament hi arriba pel relé de Fjelia, xifrat d'extrem a extrem. Les fotos i els vídeos esperen la xarxa local.",
+  "syncViaInternet": "No és a la mateixa xarxa: l'entrenament hi arriba per internet.",
   "syncPairComputer": "Vincula amb un ordinador",
   "syncScanHint": "A l'ordinador, obre Fjelia i tria Vincula el telèfon. Després escaneja el codi que mostra.",
   "syncNotAPairingCode": "Aquest no és un codi de vinculació de Fjelia.",

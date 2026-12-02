@@ -9960,6 +9960,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Keď počítač nie je v tej istej sieti, tvoj tréning k nemu ide cez relé Fjelie, šifrovaný end-to-end. Fotky a videá čakajú na lokálnu sieť.';
 
   @override
+  String get syncViaInternet =>
+      'Nie je v tej istej sieti: tvoj tréning k nemu ide cez internet.';
+
+  @override
   String get syncPairComputer => 'Spárovať s počítačom';
 
   @override

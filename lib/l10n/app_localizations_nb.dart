@@ -9915,6 +9915,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'Når datamaskinen ikke er på samme nettverk, går treningen din til den via Fjelias relé, ende-til-ende-kryptert. Bilder og videoer venter på det lokale nettverket.';
 
   @override
+  String get syncViaInternet =>
+      'Ikke på samme nettverk: treningen din går til den via internett.';
+
+  @override
   String get syncPairComputer => 'Koble til en datamaskin';
 
   @override

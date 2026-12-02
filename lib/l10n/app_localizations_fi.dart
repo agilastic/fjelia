@@ -9951,6 +9951,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kun tietokoneesi ei ole samassa verkossa, harjoittelusi kulkee sille Fjelian välityspalvelimen kautta päästä päähän salattuna. Kuvat ja videot odottavat lähiverkkoa.';
 
   @override
+  String get syncViaInternet =>
+      'Ei samassa verkossa: harjoittelusi kulkee sille internetin kautta.';
+
+  @override
   String get syncPairComputer => 'Muodosta pari tietokoneen kanssa';
 
   @override

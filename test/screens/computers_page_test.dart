@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
+import 'package:fjelia/providers/nearby_sync_provider.dart';
 import 'package:fjelia/screens/settings/computers_page.dart';
 import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
@@ -21,10 +22,16 @@ void main() {
   });
   tearDown(() => db.close());
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(
+    WidgetTester tester, {
+    Map<String, NearbySyncStatus> status = const {},
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(db)],
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          nearbySyncProvider.overrideWith(() => _Status(status)),
+        ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -86,4 +93,39 @@ void main() {
     // Where the relay runs, also in the background, reads it from here.
     expect(await tester.runAsync(relayOwnDevices), isFalse);
   });
+
+  testWidgets('out of reach nearby is no problem while the internet is on', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => db.saveSyncPeer(
+        SyncPeer(
+          deviceId: 'mac',
+          name: 'Studio Mac',
+          fingerprint: 'f' * 64,
+          pairedAt: DateTime(2026, 11, 25),
+          categories: {SyncCategory.activities},
+        ),
+      ),
+    );
+    const away = {'mac': NearbySyncFailed(NearbySyncProblem.unreachable)};
+    await open(tester, status: away);
+    expect(
+      find.text(
+        'Not on this network: your training goes to it through the internet.',
+      ),
+      findsOneWidget,
+    );
+    // Switched off, it is a problem again.
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Can't reach the computer"), findsOneWidget);
+  });
+}
+
+class _Status extends NearbySyncNotifier {
+  _Status(this.initial);
+  final Map<String, NearbySyncStatus> initial;
+  @override
+  Map<String, NearbySyncStatus> build() => initial;
 }

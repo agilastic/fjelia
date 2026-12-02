@@ -9988,6 +9988,10 @@ class AppLocalizationsCa extends AppLocalizations {
       'Quan l\'ordinador no és a la mateixa xarxa, l\'entrenament hi arriba pel relé de Fjelia, xifrat d\'extrem a extrem. Les fotos i els vídeos esperen la xarxa local.';
 
   @override
+  String get syncViaInternet =>
+      'No és a la mateixa xarxa: l\'entrenament hi arriba per internet.';
+
+  @override
   String get syncPairComputer => 'Vincula amb un ordinador';
 
   @override
