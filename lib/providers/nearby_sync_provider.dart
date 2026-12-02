@@ -9,15 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../services/bonjour_peer_locator.dart';
-import '../services/synced_plan_followup.dart';
+import 'computer_changes.dart';
 import 'database_provider.dart';
 import 'fjelia_pro_provider.dart' show fjeliaProProvider;
 import 'media_provider.dart' show mediaServiceProvider;
 import 'messages_provider.dart' show messagesProvider;
-import 'planner_providers.dart' show trainingPlanServiceProvider;
-import 'workout_providers_provider.dart';
-import 'day_data_provider.dart'
-    show fullSyncListenerProvider, syncStatusListenerProvider;
 import 'sync_provider.dart' show waitForSyncToSettle;
 
 /// Settings → System → Computers: this phone pairs with Fjelia on a Mac or
@@ -155,17 +151,8 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
         ref.read(messagesProvider.notifier).changed();
         ref.invalidate(syncPeersProvider);
         if (result.received > 0) {
-          // Edits made on the computer: the screens read again.
-          ref.read(syncStatusListenerProvider.notifier).state++;
-          ref.read(fullSyncListenerProvider.notifier).state++;
-          // The watch calendars follow the sessions the computer changed.
-          unawaited(
-            SyncedPlanFollowUp(
-              ref.read(databaseProvider),
-              ref.read(trainingPlanServiceProvider),
-              ref.read(workoutProvidersProvider),
-            ).run(peer.deviceId, afterSeq: before),
-          );
+          // Edits made on the computer: screens, watch calendars.
+          followComputerChanges(ref, peer.deviceId, afterSeq: before);
         }
         return;
       } on Object catch (e) {

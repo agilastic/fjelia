@@ -19,6 +19,7 @@ import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
 import '../services/notifications/local_notification_gateway.dart'
     show NotificationPermission;
 import 'nearby_sync_provider.dart' show NearbySyncNotifier, secureSecrets;
+import 'computer_changes.dart';
 import 'relay_own_devices_provider.dart';
 
 /// Messages with the coach (and the coach's groups): this phone's person,
@@ -149,6 +150,9 @@ class MessagesNotifier extends Notifier<MessagesState>
             me: me,
             book: _book,
             databaseOf: (athlete) => athlete == me.personId ? db : null,
+            // What the own computer changed: as after a nearby sync.
+            onOwnTaken: (origin, after) =>
+                followComputerChanges(ref, origin, afterSeq: after),
           ),
         ).listen(wait: _longPollWait);
       } on Object catch (e) {
@@ -717,6 +721,8 @@ class MessagesNotifier extends Notifier<MessagesState>
               book: _book,
               databaseOf: (athlete) => athlete == me.personId ? db : null,
               ownDevices: await relayOwnDevices(),
+              onOwnTaken: (origin, after) =>
+                  followComputerChanges(ref, origin, afterSeq: after),
               // How far syncing with the own computer got, for Settings.
               onOwnSent: ref.read(relayOwnProgressProvider.notifier).sending,
             ),
