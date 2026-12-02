@@ -208,7 +208,8 @@ void main() {
         await tester.scrollUntilVisible(
           find.text('Search on YouTube'),
           200,
-          scrollable: find.byType(Scrollable).first,
+          // The About tab's list, not the tabs around it.
+          scrollable: find.byType(Scrollable).last,
         );
         expect(find.text('Search on YouTube'), findsOneWidget);
         await tester.tap(find.text('History'));
