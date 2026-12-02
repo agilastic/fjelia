@@ -3,7 +3,6 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia_core/models/strength_muscles.dart';
 import 'package:fjelia_core/services/strength/exercise_video.dart';
 import 'package:fjelia/models/strength_workout.dart';
-import 'package:fjelia/screens/strength/strength_exercise_sheet.dart';
 import 'package:fjelia/services/strength/strength_focus.dart';
 import 'package:fjelia/services/strength/strength_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
