@@ -1,6 +1,7 @@
 import '../../theme/fjelia_style.dart';
 import '../../l10n/l10n_ext.dart';
 
+import 'package:fjelia_core/services/strength/exercise_video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -32,14 +33,6 @@ String muscleLabel(AppLocalizations l, StrengthMuscle m) => switch (m) {
   StrengthMuscle.biceps => l.muscleBiceps,
   StrengthMuscle.forearms => l.muscleForearms,
 };
-
-/// The YouTube search for an exercise: only its name is sent, and only when
-/// the athlete taps. Nothing is embedded or fetched by the app.
-Uri youtubeSearchUri(String exerciseName) => Uri.https(
-  'www.youtube.com',
-  '/results',
-  {'search_query': '$exerciseName exercise technique'},
-);
 
 /// Edits the pinned note of [variantId]. Returns whether it changed.
 Future<bool> editPinnedNote(
