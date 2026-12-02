@@ -4,6 +4,7 @@ import 'dart:developer' show log;
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fjelia_data/sync_debug.dart';
 import 'package:fjelia_core/services/sync/sync_tables.dart';
 import 'package:fjelia_data/messages.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
@@ -153,6 +154,7 @@ class MessagesNotifier extends Notifier<MessagesState>
       } on Object catch (e) {
         problem = '$e';
         log('[Messages] listen: $e');
+        syncDebugLog('[Relay] listen failed: $e');
       }
       if (!_listening) return;
       if (taken > 0 || state.relayProblem != problem) {
@@ -726,11 +728,13 @@ class MessagesNotifier extends Notifier<MessagesState>
           unawaited(ref.read(relayOwnProgressProvider.notifier).done());
           problem = '$e';
           log('[Messages] relay: $e');
+          syncDebugLog('[Relay] relay failed: $e');
         }
       } while (_pending && problem == null);
     } on Object catch (e) {
       problem = '$e';
       log('[Messages] relay: $e');
+      syncDebugLog('[Relay] relay failed: $e');
     } finally {
       _running = false;
     }

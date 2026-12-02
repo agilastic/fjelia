@@ -177,7 +177,8 @@ class NearbySyncNotifier extends Notifier<Map<String, NearbySyncStatus>> {
         _set(peer.deviceId, NearbySyncFailed(problem));
         // Out of reach nearby: the training goes on through the internet,
         // while that is switched on (the relay reads the setting).
-        if (problem == NearbySyncProblem.unreachable && attempt == 0) {
+        // Each try: what was made meanwhile goes too.
+        if (problem == NearbySyncProblem.unreachable) {
           unawaited(ref.read(messagesProvider.notifier).relay(data: true));
         }
         if (!retry ||
