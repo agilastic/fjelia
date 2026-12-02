@@ -157,6 +157,9 @@ class MessagesNotifier extends Notifier<MessagesState>
         syncDebugLog('[Relay] listen failed: $e');
       }
       if (!_listening) return;
+      // What arrived may ask for data (the own computer saying how far it
+      // has it, a coach asking for recordings): it goes now.
+      if (taken > 0) unawaited(relay(data: true));
       if (taken > 0 || state.relayProblem != problem) {
         await _refresh();
         state = MessagesState(
