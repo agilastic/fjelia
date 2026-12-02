@@ -65,6 +65,18 @@ class ComputersPage extends ConsumerWidget {
               SwitchListTile(
                 secondary: const SettingsIcon(Icons.cloud_sync, Colors.blue),
                 title: Text(l10n.syncOverInternet),
+                subtitle: switch (ref.watch(relayOwnProgressProvider)) {
+                  RelayOwnProgress(:final sending?) => Text(
+                    l10n.syncRelaySending(sending),
+                  ),
+                  RelayOwnProgress(:final lastAt?, :final lastCount) => Text(
+                    l10n.syncRelaySent(
+                      DateFormat.yMMMd().add_Hm().format(lastAt),
+                      lastCount,
+                    ),
+                  ),
+                  _ => null,
+                },
                 value: ref.watch(relayOwnDevicesProvider).value ?? true,
                 onChanged: (v) =>
                     ref.read(relayOwnDevicesProvider.notifier).set(v),

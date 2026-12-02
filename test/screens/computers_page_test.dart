@@ -121,6 +121,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining("Can't reach the computer"), findsOneWidget);
   });
+
+  testWidgets('sending through the internet shows how far it got, then '
+      'when it went', (tester) async {
+    await open(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(ComputersPage)),
+    );
+    final progress = container.read(relayOwnProgressProvider.notifier);
+    progress.sending(400);
+    await tester.pump();
+    expect(
+      find.text('Sending through the internet… 400 changes sent'),
+      findsOneWidget,
+    );
+    progress.sending(1240);
+    await tester.runAsync(progress.done);
+    await tester.pump();
+    expect(
+      find.textContaining('Last sent through the internet'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('· 1,240 changes'), findsOneWidget);
+    // Kept for the next start, as a background run keeps it too.
+    final prefs = await tester.runAsync(SharedPreferences.getInstance);
+    expect(prefs!.getInt('sync_relay_own_sent_count'), 1240);
+  });
 }
 
 class _Status extends NearbySyncNotifier {

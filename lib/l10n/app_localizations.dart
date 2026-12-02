@@ -17145,6 +17145,18 @@ abstract class AppLocalizations {
   /// **'Not on this network: your training goes to it through the internet.'**
   String get syncViaInternet;
 
+  /// No description provided for @syncRelaySending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending through the internet… {count} changes sent'**
+  String syncRelaySending(int count);
+
+  /// No description provided for @syncRelaySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent through the internet {when} · {count} changes'**
+  String syncRelaySent(String when, int count);
+
   /// No description provided for @syncPairComputer.
   ///
   /// In en, this message translates to:

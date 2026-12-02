@@ -5542,6 +5542,8 @@
   "syncOverInternet": "Sincronizar pela internet",
   "syncOverInternetHint": "Quando o computador não está na mesma rede, o seu treino chega até ele pelo relay da Fjelia, com encriptação ponta a ponta. Fotos e vídeos esperam pela rede local.",
   "syncViaInternet": "Não está na mesma rede: o seu treino chega até ele pela internet.",
+  "syncRelaySending": "A enviar pela internet… {count} alterações enviadas",
+  "syncRelaySent": "Último envio pela internet {when} · {count} alterações",
   "syncPairComputer": "Emparelhar com um computador",
   "syncScanHint": "No computador, abra o Fjelia e escolha Emparelhar telefone. Depois, leia o código apresentado.",
   "syncNotAPairingCode": "Este não é um código de emparelhamento do Fjelia.",

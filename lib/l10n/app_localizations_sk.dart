@@ -9964,6 +9964,24 @@ class AppLocalizationsSk extends AppLocalizations {
       'Nie je v tej istej sieti: tvoj tréning k nemu ide cez internet.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Odosiela sa cez internet… odoslané zmeny: $countString';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Naposledy odoslané cez internet $when · zmeny: $countString';
+  }
+
+  @override
   String get syncPairComputer => 'Spárovať s počítačom';
 
   @override

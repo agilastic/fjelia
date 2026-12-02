@@ -4379,6 +4379,8 @@
   "syncOverInternet": "Synchronizovať cez internet",
   "syncOverInternetHint": "Keď počítač nie je v tej istej sieti, tvoj tréning k nemu ide cez relé Fjelie, šifrovaný end-to-end. Fotky a videá čakajú na lokálnu sieť.",
   "syncViaInternet": "Nie je v tej istej sieti: tvoj tréning k nemu ide cez internet.",
+  "syncRelaySending": "Odosiela sa cez internet… odoslané zmeny: {count}",
+  "syncRelaySent": "Naposledy odoslané cez internet {when} · zmeny: {count}",
   "syncPairComputer": "Spárovať s počítačom",
   "syncScanHint": "V počítači otvor Fjeliu a vyber Spárovať telefón. Potom naskenuj zobrazený kód.",
   "syncNotAPairingCode": "Toto nie je párovací kód Fjelie.",

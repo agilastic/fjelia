@@ -9986,6 +9986,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'No está en la misma red: tu entrenamiento le llega por internet.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Enviando por internet… $countString cambios enviados';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Último envío por internet $when · $countString cambios';
+  }
+
+  @override
   String get syncPairComputer => 'Enlazar con un ordenador';
 
   @override

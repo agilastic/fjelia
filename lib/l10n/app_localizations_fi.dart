@@ -9955,6 +9955,24 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ei samassa verkossa: harjoittelusi kulkee sille internetin kautta.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Lähetetään internetin kautta… $countString muutosta lähetetty';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Viimeksi lähetetty internetin kautta $when · $countString muutosta';
+  }
+
+  @override
   String get syncPairComputer => 'Muodosta pari tietokoneen kanssa';
 
   @override

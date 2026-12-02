@@ -9992,6 +9992,24 @@ class AppLocalizationsCa extends AppLocalizations {
       'No és a la mateixa xarxa: l\'entrenament hi arriba per internet.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Enviant per internet… $countString canvis enviats';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Últim enviament per internet $when · $countString canvis';
+  }
+
+  @override
   String get syncPairComputer => 'Vincula amb un ordinador';
 
   @override

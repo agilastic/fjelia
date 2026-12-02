@@ -9919,6 +9919,24 @@ class AppLocalizationsNb extends AppLocalizations {
       'Ikke på samme nettverk: treningen din går til den via internett.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Sender via internett … $countString endringer sendt';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Sist sendt via internett $when · $countString endringer';
+  }
+
+  @override
   String get syncPairComputer => 'Koble til en datamaskin';
 
   @override

@@ -4379,6 +4379,8 @@
   "syncOverInternet": "Synkronoi internetin kautta",
   "syncOverInternetHint": "Kun tietokoneesi ei ole samassa verkossa, harjoittelusi kulkee sille Fjelian välityspalvelimen kautta päästä päähän salattuna. Kuvat ja videot odottavat lähiverkkoa.",
   "syncViaInternet": "Ei samassa verkossa: harjoittelusi kulkee sille internetin kautta.",
+  "syncRelaySending": "Lähetetään internetin kautta… {count} muutosta lähetetty",
+  "syncRelaySent": "Viimeksi lähetetty internetin kautta {when} · {count} muutosta",
   "syncPairComputer": "Muodosta pari tietokoneen kanssa",
   "syncScanHint": "Avaa Fjelia tietokoneella ja valitse Muodosta pari puhelimen kanssa. Skannaa sitten näkyvä koodi.",
   "syncNotAPairingCode": "Tämä ei ole Fjelian parikoodi.",

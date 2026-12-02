@@ -10020,6 +10020,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie w tej samej sieci: Twój trening trafia do niego przez internet.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Wysyłanie przez internet… wysłano zmian: $countString';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ostatnio wysłano przez internet $when · zmian: $countString';
+  }
+
+  @override
   String get syncPairComputer => 'Sparuj z komputerem';
 
   @override

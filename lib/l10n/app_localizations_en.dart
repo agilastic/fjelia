@@ -9920,6 +9920,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not on this network: your training goes to it through the internet.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Sending through the internet… $countString changes sent';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Last sent through the internet $when · $countString changes';
+  }
+
+  @override
   String get syncPairComputer => 'Pair with a computer';
 
   @override

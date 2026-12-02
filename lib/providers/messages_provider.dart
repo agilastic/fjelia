@@ -712,13 +712,18 @@ class MessagesNotifier extends Notifier<MessagesState>
               book: _book,
               databaseOf: (athlete) => athlete == me.personId ? db : null,
               ownDevices: await relayOwnDevices(),
+              // How far syncing with the own computer got, for Settings.
+              onOwnSent: ref.read(relayOwnProgressProvider.notifier).sending,
             ),
             // Sending only while listening: what arrives is the loop's, and
             // a message written now goes out now.
           ).run(receive: !_listening, data: data);
+          unawaited(ref.read(relayOwnProgressProvider.notifier).done());
           unawaited(_registerWake());
         } on Object catch (e) {
           if (data) _dataWaiting = true;
+          // What went before the relay was lost still went.
+          unawaited(ref.read(relayOwnProgressProvider.notifier).done());
           problem = '$e';
           log('[Messages] relay: $e');
         }

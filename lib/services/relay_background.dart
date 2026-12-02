@@ -60,6 +60,7 @@ Future<void> relayInBackground() async {
     final before = {for (final t in await db.threads()) t.state.id: t.unread};
     final planBefore = (await db.unseenPlanNews()).length;
     final book = LinkBook(db, () => me);
+    var ownSent = 0;
     await MessageRelay(
       db,
       me,
@@ -71,8 +72,11 @@ Future<void> relayInBackground() async {
         book: book,
         databaseOf: (athlete) => athlete == me.personId ? db : null,
         ownDevices: await relayOwnDevices(),
+        onOwnSent: (n) => ownSent = n,
       ),
     ).run();
+    // Shown in Settings next time the app opens.
+    if (ownSent > 0) await recordRelayOwnSent(ownSent, DateTime.now());
 
     final strings = await currentLocalizations();
     final gateway = FlutterLocalNotificationGateway(

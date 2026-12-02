@@ -5542,6 +5542,8 @@
   "syncOverInternet": "Synchroniseren via internet",
   "syncOverInternetHint": "Als je computer niet op hetzelfde netwerk zit, gaat je training via de relay van Fjelia naar hem toe, end-to-end versleuteld. Foto's en video's wachten op het lokale netwerk.",
   "syncViaInternet": "Niet op hetzelfde netwerk: je training gaat via internet naar hem toe.",
+  "syncRelaySending": "Versturen via internet… {count} wijzigingen verstuurd",
+  "syncRelaySent": "Laatst verstuurd via internet {when} · {count} wijzigingen",
   "syncPairComputer": "Koppelen met een computer",
   "syncScanHint": "Open Fjelia op je computer en kies Telefoon koppelen. Scan daarna de getoonde code.",
   "syncNotAPairingCode": "Dit is geen Fjelia-koppelcode.",

@@ -4379,6 +4379,8 @@
   "syncOverInternet": "Synkroniser via internett",
   "syncOverInternetHint": "Når datamaskinen ikke er på samme nettverk, går treningen din til den via Fjelias relé, ende-til-ende-kryptert. Bilder og videoer venter på det lokale nettverket.",
   "syncViaInternet": "Ikke på samme nettverk: treningen din går til den via internett.",
+  "syncRelaySending": "Sender via internett … {count} endringer sendt",
+  "syncRelaySent": "Sist sendt via internett {when} · {count} endringer",
   "syncPairComputer": "Koble til en datamaskin",
   "syncScanHint": "Åpne Fjelia på datamaskinen og velg Koble til telefon. Skann deretter koden som vises.",
   "syncNotAPairingCode": "Dette er ikke en Fjelia-tilkoblingskode.",

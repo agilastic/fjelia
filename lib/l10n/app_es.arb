@@ -4379,6 +4379,8 @@
   "syncOverInternet": "Sincronizar por internet",
   "syncOverInternetHint": "Cuando tu ordenador no está en la misma red, tu entrenamiento le llega por el relé de Fjelia, cifrado de extremo a extremo. Las fotos y los vídeos esperan a la red local.",
   "syncViaInternet": "No está en la misma red: tu entrenamiento le llega por internet.",
+  "syncRelaySending": "Enviando por internet… {count} cambios enviados",
+  "syncRelaySent": "Último envío por internet {when} · {count} cambios",
   "syncPairComputer": "Enlazar con un ordenador",
   "syncScanHint": "En tu ordenador, abre Fjelia y elige Enlazar teléfono. Luego escanea el código que aparece.",
   "syncNotAPairingCode": "Esto no es un código de enlace de Fjelia.",

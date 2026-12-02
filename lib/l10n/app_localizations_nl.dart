@@ -9990,6 +9990,24 @@ class AppLocalizationsNl extends AppLocalizations {
       'Niet op hetzelfde netwerk: je training gaat via internet naar hem toe.';
 
   @override
+  String syncRelaySending(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Versturen via internet… $countString wijzigingen verstuurd';
+  }
+
+  @override
+  String syncRelaySent(String when, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Laatst verstuurd via internet $when · $countString wijzigingen';
+  }
+
+  @override
   String get syncPairComputer => 'Koppelen met een computer';
 
   @override
