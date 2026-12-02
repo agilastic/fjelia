@@ -10006,7 +10006,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Komputer otrzymuje kopię Twoich aktywności, planów i danych zdrowotnych przez sieć lokalną. Nic nie przechodzi przez internet.';
+      'Komputer otrzymuje kopię Twoich aktywności, planów i danych zdrowotnych przez sieć lokalną, a jeśli zezwolisz poniżej, także przez internet.';
+
+  @override
+  String get syncOverInternet => 'Synchronizuj przez internet';
+
+  @override
+  String get syncOverInternetHint =>
+      'Gdy komputer nie jest w tej samej sieci, Twój trening trafia do niego przez przekaźnik Fjelii, szyfrowany end-to-end. Zdjęcia i filmy czekają na sieć lokalną.';
 
   @override
   String get syncPairComputer => 'Sparuj z komputerem';

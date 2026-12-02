@@ -9899,7 +9899,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Din computer får en kopi af dine aktiviteter, planer og sundhedsdata over det lokale netværk. Intet går via internettet.';
+      'Din computer får en kopi af dine aktiviteter, planer og sundhedsdata over det lokale netværk og via internettet, hvis du tillader det nedenfor.';
+
+  @override
+  String get syncOverInternet => 'Synkroniser via internettet';
+
+  @override
+  String get syncOverInternetHint =>
+      'Når din computer ikke er på samme netværk, sendes din træning til den via Fjelias relæ, end-to-end-krypteret. Billeder og videoer venter på det lokale netværk.';
 
   @override
   String get syncPairComputer => 'Par med en computer';

@@ -9950,7 +9950,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Počítač dostane kópiu tvojich aktivít, plánov a zdravotných údajov cez lokálnu sieť. Nič neprechádza internetom.';
+      'Počítač dostane kópiu tvojich aktivít, plánov a zdravotných údajov cez lokálnu sieť a cez internet, ak to povolíš nižšie.';
+
+  @override
+  String get syncOverInternet => 'Synchronizovať cez internet';
+
+  @override
+  String get syncOverInternetHint =>
+      'Keď počítač nie je v tej istej sieti, tvoj tréning k nemu ide cez relé Fjelie, šifrovaný end-to-end. Fotky a videá čakajú na lokálnu sieť.';
 
   @override
   String get syncPairComputer => 'Spárovať s počítačom';

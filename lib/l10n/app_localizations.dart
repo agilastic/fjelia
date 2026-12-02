@@ -17124,8 +17124,20 @@ abstract class AppLocalizations {
   /// No description provided for @syncComputersFooter.
   ///
   /// In en, this message translates to:
-  /// **'Your computer gets a copy of your activities, plans and health data over the local network. Nothing goes through the internet.'**
+  /// **'Your computer gets a copy of your activities, plans and health data over the local network, and through the internet if you allow it below.'**
   String get syncComputersFooter;
+
+  /// No description provided for @syncOverInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync over the internet'**
+  String get syncOverInternet;
+
+  /// No description provided for @syncOverInternetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When your computer is not on the same network, your training goes to it through Fjelia\'s relay, end-to-end encrypted. Photos and videos wait for the local network.'**
+  String get syncOverInternetHint;
 
   /// No description provided for @syncPairComputer.
   ///

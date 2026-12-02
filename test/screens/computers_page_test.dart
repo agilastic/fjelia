@@ -9,11 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fjelia/providers/relay_own_devices_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late AppDatabase db;
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({});
     db = AppDatabase(NativeDatabase.memory());
   });
   tearDown(() => db.close());
@@ -68,5 +71,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Studio Mac'), findsNothing);
     expect(await tester.runAsync(db.syncPeers), isEmpty);
+  });
+
+  testWidgets('sync over the internet is on until turned off', (tester) async {
+    await open(tester);
+    expect(find.text('Sync over the internet'), findsOneWidget);
+    final toggle = find.byType(SwitchListTile);
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    expect(await tester.runAsync(relayOwnDevices), isTrue);
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    // Where the relay runs, also in the background, reads it from here.
+    expect(await tester.runAsync(relayOwnDevices), isFalse);
   });
 }

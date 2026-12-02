@@ -9941,7 +9941,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Tietokoneesi saa kopion suorituksistasi, suunnitelmistasi ja terveystiedoistasi lähiverkon kautta. Mitään ei kulje internetin kautta.';
+      'Tietokoneesi saa kopion suorituksistasi, suunnitelmistasi ja terveystiedoistasi lähiverkon kautta ja internetin kautta, jos sallit sen alla.';
+
+  @override
+  String get syncOverInternet => 'Synkronoi internetin kautta';
+
+  @override
+  String get syncOverInternetHint =>
+      'Kun tietokoneesi ei ole samassa verkossa, harjoittelusi kulkee sille Fjelian välityspalvelimen kautta päästä päähän salattuna. Kuvat ja videot odottavat lähiverkkoa.';
 
   @override
   String get syncPairComputer => 'Muodosta pari tietokoneen kanssa';

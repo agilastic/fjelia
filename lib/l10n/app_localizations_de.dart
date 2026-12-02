@@ -9989,7 +9989,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Dein Computer erhält eine Kopie deiner Aktivitäten, Pläne und Gesundheitsdaten über das lokale Netzwerk. Nichts geht über das Internet.';
+      'Dein Computer erhält eine Kopie deiner Aktivitäten, Pläne und Gesundheitsdaten über das lokale Netzwerk und, wenn du es unten erlaubst, über das Internet.';
+
+  @override
+  String get syncOverInternet => 'Über das Internet abgleichen';
+
+  @override
+  String get syncOverInternetHint =>
+      'Ist dein Computer nicht im selben Netzwerk, geht dein Training über das Relay von Fjelia zu ihm, Ende-zu-Ende-verschlüsselt. Fotos und Videos warten auf das lokale Netzwerk.';
 
   @override
   String get syncPairComputer => 'Mit einem Computer koppeln';

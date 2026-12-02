@@ -12,6 +12,7 @@ import '../providers/locale_provider.dart';
 import '../providers/nearby_sync_provider.dart' show secureSecrets;
 import 'notifications/local_notification_adapter.dart';
 import 'notifications/local_notification_gateway.dart';
+import '../providers/relay_own_devices_provider.dart';
 
 const _task = 'fjelia-relay';
 
@@ -69,6 +70,7 @@ Future<void> relayInBackground() async {
         me: me,
         book: book,
         databaseOf: (athlete) => athlete == me.personId ? db : null,
+        ownDevices: await relayOwnDevices(),
       ),
     ).run();
 

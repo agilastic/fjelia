@@ -9978,7 +9978,14 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'El teu ordinador rep una còpia de les activitats, els plans i les dades de salut per la xarxa local. Res no passa per internet.';
+      'El teu ordinador rep una còpia de les activitats, els plans i les dades de salut per la xarxa local i, si ho permets a sota, per internet.';
+
+  @override
+  String get syncOverInternet => 'Sincronitza per internet';
+
+  @override
+  String get syncOverInternetHint =>
+      'Quan l\'ordinador no és a la mateixa xarxa, l\'entrenament hi arriba pel relé de Fjelia, xifrat d\'extrem a extrem. Les fotos i els vídeos esperen la xarxa local.';
 
   @override
   String get syncPairComputer => 'Vincula amb un ordinador';

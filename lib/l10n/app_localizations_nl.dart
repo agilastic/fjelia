@@ -9976,7 +9976,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Je computer krijgt een kopie van je activiteiten, plannen en gezondheidsgegevens via het lokale netwerk. Niets gaat via internet.';
+      'Je computer krijgt een kopie van je activiteiten, plannen en gezondheidsgegevens via het lokale netwerk, en via internet als je dat hieronder toestaat.';
+
+  @override
+  String get syncOverInternet => 'Synchroniseren via internet';
+
+  @override
+  String get syncOverInternetHint =>
+      'Als je computer niet op hetzelfde netwerk zit, gaat je training via de relay van Fjelia naar hem toe, end-to-end versleuteld. Foto\'s en video\'s wachten op het lokale netwerk.';
 
   @override
   String get syncPairComputer => 'Koppelen met een computer';

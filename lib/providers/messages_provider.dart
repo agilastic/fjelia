@@ -18,6 +18,7 @@ import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
 import '../services/notifications/local_notification_gateway.dart'
     show NotificationPermission;
 import 'nearby_sync_provider.dart' show NearbySyncNotifier, secureSecrets;
+import 'relay_own_devices_provider.dart';
 
 /// Messages with the coach (and the coach's groups): this phone's person,
 /// introduced to the computer at each nearby sync, and the messages that go
@@ -704,11 +705,13 @@ class MessagesNotifier extends Notifier<MessagesState>
             _relay,
             secureSecrets,
             links: _book,
-            // This athlete's training to their coaches, plan changes back.
+            // This athlete's training to their coaches, plan changes back,
+            // and to their own computer when it is not nearby.
             changes: ChangeRelay(
               me: me,
               book: _book,
               databaseOf: (athlete) => athlete == me.personId ? db : null,
+              ownDevices: await relayOwnDevices(),
             ),
             // Sending only while listening: what arrives is the loop's, and
             // a message written now goes out now.

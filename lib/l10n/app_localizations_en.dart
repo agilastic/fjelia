@@ -9906,7 +9906,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Your computer gets a copy of your activities, plans and health data over the local network. Nothing goes through the internet.';
+      'Your computer gets a copy of your activities, plans and health data over the local network, and through the internet if you allow it below.';
+
+  @override
+  String get syncOverInternet => 'Sync over the internet';
+
+  @override
+  String get syncOverInternetHint =>
+      'When your computer is not on the same network, your training goes to it through Fjelia\'s relay, end-to-end encrypted. Photos and videos wait for the local network.';
 
   @override
   String get syncPairComputer => 'Pair with a computer';

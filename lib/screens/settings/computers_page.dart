@@ -7,6 +7,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/nearby_sync_provider.dart';
+import '../../providers/relay_own_devices_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/settings_widgets.dart';
 
@@ -50,6 +51,18 @@ class ComputersPage extends ConsumerWidget {
                 leading: const SettingsIcon(Icons.qr_code_scanner, mint),
                 title: Text(l10n.syncPairComputer),
                 onTap: () => _pair(context, ref),
+              ),
+            ],
+          ),
+          SettingsGroup(
+            footer: l10n.syncOverInternetHint,
+            children: [
+              SwitchListTile(
+                secondary: const SettingsIcon(Icons.cloud_sync, Colors.blue),
+                title: Text(l10n.syncOverInternet),
+                value: ref.watch(relayOwnDevicesProvider).value ?? true,
+                onChanged: (v) =>
+                    ref.read(relayOwnDevicesProvider.notifier).set(v),
               ),
             ],
           ),

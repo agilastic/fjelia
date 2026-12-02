@@ -9905,7 +9905,14 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get syncComputersFooter =>
-      'Datamaskinen får en kopi av aktivitetene, planene og helsedataene dine over det lokale nettverket. Ingenting går via internett.';
+      'Datamaskinen får en kopi av aktivitetene, planene og helsedataene dine over det lokale nettverket, og via internett hvis du tillater det nedenfor.';
+
+  @override
+  String get syncOverInternet => 'Synkroniser via internett';
+
+  @override
+  String get syncOverInternetHint =>
+      'Når datamaskinen ikke er på samme nettverk, går treningen din til den via Fjelias relé, ende-til-ende-kryptert. Bilder og videoer venter på det lokale nettverket.';
 
   @override
   String get syncPairComputer => 'Koble til en datamaskin';
