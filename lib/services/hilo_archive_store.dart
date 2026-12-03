@@ -125,6 +125,9 @@ class HiloArchiveStore extends ChangeNotifier {
     }
     final done = Completer<void>();
     _draining = done.future;
+    // Listeners hear of a write or a failure, not of a flush with nothing to
+    // do: a reader that flushes first would otherwise wake itself again.
+    var changed = false;
     try {
       while (_pending.isNotEmpty) {
         final batch = _pending.take(128).toList();
@@ -144,7 +147,9 @@ class HiloArchiveStore extends ChangeNotifier {
             }
           });
           _pending.removeRange(0, batch.length);
+          changed = true;
         } catch (e) {
+          changed = true;
           // Retain the batch for retry; never let a background failure escape.
           lastError =
               'Archive write failed: ${e.runtimeType}. Pending data retained for retry.';
@@ -154,7 +159,7 @@ class HiloArchiveStore extends ChangeNotifier {
     } finally {
       _draining = null;
       done.complete();
-      if (!_closed) notifyListeners();
+      if (!_closed && changed) notifyListeners();
     }
   }
 

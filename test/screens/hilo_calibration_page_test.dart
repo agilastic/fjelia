@@ -74,6 +74,11 @@ void main() {
     bool tile = false,
     double scale = 1,
   }) async {
+    // Both cards on one screen, unless a test chose its own size.
+    if (tester.view.physicalSize == const Size(2400, 1800)) {
+      tester.view.physicalSize = const Size(2400, 6000);
+      addTearDown(tester.view.resetPhysicalSize);
+    }
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),

@@ -55,6 +55,19 @@ void main() {
     await store.flush();
   }
 
+  test('listeners hear of a write, not of a flush with nothing to do', () async {
+    var heard = 0;
+    store.addListener(() => heard++);
+    await store.flush();
+    expect(heard, 0);
+    // A reader that flushes first, such as the research count, stays quiet.
+    expect(await store.researchMeasurementCount(), 0);
+    expect(heard, 0);
+    store.capture(event(0, 'start'));
+    await store.flush();
+    expect(heard, greaterThan(0));
+  });
+
   Future<String> result({String owner = 'owner-A'}) async {
     await store.saveResults(owner, [
       {

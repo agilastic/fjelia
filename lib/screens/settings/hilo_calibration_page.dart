@@ -71,6 +71,12 @@ class _HiloCalibrationPageState extends ConsumerState<HiloCalibrationPage> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            // Research first; the classic calibration, sent to Hilo, below.
+            _ResearchCard(
+              ready: service.calibrationAvailable && ready,
+              busy: state.running,
+            ),
+            const SizedBox(height: 12),
             SectionCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,11 +149,6 @@ class _HiloCalibrationPageState extends ConsumerState<HiloCalibrationPage> {
                     ),
                 ],
               ),
-            ),
-            const SizedBox(height: 12),
-            _ResearchCard(
-              ready: service.calibrationAvailable && ready,
-              busy: state.running,
             ),
           ],
         ),
