@@ -41,6 +41,7 @@ import '../../providers/gym_treadmill_provider.dart';
 import '../../providers/ownoop_provider.dart';
 import '../onboarding/connect_ownoop_screen.dart';
 import 'computers_page.dart';
+import 'hilo_calibration_page.dart';
 import '../../providers/nearby_sync_provider.dart';
 
 class ConnectionsTab extends ConsumerWidget {
@@ -129,6 +130,8 @@ class ConnectionsTab extends ConsumerWidget {
               disconnect: () =>
                   ref.read(connectionActionsProvider).disconnect(e.$1),
             ),
+            if (e.$1 == ConnectionType.bloodPressure && !communityEdition)
+              const HiloCalibrationSettingsTile(),
             if (e.$1 == ConnectionType.coros) ...[
               ConnectionCard(
                 label: ownoopConnectionLabel,

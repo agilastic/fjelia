@@ -19100,6 +19100,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.'**
   String get chestStrapReminderBody;
+
+  /// No description provided for @hiloCalibrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo calibration'**
+  String get hiloCalibrationTitle;
+
+  /// No description provided for @hiloCalibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pod and cuff together'**
+  String get hiloCalibrationSubtitle;
+
+  /// No description provided for @hiloCalibrationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest for five minutes. Wear the pod on your usual wrist and the cuff on the opposite upper arm. Keep both switched on and stay still for all three rounds. Your recordings and cuff measurements will be sent to Hilo.'**
+  String get hiloCalibrationIntro;
+
+  /// No description provided for @hiloCalibrationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Hilo account, pod and cuff in Connections first.'**
+  String get hiloCalibrationRequired;
+
+  /// No description provided for @hiloCalibrationReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to calibrate'**
+  String get hiloCalibrationReady;
+
+  /// No description provided for @hiloCalibrationPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting the pod and cuff…'**
+  String get hiloCalibrationPreparing;
+
+  /// No description provided for @hiloCalibrationQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the pod signal…'**
+  String get hiloCalibrationQuality;
+
+  /// No description provided for @hiloCalibrationCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Next measurement in {seconds} s'**
+  String hiloCalibrationCountdown(int seconds);
+
+  /// No description provided for @hiloCalibrationRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement {round} of 3'**
+  String hiloCalibrationRound(int round);
+
+  /// No description provided for @hiloCalibrationUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the paired measurements to Hilo…'**
+  String get hiloCalibrationUploading;
+
+  /// No description provided for @hiloCalibrationSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo accepted the calibration.'**
+  String get hiloCalibrationSuccess;
+
+  /// No description provided for @hiloCalibrationAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo requests another step. Open the Hilo app for instructions.'**
+  String get hiloCalibrationAttention;
+
+  /// No description provided for @hiloCalibrationStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration stopped.'**
+  String get hiloCalibrationStopped;
+
+  /// No description provided for @hiloCalibrationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration is not available in this build.'**
+  String get hiloCalibrationUnavailable;
+
+  /// No description provided for @hiloCalibrationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo response: {code}'**
+  String hiloCalibrationCode(int code);
+
+  /// No description provided for @hiloCalibrationUnsupportedCuff.
+  ///
+  /// In en, this message translates to:
+  /// **'The cuff returned an unsupported measurement format. Use the Hilo app to calibrate.'**
+  String get hiloCalibrationUnsupportedCuff;
+
+  /// No description provided for @hiloCalibrationBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A Hilo operation is already running. Wait for it to finish.'**
+  String get hiloCalibrationBusy;
+
+  /// No description provided for @hiloCalibrationSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement or poor signal detected. Check the fit, sit still and try again.'**
+  String get hiloCalibrationSignal;
+
+  /// No description provided for @hiloCalibrationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.'**
+  String get hiloCalibrationError;
+
+  /// No description provided for @hiloResearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Research measurements'**
+  String get hiloResearchTitle;
+
+  /// No description provided for @hiloResearchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.'**
+  String get hiloResearchIntro;
+
+  /// No description provided for @hiloResearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on this phone: {count}'**
+  String hiloResearchCount(int count);
+
+  /// No description provided for @hiloResearchMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure now'**
+  String get hiloResearchMeasure;
+
+  /// No description provided for @hiloResearchSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone.'**
+  String get hiloResearchSaved;
+
+  /// No description provided for @hiloResearchSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder every hour for 24 hours.'**
+  String get hiloResearchSeries;
+
+  /// No description provided for @hiloResearchSeriesNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Also at night (22:00–7:00)'**
+  String get hiloResearchSeriesNight;
+
+  /// No description provided for @hiloResearchSeriesActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly reminders until {time}'**
+  String hiloResearchSeriesActive(String time);
+
+  /// No description provided for @hiloResearchSeriesStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reminders'**
+  String get hiloResearchSeriesStart;
+
+  /// No description provided for @hiloResearchSeriesStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reminders'**
+  String get hiloResearchSeriesStop;
+
+  /// No description provided for @hiloResearchNotificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. Allow them in the system settings.'**
+  String get hiloResearchNotificationsOff;
+
+  /// No description provided for @hiloResearchReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo research measurement'**
+  String get hiloResearchReminderTitle;
+
+  /// No description provided for @hiloResearchReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on the cuff, sit still for a moment and take a measurement.'**
+  String get hiloResearchReminderBody;
 }
 
 class _AppLocalizationsDelegate

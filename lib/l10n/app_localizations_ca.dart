@@ -11196,4 +11196,122 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'El pla d’avui inclou un entrenament DFA α1. Porta la banda pectoral per registrar intervals RR; els sensors òptics del canell no proporcionen les dades necessàries.';
+
+  @override
+  String get hiloCalibrationTitle => 'Calibratge de Hilo';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod i braçal junts';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Descansa cinc minuts. Porta el pod al canell habitual i el braçal al braç contrari. Mantén tots dos encesos i queda’t quiet durant els tres mesuraments. Els teus registres i mesuraments del braçal s’enviaran a Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Connecta primer el teu compte de Hilo, el pod i el braçal a Connexions.';
+
+  @override
+  String get hiloCalibrationReady => 'A punt per calibrar';
+
+  @override
+  String get hiloCalibrationPreparing => 'Connectant el pod i el braçal…';
+
+  @override
+  String get hiloCalibrationQuality => 'Comprovant el senyal del pod…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Proper mesurament en $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Mesurament $round de 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Enviant els mesuraments aparellats a Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo ha acceptat el calibratge.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo demana un altre pas. Obre l’app Hilo per veure les instruccions.';
+
+  @override
+  String get hiloCalibrationStopped => 'Calibratge aturat.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'El calibratge no està disponible en aquesta versió.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Resposta de Hilo: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'El braçal ha retornat un format de mesurament no compatible. Calibra amb l’app Hilo.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Ja hi ha una operació de Hilo en curs. Espera que acabi.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'S’ha detectat moviment o un senyal feble. Revisa l’ajust, queda’t quiet i torna-ho a provar.';
+
+  @override
+  String get hiloCalibrationError =>
+      'No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.';
+
+  @override
+  String get hiloResearchTitle => 'Mesures de recerca';
+
+  @override
+  String get hiloResearchIntro =>
+      'El pod i el maniguet mesuren alhora, i tot es queda en aquest telèfon. No s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts i engega el maniguet quan comenci la mesura.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Desades en aquest telèfon: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Mesura ara';
+
+  @override
+  String get hiloResearchSaved => 'Desada en aquest telèfon.';
+
+  @override
+  String get hiloResearchSeries => 'Un recordatori cada hora durant 24 hores.';
+
+  @override
+  String get hiloResearchSeriesNight => 'També de nit (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Recordatoris cada hora fins a $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Inicia els recordatoris';
+
+  @override
+  String get hiloResearchSeriesStop => 'Atura els recordatoris';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Les notificacions estan desactivades. Permet-les a la configuració del sistema.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Mesura de recerca Hilo';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Posa’t el maniguet, seu quiet un moment i fes una mesura.';
 }

@@ -214,6 +214,78 @@ class HiloArchiveStore extends ChangeNotifier {
       'INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       values,
     );
+    if (kind == 'calibration_cuff') {
+      final calibration = (metadata['calibration'] as Map)
+          .cast<String, dynamic>();
+      final owners = await db.rows(
+        'SELECT owner_key FROM sessions WHERE id = ?',
+        [Variable(session)],
+      );
+      if (owners.isEmpty ||
+          owners.single['owner_key'] != calibration['ownerKey']) {
+        throw const FormatException('Calibration owner mismatch');
+      }
+      if (calibration['systolic'] is! int ||
+          calibration['diastolic'] is! int ||
+          (calibration['systolic'] as int) <=
+              (calibration['diastolic'] as int)) {
+        throw const FormatException('Invalid calibration pressure order');
+      }
+      await saveCalibration(calibration);
+    } else if (kind == 'calibration_recording') {
+      await _saveCalibrationAcquisition(session, metadata);
+    }
+  }
+
+  /// A directly observed protocol round, not an inferred waveform/BP match.
+  /// Missing archive frames leave a partial group and never poison the queue.
+  Future<void> _saveCalibrationAcquisition(
+    String session,
+    Map<String, dynamic> metadata,
+  ) async {
+    final recording = Map<String, dynamic>.from(metadata['recording'] as Map);
+    if (recording['sessionId'] != session) {
+      throw const FormatException('Calibration recording session mismatch');
+    }
+    final expected = (recording['parts'] as List).cast<Map<String, dynamic>>();
+    final frames = {
+      for (final frame in await db.rows(
+        'SELECT sequence, bytes, direction, transfer FROM events WHERE session_id = ?',
+        [Variable(session)],
+      ))
+        frame['sequence']: frame,
+    };
+    final parts = <Map<String, dynamic>>[];
+    for (final part in expected) {
+      final frame = frames[part['sequence']];
+      final bytes = frame?['bytes'] as Uint8List?;
+      if (frame == null ||
+          bytes == null ||
+          frame['direction'] != 'rx_notification' ||
+          frame['transfer'] != 'raw' ||
+          part['start'] is! int ||
+          part['end'] is! int ||
+          (part['start'] as int) < 0 ||
+          (part['end'] as int) <= (part['start'] as int) ||
+          (part['end'] as int) > bytes.length) {
+        continue;
+      }
+      parts.add(part);
+    }
+    // Original events and any cuff result remain available.
+    if (parts.isEmpty) {
+      return;
+    }
+    recording['parts'] = parts;
+    if (parts.length != expected.length) recording['completeness'] = 'partial';
+    final calibrationId = recording['calibrationId'];
+    if (calibrationId != null) {
+      final known = await db.rows('SELECT id FROM calibrations WHERE id = ?', [
+        Variable(calibrationId as String),
+      ]);
+      if (known.isEmpty) recording['calibrationId'] = null;
+    }
+    await saveRecording(recording);
   }
 
   Future<void> saveResults(
@@ -225,18 +297,8 @@ class HiloArchiveStore extends ChangeNotifier {
     for (final payload in payloads) {
       final json = _canonical(payload);
       final id = sha256.convert(utf8.encode('$ownerKey\n$json')).toString();
-      final stamp = payload['dateTime'];
-      String? measured;
-      if (stamp is int) {
-        try {
-          measured = DateTime.fromMillisecondsSinceEpoch(
-            stamp,
-            isUtc: true,
-          ).toIso8601String();
-        } on ArgumentError {
-          // Preserve an out-of-range timestamp in payload_json as received.
-        }
-      }
+      // An out-of-range timestamp stays in payload_json as received.
+      final measured = hiloResultTime(payload['dateTime']);
       // Malformed/unknown payloads are still archived, without invented labels.
       int? integer(String k) => payload[k] is int ? payload[k] as int : null;
       await db.customStatement(
@@ -269,13 +331,16 @@ class HiloArchiveStore extends ChangeNotifier {
       final owner = sessions.single['owner_key'];
       final parts = (recording['parts'] as List).cast<Map<String, dynamic>>();
       if (parts.isEmpty) throw const FormatException('Recording needs frames');
+      final frames = {
+        for (final frame in await db.rows(
+          'SELECT sequence, bytes, direction, transfer FROM events WHERE session_id = ?',
+          [Variable(session)],
+        ))
+          frame['sequence']: frame,
+      };
       for (final part in parts) {
-        final frames = await db.rows(
-          'SELECT bytes, direction, transfer FROM events WHERE session_id = ? AND sequence = ?',
-          [Variable(session), Variable(part['sequence'] as int)],
-        );
-        if (frames.isEmpty) throw const FormatException('Unknown frame');
-        final frame = frames.single;
+        final frame = frames[part['sequence']];
+        if (frame == null) throw const FormatException('Unknown frame');
         final bytes = frame['bytes'] as Uint8List?;
         final start = part['start'] as int;
         final end = part['end'] as int;
@@ -518,6 +583,15 @@ class HiloArchiveStore extends ChangeNotifier {
   }
 
   /// Finds the recordings in every capture's raw frames and keeps each as a
+  /// Cuff measurements taken for research, kept on the phone only.
+  Future<int> researchMeasurementCount() async {
+    await flush();
+    final rows = await db.rows(
+      "SELECT COUNT(*) AS n FROM calibrations WHERE json_extract(metadata_json, '\$.source') = 'research-cuff'",
+    );
+    return rows.single['n'] as int;
+  }
+
   /// recording with its frames ([hiloRawDecoderVersion]); ones already kept,
   /// with their links, stay as they are. Returns how many were added.
   Future<int> decodeRecordings() async {
@@ -641,6 +715,10 @@ class HiloArchiveStore extends ChangeNotifier {
       'Experimental archive. No local BP calculation. Only explicit recording links are shown; candidate links are not confirmed labels.\n',
     );
     final events = (a['events'] as List).cast<Map<String, dynamic>>();
+    final calibrations = {
+      for (final c in (a['calibrations'] as List).cast<Map<String, dynamic>>())
+        c['id']: c,
+    };
     final results = {
       for (final r in (a['results'] as List).cast<Map<String, dynamic>>())
         r['id']: r,
@@ -668,8 +746,9 @@ class HiloArchiveStore extends ChangeNotifier {
       final links = (r['links'] as List).cast<Map<String, dynamic>>();
       for (final link in links.isEmpty ? <Map<String, dynamic>>[{}] : links) {
         final result = results[link['resultId']];
+        final cuff = calibrations[r['calibrationId']];
         out.writeln(
-          '| ${[r['id'], r['sessionId'], r['measuredAt'], parts.map((p) => "${p['sequence']} [${p['start']},${p['end']})").join(', '), hex.join('\n'), result?['systolic'], result?['diastolic'], result?['heart_rate'], link.isEmpty ? 'unassigned' : "${link['status']}: ${link['method']}", r['calibrationId']].map(cell).join(' | ')} |',
+          '| ${[r['id'], r['sessionId'], r['measuredAt'], parts.map((p) => "${p['sequence']} [${p['start']},${p['end']})").join(', '), hex.join('\n'), result?['systolic'] ?? cuff?['systolic'], result?['diastolic'] ?? cuff?['diastolic'], result?['heart_rate'] ?? cuff?['heartRate'], link.isEmpty ? (cuff == null ? 'unassigned' : 'cuff reference: same calibration acquisition') : "${link['status']}: ${link['method']}", r['calibrationId']].map(cell).join(' | ')} |',
         );
       }
     }

@@ -36,6 +36,19 @@ List<Uint8List> _recordingFrames(DateTime start) {
   ];
 }
 
+/// [t] as the manufacturer sends it: this phone's local time in UTC fields.
+int wallClock(DateTime t) {
+  final l = t.toLocal();
+  return DateTime.utc(
+    l.year,
+    l.month,
+    l.day,
+    l.hour,
+    l.minute,
+    l.second,
+  ).millisecondsSinceEpoch;
+}
+
 void main() {
   setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
   tearDownAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = false);
@@ -57,9 +70,9 @@ void main() {
     store.capture(event(seq, 'end'));
     await store.saveResults('owner-A', [
       {
-        'dateTime': start
-            .add(const Duration(minutes: 20))
-            .millisecondsSinceEpoch,
+        // Hilo writes the local wall-clock time as if it were UTC, at the
+        // middle of the 30 s recording.
+        'dateTime': wallClock(start.add(const Duration(seconds: 15))),
         'sys': 120,
         'dia': 62,
         'hr': 54,

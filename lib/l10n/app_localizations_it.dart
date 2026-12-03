@@ -11178,4 +11178,122 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Il piano di oggi include un allenamento DFA α1. Indossa la fascia cardio per registrare gli intervalli RR; i sensori ottici al polso non forniscono i dati necessari.';
+
+  @override
+  String get hiloCalibrationTitle => 'Calibrazione Hilo';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod e bracciale insieme';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Riposa per cinque minuti. Indossa il pod sul polso abituale e il bracciale sul braccio opposto. Tieni entrambi accesi e resta fermo durante le tre misurazioni. Le registrazioni e le misurazioni del bracciale saranno inviate a Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Collega prima il tuo account Hilo, il pod e il bracciale in Connessioni.';
+
+  @override
+  String get hiloCalibrationReady => 'Pronto per la calibrazione';
+
+  @override
+  String get hiloCalibrationPreparing => 'Connessione del pod e del bracciale…';
+
+  @override
+  String get hiloCalibrationQuality => 'Controllo del segnale del pod…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Prossima misurazione tra $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Misurazione $round di 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Invio delle misurazioni abbinate a Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo ha accettato la calibrazione.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo richiede un altro passaggio. Apri l’app Hilo per le istruzioni.';
+
+  @override
+  String get hiloCalibrationStopped => 'Calibrazione interrotta.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'La calibrazione non è disponibile in questa versione.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Risposta Hilo: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'Il bracciale ha restituito un formato di misurazione non supportato. Calibra con l’app Hilo.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'È già in corso un’operazione Hilo. Attendi che termini.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Rilevato movimento o segnale debole. Controlla il posizionamento, resta fermo e riprova.';
+
+  @override
+  String get hiloCalibrationError =>
+      'Impossibile completare la calibrazione. Controlla Bluetooth, la connessione internet ed entrambi i dispositivi, poi riprova.';
+
+  @override
+  String get hiloResearchTitle => 'Misurazioni di ricerca';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod e bracciale misurano insieme ed entrambi restano su questo telefono. Nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo per qualche minuto, poi avvia il bracciale quando inizia la misurazione.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Salvate su questo telefono: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Misura ora';
+
+  @override
+  String get hiloResearchSaved => 'Salvata su questo telefono.';
+
+  @override
+  String get hiloResearchSeries => 'Un promemoria ogni ora per 24 ore.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Anche di notte (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Promemoria ogni ora fino alle $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Avvia promemoria';
+
+  @override
+  String get hiloResearchSeriesStop => 'Interrompi promemoria';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Le notifiche sono disattivate. Consentile nelle impostazioni di sistema.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Misurazione di ricerca Hilo';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Indossa il bracciale, resta fermo un momento e misura.';
 }

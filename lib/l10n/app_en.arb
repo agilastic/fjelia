@@ -6117,5 +6117,72 @@
   "hiloArchiveImportJson": "Import archive or recording annotations (JSON)",
   "hiloArchiveBackupHint": "This separate research database is not included in the normal app backup or device sync. Keep the full JSON export as its backup. Storage failures are reported here; the production Hilo sync continues unchanged.",
   "chestStrapReminderTitle": "Wear your chest strap",
-  "chestStrapReminderBody": "Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed."
+  "chestStrapReminderBody": "Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.",
+  "hiloCalibrationTitle": "Hilo calibration",
+  "hiloCalibrationSubtitle": "Pod and cuff together",
+  "hiloCalibrationIntro": "Rest for five minutes. Wear the pod on your usual wrist and the cuff on the opposite upper arm. Keep both switched on and stay still for all three rounds. Your recordings and cuff measurements will be sent to Hilo.",
+  "hiloCalibrationRequired": "Connect your Hilo account, pod and cuff in Connections first.",
+  "hiloCalibrationReady": "Ready to calibrate",
+  "hiloCalibrationPreparing": "Connecting the pod and cuff…",
+  "hiloCalibrationQuality": "Checking the pod signal…",
+  "hiloCalibrationCountdown": "Next measurement in {seconds} s",
+  "hiloCalibrationRound": "Measurement {round} of 3",
+  "hiloCalibrationUploading": "Sending the paired measurements to Hilo…",
+  "hiloCalibrationSuccess": "Hilo accepted the calibration.",
+  "hiloCalibrationAttention": "Hilo requests another step. Open the Hilo app for instructions.",
+  "hiloCalibrationStopped": "Calibration stopped.",
+  "hiloCalibrationUnavailable": "Calibration is not available in this build.",
+  "hiloCalibrationCode": "Hilo response: {code}",
+  "hiloCalibrationUnsupportedCuff": "The cuff returned an unsupported measurement format. Use the Hilo app to calibrate.",
+  "hiloCalibrationBusy": "A Hilo operation is already running. Wait for it to finish.",
+  "hiloCalibrationSignal": "Movement or poor signal detected. Check the fit, sit still and try again.",
+  "hiloCalibrationError": "Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.",
+  "@hiloCalibrationCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@hiloCalibrationRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@hiloCalibrationCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloResearchTitle": "Research measurements",
+  "hiloResearchIntro": "Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.",
+  "hiloResearchCount": "Stored on this phone: {count}",
+  "hiloResearchMeasure": "Measure now",
+  "hiloResearchSaved": "Saved on this phone.",
+  "hiloResearchSeries": "A reminder every hour for 24 hours.",
+  "hiloResearchSeriesNight": "Also at night (22:00–7:00)",
+  "hiloResearchSeriesActive": "Hourly reminders until {time}",
+  "hiloResearchSeriesStart": "Start reminders",
+  "hiloResearchSeriesStop": "Stop reminders",
+  "hiloResearchNotificationsOff": "Notifications are off. Allow them in the system settings.",
+  "hiloResearchReminderTitle": "Hilo research measurement",
+  "hiloResearchReminderBody": "Put on the cuff, sit still for a moment and take a measurement.",
+  "@hiloResearchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@hiloResearchSeriesActive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

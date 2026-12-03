@@ -23,6 +23,7 @@ enum NotificationFeature {
   hrZones,
   relay,
   chestStrap,
+  hiloResearch,
 }
 
 /// A message or a coach's plan change, told on a phone without the relay's

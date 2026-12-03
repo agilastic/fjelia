@@ -11187,4 +11187,123 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'El plan de hoy incluye un entrenamiento DFA α1. Usa la banda pectoral para registrar intervalos RR; los sensores ópticos de muñeca no proporcionan los datos necesarios.';
+
+  @override
+  String get hiloCalibrationTitle => 'Calibración de Hilo';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod y manguito juntos';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Descansa cinco minutos. Lleva el pod en la muñeca habitual y el manguito en el brazo contrario. Mantén ambos encendidos y permanece quieto durante las tres mediciones. Tus registros y mediciones del manguito se enviarán a Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Conecta primero tu cuenta de Hilo, el pod y el manguito en Conexiones.';
+
+  @override
+  String get hiloCalibrationReady => 'Listo para calibrar';
+
+  @override
+  String get hiloCalibrationPreparing => 'Conectando el pod y el manguito…';
+
+  @override
+  String get hiloCalibrationQuality => 'Comprobando la señal del pod…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Próxima medición en $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Medición $round de 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Enviando las mediciones emparejadas a Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo ha aceptado la calibración.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo solicita otro paso. Abre la app Hilo para ver las instrucciones.';
+
+  @override
+  String get hiloCalibrationStopped => 'Calibración detenida.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'La calibración no está disponible en esta versión.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Respuesta de Hilo: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'El manguito devolvió un formato de medición no compatible. Calibra con la app Hilo.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Ya hay una operación de Hilo en curso. Espera a que termine.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Se detectó movimiento o una señal débil. Revisa el ajuste, permanece quieto e inténtalo de nuevo.';
+
+  @override
+  String get hiloCalibrationError =>
+      'No se pudo completar la calibración. Comprueba Bluetooth, la conexión a internet y ambos dispositivos e inténtalo de nuevo.';
+
+  @override
+  String get hiloResearchTitle => 'Mediciones de investigación';
+
+  @override
+  String get hiloResearchIntro =>
+      'El pod y el manguito miden a la vez, y todo se queda en este teléfono. No se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos e inicia el manguito cuando empiece la medición.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Guardadas en este teléfono: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Medir ahora';
+
+  @override
+  String get hiloResearchSaved => 'Guardada en este teléfono.';
+
+  @override
+  String get hiloResearchSeries =>
+      'Un recordatorio cada hora durante 24 horas.';
+
+  @override
+  String get hiloResearchSeriesNight => 'También de noche (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Recordatorios cada hora hasta $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Iniciar recordatorios';
+
+  @override
+  String get hiloResearchSeriesStop => 'Detener recordatorios';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Las notificaciones están desactivadas. Permítelas en los ajustes del sistema.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Medición de investigación Hilo';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Ponte el manguito, quédate quieto un momento y mide.';
 }

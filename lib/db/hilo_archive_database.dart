@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 part 'hilo_archive_database.g.dart';
@@ -10,7 +12,7 @@ class HiloArchiveDatabase extends _$HiloArchiveDatabase {
   HiloArchiveDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -19,11 +21,25 @@ class HiloArchiveDatabase extends _$HiloArchiveDatabase {
         await customStatement(sql);
       }
     },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await _correctResultTimes();
+    },
     beforeOpen: (_) async {
       await customStatement('PRAGMA foreign_keys = ON');
       await customStatement('PRAGMA busy_timeout = 5000');
     },
   );
+
+  /// Version 1 read the manufacturer's wall-clock time as UTC.
+  Future<void> _correctResultTimes() async {
+    for (final r in await rows('SELECT id, payload_json FROM results')) {
+      final payload = jsonDecode(r['payload_json'] as String);
+      await customStatement('UPDATE results SET measured_at = ? WHERE id = ?', [
+        payload is Map ? hiloResultTime(payload['dateTime']) : null,
+        r['id'],
+      ]);
+    }
+  }
 
   Future<List<Map<String, dynamic>>> rows(
     String sql, [
@@ -31,6 +47,28 @@ class HiloArchiveDatabase extends _$HiloArchiveDatabase {
   ]) async => [
     for (final row in await customSelect(sql, variables: args).get()) row.data,
   ];
+}
+
+/// When a manufacturer result was measured, in UTC. Its `dateTime` is the
+/// wall-clock time where it was taken, written as if it were UTC (a result
+/// shown as 16:35 CET carries 16:35Z), so it is read as this phone's local
+/// time. Null when missing or out of range.
+String? hiloResultTime(Object? stamp) {
+  if (stamp is! int) return null;
+  try {
+    final w = DateTime.fromMillisecondsSinceEpoch(stamp, isUtc: true);
+    return DateTime(
+      w.year,
+      w.month,
+      w.day,
+      w.hour,
+      w.minute,
+      w.second,
+      w.millisecond,
+    ).toUtc().toIso8601String();
+  } on ArgumentError {
+    return null;
+  }
 }
 
 const _schema = [

@@ -11190,4 +11190,122 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Vandaag staat een DFA α1-training op het programma. Draag je borstband om RR-intervallen vast te leggen; optische polssensoren leveren de benodigde gegevens niet.';
+
+  @override
+  String get hiloCalibrationTitle => 'Hilo-kalibratie';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod en manchet samen';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Rust vijf minuten. Draag de pod om je gebruikelijke pols en de manchet om de andere bovenarm. Laat beide aan en blijf stilzitten tijdens alle drie de metingen. Je opnamen en manchetmetingen worden naar Hilo gestuurd.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Verbind eerst je Hilo-account, pod en manchet bij Verbindingen.';
+
+  @override
+  String get hiloCalibrationReady => 'Klaar om te kalibreren';
+
+  @override
+  String get hiloCalibrationPreparing => 'Pod en manchet verbinden…';
+
+  @override
+  String get hiloCalibrationQuality => 'Het signaal van de pod controleren…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Volgende meting over $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Meting $round van 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'De gekoppelde metingen naar Hilo sturen…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo heeft de kalibratie geaccepteerd.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo vraagt om een volgende stap. Open de Hilo-app voor instructies.';
+
+  @override
+  String get hiloCalibrationStopped => 'Kalibratie gestopt.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'Kalibratie is niet beschikbaar in deze versie.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Hilo-antwoord: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'De manchet gaf een niet-ondersteund meetformaat terug. Kalibreer met de Hilo-app.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Er loopt al een Hilo-bewerking. Wacht tot deze klaar is.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Beweging of een zwak signaal gedetecteerd. Controleer de pasvorm, zit stil en probeer opnieuw.';
+
+  @override
+  String get hiloCalibrationError =>
+      'De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.';
+
+  @override
+  String get hiloResearchTitle => 'Onderzoeksmetingen';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod en manchet meten tegelijk, en beide blijven op deze telefoon. Er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil en start de manchet wanneer de meting begint.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Opgeslagen op deze telefoon: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Nu meten';
+
+  @override
+  String get hiloResearchSaved => 'Opgeslagen op deze telefoon.';
+
+  @override
+  String get hiloResearchSeries => 'Elk uur een herinnering, 24 uur lang.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Ook ’s nachts (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Herinneringen elk uur tot $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Herinneringen starten';
+
+  @override
+  String get hiloResearchSeriesStop => 'Herinneringen stoppen';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Meldingen staan uit. Sta ze toe in de systeeminstellingen.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Hilo-onderzoeksmeting';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Doe de manchet om, zit even stil en meet.';
 }

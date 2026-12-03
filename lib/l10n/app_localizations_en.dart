@@ -11124,4 +11124,122 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.';
+
+  @override
+  String get hiloCalibrationTitle => 'Hilo calibration';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod and cuff together';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Rest for five minutes. Wear the pod on your usual wrist and the cuff on the opposite upper arm. Keep both switched on and stay still for all three rounds. Your recordings and cuff measurements will be sent to Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Connect your Hilo account, pod and cuff in Connections first.';
+
+  @override
+  String get hiloCalibrationReady => 'Ready to calibrate';
+
+  @override
+  String get hiloCalibrationPreparing => 'Connecting the pod and cuff…';
+
+  @override
+  String get hiloCalibrationQuality => 'Checking the pod signal…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Next measurement in $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Measurement $round of 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Sending the paired measurements to Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo accepted the calibration.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo requests another step. Open the Hilo app for instructions.';
+
+  @override
+  String get hiloCalibrationStopped => 'Calibration stopped.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'Calibration is not available in this build.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Hilo response: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'The cuff returned an unsupported measurement format. Use the Hilo app to calibrate.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'A Hilo operation is already running. Wait for it to finish.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Movement or poor signal detected. Check the fit, sit still and try again.';
+
+  @override
+  String get hiloCalibrationError =>
+      'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.';
+
+  @override
+  String get hiloResearchTitle => 'Research measurements';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Stored on this phone: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Measure now';
+
+  @override
+  String get hiloResearchSaved => 'Saved on this phone.';
+
+  @override
+  String get hiloResearchSeries => 'A reminder every hour for 24 hours.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Also at night (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Hourly reminders until $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Start reminders';
+
+  @override
+  String get hiloResearchSeriesStop => 'Stop reminders';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Notifications are off. Allow them in the system settings.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Hilo research measurement';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Put on the cuff, sit still for a moment and take a measurement.';
 }

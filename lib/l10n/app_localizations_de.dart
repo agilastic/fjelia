@@ -11213,4 +11213,123 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Heute steht ein DFA-α1-Training im Plan. Trage deinen Brustgurt, um RR-Intervalle aufzuzeichnen; optische Handgelenksensoren liefern die benötigten Daten nicht.';
+
+  @override
+  String get hiloCalibrationTitle => 'Hilo-Kalibrierung';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod und Manschette gemeinsam';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Ruhe dich fünf Minuten aus. Trage den Pod am gewohnten Handgelenk und die Manschette am gegenüberliegenden Oberarm. Lass beide eingeschaltet und halte dich während aller drei Messrunden ruhig. Deine Aufzeichnungen und Manschettenmessungen werden an Hilo gesendet.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Verbinde zuerst dein Hilo-Konto, deinen Pod und deine Manschette unter Verbindungen.';
+
+  @override
+  String get hiloCalibrationReady => 'Bereit zur Kalibrierung';
+
+  @override
+  String get hiloCalibrationPreparing => 'Pod und Manschette werden verbunden…';
+
+  @override
+  String get hiloCalibrationQuality => 'Das Signal des Pods wird geprüft…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Nächste Messung in $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Messung $round von 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Die zusammengehörigen Messungen werden an Hilo gesendet…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo hat die Kalibrierung angenommen.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo fordert einen weiteren Schritt an. Öffne die Hilo-App für die Anleitung.';
+
+  @override
+  String get hiloCalibrationStopped => 'Kalibrierung gestoppt.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'Kalibrierung ist in dieser Version nicht verfügbar.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Hilo-Antwort: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'Die Manschette hat ein nicht unterstütztes Messformat gesendet. Kalibriere mit der Hilo-App.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Ein Hilo-Vorgang läuft bereits. Warte, bis er abgeschlossen ist.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Bewegung oder schlechtes Signal erkannt. Prüfe den Sitz, halte dich ruhig und versuche es erneut.';
+
+  @override
+  String get hiloCalibrationError =>
+      'Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.';
+
+  @override
+  String get hiloResearchTitle => 'Forschungsmessungen';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod und Manschette messen gleichzeitig, und beides bleibt auf diesem Telefon. Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz ein paar Minuten still und starte die Manschette, wenn die Messung beginnt.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Auf diesem Telefon gespeichert: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Jetzt messen';
+
+  @override
+  String get hiloResearchSaved => 'Auf diesem Telefon gespeichert.';
+
+  @override
+  String get hiloResearchSeries =>
+      '24 Stunden lang jede Stunde eine Erinnerung.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Auch nachts (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Stündliche Erinnerungen bis $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Erinnerungen starten';
+
+  @override
+  String get hiloResearchSeriesStop => 'Erinnerungen beenden';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Mitteilungen sind aus. Erlaube sie in den Systemeinstellungen.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Hilo-Forschungsmessung';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Leg die Manschette an, sitz kurz still und miss.';
 }

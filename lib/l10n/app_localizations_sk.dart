@@ -11164,4 +11164,122 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Dnešný plán obsahuje tréning DFA α1. Použi hrudný pás na záznam RR intervalov; optické snímače na zápästí neposkytujú potrebné údaje.';
+
+  @override
+  String get hiloCalibrationTitle => 'Kalibrácia Hilo';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod a manžeta spolu';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Odpočívaj päť minút. Pod si nasaď na obvyklé zápästie a manžetu na opačné rameno. Nechaj obe zariadenia zapnuté a počas všetkých troch meraní sa nehýb. Tvoje záznamy a merania manžetou sa odošlú do Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Najprv pripoj účet Hilo, pod a manžetu v Pripojeniach.';
+
+  @override
+  String get hiloCalibrationReady => 'Pripravené na kalibráciu';
+
+  @override
+  String get hiloCalibrationPreparing => 'Pripájanie podu a manžety…';
+
+  @override
+  String get hiloCalibrationQuality => 'Kontrola signálu podu…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Ďalšie meranie o $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Meranie $round z 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Odosielanie spárovaných meraní do Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo prijalo kalibráciu.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo vyžaduje ďalší krok. Otvor aplikáciu Hilo a pozri si pokyny.';
+
+  @override
+  String get hiloCalibrationStopped => 'Kalibrácia zastavená.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'Kalibrácia nie je v tejto verzii dostupná.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Odpoveď Hilo: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'Manžeta vrátila nepodporovaný formát merania. Kalibruj pomocou aplikácie Hilo.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Už prebieha operácia Hilo. Počkaj na jej dokončenie.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Zistený pohyb alebo slabý signál. Skontroluj nasadenie, nehýb sa a skús to znova.';
+
+  @override
+  String get hiloCalibrationError =>
+      'Kalibráciu sa nepodarilo dokončiť. Skontroluj Bluetooth, internetové pripojenie a obe zariadenia a skús to znova.';
+
+  @override
+  String get hiloResearchTitle => 'Výskumné merania';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod a manžeta merajú súčasne a všetko zostáva v tomto telefóne. Nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Niekoľko minút pokojne seď a spusti manžetu, keď sa meranie začne.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Uložené v tomto telefóne: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Merať teraz';
+
+  @override
+  String get hiloResearchSaved => 'Uložené v tomto telefóne.';
+
+  @override
+  String get hiloResearchSeries => 'Pripomienka každú hodinu počas 24 hodín.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Aj v noci (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Pripomienky každú hodinu do $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Spustiť pripomienky';
+
+  @override
+  String get hiloResearchSeriesStop => 'Zastaviť pripomienky';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Upozornenia sú vypnuté. Povoľ ich v nastaveniach systému.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Výskumné meranie Hilo';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Nasaď si manžetu, chvíľu pokojne seď a zmeraj.';
 }

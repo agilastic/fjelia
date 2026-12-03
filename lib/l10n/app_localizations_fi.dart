@@ -11155,4 +11155,122 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Tämän päivän ohjelmassa on DFA α1 -harjoitus. Käytä sykevyötä RR-välien tallentamiseen; optiset rannesensorit eivät tuota tarvittavia tietoja.';
+
+  @override
+  String get hiloCalibrationTitle => 'Hilo-kalibrointi';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod ja mansetti yhdessä';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Lepää viisi minuuttia. Pidä podia tavallisessa ranteessasi ja mansettia vastakkaisessa olkavarressa. Pidä molemmat päällä ja pysy paikallasi kaikkien kolmen mittauksen ajan. Tallenteesi ja mansettimittauksesi lähetetään Hilolle.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Yhdistä ensin Hilo-tilisi, pod ja mansetti kohdassa Yhteydet.';
+
+  @override
+  String get hiloCalibrationReady => 'Valmis kalibrointiin';
+
+  @override
+  String get hiloCalibrationPreparing => 'Yhdistetään podia ja mansettia…';
+
+  @override
+  String get hiloCalibrationQuality => 'Tarkistetaan podin signaalia…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Seuraava mittaus $seconds s kuluttua';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Mittaus $round/3';
+  }
+
+  @override
+  String get hiloCalibrationUploading =>
+      'Lähetetään yhdistetyt mittaukset Hilolle…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo hyväksyi kalibroinnin.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo pyytää lisävaihetta. Avaa Hilo-sovellus ja katso ohjeet.';
+
+  @override
+  String get hiloCalibrationStopped => 'Kalibrointi pysäytetty.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'Kalibrointi ei ole käytettävissä tässä versiossa.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Hilon vastaus: $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'Mansetti palautti mittausmuodon, jota ei tueta. Kalibroi Hilo-sovelluksella.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Hilo-toiminto on jo käynnissä. Odota sen päättymistä.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Liikettä tai heikko signaali havaittu. Tarkista istuvuus, pysy paikallasi ja yritä uudelleen.';
+
+  @override
+  String get hiloCalibrationError =>
+      'Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.';
+
+  @override
+  String get hiloResearchTitle => 'Tutkimusmittaukset';
+
+  @override
+  String get hiloResearchIntro =>
+      'Pod ja mansetti mittaavat samanaikaisesti, ja molemmat jäävät tähän puhelimeen. Mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ja käynnistä mansetti, kun mittaus alkaa.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Tallennettu tähän puhelimeen: $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Mittaa nyt';
+
+  @override
+  String get hiloResearchSaved => 'Tallennettu tähän puhelimeen.';
+
+  @override
+  String get hiloResearchSeries => 'Muistutus joka tunti 24 tunnin ajan.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Myös yöllä (22.00–7.00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Muistutukset tunnin välein $time asti';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Aloita muistutukset';
+
+  @override
+  String get hiloResearchSeriesStop => 'Lopeta muistutukset';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Ilmoitukset ovat pois päältä. Salli ne järjestelmän asetuksista.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Hilo-tutkimusmittaus';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Pue mansetti, istu hetki hiljaa ja mittaa.';
 }

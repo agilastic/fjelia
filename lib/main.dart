@@ -48,6 +48,8 @@ import 'services/relay_background.dart' show scheduleRelayInBackground;
 import 'services/short_session_reminder.dart' show ShortSessionPayload;
 import 'services/weekly_review_scheduler.dart' show WeeklyReviewPayload;
 import 'services/hr_zone_change_notice.dart' show HrZonesPayload;
+import 'services/hilo_research_series.dart' show HiloResearchPayload;
+import 'screens/settings/hilo_calibration_page.dart';
 import 'screens/settings/hr_zones_tab.dart' show HrZonesTab;
 import 'providers/week_start_provider.dart';
 import 'services/pro_analysis.dart' show ProAnalysisRef;
@@ -261,6 +263,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
           ? _onWeeklyReviewAction(r)
           : HrZonesPayload.decode(r.payload) != null
           ? _onHrZonesAction()
+          : HiloResearchPayload.decode(r.payload) != null
+          ? _onHiloResearchAction()
           : notifications.RelayNotificationPayload.decode(r.payload) != null
           ? Future<void>.sync(
               () => _openRelay(
@@ -482,6 +486,15 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
   }
 
   /// The watch changed the heart-rate zones: show them.
+  /// A research reminder opens the measurement page, ready to start.
+  Future<void> _onHiloResearchAction() async {
+    final context = await _homeContext();
+    if (context == null || !context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const HiloCalibrationPage()),
+    );
+  }
+
   Future<void> _onHrZonesAction() async {
     final context = await _homeContext();
     if (context == null || !context.mounted) return;

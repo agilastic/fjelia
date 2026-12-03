@@ -11212,4 +11212,122 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get chestStrapReminderBody =>
       'Le programme du jour comprend une séance DFA α1. Porte ta ceinture pour enregistrer les intervalles RR ; les capteurs optiques au poignet ne fournissent pas les données nécessaires.';
+
+  @override
+  String get hiloCalibrationTitle => 'Étalonnage Hilo';
+
+  @override
+  String get hiloCalibrationSubtitle => 'Pod et brassard ensemble';
+
+  @override
+  String get hiloCalibrationIntro =>
+      'Repose-toi cinq minutes. Porte le pod au poignet habituel et le brassard sur le bras opposé. Laisse les deux allumés et reste immobile pendant les trois mesures. Tes enregistrements et les mesures du brassard seront envoyés à Hilo.';
+
+  @override
+  String get hiloCalibrationRequired =>
+      'Connecte d’abord ton compte Hilo, ton pod et ton brassard dans Connexions.';
+
+  @override
+  String get hiloCalibrationReady => 'Prêt pour l’étalonnage';
+
+  @override
+  String get hiloCalibrationPreparing => 'Connexion du pod et du brassard…';
+
+  @override
+  String get hiloCalibrationQuality => 'Vérification du signal du pod…';
+
+  @override
+  String hiloCalibrationCountdown(int seconds) {
+    return 'Prochaine mesure dans $seconds s';
+  }
+
+  @override
+  String hiloCalibrationRound(int round) {
+    return 'Mesure $round sur 3';
+  }
+
+  @override
+  String get hiloCalibrationUploading => 'Envoi des mesures associées à Hilo…';
+
+  @override
+  String get hiloCalibrationSuccess => 'Hilo a accepté l’étalonnage.';
+
+  @override
+  String get hiloCalibrationAttention =>
+      'Hilo demande une étape supplémentaire. Ouvre l’app Hilo pour les instructions.';
+
+  @override
+  String get hiloCalibrationStopped => 'Étalonnage arrêté.';
+
+  @override
+  String get hiloCalibrationUnavailable =>
+      'L’étalonnage n’est pas disponible dans cette version.';
+
+  @override
+  String hiloCalibrationCode(int code) {
+    return 'Réponse Hilo : $code';
+  }
+
+  @override
+  String get hiloCalibrationUnsupportedCuff =>
+      'Le brassard a renvoyé un format de mesure non pris en charge. Utilise l’app Hilo pour l’étalonnage.';
+
+  @override
+  String get hiloCalibrationBusy =>
+      'Une opération Hilo est déjà en cours. Attends qu’elle se termine.';
+
+  @override
+  String get hiloCalibrationSignal =>
+      'Mouvement ou signal faible détecté. Vérifie le positionnement, reste immobile et réessaie.';
+
+  @override
+  String get hiloCalibrationError =>
+      'L’étalonnage n’a pas pu aboutir. Vérifie Bluetooth, la connexion internet et les deux appareils, puis réessaie.';
+
+  @override
+  String get hiloResearchTitle => 'Mesures de recherche';
+
+  @override
+  String get hiloResearchIntro =>
+      'Le pod et le brassard mesurent en même temps, et tout reste sur ce téléphone. Rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes, puis lance le brassard quand la mesure commence.';
+
+  @override
+  String hiloResearchCount(int count) {
+    return 'Enregistrées sur ce téléphone : $count';
+  }
+
+  @override
+  String get hiloResearchMeasure => 'Mesurer maintenant';
+
+  @override
+  String get hiloResearchSaved => 'Enregistrée sur ce téléphone.';
+
+  @override
+  String get hiloResearchSeries =>
+      'Un rappel toutes les heures pendant 24 heures.';
+
+  @override
+  String get hiloResearchSeriesNight => 'Aussi la nuit (22:00–7:00)';
+
+  @override
+  String hiloResearchSeriesActive(String time) {
+    return 'Rappels toutes les heures jusqu’à $time';
+  }
+
+  @override
+  String get hiloResearchSeriesStart => 'Démarrer les rappels';
+
+  @override
+  String get hiloResearchSeriesStop => 'Arrêter les rappels';
+
+  @override
+  String get hiloResearchNotificationsOff =>
+      'Les notifications sont désactivées. Autorise-les dans les réglages du système.';
+
+  @override
+  String get hiloResearchReminderTitle => 'Mesure de recherche Hilo';
+
+  @override
+  String get hiloResearchReminderBody =>
+      'Mets le brassard, reste au calme un instant et mesure.';
 }
