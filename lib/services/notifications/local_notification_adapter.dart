@@ -307,6 +307,9 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     if (n.feature == NotificationFeature.relay) {
       return _scheduleRelay(n);
     }
+    if (n.feature == NotificationFeature.chestStrap) {
+      return _scheduleChestStrap(n);
+    }
     final nutrition = n.feature == NotificationFeature.nutrition;
     await _plugin.zonedSchedule(
       id: n.id,
@@ -437,6 +440,31 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
   }
 
   /// The athlete's watch changed their heart-rate zones: a tap opens them.
+  Future<void> _scheduleChestStrap(ScheduledNotification n) async {
+    await _plugin.zonedSchedule(
+      id: n.id,
+      title: n.title,
+      body: n.body,
+      payload: n.payload,
+      scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
+      androidScheduleMode: fln.AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: fln.NotificationDetails(
+        android: fln.AndroidNotificationDetails(
+          'chest_strap',
+          tr.chestStrapReminderTitle,
+          importance: fln.Importance.defaultImportance,
+          priority: fln.Priority.defaultPriority,
+          category: fln.AndroidNotificationCategory.reminder,
+          styleInformation: const fln.BigTextStyleInformation(''),
+        ),
+        iOS: const fln.DarwinNotificationDetails(
+          threadIdentifier: 'chest_strap',
+          presentBadge: false,
+        ),
+      ),
+    );
+  }
+
   Future<void> _scheduleHrZones(ScheduledNotification n) async {
     await _plugin.zonedSchedule(
       id: n.id,

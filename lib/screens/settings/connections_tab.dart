@@ -19,6 +19,7 @@ import '../../providers/mywhoosh_provider.dart';
 import '../../providers/polar_h10_provider.dart';
 import '../../providers/polar_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/connection_card.dart';
 import '../../widgets/scale_pairing_tile.dart';
 import '../../widgets/bp_monitors.dart' show BpConnectionTiles;
 import '../../widgets/hrv_reminder_tile.dart';
@@ -37,6 +38,10 @@ import '../../providers/indoor_recording_provider.dart';
 import '../../widgets/manual_activity_sheet.dart';
 import '../../widgets/gym_treadmill_sheet.dart';
 import '../../providers/gym_treadmill_provider.dart';
+import '../../providers/ownoop_provider.dart';
+import '../onboarding/connect_ownoop_screen.dart';
+import 'computers_page.dart';
+import '../../providers/nearby_sync_provider.dart';
 
 class ConnectionsTab extends ConsumerWidget {
   const ConnectionsTab({super.key});
@@ -50,27 +55,31 @@ class ConnectionsTab extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          ConnectionCard(
+            label: context.l10n.syncComputers,
+            detail: context.l10n.syncComputersSubtitle,
+            connected:
+                ref.watch(syncPeersProvider).valueOrNull?.isNotEmpty ?? false,
+            screen: const ComputersPage(),
+          ),
           if (systemHealthAvailable) ...[
             SectionLabel(context.l10n.appleHealth),
-            _Connection(
-              context.l10n.appleHealth,
-              ref.watch(healthConnectPermissionProvider).valueOrNull ?? false,
-              const ConnectHealthScreen(fromOnboarding: true),
+            ConnectionCard(
+              label: context.l10n.appleHealth,
+              connected:
+                  ref.watch(healthConnectPermissionProvider).valueOrNull ??
+                  false,
+              screen: const ConnectHealthScreen(fromOnboarding: true),
             ),
           ],
           SectionLabel(context.l10n.connectedServices),
-          ListTile(
-            leading: const Icon(Icons.fitness_center, color: mint),
-            title: Text(context.l10n.gymTitle),
-            subtitle: Text(
-              ref.watch(matrixXidSessionProvider).valueOrNull != null
-                  ? context.l10n.connected
-                  : context.l10n.gymDescription,
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => showAppSheet(context, const GymTreadmillSheet()),
-          ),
           for (final e in <(ConnectionType, String, bool, Widget)>[
+            (
+              ConnectionType.polar,
+              context.l10n.polar,
+              ref.watch(polarConnectedProvider).valueOrNull ?? false,
+              const ConnectPolarScreen(fromOnboarding: true),
+            ),
             (
               ConnectionType.garmin,
               context.l10n.garminConnect,
@@ -112,28 +121,40 @@ class ConnectionsTab extends ConsumerWidget {
               ref.watch(myWhooshConnectedProvider).valueOrNull ?? false,
               const ConnectMyWhooshScreen(),
             ),
-            (
-              ConnectionType.polar,
-              context.l10n.polar,
-              ref.watch(polarConnectedProvider).valueOrNull ?? false,
-              const ConnectPolarScreen(fromOnboarding: true),
-            ),
-          ])
-            _Connection(
-              e.$2,
-              e.$3,
-              e.$4,
+          ]) ...[
+            ConnectionCard(
+              label: e.$2,
+              connected: e.$3,
+              screen: e.$4,
               disconnect: () =>
                   ref.read(connectionActionsProvider).disconnect(e.$1),
             ),
+            if (e.$1 == ConnectionType.coros) ...[
+              ConnectionCard(
+                label: ownoopConnectionLabel,
+                connected: ref.watch(ownoopPairedProvider).valueOrNull != null,
+                screen: const ConnectOwnoopScreen(),
+                disconnect: () => ref.read(ownoopActionsProvider).forget(),
+              ),
+              ConnectionCard(
+                label: context.l10n.gymTitle,
+                connected:
+                    ref.watch(matrixXidSessionProvider).valueOrNull != null,
+                screen: const GymTreadmillSheet(asPage: true),
+                disconnect: () =>
+                    ref.read(gymTreadmillActionsProvider).disconnect(),
+              ),
+            ],
+          ],
           // Blood pressure over Bluetooth: the Hilo pod, the Hilo cuff and
           // each Omron or standard monitor, one entry each.
           SectionLabel(context.l10n.bpMonitorsTitle),
           if (!communityEdition)
-            _Connection(
-              'Hilo Pod',
-              ref.watch(hiloBleConnectedProvider).valueOrNull ?? false,
-              const ConnectHiloBleScreen(fromOnboarding: true),
+            ConnectionCard(
+              label: 'Hilo Pod',
+              connected:
+                  ref.watch(hiloBleConnectedProvider).valueOrNull ?? false,
+              screen: const ConnectHiloBleScreen(fromOnboarding: true),
             ),
           const BpConnectionTiles(),
           if (systemHealthAvailable) ...[
@@ -153,21 +174,23 @@ class ConnectionsTab extends ConsumerWidget {
           SectionLabel(context.l10n.renphoScaleBle),
           const ScalePairingTile(),
           SectionLabel(context.l10n.polarH10HrvStrapBle),
-          _Connection(
-            ref.watch(polarH10PairedProvider).valueOrNull?.name ??
+          ConnectionCard(
+            label:
+                ref.watch(polarH10PairedProvider).valueOrNull?.name ??
                 context.l10n.polarH10,
-            ref.watch(polarH10PairedProvider).valueOrNull != null,
-            const ConnectPolarH10Screen(fromOnboarding: true),
+            connected: ref.watch(polarH10PairedProvider).valueOrNull != null,
+            screen: const ConnectPolarH10Screen(fromOnboarding: true),
             disconnect: () => ref.read(polarH10ActionsProvider).unpair(),
           ),
           const PolarH10BatteryTile(),
           HrvReminderTile(),
           SectionLabel(context.l10n.indoorTitle),
-          _Connection(
-            ref.watch(indoorPairedProvider).valueOrNull?.name ??
+          ConnectionCard(
+            label:
+                ref.watch(indoorPairedProvider).valueOrNull?.name ??
                 context.l10n.indoorEquipment,
-            ref.watch(indoorPairedProvider).valueOrNull != null,
-            const ManualActivitySheet(),
+            connected: ref.watch(indoorPairedProvider).valueOrNull != null,
+            screen: const ManualActivitySheet(asPage: true),
             disconnect: () => ref.read(indoorActionsProvider).forgetEquipment(),
           ),
           SectionLabel(context.l10n.dataSourcePriority),
@@ -229,6 +252,9 @@ class ConnectionsTab extends ConsumerWidget {
                                       'garmin_api': context.l10n.garminApi,
                                       'renpho': context.l10n.renphoScale,
                                       'fjelia_ecg': 'Fjelia · H10',
+                                      'whoop': 'Ownoop',
+                                      'ownoop': 'Ownoop',
+                                      'noop': 'Ownoop',
                                     }[source] ??
                                     source,
                               ),
@@ -255,50 +281,4 @@ class ConnectionsTab extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _Connection extends StatelessWidget {
-  const _Connection(this.label, this.connected, this.screen, {this.disconnect});
-  final Future<void> Function()? disconnect;
-  final String label;
-  final bool connected;
-  final Widget screen;
-  @override
-  Widget build(BuildContext context) => SectionCard(
-    child: ListTile(
-      contentPadding: EdgeInsets.zero,
-      dense: true,
-      leading: Icon(Icons.link, color: connected ? mint : muted),
-      title: Text(label),
-      subtitle: Text(
-        connected ? context.l10n.connected : context.l10n.notConnected,
-        style: TextStyle(color: muted, fontSize: 10),
-      ),
-      trailing: connected && disconnect != null
-          ? TextButton(
-              onPressed: () async {
-                if (await confirmAction(
-                      context,
-                      context.l10n.disconnectLabel(label),
-                      context.l10n.yourSavedMeasurementsWillRemain,
-                    ) &&
-                    context.mounted) {
-                  await runUiAction(context, disconnect!);
-                }
-              },
-              child: Text(
-                context.l10n.disconnect,
-                style: TextStyle(color: Colors.redAccent, fontSize: 10),
-              ),
-            )
-          : Text(
-              connected ? context.l10n.manage : context.l10n.connect,
-              style: const TextStyle(color: mint, fontSize: 11),
-            ),
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute<void>(builder: (_) => screen),
-      ),
-    ),
-  );
 }

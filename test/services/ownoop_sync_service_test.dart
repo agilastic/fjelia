@@ -1,0 +1,232 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:fjelia/services/ownoop_ble_transport.dart';
+import 'package:fjelia/services/ownoop_history_store.dart';
+import 'package:fjelia/services/ownoop_sync_service.dart';
+import 'package:fjelia_core/services/ownoop_framing.dart';
+import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'ownoop_protocol_test.dart'
+    show ownoopTestNow, ownoopTestHistory, ownoopTestMetadata;
+
+class _Strap implements OwnoopTransport {
+  _Strap(this.family);
+  final DeviceFamily family;
+  final stream = StreamController<OwnoopNotification>.broadcast();
+  final commands = <OwnoopPacket>[];
+  bool corrupt = false, finish = true, sendData = true;
+  int connections = 0;
+  @override
+  Stream<OwnoopNotification> get notifications => stream.stream;
+  @override
+  Future<List<OwnoopDevice>> scan() async => [];
+  @override
+  Future<void> connect(OwnoopDevice device) async {
+    connections++;
+  }
+
+  void emit(List<int> frame) => stream.add(OwnoopNotification('data', frame));
+  @override
+  Future<void> write(List<int> frame) async {
+    final packet = OwnoopPacket.decode(frame, family);
+    commands.add(packet);
+    if (packet.code == 11) {
+      emit(
+        ownoopFrame([
+          36,
+          packet.sequence,
+          11,
+          0,
+          0,
+          ...ownoopLe32(ownoopTestNow.millisecondsSinceEpoch ~/ 1000),
+        ], family: family),
+      );
+    }
+    if (packet.code == 22 && sendData) {
+      emit(ownoopTestMetadata(family, 1));
+      final history = ownoopTestHistory(family);
+      if (corrupt) history[history.length - 1] ^= 1;
+      emit(history);
+      emit(ownoopTestMetadata(family, 2));
+    }
+    if (packet.code == 23 && finish) emit(ownoopTestMetadata(family, 3));
+  }
+
+  @override
+  Future<void> close() async {}
+}
+
+class _Sink implements OwnoopHistorySink {
+  final saved = <List<OwnoopPacket>>[];
+  final started = Completer<void>();
+  Completer<void>? release;
+  bool fail = false;
+  @override
+  Future<int> save(
+    OwnoopDevice device,
+    List<OwnoopPacket> packets,
+    DateTime now,
+  ) async {
+    if (!started.isCompleted) started.complete();
+    if (release != null) await release!.future;
+    if (fail) throw const FileSystemException('Disk full');
+    saved.add(packets);
+    return packets.where((p) => p.sensor(now: now)?.heartRate != null).length;
+  }
+}
+
+OwnoopDevice _device(DeviceFamily family) =>
+    OwnoopDevice(id: 'test-strap', name: 'Ownoop', family: family);
+
+void main() {
+  for (final family in DeviceFamily.values) {
+    test(
+      '$family persists every record before acknowledging its trim block',
+      () async {
+        final strap = _Strap(family);
+        final sink = _Sink()..release = Completer<void>();
+        final service = OwnoopSyncService(
+          strap,
+          sink,
+          clock: () => ownoopTestNow,
+        );
+        final running = service.sync(_device(family));
+        await sink.started.future;
+        expect(strap.commands.where((p) => p.code == 23), isEmpty);
+        sink.release!.complete();
+        await running;
+        final ack = strap.commands.singleWhere((p) => p.code == 23);
+        expect(ack.payload.take(9), [
+          1,
+          ...ownoopLe32(1234),
+          ...ownoopLe32(5678),
+        ]);
+        expect(sink.saved.expand((s) => s).any((p) => p.type == 47), isTrue);
+        expect(service.state.samples, 1);
+        expect(service.state.chunks, 1);
+        expect(service.state.phase, OwnoopPhase.complete);
+        expect(strap.commands.where((p) => p.code == 120), isEmpty);
+        expect(strap.commands.where((p) => p.code == 22), hasLength(1));
+        await service.dispose();
+        await strap.stream.close();
+      },
+    );
+
+    test('$family storage failure never ACKs or marks sync complete', () async {
+      final strap = _Strap(family);
+      final sink = _Sink()..fail = true;
+      final service = OwnoopSyncService(
+        strap,
+        sink,
+        clock: () => ownoopTestNow,
+      );
+      await expectLater(
+        service.sync(_device(family)),
+        throwsA(isA<FileSystemException>()),
+      );
+      expect(strap.commands.where((p) => p.code == 23), isEmpty);
+      expect(service.state.phase, OwnoopPhase.failed);
+      expect(service.state.lastSync, isNull);
+      await service.dispose();
+      await strap.stream.close();
+    });
+
+    test('$family corrupted history is not acknowledged', () async {
+      final strap = _Strap(family)..corrupt = true;
+      final sink = _Sink();
+      final service = OwnoopSyncService(
+        strap,
+        sink,
+        clock: () => ownoopTestNow,
+      );
+      await expectLater(service.sync(_device(family)), throwsFormatException);
+      expect(strap.commands.where((p) => p.code == 23), isEmpty);
+      expect(sink.saved, isEmpty);
+      await service.dispose();
+      await strap.stream.close();
+    });
+  }
+
+  test(
+    'concurrent requests share one connection and one history request',
+    () async {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      final sink = _Sink()..release = Completer<void>();
+      final service = OwnoopSyncService(
+        strap,
+        sink,
+        clock: () => ownoopTestNow,
+      );
+      final first = service.sync(_device(strap.family));
+      final second = service.sync(_device(strap.family));
+      expect(identical(first, second), isTrue);
+      await sink.started.future;
+      sink.release!.complete();
+      await first;
+      expect(strap.connections, 1);
+      await service.dispose();
+      await strap.stream.close();
+    },
+  );
+
+  test(
+    'cancellation during storage suppresses ACK after storage completes',
+    () async {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      final sink = _Sink()..release = Completer<void>();
+      final service = OwnoopSyncService(
+        strap,
+        sink,
+        clock: () => ownoopTestNow,
+      );
+      final running = service.sync(_device(strap.family));
+      final failed = expectLater(running, throwsStateError);
+      await sink.started.future;
+      final cancel = service.cancel();
+      sink.release!.complete();
+      await cancel;
+      await failed;
+      expect(strap.commands.where((p) => p.code == 23), isEmpty);
+      expect(service.state.lastSync, isNull);
+      await service.dispose();
+      await strap.stream.close();
+    },
+  );
+
+  test('live HR traffic does not keep a stalled history sync alive', () async {
+    final strap = _Strap(DeviceFamily.ownoop5)..sendData = false;
+    final service = OwnoopSyncService(
+      strap,
+      _Sink(),
+      clock: () => ownoopTestNow,
+      idleTimeout: const Duration(milliseconds: 25),
+    );
+    final timer = Timer.periodic(
+      const Duration(milliseconds: 5),
+      (_) => strap.stream.add(const OwnoopNotification('heart', [0, 70])),
+    );
+    await expectLater(
+      service.sync(_device(strap.family)),
+      throwsA(isA<TimeoutException>()),
+    );
+    timer.cancel();
+    expect(service.state.lastSync, isNull);
+    await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('persistent Ownoop 5 feature flags require explicit opt-in', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final service = OwnoopSyncService(
+      strap,
+      _Sink(),
+      clock: () => ownoopTestNow,
+    );
+    await service.sync(_device(strap.family), enableDeepData: true);
+    expect(strap.commands.where((p) => p.code == 120), hasLength(15));
+    await service.dispose();
+    await strap.stream.close();
+  });
+}

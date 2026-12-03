@@ -11033,4 +11033,170 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'É o teu próprio código de treinador. Dá-o aos teus atletas.';
+
+  @override
+  String get ownoopBleConnection => 'Ligação Bluetooth direta';
+
+  @override
+  String get ownoopBleIntro =>
+      'Sincroniza o histórico dos sensores diretamente da tua pulseira Ownoop. Não precisas de conta Ownoop nem de internet.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Desliga primeiro a app Ownoop e os outros dispositivos. Coloca a pulseira em modo de emparelhamento e mantém-na perto. Se falhar, verifica a permissão Bluetooth e os emparelhamentos antigos nas definições do telefone.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Última sincronização concluída: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Ativar dados adicionais Ownoop 5';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Na próxima sincronização, grava definições persistentes dos sensores na pulseira. Desativar esta opção não reverte alterações anteriores.';
+
+  @override
+  String get ownoopSyncNow => 'Sincronizar agora';
+
+  @override
+  String get ownoopScanning => 'A procurar Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'A ligar e emparelhar…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'A guardar histórico. Pacotes: $frames; amostras de pulso: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Transferência concluída. Pacotes guardados: $frames; amostras de pulso: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'A sincronização não terminou. Verifica o Bluetooth, usa a pulseira, fecha Ownoop e tenta novamente. Os blocos guardados mantêm-se; o histórico não confirmado volta a ser pedido.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Bateria: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Procurar Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'O pulso é apresentado em direto e o histórico reconhecido aparece no gráfico. Todos os pacotes, incluindo intervalos RR e sensores brutos, ficam guardados localmente para futura leitura. As fases do sono, SpO₂ e recuperação ainda não são calculadas. O histórico bruto fica neste dispositivo.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Não foi encontrado Ownoop. Ativa o modo de emparelhamento e tenta novamente.';
+
+  @override
+  String get sleepReference => 'REFERÊNCIA DE SONO';
+
+  @override
+  String get sleepDeviceEstimate => 'ESTIMATIVA DO DISPOSITIVO';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Comparação automática de $nights noites anteriores; não é uma necessidade pessoal de sono medida.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      'Referência de 8 h quando o histórico não sustenta uma duração de comparação maior.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Uma noite mais longa não comprova recuperação completa após noites curtas repetidas.';
+
+  @override
+  String get sleepOwnModel => 'Orientação de sono Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Falta o início do sono; é usada a referência histórica.';
+
+  @override
+  String get sleepModelSparse =>
+      'Histórico comparável insuficiente; é usada a referência.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'O histórico de sono/vigília tem lacunas; é usada a referência histórica.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Ajuste experimental a partir do seu histórico de sono/vigília.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Comparação para o sono com início às $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Intervalo do modelo: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Cobertura de sono/vigília nas 24 h anteriores: $percent%.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Noites adequadas à calibração: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'A calibração pessoal está incompleta; o modelo usa o estado de referência.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Uma mudança de fonte interrompeu a calibração pessoal.';
+
+  @override
+  String get sleepModelLimited => 'A estimativa atingiu o limite do modelo.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short de $count noites registadas nos últimos 7 dias ficaram abaixo da referência.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Estimativa do dispositivo: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Arquivo de investigação de tramas BLE do Hilo e resultados de pressão arterial e frequência cardíaca do fabricante. Uma gravação pode abranger várias tramas. Os resultados ficam sem atribuição até serem associados explicitamente. O cálculo local da pressão arterial ainda não está disponível.';
+
+  @override
+  String get hiloArchiveExportJson => 'Exportar arquivo completo (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Exportar tabela HEX / pressão / pulso (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson => 'Importar arquivo ou anotações (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Esta base de investigação separada não está incluída na cópia habitual nem na sincronização de dispositivos. Guarde a exportação JSON completa como cópia de segurança. Os erros de armazenamento aparecem aqui; a sincronização Hilo continua sem alterações.';
+
+  @override
+  String get chestStrapReminderTitle => 'Coloca a banda peitoral';
+
+  @override
+  String get chestStrapReminderBody =>
+      'O plano de hoje inclui um treino DFA α1. Usa a banda peitoral para registar intervalos RR; os sensores óticos de pulso não fornecem os dados necessários.';
 }

@@ -10957,4 +10957,171 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'That is your own coach code. Give it to your athletes.';
+
+  @override
+  String get ownoopBleConnection => 'Direct Bluetooth connection';
+
+  @override
+  String get ownoopBleIntro =>
+      'Sync stored sensor history directly from your Ownoop strap. No Ownoop account or internet connection is needed.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Disconnect the Ownoop app and other devices first. Put your strap in pairing mode and keep it nearby. If pairing fails, check Bluetooth permission and any old pairing in your phone’s Bluetooth settings.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Last completed sync: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Enable additional Ownoop 5 data';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'On the next sync, writes persistent sensor settings to the strap. Turning this switch off does not undo earlier changes.';
+
+  @override
+  String get ownoopSyncNow => 'Sync now';
+
+  @override
+  String get ownoopScanning => 'Searching for Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Connecting and pairing…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Saving history. Frames: $frames; heart-rate samples: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Transfer finished. Saved frames: $frames; heart-rate samples: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Sync did not finish. Check Bluetooth, wear the strap, close the Ownoop app and retry. Stored chunks are kept; unconfirmed history is requested again.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Battery: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Find Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Heart rate is shown live and recognized history is added to your heart-rate chart. All history frames, including R-R and raw sensors, are kept locally for later decoding. Sleep stages, SpO₂ and recovery are not calculated yet. Raw history stays on this device.';
+
+  @override
+  String get ownoopNoDevices =>
+      'No Ownoop found. Put it in pairing mode and try again.';
+
+  @override
+  String get sleepReference => 'SLEEP REFERENCE';
+
+  @override
+  String get sleepDeviceEstimate => 'DEVICE ESTIMATE';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Automatic comparison from $nights previous nights; not a measured personal sleep need.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      '8 h reference when the history does not support a longer comparison duration.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'A longer night does not establish full recovery after repeated short sleep.';
+
+  @override
+  String get sleepOwnModel => 'Fjelia sleep orientation';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Sleep onset is missing; using the historical reference.';
+
+  @override
+  String get sleepModelSparse =>
+      'Too little comparable history; using the reference.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'Sleep/wake history has gaps; using the historical reference.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Experimental adjustment from your sleep/wake history.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Comparison for sleep starting $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Model range: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Sleep/wake coverage in the preceding 24 h: $percent%.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Suitable calibration nights: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'Personal calibration is incomplete; the model uses its reference state.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'A source change interrupted personal calibration.';
+
+  @override
+  String get sleepModelLimited => 'The estimate reached the model limit.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short of $count recorded nights in the past 7 days were below reference.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Device estimate: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Research archive of Hilo BLE frames and manufacturer BP/HR results. Recordings can span many frames. Results stay unassigned until explicitly linked. Local blood pressure calculation is not available yet.';
+
+  @override
+  String get hiloArchiveExportJson => 'Export full archive (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Export HEX / BP / HR table (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Import archive or recording annotations (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'This separate research database is not included in the normal app backup or device sync. Keep the full JSON export as its backup. Storage failures are reported here; the production Hilo sync continues unchanged.';
+
+  @override
+  String get chestStrapReminderTitle => 'Wear your chest strap';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.';
 }

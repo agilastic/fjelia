@@ -6,6 +6,7 @@ import '../../widgets/recently_deleted_sheet.dart';
 import '../../l10n/formats.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/data_export_provider.dart';
+
 import 'package:fjelia_core/models/backup_restore.dart';
 
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ import '../../providers/ecg_provider.dart';
 import 'bug_report_sheet.dart';
 import '../messages/coaching_screen.dart';
 import '../messages/messages_screen.dart';
-import 'computers_page.dart';
+import 'hilo_archive_page.dart';
 
 import 'dart:developer' show log;
 
@@ -51,13 +52,6 @@ class SystemTab extends StatelessWidget {
                 subtitle: Text(l10n.dataExportSubtitle),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => showAppSheet(context, const DataExportPage()),
-              ),
-              ListTile(
-                leading: const SettingsIcon(Icons.computer, Colors.indigo),
-                title: Text(l10n.syncComputers),
-                subtitle: Text(l10n.syncComputersSubtitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => showAppSheet(context, const ComputersPage()),
               ),
               ListTile(
                 leading: const SettingsIcon(Icons.sports, Colors.deepOrange),
@@ -177,9 +171,8 @@ class _WipeTile extends ConsumerWidget {
     );
     if (!context.mounted || sure != true) return;
     if (ref.read(deviceRecordingOwnerProvider) != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
       return;
     }
     showDialog<void>(
@@ -241,10 +234,15 @@ class DeveloperPage extends ConsumerWidget {
                   .read(planProposalLifecycleProvider)
                   .testMorning();
               if (!context.mounted) return;
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(result)));
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(result)));
             }),
+          ),
+          ListTile(
+            leading: const Icon(Icons.science_outlined),
+            title: const Text('OpenOBPM · Hilo'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showAppSheet(context, const HiloArchivePage()),
           ),
           SectionLabel(l10n.support),
           ListTile(

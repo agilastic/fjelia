@@ -75,6 +75,7 @@ class HrvNotificationActionRouter {
     if (NutritionNotificationPayload.decode(r.payload) != null ||
         MissedWorkoutPayload.decode(r.payload) != null ||
         PlanProposalPayload.decode(r.payload) != null ||
+        ChestStrapPayload.decode(r.payload) != null ||
         RelayNotificationPayload.decode(r.payload) != null ||
         ShortSessionPayload.decode(r.payload) != null) {
       await onOtherResponse?.call(r);

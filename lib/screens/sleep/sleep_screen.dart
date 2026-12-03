@@ -4,6 +4,7 @@ import '../../l10n/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fjelia_core/models/scores.dart';
 
 import '../../providers/day_data_provider.dart';
 import '../../widgets/app_widgets.dart';
@@ -11,6 +12,7 @@ import '../../widgets/data_gap_card.dart';
 import '../../widgets/metric_detail_sheet.dart';
 import '../../widgets/sleep_stages.dart';
 import '../../widgets/night_curves.dart';
+import '../../widgets/sleep_orientation_details.dart';
 
 class SleepScreen extends ConsumerWidget {
   const SleepScreen({super.key});
@@ -35,9 +37,19 @@ class SleepScreen extends ConsumerWidget {
               final score =
                   sleep?.sleepScore?.toDouble() ??
                   scores.valueOrNull?.sleep?.score;
-              final need = sleep?.sleepNeedSeconds == null
-                  ? scores.valueOrNull?.sleep?.need
-                  : Duration(seconds: sleep!.sleepNeedSeconds!);
+              final sleepScore = scores.valueOrNull?.sleep;
+              final deviceNeed = sleep?.sleepNeedSeconds;
+              final need =
+                  sleepScore?.need ??
+                  (deviceNeed != null && deviceNeed > 0
+                      ? Duration(seconds: deviceNeed)
+                      : null);
+              final deviceEstimate = sleepScore == null
+                  ? deviceNeed != null && deviceNeed > 0
+                  : sleepScore.needSource == SleepNeedSource.deviceEstimate;
+              final deviceLabel = sleepDeviceLabel(
+                sleepScore?.orientation?.deviceSource,
+              );
               final status = score == null
                   ? context.l10n.noData2
                   : score < 50
@@ -171,12 +183,42 @@ class SleepScreen extends ConsumerWidget {
                               ),
                               const SizedBox(width: 12),
                               duration(
-                                context.l10n.sleepNeeded,
+                                deviceEstimate
+                                    ? [
+                                        context.l10n.sleepDeviceEstimate,
+                                        ?deviceLabel,
+                                      ].join(' · ')
+                                    : context.l10n.sleepReference,
                                 need == null ? '—' : hours(need),
                                 mint,
                               ),
                             ],
                           ),
+                          if (need != null) ...[
+                            const SizedBox(height: 12),
+                            if (!deviceEstimate &&
+                                sleepScore?.orientation == null)
+                              Text(
+                                sleepScore?.needSource ==
+                                        SleepNeedSource.historyReference
+                                    ? context.l10n.sleepReferenceHistory(
+                                        sleepScore!.referenceNights,
+                                      )
+                                    : context.l10n.sleepReferenceDefault,
+                                style: TextStyle(fontSize: 11, color: muted),
+                                textAlign: TextAlign.center,
+                              ),
+                            Text(
+                              context.l10n.sleepReferenceCaution,
+                              style: TextStyle(fontSize: 11, color: muted),
+                              textAlign: TextAlign.center,
+                            ),
+                            if (sleepScore?.orientation case final orientation?)
+                              SleepOrientationDetails(
+                                orientation: orientation,
+                                deviceNeedSeconds: deviceNeed,
+                              ),
+                          ],
                           const SizedBox(height: 40),
                           if (sleep != null) ...[
                             SleepStagesSection(sleep: sleep),

@@ -1,0 +1,140 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../services/ownoop_ble_transport.dart';
+import '../services/ownoop_history_store.dart';
+import '../services/ownoop_sync_service.dart';
+import 'database_provider.dart';
+import 'day_data_provider.dart';
+
+export '../services/ownoop_sync_service.dart'
+    show OwnoopPhase, OwnoopSyncState, OwnoopDevice, DeviceFamily;
+
+const _storage = FlutterSecureStorage();
+const _pairingKey = 'whoop_pairing_v1';
+const _lastSyncKey = 'whoop_last_sync_v1';
+
+final ownoopTransportProvider = Provider<OwnoopTransport>((ref) {
+  final transport = OwnoopBleTransport();
+  ref.onDispose(() => unawaited(transport.dispose()));
+  return transport;
+});
+
+final ownoopHistoryStoreProvider = FutureProvider<OwnoopHistorySink>((
+  ref,
+) async {
+  final db = ref.watch(databaseProvider);
+  return OwnoopHistoryStore(db, await ownoopHistoryDirectory());
+});
+
+final ownoopServiceProvider = FutureProvider<OwnoopSyncService>((ref) async {
+  var alive = true;
+  OwnoopSyncService? created;
+  ref.onDispose(() {
+    alive = false;
+    if (created case final service?) unawaited(service.dispose());
+  });
+  final transport = ref.watch(ownoopTransportProvider);
+  final sink = await ref.watch(ownoopHistoryStoreProvider.future);
+  if (!alive) throw StateError('Ownoop provider disposed');
+  final service = OwnoopSyncService(
+    transport,
+    sink,
+    onConnected: (device) async {
+      await _storage.write(
+        key: _pairingKey,
+        value: jsonEncode({
+          'id': device.id,
+          'name': device.name,
+          'family': device.family.storageName,
+        }),
+      );
+      if (alive) ref.invalidate(ownoopPairedProvider);
+    },
+    onStored: () {
+      if (alive) ref.read(syncStatusListenerProvider.notifier).state++;
+    },
+  );
+  created = service;
+  return service;
+});
+
+final ownoopStateProvider = StreamProvider<OwnoopSyncState>((ref) async* {
+  final service = await ref.watch(ownoopServiceProvider.future);
+  yield service.state;
+  yield* service.states;
+});
+
+final ownoopPairedProvider = FutureProvider<OwnoopDevice?>((ref) async {
+  final raw = await _storage.read(key: _pairingKey);
+  if (raw == null) return null;
+  try {
+    final json = jsonDecode(raw) as Map<String, dynamic>;
+    final family = DeviceFamily.fromStorageName(json['family'] as String);
+    return OwnoopDevice(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      family: family,
+    );
+  } on Object {
+    return null;
+  }
+});
+
+final ownoopLastSyncProvider = FutureProvider<DateTime?>(
+  (ref) async =>
+      DateTime.tryParse(await _storage.read(key: _lastSyncKey) ?? ''),
+);
+
+final ownoopActionsProvider = Provider<OwnoopActions>(OwnoopActions.new);
+
+class OwnoopActions {
+  OwnoopActions(this.ref);
+  final Ref ref;
+  int _generation = 0;
+  Future<List<OwnoopDevice>> scan() async {
+    final generation = _generation;
+    final service = await ref.read(ownoopServiceProvider.future);
+    if (generation != _generation) return [];
+    final devices = await service.scan();
+    return generation == _generation ? devices : [];
+  }
+
+  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) async {
+    final generation = _generation;
+    final service = await ref.read(ownoopServiceProvider.future);
+    if (generation != _generation) return;
+    await service.sync(device, enableDeepData: enableDeepData);
+    if (generation != _generation) return;
+    await _storage.write(
+      key: _lastSyncKey,
+      value: DateTime.now().toIso8601String(),
+    );
+    ref.invalidate(ownoopLastSyncProvider);
+  }
+
+  /// Runs locally, including when the cloud sync has no internet connection.
+  Future<void> syncSaved() async {
+    final generation = _generation;
+    final device = await ref.read(ownoopPairedProvider.future);
+    if (device != null && generation == _generation) await sync(device);
+  }
+
+  Future<void> cancel() async {
+    _generation++;
+    if (!ref.exists(ownoopServiceProvider)) return;
+    final service = ref.read(ownoopServiceProvider).valueOrNull;
+    await service?.cancel();
+  }
+
+  Future<void> forget() async {
+    await cancel();
+    await _storage.delete(key: _pairingKey);
+    await _storage.delete(key: _lastSyncKey);
+    ref.invalidate(ownoopPairedProvider);
+    ref.invalidate(ownoopLastSyncProvider);
+  }
+}

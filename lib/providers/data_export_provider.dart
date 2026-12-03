@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/activity_export_service.dart';
 import '../services/backup_service.dart';
 import '../services/data_wipe_service.dart';
+import '../services/ownoop_history_store.dart' show ownoopHistoryDirectory;
+import 'ownoop_provider.dart';
+import 'hilo_archive_provider.dart';
 import 'connection_actions_provider.dart';
 import 'database_provider.dart';
 import 'nearby_sync_provider.dart' show nearbySyncProvider;
@@ -21,10 +24,14 @@ final activityExportProvider = Provider<ActivityExportService>(
 final backupServiceProvider = Provider<BackupService>(
   (ref) => BackupService(
     ref.watch(databaseProvider),
+    ownoopHistoryDirectory: ownoopHistoryDirectory,
+    hiloArchiveExport: () => ref.read(hiloArchiveProvider).exportJson(),
+    hiloArchiveImport: (a) => ref.read(hiloArchiveProvider).importJson(a),
     beforeRestore: () async {
       if (ref.read(deviceRecordingOwnerProvider) != null) {
         throw StateError(tr.recordingBeforeRestore);
       }
+      await ref.read(ownoopActionsProvider).cancel();
     },
     // The data was replaced: remove what the old data left on the phone,
     // then work out the new associations without any reminder.
@@ -53,6 +60,7 @@ final backupServiceProvider = Provider<BackupService>(
 /// be reached does not stop it), then deletes everything on this phone.
 final dataWipeProvider = Provider<Future<void> Function()>(
   (ref) => () async {
+    await ref.read(ownoopActionsProvider).cancel();
     final actions = ref.read(connectionActionsProvider);
     for (final type in ConnectionType.values) {
       if (type == ConnectionType.health) continue;
@@ -63,6 +71,11 @@ final dataWipeProvider = Provider<Future<void> Function()>(
       }
     }
     await ref.read(nearbySyncProvider.notifier).unpairAll();
+    // Close the separate research DB before the wipe removes its files.
+    if (ref.exists(hiloArchiveProvider)) {
+      await ref.read(hiloArchiveProvider).close();
+      ref.invalidate(hiloArchiveProvider);
+    }
     await DataWipeService(ref.read(databaseProvider)).wipe();
   },
 );

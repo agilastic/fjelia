@@ -6,18 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../l10n/l10n_ext.dart';
+import '../screens/onboarding/onboarding_widgets.dart';
+
 import 'package:fjelia_core/models/gym_workout.dart';
 import 'package:fjelia_core/models/training_ble_profile.dart';
+
 import '../providers/gym_treadmill_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../services/matrix_xid_client.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import 'app_widgets.dart';
 import 'ecg_sheet.dart'
     show chooseTrainingDevice, recordingDuration, shareRecordingFile;
 
 class GymTreadmillSheet extends ConsumerStatefulWidget {
-  const GymTreadmillSheet({super.key});
+  const GymTreadmillSheet({super.key, this.asPage = false});
+  final bool asPage;
   @override
   ConsumerState<GymTreadmillSheet> createState() => _GymTreadmillState();
 }
@@ -53,11 +59,20 @@ class _GymTreadmillState extends ConsumerState<GymTreadmillSheet> {
     final found = report;
     final active = ref.watch(indoorRecorderProvider).active;
     return SheetPage(
+      asPage: widget.asPage,
       title: l.gymTitle,
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(widget.asPage ? 28 : 16),
         children: [
-          Text(l.gymDescription, style: TextStyle(color: muted)),
+          if (widget.asPage)
+            OnboardingDeviceHeader(
+              icon: Icons.fitness_center_rounded,
+              color: mint,
+              title: l.gymTitle,
+              subtitle: l.gymDescription,
+            )
+          else
+            Text(l.gymDescription, style: TextStyle(color: muted)),
           const SizedBox(height: 16),
           if (busy) const LinearProgressIndicator(),
           SectionCard(
@@ -141,9 +156,8 @@ class _GymTreadmillState extends ConsumerState<GymTreadmillSheet> {
                                   '${dir.path}/fjelia-equipment-services.json',
                                 );
                                 await file.writeAsString(
-                                  const JsonEncoder.withIndent(
-                                    '  ',
-                                  ).convert(found.toJson()),
+                                  const JsonEncoder.withIndent('  ')
+                                      .convert(found.toJson()),
                                 );
                                 if (context.mounted) {
                                   await shareRecordingFile(context, file.path);

@@ -12,8 +12,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/backup_restore.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import 'media_service.dart';
 
 // Decompression and JSON parsing must not block the progress indicator.
@@ -60,7 +62,12 @@ int _extractMedia((Object source, String folder) job) {
 Map<String, dynamic> _decodeArchive(Archive archive) {
   final json = archive.findFile('backup.json');
   if (json != null) {
-    return {'payload': jsonDecode(utf8.decode(json.content as List<int>))};
+    final hilo = archive.findFile(_hiloArchivePath);
+    return {
+      'payload': jsonDecode(utf8.decode(json.content as List<int>)),
+      if (hilo != null)
+        'hilo': jsonDecode(utf8.decode(hilo.content as List<int>)),
+    };
   }
   final sqlite = archive.findFile('alzora_db.sqlite');
   final settings = archive.findFile('fjelia_settings.json');
@@ -72,6 +79,37 @@ Map<String, dynamic> _decodeArchive(Archive archive) {
     'settings': jsonDecode(utf8.decode(settings.content as List<int>)),
   };
 }
+
+// Device/chunk names are content hashes. Never accept arbitrary archive paths.
+final _ownoopArchivePath = RegExp(
+  r'^whoop/([0-9a-f]{64})/([0-9a-f]{64}\.json\.gz)$',
+);
+
+int _extractOwnoopHistory((Object source, String folder) job) {
+  final (source, folder) = job;
+  final input = source is String
+      ? InputFileStream(source)
+      : InputMemoryStream(source as List<int>);
+  try {
+    var count = 0;
+    for (final entry in ZipDecoder().decodeStream(input)) {
+      final match = _ownoopArchivePath.firstMatch(entry.name);
+      if (!entry.isFile || match == null) continue;
+      final device = Directory('$folder/${match[1]}')
+        ..createSync(recursive: true);
+      final output = OutputFileStream('${device.path}/${match[2]}');
+      entry.writeContent(output);
+      output.closeSync();
+      count++;
+    }
+    return count;
+  } finally {
+    input.closeSync();
+  }
+}
+
+/// The Hilo research archive's full export (frames, results, recordings).
+const _hiloArchivePath = 'hilo/archive.json';
 
 /// Portable data/settings backup. Credentials and provider API keys are excluded.
 /// Oldest backup schema that restores into the current database.
@@ -141,11 +179,28 @@ const _installationLocal = {
 const _reminderPreferences = 'hrv_reminder_preferences';
 
 class BackupService {
-  BackupService(this.db, {this.beforeRestore, this.afterRestore, this.mediaRoot});
+  BackupService(
+    this.db, {
+    this.beforeRestore,
+    this.afterRestore,
+    this.mediaRoot,
+    this.ownoopHistoryDirectory,
+    this.hiloArchiveExport,
+    this.hiloArchiveImport,
+  });
   final AppDatabase db;
 
   /// Where the media folder lives; the app's support folder unless given.
   final Directory? mediaRoot;
+
+  /// Raw strap history must travel in backups: acknowledged data may already
+  /// have been released by the strap. Supplied by the app's backup provider.
+  final Future<Directory> Function()? ownoopHistoryDirectory;
+
+  /// The Hilo archive lives in its own database: its full export goes into
+  /// the backup, and a restore merges it in, keeping what was captured since.
+  final Future<Map<String, dynamic>> Function()? hiloArchiveExport;
+  final Future<void> Function(Map<String, dynamic>)? hiloArchiveImport;
 
   MediaService get _media => MediaService(db, root: mediaRoot);
 
@@ -241,6 +296,35 @@ class BackupService {
           }
         }
       }
+      final ownoop = await ownoopHistoryDirectory?.call();
+      if (ownoop != null && await ownoop.exists()) {
+        await for (final file in ownoop.list(
+          recursive: true,
+          followLinks: false,
+        )) {
+          if (file is! File) continue;
+          final relative = file.path
+              .substring(ownoop.path.length + 1)
+              .replaceAll('\\', '/');
+          final name = 'whoop/$relative';
+          if (!_ownoopArchivePath.hasMatch(name)) continue;
+          encoder.addArchiveFile(
+            ArchiveFile.stream(name, InputFileStream(file.path))
+              ..compression = CompressionType.none,
+          );
+        }
+      }
+      if (hiloArchiveExport case final export?) {
+        try {
+          final bytes = utf8.encode(jsonEncode(await export()));
+          encoder.addArchiveFile(
+            ArchiveFile(_hiloArchivePath, bytes.length, bytes),
+          );
+        } catch (e) {
+          // The rest of the backup still matters more than this part.
+          log('[Backup] Hilo archive left out: $e');
+        }
+      }
     } finally {
       await encoder.close();
     }
@@ -330,6 +414,22 @@ class BackupService {
         onProgress: onProgress,
       );
       await _replaceMedia(zip);
+      final ownoop = await ownoopHistoryDirectory?.call();
+      if (ownoop != null) {
+        // Content-addressed chunks are merged, preserving raw history collected
+        // on this phone since the backup was made. Pairings are not restored.
+        await compute(_extractOwnoopHistory, (zip, ownoop.path));
+      }
+      if ((decoded['hilo'], hiloArchiveImport) case (
+        final Map hilo,
+        final import?,
+      )) {
+        try {
+          await import(hilo.cast<String, dynamic>());
+        } catch (e) {
+          log('[Backup] Hilo archive not restored: $e');
+        }
+      }
       return result;
     } finally {
       await source?.close();

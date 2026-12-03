@@ -16,6 +16,7 @@ import 'package:fjelia_core/models/scores.dart';
 import 'package:fjelia_core/services/activity_decoder.dart';
 import 'package:fjelia_core/services/score_calculator.dart';
 import 'package:fjelia_core/services/sleep_stage_estimate.dart';
+import 'package:fjelia_views/coach/sleep_orientation_reader.dart';
 import 'package:fjelia_core/services/training_form.dart';
 import 'package:fjelia_views/fjelia_views.dart'
     show
@@ -535,11 +536,9 @@ final dayScoresProvider = FutureProvider.family<DayScores, DateTime>((
   final yesterday = await db.getScoreForDate(
     day.subtract(const Duration(days: 1)),
   );
-  final recentSleep = await db.getSleepRange(7);
-  final debt = recentSleep.fold<double>(0, (sum, s) {
-    final need = (s.sleepNeedSeconds ?? 8 * 3600) / 60;
-    return sum + math.max(0, need - s.totalSleepSeconds / 60);
-  });
+  final sleepHistory = sleep == null
+      ? const <SleepRecord>[]
+      : await db.getSleepBefore(sleep.date);
 
   var scores = const ScoreCalculator().calculateAll(
     date: day,
@@ -549,7 +548,10 @@ final dayScoresProvider = FutureProvider.family<DayScores, DateTime>((
     wellness: wellness == null ? null : _wellnessFromRecord(wellness),
     activities: activities.map(decodeActivityRecord).toList(),
     previousLoad: yesterday?.strainScore ?? 0.0,
-    accumulatedSleepDebtMinutes: debt,
+    sleepHistory: sleepHistory,
+    sleepOrientation: sleep == null
+        ? null
+        : await loadSleepOrientation(db, sleep),
     userAge: age,
   );
 

@@ -84,6 +84,12 @@ import 'package:fjelia/screens/settings/credits_page.dart';
 import 'package:fjelia/screens/settings/system_tab.dart';
 import 'package:fjelia/screens/settings/bug_report_sheet.dart';
 import 'package:fjelia/screens/sleep/sleep_screen.dart';
+import 'package:fjelia/widgets/day_summary_card.dart';
+import 'package:fjelia/widgets/sleep_orientation_details.dart';
+import 'package:fjelia/screens/onboarding/connect_ownoop_screen.dart';
+import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia/widgets/gym_treadmill_sheet.dart';
+import 'package:fjelia/widgets/connection_card.dart';
 import 'package:fjelia/screens/battery/battery_screen.dart';
 import 'package:fjelia/screens/bloodpressure/bp_screen.dart';
 import 'package:fjelia/screens/renpho/renpho_screen.dart';
@@ -662,6 +668,7 @@ void main() {
           developerBuild ? findsOneWidget : findsNothing,
         );
         expect(find.widgetWithText(ListTile, l10n.dataExport), findsOneWidget);
+        expect(find.text(l10n.syncComputers), findsNothing);
       } else if (page.key == 'developer') {
         expect(
           find.byKey(const ValueKey('test-morning-proposal')),
@@ -1431,6 +1438,131 @@ void main() {
       await tester.binding.setSurfaceSize(null);
     },
   );
+  testWidgets('left sleep gauge opens the full sleep details', (tester) async {
+    await render(tester, DaySummaryCard(openLoad: () {}), 'sleep-gauge');
+    await tester.tap(find.text('SLEEP'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SleepScreen), findsOneWidget);
+    expect(find.text('HOURS OF SLEEP'), findsOneWidget);
+    expect(find.byType(SleepOrientationDetails), findsOneWidget);
+    await tester.ensureVisible(find.byType(SleepOrientationDetails));
+    await tester.tap(find.byType(ExpansionTile));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Suitable calibration nights:'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.binding.setSurfaceSize(null);
+  });
+  testWidgets('Bluetooth and treadmill connections use the service cards', (
+    tester,
+  ) async {
+    await render(
+      tester,
+      const ConnectionsTab(),
+      'connection-service-cards',
+      extra: [ownoopPairedProvider.overrideWith((ref) async => null)],
+    );
+    final title = find.text(ownoopConnectionLabel);
+    await tester.scrollUntilVisible(
+      title,
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final l10n = AppLocalizations.of(tester.element(title));
+    for (final label in [title, find.text(l10n.gymTitle)]) {
+      expect(
+        find.ancestor(of: label, matching: find.byType(SectionCard)),
+        findsOneWidget,
+      );
+    }
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(find.byType(ConnectOwnoopScreen), findsOneWidget);
+    expect(find.text(ownoopConnectionLabel), findsWidgets);
+    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNothing);
+    await tester.tap(find.byTooltip('Back').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.gymTitle));
+    await tester.pumpAndSettle();
+    expect(find.byType(GymTreadmillSheet), findsOneWidget);
+    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(
+      tester.widget<GymTreadmillSheet>(find.byType(GymTreadmillSheet)).asPage,
+      isTrue,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.binding.setSurfaceSize(null);
+  });
+  testWidgets('all connection entries open pages and return to the same list', (
+    tester,
+  ) async {
+    await render(
+      tester,
+      const ConnectionsTab(),
+      'all-connection-routes',
+      extra: [ownoopPairedProvider.overrideWith((ref) async => null)],
+    );
+    final list = tester.widget<ListView>(find.byType(ListView).first);
+    final children =
+        (list.childrenDelegate as SliverChildListDelegate).children;
+    final cards = children.whereType<ConnectionCard>().toList();
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(ConnectionsTab)),
+    );
+    final serviceLabels = cards.map((card) => card.label).toList();
+    expect(serviceLabels.first, l10n.syncComputers);
+    final polarIndex = serviceLabels.indexOf(l10n.polar);
+    expect(serviceLabels[polarIndex + 1], l10n.garminConnect);
+    expect(polarIndex, serviceLabels.contains(l10n.appleHealth) ? 2 : 1);
+    final corosIndex = serviceLabels.indexOf(l10n.coros);
+    expect(serviceLabels[corosIndex + 1], ownoopConnectionLabel);
+    expect(serviceLabels[corosIndex + 2], l10n.gymTitle);
+    final labels = [
+      for (final card in cards) card.label,
+      l10n.bpMonitorKindHiloCuff,
+      l10n.bpMonitorKindOmron,
+      l10n.renphoScaleBle2,
+    ];
+    for (final label in labels) {
+      tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await tester.pumpAndSettle();
+      final target = find.widgetWithText(ConnectionCard, label);
+      await tester.scrollUntilVisible(
+        target,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final tile = find.descendant(of: target, matching: find.byType(ListTile));
+      await Scrollable.ensureVisible(tester.element(tile), alignment: .4);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      expect(find.byType(BackButton), findsOneWidget, reason: label);
+      expect(find.byType(BottomSheet), findsNothing, reason: label);
+      final back = tester.element(find.byType(BackButton));
+      expect(
+        ModalRoute.of(back),
+        isA<MaterialPageRoute<void>>(),
+        reason: label,
+      );
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(ConnectionsTab), findsOneWidget, reason: label);
+      expect(target, findsOneWidget, reason: label);
+      expect(tester.takeException(), isNull, reason: label);
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.binding.setSurfaceSize(null);
+  });
   testWidgets('source priorities reorder, persist and reset', (tester) async {
     await render(tester, const ConnectionsTab(), 'connections');
     final scope = ProviderScope.containerOf(

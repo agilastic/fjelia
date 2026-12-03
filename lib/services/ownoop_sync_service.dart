@@ -1,0 +1,379 @@
+import 'dart:async';
+
+import 'package:fjelia_core/models/spot_hrv.dart';
+import 'package:fjelia_core/services/ownoop5_config.dart';
+import 'package:fjelia_core/services/ownoop_framing.dart';
+import 'package:fjelia_core/services/ownoop_device_family.dart';
+import 'package:fjelia_core/services/ownoop_protocol.dart';
+
+import 'ownoop_ble_transport.dart';
+import 'ownoop_history_store.dart';
+
+export 'ownoop_ble_transport.dart' show OwnoopDevice, DeviceFamily;
+
+enum OwnoopPhase { idle, scanning, connecting, syncing, complete, failed }
+
+class OwnoopSyncState {
+  const OwnoopSyncState({
+    this.phase = OwnoopPhase.idle,
+    this.frames = 0,
+    this.samples = 0,
+    this.chunks = 0,
+    this.heartRate,
+    this.battery,
+    this.rrMs = const [],
+    this.lastSync,
+  });
+  final OwnoopPhase phase;
+  final int frames, samples, chunks;
+  final int? heartRate, battery;
+  final List<double> rrMs;
+  final DateTime? lastSync;
+  bool get busy => [
+    OwnoopPhase.scanning,
+    OwnoopPhase.connecting,
+    OwnoopPhase.syncing,
+  ].contains(phase);
+}
+
+/// A foreground, single-strap session. Every frame runs through one async queue:
+/// an END cannot overtake the records before it, and ACK cannot overtake storage.
+class OwnoopSyncService {
+  OwnoopSyncService(
+    this.transport,
+    this.sink, {
+    this.onConnected,
+    this.onStored,
+    DateTime Function()? clock,
+    this.idleTimeout = const Duration(seconds: 45),
+    this.clockTimeout = const Duration(seconds: 3),
+  }) : _clock = clock ?? DateTime.now;
+  final OwnoopTransport transport;
+  final OwnoopHistorySink sink;
+  final Future<void> Function(OwnoopDevice)? onConnected;
+  final void Function()? onStored;
+  final DateTime Function() _clock;
+  final Duration idleTimeout, clockTimeout;
+  final _states = StreamController<OwnoopSyncState>.broadcast();
+  Stream<OwnoopSyncState> get states => _states.stream;
+  OwnoopSyncState state = const OwnoopSyncState();
+  final _assemblers = <String, OwnoopReassembler>{};
+  final _chunk = <OwnoopPacket>[];
+  Future<void> _queue = Future.value();
+  Future<void>? _operation;
+  StreamSubscription<OwnoopNotification>? _subscription;
+  Completer<void>? _complete;
+  Completer<int>? _clockReply;
+  Timer? _idle;
+  OwnoopDevice? _device;
+  int _seq = 0, _generation = 0, _chunkBytes = 0;
+  int? _deviceClock;
+  DateTime? _clockAt;
+  Object? _failure;
+  bool _active = false, _disposed = false;
+
+  void _emit({
+    OwnoopPhase? phase,
+    int? frames,
+    int? samples,
+    int? chunks,
+    int? heartRate,
+    int? battery,
+    List<double>? rrMs,
+    DateTime? lastSync,
+  }) {
+    if (_disposed) return;
+    state = OwnoopSyncState(
+      phase: phase ?? state.phase,
+      frames: frames ?? state.frames,
+      samples: samples ?? state.samples,
+      chunks: chunks ?? state.chunks,
+      heartRate: heartRate ?? state.heartRate,
+      battery: battery ?? state.battery,
+      rrMs: rrMs ?? state.rrMs,
+      lastSync: lastSync ?? state.lastSync,
+    );
+    _states.add(state);
+  }
+
+  Future<List<OwnoopDevice>> scan() async {
+    if (_disposed || state.busy) return [];
+    _emit(phase: OwnoopPhase.scanning);
+    try {
+      final found = await transport.scan();
+      _emit(phase: OwnoopPhase.idle);
+      return found;
+    } catch (_) {
+      _emit(phase: OwnoopPhase.failed);
+      rethrow;
+    }
+  }
+
+  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) {
+    if (_operation case final running?) return running;
+    if (_disposed || state.phase == OwnoopPhase.scanning) {
+      return Future.error(StateError('Ownoop session unavailable'));
+    }
+    final running = _sync(device, enableDeepData);
+    _operation = running;
+    running.whenComplete(() => _operation = null).ignore();
+    return running;
+  }
+
+  Future<void> _send(int command, [List<int> payload = const [0]]) async {
+    if (_failure != null || _disposed) {
+      throw StateError('Ownoop session stopped');
+    }
+    await transport.write(
+      ownoopCommand(command, ++_seq, family: _device!.family, payload: payload),
+    );
+  }
+
+  void _check(int generation) {
+    if (_disposed || generation != _generation || _failure != null) {
+      throw StateError('Ownoop session stopped');
+    }
+  }
+
+  Future<int?> _readClock() async {
+    final reply = Completer<int>();
+    _clockReply = reply;
+    try {
+      await _send(11, []);
+      return await reply.future.timeout(clockTimeout);
+    } on TimeoutException {
+      return null;
+    } finally {
+      _clockReply = null;
+    }
+  }
+
+  Future<void> _sync(OwnoopDevice device, bool deepData) async {
+    final generation = ++_generation;
+    _device = device;
+    _failure = null;
+    _seq = 0;
+    _deviceClock = null;
+    _clockAt = null;
+    _assemblers.clear();
+    _chunk.clear();
+    _chunkBytes = 0;
+    _complete = Completer<void>();
+    _complete!.future.ignore();
+    state = const OwnoopSyncState();
+    _emit(phase: OwnoopPhase.connecting);
+    _subscription = transport.notifications.listen((notification) {
+      if (generation != _generation || _disposed || _failure != null) return;
+      _queue = _queue
+          .then<void>((_) async {
+            if (generation == _generation && _failure == null && !_disposed) {
+              await _receive(notification);
+            }
+          })
+          .catchError((Object error, StackTrace stack) => _fail(error));
+    }, onError: (Object error, StackTrace stack) => _fail(error));
+    try {
+      await transport.connect(device);
+      _check(generation);
+      await onConnected?.call(device);
+      _check(generation);
+      if (device.family == DeviceFamily.ownoop5) {
+        await transport.write(device.family.clientHello!);
+        _seq = 1;
+      } else {
+        await _send(35);
+        await _send(76);
+      }
+      _check(generation);
+      final clock = device.family == DeviceFamily.ownoop4
+          ? await _readClock()
+          : null;
+      _check(generation);
+      final now = _clock().toUtc();
+      final seconds = now.millisecondsSinceEpoch ~/ 1000;
+      if (clock == null || (clock - seconds).abs() > 5) {
+        await _send(10, [...ownoopLe32(seconds), 0, 0, 0, 0]);
+        // Ownoop 4 firmware 41.17 requires the legacy ninth byte; other firmware
+        // accepts the eight-byte form. Both specify exactly the same UTC second.
+        if (device.family == DeviceFamily.ownoop4) {
+          await _send(10, [...ownoopLe32(seconds), 0, 0, 0, 0, 0]);
+        }
+        await _readClock();
+      }
+      _check(generation);
+      if (device.family == DeviceFamily.ownoop4) {
+        await _send(63, [0]); // Avoid the unsolicited high-rate raw stream.
+        await _send(26);
+        await _send(34);
+      }
+      await _send(3, [1]);
+      if (device.family == DeviceFamily.ownoop5 && deepData) {
+        // Explicit opt-in only: these are persistent sensor feature flags.
+        for (final flag in Ownoop5Config.enableR22Sequence) {
+          _check(generation);
+          await transport.write(Ownoop5Config.frame(flag, ++_seq & 255));
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+        }
+      }
+      _check(generation);
+      _active = true;
+      _emit(phase: OwnoopPhase.syncing);
+      _armIdle();
+      await _send(22);
+      await _complete!.future;
+      _check(generation);
+      _emit(phase: OwnoopPhase.complete, lastSync: _clock());
+    } catch (error) {
+      _fail(error);
+      rethrow;
+    } finally {
+      _active = false;
+      _idle?.cancel();
+      await _subscription?.cancel();
+      _subscription = null;
+      await transport.close();
+      await _queue;
+      _chunk.clear();
+      _chunkBytes = 0;
+    }
+  }
+
+  void _armIdle() {
+    _idle?.cancel();
+    _idle = Timer(
+      idleTimeout,
+      () => _fail(TimeoutException('Ownoop history paused')),
+    );
+  }
+
+  Future<void> _receive(OwnoopNotification notification) async {
+    if (notification.channel == 'heart') {
+      final heart = H10HeartRatePacket.decode(notification.bytes);
+      if (heart.bpm >= 20 && heart.bpm <= 250) {
+        _emit(heartRate: heart.bpm, rrMs: heart.rrMs);
+      }
+      return;
+    }
+    if (notification.channel == 'battery') {
+      if (notification.bytes.length == 1 && notification.bytes.single <= 100) {
+        _emit(battery: notification.bytes.single);
+      }
+      return;
+    }
+    final assembler = _assemblers.putIfAbsent(
+      notification.channel,
+      () => OwnoopReassembler(_device!.family),
+    );
+    final rejected = assembler.rejectedFrames;
+    final frames = assembler.feed(notification.bytes);
+    if (assembler.rejectedFrames != rejected) {
+      throw const FormatException(
+        'Corrupt Ownoop stream; history not acknowledged',
+      );
+    }
+    for (final frame in frames) {
+      if (_failure != null || _disposed) return;
+      final packet = OwnoopPacket.decode(frame, _device!.family);
+      if (packet.batteryPercent case final int battery) _emit(battery: battery);
+      if (packet.clockSeconds case final int seconds) {
+        _deviceClock = seconds;
+        _clockAt = _clock();
+        if (_clockReply case final reply? when !reply.isCompleted) {
+          reply.complete(seconds);
+        }
+      }
+      if (packet.type == 40) {
+        final record = packet.sensor(
+          now: _clock(),
+          clockSeconds: _deviceClock,
+          clockAt: _clockAt,
+        );
+        if (record?.heartRate case final int heart) {
+          _emit(
+            heartRate: heart,
+            rrMs: record!.rrMs.map((r) => r.toDouble()).toList(),
+          );
+        }
+      }
+      if (!_active || !packet.isOffload) continue;
+      _armIdle();
+      _chunk.add(packet);
+      _chunkBytes += frame.length;
+      if (_chunkBytes > 16 * 1024 * 1024) {
+        throw StateError('Ownoop chunk exceeds memory limit; no ACK sent');
+      }
+      if (packet.isMetadata && packet.code == 2) {
+        if (_assemblers.values.any((a) => a.hasPendingBytes)) {
+          throw const FormatException(
+            'Incomplete Ownoop notification at chunk end',
+          );
+        }
+        final endData = packet.historyEndData;
+        if (endData == null) {
+          throw const FormatException('Truncated Ownoop history boundary');
+        }
+        await _saveChunk();
+        if (!_active || _failure != null || _disposed) return;
+        await _send(23, [1, ...endData]);
+        _emit(chunks: state.chunks + 1);
+      } else if (packet.isMetadata && packet.code == 3) {
+        if (_assemblers.values.any((a) => a.hasPendingBytes)) {
+          throw const FormatException(
+            'Incomplete Ownoop notification at history end',
+          );
+        }
+        await _saveChunk();
+        if (!_active || _failure != null || _disposed) return;
+        _active = false;
+        _idle?.cancel();
+        if (!_complete!.isCompleted) _complete!.complete();
+      }
+    }
+  }
+
+  Future<void> _saveChunk() async {
+    _idle?.cancel();
+    final packets = List<OwnoopPacket>.unmodifiable(_chunk);
+    final samples = await sink.save(_device!, packets, _clock());
+    _chunk.clear();
+    _chunkBytes = 0;
+    if (!_active || _failure != null || _disposed) return;
+    _emit(
+      frames: state.frames + packets.length,
+      samples: state.samples + samples,
+    );
+    onStored?.call();
+    _armIdle();
+  }
+
+  void _fail(Object error) {
+    if (_failure != null) return;
+    _failure = error;
+    _active = false;
+    _idle?.cancel();
+    _emit(phase: OwnoopPhase.failed);
+    if (_complete case final done? when !done.isCompleted) {
+      done.completeError(error);
+    }
+    // Close promptly even if a transport operation is awaiting its own timeout.
+    transport.close().catchError((Object _) {}).ignore();
+  }
+
+  Future<void> cancel() async {
+    _generation++;
+    _fail(StateError('Ownoop sync cancelled'));
+    await transport.close();
+    try {
+      await _operation;
+    } catch (_) {
+      /* Caller receives its own failure. */
+    }
+    _emit(phase: OwnoopPhase.idle);
+  }
+
+  Future<void> dispose() async {
+    _disposed = true;
+    await cancel();
+    await _states.close();
+  }
+}

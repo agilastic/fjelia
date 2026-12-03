@@ -11045,4 +11045,171 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'C\'est ton propre code coach. Donne-le à tes athlètes.';
+
+  @override
+  String get ownoopBleConnection => 'Connexion Bluetooth directe';
+
+  @override
+  String get ownoopBleIntro =>
+      'Synchronise l’historique des capteurs directement depuis ton bracelet Ownoop. Aucun compte Ownoop ni accès internet n’est nécessaire.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Déconnecte d’abord l’app Ownoop et les autres appareils. Mets le bracelet en mode appairage et garde-le à proximité. En cas d’échec, vérifie l’autorisation Bluetooth et les anciens appairages dans les réglages du téléphone.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Dernière synchronisation terminée : $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Activer les données Ownoop 5 supplémentaires';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'À la prochaine synchronisation, écrit des réglages persistants des capteurs sur le bracelet. Désactiver cette option n’annule pas les modifications précédentes.';
+
+  @override
+  String get ownoopSyncNow => 'Synchroniser';
+
+  @override
+  String get ownoopScanning => 'Recherche de Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Connexion et appairage…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Enregistrement de l’historique. Trames : $frames ; mesures du pouls : $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Transfert terminé. Trames enregistrées : $frames ; mesures du pouls : $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'La synchronisation n’est pas terminée. Vérifie Bluetooth, porte le bracelet, ferme Ownoop et réessaie. Les blocs enregistrés sont conservés ; l’historique non confirmé sera redemandé.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Batterie : $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Rechercher Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Le pouls s’affiche en direct et l’historique reconnu apparaît dans son graphique. Toutes les trames, y compris les intervalles RR et les capteurs bruts, sont conservées localement pour un décodage ultérieur. Les phases de sommeil, la SpO₂ et la récupération ne sont pas encore calculées. L’historique brut reste sur cet appareil.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Aucun Ownoop trouvé. Active le mode appairage et réessaie.';
+
+  @override
+  String get sleepReference => 'REPÈRE DE SOMMEIL';
+
+  @override
+  String get sleepDeviceEstimate => 'ESTIMATION DE L’APPAREIL';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Comparaison automatique à partir de $nights nuits précédentes ; ce n’est pas un besoin personnel de sommeil mesuré.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      'Repère de 8 h lorsque l’historique ne justifie pas une durée de comparaison plus longue.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Une nuit plus longue ne prouve pas une récupération complète après des nuits courtes répétées.';
+
+  @override
+  String get sleepOwnModel => 'Repère de sommeil Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Le début du sommeil manque ; le repère historique est utilisé.';
+
+  @override
+  String get sleepModelSparse =>
+      'Historique comparable insuffisant ; le repère est utilisé.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'L’historique veille/sommeil comporte des lacunes ; le repère historique est utilisé.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Ajustement expérimental à partir de votre historique veille/sommeil.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Comparaison pour un sommeil débutant à $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Plage du modèle : $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Couverture veille/sommeil des 24 h précédentes : $percent %.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Nuits adaptées à l’étalonnage : $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'L’étalonnage personnel est incomplet ; le modèle utilise son état de référence.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Un changement de source a interrompu l’étalonnage personnel.';
+
+  @override
+  String get sleepModelLimited => 'L’estimation a atteint la limite du modèle.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short des $count nuits enregistrées ces 7 derniers jours étaient sous le repère.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Estimation de l’appareil : $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Archive de recherche des trames BLE Hilo et des résultats de pression artérielle et de fréquence cardiaque du fabricant. Un enregistrement peut couvrir plusieurs trames. Les résultats restent sans attribution jusqu’à leur association explicite. Le calcul local de la pression artérielle n’est pas encore disponible.';
+
+  @override
+  String get hiloArchiveExportJson => 'Exporter l’archive complète (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Exporter le tableau HEX / pression / pouls (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Importer une archive ou des annotations (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Cette base de recherche distincte n’est incluse ni dans la sauvegarde habituelle ni dans la synchronisation des appareils. Conservez l’export JSON complet comme sauvegarde. Les erreurs de stockage sont affichées ici ; la synchronisation Hilo continue sans changement.';
+
+  @override
+  String get chestStrapReminderTitle => 'Mets ta ceinture cardiaque';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Le programme du jour comprend une séance DFA α1. Porte ta ceinture pour enregistrer les intervalles RR ; les capteurs optiques au poignet ne fournissent pas les données nécessaires.';
 }

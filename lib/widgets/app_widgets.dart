@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../theme/fjelia_style.dart';
 import '../l10n/formats.dart';
+
 import 'package:fjelia_core/models/chart_point.dart';
 export 'package:fjelia_core/models/chart_point.dart';
 
@@ -56,62 +57,76 @@ class SheetPage extends StatelessWidget {
     this.titleSize,
     this.headerDivider = false,
     this.showHeader = true,
+    this.asPage = false,
   });
   final String title;
   final Widget child;
   final List<Widget> actions;
   final bool showBack, headerDivider, showHeader;
+
+  /// A pushed settings page uses the standard app bar, without sheet chrome.
+  final bool asPage;
   final Color backgroundColor;
   final double? titleSize;
   @override
-  Widget build(BuildContext context) => Material(
-    color: backgroundColor,
-    child: Column(
-      children: [
-        const SizedBox(height: 9),
-        Container(
-          width: 36,
-          height: 4,
-          decoration: BoxDecoration(
-            color: fjInk24,
-            borderRadius: BorderRadius.circular(3),
+  Widget build(BuildContext context) => asPage
+      ? Scaffold(
+          backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
+          appBar: AppBar(
+            leading: BackButton(color: duo(0xFFCCCCCC, 0xFF374151)),
+            title: Text(title),
+            actions: actions,
           ),
-        ),
-        if (showHeader)
-          SizedBox(
-            height: 52,
-            child: Row(
-              children: [
-                if (showBack)
-                  IconButton(
-                    tooltip: context.l10n.back,
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.chevron_left, size: 20),
-                  ),
-                if (!showBack) const SizedBox(width: 20),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: titleSize ?? (showBack ? 14 : 20),
-                      fontWeight: FontWeight.w700,
-                    ),
+          body: SafeArea(child: child),
+        )
+      : Material(
+          color: backgroundColor,
+          child: Column(
+            children: [
+              const SizedBox(height: 9),
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: fjInk24,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+              if (showHeader)
+                SizedBox(
+                  height: 52,
+                  child: Row(
+                    children: [
+                      if (showBack)
+                        IconButton(
+                          tooltip: context.l10n.back,
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.chevron_left, size: 20),
+                        ),
+                      if (!showBack) const SizedBox(width: 20),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: titleSize ?? (showBack ? 14 : 20),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      ...actions,
+                      IconButton(
+                        tooltip: context.l10n.close,
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close, size: 18),
+                      ),
+                    ],
                   ),
                 ),
-                ...actions,
-                IconButton(
-                  tooltip: context.l10n.close,
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close, size: 18),
-                ),
-              ],
-            ),
+              if (headerDivider) Divider(height: 1, color: fjInk12),
+              Expanded(child: child),
+            ],
           ),
-        if (headerDivider) Divider(height: 1, color: fjInk12),
-        Expanded(child: child),
-      ],
-    ),
-  );
+        );
 }
 
 class SectionCard extends StatelessWidget {

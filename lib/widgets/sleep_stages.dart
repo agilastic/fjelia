@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:fjelia_core/models/garmin_data.dart';
+
 import 'app_widgets.dart';
 
 /// Stage rows, top to bottom.
@@ -53,6 +54,7 @@ String _sleepSourceLabel(BuildContext context, String source) {
   if (normalized.contains('coros')) return 'COROS';
   if (normalized.contains('polar')) return 'Polar';
   if (normalized.contains('suunto')) return 'Suunto';
+  if (const {'whoop', 'ownoop', 'noop'}.contains(normalized)) return 'Ownoop';
   if (normalized.contains('aktiia') || normalized.contains('hilo')) {
     return 'Hilo / Aktiia';
   }

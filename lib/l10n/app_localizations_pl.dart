@@ -11053,4 +11053,171 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'To twój własny kod trenera. Daj go swoim zawodnikom.';
+
+  @override
+  String get ownoopBleConnection => 'Bezpośrednie połączenie Bluetooth';
+
+  @override
+  String get ownoopBleIntro =>
+      'Synchronizuj historię czujników bezpośrednio z opaski Ownoop. Nie potrzebujesz konta Ownoop ani internetu.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Najpierw rozłącz aplikację Ownoop i inne urządzenia. Włącz tryb parowania opaski i trzymaj ją blisko. W razie problemów sprawdź uprawnienie Bluetooth i stare parowania w ustawieniach telefonu.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Ostatnia ukończona synchronizacja: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Włącz dodatkowe dane Ownoop 5';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Przy następnej synchronizacji zapisuje trwałe ustawienia czujników w opasce. Wyłączenie tej opcji nie cofa wcześniejszych zmian.';
+
+  @override
+  String get ownoopSyncNow => 'Synchronizuj teraz';
+
+  @override
+  String get ownoopScanning => 'Szukanie Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Łączenie i parowanie…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Zapisywanie historii. Pakiety: $frames; próbki tętna: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Transfer zakończony. Zapisane pakiety: $frames; próbki tętna: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Synchronizacja nie zakończyła się. Sprawdź Bluetooth, załóż opaskę, zamknij Ownoop i spróbuj ponownie. Zapisane bloki pozostają; niepotwierdzona historia zostanie pobrana ponownie.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Bateria: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Znajdź Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Tętno jest wyświetlane na żywo, a rozpoznana historia trafia na wykres tętna. Wszystkie pakiety, w tym odstępy RR i surowe dane czujników, są zapisywane lokalnie do późniejszego odczytu. Fazy snu, SpO₂ i regeneracja nie są jeszcze obliczane. Surowa historia pozostaje na tym urządzeniu.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Nie znaleziono Ownoop. Włącz tryb parowania i spróbuj ponownie.';
+
+  @override
+  String get sleepReference => 'PUNKT ODNIESIENIA SNU';
+
+  @override
+  String get sleepDeviceEstimate => 'SZACUNEK URZĄDZENIA';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Automatyczne porównanie z $nights poprzednich nocy; nie jest to zmierzona indywidualna potrzeba snu.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      '8 godz. jako punkt odniesienia, gdy historia nie uzasadnia dłuższego czasu porównania.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Dłuższa noc nie dowodzi pełnej regeneracji po wielokrotnie zbyt krótkim śnie.';
+
+  @override
+  String get sleepOwnModel => 'Wskazówka snu Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Brakuje początku snu; używana jest historyczna wartość odniesienia.';
+
+  @override
+  String get sleepModelSparse =>
+      'Za mało porównywalnej historii; używana jest wartość odniesienia.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'Historia snu i czuwania ma luki; używana jest historyczna wartość odniesienia.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Eksperymentalna korekta na podstawie historii snu i czuwania.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Porównanie dla snu rozpoczynającego się $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Zakres modelu: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Pokrycie danych snu i czuwania z poprzednich 24 godz.: $percent%.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Noce odpowiednie do kalibracji: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'Kalibracja osobista jest niepełna; model używa stanu odniesienia.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Zmiana źródła przerwała osobistą kalibrację.';
+
+  @override
+  String get sleepModelLimited => 'Szacunek osiągnął granicę modelu.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short z $count zarejestrowanych nocy w ostatnich 7 dniach było poniżej wartości odniesienia.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Szacunek urządzenia: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Archiwum badawcze ramek BLE Hilo oraz wyników ciśnienia i tętna producenta. Jedno nagranie może obejmować wiele ramek. Wyniki pozostają nieprzypisane do czasu jawnego powiązania. Lokalne obliczanie ciśnienia nie jest jeszcze dostępne.';
+
+  @override
+  String get hiloArchiveExportJson => 'Eksportuj całe archiwum (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Eksportuj tabelę HEX / ciśnienie / tętno (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Importuj archiwum lub adnotacje nagrań (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Ta oddzielna baza badawcza nie jest objęta zwykłą kopią zapasową ani synchronizacją urządzeń. Zachowaj pełny eksport JSON jako kopię zapasową. Błędy zapisu są widoczne tutaj; synchronizacja Hilo działa bez zmian.';
+
+  @override
+  String get chestStrapReminderTitle => 'Załóż pas piersiowy';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Dzisiejszy plan obejmuje trening DFA α1. Załóż pas piersiowy, aby rejestrować odstępy RR; optyczne czujniki nadgarstkowe nie dostarczają wymaganych danych.';
 }

@@ -215,6 +215,23 @@ void main() {
       },
     );
 
+    test('a chest-strap tap reaches the app after cold launch, once', () async {
+      final response = NotificationResponse(
+        actionId: 'open',
+        payload: ChestStrapPayload(DateTime(2026, 12, 2)).encode(),
+      );
+      gateway.launch = response;
+      final results = <ActionResult>[];
+      final others = <NotificationResponse>[];
+      final router = build(results);
+      router.onOtherResponse = (r) async => others.add(r);
+      addTearDown(router.dispose);
+      await router.markReady();
+      await router.markReady();
+      expect(others, [response]);
+      expect(results, isEmpty);
+    });
+
     test('a cold-launch response is taken once', () async {
       final measure = await due('measure');
       gateway.launch = measure;

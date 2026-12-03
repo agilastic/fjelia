@@ -16,7 +16,7 @@ import 'media_provider.dart' show mediaServiceProvider;
 import 'messages_provider.dart' show messagesProvider;
 import 'sync_provider.dart' show waitForSyncToSettle;
 
-/// Settings → System → Computers: this phone pairs with Fjelia on a Mac or
+/// Settings → Connections → Computers: this phone pairs with Fjelia on a Mac or
 /// PC by its QR code and sends it its changes over the local network.
 
 /// The keychain (iOS) or keystore (Android): this phone's sync identity

@@ -10997,4 +10997,171 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'To je tvoj vlastný kód trénera. Daj ho svojim športovcom.';
+
+  @override
+  String get ownoopBleConnection => 'Priame pripojenie Bluetooth';
+
+  @override
+  String get ownoopBleIntro =>
+      'Synchronizuj históriu senzorov priamo z náramku Ownoop. Nepotrebuješ účet Ownoop ani internet.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Najprv odpoj aplikáciu Ownoop a ostatné zariadenia. Zapni režim párovania náramku a drž ho nablízku. Ak párovanie zlyhá, skontroluj povolenie Bluetooth a staré párovania v nastaveniach telefónu.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Posledná dokončená synchronizácia: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Zapnúť ďalšie údaje Ownoop 5';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Pri ďalšej synchronizácii zapíše trvalé nastavenia senzorov do náramku. Vypnutie tejto možnosti nevráti predchádzajúce zmeny.';
+
+  @override
+  String get ownoopSyncNow => 'Synchronizovať teraz';
+
+  @override
+  String get ownoopScanning => 'Hľadá sa Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Pripájanie a párovanie…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Ukladá sa história. Pakety: $frames; vzorky tepu: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Prenos dokončený. Uložené pakety: $frames; vzorky tepu: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Synchronizácia sa nedokončila. Skontroluj Bluetooth, nasaď si náramok, zatvor Ownoop a skús to znova. Uložené bloky zostanú; nepotvrdená história sa vyžiada znovu.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Batéria: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Nájsť Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Tep sa zobrazuje naživo a rozpoznaná história sa pridáva do grafu tepu. Všetky pakety vrátane intervalov RR a surových senzorov sa uchovávajú lokálne na neskoršie dekódovanie. Fázy spánku, SpO₂ a regenerácia sa ešte nepočítajú. Surová história zostáva v tomto zariadení.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Ownoop sa nenašiel. Zapni režim párovania a skús to znova.';
+
+  @override
+  String get sleepReference => 'REFERENČNÝ SPÁNOK';
+
+  @override
+  String get sleepDeviceEstimate => 'ODHAD ZARIADENIA';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Automatické porovnanie z $nights predchádzajúcich nocí; nejde o nameranú osobnú potrebu spánku.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      'Referencia 8 h, keď história nepodporuje dlhšie porovnávacie trvanie.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Dlhšia noc nedokazuje úplné zotavenie po opakovane krátkom spánku.';
+
+  @override
+  String get sleepOwnModel => 'Spánková orientácia Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Chýba začiatok spánku; používa sa historická referencia.';
+
+  @override
+  String get sleepModelSparse =>
+      'Príliš málo porovnateľnej histórie; používa sa referencia.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'História spánku a bdenia má medzery; používa sa historická referencia.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Experimentálna úprava podľa histórie spánku a bdenia.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Porovnanie pre spánok začínajúci $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Rozsah modelu: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Pokrytie spánku a bdenia za predchádzajúcich 24 h: $percent %.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Vhodné kalibračné noci: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'Osobná kalibrácia je neúplná; model používa referenčný stav.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Zmena zdroja prerušila osobnú kalibráciu.';
+
+  @override
+  String get sleepModelLimited => 'Odhad dosiahol hranicu modelu.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short z $count zaznamenaných nocí za posledných 7 dní bolo pod referenciou.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Odhad zariadenia: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Výskumný archív rámcov BLE Hilo a výsledkov krvného tlaku a pulzu od výrobcu. Jeden záznam môže zahŕňať mnoho rámcov. Výsledky zostávajú nepriradené až do výslovného prepojenia. Lokálny výpočet krvného tlaku zatiaľ nie je dostupný.';
+
+  @override
+  String get hiloArchiveExportJson => 'Exportovať celý archív (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Exportovať tabuľku HEX / tlak / pulz (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Importovať archív alebo poznámky k záznamom (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Táto samostatná výskumná databáza nie je súčasťou bežnej zálohy ani synchronizácie zariadení. Úplný export JSON si ponechajte ako zálohu. Chyby ukladania sa zobrazia tu; synchronizácia Hilo pokračuje bez zmien.';
+
+  @override
+  String get chestStrapReminderTitle => 'Nasaď si hrudný pás';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Dnešný plán obsahuje tréning DFA α1. Použi hrudný pás na záznam RR intervalov; optické snímače na zápästí neposkytujú potrebné údaje.';
 }

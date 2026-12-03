@@ -11030,4 +11030,170 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'És el teu propi codi d\'entrenador. Dona\'l als teus atletes.';
+
+  @override
+  String get ownoopBleConnection => 'Connexió Bluetooth directa';
+
+  @override
+  String get ownoopBleIntro =>
+      'Sincronitza l’historial dels sensors directament de la teva polsera Ownoop. No cal compte Ownoop ni internet.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Desconnecta primer l’app Ownoop i altres dispositius. Posa la polsera en mode d’aparellament i mantén-la a prop. Si falla, revisa el permís Bluetooth i els aparellaments antics als ajustos del telèfon.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Última sincronització completada: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Activa dades addicionals de Ownoop 5';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'A la propera sincronització, desa ajustos persistents dels sensors a la polsera. Desactivar aquesta opció no desfà els canvis anteriors.';
+
+  @override
+  String get ownoopSyncNow => 'Sincronitza ara';
+
+  @override
+  String get ownoopScanning => 'Cercant Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Connectant i aparellant…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Desant l’historial. Paquets: $frames; mostres de pols: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Transferència acabada. Paquets desats: $frames; mostres de pols: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'La sincronització no ha acabat. Revisa Bluetooth, posa’t la polsera, tanca Ownoop i torna-ho a provar. Els blocs desats es conserven; l’historial no confirmat es torna a sol·licitar.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Bateria: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Cerca Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'El pols es mostra en directe i l’historial reconegut apareix al gràfic. Tots els paquets, inclosos intervals RR i sensors en brut, es desen localment per llegir-los més endavant. Encara no es calculen fases del son, SpO₂ ni recuperació. L’historial en brut es queda en aquest dispositiu.';
+
+  @override
+  String get ownoopNoDevices =>
+      'No s’ha trobat cap Ownoop. Activa el mode d’aparellament i torna-ho a provar.';
+
+  @override
+  String get sleepReference => 'REFERÈNCIA DE SON';
+
+  @override
+  String get sleepDeviceEstimate => 'ESTIMACIÓ DEL DISPOSITIU';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Comparació automàtica de $nights nits anteriors; no és una necessitat personal de son mesurada.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      'Referència de 8 h si l’historial no avala una durada de comparació més llarga.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Una nit més llarga no demostra una recuperació completa després de dormir poc repetidament.';
+
+  @override
+  String get sleepOwnModel => 'Orientació de son Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Falta l’inici del son; s’utilitza la referència històrica.';
+
+  @override
+  String get sleepModelSparse =>
+      'Massa poc historial comparable; s’utilitza la referència.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'L’historial de son/vigília té buits; s’utilitza la referència històrica.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Ajust experimental a partir de l’historial de son/vigília.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Comparació per al son que comença a $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Interval del model: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Cobertura de son/vigília en les 24 h anteriors: $percent%.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Nits adequades per al calibratge: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'El calibratge personal és incomplet; el model utilitza l’estat de referència.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Un canvi de font ha interromput el calibratge personal.';
+
+  @override
+  String get sleepModelLimited => 'L’estimació ha arribat al límit del model.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short de $count nits registrades els últims 7 dies eren per sota de la referència.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Estimació del dispositiu: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Arxiu de recerca de trames BLE de Hilo i resultats de pressió arterial i pols del fabricant. Un enregistrament pot incloure moltes trames. Els resultats queden sense assignar fins que es vinculen explícitament. El càlcul local de pressió arterial encara no està disponible.';
+
+  @override
+  String get hiloArchiveExportJson => 'Exporta l’arxiu complet (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Exporta la taula HEX / pressió / pols (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson => 'Importa un arxiu o anotacions (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Aquesta base de recerca separada no s’inclou a la còpia habitual ni a la sincronització de dispositius. Conserva l’exportació JSON completa com a còpia de seguretat. Els errors d’emmagatzematge es mostren aquí; la sincronització de Hilo continua sense canvis.';
+
+  @override
+  String get chestStrapReminderTitle => 'Posa’t la banda pectoral';
+
+  @override
+  String get chestStrapReminderBody =>
+      'El pla d’avui inclou un entrenament DFA α1. Porta la banda pectoral per registrar intervals RR; els sensors òptics del canell no proporcionen les dades necessàries.';
 }

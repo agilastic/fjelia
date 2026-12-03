@@ -5986,5 +5986,136 @@
   "criticalPowerLine": "Critical power {cp} W · W′ {wPrime} kJ this year",
   "@bestPowerYears": {"placeholders": {"year": {"type": "String"}, "last": {"type": "String"}}},
   "@criticalPowerLine": {"placeholders": {"cp": {"type": "String"}, "wPrime": {"type": "String"}}},
-  "addCoachOwnCode": "That is your own coach code. Give it to your athletes."
+  "addCoachOwnCode": "That is your own coach code. Give it to your athletes.",
+  "ownoopBleConnection": "Direct Bluetooth connection",
+  "ownoopBleIntro": "Sync stored sensor history directly from your Ownoop strap. No Ownoop account or internet connection is needed.",
+  "ownoopPairingHint": "Disconnect the Ownoop app and other devices first. Put your strap in pairing mode and keep it nearby. If pairing fails, check Bluetooth permission and any old pairing in your phone’s Bluetooth settings.",
+  "ownoopLastSync": "Last completed sync: {date}",
+  "ownoopDeepData": "Enable additional Ownoop 5 data",
+  "ownoopDeepDataHint": "On the next sync, writes persistent sensor settings to the strap. Turning this switch off does not undo earlier changes.",
+  "ownoopSyncNow": "Sync now",
+  "ownoopScanning": "Searching for Ownoop…",
+  "ownoopConnecting": "Connecting and pairing…",
+  "ownoopSyncProgress": "Saving history. Frames: {frames}; heart-rate samples: {samples}.",
+  "ownoopSyncComplete": "Transfer finished. Saved frames: {frames}; heart-rate samples: {samples}.",
+  "ownoopSyncError": "Sync did not finish. Check Bluetooth, wear the strap, close the Ownoop app and retry. Stored chunks are kept; unconfirmed history is requested again.",
+  "ownoopBattery": "Battery: {percent}%",
+  "ownoopScan": "Find Ownoop",
+  "ownoopDataLimits": "Heart rate is shown live and recognized history is added to your heart-rate chart. All history frames, including R-R and raw sensors, are kept locally for later decoding. Sleep stages, SpO₂ and recovery are not calculated yet. Raw history stays on this device.",
+  "@ownoopLastSync": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@ownoopSyncProgress": {
+    "placeholders": {
+      "frames": {
+        "type": "int"
+      },
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "@ownoopSyncComplete": {
+    "placeholders": {
+      "frames": {
+        "type": "int"
+      },
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "@ownoopBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ownoopNoDevices": "No Ownoop found. Put it in pairing mode and try again.",
+  "sleepReference": "SLEEP REFERENCE",
+  "sleepDeviceEstimate": "DEVICE ESTIMATE",
+  "sleepReferenceHistory": "Automatic comparison from {nights} previous nights; not a measured personal sleep need.",
+  "sleepReferenceDefault": "8 h reference when the history does not support a longer comparison duration.",
+  "sleepReferenceCaution": "A longer night does not establish full recovery after repeated short sleep.",
+  "@sleepReferenceHistory": {
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepOwnModel": "Fjelia sleep orientation",
+  "sleepModelMissingTime": "Sleep onset is missing; using the historical reference.",
+  "sleepModelSparse": "Too little comparable history; using the reference.",
+  "sleepModelIncomplete": "Sleep/wake history has gaps; using the historical reference.",
+  "sleepModelAdjusted": "Experimental adjustment from your sleep/wake history.",
+  "sleepModelTime": "Comparison for sleep starting {time}.",
+  "sleepModelRange": "Model range: {lower}–{upper}.",
+  "sleepModelCoverage": "Sleep/wake coverage in the preceding 24 h: {percent}%.",
+  "sleepModelCalibration": "Suitable calibration nights: {nights}.",
+  "sleepModelUncalibrated": "Personal calibration is incomplete; the model uses its reference state.",
+  "sleepModelSourceChanged": "A source change interrupted personal calibration.",
+  "sleepModelLimited": "The estimate reached the model limit.",
+  "sleepModelShortNights": "{short} of {count} recorded nights in the past 7 days were below reference.",
+  "sleepModelDeviceComparison": "Device estimate: {duration}.",
+  "@sleepModelTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@sleepModelRange": {
+    "placeholders": {
+      "lower": {
+        "type": "String"
+      },
+      "upper": {
+        "type": "String"
+      }
+    }
+  },
+  "@sleepModelCoverage": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@sleepModelCalibration": {
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "@sleepModelShortNights": {
+    "placeholders": {
+      "short": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@sleepModelDeviceComparison": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "hiloArchiveDescription": "Research archive of Hilo BLE frames and manufacturer BP/HR results. Recordings can span many frames. Results stay unassigned until explicitly linked. Local blood pressure calculation is not available yet.",
+  "hiloArchiveExportJson": "Export full archive (JSON)",
+  "hiloArchiveExportMarkdown": "Export HEX / BP / HR table (Markdown)",
+  "hiloArchiveImportJson": "Import archive or recording annotations (JSON)",
+  "hiloArchiveBackupHint": "This separate research database is not included in the normal app backup or device sync. Keep the full JSON export as its backup. Storage failures are reported here; the production Hilo sync continues unchanged.",
+  "chestStrapReminderTitle": "Wear your chest strap",
+  "chestStrapReminderBody": "Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed."
 }

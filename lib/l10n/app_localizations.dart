@@ -18848,6 +18848,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That is your own coach code. Give it to your athletes.'**
   String get addCoachOwnCode;
+
+  /// No description provided for @ownoopBleConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Bluetooth connection'**
+  String get ownoopBleConnection;
+
+  /// No description provided for @ownoopBleIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync stored sensor history directly from your Ownoop strap. No Ownoop account or internet connection is needed.'**
+  String get ownoopBleIntro;
+
+  /// No description provided for @ownoopPairingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect the Ownoop app and other devices first. Put your strap in pairing mode and keep it nearby. If pairing fails, check Bluetooth permission and any old pairing in your phone’s Bluetooth settings.'**
+  String get ownoopPairingHint;
+
+  /// No description provided for @ownoopLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last completed sync: {date}'**
+  String ownoopLastSync(String date);
+
+  /// No description provided for @ownoopDeepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable additional Ownoop 5 data'**
+  String get ownoopDeepData;
+
+  /// No description provided for @ownoopDeepDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the next sync, writes persistent sensor settings to the strap. Turning this switch off does not undo earlier changes.'**
+  String get ownoopDeepDataHint;
+
+  /// No description provided for @ownoopSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get ownoopSyncNow;
+
+  /// No description provided for @ownoopScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for Ownoop…'**
+  String get ownoopScanning;
+
+  /// No description provided for @ownoopConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting and pairing…'**
+  String get ownoopConnecting;
+
+  /// No description provided for @ownoopSyncProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving history. Frames: {frames}; heart-rate samples: {samples}.'**
+  String ownoopSyncProgress(int frames, int samples);
+
+  /// No description provided for @ownoopSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer finished. Saved frames: {frames}; heart-rate samples: {samples}.'**
+  String ownoopSyncComplete(int frames, int samples);
+
+  /// No description provided for @ownoopSyncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync did not finish. Check Bluetooth, wear the strap, close the Ownoop app and retry. Stored chunks are kept; unconfirmed history is requested again.'**
+  String get ownoopSyncError;
+
+  /// No description provided for @ownoopBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery: {percent}%'**
+  String ownoopBattery(int percent);
+
+  /// No description provided for @ownoopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Ownoop'**
+  String get ownoopScan;
+
+  /// No description provided for @ownoopDataLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate is shown live and recognized history is added to your heart-rate chart. All history frames, including R-R and raw sensors, are kept locally for later decoding. Sleep stages, SpO₂ and recovery are not calculated yet. Raw history stays on this device.'**
+  String get ownoopDataLimits;
+
+  /// No description provided for @ownoopNoDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No Ownoop found. Put it in pairing mode and try again.'**
+  String get ownoopNoDevices;
+
+  /// No description provided for @sleepReference.
+  ///
+  /// In en, this message translates to:
+  /// **'SLEEP REFERENCE'**
+  String get sleepReference;
+
+  /// No description provided for @sleepDeviceEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'DEVICE ESTIMATE'**
+  String get sleepDeviceEstimate;
+
+  /// No description provided for @sleepReferenceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic comparison from {nights} previous nights; not a measured personal sleep need.'**
+  String sleepReferenceHistory(int nights);
+
+  /// No description provided for @sleepReferenceDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'8 h reference when the history does not support a longer comparison duration.'**
+  String get sleepReferenceDefault;
+
+  /// No description provided for @sleepReferenceCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'A longer night does not establish full recovery after repeated short sleep.'**
+  String get sleepReferenceCaution;
+
+  /// No description provided for @sleepOwnModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia sleep orientation'**
+  String get sleepOwnModel;
+
+  /// No description provided for @sleepModelMissingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep onset is missing; using the historical reference.'**
+  String get sleepModelMissingTime;
+
+  /// No description provided for @sleepModelSparse.
+  ///
+  /// In en, this message translates to:
+  /// **'Too little comparable history; using the reference.'**
+  String get sleepModelSparse;
+
+  /// No description provided for @sleepModelIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep/wake history has gaps; using the historical reference.'**
+  String get sleepModelIncomplete;
+
+  /// No description provided for @sleepModelAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Experimental adjustment from your sleep/wake history.'**
+  String get sleepModelAdjusted;
+
+  /// No description provided for @sleepModelTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison for sleep starting {time}.'**
+  String sleepModelTime(String time);
+
+  /// No description provided for @sleepModelRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Model range: {lower}–{upper}.'**
+  String sleepModelRange(String lower, String upper);
+
+  /// No description provided for @sleepModelCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep/wake coverage in the preceding 24 h: {percent}%.'**
+  String sleepModelCoverage(int percent);
+
+  /// No description provided for @sleepModelCalibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable calibration nights: {nights}.'**
+  String sleepModelCalibration(int nights);
+
+  /// No description provided for @sleepModelUncalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal calibration is incomplete; the model uses its reference state.'**
+  String get sleepModelUncalibrated;
+
+  /// No description provided for @sleepModelSourceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'A source change interrupted personal calibration.'**
+  String get sleepModelSourceChanged;
+
+  /// No description provided for @sleepModelLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimate reached the model limit.'**
+  String get sleepModelLimited;
+
+  /// No description provided for @sleepModelShortNights.
+  ///
+  /// In en, this message translates to:
+  /// **'{short} of {count} recorded nights in the past 7 days were below reference.'**
+  String sleepModelShortNights(int short, int count);
+
+  /// No description provided for @sleepModelDeviceComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Device estimate: {duration}.'**
+  String sleepModelDeviceComparison(String duration);
+
+  /// No description provided for @hiloArchiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Research archive of Hilo BLE frames and manufacturer BP/HR results. Recordings can span many frames. Results stay unassigned until explicitly linked. Local blood pressure calculation is not available yet.'**
+  String get hiloArchiveDescription;
+
+  /// No description provided for @hiloArchiveExportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export full archive (JSON)'**
+  String get hiloArchiveExportJson;
+
+  /// No description provided for @hiloArchiveExportMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Export HEX / BP / HR table (Markdown)'**
+  String get hiloArchiveExportMarkdown;
+
+  /// No description provided for @hiloArchiveImportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Import archive or recording annotations (JSON)'**
+  String get hiloArchiveImportJson;
+
+  /// No description provided for @hiloArchiveBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This separate research database is not included in the normal app backup or device sync. Keep the full JSON export as its backup. Storage failures are reported here; the production Hilo sync continues unchanged.'**
+  String get hiloArchiveBackupHint;
+
+  /// No description provided for @chestStrapReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear your chest strap'**
+  String get chestStrapReminderTitle;
+
+  /// No description provided for @chestStrapReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.'**
+  String get chestStrapReminderBody;
 }
 
 class _AppLocalizationsDelegate

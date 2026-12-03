@@ -10988,4 +10988,171 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'Tämä on oma valmentajakoodisi. Anna se urheilijoillesi.';
+
+  @override
+  String get ownoopBleConnection => 'Suora Bluetooth-yhteys';
+
+  @override
+  String get ownoopBleIntro =>
+      'Synkronoi anturihistoria suoraan Ownoop-rannekkeestasi. Et tarvitse Ownoop-tiliä tai internetyhteyttä.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Katkaise ensin Ownoop-sovelluksen ja muiden laitteiden yhteydet. Aseta ranneke pariliitostilaan ja pidä se lähellä. Tarkista tarvittaessa Bluetooth-lupa ja vanhat pariliitokset puhelimen asetuksista.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Viimeisin valmis synkronointi: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Ota Ownoop 5:n lisätiedot käyttöön';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Kirjoittaa seuraavassa synkronoinnissa pysyviä anturiasetuksia rannekkeeseen. Pois kytkeminen ei peru aiempia muutoksia.';
+
+  @override
+  String get ownoopSyncNow => 'Synkronoi nyt';
+
+  @override
+  String get ownoopScanning => 'Etsitään Ownoopia…';
+
+  @override
+  String get ownoopConnecting => 'Yhdistetään ja muodostetaan pariliitos…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Tallennetaan historiaa. Paketit: $frames; sykenäytteet: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Siirto valmis. Tallennetut paketit: $frames; sykenäytteet: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Synkronointi ei valmistunut. Tarkista Bluetooth, pue ranneke, sulje Ownoop ja yritä uudelleen. Tallennetut lohkot säilyvät; vahvistamaton historia pyydetään uudelleen.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Akku: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Etsi Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Syke näkyy reaaliajassa ja tunnistettu historia lisätään sykekuvaajaan. Kaikki paketit, myös RR-välit ja raaka-anturitiedot, tallennetaan paikallisesti myöhempää purkamista varten. Univaiheita, SpO₂:ta ja palautumista ei vielä lasketa. Raakahistoria säilyy tällä laitteella.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Ownoopia ei löytynyt. Ota pariliitostila käyttöön ja yritä uudelleen.';
+
+  @override
+  String get sleepReference => 'UNEN VERTAILUARVO';
+
+  @override
+  String get sleepDeviceEstimate => 'LAITTEEN ARVIO';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Automaattinen vertailu $nights aiemmasta yöstä; ei mitattu henkilökohtainen unentarve.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      '8 tunnin vertailuarvo, kun historia ei tue pidempää vertailukestoa.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Pidempi yö ei osoita täydellistä palautumista toistuvasti lyhyiden unien jälkeen.';
+
+  @override
+  String get sleepOwnModel => 'Fjelian uniohjaus';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Nukahtamisaika puuttuu; käytössä on historiallinen vertailuarvo.';
+
+  @override
+  String get sleepModelSparse =>
+      'Liian vähän vertailukelpoista historiaa; käytössä on vertailuarvo.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'Uni-/valvehistoriassa on aukkoja; käytössä on historiallinen vertailuarvo.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Kokeellinen säätö uni-/valvehistoriasi perusteella.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Vertailu unelle, joka alkaa $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Mallin vaihteluväli: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Uni-/valvetietojen kattavuus edeltävien 24 tunnin aikana: $percent %.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Sopivat kalibrointiyöt: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'Henkilökohtainen kalibrointi on kesken; malli käyttää vertailutilaansa.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Lähteen vaihto keskeytti henkilökohtaisen kalibroinnin.';
+
+  @override
+  String get sleepModelLimited => 'Arvio saavutti mallin rajan.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short / $count tallennetusta yöstä viimeisten 7 päivän aikana alitti vertailuarvon.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Laitteen arvio: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Tutkimusarkisto Hilo BLE -kehyksille sekä valmistajan verenpaine- ja syketuloksille. Yksi tallenne voi sisältää monta kehystä. Tulokset pysyvät kohdistamattomina, kunnes ne yhdistetään erikseen. Paikallinen verenpaineen laskenta ei ole vielä käytettävissä.';
+
+  @override
+  String get hiloArchiveExportJson => 'Vie koko arkisto (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Vie HEX- / verenpaine- / syketaulukko (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Tuo arkisto tai tallenteiden merkinnät (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Tämä erillinen tutkimustietokanta ei sisälly tavalliseen varmuuskopioon tai laitesynkronointiin. Säilytä koko JSON-vienti varmuuskopiona. Tallennusvirheet näkyvät tässä; Hilo-synkronointi jatkuu ennallaan.';
+
+  @override
+  String get chestStrapReminderTitle => 'Pue sykevyö';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Tämän päivän ohjelmassa on DFA α1 -harjoitus. Käytä sykevyötä RR-välien tallentamiseen; optiset rannesensorit eivät tuota tarvittavia tietoja.';
 }

@@ -1,0 +1,183 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../l10n/l10n_ext.dart';
+import '../../providers/ownoop_provider.dart';
+import '../../widgets/app_widgets.dart';
+import 'onboarding_widgets.dart';
+
+const ownoopConnectionLabel = 'Ownoop';
+
+class ConnectOwnoopScreen extends ConsumerStatefulWidget {
+  const ConnectOwnoopScreen({super.key});
+  @override
+  ConsumerState<ConnectOwnoopScreen> createState() =>
+      _ConnectOwnoopScreenState();
+}
+
+class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
+  List<OwnoopDevice> devices = [];
+  bool working = false, failed = false, deepData = false, scanned = false;
+
+  Future<void> run(Future<void> Function() action) async {
+    setState(() {
+      working = true;
+      failed = false;
+    });
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) setState(() => failed = true);
+    } finally {
+      if (mounted) setState(() => working = false);
+    }
+  }
+
+  Future<void> scan() => run(() async {
+    final found = await ref.read(ownoopActionsProvider).scan();
+    if (mounted) {
+      setState(() {
+        devices = found;
+        scanned = true;
+      });
+    }
+  });
+
+  Future<void> sync(OwnoopDevice device) => run(
+    () =>
+        ref.read(ownoopActionsProvider).sync(device, enableDeepData: deepData),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final paired = ref.watch(ownoopPairedProvider).valueOrNull;
+    final state =
+        ref.watch(ownoopStateProvider).valueOrNull ?? const OwnoopSyncState();
+    final lastSync = ref.watch(ownoopLastSyncProvider).valueOrNull;
+    final busy = working || state.busy;
+    final live =
+        state.phase == OwnoopPhase.connecting ||
+        state.phase == OwnoopPhase.syncing;
+    return SheetPage(
+      asPage: true,
+      title: ownoopConnectionLabel,
+      child: ListView(
+        padding: const EdgeInsets.all(28),
+        children: [
+          OnboardingDeviceHeader(
+            icon: Icons.bluetooth_rounded,
+            color: mint,
+            title: ownoopConnectionLabel,
+            subtitle: l10n.ownoopBleIntro,
+          ),
+          const SizedBox(height: 12),
+          Text(l10n.ownoopPairingHint, style: TextStyle(color: muted)),
+          const SizedBox(height: 20),
+          if (paired != null) ...[
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.bluetooth_connected, color: mint),
+              title: Text(paired.displayName),
+              subtitle: Text(
+                paired.family == DeviceFamily.ownoop4
+                    ? 'Ownoop 4.0'
+                    : 'Ownoop 5.0 / MG',
+              ),
+              trailing: TextButton(
+                onPressed: busy
+                    ? null
+                    : () => run(() => ref.read(ownoopActionsProvider).forget()),
+                child: Text(l10n.forget),
+              ),
+            ),
+            if (lastSync != null)
+              Text(
+                l10n.ownoopLastSync(
+                  DateFormat.yMMMd().add_jm().format(lastSync.toLocal()),
+                ),
+              ),
+            if (paired.family == DeviceFamily.ownoop5)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: deepData,
+                onChanged: busy
+                    ? null
+                    : (value) => setState(() => deepData = value),
+                title: Text(l10n.ownoopDeepData),
+                subtitle: Text(l10n.ownoopDeepDataHint),
+              ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: busy ? null : () => sync(paired),
+              icon: const Icon(Icons.sync),
+              label: Text(l10n.ownoopSyncNow),
+            ),
+          ],
+          if (state.busy) ...[
+            const SizedBox(height: 16),
+            const LinearProgressIndicator(),
+            const SizedBox(height: 8),
+          ],
+          if (state.phase != OwnoopPhase.idle)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(switch (state.phase) {
+                OwnoopPhase.scanning => l10n.ownoopScanning,
+                OwnoopPhase.connecting => l10n.ownoopConnecting,
+                OwnoopPhase.syncing => l10n.ownoopSyncProgress(
+                  state.frames,
+                  state.samples,
+                ),
+                OwnoopPhase.complete => l10n.ownoopSyncComplete(
+                  state.frames,
+                  state.samples,
+                ),
+                OwnoopPhase.failed => l10n.ownoopSyncError,
+                OwnoopPhase.idle => '',
+              }),
+            ),
+          if (live && state.heartRate != null)
+            Text(
+              '${state.heartRate} bpm',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+          if (state.battery != null) Text(l10n.ownoopBattery(state.battery!)),
+          if (live && state.rrMs.isNotEmpty)
+            Text('RR · ${state.rrMs.map((r) => r.round()).join(' / ')} ms'),
+          if (state.busy)
+            TextButton(
+              onPressed: () => ref.read(ownoopActionsProvider).cancel(),
+              child: Text(l10n.cancel),
+            ),
+          if (failed && state.phase != OwnoopPhase.failed)
+            Text(
+              l10n.ownoopSyncError,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: busy ? null : scan,
+            icon: const Icon(Icons.bluetooth_searching),
+            label: Text(l10n.ownoopScan),
+          ),
+          if (scanned && devices.isEmpty) Text(l10n.ownoopNoDevices),
+          for (final device in devices)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(device.displayName),
+              subtitle: Text('${device.rssi} dBm'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: busy ? null : () => sync(device),
+            ),
+          const SizedBox(height: 20),
+          Text(
+            l10n.ownoopDataLimits,
+            style: TextStyle(color: muted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}

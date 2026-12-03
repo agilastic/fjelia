@@ -11011,4 +11011,171 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get addCoachOwnCode => 'È il tuo codice coach. Dallo ai tuoi atleti.';
+
+  @override
+  String get ownoopBleConnection => 'Connessione Bluetooth diretta';
+
+  @override
+  String get ownoopBleIntro =>
+      'Sincronizza lo storico dei sensori direttamente dal tuo bracciale Ownoop. Non servono account Ownoop o internet.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Disconnetti prima l’app Ownoop e gli altri dispositivi. Metti il bracciale in modalità abbinamento e tienilo vicino. Se non funziona, controlla il permesso Bluetooth e i vecchi abbinamenti nelle impostazioni del telefono.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Ultima sincronizzazione completata: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Attiva dati Ownoop 5 aggiuntivi';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Alla prossima sincronizzazione scrive impostazioni persistenti dei sensori sul bracciale. Disattivare questa opzione non annulla le modifiche precedenti.';
+
+  @override
+  String get ownoopSyncNow => 'Sincronizza ora';
+
+  @override
+  String get ownoopScanning => 'Ricerca di Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Connessione e abbinamento…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Salvataggio dello storico. Pacchetti: $frames; campioni del battito: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Trasferimento terminato. Pacchetti salvati: $frames; campioni del battito: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Sincronizzazione non terminata. Controlla Bluetooth, indossa il bracciale, chiudi Ownoop e riprova. I blocchi salvati restano; lo storico non confermato viene richiesto di nuovo.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Batteria: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Cerca Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Il battito appare in tempo reale e lo storico riconosciuto nel relativo grafico. Tutti i pacchetti, inclusi intervalli RR e sensori grezzi, restano locali per una futura decodifica. Fasi del sonno, SpO₂ e recupero non sono ancora calcolati. Lo storico grezzo resta su questo dispositivo.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Nessun Ownoop trovato. Attiva la modalità abbinamento e riprova.';
+
+  @override
+  String get sleepReference => 'RIFERIMENTO DEL SONNO';
+
+  @override
+  String get sleepDeviceEstimate => 'STIMA DEL DISPOSITIVO';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Confronto automatico da $nights notti precedenti; non è un fabbisogno personale di sonno misurato.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      'Riferimento di 8 ore quando la cronologia non sostiene una durata di confronto maggiore.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'Una notte più lunga non dimostra un recupero completo dopo ripetute notti brevi.';
+
+  @override
+  String get sleepOwnModel => 'Orientamento del sonno Fjelia';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Manca l’inizio del sonno; viene usato il riferimento storico.';
+
+  @override
+  String get sleepModelSparse =>
+      'Cronologia confrontabile insufficiente; viene usato il riferimento.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'La cronologia sonno/veglia presenta lacune; viene usato il riferimento storico.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Adattamento sperimentale dalla tua cronologia sonno/veglia.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Confronto per il sonno che inizia alle $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Intervallo del modello: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Copertura sonno/veglia nelle 24 ore precedenti: $percent%.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Notti adatte alla calibrazione: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'La calibrazione personale è incompleta; il modello usa lo stato di riferimento.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Un cambio di fonte ha interrotto la calibrazione personale.';
+
+  @override
+  String get sleepModelLimited =>
+      'La stima ha raggiunto il limite del modello.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short su $count notti registrate negli ultimi 7 giorni erano sotto il riferimento.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Stima del dispositivo: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Archivio di ricerca dei frame BLE Hilo e dei risultati di pressione e frequenza cardiaca del produttore. Una registrazione può comprendere più frame. I risultati restano non assegnati fino al collegamento esplicito. Il calcolo locale della pressione non è ancora disponibile.';
+
+  @override
+  String get hiloArchiveExportJson => 'Esporta archivio completo (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Esporta tabella HEX / pressione / battiti (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson => 'Importa archivio o annotazioni (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Questo database di ricerca separato non è incluso nel backup normale o nella sincronizzazione dei dispositivi. Conserva l’esportazione JSON completa come backup. Gli errori di archiviazione sono mostrati qui; la sincronizzazione Hilo prosegue senza modifiche.';
+
+  @override
+  String get chestStrapReminderTitle => 'Indossa la fascia cardio';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Il piano di oggi include un allenamento DFA α1. Indossa la fascia cardio per registrare gli intervalli RR; i sensori ottici al polso non forniscono i dati necessari.';
 }

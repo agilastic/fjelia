@@ -12,10 +12,14 @@ const hasServicePackage = false;
 /// Official builds obtain their build-time value from the private package.
 const freeAiApiKey = '';
 
-AktiiaClient createAktiiaClient() => _UnavailableAktiiaClient();
+AktiiaClient createAktiiaClient({
+  void Function(String ownerKey, List<Map<String, dynamic>> results)?
+  onMeasurements,
+}) => _UnavailableAktiiaClient();
 
 HiloBleService createHiloBleService({
   Future<bool> Function()? onUploadComplete,
+  void Function(Map<String, dynamic>)? onCaptureEvent,
 }) => _UnavailableHiloBleService();
 
 SuuntoRequestSigner createSuuntoSigner() => _UnavailableSuuntoSigner();

@@ -251,6 +251,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       router.onOtherResponse = (r) =>
           MissedWorkoutPayload.decode(r.payload) != null
           ? _onMissedWorkoutAction(r)
+          : notifications.ChestStrapPayload.decode(r.payload) != null
+          ? Future<void>.sync(() => _openRelay('plan'))
           : PlanProposalPayload.decode(r.payload) != null
           ? _onPlanProposalAction(r)
           : ShortSessionPayload.decode(r.payload) != null

@@ -8,6 +8,7 @@ import '../providers/omron_ble_provider.dart';
 import '../services/omron_ble_service.dart';
 import '../theme/fjelia_style.dart';
 import 'app_widgets.dart';
+import 'connection_card.dart';
 import 'hilo_cuff_measurement_sheet.dart';
 import 'omron_ble_import_sheet.dart';
 
@@ -42,95 +43,36 @@ class BpConnectionTiles extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ConnectionTile(
+        ConnectionCard(
           key: const ValueKey('bp-connection-hilo'),
           label: l.bpMonitorKindHiloCuff,
           detail: cuff?.name,
-          onTap: () => showAppSheet(
-            context,
-            const AddBpMonitorSheet(initialKind: 'hilo'),
-          ),
-          remove: cuff == null
+          connected: cuff != null,
+          screen: const AddBpMonitorSheet(initialKind: 'hilo', asPage: true),
+          disconnect: cuff == null
               ? null
               : () => ref.read(bpMonitorActionsProvider).remove(cuff),
         ),
         for (final m in memory)
-          _ConnectionTile(
+          ConnectionCard(
             key: ValueKey('bp-connection-${m.id}'),
             label: m.name,
             detail: _modelLabel(context, m),
-            onTap: () => showAppSheet(
-              context,
-              const AddBpMonitorSheet(initialKind: 'memory'),
+            connected: true,
+            screen: const AddBpMonitorSheet(
+              initialKind: 'memory',
+              asPage: true,
             ),
-            remove: () => ref.read(bpMonitorActionsProvider).remove(m),
+            disconnect: () => ref.read(bpMonitorActionsProvider).remove(m),
           ),
         // Always there, so another Omron or standard monitor can be added.
-        _ConnectionTile(
+        ConnectionCard(
           key: const ValueKey('bp-connection-add'),
           label: l.bpMonitorKindOmron,
-          onTap: () => showAppSheet(
-            context,
-            const AddBpMonitorSheet(initialKind: 'memory'),
-          ),
+          connected: false,
+          screen: const AddBpMonitorSheet(initialKind: 'memory', asPage: true),
         ),
       ],
-    );
-  }
-}
-
-/// One connection, as in Settings → Connections: a link icon, the name, its
-/// state, and "Connect" or "Disconnect".
-class _ConnectionTile extends StatelessWidget {
-  const _ConnectionTile({
-    super.key,
-    required this.label,
-    required this.onTap,
-    this.detail,
-    this.remove,
-  });
-  final String label;
-  final String? detail;
-  final VoidCallback onTap;
-  final Future<void> Function()? remove;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final connected = remove != null;
-    return SectionCard(
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        dense: true,
-        leading: Icon(Icons.link, color: connected ? mint : muted),
-        title: Text(label),
-        subtitle: Text(
-          detail ?? (connected ? l.connected : l.notConnected),
-          style: TextStyle(color: muted, fontSize: 10),
-        ),
-        trailing: connected
-            ? TextButton(
-                onPressed: () async {
-                  if (await confirmAction(
-                        context,
-                        l.disconnectLabel(label),
-                        l.yourSavedMeasurementsWillRemain,
-                      ) &&
-                      context.mounted) {
-                    await runUiAction(context, remove!);
-                  }
-                },
-                child: Text(
-                  l.disconnect,
-                  style: const TextStyle(color: Colors.redAccent, fontSize: 10),
-                ),
-              )
-            : Text(
-                l.connect,
-                style: const TextStyle(color: mint, fontSize: 11),
-              ),
-        onTap: onTap,
-      ),
     );
   }
 }
@@ -201,7 +143,12 @@ class _MonitorRow extends StatelessWidget {
 /// Adds a monitor: its kind, a search, the device and, for Omron, the exact
 /// model.
 class AddBpMonitorSheet extends ConsumerStatefulWidget {
-  const AddBpMonitorSheet({super.key, this.initialKind = 'memory'});
+  const AddBpMonitorSheet({
+    super.key,
+    this.initialKind = 'memory',
+    this.asPage = false,
+  });
+  final bool asPage;
 
   /// `hilo` or `memory`: which kind the sheet starts with.
   final String initialKind;
@@ -302,6 +249,7 @@ class _AddState extends ConsumerState<AddBpMonitorSheet> {
         ? [for (final d in cuffs) (d.mac, d.name, d.rssi)]
         : [for (final d in monitors) (d.id, d.name, d.rssi)];
     return SheetPage(
+      asPage: widget.asPage,
       title: l.bpMonitorAdd,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:fjelia_core/utils/days.dart' show isoDay;
+
 enum NotificationPermission {
   granted,
   provisional,
@@ -20,6 +22,7 @@ enum NotificationFeature {
   weeklyReview,
   hrZones,
   relay,
+  chestStrap,
 }
 
 /// A message or a coach's plan change, told on a phone without the relay's
@@ -189,6 +192,31 @@ class HrvNotificationPayload {
         generation: g,
         episodeId: ep,
       );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// What a chest strap reminder carries.
+class ChestStrapPayload {
+  const ChestStrapPayload(this.day);
+  final DateTime day;
+
+  String encode() =>
+      jsonEncode({'v': 1, 'feature': 'chest_strap', 'day': isoDay(day)});
+
+  static ChestStrapPayload? decode(String? raw) {
+    if (raw == null || raw.length > 200) return null;
+    try {
+      final j = jsonDecode(raw);
+      if (j is! Map || j['v'] != 1 || j['feature'] != 'chest_strap') {
+        return null;
+      }
+      final day = DateTime.tryParse('${j['day']}');
+      return day == null
+          ? null
+          : ChestStrapPayload(DateTime(day.year, day.month, day.day));
     } catch (_) {
       return null;
     }

@@ -11,7 +11,7 @@ import '../../providers/relay_own_devices_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/settings_widgets.dart';
 
-/// Settings → System → Computers: the computers this phone syncs with, and
+/// Settings → Connections → Computers: the computers this phone syncs with, and
 /// pairing a new one by its QR code.
 class ComputersPage extends ConsumerWidget {
   const ComputersPage({super.key});
@@ -21,7 +21,8 @@ class ComputersPage extends ConsumerWidget {
     final l10n = context.l10n;
     final peers = ref.watch(syncPeersProvider).value ?? const <SyncPeer>[];
     final status = ref.watch(nearbySyncProvider);
-    return SettingsPage(
+    return SheetPage(
+      asPage: true,
       title: l10n.syncComputers,
       child: ListView(
         padding: const EdgeInsets.all(16),

@@ -10,12 +10,16 @@ import 'package:latlong2/latlong.dart';
 import '../db/database.dart' show TrainingSession;
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart';
+
 import 'package:fjelia_core/models/gym_workout.dart';
+
 import '../providers/ecg_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../providers/polar_h10_provider.dart';
 import '../theme/activity_colors.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import 'app_widgets.dart';
 import 'ecg_sheet.dart';
 import 'activity_blood_pressure_card.dart';
@@ -88,8 +92,9 @@ String _pace(num? metersPerSecond, {double per = 1000}) {
 /// machine, or a planned indoor session with its intervals. ECG, heart rate
 /// and blood pressure work with all of them.
 class ManualActivitySheet extends ConsumerStatefulWidget {
-  const ManualActivitySheet({super.key, this.session});
+  const ManualActivitySheet({super.key, this.session, this.asPage = false});
   final TrainingSession? session;
+  final bool asPage;
   @override
   ConsumerState<ManualActivitySheet> createState() => _ManualActivityState();
 }
@@ -269,6 +274,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
         state.phase == IndoorPhase.connecting ||
         state.phase == IndoorPhase.saving;
     return SheetPage(
+      asPage: widget.asPage,
       title: live || saved ? capture.name : context.l10n.manualRecordTitle,
       child: saved
           ? _savedView(context, state, capture)
@@ -1385,10 +1391,8 @@ class _PillButton extends StatelessWidget {
         foregroundColor: foreground,
         disabledBackgroundColor: background.withValues(alpha: .35),
         shape: const StadiumBorder(),
-        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-        ),
+        textStyle: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
       ),
       onPressed: onTap,
       icon: Icon(icon, size: 28),

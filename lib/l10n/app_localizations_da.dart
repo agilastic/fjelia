@@ -10945,4 +10945,171 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get addCoachOwnCode =>
       'Det er din egen coachkode. Giv den til dine atleter.';
+
+  @override
+  String get ownoopBleConnection => 'Direkte Bluetooth-forbindelse';
+
+  @override
+  String get ownoopBleIntro =>
+      'Synkroniser sensorhistorik direkte fra dit Ownoop-armbånd. Du behøver hverken Ownoop-konto eller internet.';
+
+  @override
+  String get ownoopPairingHint =>
+      'Afbryd først Ownoop-appen og andre enheder. Sæt armbåndet i parringstilstand, og hold det tæt på. Tjek Bluetooth-tilladelsen og gamle parringer i telefonens indstillinger, hvis det mislykkes.';
+
+  @override
+  String ownoopLastSync(String date) {
+    return 'Senest fuldførte synkronisering: $date';
+  }
+
+  @override
+  String get ownoopDeepData => 'Aktivér ekstra Ownoop 5-data';
+
+  @override
+  String get ownoopDeepDataHint =>
+      'Skriver vedvarende sensorindstillinger til armbåndet ved næste synkronisering. At slå dette fra fortryder ikke tidligere ændringer.';
+
+  @override
+  String get ownoopSyncNow => 'Synkroniser nu';
+
+  @override
+  String get ownoopScanning => 'Søger efter Ownoop…';
+
+  @override
+  String get ownoopConnecting => 'Forbinder og parrer…';
+
+  @override
+  String ownoopSyncProgress(int frames, int samples) {
+    return 'Gemmer historik. Pakker: $frames; pulsmålinger: $samples.';
+  }
+
+  @override
+  String ownoopSyncComplete(int frames, int samples) {
+    return 'Overførsel afsluttet. Gemte pakker: $frames; pulsmålinger: $samples.';
+  }
+
+  @override
+  String get ownoopSyncError =>
+      'Synkroniseringen blev ikke færdig. Tjek Bluetooth, tag armbåndet på, luk Ownoop, og prøv igen. Gemte blokke bevares; ubekræftet historik hentes igen.';
+
+  @override
+  String ownoopBattery(int percent) {
+    return 'Batteri: $percent%';
+  }
+
+  @override
+  String get ownoopScan => 'Find Ownoop';
+
+  @override
+  String get ownoopDataLimits =>
+      'Pulsen vises live, og genkendt historik tilføjes pulsgrafen. Alle pakker, inklusive RR-intervaller og rå sensorer, gemmes lokalt til senere afkodning. Søvnstadier, SpO₂ og restitution beregnes endnu ikke. Rå historik bliver på denne enhed.';
+
+  @override
+  String get ownoopNoDevices =>
+      'Ingen Ownoop fundet. Slå parringstilstand til, og prøv igen.';
+
+  @override
+  String get sleepReference => 'SØVNREFERENCE';
+
+  @override
+  String get sleepDeviceEstimate => 'ENHEDENS ESTIMAT';
+
+  @override
+  String sleepReferenceHistory(int nights) {
+    return 'Automatisk sammenligning fra $nights tidligere nætter; ikke et målt personligt søvnbehov.';
+  }
+
+  @override
+  String get sleepReferenceDefault =>
+      '8 t som reference, når historikken ikke understøtter en længere sammenligningsvarighed.';
+
+  @override
+  String get sleepReferenceCaution =>
+      'En længere nat dokumenterer ikke fuld restitution efter gentagen kort søvn.';
+
+  @override
+  String get sleepOwnModel => 'Fjelias søvnvejledning';
+
+  @override
+  String get sleepModelMissingTime =>
+      'Søvnstart mangler; den historiske reference bruges.';
+
+  @override
+  String get sleepModelSparse =>
+      'For lidt sammenlignelig historik; referencen bruges.';
+
+  @override
+  String get sleepModelIncomplete =>
+      'Søvn-/vågenhistorikken har huller; den historiske reference bruges.';
+
+  @override
+  String get sleepModelAdjusted =>
+      'Eksperimentel justering fra din søvn-/vågenhistorik.';
+
+  @override
+  String sleepModelTime(String time) {
+    return 'Sammenligning for søvn med start $time.';
+  }
+
+  @override
+  String sleepModelRange(String lower, String upper) {
+    return 'Modelinterval: $lower–$upper.';
+  }
+
+  @override
+  String sleepModelCoverage(int percent) {
+    return 'Søvn-/vågendækning i de foregående 24 t: $percent %.';
+  }
+
+  @override
+  String sleepModelCalibration(int nights) {
+    return 'Egnede kalibreringsnætter: $nights.';
+  }
+
+  @override
+  String get sleepModelUncalibrated =>
+      'Personlig kalibrering er ufuldstændig; modellen bruger sin referencetilstand.';
+
+  @override
+  String get sleepModelSourceChanged =>
+      'Et kildeskift afbrød den personlige kalibrering.';
+
+  @override
+  String get sleepModelLimited => 'Estimatet nåede modellens grænse.';
+
+  @override
+  String sleepModelShortNights(int short, int count) {
+    return '$short af $count registrerede nætter de sidste 7 dage var under referencen.';
+  }
+
+  @override
+  String sleepModelDeviceComparison(String duration) {
+    return 'Enhedens estimat: $duration.';
+  }
+
+  @override
+  String get hiloArchiveDescription =>
+      'Forskningsarkiv med Hilo BLE-pakker og producentens blodtryks- og pulsresultater. En optagelse kan omfatte mange pakker. Resultater forbliver uden tilknytning, indtil de forbindes eksplicit. Lokal blodtryksberegning er endnu ikke tilgængelig.';
+
+  @override
+  String get hiloArchiveExportJson => 'Eksportér hele arkivet (JSON)';
+
+  @override
+  String get hiloArchiveExportMarkdown =>
+      'Eksportér HEX / blodtryk / puls (Markdown)';
+
+  @override
+  String get hiloArchiveImportJson =>
+      'Importér arkiv eller optagelsesnoter (JSON)';
+
+  @override
+  String get hiloArchiveBackupHint =>
+      'Denne separate forskningsdatabase indgår ikke i den normale sikkerhedskopi eller enhedssynkronisering. Gem den fulde JSON-eksport som sikkerhedskopi. Lagerfejl vises her; Hilo-synkroniseringen fortsætter uændret.';
+
+  @override
+  String get chestStrapReminderTitle => 'Tag dit pulsbælte på';
+
+  @override
+  String get chestStrapReminderBody =>
+      'Dagens plan indeholder en DFA α1-træning. Brug dit pulsbælte til at registrere RR-intervaller; optiske håndledssensorer kan ikke levere de nødvendige data.';
 }

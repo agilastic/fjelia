@@ -1,3 +1,4 @@
+import 'chest_strap_reminder_provider.dart';
 import '../config/build_features.dart';
 import 'pro_analysis_provider.dart' show weeklyReviewSchedulerProvider;
 import '../services/auto_plan_pause.dart';
@@ -31,6 +32,7 @@ import 'health_connect_provider.dart';
 import 'gym_treadmill_provider.dart';
 import 'heat_acclimation_provider.dart';
 import 'hilo_sync_provider.dart';
+import 'ownoop_provider.dart';
 import 'hr_zone_sync_provider.dart';
 import '../services/hr_zone_history.dart';
 import 'hrv_reminder_provider.dart';
@@ -399,6 +401,13 @@ class SyncNotifier extends StateNotifier<SyncState> {
   }
 
   Future<void> _doSync() async {
+    // Strap history is local and can take longer than the API sync. Its own
+    // progress and errors stay visible in Connections, including while offline.
+    unawaited(
+      _ref.read(ownoopActionsProvider).syncSaved().catchError((Object _) {
+        log('[Sync] Ownoop BLE sync did not complete; retry in Connections');
+      }),
+    );
     final online = await _hasInternet();
     log('[Sync] internet: $online');
     if (!online) {
@@ -576,6 +585,12 @@ class SyncNotifier extends StateNotifier<SyncState> {
       await _autoGeneratePlanIfNeeded(_ref);
     } catch (e) {
       log('[Sync] auto-plan error: $e');
+    }
+    // Check the final plan after completion matching and regeneration.
+    try {
+      await _ref.read(chestStrapReminderProvider).scheduleIfPlannedForToday();
+    } catch (e) {
+      log('[Sync] chest-strap reminder error: $e');
     }
     // First run: download the training history in the background; the plan
     // is generated (or recalibrated) when it completes.

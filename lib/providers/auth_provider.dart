@@ -3,12 +3,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:fjelia_service/fjelia_service.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
+
 import '../api/garmin_client.dart';
 import '../api/renpho_client.dart';
 import '../services/oauth_token_store.dart';
+import 'hilo_archive_provider.dart';
 
 final aktiiaClientProvider = Provider<AktiiaClient>(
-  (ref) => createAktiiaClient(),
+  (ref) => createAktiiaClient(
+    onMeasurements: (owner, results) =>
+        ref.read(hiloArchiveProvider).captureResults(owner, results),
+  ),
 );
 final garminClientProvider = Provider<GarminClient>((ref) => GarminClient());
 final renphoClientProvider = Provider<RenphoClient>((ref) => RenphoClient());

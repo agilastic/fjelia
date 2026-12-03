@@ -6,23 +6,35 @@ import 'package:drift/drift.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fjelia_service_api/fjelia_service_api.dart';
+
 import '../api/garmin_client.dart';
 import '../api/renpho_client.dart';
 import '../db/database.dart' hide DailyBpSummary;
+
 import 'package:fjelia_core/models/garmin_data.dart';
+
 import '../models/strength_workout.dart';
+
 import 'package:fjelia_core/models/renpho_data.dart';
 import 'package:fjelia_core/models/scores.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import '../theme/activity_colors.dart';
+
 import 'package:fjelia_core/services/activity_decoder.dart';
+
 import 'activity_file_import_service.dart' show activityFilesInZip;
 import 'dfa_alpha1_service.dart';
 import 'energie_calculator.dart';
+
 import 'package:fjelia_core/services/fit_activity_data.dart';
+
 import 'heat_acclimation_service.dart';
+
 import 'package:fjelia_core/services/score_calculator.dart';
+import 'package:fjelia_views/coach/sleep_orientation_reader.dart';
 import 'package:fjelia_core/services/strength/garmin_strength.dart';
+
 import 'strength/strength_repository.dart';
 
 /// Top level, so the isolate's closure holds only the bytes.
@@ -195,6 +207,12 @@ class SyncService {
 
       final scores = _scores.calculateAll(
         date: day,
+        sleepOrientation: sleep == null
+            ? null
+            : await loadSleepOrientation(_db, sleep),
+        sleepHistory: sleep == null
+            ? const <SleepRecord>[]
+            : await _db.getSleepBefore(sleep.date),
         hrv: hrv == null ? null : _hrvFromRecord(hrv),
         sleep: sleep == null ? null : _sleepFromRecord(sleep),
         bp: bp,
@@ -1167,9 +1185,9 @@ class SyncService {
 
   Future<void> _backfillGps(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(
-        days,
-      )).where((a) => a.gpxJson == null && _isGpsActivity(a.type)).toList();
+      final todo = (await _db.getActivitiesInRange(days))
+          .where((a) => a.gpxJson == null && _isGpsActivity(a.type))
+          .toList();
       log('[Garmin] GPS backfill: ${todo.length} activities need GPS');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       var patched = 0;
@@ -1200,9 +1218,9 @@ class SyncService {
 
   Future<void> _backfillTrainingLoad(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(
-        days,
-      )).where((a) => a.trainingLoad == null).toList();
+      final todo = (await _db.getActivitiesInRange(days))
+          .where((a) => a.trainingLoad == null)
+          .toList();
       log('[Garmin] backfill: ${todo.length} activities need trainingLoad');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       final garmin = {
