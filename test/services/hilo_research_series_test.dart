@@ -106,4 +106,17 @@ void main() {
     expect(auto.state.active, isFalse);
     expect(states.last.active, isFalse);
   });
+
+  test('a screen that cannot be kept on does not stop the day', () async {
+    final service = FakeService(() => now);
+    final auto = HiloAutoMeasurement(
+      service,
+      now: () => now,
+      delay: wait,
+      keepAwake: (_) async => throw StateError('no plugin'),
+    );
+    await auto.start();
+    expect(service.at, hasLength(24));
+    expect(service.at.first, start);
+  });
 }

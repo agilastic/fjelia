@@ -1,3 +1,4 @@
+import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 
 /// Where a day of automatic research measurements stands.
@@ -66,7 +67,8 @@ class HiloAutoMeasurement {
     final run = ++_run;
     final started = _now();
     _set(HiloAutoState(until: started.add(length), next: started));
-    await keepAwake?.call(true);
+    log('[HiloAuto] start until=${_state.until!.toIso8601String()}');
+    await _keepAwake(true);
     var tries = 0;
     while (run == _run) {
       final wait = _state.next!.difference(_now());
@@ -76,6 +78,11 @@ class HiloAutoMeasurement {
       if (!at.isBefore(_state.until!)) return stop();
       final ok = await _measure();
       if (run != _run) return;
+      final s = service.calibrationState;
+      log(
+        '[HiloAuto] measurement ok=$ok phase=${s.phase.name}'
+        ' problem=${s.problem?.name}',
+      );
       final hour = at.difference(started).inHours;
       final slot = started.add(every * (hour + 1));
       tries = ok ? 0 : tries + 1;
@@ -91,15 +98,30 @@ class HiloAutoMeasurement {
         ),
       );
       if (!retryNow) tries = 0;
+      log('[HiloAuto] next=${_state.next!.toIso8601String()}');
+    }
+  }
+
+  /// Keeping the screen on helps but is not needed for a measurement; a
+  /// missing plugin (an app not rebuilt) must not stop the day.
+  Future<void> _keepAwake(bool on) async {
+    try {
+      await keepAwake?.call(on);
+    } catch (e) {
+      log('[HiloAuto] keep awake $on failed: ${e.runtimeType}');
     }
   }
 
   /// A good pair: the pod's recording and the cuff's reading both arrived.
   Future<bool> _measure() async {
-    if (service.calibrationState.running) return false;
+    if (service.calibrationState.running) {
+      log('[HiloAuto] skipped: another Hilo measurement is running');
+      return false;
+    }
     try {
       await service.startResearchMeasurement();
-    } catch (_) {
+    } catch (e) {
+      log('[HiloAuto] measurement threw ${e.runtimeType}');
       return false;
     }
     final s = service.calibrationState;
@@ -117,7 +139,8 @@ class HiloAutoMeasurement {
         blocks: _state.blocks,
       ),
     );
+    log('[HiloAuto] stop');
     if (service.calibrationState.running) await service.cancelCalibration();
-    await keepAwake?.call(false);
+    await _keepAwake(false);
   }
 }
