@@ -119,10 +119,10 @@ class AiResponseCache {
       if (answer.source != null) 'source': answer.source,
       'inputTokensEstimate': answer.inputTokensEstimate > 0
           ? answer.inputTokensEstimate
-          : _estimateTokens(inputBytes),
+          : estimateTokens(inputBytes),
       'outputTokensEstimate': answer.outputTokensEstimate > 0
           ? answer.outputTokensEstimate
-          : _estimateTokens(utf8.encode(answer.text).length),
+          : estimateTokens(utf8.encode(answer.text).length),
       if (answer.costUsdEstimate != null)
         'costUsdEstimate': answer.costUsdEstimate,
     };
@@ -138,13 +138,14 @@ class AiResponseCache {
     await _writeEntries(trimmed);
     log(
       '[AiCache] store kind=$kind model=$model '
-      'input_tokens_est=${_estimateTokens(inputBytes)} '
-      'output_tokens_est=${_estimateTokens(utf8.encode(answer.text).length)} '
+      'input_tokens_est=${estimateTokens(inputBytes)} '
+      'output_tokens_est=${estimateTokens(utf8.encode(answer.text).length)} '
       'ttl_minutes=${ttl.inMinutes}',
     );
   });
 
-  static int _estimateTokens(int bytes) => (bytes / 4).ceil();
+  /// A rough token count for size logs: about four UTF-8 bytes a token.
+  static int estimateTokens(int bytes) => (bytes / 4).ceil();
 
   Future<Map<String, Map<String, Object?>>> _readEntries() async {
     final file = await _cacheFile();

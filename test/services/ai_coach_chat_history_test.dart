@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:fjelia/services/ai_coach_client.dart';
@@ -24,23 +25,29 @@ void main() {
     );
     const detail = 'Further detail on sleep and load. ';
     final oldAnswer = 'Train easy today. ${detail * 30}';
+    final lines = <String>[];
     try {
-      await client.send(
-        const AiCoachSettings(
-          provider: AiProvider.openai,
-          model: 'test-model',
-          hasApiKey: true,
-          enabled: true,
-          consentMode: AiConsentMode.session,
-        ),
-        [
-          for (var i = 0; i < 8; i++) ...[
-            ChatMessage(text: 'Question $i?', isUser: true),
-            ChatMessage(text: oldAnswer, isUser: false),
+      await runZoned(
+        () => client.send(
+          const AiCoachSettings(
+            provider: AiProvider.openai,
+            model: 'test-model',
+            hasApiKey: true,
+            enabled: true,
+            consentMode: AiConsentMode.session,
+          ),
+          [
+            for (var i = 0; i < 8; i++) ...[
+              ChatMessage(text: 'Question $i?', isUser: true),
+              ChatMessage(text: oldAnswer, isUser: false),
+            ],
+            const ChatMessage(text: 'And tomorrow?', isUser: true),
           ],
-          const ChatMessage(text: 'And tomorrow?', isUser: true),
-        ],
-        '[Context:V4]',
+          '[Context:V4]',
+        ),
+        zoneSpecification: ZoneSpecification(
+          print: (_, _, _, line) => lines.add(line),
+        ),
       );
     } catch (_) {
       // Only the request matters.
@@ -54,5 +61,13 @@ void main() {
     expect(messages[1]['content'], endsWith('…'));
     // The latest answers go as written.
     expect(messages[messages.length - 2]['content'], oldAnswer);
+    // The debug log tells the sizes before and after.
+    final compact = lines.singleWhere((l) => l.contains('[AiCompact]'));
+    expect(compact, contains('history messages=17->${messages.length}'));
+    expect(compact, matches(RegExp(r'tokens_est=\d+->\d+ saved=[1-9]\d*%')));
+    expect(
+      lines.singleWhere((l) => l.contains('[AiSize]')),
+      matches(RegExp(r'kind=chat context chars=12 tokens_est=3 history')),
+    );
   });
 }

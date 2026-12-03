@@ -378,7 +378,12 @@ class AiCoachClient {
     // Apple keeps its own budget; every other model gets older answers cut
     // to their opening, so a long chat does not crowd out the context.
     if (settings.provider != AiProvider.appleIntelligence) {
+      final before = messages;
       messages = compactChatHistory(messages);
+      log(
+        '[AiCompact] history messages=${before.length}->${messages.length} '
+        '${_sizeChange(_historyText(before), _historyText(messages))}',
+      );
     }
     if (settings.provider == AiProvider.localQwen) {
       final reply = await _sendLocalQwen(settings.model, messages, toonContext);
@@ -404,6 +409,23 @@ class AiCoachClient {
       'chat',
       onSource: onSource,
     );
+  }
+
+  static String _historyText(List<ChatMessage> messages) =>
+      messages.map((m) => m.text).join('\n');
+
+  static int _tokens(String text) =>
+      AiResponseCache.estimateTokens(utf8.encode(text).length);
+
+  static String _size(String text) =>
+      'chars=${text.length} tokens_est=${_tokens(text)}';
+
+  /// Before and after a reduction, with the share saved.
+  static String _sizeChange(String before, String after) {
+    final a = _tokens(before), b = _tokens(after);
+    final saved = a == 0 ? 0 : (100 * (a - b) / a).round();
+    return 'chars=${before.length}->${after.length} '
+        'tokens_est=$a->$b saved=$saved%';
   }
 
   static String _localModelName(String model) => switch (model) {
@@ -1066,6 +1088,12 @@ class AiCoachClient {
     if (key == null || key.isEmpty) {
       throw StateError('Missing ${_providerLabel(provider)} API key.');
     }
+    final history = _historyText(messages);
+    log(
+      '[AiSize] kind=$kind context ${_size(toonContext)} '
+      'history ${_size(history)} '
+      'total_tokens_est=${_tokens(toonContext) + _tokens(history)}',
+    );
     if (provider != AiProvider.freeAi) {
       _logGeneration(provider, settings.model, kind);
     }
