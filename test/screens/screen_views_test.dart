@@ -1470,12 +1470,23 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     final l10n = AppLocalizations.of(tester.element(title));
+    // The list builds lazily: bring each card on screen before looking.
     for (final label in [title, find.text(l10n.gymTitle)]) {
+      await tester.scrollUntilVisible(
+        label,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.ancestor(of: label, matching: find.byType(SectionCard)),
         findsOneWidget,
       );
     }
+    await tester.scrollUntilVisible(
+      title,
+      -150,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(title);
     await tester.pumpAndSettle();
     expect(find.byType(ConnectOwnoopScreen), findsOneWidget);

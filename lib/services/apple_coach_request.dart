@@ -119,6 +119,11 @@ List<String> appleSensitiveTopics(AppleCoachRequest request) {
   ];
 }
 
+/// The sleep rule of the cloud prompt, short enough for the small window.
+const appleSleepReferenceRule =
+    'Sleep references are NOT measured need; never add sleep minutes from '
+    'training or deficits, or infer complete recovery from one longer night. ';
+
 /// A conservative UTF-8 byte budget, not a character-to-token estimate. Leaves
 /// room within Apple's 4096-token window for framing and a 512-token answer.
 class AppleCoachRequest {
@@ -182,6 +187,9 @@ class AppleCoachRequest {
                   ? coachAnswerStandardCoreShort
                   : coachAnswerStandardShort
             : '') +
+        // Only with sleep references in the data: the window is too small
+        // to carry the rule for every question.
+        (context.contains('NeedSource:') ? appleSleepReferenceRule : '') +
         (briefingInstructions == null
             ? coachTaskTemplateShort(coachTaskFor(context))
             : coachBriefingRulesShort) +

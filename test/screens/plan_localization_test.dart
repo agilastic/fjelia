@@ -184,8 +184,16 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.textContaining('repeat'), findsNothing);
-    expect(find.textContaining('Warm-up'), findsNothing);
+    // The steps are translated. The template's own description (its notes)
+    // exists only in English so far, so it is left out of this check.
+    Finder english(String word) => find.byWidgetPredicate(
+      (w) =>
+          w is Text &&
+          w.data != first.sessionNotes &&
+          (w.data ?? '').contains(word),
+    );
+    expect(english('repeat'), findsNothing);
+    expect(english('Warm-up'), findsNothing);
     // In German, once or more: on some weekdays today is a rest day too.
     expect(find.text('Ruhetag'), findsWidgets);
     expect(find.text('rest day'), findsNothing);

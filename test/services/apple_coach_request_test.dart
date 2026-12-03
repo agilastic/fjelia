@@ -130,4 +130,18 @@ void main() {
     expect(strict.prompt, isNot(contains('Vorher')));
     expect(strict.prompt, contains('Give me my briefing.'));
   });
+
+  test('the sleep reference rule comes only with sleep references', () {
+    const question = [ChatMessage(text: 'How did I sleep?', isUser: true)];
+    final without = AppleCoachRequest.build(
+      question,
+      '[Activity:2026-10-22 Thu,Sport:run,Min:47,Load:126]',
+    );
+    expect(without.instructions, isNot(contains(appleSleepReferenceRule)));
+    final withSleep = AppleCoachRequest.build(
+      question,
+      '[Sleep:Latest:2026-12-03,Min:412,NeedSource:historyReference]',
+    );
+    expect(withSleep.instructions, contains(appleSleepReferenceRule));
+  });
 }
