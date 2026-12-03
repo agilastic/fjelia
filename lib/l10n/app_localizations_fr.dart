@@ -11289,7 +11289,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Le pod et le brassard mesurent en même temps, et tout reste sur ce téléphone. Rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes, puis lance le brassard quand la mesure commence.';
+      'Le pod et le brassard mesurent en même temps ; le brassard se gonfle tout seul. Tout reste sur ce téléphone : rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes avant une mesure.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11304,30 +11304,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Un rappel toutes les heures pendant 24 heures.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Aussi la nuit (22:00–7:00)';
+      'Automatique : une mesure toutes les heures pendant 24 heures. Laisse le téléphone en charge avec Fjelia ouvert ; l’écran reste allumé.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Rappels toutes les heures jusqu’à $time';
+    return 'Mesure toutes les heures jusqu’à $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Démarrer les rappels';
+  String get hiloResearchSeriesStart => 'Démarrer la mesure 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Arrêter les rappels';
+  String get hiloResearchSeriesStop => 'Arrêter la mesure';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Les notifications sont désactivées. Autorise-les dans les réglages du système.';
+  String hiloResearchNext(String time) {
+    return 'Prochaine mesure : $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Mesure de recherche Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Mets le brassard, reste au calme un instant et mesure.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done paires valides, $blocks sur 8 blocs de trois heures couverts';
+  }
 }

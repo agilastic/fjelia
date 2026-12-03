@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "S’ha detectat moviment o un senyal feble. Revisa l’ajust, queda’t quiet i torna-ho a provar.",
   "hiloCalibrationError": "No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.",
   "hiloResearchTitle": "Mesures de recerca",
-  "hiloResearchIntro": "El pod i el maniguet mesuren alhora, i tot es queda en aquest telèfon. No s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts i engega el maniguet quan comenci la mesura.",
+  "hiloResearchIntro": "El pod i el maniguet mesuren alhora; el maniguet s’infla sol. Tot es queda en aquest telèfon: no s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts abans de mesurar.",
   "hiloResearchCount": "Desades en aquest telèfon: {count}",
   "hiloResearchMeasure": "Mesura ara",
   "hiloResearchSaved": "Desada en aquest telèfon.",
-  "hiloResearchSeries": "Un recordatori cada hora durant 24 hores.",
-  "hiloResearchSeriesNight": "També de nit (22:00–7:00)",
-  "hiloResearchSeriesActive": "Recordatoris cada hora fins a {time}",
-  "hiloResearchSeriesStart": "Inicia els recordatoris",
-  "hiloResearchSeriesStop": "Atura els recordatoris",
-  "hiloResearchNotificationsOff": "Les notificacions estan desactivades. Permet-les a la configuració del sistema.",
-  "hiloResearchReminderTitle": "Mesura de recerca Hilo",
-  "hiloResearchReminderBody": "Posa’t el maniguet, seu quiet un moment i fes una mesura."
+  "hiloResearchSeries": "Automàtic: una mesura cada hora durant 24 hores. Deixa el telèfon carregant amb Fjelia obert; la pantalla es queda encesa.",
+  "hiloResearchSeriesActive": "Mesura cada hora fins a {time}",
+  "hiloResearchSeriesStart": "Inicia la mesura de 24 h",
+  "hiloResearchSeriesStop": "Atura la mesura",
+  "hiloResearchNext": "Propera mesura: {time}",
+  "hiloResearchProgress": "{done} parells bons, {blocks} de 8 blocs de tres hores coberts"
 }

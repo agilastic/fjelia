@@ -1,61 +1,109 @@
-import 'package:fjelia/l10n/l10n_ext.dart';
-import 'package:fjelia/services/hilo_research_series.dart';
-import 'package:fjelia/services/notifications/local_notification_gateway.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
 
-import '../support/fake_notification_gateway.dart';
+import 'package:fjelia/services/hilo_research_series.dart';
+import 'package:fjelia_service_api/fjelia_service_api.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Answers each research measurement from [results] (true: a good pair).
+class FakeService implements HiloCalibrationService {
+  FakeService(this.clock, [this.results = const []]);
+  final DateTime Function() clock;
+  final List<bool> results;
+  final at = <DateTime>[];
+  int cancels = 0;
+  Completer<void>? hold;
+  var _state = const HiloCalibrationState();
+
+  @override
+  bool get calibrationAvailable => true;
+  @override
+  HiloCalibrationState get calibrationState => _state;
+  @override
+  Stream<HiloCalibrationState> get calibrationStates => const Stream.empty();
+  @override
+  Future<void> startCalibration() async {}
+  @override
+  Future<void> startResearchMeasurement() async {
+    at.add(clock());
+    _state = const HiloCalibrationState(
+      phase: HiloCalibrationPhase.measuring,
+      research: true,
+    );
+    await hold?.future;
+    final ok = at.length > results.length || results[at.length - 1];
+    _state = HiloCalibrationState(
+      phase: ok ? HiloCalibrationPhase.complete : HiloCalibrationPhase.failed,
+      research: true,
+    );
+  }
+
+  @override
+  Future<void> cancelCalibration() async {
+    cancels++;
+    _state = const HiloCalibrationState(phase: HiloCalibrationPhase.cancelled);
+    hold?.complete();
+  }
+}
 
 void main() {
-  late FakeNotificationGateway gateway;
-  var at = DateTime(2026, 12, 3, 17);
-  HiloResearchSeries series() => HiloResearchSeries(gateway, now: () => at);
+  late DateTime now;
+  final start = DateTime(2026, 12, 4, 8);
+  setUp(() => now = start);
+  Future<void> wait(Duration d) async => now = now.add(d);
 
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
-    at = DateTime(2026, 12, 3, 17);
-    gateway = FakeNotificationGateway();
+  test('a day measures every hour and covers every block', () async {
+    final service = FakeService(() => now);
+    final awake = <bool>[];
+    final auto = HiloAutoMeasurement(
+      service,
+      now: () => now,
+      delay: wait,
+      keepAwake: (on) async => awake.add(on),
+    );
+    await auto.start();
+    expect(service.at, [
+      for (var h = 0; h < 24; h++) start.add(Duration(hours: h)),
+    ]);
+    expect(auto.state.done, 24);
+    expect(auto.state.blocks, {0, 1, 2, 3, 4, 5, 6, 7});
+    expect(auto.state.active, isFalse);
+    expect(awake, [true, false]);
   });
 
-  test('a day of hourly reminders leaves out the night', () async {
-    expect(await series().start(night: false), isTrue);
-    final hours = gateway.pending.values.map((n) => n.at.hour).toList()..sort();
-    // 18:00 to 21:00 today, 7:00 to 17:00 tomorrow.
-    expect(hours, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]);
-    final n = gateway.pending.values.first;
-    expect(n.feature, NotificationFeature.hiloResearch);
-    expect(n.title, tr.hiloResearchReminderTitle);
-    expect(HiloResearchPayload.decode(n.payload), isNotNull);
-    expect(await series().until(), DateTime(2026, 12, 4, 17));
+  test('a failed pair is tried again twice, then at the next hour', () async {
+    final service = FakeService(() => now, [false, false, false, true]);
+    final auto = HiloAutoMeasurement(service, now: () => now, delay: wait);
+    await auto.start();
+    expect(service.at.take(5), [
+      start,
+      start.add(const Duration(minutes: 5)),
+      start.add(const Duration(minutes: 10)),
+      start.add(const Duration(hours: 1)),
+      start.add(const Duration(hours: 2)),
+    ]);
+    expect(auto.state.failed, 3);
+    // Block 0 still counts: the pair at 9:00 was good.
+    expect(auto.state.blocks, contains(0));
   });
 
-  test('with the night there is a reminder every hour', () async {
-    await series().start(night: true);
-    expect(gateway.pending, hasLength(HiloResearchSeries.hours));
-  });
-
-  test('stopping cancels every reminder and ends the series', () async {
-    await series().start(night: true);
-    await series().stop();
-    expect(gateway.pending, isEmpty);
-    expect(await series().until(), isNull);
-  });
-
-  test('a series ends by itself after its day', () async {
-    await series().start(night: false);
-    at = at.add(const Duration(hours: 24, minutes: 1));
-    expect(await series().until(), isNull);
-  });
-
-  test('without notifications nothing is scheduled', () async {
-    gateway.state = NotificationPermission.denied;
-    expect(await series().start(night: false), isFalse);
-    expect(gateway.scheduled, isEmpty);
-    expect(await series().until(), isNull);
-  });
-
-  test('a payload from another feature is not a research reminder', () {
-    expect(HiloResearchPayload.decode('{"v":1,"feature":"hr_zones"}'), isNull);
-    expect(HiloResearchPayload.decode('not json'), isNull);
+  test('stopping cancels the measurement under way and ends the day', () async {
+    final hold = Completer<void>();
+    final service = FakeService(() => now)..hold = hold;
+    final states = <HiloAutoState>[];
+    final auto = HiloAutoMeasurement(
+      service,
+      now: () => now,
+      delay: wait,
+      onChange: states.add,
+    );
+    final day = auto.start();
+    await Future<void>.delayed(Duration.zero);
+    expect(auto.state.active, isTrue);
+    await auto.stop();
+    await day;
+    expect(service.cancels, 1);
+    expect(service.at, hasLength(1));
+    expect(auto.state.active, isFalse);
+    expect(states.last.active, isFalse);
   });
 }

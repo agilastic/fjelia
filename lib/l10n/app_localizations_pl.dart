@@ -11298,7 +11298,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod i mankiet mierzą jednocześnie, a wszystko zostaje na tym telefonie. Nic nie jest wysyłane do Hilo, a Twoja kalibracja Hilo pozostaje bez zmian. Posiedź spokojnie kilka minut i uruchom mankiet, gdy zacznie się pomiar.';
+      'Pod i mankiet mierzą jednocześnie; mankiet pompuje się sam. Wszystko zostaje na tym telefonie: nic nie jest wysyłane do Hilo, a Twoja kalibracja Hilo pozostaje bez zmian. Przed pomiarem posiedź spokojnie kilka minut.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11312,30 +11312,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hiloResearchSaved => 'Zapisano na tym telefonie.';
 
   @override
-  String get hiloResearchSeries => 'Przypomnienie co godzinę przez 24 godziny.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Także w nocy (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatycznie: pomiar co godzinę przez 24 godziny. Zostaw telefon na ładowarce z otwartym Fjelia; ekran pozostaje włączony.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Przypomnienia co godzinę do $time';
+    return 'Mierzy co godzinę do $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Włącz przypomnienia';
+  String get hiloResearchSeriesStart => 'Rozpocznij pomiar 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Zatrzymaj przypomnienia';
+  String get hiloResearchSeriesStop => 'Zatrzymaj pomiar';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Powiadomienia są wyłączone. Zezwól na nie w ustawieniach systemu.';
+  String hiloResearchNext(String time) {
+    return 'Następny pomiar: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Pomiar badawczy Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Załóż mankiet, posiedź chwilę spokojnie i zmierz.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done dobrych par, $blocks z 8 bloków trzygodzinnych pokrytych';
+  }
 }

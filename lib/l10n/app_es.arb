@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Se detectó movimiento o una señal débil. Revisa el ajuste, permanece quieto e inténtalo de nuevo.",
   "hiloCalibrationError": "No se pudo completar la calibración. Comprueba Bluetooth, la conexión a internet y ambos dispositivos e inténtalo de nuevo.",
   "hiloResearchTitle": "Mediciones de investigación",
-  "hiloResearchIntro": "El pod y el manguito miden a la vez, y todo se queda en este teléfono. No se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos e inicia el manguito cuando empiece la medición.",
+  "hiloResearchIntro": "El pod y el manguito miden a la vez; el manguito se infla solo. Todo se queda en este teléfono: no se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos antes de medir.",
   "hiloResearchCount": "Guardadas en este teléfono: {count}",
   "hiloResearchMeasure": "Medir ahora",
   "hiloResearchSaved": "Guardada en este teléfono.",
-  "hiloResearchSeries": "Un recordatorio cada hora durante 24 horas.",
-  "hiloResearchSeriesNight": "También de noche (22:00–7:00)",
-  "hiloResearchSeriesActive": "Recordatorios cada hora hasta {time}",
-  "hiloResearchSeriesStart": "Iniciar recordatorios",
-  "hiloResearchSeriesStop": "Detener recordatorios",
-  "hiloResearchNotificationsOff": "Las notificaciones están desactivadas. Permítelas en los ajustes del sistema.",
-  "hiloResearchReminderTitle": "Medición de investigación Hilo",
-  "hiloResearchReminderBody": "Ponte el manguito, quédate quieto un momento y mide."
+  "hiloResearchSeries": "Automático: una medición cada hora durante 24 horas. Deja el teléfono cargando con Fjelia abierto; la pantalla se queda encendida.",
+  "hiloResearchSeriesActive": "Mide cada hora hasta {time}",
+  "hiloResearchSeriesStart": "Iniciar medición de 24 h",
+  "hiloResearchSeriesStop": "Detener medición",
+  "hiloResearchNext": "Próxima medición: {time}",
+  "hiloResearchProgress": "{done} pares buenos, {blocks} de 8 bloques de tres horas cubiertos"
 }

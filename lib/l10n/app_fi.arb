@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Liikettä tai heikko signaali havaittu. Tarkista istuvuus, pysy paikallasi ja yritä uudelleen.",
   "hiloCalibrationError": "Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.",
   "hiloResearchTitle": "Tutkimusmittaukset",
-  "hiloResearchIntro": "Pod ja mansetti mittaavat samanaikaisesti, ja molemmat jäävät tähän puhelimeen. Mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ja käynnistä mansetti, kun mittaus alkaa.",
+  "hiloResearchIntro": "Pod ja mansetti mittaavat samanaikaisesti; mansetti täyttyy itsestään. Molemmat jäävät tähän puhelimeen: mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ennen mittausta.",
   "hiloResearchCount": "Tallennettu tähän puhelimeen: {count}",
   "hiloResearchMeasure": "Mittaa nyt",
   "hiloResearchSaved": "Tallennettu tähän puhelimeen.",
-  "hiloResearchSeries": "Muistutus joka tunti 24 tunnin ajan.",
-  "hiloResearchSeriesNight": "Myös yöllä (22.00–7.00)",
-  "hiloResearchSeriesActive": "Muistutukset tunnin välein {time} asti",
-  "hiloResearchSeriesStart": "Aloita muistutukset",
-  "hiloResearchSeriesStop": "Lopeta muistutukset",
-  "hiloResearchNotificationsOff": "Ilmoitukset ovat pois päältä. Salli ne järjestelmän asetuksista.",
-  "hiloResearchReminderTitle": "Hilo-tutkimusmittaus",
-  "hiloResearchReminderBody": "Pue mansetti, istu hetki hiljaa ja mittaa."
+  "hiloResearchSeries": "Automaattinen: mittaus joka tunti 24 tunnin ajan. Pidä puhelin laturissa Fjelia auki; näyttö pysyy päällä.",
+  "hiloResearchSeriesActive": "Mittaa joka tunti {time} asti",
+  "hiloResearchSeriesStart": "Aloita 24 h mittaus",
+  "hiloResearchSeriesStop": "Lopeta mittaus",
+  "hiloResearchNext": "Seuraava mittaus: {time}",
+  "hiloResearchProgress": "{done} hyvää paria, {blocks}/8 kolmen tunnin jaksoa katettu"
 }

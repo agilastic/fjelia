@@ -146,9 +146,8 @@ class _HiloCalibrationPageState extends ConsumerState<HiloCalibrationPage> {
             ),
             const SizedBox(height: 12),
             _ResearchCard(
-              onMeasure: service.calibrationAvailable && ready && !state.running
-                  ? service.startResearchMeasurement
-                  : null,
+              ready: service.calibrationAvailable && ready,
+              busy: state.running,
             ),
           ],
         ),
@@ -175,40 +174,20 @@ class HiloCalibrationSettingsTile extends StatelessWidget {
   );
 }
 
-/// Measurements kept on the phone to build an own blood-pressure model, and
-/// a day of hourly reminders to take them.
-class _ResearchCard extends ConsumerStatefulWidget {
-  const _ResearchCard({required this.onMeasure});
-  final VoidCallback? onMeasure;
+/// Measurements kept on the phone to build an own blood-pressure model, by
+/// hand or automatically every hour for a day.
+class _ResearchCard extends ConsumerWidget {
+  const _ResearchCard({required this.ready, required this.busy});
+  final bool ready, busy;
 
   @override
-  ConsumerState<_ResearchCard> createState() => _ResearchCardState();
-}
-
-class _ResearchCardState extends ConsumerState<_ResearchCard> {
-  bool _night = false;
-  bool _denied = false;
-
-  Future<void> _start() async {
-    final started = await ref
-        .read(hiloResearchSeriesProvider)
-        .start(night: _night);
-    if (!mounted) return;
-    setState(() => _denied = !started);
-    ref.invalidate(hiloResearchUntilProvider);
-  }
-
-  Future<void> _stop() async {
-    await ref.read(hiloResearchSeriesProvider).stop();
-    if (mounted) ref.invalidate(hiloResearchUntilProvider);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final count = ref.watch(hiloResearchCountProvider).valueOrNull;
-    final until = ref.watch(hiloResearchUntilProvider).valueOrNull;
+    final auto = ref.watch(hiloAutoProvider);
+    final service = ref.watch(hiloCalibrationServiceProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
+    String time(DateTime t) => DateFormat.MEd(locale).add_Hm().format(t);
     return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,41 +208,38 @@ class _ResearchCardState extends ConsumerState<_ResearchCard> {
           const SizedBox(height: 16),
           FilledButton.tonal(
             key: const ValueKey('hilo-research-start'),
-            onPressed: widget.onMeasure,
+            onPressed: ready && !busy && !auto.active
+                ? service.startResearchMeasurement
+                : null,
             child: Text(l10n.hiloResearchMeasure),
           ),
           const Divider(height: 32),
-          if (until != null) ...[
+          Text(l10n.hiloResearchSeries),
+          const SizedBox(height: 8),
+          if (auto.active) ...[
             Text(
-              l10n.hiloResearchSeriesActive(
-                DateFormat.MEd(locale).add_Hm().format(until),
-              ),
+              l10n.hiloResearchSeriesActive(time(auto.until!)),
               key: const ValueKey('hilo-research-series-active'),
+            ),
+            if (auto.next case final next?) Text(l10n.hiloResearchNext(time(next))),
+            Text(
+              l10n.hiloResearchProgress(auto.done, auto.blocks.length),
+              key: const ValueKey('hilo-research-progress'),
             ),
             const SizedBox(height: 8),
             OutlinedButton(
               key: const ValueKey('hilo-research-series-stop'),
-              onPressed: _stop,
+              onPressed: ref.read(hiloAutoProvider.notifier).stop,
               child: Text(l10n.hiloResearchSeriesStop),
             ),
-          ] else ...[
-            Text(l10n.hiloResearchSeries),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.hiloResearchSeriesNight),
-              value: _night,
-              onChanged: (v) => setState(() => _night = v),
-            ),
+          ] else
             OutlinedButton(
               key: const ValueKey('hilo-research-series-start'),
-              onPressed: _start,
+              onPressed: ready && !busy
+                  ? ref.read(hiloAutoProvider.notifier).start
+                  : null,
               child: Text(l10n.hiloResearchSeriesStart),
             ),
-            if (_denied) ...[
-              const SizedBox(height: 8),
-              Text(l10n.hiloResearchNotificationsOff),
-            ],
-          ],
         ],
       ),
     );

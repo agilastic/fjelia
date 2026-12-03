@@ -310,9 +310,6 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     if (n.feature == NotificationFeature.chestStrap) {
       return _scheduleChestStrap(n);
     }
-    if (n.feature == NotificationFeature.hiloResearch) {
-      return _scheduleHiloResearch(n);
-    }
     final nutrition = n.feature == NotificationFeature.nutrition;
     await _plugin.zonedSchedule(
       id: n.id,
@@ -462,30 +459,6 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
         ),
         iOS: const fln.DarwinNotificationDetails(
           threadIdentifier: 'chest_strap',
-          presentBadge: false,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _scheduleHiloResearch(ScheduledNotification n) async {
-    await _plugin.zonedSchedule(
-      id: n.id,
-      title: n.title,
-      body: n.body,
-      payload: n.payload,
-      scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
-      androidScheduleMode: fln.AndroidScheduleMode.inexactAllowWhileIdle,
-      notificationDetails: fln.NotificationDetails(
-        android: fln.AndroidNotificationDetails(
-          'hilo_research',
-          tr.hiloResearchReminderTitle,
-          importance: fln.Importance.defaultImportance,
-          priority: fln.Priority.defaultPriority,
-          category: fln.AndroidNotificationCategory.reminder,
-        ),
-        iOS: const fln.DarwinNotificationDetails(
-          threadIdentifier: 'hilo_research',
           presentBadge: false,
         ),
       ),

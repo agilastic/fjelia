@@ -19224,7 +19224,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchIntro.
   ///
   /// In en, this message translates to:
-  /// **'Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.'**
+  /// **'Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.'**
   String get hiloResearchIntro;
 
   /// No description provided for @hiloResearchCount.
@@ -19248,50 +19248,38 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchSeries.
   ///
   /// In en, this message translates to:
-  /// **'A reminder every hour for 24 hours.'**
+  /// **'Automatic: a measurement every hour for 24 hours. Keep the phone on the charger with Fjelia open; the screen stays on.'**
   String get hiloResearchSeries;
-
-  /// No description provided for @hiloResearchSeriesNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Also at night (22:00–7:00)'**
-  String get hiloResearchSeriesNight;
 
   /// No description provided for @hiloResearchSeriesActive.
   ///
   /// In en, this message translates to:
-  /// **'Hourly reminders until {time}'**
+  /// **'Measuring every hour until {time}'**
   String hiloResearchSeriesActive(String time);
 
   /// No description provided for @hiloResearchSeriesStart.
   ///
   /// In en, this message translates to:
-  /// **'Start reminders'**
+  /// **'Start 24 h measuring'**
   String get hiloResearchSeriesStart;
 
   /// No description provided for @hiloResearchSeriesStop.
   ///
   /// In en, this message translates to:
-  /// **'Stop reminders'**
+  /// **'Stop measuring'**
   String get hiloResearchSeriesStop;
 
-  /// No description provided for @hiloResearchNotificationsOff.
+  /// No description provided for @hiloResearchNext.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off. Allow them in the system settings.'**
-  String get hiloResearchNotificationsOff;
+  /// **'Next measurement: {time}'**
+  String hiloResearchNext(String time);
 
-  /// No description provided for @hiloResearchReminderTitle.
+  /// No description provided for @hiloResearchProgress.
   ///
   /// In en, this message translates to:
-  /// **'Hilo research measurement'**
-  String get hiloResearchReminderTitle;
-
-  /// No description provided for @hiloResearchReminderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Put on the cuff, sit still for a moment and take a measurement.'**
-  String get hiloResearchReminderBody;
+  /// **'{done} good pairs, {blocks} of 8 three-hour blocks covered'**
+  String hiloResearchProgress(int done, int blocks);
 }
 
 class _AppLocalizationsDelegate

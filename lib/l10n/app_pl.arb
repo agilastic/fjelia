@@ -5888,16 +5888,14 @@
   "hiloCalibrationSignal": "Wykryto ruch lub słaby sygnał. Sprawdź dopasowanie, nie ruszaj się i spróbuj ponownie.",
   "hiloCalibrationError": "Nie udało się zakończyć kalibracji. Sprawdź Bluetooth, połączenie z internetem i oba urządzenia, a następnie spróbuj ponownie.",
   "hiloResearchTitle": "Pomiary badawcze",
-  "hiloResearchIntro": "Pod i mankiet mierzą jednocześnie, a wszystko zostaje na tym telefonie. Nic nie jest wysyłane do Hilo, a Twoja kalibracja Hilo pozostaje bez zmian. Posiedź spokojnie kilka minut i uruchom mankiet, gdy zacznie się pomiar.",
+  "hiloResearchIntro": "Pod i mankiet mierzą jednocześnie; mankiet pompuje się sam. Wszystko zostaje na tym telefonie: nic nie jest wysyłane do Hilo, a Twoja kalibracja Hilo pozostaje bez zmian. Przed pomiarem posiedź spokojnie kilka minut.",
   "hiloResearchCount": "Zapisane na tym telefonie: {count}",
   "hiloResearchMeasure": "Zmierz teraz",
   "hiloResearchSaved": "Zapisano na tym telefonie.",
-  "hiloResearchSeries": "Przypomnienie co godzinę przez 24 godziny.",
-  "hiloResearchSeriesNight": "Także w nocy (22:00–7:00)",
-  "hiloResearchSeriesActive": "Przypomnienia co godzinę do {time}",
-  "hiloResearchSeriesStart": "Włącz przypomnienia",
-  "hiloResearchSeriesStop": "Zatrzymaj przypomnienia",
-  "hiloResearchNotificationsOff": "Powiadomienia są wyłączone. Zezwól na nie w ustawieniach systemu.",
-  "hiloResearchReminderTitle": "Pomiar badawczy Hilo",
-  "hiloResearchReminderBody": "Załóż mankiet, posiedź chwilę spokojnie i zmierz."
+  "hiloResearchSeries": "Automatycznie: pomiar co godzinę przez 24 godziny. Zostaw telefon na ładowarce z otwartym Fjelia; ekran pozostaje włączony.",
+  "hiloResearchSeriesActive": "Mierzy co godzinę do {time}",
+  "hiloResearchSeriesStart": "Rozpocznij pomiar 24 h",
+  "hiloResearchSeriesStop": "Zatrzymaj pomiar",
+  "hiloResearchNext": "Następny pomiar: {time}",
+  "hiloResearchProgress": "{done} dobrych par, {blocks} z 8 bloków trzygodzinnych pokrytych"
 }

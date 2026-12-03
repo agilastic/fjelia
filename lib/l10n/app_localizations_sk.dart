@@ -11242,7 +11242,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod a manžeta merajú súčasne a všetko zostáva v tomto telefóne. Nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Niekoľko minút pokojne seď a spusti manžetu, keď sa meranie začne.';
+      'Pod a manžeta merajú súčasne; manžeta sa nafúkne sama. Všetko zostáva v tomto telefóne: nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Pred meraním niekoľko minút pokojne seď.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11256,30 +11256,27 @@ class AppLocalizationsSk extends AppLocalizations {
   String get hiloResearchSaved => 'Uložené v tomto telefóne.';
 
   @override
-  String get hiloResearchSeries => 'Pripomienka každú hodinu počas 24 hodín.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Aj v noci (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automaticky: meranie každú hodinu počas 24 hodín. Nechaj telefón na nabíjačke s otvoreným Fjelia; obrazovka zostane zapnutá.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Pripomienky každú hodinu do $time';
+    return 'Meria každú hodinu do $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Spustiť pripomienky';
+  String get hiloResearchSeriesStart => 'Spustiť 24 h meranie';
 
   @override
-  String get hiloResearchSeriesStop => 'Zastaviť pripomienky';
+  String get hiloResearchSeriesStop => 'Zastaviť meranie';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Upozornenia sú vypnuté. Povoľ ich v nastaveniach systému.';
+  String hiloResearchNext(String time) {
+    return 'Ďalšie meranie: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Výskumné meranie Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Nasaď si manžetu, chvíľu pokojne seď a zmeraj.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done dobrých párov, pokrytých $blocks z 8 trojhodinových blokov';
+  }
 }

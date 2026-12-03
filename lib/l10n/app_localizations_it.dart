@@ -11256,7 +11256,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod e bracciale misurano insieme ed entrambi restano su questo telefono. Nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo per qualche minuto, poi avvia il bracciale quando inizia la misurazione.';
+      'Pod e bracciale misurano insieme; il bracciale si gonfia da solo. Tutto resta su questo telefono: nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo qualche minuto prima di una misurazione.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11270,30 +11270,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hiloResearchSaved => 'Salvata su questo telefono.';
 
   @override
-  String get hiloResearchSeries => 'Un promemoria ogni ora per 24 ore.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Anche di notte (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatico: una misurazione ogni ora per 24 ore. Lascia il telefono in carica con Fjelia aperto; lo schermo resta acceso.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Promemoria ogni ora fino alle $time';
+    return 'Misura ogni ora fino alle $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Avvia promemoria';
+  String get hiloResearchSeriesStart => 'Avvia misurazione 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Interrompi promemoria';
+  String get hiloResearchSeriesStop => 'Interrompi misurazione';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Le notifiche sono disattivate. Consentile nelle impostazioni di sistema.';
+  String hiloResearchNext(String time) {
+    return 'Prossima misurazione: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Misurazione di ricerca Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Indossa il bracciale, resta fermo un momento e misura.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done coppie valide, $blocks di 8 blocchi di tre ore coperti';
+  }
 }

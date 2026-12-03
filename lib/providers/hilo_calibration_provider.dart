@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../services/hilo_research_series.dart';
 import 'auth_provider.dart';
 import 'hilo_archive_provider.dart';
 import 'hilo_sync_provider.dart';
-import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
 
 final hiloCalibrationServiceProvider =
     Provider.autoDispose<HiloCalibrationService>((ref) {
@@ -50,13 +50,36 @@ final hiloCalibrationReadyProvider = FutureProvider.autoDispose<bool>((
       await ble.getCuffMac() != null;
 });
 
-final hiloResearchSeriesProvider = Provider<HiloResearchSeries>(
-  (ref) => HiloResearchSeries(ref.watch(localNotificationGatewayProvider)),
-);
+/// The automatic day of research measurements. It lives as long as the app,
+/// not the page, and keeps the screen on while it runs.
+class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
+  HiloAutoNotifier(HiloCalibrationService service, {HiloAutoMeasurement? auto})
+    : super(const HiloAutoState()) {
+    this.auto =
+        auto ??
+        HiloAutoMeasurement(
+          service,
+          keepAwake: (on) => on ? WakelockPlus.enable() : WakelockPlus.disable(),
+        );
+    this.auto.onChange = (s) {
+      if (mounted) state = s;
+    };
+  }
 
-/// When the running series of hourly reminders ends; null without one.
-final hiloResearchUntilProvider = FutureProvider.autoDispose<DateTime?>(
-  (ref) => ref.watch(hiloResearchSeriesProvider).until(),
+  late final HiloAutoMeasurement auto;
+
+  void start() => unawaited(auto.start());
+  Future<void> stop() => auto.stop();
+
+  @override
+  void dispose() {
+    unawaited(auto.stop());
+    super.dispose();
+  }
+}
+
+final hiloAutoProvider = StateNotifierProvider<HiloAutoNotifier, HiloAutoState>(
+  (ref) => HiloAutoNotifier(ref.watch(hiloCalibrationServiceProvider)),
 );
 
 final hiloResearchCountProvider = FutureProvider.autoDispose<int>(

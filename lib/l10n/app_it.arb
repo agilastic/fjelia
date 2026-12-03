@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Rilevato movimento o segnale debole. Controlla il posizionamento, resta fermo e riprova.",
   "hiloCalibrationError": "Impossibile completare la calibrazione. Controlla Bluetooth, la connessione internet ed entrambi i dispositivi, poi riprova.",
   "hiloResearchTitle": "Misurazioni di ricerca",
-  "hiloResearchIntro": "Pod e bracciale misurano insieme ed entrambi restano su questo telefono. Nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo per qualche minuto, poi avvia il bracciale quando inizia la misurazione.",
+  "hiloResearchIntro": "Pod e bracciale misurano insieme; il bracciale si gonfia da solo. Tutto resta su questo telefono: nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo qualche minuto prima di una misurazione.",
   "hiloResearchCount": "Salvate su questo telefono: {count}",
   "hiloResearchMeasure": "Misura ora",
   "hiloResearchSaved": "Salvata su questo telefono.",
-  "hiloResearchSeries": "Un promemoria ogni ora per 24 ore.",
-  "hiloResearchSeriesNight": "Anche di notte (22:00–7:00)",
-  "hiloResearchSeriesActive": "Promemoria ogni ora fino alle {time}",
-  "hiloResearchSeriesStart": "Avvia promemoria",
-  "hiloResearchSeriesStop": "Interrompi promemoria",
-  "hiloResearchNotificationsOff": "Le notifiche sono disattivate. Consentile nelle impostazioni di sistema.",
-  "hiloResearchReminderTitle": "Misurazione di ricerca Hilo",
-  "hiloResearchReminderBody": "Indossa il bracciale, resta fermo un momento e misura."
+  "hiloResearchSeries": "Automatico: una misurazione ogni ora per 24 ore. Lascia il telefono in carica con Fjelia aperto; lo schermo resta acceso.",
+  "hiloResearchSeriesActive": "Misura ogni ora fino alle {time}",
+  "hiloResearchSeriesStart": "Avvia misurazione 24 h",
+  "hiloResearchSeriesStop": "Interrompi misurazione",
+  "hiloResearchNext": "Prossima misurazione: {time}",
+  "hiloResearchProgress": "{done} coppie valide, {blocks} di 8 blocchi di tre ore coperti"
 }

@@ -5888,16 +5888,14 @@
   "hiloCalibrationSignal": "Beweging of een zwak signaal gedetecteerd. Controleer de pasvorm, zit stil en probeer opnieuw.",
   "hiloCalibrationError": "De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.",
   "hiloResearchTitle": "Onderzoeksmetingen",
-  "hiloResearchIntro": "Pod en manchet meten tegelijk, en beide blijven op deze telefoon. Er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil en start de manchet wanneer de meting begint.",
+  "hiloResearchIntro": "Pod en manchet meten tegelijk; de manchet pompt zichzelf op. Beide blijven op deze telefoon: er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil voor een meting.",
   "hiloResearchCount": "Opgeslagen op deze telefoon: {count}",
   "hiloResearchMeasure": "Nu meten",
   "hiloResearchSaved": "Opgeslagen op deze telefoon.",
-  "hiloResearchSeries": "Elk uur een herinnering, 24 uur lang.",
-  "hiloResearchSeriesNight": "Ook ’s nachts (22:00–7:00)",
-  "hiloResearchSeriesActive": "Herinneringen elk uur tot {time}",
-  "hiloResearchSeriesStart": "Herinneringen starten",
-  "hiloResearchSeriesStop": "Herinneringen stoppen",
-  "hiloResearchNotificationsOff": "Meldingen staan uit. Sta ze toe in de systeeminstellingen.",
-  "hiloResearchReminderTitle": "Hilo-onderzoeksmeting",
-  "hiloResearchReminderBody": "Doe de manchet om, zit even stil en meet."
+  "hiloResearchSeries": "Automatisch: elk uur een meting, 24 uur lang. Laat de telefoon aan de lader met Fjelia open; het scherm blijft aan.",
+  "hiloResearchSeriesActive": "Meet elk uur tot {time}",
+  "hiloResearchSeriesStart": "24-uursmeting starten",
+  "hiloResearchSeriesStop": "Meting stoppen",
+  "hiloResearchNext": "Volgende meting: {time}",
+  "hiloResearchProgress": "{done} goede paren, {blocks} van 8 blokken van drie uur gedekt"
 }

@@ -11265,7 +11265,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'El pod y el manguito miden a la vez, y todo se queda en este teléfono. No se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos e inicia el manguito cuando empiece la medición.';
+      'El pod y el manguito miden a la vez; el manguito se infla solo. Todo se queda en este teléfono: no se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos antes de medir.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11280,30 +11280,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Un recordatorio cada hora durante 24 horas.';
-
-  @override
-  String get hiloResearchSeriesNight => 'También de noche (22:00–7:00)';
+      'Automático: una medición cada hora durante 24 horas. Deja el teléfono cargando con Fjelia abierto; la pantalla se queda encendida.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Recordatorios cada hora hasta $time';
+    return 'Mide cada hora hasta $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Iniciar recordatorios';
+  String get hiloResearchSeriesStart => 'Iniciar medición de 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Detener recordatorios';
+  String get hiloResearchSeriesStop => 'Detener medición';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Las notificaciones están desactivadas. Permítelas en los ajustes del sistema.';
+  String hiloResearchNext(String time) {
+    return 'Próxima medición: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Medición de investigación Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Ponte el manguito, quédate quieto un momento y mide.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done pares buenos, $blocks de 8 bloques de tres horas cubiertos';
+  }
 }

@@ -5888,16 +5888,14 @@
   "hiloCalibrationSignal": "Foi detetado movimento ou um sinal fraco. Verifica o ajuste, fica imóvel e tenta novamente.",
   "hiloCalibrationError": "Não foi possível concluir a calibração. Verifica o Bluetooth, a ligação à internet e ambos os dispositivos e tenta novamente.",
   "hiloResearchTitle": "Medições de investigação",
-  "hiloResearchIntro": "O pod e a braçadeira medem ao mesmo tempo, e tudo fica neste telemóvel. Nada é enviado à Hilo e a tua calibração Hilo não muda. Fica sentado e quieto alguns minutos e inicia a braçadeira quando a medição começar.",
+  "hiloResearchIntro": "O pod e a braçadeira medem ao mesmo tempo; a braçadeira enche-se sozinha. Tudo fica neste telemóvel: nada é enviado à Hilo e a tua calibração Hilo não muda. Fica sentado e quieto alguns minutos antes de medir.",
   "hiloResearchCount": "Guardadas neste telemóvel: {count}",
   "hiloResearchMeasure": "Medir agora",
   "hiloResearchSaved": "Guardada neste telemóvel.",
-  "hiloResearchSeries": "Um lembrete a cada hora durante 24 horas.",
-  "hiloResearchSeriesNight": "Também à noite (22:00–7:00)",
-  "hiloResearchSeriesActive": "Lembretes a cada hora até {time}",
-  "hiloResearchSeriesStart": "Iniciar lembretes",
-  "hiloResearchSeriesStop": "Parar lembretes",
-  "hiloResearchNotificationsOff": "As notificações estão desativadas. Permite-as nas definições do sistema.",
-  "hiloResearchReminderTitle": "Medição de investigação Hilo",
-  "hiloResearchReminderBody": "Coloca a braçadeira, fica quieto um momento e mede."
+  "hiloResearchSeries": "Automático: uma medição a cada hora durante 24 horas. Deixa o telemóvel a carregar com o Fjelia aberto; o ecrã fica ligado.",
+  "hiloResearchSeriesActive": "Mede a cada hora até {time}",
+  "hiloResearchSeriesStart": "Iniciar medição de 24 h",
+  "hiloResearchSeriesStop": "Parar medição",
+  "hiloResearchNext": "Próxima medição: {time}",
+  "hiloResearchProgress": "{done} pares bons, {blocks} de 8 blocos de três horas cobertos"
 }

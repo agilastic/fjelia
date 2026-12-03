@@ -8,9 +8,6 @@ import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../support/fake_notification_gateway.dart';
 
 class FakeCalibration implements HiloCalibrationService {
   var state = const HiloCalibrationState();
@@ -60,12 +57,6 @@ class FakeCalibration implements HiloCalibrationService {
 }
 
 void main() {
-  late FakeNotificationGateway gateway;
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
-    gateway = FakeNotificationGateway();
-  });
-
   /// The list builds its last card lazily, so its length is known only
   /// once it is reached: drag to the end until the target is on screen.
   Future<void> scrollTo(WidgetTester tester, Finder target) async {
@@ -90,8 +81,15 @@ void main() {
           hiloCalibrationServiceProvider.overrideWith((ref) => service),
           hiloCalibrationReadyProvider.overrideWith((ref) async => ready),
           hiloResearchCountProvider.overrideWith((ref) async => 3),
-          hiloResearchSeriesProvider.overrideWithValue(
-            HiloResearchSeries(gateway, now: () => DateTime(2026, 12, 3, 17)),
+          // The day's waits never end in a test; stop ends the day.
+          hiloAutoProvider.overrideWith(
+            (ref) => HiloAutoNotifier(
+              service,
+              auto: HiloAutoMeasurement(
+                service,
+                delay: (_) => Completer<void>().future,
+              ),
+            ),
           ),
         ],
         child: MaterialApp(
@@ -262,7 +260,7 @@ void main() {
       expect(find.text('Hilo accepted the calibration.'), findsNothing);
     },
   );
-  testWidgets('hourly reminders start for a day and can be stopped', (
+  testWidgets('a day of automatic measurements starts and can be stopped', (
     tester,
   ) async {
     final s = FakeCalibration();
@@ -271,17 +269,28 @@ void main() {
     final start = find.byKey(const ValueKey('hilo-research-series-start'));
     await scrollTo(tester, start);
     await tester.tap(start);
-    await tester.pumpAndSettle();
-    expect(gateway.pending, hasLength(15));
+    await tester.pump();
+    await tester.pump();
+    // The first pair starts at once, without a button on the cuff.
+    expect(s.researchStarts, 1);
     expect(
       find.byKey(const ValueKey('hilo-research-series-active')),
       findsOneWidget,
     );
+    expect(find.byKey(const ValueKey('hilo-research-progress')), findsOneWidget);
+    // A pair by hand waits while the day runs.
+    final now = tester.widget<FilledButton>(
+      find.byKey(const ValueKey('hilo-research-start')),
+    );
+    expect(now.onPressed, isNull);
+    // A measurement is under way, its progress bar never settles.
     final stop = find.byKey(const ValueKey('hilo-research-series-stop'));
-    await scrollTo(tester, stop);
+    await tester.ensureVisible(stop);
+    await tester.pump();
     await tester.tap(stop);
-    await tester.pumpAndSettle();
-    expect(gateway.pending, isEmpty);
+    await tester.pump();
+    await tester.pump();
+    expect(s.cancels, 1);
     expect(start, findsOneWidget);
   });
 }

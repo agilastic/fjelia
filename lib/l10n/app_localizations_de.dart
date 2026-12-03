@@ -11291,7 +11291,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod und Manschette messen gleichzeitig, und beides bleibt auf diesem Telefon. Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz ein paar Minuten still und starte die Manschette, wenn die Messung beginnt.';
+      'Pod und Manschette messen gleichzeitig; die Manschette pumpt von selbst auf. Beides bleibt auf diesem Telefon: Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz vor einer Messung ein paar Minuten still.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11306,30 +11306,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      '24 Stunden lang jede Stunde eine Erinnerung.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Auch nachts (22:00–7:00)';
+      'Automatisch: 24 Stunden lang jede Stunde eine Messung. Lass das Telefon mit geöffnetem Fjelia am Ladegerät; der Bildschirm bleibt an.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Stündliche Erinnerungen bis $time';
+    return 'Misst jede Stunde bis $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Erinnerungen starten';
+  String get hiloResearchSeriesStart => '24-h-Messung starten';
 
   @override
-  String get hiloResearchSeriesStop => 'Erinnerungen beenden';
+  String get hiloResearchSeriesStop => 'Messung beenden';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Mitteilungen sind aus. Erlaube sie in den Systemeinstellungen.';
+  String hiloResearchNext(String time) {
+    return 'Nächste Messung: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo-Forschungsmessung';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Leg die Manschette an, sitz kurz still und miss.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done gute Paare, $blocks von 8 Drei-Stunden-Blöcken abgedeckt';
+  }
 }

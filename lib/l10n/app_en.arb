@@ -6159,18 +6159,14 @@
     }
   },
   "hiloResearchTitle": "Research measurements",
-  "hiloResearchIntro": "Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.",
+  "hiloResearchIntro": "Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.",
   "hiloResearchCount": "Stored on this phone: {count}",
   "hiloResearchMeasure": "Measure now",
   "hiloResearchSaved": "Saved on this phone.",
-  "hiloResearchSeries": "A reminder every hour for 24 hours.",
-  "hiloResearchSeriesNight": "Also at night (22:00–7:00)",
-  "hiloResearchSeriesActive": "Hourly reminders until {time}",
-  "hiloResearchSeriesStart": "Start reminders",
-  "hiloResearchSeriesStop": "Stop reminders",
-  "hiloResearchNotificationsOff": "Notifications are off. Allow them in the system settings.",
-  "hiloResearchReminderTitle": "Hilo research measurement",
-  "hiloResearchReminderBody": "Put on the cuff, sit still for a moment and take a measurement.",
+  "hiloResearchSeries": "Automatic: a measurement every hour for 24 hours. Keep the phone on the charger with Fjelia open; the screen stays on.",
+  "hiloResearchSeriesActive": "Measuring every hour until {time}",
+  "hiloResearchSeriesStart": "Start 24 h measuring",
+  "hiloResearchSeriesStop": "Stop measuring",
   "@hiloResearchCount": {
     "placeholders": {
       "count": {
@@ -6182,6 +6178,25 @@
     "placeholders": {
       "time": {
         "type": "String"
+      }
+    }
+  },
+  "hiloResearchNext": "Next measurement: {time}",
+  "hiloResearchProgress": "{done} good pairs, {blocks} of 8 three-hour blocks covered",
+  "@hiloResearchNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@hiloResearchProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "blocks": {
+        "type": "int"
       }
     }
   }

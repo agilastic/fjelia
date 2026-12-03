@@ -11268,7 +11268,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod en manchet meten tegelijk, en beide blijven op deze telefoon. Er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil en start de manchet wanneer de meting begint.';
+      'Pod en manchet meten tegelijk; de manchet pompt zichzelf op. Beide blijven op deze telefoon: er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil voor een meting.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11282,30 +11282,27 @@ class AppLocalizationsNl extends AppLocalizations {
   String get hiloResearchSaved => 'Opgeslagen op deze telefoon.';
 
   @override
-  String get hiloResearchSeries => 'Elk uur een herinnering, 24 uur lang.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Ook ’s nachts (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatisch: elk uur een meting, 24 uur lang. Laat de telefoon aan de lader met Fjelia open; het scherm blijft aan.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Herinneringen elk uur tot $time';
+    return 'Meet elk uur tot $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Herinneringen starten';
+  String get hiloResearchSeriesStart => '24-uursmeting starten';
 
   @override
-  String get hiloResearchSeriesStop => 'Herinneringen stoppen';
+  String get hiloResearchSeriesStop => 'Meting stoppen';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Meldingen staan uit. Sta ze toe in de systeeminstellingen.';
+  String hiloResearchNext(String time) {
+    return 'Volgende meting: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo-onderzoeksmeting';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Doe de manchet om, zit even stil en meet.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done goede paren, $blocks van 8 blokken van drie uur gedekt';
+  }
 }

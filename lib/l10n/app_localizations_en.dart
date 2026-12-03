@@ -11202,7 +11202,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod and cuff measure together, and both stay on this phone. Nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes, then start the cuff when the measurement begins.';
+      'Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11216,30 +11216,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiloResearchSaved => 'Saved on this phone.';
 
   @override
-  String get hiloResearchSeries => 'A reminder every hour for 24 hours.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Also at night (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatic: a measurement every hour for 24 hours. Keep the phone on the charger with Fjelia open; the screen stays on.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Hourly reminders until $time';
+    return 'Measuring every hour until $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Start reminders';
+  String get hiloResearchSeriesStart => 'Start 24 h measuring';
 
   @override
-  String get hiloResearchSeriesStop => 'Stop reminders';
+  String get hiloResearchSeriesStop => 'Stop measuring';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Notifications are off. Allow them in the system settings.';
+  String hiloResearchNext(String time) {
+    return 'Next measurement: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo research measurement';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Put on the cuff, sit still for a moment and take a measurement.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done good pairs, $blocks of 8 three-hour blocks covered';
+  }
 }

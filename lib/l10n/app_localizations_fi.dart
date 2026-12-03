@@ -11233,7 +11233,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod ja mansetti mittaavat samanaikaisesti, ja molemmat jäävät tähän puhelimeen. Mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ja käynnistä mansetti, kun mittaus alkaa.';
+      'Pod ja mansetti mittaavat samanaikaisesti; mansetti täyttyy itsestään. Molemmat jäävät tähän puhelimeen: mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ennen mittausta.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11247,30 +11247,27 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hiloResearchSaved => 'Tallennettu tähän puhelimeen.';
 
   @override
-  String get hiloResearchSeries => 'Muistutus joka tunti 24 tunnin ajan.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Myös yöllä (22.00–7.00)';
+  String get hiloResearchSeries =>
+      'Automaattinen: mittaus joka tunti 24 tunnin ajan. Pidä puhelin laturissa Fjelia auki; näyttö pysyy päällä.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Muistutukset tunnin välein $time asti';
+    return 'Mittaa joka tunti $time asti';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Aloita muistutukset';
+  String get hiloResearchSeriesStart => 'Aloita 24 h mittaus';
 
   @override
-  String get hiloResearchSeriesStop => 'Lopeta muistutukset';
+  String get hiloResearchSeriesStop => 'Lopeta mittaus';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Ilmoitukset ovat pois päältä. Salli ne järjestelmän asetuksista.';
+  String hiloResearchNext(String time) {
+    return 'Seuraava mittaus: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo-tutkimusmittaus';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Pue mansetti, istu hetki hiljaa ja mittaa.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done hyvää paria, $blocks/8 kolmen tunnin jaksoa katettu';
+  }
 }

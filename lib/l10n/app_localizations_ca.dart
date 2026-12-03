@@ -11274,7 +11274,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'El pod i el maniguet mesuren alhora, i tot es queda en aquest telèfon. No s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts i engega el maniguet quan comenci la mesura.';
+      'El pod i el maniguet mesuren alhora; el maniguet s’infla sol. Tot es queda en aquest telèfon: no s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts abans de mesurar.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11288,30 +11288,27 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hiloResearchSaved => 'Desada en aquest telèfon.';
 
   @override
-  String get hiloResearchSeries => 'Un recordatori cada hora durant 24 hores.';
-
-  @override
-  String get hiloResearchSeriesNight => 'També de nit (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automàtic: una mesura cada hora durant 24 hores. Deixa el telèfon carregant amb Fjelia obert; la pantalla es queda encesa.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Recordatoris cada hora fins a $time';
+    return 'Mesura cada hora fins a $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Inicia els recordatoris';
+  String get hiloResearchSeriesStart => 'Inicia la mesura de 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Atura els recordatoris';
+  String get hiloResearchSeriesStop => 'Atura la mesura';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Les notificacions estan desactivades. Permet-les a la configuració del sistema.';
+  String hiloResearchNext(String time) {
+    return 'Propera mesura: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Mesura de recerca Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Posa’t el maniguet, seu quiet un moment i fes una mesura.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done parells bons, $blocks de 8 blocs de tres hores coberts';
+  }
 }

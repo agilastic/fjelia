@@ -11189,7 +11189,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod og manchet måler samtidig, og begge dele bliver på denne telefon. Intet sendes til Hilo, og din Hilo-kalibrering forbliver uændret. Sid stille i et par minutter, og start manchetten, når målingen begynder.';
+      'Pod og manchet måler samtidig; manchetten pumper sig selv op. Begge dele bliver på denne telefon: intet sendes til Hilo, og din Hilo-kalibrering forbliver uændret. Sid stille i et par minutter før en måling.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11203,30 +11203,27 @@ class AppLocalizationsDa extends AppLocalizations {
   String get hiloResearchSaved => 'Gemt på denne telefon.';
 
   @override
-  String get hiloResearchSeries => 'En påmindelse hver time i 24 timer.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Også om natten (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatisk: en måling hver time i 24 timer. Lad telefonen lade med Fjelia åben; skærmen forbliver tændt.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Påmindelser hver time indtil $time';
+    return 'Måler hver time indtil $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Start påmindelser';
+  String get hiloResearchSeriesStart => 'Start 24-timers måling';
 
   @override
-  String get hiloResearchSeriesStop => 'Stop påmindelser';
+  String get hiloResearchSeriesStop => 'Stop måling';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Notifikationer er slået fra. Tillad dem i systemindstillingerne.';
+  String hiloResearchNext(String time) {
+    return 'Næste måling: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo-forskningsmåling';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Tag manchetten på, sid stille et øjeblik, og mål.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done gode par, $blocks af 8 tretimersblokke dækket';
+  }
 }

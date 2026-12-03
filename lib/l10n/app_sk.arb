@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Zistený pohyb alebo slabý signál. Skontroluj nasadenie, nehýb sa a skús to znova.",
   "hiloCalibrationError": "Kalibráciu sa nepodarilo dokončiť. Skontroluj Bluetooth, internetové pripojenie a obe zariadenia a skús to znova.",
   "hiloResearchTitle": "Výskumné merania",
-  "hiloResearchIntro": "Pod a manžeta merajú súčasne a všetko zostáva v tomto telefóne. Nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Niekoľko minút pokojne seď a spusti manžetu, keď sa meranie začne.",
+  "hiloResearchIntro": "Pod a manžeta merajú súčasne; manžeta sa nafúkne sama. Všetko zostáva v tomto telefóne: nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Pred meraním niekoľko minút pokojne seď.",
   "hiloResearchCount": "Uložené v tomto telefóne: {count}",
   "hiloResearchMeasure": "Merať teraz",
   "hiloResearchSaved": "Uložené v tomto telefóne.",
-  "hiloResearchSeries": "Pripomienka každú hodinu počas 24 hodín.",
-  "hiloResearchSeriesNight": "Aj v noci (22:00–7:00)",
-  "hiloResearchSeriesActive": "Pripomienky každú hodinu do {time}",
-  "hiloResearchSeriesStart": "Spustiť pripomienky",
-  "hiloResearchSeriesStop": "Zastaviť pripomienky",
-  "hiloResearchNotificationsOff": "Upozornenia sú vypnuté. Povoľ ich v nastaveniach systému.",
-  "hiloResearchReminderTitle": "Výskumné meranie Hilo",
-  "hiloResearchReminderBody": "Nasaď si manžetu, chvíľu pokojne seď a zmeraj."
+  "hiloResearchSeries": "Automaticky: meranie každú hodinu počas 24 hodín. Nechaj telefón na nabíjačke s otvoreným Fjelia; obrazovka zostane zapnutá.",
+  "hiloResearchSeriesActive": "Meria každú hodinu do {time}",
+  "hiloResearchSeriesStart": "Spustiť 24 h meranie",
+  "hiloResearchSeriesStop": "Zastaviť meranie",
+  "hiloResearchNext": "Ďalšie meranie: {time}",
+  "hiloResearchProgress": "{done} dobrých párov, pokrytých {blocks} z 8 trojhodinových blokov"
 }

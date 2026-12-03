@@ -11196,7 +11196,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod og mansjett måler samtidig, og begge deler blir på denne telefonen. Ingenting sendes til Hilo, og Hilo-kalibreringen din forblir uendret. Sitt stille noen minutter, og start mansjetten når målingen begynner.';
+      'Pod og mansjett måler samtidig; mansjetten pumpes opp av seg selv. Begge deler blir på denne telefonen: ingenting sendes til Hilo, og Hilo-kalibreringen din forblir uendret. Sitt stille noen minutter før en måling.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11210,30 +11210,27 @@ class AppLocalizationsNb extends AppLocalizations {
   String get hiloResearchSaved => 'Lagret på denne telefonen.';
 
   @override
-  String get hiloResearchSeries => 'En påminnelse hver time i 24 timer.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Også om natten (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automatisk: en måling hver time i 24 timer. La telefonen lade med Fjelia åpen; skjermen forblir på.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Påminnelser hver time til $time';
+    return 'Måler hver time til $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Start påminnelser';
+  String get hiloResearchSeriesStart => 'Start 24-timers måling';
 
   @override
-  String get hiloResearchSeriesStop => 'Stopp påminnelser';
+  String get hiloResearchSeriesStop => 'Stopp måling';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'Varsler er slått av. Tillat dem i systeminnstillingene.';
+  String hiloResearchNext(String time) {
+    return 'Neste måling: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Hilo-forskningsmåling';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Ta på mansjetten, sitt stille et øyeblikk og mål.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done gode par, $blocks av 8 tretimersblokker dekket';
+  }
 }

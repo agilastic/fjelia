@@ -11277,7 +11277,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'O pod e a braçadeira medem ao mesmo tempo, e tudo fica neste telemóvel. Nada é enviado à Hilo e a tua calibração Hilo não muda. Fica sentado e quieto alguns minutos e inicia a braçadeira quando a medição começar.';
+      'O pod e a braçadeira medem ao mesmo tempo; a braçadeira enche-se sozinha. Tudo fica neste telemóvel: nada é enviado à Hilo e a tua calibração Hilo não muda. Fica sentado e quieto alguns minutos antes de medir.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11291,30 +11291,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hiloResearchSaved => 'Guardada neste telemóvel.';
 
   @override
-  String get hiloResearchSeries => 'Um lembrete a cada hora durante 24 horas.';
-
-  @override
-  String get hiloResearchSeriesNight => 'Também à noite (22:00–7:00)';
+  String get hiloResearchSeries =>
+      'Automático: uma medição a cada hora durante 24 horas. Deixa o telemóvel a carregar com o Fjelia aberto; o ecrã fica ligado.';
 
   @override
   String hiloResearchSeriesActive(String time) {
-    return 'Lembretes a cada hora até $time';
+    return 'Mede a cada hora até $time';
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Iniciar lembretes';
+  String get hiloResearchSeriesStart => 'Iniciar medição de 24 h';
 
   @override
-  String get hiloResearchSeriesStop => 'Parar lembretes';
+  String get hiloResearchSeriesStop => 'Parar medição';
 
   @override
-  String get hiloResearchNotificationsOff =>
-      'As notificações estão desativadas. Permite-as nas definições do sistema.';
+  String hiloResearchNext(String time) {
+    return 'Próxima medição: $time';
+  }
 
   @override
-  String get hiloResearchReminderTitle => 'Medição de investigação Hilo';
-
-  @override
-  String get hiloResearchReminderBody =>
-      'Coloca a braçadeira, fica quieto um momento e mede.';
+  String hiloResearchProgress(int done, int blocks) {
+    return '$done pares bons, $blocks de 8 blocos de três horas cobertos';
+  }
 }

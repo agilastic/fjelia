@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Bevægelse eller svagt signal registreret. Kontroller placeringen, sid stille, og prøv igen.",
   "hiloCalibrationError": "Kalibreringen kunne ikke afsluttes. Kontroller Bluetooth, internetforbindelsen og begge enheder, og prøv igen.",
   "hiloResearchTitle": "Forskningsmålinger",
-  "hiloResearchIntro": "Pod og manchet måler samtidig, og begge dele bliver på denne telefon. Intet sendes til Hilo, og din Hilo-kalibrering forbliver uændret. Sid stille i et par minutter, og start manchetten, når målingen begynder.",
+  "hiloResearchIntro": "Pod og manchet måler samtidig; manchetten pumper sig selv op. Begge dele bliver på denne telefon: intet sendes til Hilo, og din Hilo-kalibrering forbliver uændret. Sid stille i et par minutter før en måling.",
   "hiloResearchCount": "Gemt på denne telefon: {count}",
   "hiloResearchMeasure": "Mål nu",
   "hiloResearchSaved": "Gemt på denne telefon.",
-  "hiloResearchSeries": "En påmindelse hver time i 24 timer.",
-  "hiloResearchSeriesNight": "Også om natten (22:00–7:00)",
-  "hiloResearchSeriesActive": "Påmindelser hver time indtil {time}",
-  "hiloResearchSeriesStart": "Start påmindelser",
-  "hiloResearchSeriesStop": "Stop påmindelser",
-  "hiloResearchNotificationsOff": "Notifikationer er slået fra. Tillad dem i systemindstillingerne.",
-  "hiloResearchReminderTitle": "Hilo-forskningsmåling",
-  "hiloResearchReminderBody": "Tag manchetten på, sid stille et øjeblik, og mål."
+  "hiloResearchSeries": "Automatisk: en måling hver time i 24 timer. Lad telefonen lade med Fjelia åben; skærmen forbliver tændt.",
+  "hiloResearchSeriesActive": "Måler hver time indtil {time}",
+  "hiloResearchSeriesStart": "Start 24-timers måling",
+  "hiloResearchSeriesStop": "Stop måling",
+  "hiloResearchNext": "Næste måling: {time}",
+  "hiloResearchProgress": "{done} gode par, {blocks} af 8 tretimersblokke dækket"
 }

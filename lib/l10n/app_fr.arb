@@ -4725,16 +4725,14 @@
   "hiloCalibrationSignal": "Mouvement ou signal faible détecté. Vérifie le positionnement, reste immobile et réessaie.",
   "hiloCalibrationError": "L’étalonnage n’a pas pu aboutir. Vérifie Bluetooth, la connexion internet et les deux appareils, puis réessaie.",
   "hiloResearchTitle": "Mesures de recherche",
-  "hiloResearchIntro": "Le pod et le brassard mesurent en même temps, et tout reste sur ce téléphone. Rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes, puis lance le brassard quand la mesure commence.",
+  "hiloResearchIntro": "Le pod et le brassard mesurent en même temps ; le brassard se gonfle tout seul. Tout reste sur ce téléphone : rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes avant une mesure.",
   "hiloResearchCount": "Enregistrées sur ce téléphone : {count}",
   "hiloResearchMeasure": "Mesurer maintenant",
   "hiloResearchSaved": "Enregistrée sur ce téléphone.",
-  "hiloResearchSeries": "Un rappel toutes les heures pendant 24 heures.",
-  "hiloResearchSeriesNight": "Aussi la nuit (22:00–7:00)",
-  "hiloResearchSeriesActive": "Rappels toutes les heures jusqu’à {time}",
-  "hiloResearchSeriesStart": "Démarrer les rappels",
-  "hiloResearchSeriesStop": "Arrêter les rappels",
-  "hiloResearchNotificationsOff": "Les notifications sont désactivées. Autorise-les dans les réglages du système.",
-  "hiloResearchReminderTitle": "Mesure de recherche Hilo",
-  "hiloResearchReminderBody": "Mets le brassard, reste au calme un instant et mesure."
+  "hiloResearchSeries": "Automatique : une mesure toutes les heures pendant 24 heures. Laisse le téléphone en charge avec Fjelia ouvert ; l’écran reste allumé.",
+  "hiloResearchSeriesActive": "Mesure toutes les heures jusqu’à {time}",
+  "hiloResearchSeriesStart": "Démarrer la mesure 24 h",
+  "hiloResearchSeriesStop": "Arrêter la mesure",
+  "hiloResearchNext": "Prochaine mesure : {time}",
+  "hiloResearchProgress": "{done} paires valides, {blocks} sur 8 blocs de trois heures couverts"
 }

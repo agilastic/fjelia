@@ -4758,16 +4758,14 @@
   "hiloCalibrationSignal": "Bewegung oder schlechtes Signal erkannt. Prüfe den Sitz, halte dich ruhig und versuche es erneut.",
   "hiloCalibrationError": "Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.",
   "hiloResearchTitle": "Forschungsmessungen",
-  "hiloResearchIntro": "Pod und Manschette messen gleichzeitig, und beides bleibt auf diesem Telefon. Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz ein paar Minuten still und starte die Manschette, wenn die Messung beginnt.",
+  "hiloResearchIntro": "Pod und Manschette messen gleichzeitig; die Manschette pumpt von selbst auf. Beides bleibt auf diesem Telefon: Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz vor einer Messung ein paar Minuten still.",
   "hiloResearchCount": "Auf diesem Telefon gespeichert: {count}",
   "hiloResearchMeasure": "Jetzt messen",
   "hiloResearchSaved": "Auf diesem Telefon gespeichert.",
-  "hiloResearchSeries": "24 Stunden lang jede Stunde eine Erinnerung.",
-  "hiloResearchSeriesNight": "Auch nachts (22:00–7:00)",
-  "hiloResearchSeriesActive": "Stündliche Erinnerungen bis {time}",
-  "hiloResearchSeriesStart": "Erinnerungen starten",
-  "hiloResearchSeriesStop": "Erinnerungen beenden",
-  "hiloResearchNotificationsOff": "Mitteilungen sind aus. Erlaube sie in den Systemeinstellungen.",
-  "hiloResearchReminderTitle": "Hilo-Forschungsmessung",
-  "hiloResearchReminderBody": "Leg die Manschette an, sitz kurz still und miss."
+  "hiloResearchSeries": "Automatisch: 24 Stunden lang jede Stunde eine Messung. Lass das Telefon mit geöffnetem Fjelia am Ladegerät; der Bildschirm bleibt an.",
+  "hiloResearchSeriesActive": "Misst jede Stunde bis {time}",
+  "hiloResearchSeriesStart": "24-h-Messung starten",
+  "hiloResearchSeriesStop": "Messung beenden",
+  "hiloResearchNext": "Nächste Messung: {time}",
+  "hiloResearchProgress": "{done} gute Paare, {blocks} von 8 Drei-Stunden-Blöcken abgedeckt"
 }
