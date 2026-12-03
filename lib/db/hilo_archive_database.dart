@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:fjelia_service_api/fjelia_service_api.dart' show aktiiaWallClock;
 
 part 'hilo_archive_database.g.dart';
 
@@ -56,16 +57,7 @@ class HiloArchiveDatabase extends _$HiloArchiveDatabase {
 String? hiloResultTime(Object? stamp) {
   if (stamp is! int) return null;
   try {
-    final w = DateTime.fromMillisecondsSinceEpoch(stamp, isUtc: true);
-    return DateTime(
-      w.year,
-      w.month,
-      w.day,
-      w.hour,
-      w.minute,
-      w.second,
-      w.millisecond,
-    ).toUtc().toIso8601String();
+    return aktiiaWallClock(stamp).toUtc().toIso8601String();
   } on ArgumentError {
     return null;
   }
