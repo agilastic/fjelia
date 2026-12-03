@@ -104,6 +104,33 @@ void main() {
     },
   );
 
+  test(
+    'steps say their kind, not Garmin\'s class name or their own name',
+    () async {
+      await db.upsertScheduledWorkout(
+        ScheduledWorkoutRecordsCompanion.insert(
+          workoutId: 'workout-id',
+          scheduleId: 'schedule-id',
+          name: 'Strength',
+          sportType: 'strength_training',
+          scheduledDate: now,
+          stepsJson: const Value(
+            '[{"type":"ExecutableStepDTO","stepName":"interval",'
+            '"durationUnit":"lap.button","targetType":"heartRate"},'
+            '{"type":"ExecutableStepDTO","stepName":"rest",'
+            '"durationValue":120},'
+            '{"type":"ExecutableStepDTO","stepName":"Secret step"}]',
+          ),
+        ),
+      );
+      final result = await builder.build(null, '', null);
+      expect(result, contains('PlannedSteps:interval+rest/2m+step'));
+      expect(result, isNot(contains('ExecutableStepDTO')));
+      expect(result, isNot(contains('heartRate:na')));
+      expect(result, isNot(contains('Secret')));
+    },
+  );
+
   test('the free-text race goals give way to the race calendar', () async {
     await db
         .into(db.raceGoals)
