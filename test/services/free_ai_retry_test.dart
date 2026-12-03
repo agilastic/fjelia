@@ -25,6 +25,7 @@ class _NoCache extends AiResponseCache {
     required String kind,
     required String model,
     required int inputBytes,
+    int? inputTokens,
   }) async {}
 }
 

@@ -11,6 +11,7 @@ import 'package:foundation_models_framework/foundation_models_framework.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:http/http.dart' as http;
 
+import 'package:fjelia_core/services/toon_tables.dart';
 import 'package:fjelia_core/services/chat_history.dart';
 import 'package:fjelia_core/services/ai_coach_rules.dart';
 import 'ai_response_cache.dart';
@@ -69,8 +70,9 @@ typedef AppleSender = Future<String> Function(AppleCoachRequest request);
 const _rawTask = '\u0000raw\u0000';
 
 String _system(String? taskPrompt, [String context = '']) {
+  final tables = context.contains('[Rows:') ? '\n\n$toonTablesRule' : '';
   if (taskPrompt != null && taskPrompt.startsWith(_rawTask)) {
-    return '${taskPrompt.substring(_rawTask.length)}\n\nDATE: ${coachTodayLine()}';
+    return '${taskPrompt.substring(_rawTask.length)}$tables\n\nDATE: ${coachTodayLine()}';
   }
   final prompt = StringBuffer()
     ..write(taskPrompt ?? _coachPrompt)
@@ -86,6 +88,7 @@ String _system(String? taskPrompt, [String context = '']) {
     prompt.write(coachMemoryRule);
   }
   prompt
+    ..write(tables)
     ..write('\n\nDATE: ${coachTodayLine()}')
     ..write(coachLanguageDirective(chat: taskPrompt == null));
   return prompt.toString();
@@ -94,8 +97,14 @@ String _system(String? taskPrompt, [String context = '']) {
 /// The system prompt a cloud chat sends for [context], as the coach gets
 /// it. The model comparison in fjelia-service (`tools/ai_compare`) uses it,
 /// so it measures the prompt the app really sends.
-String coachChatSystemPrompt(String context) =>
-    '${_system(null, context)}\n\nHEALTH_CONTEXT:\n$context';
+String coachChatSystemPrompt(String context) => _cloudSystem(null, context);
+
+/// What a model that reads the raw context gets as system text: the rules and
+/// the health context, its dated lines as tables (lossless, fewer tokens).
+String _cloudSystem(String? taskPrompt, String context) {
+  final tabled = tabulateToon(context);
+  return '${_system(taskPrompt, tabled)}\n\nHEALTH_CONTEXT:\n$tabled';
+}
 
 /// Proof that the user just agreed to send health data to a cloud model.
 class AiConsentToken {
@@ -160,6 +169,7 @@ class AiCoachClient {
     required String kind,
     required Object request,
     required Future<AiCachedAnswer> Function() generate,
+    int? inputTokens,
   }) async {
     final String key;
     try {
@@ -186,6 +196,7 @@ class AiCoachClient {
       kind: kind,
       request: request,
       generate: generate,
+      inputTokens: inputTokens,
     );
     _inFlightCacheRequests[key] = future;
     try {
@@ -203,6 +214,7 @@ class AiCoachClient {
     required String kind,
     required Object request,
     required Future<AiCachedAnswer> Function() generate,
+    int? inputTokens,
   }) async {
     try {
       final cached = await _responseCache.read(key);
@@ -229,6 +241,7 @@ class AiCoachClient {
         kind: kind,
         model: model,
         inputBytes: utf8.encode(jsonEncode(request)).length,
+        inputTokens: inputTokens,
       );
     } catch (error) {
       log('[AiCache] write_failed; returning model answer: $error');
@@ -347,6 +360,11 @@ class AiCoachClient {
       model: model,
       kind: 'chat',
       request: request,
+      // What is sent: the rules with the context once, and the shortened
+      // history (the cache key also holds the context on its own).
+      inputTokens:
+          _tokens(coachChatSystemPrompt(toonContext)) +
+          _tokens(_historyText(compactChatHistory(messages, keepRecent: 3))),
       generate: () async {
         final text = await _sendUncached(
           settings,
@@ -379,7 +397,7 @@ class AiCoachClient {
     // to their opening, so a long chat does not crowd out the context.
     if (settings.provider != AiProvider.appleIntelligence) {
       final before = messages;
-      messages = compactChatHistory(messages);
+      messages = compactChatHistory(messages, keepRecent: 3);
       log(
         '[AiCompact] history messages=${before.length}->${messages.length} '
         '${_sizeChange(_historyText(before), _historyText(messages))}',
@@ -414,8 +432,7 @@ class AiCoachClient {
   static String _historyText(List<ChatMessage> messages) =>
       messages.map((m) => m.text).join('\n');
 
-  static int _tokens(String text) =>
-      AiResponseCache.estimateTokens(utf8.encode(text).length);
+  static int _tokens(String text) => AiResponseCache.estimateTextTokens(text);
 
   static String _size(String text) =>
       'chars=${text.length} tokens_est=${_tokens(text)}';
@@ -1089,10 +1106,12 @@ class AiCoachClient {
       throw StateError('Missing ${_providerLabel(provider)} API key.');
     }
     final history = _historyText(messages);
+    final tabled = tabulateToon(toonContext);
+    final rules = _system(systemPrompt, tabled);
     log(
-      '[AiSize] kind=$kind context ${_size(toonContext)} '
-      'history ${_size(history)} '
-      'total_tokens_est=${_tokens(toonContext) + _tokens(history)}',
+      '[AiSize] kind=$kind context ${_sizeChange(toonContext, tabled)} '
+      'rules ${_size(rules)} history ${_size(history)} '
+      'total_tokens_est=${_tokens(tabled) + _tokens(rules) + _tokens(history)}',
     );
     if (provider != AiProvider.freeAi) {
       _logGeneration(provider, settings.model, kind);
@@ -1245,7 +1264,7 @@ class AiCoachClient {
         {
           'role': 'system',
           'content':
-              '${_system(systemPrompt, toonContext)}\n\nHEALTH_CONTEXT:\n$toonContext',
+              _cloudSystem(systemPrompt, toonContext),
         },
         for (final m in messages)
           {'role': m.isUser ? 'user' : 'assistant', 'content': m.text},
@@ -1336,7 +1355,7 @@ class AiCoachClient {
       'max_tokens': 16000,
       'output_config': {'effort': 'low'},
       'system':
-          '${_system(systemPrompt, toonContext)}\n\nHEALTH_CONTEXT:\n$toonContext',
+          _cloudSystem(systemPrompt, toonContext),
       'messages': [
         for (final m in messages)
           {'role': m.isUser ? 'user' : 'assistant', 'content': m.text},
@@ -1384,7 +1403,7 @@ class AiCoachClient {
         'parts': [
           {
             'text':
-                '${_system(systemPrompt, toonContext)}\n\nHEALTH_CONTEXT:\n$toonContext',
+                _cloudSystem(systemPrompt, toonContext),
           },
         ],
       },

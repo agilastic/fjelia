@@ -98,6 +98,7 @@ class AiResponseCache {
     required String kind,
     required String model,
     required int inputBytes,
+    int? inputTokens,
   }) => _serialized(() async {
     if (answer.text.trim().isEmpty ||
         utf8.encode(answer.text).length > _maxAnswerBytes) {
@@ -119,7 +120,7 @@ class AiResponseCache {
       if (answer.source != null) 'source': answer.source,
       'inputTokensEstimate': answer.inputTokensEstimate > 0
           ? answer.inputTokensEstimate
-          : estimateTokens(inputBytes),
+          : inputTokens ?? estimateTokens(inputBytes),
       'outputTokensEstimate': answer.outputTokensEstimate > 0
           ? answer.outputTokensEstimate
           : estimateTokens(utf8.encode(answer.text).length),
@@ -138,7 +139,7 @@ class AiResponseCache {
     await _writeEntries(trimmed);
     log(
       '[AiCache] store kind=$kind model=$model '
-      'input_tokens_est=${estimateTokens(inputBytes)} '
+      'input_tokens_est=${inputTokens ?? estimateTokens(inputBytes)} '
       'output_tokens_est=${estimateTokens(utf8.encode(answer.text).length)} '
       'ttl_minutes=${ttl.inMinutes}',
     );
@@ -146,6 +147,24 @@ class AiResponseCache {
 
   /// A rough token count for size logs: about four UTF-8 bytes a token.
   static int estimateTokens(int bytes) => (bytes / 4).ceil();
+
+  /// Tokens of [text], counted line by line: the compact context lines
+  /// (`[Tag:...]`, `- [...]` and table rows) take about 2.25 UTF-8 bytes a
+  /// token, prose about 4.3 (o200k tokenizer on a real coach context).
+  static int estimateTextTokens(String text) {
+    var dense = 0, prose = 0;
+    for (final line in text.split('\n')) {
+      final bytes = utf8.encode(line).length + 1;
+      if (_denseLine.hasMatch(line)) {
+        dense += bytes;
+      } else {
+        prose += bytes;
+      }
+    }
+    return (dense / 2.25 + prose / 4.3).ceil();
+  }
+
+  static final _denseLine = RegExp(r'^\s*(- )?\[|^  \S*\|');
 
   Future<Map<String, Map<String, Object?>>> _readEntries() async {
     final file = await _cacheFile();
