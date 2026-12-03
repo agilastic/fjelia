@@ -11,6 +11,7 @@ import 'package:foundation_models_framework/foundation_models_framework.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:http/http.dart' as http;
 
+import 'package:fjelia_core/services/chat_history.dart';
 import 'package:fjelia_core/services/ai_coach_rules.dart';
 import 'ai_response_cache.dart';
 import 'ai_coach_settings.dart';
@@ -374,6 +375,11 @@ class AiCoachClient {
     void Function(String source)? onSource,
   ]) async {
     if (!settings.ready) throw StateError('AI Coach is not configured.');
+    // Apple keeps its own budget; every other model gets older answers cut
+    // to their opening, so a long chat does not crowd out the context.
+    if (settings.provider != AiProvider.appleIntelligence) {
+      messages = compactChatHistory(messages);
+    }
     if (settings.provider == AiProvider.localQwen) {
       final reply = await _sendLocalQwen(settings.model, messages, toonContext);
       onSource?.call('Lokal · ${_localModelName(settings.model)}');
