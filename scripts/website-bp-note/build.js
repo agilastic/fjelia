@@ -172,7 +172,10 @@ function calibration() {
   const ref = Array.from({ length: 26 }, () => { const g = rnd() * 18; return [g, 128 + g + rnd() * 6]; });
   const cuff = [[-3, 131], [1, 136], [4, 139], [-1, 134]];
   const n = ref.length, mx = ref.reduce((s, q) => s + q[0], 0) / n, my = ref.reduce((s, q) => s + q[1], 0) / n;
-  const beta = ref.reduce((s, q) => s + (q[0] - mx) * (q[1] - my), 0) / ref.reduce((s, q) => s + (q[0] - mx) ** 2, 0);
+  // Ridge on the standardised term with the paper's penalty: the slope
+  // shrinks by n / (n + λ).
+  const sxx = ref.reduce((s, q) => s + (q[0] - mx) ** 2, 0);
+  const beta = ref.reduce((s, q) => s + (q[0] - mx) * (q[1] - my), 0) / (sxx * (n + 2) / n);
   const b0 = my - beta * mx;
   const a = cuff.reduce((s, q) => s + q[1] - beta * q[0], 0) / cuff.length;
   const X = (g) => 90 + (g + 13) * (560 / 26), Y = (v) => 320 - (v - 110) * (280 / 40);
@@ -279,8 +282,8 @@ ${p('bpm_e2')}
 </thead>
 <tbody>
 <tr><td data-i18n="bpm_r1">${t('bpm_r1')}</td><td>43</td><td>−2.8 ± 4.8</td><td>4.5</td><td>+1.0 ± 4.1</td><td>3.5</td></tr>
-<tr><td data-i18n="bpm_r2">${t('bpm_r2')}</td><td>35</td><td>+0.3 ± 5.7</td><td>4.9</td><td>+0.1 ± 7.5</td><td>5.4</td></tr>
-<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>35</td><td>—</td><td>4.0</td><td>—</td><td>5.4</td></tr>
+<tr><td data-i18n="bpm_r2">${t('bpm_r2')}</td><td>35 (18)</td><td>+0.3 ± 5.7</td><td>4.9</td><td>+0.1 ± 7.5</td><td>5.4</td></tr>
+<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>35 (18)</td><td>—</td><td>4.0</td><td>—</td><td>5.4</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
 <div class="table-wrap narrow"><table class="num">
@@ -299,6 +302,8 @@ ${p('bpm_e3')}
 ${h2('bpm_h6')}
 <ul>
 <li data-i18n="bpm_l1">${t('bpm_l1')}</li>
+<li data-i18n="bpm_l6">${t('bpm_l6')}</li>
+<li data-i18n="bpm_l7">${t('bpm_l7')}</li>
 <li data-i18n="bpm_l2">${t('bpm_l2')}</li>
 <li data-i18n="bpm_l3">${t('bpm_l3')}</li>
 <li data-i18n="bpm_l4">${t('bpm_l4')}</li>
