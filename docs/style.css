@@ -363,7 +363,7 @@ header.site .btn {
   font-size: clamp(64px,7.8vw,116px);
   line-height: 1.01;
   font-weight: 750;
-  letter-spacing: -.065em;
+  letter-spacing: -.02em;
   text-wrap: balance
 }
 .hero-copy h1 .accent {
@@ -3508,7 +3508,7 @@ body.previews-paused .capture-halo {
   .product-hero { padding: 90px 0 28px }
   .hero-kicker { gap: 8px; font-size: 8px; letter-spacing: .09em; margin-bottom: 24px }
   .hero-beta { padding: 5px 8px }
-  .hero-copy h1 { font-size: clamp(42px,11.5vw,63px); letter-spacing: -.06em; line-height: 1.05 }
+  .hero-copy h1 { font-size: clamp(42px,11.5vw,63px); letter-spacing: -.02em; line-height: 1.05 }
   .hero-copy .lead { max-width: 390px; margin: 22px auto 18px; font-size: 15px; line-height: 1.65 }
   .hero-ai-links { gap: 8px; margin-bottom: 23px }
   .hero-ai-links a { padding: 5px 10px; font-size: 10px }
