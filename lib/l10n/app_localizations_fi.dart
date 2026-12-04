@@ -11229,7 +11229,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.';
 
   @override
-  String get hiloResearchTitle => 'Tutkimusmittaukset';
+  String get hiloResearchTitle => '24 h kalibrointi';
 
   @override
   String get hiloResearchIntro =>
@@ -11256,7 +11256,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Aloita 24 h mittaus';
+  String get hiloResearchSeriesStart => 'Aloita 24 h kalibrointi';
 
   @override
   String get hiloResearchSeriesStop => 'Lopeta mittaus';
@@ -11270,4 +11270,53 @@ class AppLocalizationsFi extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done hyvää paria, $blocks/8 kolmen tunnin jaksoa katettu';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod ja mansetti tunnin välein, jää tähän puhelimeen';
+
+  @override
+  String get hiloStandardTitle => 'Vakiokalibrointi';
+
+  @override
+  String get hiloStandardSubtitle => 'Kolme mittausta, lähetetään Hilolle';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Valmis. Kestää noin $minutes min: signaalin tarkistus ja sitten kolme mittausta.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Seuraava mittaus $time kuluttua';
+  }
+
+  @override
+  String get hiloAutoOff => 'Ei käynnissä. Aloita alta tai mittaa kerran.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'Pod tallentaa pulssiasi: $seconds s jäljellä. Pysy paikallasi.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Mittaus $round/3 alkaa $seconds s kuluttua. Istu hiljaa, käsi rentona.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'Mittaus alkaa $seconds s kuluttua. Istu hiljaa, käsi rentona.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'Mansetti täyttyy podin mitatessa: noin $seconds s jäljellä. Älä liiku äläkä puhu.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Melkein valmis: mansetti tyhjenee…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Bluetooth-laitteet';
 }

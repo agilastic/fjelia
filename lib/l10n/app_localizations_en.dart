@@ -11198,7 +11198,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.';
 
   @override
-  String get hiloResearchTitle => 'Research measurements';
+  String get hiloResearchTitle => '24 h calibration';
 
   @override
   String get hiloResearchIntro =>
@@ -11225,7 +11225,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Start 24 h measuring';
+  String get hiloResearchSeriesStart => 'Start 24 h calibration';
 
   @override
   String get hiloResearchSeriesStop => 'Stop measuring';
@@ -11239,4 +11239,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done good pairs, $blocks of 8 three-hour blocks covered';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod and cuff every hour, kept on this phone';
+
+  @override
+  String get hiloStandardTitle => 'Standard calibration';
+
+  @override
+  String get hiloStandardSubtitle => 'Three measurements, sent to Hilo';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Ready. Takes about $minutes min: a signal check, then three measurements.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Next measurement in $time';
+  }
+
+  @override
+  String get hiloAutoOff => 'Not running. Start it below or measure once.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'The pod records your pulse: $seconds s left. Keep still.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Measurement $round of 3 starts in $seconds s. Sit still, arm relaxed.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'The measurement starts in $seconds s. Sit still, arm relaxed.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'The cuff inflates while the pod measures: about $seconds s left. Don\'t move or talk.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Almost done: the cuff is releasing…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Bluetooth devices';
 }

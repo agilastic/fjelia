@@ -11252,7 +11252,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile completare la calibrazione. Controlla Bluetooth, la connessione internet ed entrambi i dispositivi, poi riprova.';
 
   @override
-  String get hiloResearchTitle => 'Misurazioni di ricerca';
+  String get hiloResearchTitle => 'Calibrazione 24 h';
 
   @override
   String get hiloResearchIntro =>
@@ -11279,7 +11279,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Avvia misurazione 24 h';
+  String get hiloResearchSeriesStart => 'Avvia calibrazione 24 h';
 
   @override
   String get hiloResearchSeriesStop => 'Interrompi misurazione';
@@ -11293,4 +11293,54 @@ class AppLocalizationsIt extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done coppie valide, $blocks di 8 blocchi di tre ore coperti';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod e bracciale ogni ora, restano su questo telefono';
+
+  @override
+  String get hiloStandardTitle => 'Calibrazione standard';
+
+  @override
+  String get hiloStandardSubtitle => 'Tre misurazioni, inviate a Hilo';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Pronto. Dura circa $minutes min: un controllo del segnale, poi tre misurazioni.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Prossima misurazione tra $time';
+  }
+
+  @override
+  String get hiloAutoOff =>
+      'Non avviata. Avviala qui sotto o misura una volta.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'Il pod registra il tuo polso: mancano $seconds s. Stai fermo.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'La misurazione $round di 3 inizia tra $seconds s. Stai seduto fermo, braccio rilassato.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'La misurazione inizia tra $seconds s. Stai seduto fermo, braccio rilassato.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'Il bracciale si gonfia mentre il pod misura: mancano circa $seconds s. Non muoverti e non parlare.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Quasi fatto: il bracciale si sgonfia…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Dispositivi Bluetooth';
 }

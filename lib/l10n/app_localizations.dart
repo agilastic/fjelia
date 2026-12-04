@@ -19218,7 +19218,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchTitle.
   ///
   /// In en, this message translates to:
-  /// **'Research measurements'**
+  /// **'24 h calibration'**
   String get hiloResearchTitle;
 
   /// No description provided for @hiloResearchIntro.
@@ -19260,7 +19260,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchSeriesStart.
   ///
   /// In en, this message translates to:
-  /// **'Start 24 h measuring'**
+  /// **'Start 24 h calibration'**
   String get hiloResearchSeriesStart;
 
   /// No description provided for @hiloResearchSeriesStop.
@@ -19280,6 +19280,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} good pairs, {blocks} of 8 three-hour blocks covered'**
   String hiloResearchProgress(int done, int blocks);
+
+  /// No description provided for @hiloResearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pod and cuff every hour, kept on this phone'**
+  String get hiloResearchSubtitle;
+
+  /// No description provided for @hiloStandardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard calibration'**
+  String get hiloStandardTitle;
+
+  /// No description provided for @hiloStandardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three measurements, sent to Hilo'**
+  String get hiloStandardSubtitle;
+
+  /// No description provided for @hiloStandardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready. Takes about {minutes} min: a signal check, then three measurements.'**
+  String hiloStandardReady(int minutes);
+
+  /// No description provided for @hiloAutoNextIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next measurement in {time}'**
+  String hiloAutoNextIn(String time);
+
+  /// No description provided for @hiloAutoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not running. Start it below or measure once.'**
+  String get hiloAutoOff;
+
+  /// No description provided for @hiloStepRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'The pod records your pulse: {seconds} s left. Keep still.'**
+  String hiloStepRecording(int seconds);
+
+  /// No description provided for @hiloStepCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement {round} of 3 starts in {seconds} s. Sit still, arm relaxed.'**
+  String hiloStepCountdown(int round, int seconds);
+
+  /// No description provided for @hiloStepCountdownSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'The measurement starts in {seconds} s. Sit still, arm relaxed.'**
+  String hiloStepCountdownSingle(int seconds);
+
+  /// No description provided for @hiloStepMeasuring.
+  ///
+  /// In en, this message translates to:
+  /// **'The cuff inflates while the pod measures: about {seconds} s left. Don\'t move or talk.'**
+  String hiloStepMeasuring(int seconds);
+
+  /// No description provided for @hiloStepFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost done: the cuff is releasing…'**
+  String get hiloStepFinishing;
+
+  /// No description provided for @bluetoothDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth devices'**
+  String get bluetoothDevicesTitle;
 }
 
 class _AppLocalizationsDelegate

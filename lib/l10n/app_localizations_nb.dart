@@ -11192,7 +11192,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Kalibreringen kunne ikke fullføres. Kontroller Bluetooth, internettforbindelsen og begge enhetene, og prøv igjen.';
 
   @override
-  String get hiloResearchTitle => 'Forskningsmålinger';
+  String get hiloResearchTitle => '24-timers kalibrering';
 
   @override
   String get hiloResearchIntro =>
@@ -11219,7 +11219,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Start 24-timers måling';
+  String get hiloResearchSeriesStart => 'Start 24-timers kalibrering';
 
   @override
   String get hiloResearchSeriesStop => 'Stopp måling';
@@ -11233,4 +11233,54 @@ class AppLocalizationsNb extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done gode par, $blocks av 8 tretimersblokker dekket';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod og mansjett hver time, blir på denne telefonen';
+
+  @override
+  String get hiloStandardTitle => 'Standardkalibrering';
+
+  @override
+  String get hiloStandardSubtitle => 'Tre målinger, sendt til Hilo';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Klar. Tar omtrent $minutes min: en signalsjekk og deretter tre målinger.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Neste måling om $time';
+  }
+
+  @override
+  String get hiloAutoOff =>
+      'Ikke startet. Start den nedenfor eller mål én gang.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'Poden registrerer pulsen din: $seconds s igjen. Hold deg i ro.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Måling $round av 3 starter om $seconds s. Sitt stille, armen avslappet.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'Målingen starter om $seconds s. Sitt stille, armen avslappet.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'Mansjetten pumpes opp mens poden måler: omtrent $seconds s igjen. Ikke beveg deg, ikke snakk.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Nesten ferdig: mansjetten tømmes…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Bluetooth-enheter';
 }

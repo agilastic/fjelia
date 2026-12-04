@@ -6158,14 +6158,14 @@
       }
     }
   },
-  "hiloResearchTitle": "Research measurements",
+  "hiloResearchTitle": "24 h calibration",
   "hiloResearchIntro": "Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.",
   "hiloResearchCount": "Stored on this phone: {count}",
   "hiloResearchMeasure": "Measure now",
   "hiloResearchSaved": "Saved on this phone.",
   "hiloResearchSeries": "Automatic: a measurement every hour for 24 hours. Keep the phone on the charger with Fjelia open; the screen stays on.",
   "hiloResearchSeriesActive": "Measuring every hour until {time}",
-  "hiloResearchSeriesStart": "Start 24 h measuring",
+  "hiloResearchSeriesStart": "Start 24 h calibration",
   "hiloResearchSeriesStop": "Stop measuring",
   "@hiloResearchCount": {
     "placeholders": {
@@ -6199,5 +6199,62 @@
         "type": "int"
       }
     }
-  }
+  },
+  "hiloResearchSubtitle": "Pod and cuff every hour, kept on this phone",
+  "hiloStandardTitle": "Standard calibration",
+  "hiloStandardSubtitle": "Three measurements, sent to Hilo",
+  "hiloStandardReady": "Ready. Takes about {minutes} min: a signal check, then three measurements.",
+  "@hiloStandardReady": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloAutoNextIn": "Next measurement in {time}",
+  "@hiloAutoNextIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hiloAutoOff": "Not running. Start it below or measure once.",
+  "hiloStepRecording": "The pod records your pulse: {seconds} s left. Keep still.",
+  "@hiloStepRecording": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloStepCountdown": "Measurement {round} of 3 starts in {seconds} s. Sit still, arm relaxed.",
+  "@hiloStepCountdown": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloStepCountdownSingle": "The measurement starts in {seconds} s. Sit still, arm relaxed.",
+  "@hiloStepCountdownSingle": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloStepMeasuring": "The cuff inflates while the pod measures: about {seconds} s left. Don't move or talk.",
+  "@hiloStepMeasuring": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiloStepFinishing": "Almost done: the cuff is releasing…",
+  "bluetoothDevicesTitle": "Bluetooth devices"
 }

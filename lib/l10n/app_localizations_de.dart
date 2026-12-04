@@ -11287,7 +11287,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.';
 
   @override
-  String get hiloResearchTitle => 'Forschungsmessungen';
+  String get hiloResearchTitle => '24-h-Kalibrierung';
 
   @override
   String get hiloResearchIntro =>
@@ -11314,7 +11314,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => '24-h-Messung starten';
+  String get hiloResearchSeriesStart => '24-h-Kalibrierung starten';
 
   @override
   String get hiloResearchSeriesStop => 'Messung beenden';
@@ -11328,4 +11328,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done gute Paare, $blocks von 8 Drei-Stunden-Blöcken abgedeckt';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod und Manschette stündlich, bleibt auf diesem Telefon';
+
+  @override
+  String get hiloStandardTitle => 'Standard-Kalibrierung';
+
+  @override
+  String get hiloStandardSubtitle => 'Drei Messungen, an Hilo gesendet';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Bereit. Dauert etwa $minutes Minuten: eine Signalprüfung, dann drei Messungen.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Nächste Messung in $time';
+  }
+
+  @override
+  String get hiloAutoOff =>
+      'Nicht gestartet. Starte sie unten oder miss einmal.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'Der Pod nimmt deinen Puls auf: noch $seconds s. Halte still.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Messung $round von 3 beginnt in $seconds s. Sitz ruhig, Arm locker.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'Die Messung beginnt in $seconds s. Sitz ruhig, Arm locker.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'Die Manschette pumpt auf, der Pod misst: noch etwa $seconds s. Nicht bewegen, nicht sprechen.';
+  }
+
+  @override
+  String get hiloStepFinishing =>
+      'Gleich fertig: Die Manschette lässt Luft ab…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Bluetooth-Geräte';
 }

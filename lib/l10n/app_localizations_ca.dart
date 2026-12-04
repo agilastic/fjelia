@@ -11270,7 +11270,7 @@ class AppLocalizationsCa extends AppLocalizations {
       'No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.';
 
   @override
-  String get hiloResearchTitle => 'Mesures de recerca';
+  String get hiloResearchTitle => 'Calibratge de 24 h';
 
   @override
   String get hiloResearchIntro =>
@@ -11297,7 +11297,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Inicia la mesura de 24 h';
+  String get hiloResearchSeriesStart => 'Inicia el calibratge de 24 h';
 
   @override
   String get hiloResearchSeriesStop => 'Atura la mesura';
@@ -11311,4 +11311,53 @@ class AppLocalizationsCa extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done parells bons, $blocks de 8 blocs de tres hores coberts';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod i maniguet cada hora, es queda en aquest telèfon';
+
+  @override
+  String get hiloStandardTitle => 'Calibratge estàndard';
+
+  @override
+  String get hiloStandardSubtitle => 'Tres mesures, enviades a Hilo';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'A punt. Dura uns $minutes min: una comprovació del senyal i després tres mesures.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Propera mesura d’aquí a $time';
+  }
+
+  @override
+  String get hiloAutoOff => 'No iniciat. Inicia’l a sota o mesura una vegada.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'El pod registra el teu pols: queden $seconds s. No et moguis.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'La mesura $round de 3 comença d’aquí a $seconds s. Seu quiet, braç relaxat.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'La mesura comença d’aquí a $seconds s. Seu quiet, braç relaxat.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'El maniguet s’infla mentre el pod mesura: queden uns $seconds s. No et moguis ni parlis.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Gairebé fet: el maniguet es desinfla…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Dispositius Bluetooth';
 }

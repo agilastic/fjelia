@@ -11264,7 +11264,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.';
 
   @override
-  String get hiloResearchTitle => 'Onderzoeksmetingen';
+  String get hiloResearchTitle => '24-uurskalibratie';
 
   @override
   String get hiloResearchIntro =>
@@ -11291,7 +11291,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => '24-uursmeting starten';
+  String get hiloResearchSeriesStart => '24-uurskalibratie starten';
 
   @override
   String get hiloResearchSeriesStop => 'Meting stoppen';
@@ -11305,4 +11305,53 @@ class AppLocalizationsNl extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done goede paren, $blocks van 8 blokken van drie uur gedekt';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod en manchet elk uur, blijft op deze telefoon';
+
+  @override
+  String get hiloStandardTitle => 'Standaardkalibratie';
+
+  @override
+  String get hiloStandardSubtitle => 'Drie metingen, naar Hilo gestuurd';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Klaar. Duurt ongeveer $minutes min: een signaalcontrole en dan drie metingen.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Volgende meting over $time';
+  }
+
+  @override
+  String get hiloAutoOff => 'Niet gestart. Start hieronder of meet één keer.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'De pod registreert je pols: nog $seconds s. Blijf stil.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Meting $round van 3 begint over $seconds s. Zit stil, arm ontspannen.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'De meting begint over $seconds s. Zit stil, arm ontspannen.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'De manchet pompt op terwijl de pod meet: nog ongeveer $seconds s. Niet bewegen, niet praten.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Bijna klaar: de manchet loopt leeg…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Bluetooth-apparaten';
 }

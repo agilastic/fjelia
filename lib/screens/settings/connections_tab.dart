@@ -44,18 +44,37 @@ import 'computers_page.dart';
 import 'hilo_calibration_page.dart';
 import '../../providers/nearby_sync_provider.dart';
 
+/// The connections in groups: other devices and Apple Health here, the
+/// services, the Bluetooth devices and the order of the data sources each
+/// on a page of their own.
 class ConnectionsTab extends ConsumerWidget {
   const ConnectionsTab({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final auth = ref.watch(authProvider);
-    final messenger = ScaffoldMessenger.of(context);
-    final syncMessage = context.l10n.syncingYourData;
     return SheetPage(
       title: context.l10n.connections,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _MenuEntry(
+            key: const ValueKey('connections-services'),
+            icon: Icons.cloud_outlined,
+            title: context.l10n.connectedServices,
+            page: const ConnectedServicesPage(),
+          ),
+          _MenuEntry(
+            key: const ValueKey('connections-bluetooth'),
+            icon: Icons.bluetooth,
+            title: context.l10n.bluetoothDevicesTitle,
+            page: const BluetoothDevicesPage(),
+          ),
+          _MenuEntry(
+            key: const ValueKey('connections-priority'),
+            icon: Icons.low_priority,
+            title: context.l10n.dataSourcePriority,
+            page: const SourcePriorityPage(),
+          ),
+          const SizedBox(height: 12),
           ConnectionCard(
             label: context.l10n.syncComputers,
             detail: context.l10n.syncComputersSubtitle,
@@ -72,8 +91,61 @@ class ConnectionsTab extends ConsumerWidget {
                   false,
               screen: const ConnectHealthScreen(fromOnboarding: true),
             ),
+            SwitchListTile(
+              title: Text(context.l10n.writeHeartDataToApple),
+              value: ref.watch(hiloWriteHealthProvider),
+              onChanged: (_) =>
+                  ref.read(hiloWriteHealthProvider.notifier).toggle(),
+            ),
+            SwitchListTile(
+              title: Text(context.l10n.writeWeightDataToApple),
+              value: ref.watch(renphoWriteHealthProvider),
+              onChanged: (_) =>
+                  ref.read(renphoWriteHealthProvider.notifier).toggle(),
+            ),
           ],
-          SectionLabel(context.l10n.connectedServices),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuEntry extends StatelessWidget {
+  const _MenuEntry({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.page,
+  });
+  final IconData icon;
+  final String title;
+  final Widget page;
+  @override
+  Widget build(BuildContext context) => SectionCard(
+    child: ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon, color: mint),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => page)),
+    ),
+  );
+}
+
+/// Accounts Fjelia syncs with, each with its own sign-in.
+class ConnectedServicesPage extends ConsumerWidget {
+  const ConnectedServicesPage({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authProvider);
+    return SheetPage(
+      asPage: true,
+      title: context.l10n.connectedServices,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
           for (final e in <(ConnectionType, String, bool, Widget)>[
             (
               ConnectionType.polar,
@@ -149,54 +221,72 @@ class ConnectionsTab extends ConsumerWidget {
               ),
             ],
           ],
-          // Blood pressure over Bluetooth: the Hilo pod, the Hilo cuff and
-          // each Omron or standard monitor, one entry each.
-          SectionLabel(context.l10n.bpMonitorsTitle),
-          if (!communityEdition)
-            ConnectionCard(
-              label: 'Hilo Pod',
-              connected:
-                  ref.watch(hiloBleConnectedProvider).valueOrNull ?? false,
-              screen: const ConnectHiloBleScreen(fromOnboarding: true),
-            ),
-          const BpConnectionTiles(),
-          if (systemHealthAvailable) ...[
-            SwitchListTile(
-              title: Text(context.l10n.writeHeartDataToApple),
-              value: ref.watch(hiloWriteHealthProvider),
-              onChanged: (_) =>
-                  ref.read(hiloWriteHealthProvider.notifier).toggle(),
-            ),
-            SwitchListTile(
-              title: Text(context.l10n.writeWeightDataToApple),
-              value: ref.watch(renphoWriteHealthProvider),
-              onChanged: (_) =>
-                  ref.read(renphoWriteHealthProvider.notifier).toggle(),
-            ),
-          ],
-          SectionLabel(context.l10n.renphoScaleBle),
-          const ScalePairingTile(),
-          SectionLabel(context.l10n.polarH10HrvStrapBle),
+        ],
+      ),
+    );
+  }
+}
+
+/// Devices Fjelia talks to itself over Bluetooth.
+class BluetoothDevicesPage extends ConsumerWidget {
+  const BluetoothDevicesPage({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SheetPage(
+    asPage: true,
+    title: context.l10n.bluetoothDevicesTitle,
+    child: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        // Blood pressure over Bluetooth: the Hilo pod, the Hilo cuff and
+        // each Omron or standard monitor, one entry each.
+        SectionLabel(context.l10n.bpMonitorsTitle),
+        if (!communityEdition)
           ConnectionCard(
-            label:
-                ref.watch(polarH10PairedProvider).valueOrNull?.name ??
-                context.l10n.polarH10,
-            connected: ref.watch(polarH10PairedProvider).valueOrNull != null,
-            screen: const ConnectPolarH10Screen(fromOnboarding: true),
-            disconnect: () => ref.read(polarH10ActionsProvider).unpair(),
+            label: 'Hilo Pod',
+            connected: ref.watch(hiloBleConnectedProvider).valueOrNull ?? false,
+            screen: const ConnectHiloBleScreen(fromOnboarding: true),
           ),
-          const PolarH10BatteryTile(),
-          HrvReminderTile(),
-          SectionLabel(context.l10n.indoorTitle),
-          ConnectionCard(
-            label:
-                ref.watch(indoorPairedProvider).valueOrNull?.name ??
-                context.l10n.indoorEquipment,
-            connected: ref.watch(indoorPairedProvider).valueOrNull != null,
-            screen: const ManualActivitySheet(asPage: true),
-            disconnect: () => ref.read(indoorActionsProvider).forgetEquipment(),
-          ),
-          SectionLabel(context.l10n.dataSourcePriority),
+        const BpConnectionTiles(),
+        SectionLabel(context.l10n.renphoScaleBle),
+        const ScalePairingTile(),
+        SectionLabel(context.l10n.polarH10HrvStrapBle),
+        ConnectionCard(
+          label:
+              ref.watch(polarH10PairedProvider).valueOrNull?.name ??
+              context.l10n.polarH10,
+          connected: ref.watch(polarH10PairedProvider).valueOrNull != null,
+          screen: const ConnectPolarH10Screen(fromOnboarding: true),
+          disconnect: () => ref.read(polarH10ActionsProvider).unpair(),
+        ),
+        const PolarH10BatteryTile(),
+        HrvReminderTile(),
+        SectionLabel(context.l10n.indoorTitle),
+        ConnectionCard(
+          label:
+              ref.watch(indoorPairedProvider).valueOrNull?.name ??
+              context.l10n.indoorEquipment,
+          connected: ref.watch(indoorPairedProvider).valueOrNull != null,
+          screen: const ManualActivitySheet(asPage: true),
+          disconnect: () => ref.read(indoorActionsProvider).forgetEquipment(),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Which source wins when several provide the same data.
+class SourcePriorityPage extends ConsumerWidget {
+  const SourcePriorityPage({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final messenger = ScaffoldMessenger.of(context);
+    final syncMessage = context.l10n.syncingYourData;
+    return SheetPage(
+      asPage: true,
+      title: context.l10n.dataSourcePriority,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
           Text(
             context.l10n.whenMultipleSourcesProvideThe,
             style: TextStyle(color: muted, fontSize: 11),

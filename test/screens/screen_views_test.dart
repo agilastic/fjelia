@@ -1421,7 +1421,7 @@ void main() {
   testWidgets(
     'connection settings return from login instead of starting onboarding',
     (tester) async {
-      await render(tester, const ConnectionsTab(), 'connections');
+      await render(tester, const ConnectedServicesPage(), 'connections');
       await tester.tap(find.text('Garmin Connect'));
       await tester.pumpAndSettle();
       expect(
@@ -1432,7 +1432,7 @@ void main() {
       );
       await tester.tap(find.text('Skip'));
       await tester.pumpAndSettle();
-      expect(find.byType(ConnectionsTab), findsOneWidget);
+      expect(find.byType(ConnectedServicesPage), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(Duration.zero);
       await tester.binding.setSurfaceSize(null);
@@ -1459,7 +1459,7 @@ void main() {
   ) async {
     await render(
       tester,
-      const ConnectionsTab(),
+      const ConnectedServicesPage(),
       'connection-service-cards',
       extra: [ownoopPairedProvider.overrideWith((ref) async => null)],
     );
@@ -1512,64 +1512,96 @@ void main() {
   testWidgets('all connection entries open pages and return to the same list', (
     tester,
   ) async {
+    Future<void> openEach(Type page, List<String> labels) async {
+      for (final label in labels) {
+        tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .jumpTo(0);
+        await tester.pumpAndSettle();
+        final tiles = find.widgetWithText(ListTile, label);
+        await tester.scrollUntilVisible(
+          tiles,
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
+        final target = tiles.first;
+        await Scrollable.ensureVisible(tester.element(target), alignment: .4);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+        expect(find.byType(BottomSheet), findsNothing, reason: label);
+        final back = tester.element(find.byType(BackButton).last);
+        expect(
+          ModalRoute.of(back),
+          isA<MaterialPageRoute<void>>(),
+          reason: label,
+        );
+        await tester.tap(find.byType(BackButton).last);
+        await tester.pumpAndSettle();
+        expect(find.byType(page), findsOneWidget, reason: label);
+        expect(tester.takeException(), isNull, reason: label);
+      }
+    }
+
+    List<String> cardLabels() {
+      final list = tester.widget<ListView>(find.byType(ListView).first);
+      final children =
+          (list.childrenDelegate as SliverChildListDelegate).children;
+      return [
+        for (final card in children.whereType<ConnectionCard>()) card.label,
+      ];
+    }
+
+    final extra = [ownoopPairedProvider.overrideWith((ref) async => null)];
     await render(
       tester,
       const ConnectionsTab(),
       'all-connection-routes',
-      extra: [ownoopPairedProvider.overrideWith((ref) async => null)],
+      extra: extra,
     );
-    final list = tester.widget<ListView>(find.byType(ListView).first);
-    final children =
-        (list.childrenDelegate as SliverChildListDelegate).children;
-    final cards = children.whereType<ConnectionCard>().toList();
     final l10n = AppLocalizations.of(
       tester.element(find.byType(ConnectionsTab)),
     );
-    final serviceLabels = cards.map((card) => card.label).toList();
-    expect(serviceLabels.first, l10n.syncComputers);
-    final polarIndex = serviceLabels.indexOf(l10n.polar);
-    expect(serviceLabels[polarIndex + 1], l10n.garminConnect);
-    expect(polarIndex, serviceLabels.contains(l10n.appleHealth) ? 2 : 1);
-    final corosIndex = serviceLabels.indexOf(l10n.coros);
-    expect(serviceLabels[corosIndex + 1], ownoopConnectionLabel);
-    expect(serviceLabels[corosIndex + 2], l10n.gymTitle);
-    final labels = [
-      for (final card in cards) card.label,
+    expect(cardLabels().first, l10n.syncComputers);
+    await openEach(ConnectionsTab, [
+      l10n.connectedServices,
+      l10n.bluetoothDevicesTitle,
+      l10n.dataSourcePriority,
+      ...cardLabels(),
+    ]);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+
+    await render(
+      tester,
+      const ConnectedServicesPage(),
+      'all-connection-routes',
+      extra: extra,
+    );
+    final services = cardLabels();
+    final polarIndex = services.indexOf(l10n.polar);
+    expect(polarIndex, 0);
+    expect(services[polarIndex + 1], l10n.garminConnect);
+    final corosIndex = services.indexOf(l10n.coros);
+    expect(services[corosIndex + 1], ownoopConnectionLabel);
+    expect(services[corosIndex + 2], l10n.gymTitle);
+    await openEach(ConnectedServicesPage, services);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+
+    await render(
+      tester,
+      const BluetoothDevicesPage(),
+      'all-connection-routes',
+      extra: extra,
+    );
+    await openEach(BluetoothDevicesPage, [
+      ...cardLabels(),
       l10n.bpMonitorKindHiloCuff,
       l10n.bpMonitorKindOmron,
       l10n.renphoScaleBle2,
-    ];
-    for (final label in labels) {
-      tester
-          .state<ScrollableState>(find.byType(Scrollable).first)
-          .position
-          .jumpTo(0);
-      await tester.pumpAndSettle();
-      final target = find.widgetWithText(ConnectionCard, label);
-      await tester.scrollUntilVisible(
-        target,
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      final tile = find.descendant(of: target, matching: find.byType(ListTile));
-      await Scrollable.ensureVisible(tester.element(tile), alignment: .4);
-      await tester.pumpAndSettle();
-      await tester.tap(tile);
-      await tester.pumpAndSettle();
-      expect(find.byType(BackButton), findsOneWidget, reason: label);
-      expect(find.byType(BottomSheet), findsNothing, reason: label);
-      final back = tester.element(find.byType(BackButton));
-      expect(
-        ModalRoute.of(back),
-        isA<MaterialPageRoute<void>>(),
-        reason: label,
-      );
-      await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
-      expect(find.byType(ConnectionsTab), findsOneWidget, reason: label);
-      expect(target, findsOneWidget, reason: label);
-      expect(tester.takeException(), isNull, reason: label);
-    }
+    ]);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(Duration.zero);
     await tester.binding.setSurfaceSize(null);
@@ -1643,7 +1675,7 @@ void main() {
   testWidgets('source and attribution sections remain reachable by scrolling', (
     tester,
   ) async {
-    await render(tester, const ConnectionsTab(), 'connections');
+    await render(tester, const SourcePriorityPage(), 'connections');
     await tester.scrollUntilVisible(
       find.text('Reset to default'),
       300,
@@ -1776,7 +1808,7 @@ void main() {
       await capture(tester, 'display-load');
       await tester.pumpWidget(const SizedBox());
       await tester.pump(Duration.zero);
-      await render(tester, const ConnectionsTab(), 'connections');
+      await render(tester, const BluetoothDevicesPage(), 'connections');
       await tester.scrollUntilVisible(
         find.text('Bluetooth blood-pressure monitors'),
         250,
@@ -2046,7 +2078,7 @@ void main() {
         const BpMonitor(kind: 'memory', id: 'AA:BB', name: 'BP Monitor'),
       );
     });
-    await render(tester, const ConnectionsTab(), 'bp-monitors-settings');
+    await render(tester, const BluetoothDevicesPage(), 'bp-monitors-settings');
     // One entry each, made like the other connections.
     for (final entry in [
       'Hilo Pod',

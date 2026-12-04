@@ -11238,7 +11238,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Kalibráciu sa nepodarilo dokončiť. Skontroluj Bluetooth, internetové pripojenie a obe zariadenia a skús to znova.';
 
   @override
-  String get hiloResearchTitle => 'Výskumné merania';
+  String get hiloResearchTitle => '24 h kalibrácia';
 
   @override
   String get hiloResearchIntro =>
@@ -11265,7 +11265,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get hiloResearchSeriesStart => 'Spustiť 24 h meranie';
+  String get hiloResearchSeriesStart => 'Spustiť 24 h kalibráciu';
 
   @override
   String get hiloResearchSeriesStop => 'Zastaviť meranie';
@@ -11279,4 +11279,53 @@ class AppLocalizationsSk extends AppLocalizations {
   String hiloResearchProgress(int done, int blocks) {
     return '$done dobrých párov, pokrytých $blocks z 8 trojhodinových blokov';
   }
+
+  @override
+  String get hiloResearchSubtitle =>
+      'Pod a manžeta každú hodinu, zostáva v tomto telefóne';
+
+  @override
+  String get hiloStandardTitle => 'Štandardná kalibrácia';
+
+  @override
+  String get hiloStandardSubtitle => 'Tri merania, odoslané do Hilo';
+
+  @override
+  String hiloStandardReady(int minutes) {
+    return 'Pripravené. Trvá asi $minutes min: kontrola signálu, potom tri merania.';
+  }
+
+  @override
+  String hiloAutoNextIn(String time) {
+    return 'Ďalšie meranie o $time';
+  }
+
+  @override
+  String get hiloAutoOff => 'Nespustené. Spusti ju nižšie alebo meraj raz.';
+
+  @override
+  String hiloStepRecording(int seconds) {
+    return 'Pod zaznamenáva tvoj pulz: zostáva $seconds s. Nehýb sa.';
+  }
+
+  @override
+  String hiloStepCountdown(int round, int seconds) {
+    return 'Meranie $round z 3 začne o $seconds s. Seď pokojne, ruka uvoľnená.';
+  }
+
+  @override
+  String hiloStepCountdownSingle(int seconds) {
+    return 'Meranie začne o $seconds s. Seď pokojne, ruka uvoľnená.';
+  }
+
+  @override
+  String hiloStepMeasuring(int seconds) {
+    return 'Manžeta sa nafukuje, kým pod meria: zostáva asi $seconds s. Nehýb sa a nehovor.';
+  }
+
+  @override
+  String get hiloStepFinishing => 'Takmer hotovo: manžeta vypúšťa vzduch…';
+
+  @override
+  String get bluetoothDevicesTitle => 'Zariadenia Bluetooth';
 }
