@@ -31,7 +31,7 @@ module.exports = {
     '<strong>Funzione di ricerca.</strong> La stima non è una misurazione medica e non deve essere usata per diagnosi o terapia. Fjelia non è un dispositivo medico.',
   ],
 
-  bpm_h1: ['1 Introduction', '1 Einleitung', '1 Introducción', '1 Introduction', '1 Introduzione'],
+  bpm_h1: ['1. Introduction', '1. Einleitung', '1. Introducción', '1. Introduction', '1. Introduzione'],
   bpm_intro1: [
     'Cuffless blood-pressure monitoring relies on the observation that the shape and timing of the arterial pulse wave change with arterial pressure and stiffness [1, 2]. Because this relation differs between individuals, practical systems combine a waveform model with periodic cuff calibration. The method presented here follows that structure with two separate sources of supervision: the wearable’s own blood-pressure readings, available for many recordings, determine how the waveform features relate to pressure; cuff readings, available only occasionally, determine the absolute level.',
     'Manschettenlose Blutdruckmessung beruht auf der Beobachtung, dass sich Form und zeitlicher Verlauf der arteriellen Pulswelle mit dem arteriellen Druck und der Gefäßsteifigkeit ändern [1, 2]. Da dieser Zusammenhang individuell verschieden ist, kombinieren praktische Systeme ein Pulswellenmodell mit einer regelmäßigen Kalibrierung per Manschette. Das hier vorgestellte Verfahren folgt diesem Aufbau mit zwei getrennten Quellen der Überwachung: Die eigenen Blutdruckwerte des Wearables, die für viele Aufnahmen vorliegen, bestimmen, wie die Merkmale der Pulswelle mit dem Druck zusammenhängen; Manschettenwerte, die nur gelegentlich vorliegen, bestimmen das absolute Niveau.',
@@ -54,7 +54,7 @@ module.exports = {
     '<b>Figura 1.</b> Catena di elaborazione. I passi 1–4 si applicano a ogni registrazione; i pesi (passo 5) e l’ancoraggio (passo 6) vengono riadattati quando sono disponibili nuove letture.',
   ],
 
-  bpm_h2: ['2 Data', '2 Daten', '2 Datos', '2 Données', '2 Dati'],
+  bpm_h2: ['2. Data', '2. Daten', '2. Datos', '2. Données', '2. Dati'],
   bpm_data1: [
     R`<b>Recordings.</b> The sensor stores optical recordings of \(N = 3000\) samples at \(f_s = 100\) Hz (30 s) as signed 24-bit values of reflected light intensity. Each recording carries a mode flag (calibration, day or night), from which the binary night indicator \(\nu\) is derived.`,
     R`<b>Aufnahmen.</b> Der Sensor speichert optische Aufnahmen von \(N = 3000\) Abtastwerten bei \(f_s = 100\) Hz (30 s) als vorzeichenbehaftete 24-Bit-Werte der reflektierten Lichtintensität. Jede Aufnahme trägt ein Moduskennzeichen (Kalibrierung, Tag oder Nacht), aus dem der binäre Nachtindikator \(\nu\) abgeleitet wird.`,
@@ -77,7 +77,7 @@ module.exports = {
     '<b>Letture del bracciale.</b> L’app gonfia un bracciale oscillometrico al braccio mentre il sensore da polso registra. Ogni lettura del bracciale viene assegnata a tutte le registrazioni della sua sessione di acquisizione; un ciclo di calibrazione comprende due registrazioni consecutive. Le letture del bracciale vengono effettuate solo nelle ore di veglia.',
   ],
 
-  bpm_h3: ['3 Signal processing', '3 Signalverarbeitung', '3 Procesamiento de la señal', '3 Traitement du signal', '3 Elaborazione del segnale'],
+  bpm_h3: ['3. Signal processing', '3. Signalverarbeitung', '3. Procesamiento de la señal', '3. Traitement du signal', '3. Elaborazione del segnale'],
   bpm_h31: ['3.1 Orientation and detrending', '3.1 Orientierung und Trendbereinigung', '3.1 Orientación y eliminación de la tendencia', '3.1 Orientation et suppression de la tendance', '3.1 Orientamento e rimozione del trend'],
   bpm_sp1: [
     R`Absorption by arterial blood lowers the detected light, so the raw signal \(x\) is inverted, \(y = -x\). A centred moving average \(M_w\) of width \(w\), with the edge values repeated at both ends, removes baseline drift over 1.5 s and smooths the remainder over five samples:`,
@@ -161,7 +161,7 @@ module.exports = {
     '<b>Figura 3.</b> Modello di battito sintetico con il tempo al primo picco, le larghezze del polso al 50 % e al 75 % dell’ampiezza e la tangente di pendenza massima di salita.',
   ],
 
-  bpm_h4: ['4 Model', '4 Modell', '4 Modelo', '4 Modèle', '4 Modello'],
+  bpm_h4: ['4. Model', '4. Modell', '4. Modelo', '4. Modèle', '4. Modello'],
   bpm_h41: ['4.1 Feature weights', '4.1 Merkmalsgewichte', '4.1 Pesos de las características', '4.1 Poids des caractéristiques', '4.1 Pesi delle caratteristiche'],
   bpm_m1: [
     R`Features are standardised with the mean \(\mu_k\) and the population standard deviation \(\sigma_k\) over the reference pairs. Systolic and diastolic pressure are modelled separately as linear functions of the night indicator and a pressure-specific feature set:`,
@@ -200,7 +200,7 @@ module.exports = {
     '<b>Figura 4.</b> Calibrazione, illustrata con valori sintetici. La regressione ridge sulle coppie di riferimento (grigio) determina la pendenza; l’ancoraggio sposta la retta verso le letture del bracciale (quadrati) senza cambiarne la pendenza (viola).',
   ],
 
-  bpm_h5: ['5 Evaluation', '5 Auswertung', '5 Evaluación', '5 Évaluation', '5 Valutazione'],
+  bpm_h5: ['5. Evaluation', '5. Auswertung', '5. Evaluación', '5. Évaluation', '5. Valutazione'],
   bpm_h51: ['5.1 Protocol', '5.1 Vorgehen', '5.1 Protocolo', '5.1 Protocole', '5.1 Protocollo'],
   bpm_e1: [
     R`Agreement with the reference readings was assessed by leave-one-out cross-validation: each reference pair was predicted by a model refitted without it. Agreement with the cuff was assessed by leave-session-out validation: cuff readings were grouped into 30-minute sessions, and each session was predicted with an anchor computed from the remaining sessions. The baseline predicts every cuff reading by the mean of the cuff readings of the other sessions. For the errors \(e_i = \widehat{\text{BP}}_i - \mathrm{BP}_i\) we report bias, standard deviation (SD) and mean absolute error:`,
@@ -266,7 +266,7 @@ module.exports = {
     'Il modello riproduce da vicino le letture di riferimento, e la maggior parte della varianza spiegata è dovuta al termine di notte. Rispetto al bracciale non supera ancora il predittore costante. Un calo serale della pressione diastolica di 10–13 mmHg osservato con il bracciale non è stato colto né dalle letture di riferimento né dal modello.',
   ],
 
-  bpm_h6: ['6 Discussion and limitations', '6 Diskussion und Grenzen', '6 Discusión y limitaciones', '6 Discussion et limites', '6 Discussione e limiti'],
+  bpm_h6: ['6. Discussion and limitations', '6. Diskussion und Grenzen', '6. Discusión y limitaciones', '6. Discussion et limites', '6. Discussione e limiti'],
   bpm_l1: [
     'The evaluation covers a single subject, three days and a narrow range of cuff pressures. It does not support general conclusions about accuracy.',
     'Die Auswertung umfasst eine Person, drei Tage und einen engen Bereich von Manschettendrücken. Allgemeine Aussagen zur Genauigkeit lassen sich daraus nicht ableiten.',
@@ -310,7 +310,7 @@ module.exports = {
     'Il lavoro futuro richiede letture del bracciale su un intervallo di pressioni più ampio e in giorni distinti, una valutazione su giorni tenuti da parte e un confronto con descrittori dell’onda più ricchi, come la temporizzazione della derivata seconda.',
   ],
 
-  bpm_h7: ['7 Implementation', '7 Implementierung', '7 Implementación', '7 Mise en œuvre', '7 Implementazione'],
+  bpm_h7: ['7. Implementation', '7. Implementierung', '7. Implementación', '7. Mise en œuvre', '7. Implementazione'],
   bpm_i1: [
     'Signal processing (Section 3) and the model (Section 4) are implemented in Dart without external dependencies in the open-source package fjelia_core (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, version 0.22.15). The app reads recordings and readings from its local research archive, computes the estimates in a background isolate and shows them as a separate series in the blood-pressure chart. No data leaves the device for this purpose. The Dart implementation reproduces the reference analysis to within numerical rounding.',
     'Signalverarbeitung (Abschnitt 3) und Modell (Abschnitt 4) sind in Dart ohne externe Abhängigkeiten im quelloffenen Paket fjelia_core implementiert (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, Version 0.22.15). Die App liest Aufnahmen und Messwerte aus ihrem lokalen Forschungsarchiv, berechnet die Schätzungen in einem Hintergrund-Isolate und zeigt sie als eigene Reihe im Blutdruckdiagramm. Dafür verlassen keine Daten das Gerät. Die Dart-Implementierung reproduziert die Referenzanalyse bis auf numerische Rundung.',
@@ -318,22 +318,23 @@ module.exports = {
     'Le traitement du signal (section 3) et le modèle (section 4) sont implémentés en Dart, sans dépendance externe, dans le paquet open source fjelia_core (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, version 0.22.15). L’application lit les enregistrements et les mesures dans son archive de recherche locale, calcule les estimations dans un isolate en arrière-plan et les affiche comme une série distincte dans le graphique de pression artérielle. Aucune donnée ne quitte l’appareil à cette fin. L’implémentation Dart reproduit l’analyse de référence à l’arrondi numérique près.',
     'L’elaborazione del segnale (sezione 3) e il modello (sezione 4) sono implementati in Dart, senza dipendenze esterne, nel pacchetto open source fjelia_core (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, versione 0.22.15). L’app legge registrazioni e letture dal proprio archivio di ricerca locale, calcola le stime in un isolate in background e le mostra come serie separata nel grafico della pressione. A tale scopo nessun dato lascia il dispositivo. L’implementazione in Dart riproduce l’analisi di riferimento a meno dell’arrotondamento numerico.',
   ],
+  bpm_toc: ['Contents', 'Inhalt', 'Índice', 'Sommaire', 'Indice'],
   bpm_refs: ['References', 'Literatur', 'Referencias', 'Références', 'Bibliografia'],
   bpm_back: ['<a href="./">← Back to Fjelia</a>', '<a href="./">← Zurück zu Fjelia</a>', '<a href="./">← Volver a Fjelia</a>', '<a href="./">← Retour à Fjelia</a>', '<a href="./">← Torna a Fjelia</a>'],
 
   // Diagram labels.
-  bpm_g_rec: ['1 Recording', '1 Aufnahme', '1 Registro', '1 Enregistrement', '1 Registrazione'],
-  bpm_g_on: ['2 Onsets', '2 Schlaganfänge', '2 Inicios', '2 Débuts', '2 Inizi'],
+  bpm_g_rec: ['1. Recording', '1. Aufnahme', '1. Registro', '1. Enregistrement', '1. Registrazione'],
+  bpm_g_on: ['2. Onsets', '2. Schlaganfänge', '2. Inicios', '2. Débuts', '2. Inizi'],
   bpm_g_on2: ['detrending, period', 'Trend, Periode', 'tendencia, periodo', 'tendance, période', 'trend, periodo'],
-  bpm_g_tpl: ['3 Template', '3 Vorlage', '3 Plantilla', '3 Gabarit', '3 Modello'],
+  bpm_g_tpl: ['3. Template', '3. Vorlage', '3. Plantilla', '3. Gabarit', '3. Modello'],
   bpm_g_tpl2: ['median clean beat', 'Median sauberer Schläge', 'mediana de latidos limpios', 'médiane des battements', 'mediana dei battiti puliti'],
-  bpm_g_ft: ['4 Features', '4 Merkmale', '4 Características', '4 Caractéristiques', '4 Caratteristiche'],
+  bpm_g_ft: ['4. Features', '4. Merkmale', '4. Características', '4. Caractéristiques', '4. Caratteristiche'],
   bpm_g_ft2: ['five descriptors', 'fünf Größen', 'cinco descriptores', 'cinq descripteurs', 'cinque descrittori'],
   bpm_g_ref: ['Reference readings', 'Referenzwerte', 'Lecturas de referencia', 'Valeurs de référence', 'Letture di riferimento'],
   bpm_g_ref2: ['same recordings', 'dieselben Aufnahmen', 'mismos registros', 'mêmes enregistrements', 'stesse registrazioni'],
-  bpm_g_w: ['5 Weights', '5 Gewichte', '5 Pesos', '5 Poids', '5 Pesi'],
+  bpm_g_w: ['5. Weights', '5. Gewichte', '5. Pesos', '5. Poids', '5. Pesi'],
   bpm_g_w2: ['ridge regression', 'Ridge-Regression', 'regresión ridge', 'régression ridge', 'regressione ridge'],
-  bpm_g_a: ['6 Anchor', '6 Anker', '6 Anclaje', '6 Ancrage', '6 Ancoraggio'],
+  bpm_g_a: ['6. Anchor', '6. Anker', '6. Anclaje', '6. Ancrage', '6. Ancoraggio'],
   bpm_g_a2: ['cuff readings', 'Manschettenwerte', 'lecturas del manguito', 'mesures au brassard', 'letture del bracciale'],
   bpm_g_onset: ['onset', 'Anfang', 'inicio', 'début', 'inizio'],
   bpm_g_next: ['next onset', 'nächster Anfang', 'siguiente inicio', 'début suivant', 'inizio successivo'],

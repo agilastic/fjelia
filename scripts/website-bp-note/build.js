@@ -22,8 +22,27 @@ const PAGE_KEYS = Object.keys(content).filter((k) => k.startsWith('bpm_'));
 
 const display = (tex) => `<div class="eq">${math(tex, true)}</div>`;
 const p = (key) => `<p data-i18n="${key}">${t(key)}</p>`;
-const h2 = (key) => `<h2 data-i18n="${key}">${t(key)}</h2>`;
-const h3 = (key) => `<h3 data-i18n="${key}">${t(key)}</h3>`;
+// Sections and their subsections, for the headings' ids and the contents.
+const SECTIONS = [
+  ['bpm_h1', []],
+  ['bpm_h2', []],
+  ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h34']],
+  ['bpm_h4', ['bpm_h41', 'bpm_h42']],
+  ['bpm_h5', ['bpm_h51', 'bpm_h52']],
+  ['bpm_h6', []],
+  ['bpm_h7', []],
+  ['bpm_refs', []],
+];
+const id = (key) => key.replace('bpm_', '');
+const h2 = (key) => `<h2 id="${id(key)}" data-i18n="${key}">${t(key)}</h2>`;
+const h3 = (key) => `<h3 id="${id(key)}" data-i18n="${key}">${t(key)}</h3>`;
+const tocLink = (key) => `<a href="#${id(key)}" data-i18n="${key}">${t(key)}</a>`;
+const toc = `<nav class="toc" aria-labelledby="toc-title">
+<h2 id="toc-title" data-i18n="bpm_toc">${t('bpm_toc')}</h2>
+<ol>
+${SECTIONS.map(([key, subs]) => `<li>${tocLink(key)}${subs.length ? `<ol>${subs.map((k) => `<li>${tocLink(k)}</li>`).join('')}</ol>` : ''}</li>`).join('\n')}
+</ol>
+</nav>`;
 const cap = (key) => `<figcaption data-i18n="${key}">${t(key)}</figcaption>`;
 const label = (key, x, y, attrs = '') =>
   `<text x="${x}" y="${y}" data-i18n="${key}" ${attrs}>${esc(plain(t(key)))}</text>`;
@@ -163,6 +182,7 @@ const body = `
 <h1 data-i18n="bpm_title">${t('bpm_title')}</h1>
 <p class="paper-author">Alexander Ebeling-Hoppe</p>
 </header>
+${toc}
 <section class="abstract">
 <h2 data-i18n="bpm_abstract_h">${t('bpm_abstract_h')}</h2>
 ${p('bpm_abstract')}

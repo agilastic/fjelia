@@ -46,6 +46,14 @@
 .paper td code { white-space: nowrap }
 .paper table.num td + td { font-variant-numeric: tabular-nums; white-space: nowrap }
 .refs li { font-size: 14px !important }
+.toc { border-top: 1px solid var(--border); padding: 4px 0 14px; margin-bottom: 8px }
+.toc h2 { margin-top: 18px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.toc ol { list-style: none; padding-left: 0; margin: 10px 0 0 }
+.toc ol ol { padding-left: 22px; margin: 4px 0 0 }
+.toc li { margin-bottom: 6px !important; font-size: 15px !important }
+.toc a { color: var(--text); text-decoration: none }
+.toc a:hover, .toc a:focus-visible { color: var(--accent); text-decoration: underline }
+.paper h2[id], .paper h3[id] { scroll-margin-top: 90px }
 .back { margin-top: 2.6rem }
 .plot text { font: 12px var(--font); fill: var(--muted) }
 .plot text.b { font-weight: 600; fill: var(--text); font-size: 13px }
