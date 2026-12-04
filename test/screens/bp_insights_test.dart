@@ -228,30 +228,35 @@ void main() {
       day.add(const Duration(days: 1)),
       BpPeriod.day,
     );
-    Widget chart(List<BpPoint> offline) => MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: BpVariationChart(
-          buckets: buckets,
-          period: BpPeriod.day,
-          offline: offline,
-        ),
-      ),
-    );
+    Widget chart(List<BpPoint> offline, [List<BpPoint> v2 = const []]) =>
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: BpVariationChart(
+              buckets: buckets,
+              period: BpPeriod.day,
+              offline: offline,
+              offlineV2: v2,
+            ),
+          ),
+        );
     await tester.pumpWidget(chart(const []));
     expect(
-      find.text('Offline estimate from the pulse wave (research)'),
+      find.text('Offline estimate from the pulse wave v1 (research)'),
       findsNothing,
     );
     await tester.pumpWidget(
-      chart([
-        (at: DateTime(2026, 2, 10, 9, 5), systolic: 124, diastolic: 74),
-        (at: DateTime(2026, 2, 10, 9, 45), systolic: 128, diastolic: 78),
-      ]),
+      chart(
+        [
+          (at: DateTime(2026, 2, 10, 9, 5), systolic: 124, diastolic: 74),
+          (at: DateTime(2026, 2, 10, 9, 45), systolic: 128, diastolic: 78),
+        ],
+        [(at: DateTime(2026, 2, 10, 9, 5), systolic: 121, diastolic: 77)],
+      ),
     );
     expect(
-      find.text('Offline estimate from the pulse wave (research)'),
+      find.text('Offline estimate from the pulse wave v1 (research)'),
       findsOneWidget,
     );
     final rect = tester.getRect(
@@ -269,7 +274,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Offline 126/76 mmHg · 2 recordings'), findsOneWidget);
+    expect(find.text('Offline v1 126/76 mmHg · 2 recordings'), findsOneWidget);
+    expect(find.text('Offline v2 121/77 mmHg · 1 recording'), findsOneWidget);
+    expect(
+      find.text('Offline estimate v2: pulse wave and time of day (research)'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

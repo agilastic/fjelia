@@ -137,6 +137,8 @@ void main() {
     expect(bp.teacherPairs, 10);
     expect(bp.cuffPairs, 1);
     expect(bp.estimates, hasLength(11));
+    // Version 2 is fitted from the same pairs, each recording estimated.
+    expect(bp.estimatesV2, hasLength(11));
     final byStart = {for (final e in bp.estimates) e.recording.start: e.value};
     // The cuff's own recording comes out at the cuff's reading.
     expect(byStart[cuffAt]!.systolic, closeTo(teacher(60) + 6, .5));

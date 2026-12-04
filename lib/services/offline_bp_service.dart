@@ -13,10 +13,16 @@ import 'hilo_archive_store.dart';
 /// cuff. For research: shown beside the bracelet's values, never stored as
 /// readings.
 class OfflineBp {
-  const OfflineBp(this.estimates, {this.teacherPairs = 0, this.cuffPairs = 0});
+  const OfflineBp(
+    this.estimates, {
+    this.estimatesV2 = const [],
+    this.teacherPairs = 0,
+    this.cuffPairs = 0,
+  });
   static const none = OfflineBp([]);
 
-  final List<OfflineBpEstimate> estimates;
+  /// By model version 1 (night only) and version 2 (night and time of day).
+  final List<OfflineBpEstimate> estimates, estimatesV2;
   final int teacherPairs, cuffPairs;
 }
 
@@ -115,11 +121,19 @@ OfflineBp _fit(
   ], calibrations: calibrations);
   final model = OfflineBpModel.fit(teacher: teacher, cuff: cuff);
   if (model == null) return OfflineBp.none;
-  return OfflineBp(
-    [
+  final v2 = OfflineBpModel.fit(
+    teacher: teacher,
+    cuff: cuff,
+    version: OfflineBpVersion.v2,
+  );
+  List<OfflineBpEstimate> of(OfflineBpModel? m) => [
+    if (m != null)
       for (final r in recordings)
-        if (model.estimate(r) case final v?) OfflineBpEstimate(r, v),
-    ],
+        if (m.estimate(r) case final v?) OfflineBpEstimate(r, v),
+  ];
+  return OfflineBp(
+    of(model),
+    estimatesV2: of(v2),
     teacherPairs: model.teacherPairs,
     cuffPairs: model.cuffPairs,
   );

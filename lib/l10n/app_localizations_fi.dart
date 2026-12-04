@@ -11321,7 +11321,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Bluetooth-laitteet';
 
   @override
-  String get bpOfflineLegend => 'Offline-arvio pulssiaallosta (tutkimus)';
+  String get bpOfflineLegend => 'Offline-arvio pulssiaallosta v1 (tutkimus)';
 
   @override
   String bpOfflineAverage(int systolic, int diastolic, int count) {
@@ -11331,7 +11331,7 @@ class AppLocalizationsFi extends AppLocalizations {
       other: '$count tallennetta',
       one: '$count tallenne',
     );
-    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
@@ -11357,4 +11357,19 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get sleepStagesNotMeasured =>
       'Tämä laite tallentaa, milloin nukut, ei unen vaiheita.';
+
+  @override
+  String get bpOfflineV2Legend =>
+      'Offline-arvio v2: pulssiaalto ja kellonaika (tutkimus)';
+
+  @override
+  String bpOfflineV2Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tallennetta',
+      one: '$count tallenne',
+    );
+    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
+  }
 }

@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "El manguito se infla mientras el pod mide: quedan unos {seconds} s. No te muevas ni hables.",
   "hiloStepFinishing": "Casi listo: el manguito se desinfla…",
   "bluetoothDevicesTitle": "Dispositivos Bluetooth",
-  "bpOfflineLegend": "Estimación sin conexión a partir de la onda de pulso (investigación)",
-  "bpOfflineAverage": "Sin conexión {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
+  "bpOfflineLegend": "Estimación sin conexión a partir de la onda de pulso v1 (investigación)",
+  "bpOfflineAverage": "Sin conexión v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
   "bpCuffLegend": "Lectura del manguito",
   "bpCuffAverage": "Manguito {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lecturas}}",
   "briefingSourceOnDevice": "En el dispositivo",
   "briefingSourceRules": "Reglas de Fjelia",
-  "sleepStagesNotMeasured": "Este dispositivo registra cuándo duermes, no tus fases del sueño."
+  "sleepStagesNotMeasured": "Este dispositivo registra cuándo duermes, no tus fases del sueño.",
+  "bpOfflineV2Legend": "Estimación sin conexión v2: onda de pulso y hora del día (investigación)",
+  "bpOfflineV2Average": "Sin conexión v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}"
 }

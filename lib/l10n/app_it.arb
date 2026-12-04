@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "Il bracciale si gonfia mentre il pod misura: mancano circa {seconds} s. Non muoverti e non parlare.",
   "hiloStepFinishing": "Quasi fatto: il bracciale si sgonfia…",
   "bluetoothDevicesTitle": "Dispositivi Bluetooth",
-  "bpOfflineLegend": "Stima offline dall'onda del polso (ricerca)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
+  "bpOfflineLegend": "Stima offline dall'onda del polso v1 (ricerca)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
   "bpCuffLegend": "Misurazione con bracciale",
   "bpCuffAverage": "Bracciale {systolic}/{diastolic} mmHg · {count, plural, one{{count} misurazione} other{{count} misurazioni}}",
   "briefingSourceOnDevice": "Sul dispositivo",
   "briefingSourceRules": "Regole di Fjelia",
-  "sleepStagesNotMeasured": "Questo dispositivo registra quando dormi, non le fasi del sonno."
+  "sleepStagesNotMeasured": "Questo dispositivo registra quando dormi, non le fasi del sonno.",
+  "bpOfflineV2Legend": "Stima offline v2: onda del polso e ora del giorno (ricerca)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}"
 }

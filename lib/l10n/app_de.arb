@@ -4780,11 +4780,13 @@
   "hiloStepMeasuring": "Die Manschette pumpt auf, der Pod misst: noch etwa {seconds} s. Nicht bewegen, nicht sprechen.",
   "hiloStepFinishing": "Gleich fertig: Die Manschette lässt Luft ab…",
   "bluetoothDevicesTitle": "Bluetooth-Geräte",
-  "bpOfflineLegend": "Offline-Schätzung aus der Pulswelle (Forschung)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
+  "bpOfflineLegend": "Offline-Schätzung aus der Pulswelle v1 (Forschung)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
   "bpCuffLegend": "Manschettenmessung",
   "bpCuffAverage": "Manschette {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "briefingSourceOnDevice": "Lokal",
   "briefingSourceRules": "Fjelia-Regeln",
-  "sleepStagesNotMeasured": "Dieses Gerät erfasst, wann du schläfst, nicht deine Schlafphasen."
+  "sleepStagesNotMeasured": "Dieses Gerät erfasst, wann du schläfst, nicht deine Schlafphasen.",
+  "bpOfflineV2Legend": "Offline-Schätzung v2: Pulswelle und Tageszeit (Forschung)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}"
 }

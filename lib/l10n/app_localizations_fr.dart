@@ -11379,7 +11379,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bpOfflineLegend =>
-      'Estimation hors ligne à partir de l\'onde de pouls (recherche)';
+      'Estimation hors ligne à partir de l\'onde de pouls v1 (recherche)';
 
   @override
   String bpOfflineAverage(int systolic, int diastolic, int count) {
@@ -11389,7 +11389,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count enregistrements',
       one: '$count enregistrement',
     );
-    return 'Hors ligne $systolic/$diastolic mmHg · $_temp0';
+    return 'Hors ligne v1 $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
@@ -11415,4 +11415,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sleepStagesNotMeasured =>
       'Cet appareil enregistre quand tu dors, pas tes phases de sommeil.';
+
+  @override
+  String get bpOfflineV2Legend =>
+      'Estimation hors ligne v2 : onde de pouls et heure de la journée (recherche)';
+
+  @override
+  String bpOfflineV2Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistrements',
+      one: '$count enregistrement',
+    );
+    return 'Hors ligne v2 $systolic/$diastolic mmHg · $_temp0';
+  }
 }

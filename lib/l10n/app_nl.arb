@@ -5910,11 +5910,13 @@
   "hiloStepMeasuring": "De manchet pompt op terwijl de pod meet: nog ongeveer {seconds} s. Niet bewegen, niet praten.",
   "hiloStepFinishing": "Bijna klaar: de manchet loopt leeg…",
   "bluetoothDevicesTitle": "Bluetooth-apparaten",
-  "bpOfflineLegend": "Offline schatting uit de polsgolf (onderzoek)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
+  "bpOfflineLegend": "Offline schatting uit de polsgolf v1 (onderzoek)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
   "bpCuffLegend": "Manchetmeting",
   "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} meting} other{{count} metingen}}",
   "briefingSourceOnDevice": "Op het apparaat",
   "briefingSourceRules": "Fjelia-regels",
-  "sleepStagesNotMeasured": "Dit apparaat registreert wanneer je slaapt, niet je slaapfasen."
+  "sleepStagesNotMeasured": "Dit apparaat registreert wanneer je slaapt, niet je slaapfasen.",
+  "bpOfflineV2Legend": "Offline schatting v2: polsgolf en tijdstip (onderzoek)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}"
 }

@@ -59,10 +59,9 @@ class _BpState extends ConsumerState<BpScreen> {
     final state = ref.watch(
       bloodPressureInsightsProvider((start: start, end: end, period: period)),
     );
-    final offline = [
-      for (final e
-          in ref.watch(offlineBpProvider).valueOrNull?.estimates ??
-              const <OfflineBpEstimate>[])
+    final offlineBp = ref.watch(offlineBpProvider).valueOrNull;
+    List<BpPoint> inPeriod(List<OfflineBpEstimate> estimates) => [
+      for (final e in estimates)
         if (!e.recording.start.toLocal().isBefore(start) &&
             e.recording.start.toLocal().isBefore(end))
           (
@@ -71,6 +70,8 @@ class _BpState extends ConsumerState<BpScreen> {
             diastolic: e.value.diastolic,
           ),
     ];
+    final offline = inPeriod(offlineBp?.estimates ?? const []);
+    final offlineV2 = inPeriod(offlineBp?.estimatesV2 ?? const []);
     // Cuff readings: the stored ones, and those only the research archive
     // keeps (calibrations), each once.
     final stored = state.valueOrNull?.cuff ?? const <BpPoint>[];
@@ -260,6 +261,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     buckets: buckets,
                     period: period,
                     offline: offline,
+                    offlineV2: offlineV2,
                     cuff: cuff,
                   ),
               ],

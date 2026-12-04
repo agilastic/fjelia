@@ -19356,13 +19356,13 @@ abstract class AppLocalizations {
   /// No description provided for @bpOfflineLegend.
   ///
   /// In en, this message translates to:
-  /// **'Offline estimate from the pulse wave (research)'**
+  /// **'Offline estimate from the pulse wave v1 (research)'**
   String get bpOfflineLegend;
 
   /// No description provided for @bpOfflineAverage.
   ///
   /// In en, this message translates to:
-  /// **'Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
+  /// **'Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
   String bpOfflineAverage(int systolic, int diastolic, int count);
 
   /// No description provided for @bpCuffLegend.
@@ -19394,6 +19394,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device records when you sleep, not your sleep stages.'**
   String get sleepStagesNotMeasured;
+
+  /// No description provided for @bpOfflineV2Legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline estimate v2: pulse wave and time of day (research)'**
+  String get bpOfflineV2Legend;
+
+  /// No description provided for @bpOfflineV2Average.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
+  String bpOfflineV2Average(int systolic, int diastolic, int count);
 }
 
 class _AppLocalizationsDelegate

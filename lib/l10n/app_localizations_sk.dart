@@ -11330,7 +11330,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Zariadenia Bluetooth';
 
   @override
-  String get bpOfflineLegend => 'Offline odhad z pulzovej vlny (výskum)';
+  String get bpOfflineLegend => 'Offline odhad z pulzovej vlny v1 (výskum)';
 
   @override
   String bpOfflineAverage(int systolic, int diastolic, int count) {
@@ -11342,7 +11342,7 @@ class AppLocalizationsSk extends AppLocalizations {
       few: '$count záznamy',
       one: '$count záznam',
     );
-    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
@@ -11370,4 +11370,21 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get sleepStagesNotMeasured =>
       'Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku.';
+
+  @override
+  String get bpOfflineV2Legend =>
+      'Offline odhad v2: pulzová vlna a denná doba (výskum)';
+
+  @override
+  String bpOfflineV2Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamov',
+      many: '$count záznamu',
+      few: '$count záznamy',
+      one: '$count záznam',
+    );
+    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
+  }
 }

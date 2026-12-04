@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "El maniguet s’infla mentre el pod mesura: queden uns {seconds} s. No et moguis ni parlis.",
   "hiloStepFinishing": "Gairebé fet: el maniguet es desinfla…",
   "bluetoothDevicesTitle": "Dispositius Bluetooth",
-  "bpOfflineLegend": "Estimació fora de línia a partir de l'ona de pols (recerca)",
-  "bpOfflineAverage": "Fora de línia {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
+  "bpOfflineLegend": "Estimació fora de línia a partir de l'ona de pols v1 (recerca)",
+  "bpOfflineAverage": "Fora de línia v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
   "bpCuffLegend": "Lectura del maniguet",
   "bpCuffAverage": "Maniguet {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lectures}}",
   "briefingSourceOnDevice": "Al dispositiu",
   "briefingSourceRules": "Regles de Fjelia",
-  "sleepStagesNotMeasured": "Aquest dispositiu registra quan dorms, no les fases del son."
+  "sleepStagesNotMeasured": "Aquest dispositiu registra quan dorms, no les fases del son.",
+  "bpOfflineV2Legend": "Estimació fora de línia v2: ona de pols i hora del dia (recerca)",
+  "bpOfflineV2Average": "Fora de línia v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}"
 }

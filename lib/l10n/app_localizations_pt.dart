@@ -11366,7 +11366,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bpOfflineLegend =>
-      'Estimativa offline a partir da onda de pulso (investigação)';
+      'Estimativa offline a partir da onda de pulso v1 (investigação)';
 
   @override
   String bpOfflineAverage(int systolic, int diastolic, int count) {
@@ -11376,7 +11376,7 @@ class AppLocalizationsPt extends AppLocalizations {
       other: '$count gravações',
       one: '$count gravação',
     );
-    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
@@ -11402,4 +11402,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get sleepStagesNotMeasured =>
       'Este dispositivo regista quando dormes, não as fases do sono.';
+
+  @override
+  String get bpOfflineV2Legend =>
+      'Estimativa offline v2: onda de pulso e hora do dia (investigação)';
+
+  @override
+  String bpOfflineV2Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gravações',
+      one: '$count gravação',
+    );
+    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
+  }
 }

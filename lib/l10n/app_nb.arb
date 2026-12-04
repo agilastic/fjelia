@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "Mansjetten pumpes opp mens poden måler: omtrent {seconds} s igjen. Ikke beveg deg, ikke snakk.",
   "hiloStepFinishing": "Nesten ferdig: mansjetten tømmes…",
   "bluetoothDevicesTitle": "Bluetooth-enheter",
-  "bpOfflineLegend": "Offline-estimat fra pulsbølgen (forskning)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}",
+  "bpOfflineLegend": "Offline-estimat fra pulsbølgen v1 (forskning)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}",
   "bpCuffLegend": "Mansjettmåling",
   "bpCuffAverage": "Mansjett {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}",
   "briefingSourceOnDevice": "På enheten",
   "briefingSourceRules": "Fjelias regler",
-  "sleepStagesNotMeasured": "Denne enheten registrerer når du sover, ikke søvnfasene dine."
+  "sleepStagesNotMeasured": "Denne enheten registrerer når du sover, ikke søvnfasene dine.",
+  "bpOfflineV2Legend": "Offline-estimat v2: pulsbølge og tid på døgnet (forskning)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}"
 }

@@ -6257,8 +6257,8 @@
   },
   "hiloStepFinishing": "Almost done: the cuff is releasing…",
   "bluetoothDevicesTitle": "Bluetooth devices",
-  "bpOfflineLegend": "Offline estimate from the pulse wave (research)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
+  "bpOfflineLegend": "Offline estimate from the pulse wave v1 (research)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
   "@bpOfflineAverage": {
     "placeholders": {
       "systolic": {
@@ -6289,5 +6289,20 @@
   },
   "briefingSourceOnDevice": "On device",
   "briefingSourceRules": "Fjelia rules",
-  "sleepStagesNotMeasured": "This device records when you sleep, not your sleep stages."
+  "sleepStagesNotMeasured": "This device records when you sleep, not your sleep stages.",
+  "bpOfflineV2Legend": "Offline estimate v2: pulse wave and time of day (research)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
+  "@bpOfflineV2Average": {
+    "placeholders": {
+      "systolic": {
+        "type": "int"
+      },
+      "diastolic": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

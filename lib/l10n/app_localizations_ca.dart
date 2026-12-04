@@ -11363,7 +11363,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get bpOfflineLegend =>
-      'Estimació fora de línia a partir de l\'ona de pols (recerca)';
+      'Estimació fora de línia a partir de l\'ona de pols v1 (recerca)';
 
   @override
   String bpOfflineAverage(int systolic, int diastolic, int count) {
@@ -11373,7 +11373,7 @@ class AppLocalizationsCa extends AppLocalizations {
       other: '$count enregistraments',
       one: '$count enregistrament',
     );
-    return 'Fora de línia $systolic/$diastolic mmHg · $_temp0';
+    return 'Fora de línia v1 $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
@@ -11399,4 +11399,19 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get sleepStagesNotMeasured =>
       'Aquest dispositiu registra quan dorms, no les fases del son.';
+
+  @override
+  String get bpOfflineV2Legend =>
+      'Estimació fora de línia v2: ona de pols i hora del dia (recerca)';
+
+  @override
+  String bpOfflineV2Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistraments',
+      one: '$count enregistrament',
+    );
+    return 'Fora de línia v2 $systolic/$diastolic mmHg · $_temp0';
+  }
 }

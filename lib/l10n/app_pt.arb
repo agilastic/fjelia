@@ -5910,11 +5910,13 @@
   "hiloStepMeasuring": "A braçadeira enche enquanto o pod mede: faltam cerca de {seconds} s. Não te mexas nem fales.",
   "hiloStepFinishing": "Quase pronto: a braçadeira está a esvaziar…",
   "bluetoothDevicesTitle": "Dispositivos Bluetooth",
-  "bpOfflineLegend": "Estimativa offline a partir da onda de pulso (investigação)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}",
+  "bpOfflineLegend": "Estimativa offline a partir da onda de pulso v1 (investigação)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}",
   "bpCuffLegend": "Medição com braçadeira",
   "bpCuffAverage": "Braçadeira {systolic}/{diastolic} mmHg · {count, plural, one{{count} medição} other{{count} medições}}",
   "briefingSourceOnDevice": "No dispositivo",
   "briefingSourceRules": "Regras da Fjelia",
-  "sleepStagesNotMeasured": "Este dispositivo regista quando dormes, não as fases do sono."
+  "sleepStagesNotMeasured": "Este dispositivo regista quando dormes, não as fases do sono.",
+  "bpOfflineV2Legend": "Estimativa offline v2: onda de pulso e hora do dia (investigação)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}"
 }

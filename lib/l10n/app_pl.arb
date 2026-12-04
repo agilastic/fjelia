@@ -5910,11 +5910,13 @@
   "hiloStepMeasuring": "Mankiet się pompuje, a pod mierzy: zostało około {seconds} s. Nie ruszaj się i nie mów.",
   "hiloStepFinishing": "Prawie gotowe: mankiet wypuszcza powietrze…",
   "bluetoothDevicesTitle": "Urządzenia Bluetooth",
-  "bpOfflineLegend": "Szacunek offline z fali tętna (badania)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}",
+  "bpOfflineLegend": "Szacunek offline z fali tętna v1 (badania)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}",
   "bpCuffLegend": "Pomiar mankietem",
   "bpCuffAverage": "Mankiet {systolic}/{diastolic} mmHg · {count, plural, one{{count} pomiar} few{{count} pomiary} many{{count} pomiarów} other{{count} pomiaru}}",
   "briefingSourceOnDevice": "Na urządzeniu",
   "briefingSourceRules": "Reguły Fjelii",
-  "sleepStagesNotMeasured": "To urządzenie rejestruje, kiedy śpisz, a nie fazy snu."
+  "sleepStagesNotMeasured": "To urządzenie rejestruje, kiedy śpisz, a nie fazy snu.",
+  "bpOfflineV2Legend": "Szacunek offline v2: fala tętna i pora dnia (badania)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}"
 }

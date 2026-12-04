@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "Manžeta sa nafukuje, kým pod meria: zostáva asi {seconds} s. Nehýb sa a nehovor.",
   "hiloStepFinishing": "Takmer hotovo: manžeta vypúšťa vzduch…",
   "bluetoothDevicesTitle": "Zariadenia Bluetooth",
-  "bpOfflineLegend": "Offline odhad z pulzovej vlny (výskum)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}",
+  "bpOfflineLegend": "Offline odhad z pulzovej vlny v1 (výskum)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}",
   "bpCuffLegend": "Meranie manžetou",
   "bpCuffAverage": "Manžeta {systolic}/{diastolic} mmHg · {count, plural, one{{count} meranie} few{{count} merania} many{{count} merania} other{{count} meraní}}",
   "briefingSourceOnDevice": "V zariadení",
   "briefingSourceRules": "Pravidlá Fjelie",
-  "sleepStagesNotMeasured": "Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku."
+  "sleepStagesNotMeasured": "Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku.",
+  "bpOfflineV2Legend": "Offline odhad v2: pulzová vlna a denná doba (výskum)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}"
 }

@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "Le brassard se gonfle pendant que le pod mesure : encore environ {seconds} s. Ne bouge pas et ne parle pas.",
   "hiloStepFinishing": "Presque fini : le brassard se dégonfle…",
   "bluetoothDevicesTitle": "Appareils Bluetooth",
-  "bpOfflineLegend": "Estimation hors ligne à partir de l'onde de pouls (recherche)",
-  "bpOfflineAverage": "Hors ligne {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "bpOfflineLegend": "Estimation hors ligne à partir de l'onde de pouls v1 (recherche)",
+  "bpOfflineAverage": "Hors ligne v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
   "bpCuffLegend": "Mesure au brassard",
   "bpCuffAverage": "Brassard {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesure} other{{count} mesures}}",
   "briefingSourceOnDevice": "Sur l’appareil",
   "briefingSourceRules": "Règles de Fjelia",
-  "sleepStagesNotMeasured": "Cet appareil enregistre quand tu dors, pas tes phases de sommeil."
+  "sleepStagesNotMeasured": "Cet appareil enregistre quand tu dors, pas tes phases de sommeil.",
+  "bpOfflineV2Legend": "Estimation hors ligne v2 : onde de pouls et heure de la journée (recherche)",
+  "bpOfflineV2Average": "Hors ligne v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}"
 }

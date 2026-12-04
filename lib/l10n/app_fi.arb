@@ -4747,11 +4747,13 @@
   "hiloStepMeasuring": "Mansetti täyttyy podin mitatessa: noin {seconds} s jäljellä. Älä liiku äläkä puhu.",
   "hiloStepFinishing": "Melkein valmis: mansetti tyhjenee…",
   "bluetoothDevicesTitle": "Bluetooth-laitteet",
-  "bpOfflineLegend": "Offline-arvio pulssiaallosta (tutkimus)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
+  "bpOfflineLegend": "Offline-arvio pulssiaallosta v1 (tutkimus)",
+  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
   "bpCuffLegend": "Mansettimittaus",
   "bpCuffAverage": "Mansetti {systolic}/{diastolic} mmHg · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "briefingSourceOnDevice": "Laitteella",
   "briefingSourceRules": "Fjelian säännöt",
-  "sleepStagesNotMeasured": "Tämä laite tallentaa, milloin nukut, ei unen vaiheita."
+  "sleepStagesNotMeasured": "Tämä laite tallentaa, milloin nukut, ei unen vaiheita.",
+  "bpOfflineV2Legend": "Offline-arvio v2: pulssiaalto ja kellonaika (tutkimus)",
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}"
 }
