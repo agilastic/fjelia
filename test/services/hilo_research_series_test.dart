@@ -4,6 +4,8 @@ import 'package:fjelia/services/hilo_research_series.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fake_notification_gateway.dart';
+
 /// Answers each research measurement from [results] (true: a good pair).
 class FakeService implements HiloCalibrationService {
   FakeService(this.clock, [this.results = const []]);
@@ -119,4 +121,13 @@ void main() {
     expect(service.at, hasLength(24));
     expect(service.at.first, start);
   });
+
+  test(
+    'the hourly reminders an earlier version scheduled are cancelled',
+    () async {
+      final gateway = FakeNotificationGateway();
+      await cancelOldHiloReminders(gateway);
+      expect(gateway.cancelled, [for (var h = 1; h <= 24; h++) 7700000 + h]);
+    },
+  );
 }

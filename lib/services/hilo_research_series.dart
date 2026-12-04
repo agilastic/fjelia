@@ -1,6 +1,17 @@
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 
+import 'notifications/local_notification_gateway.dart';
+
+/// The hourly reminders an earlier version scheduled for a day of research
+/// measurements (ids 7700001 to 7700024): this version sends none, but the
+/// system keeps those already scheduled; cancelled at every start.
+Future<void> cancelOldHiloReminders(LocalNotificationGateway gateway) async {
+  for (var hour = 1; hour <= 24; hour++) {
+    await gateway.cancel(7700000 + hour);
+  }
+}
+
 /// Where a day of automatic research measurements stands.
 class HiloAutoState {
   const HiloAutoState({

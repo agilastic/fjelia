@@ -77,6 +77,7 @@ import 'services/hrv/hrv_training_service.dart';
 import 'services/hrv/post_hrv_missing.dart';
 import 'services/local_model_licenses.dart';
 import 'services/notifications/local_notification_adapter.dart';
+import 'services/hilo_research_series.dart' show cancelOldHiloReminders;
 import 'services/nutrition_reminder_service.dart';
 import 'services/nutrition_service.dart';
 import 'services/workout_background.dart';
@@ -283,6 +284,11 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
             .catchError((Object _) {}),
       ]);
       await router.markReady();
+      unawaited(
+        cancelOldHiloReminders(
+          ref.read(localNotificationGatewayProvider),
+        ).catchError((Object _) {}),
+      );
       unawaited(_askNotificationsOnce());
       _weeklyReview();
     } catch (_) {
