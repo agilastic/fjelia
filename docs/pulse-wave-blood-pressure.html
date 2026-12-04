@@ -241,14 +241,14 @@
 <li data-i18n="bpm_l6">The feature sets and the penalty were chosen after exploring the same data. The reported errors are therefore optimistic; an independent test on new days is still outstanding.</li>
 <li data-i18n="bpm_l7">The two recordings of a calibration round share one cuff reading and are not independent; the effective sample of the cuff comparison is 18 readings in 8 time bins. Six reference pairs come from sessions with a cuff reading and entered the coefficients used in the cuff comparison.</li>
 <li data-i18n="bpm_l2">Errors of the reference readings propagate into the coefficients. The cuff corrects the level but not the slopes.</li>
-<li data-i18n="bpm_l3">The night coefficient cannot be verified against the cuff.</li>
+<li data-i18n="bpm_l3">In this data set the night coefficient could not be checked against the cuff, because no cuff readings were taken during sleep. Such a check is possible in principle, for example with an ambulatory monitor that measures at night.</li>
 <li data-i18n="bpm_l4">Onset detection uses the minimum of the detrended signal. For beats with a very early peak it can place the onset too early, which lengthens the time to first peak; the quality criteria reject some, but not all, of these beats.</li>
 <li data-i18n="bpm_l5">Posture, arm height and motion change the pulse wave independently of pressure. Seated recordings at rest provide the most reliable pairs.</li>
 </ul>
 <p data-i18n="bpm_d2">Further work requires cuff readings over a wider pressure range on separate days, evaluation on held-out days and a comparison with richer waveform descriptors such as the timing of the second derivative.</p>
 
 <h2 id="h7" data-i18n="bpm_h7">7. Implementation</h2>
-<p data-i18n="bpm_i1">Signal processing (Section 3) and the model (Section 4) are implemented in Dart without external dependencies in the open-source package fjelia_core (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, version 0.22.15). The app reads recordings and readings from its local research archive, computes the estimates in a background isolate and shows them as a separate series in the blood-pressure chart. No data leaves the device for this purpose. The Dart implementation reproduces the reference analysis to within numerical rounding.</p>
+<p data-i18n="bpm_i1">Signal processing (Section 3) and the model (Section 4) are implemented in Dart without external dependencies in the open-source package fjelia_core (<code>pulse_shape.dart</code>, <code>offline_bp.dart</code>, version 0.22.15). The app reads recordings and readings from its local research archive, computes the estimates in the background, separately from the user interface and shows them as a separate series in the blood-pressure chart. No data leaves the device for this purpose. The Dart implementation reproduces the reference analysis to within numerical rounding.</p>
 
 <h2 id="refs" data-i18n="bpm_refs">References</h2>
 <ol class="refs">
