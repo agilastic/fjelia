@@ -321,6 +321,7 @@ var copy = {
     "equip_c2": "Concept2 RowErg, SkiErg and BikeErg with a PM5: Fjelia connects over the PM5’s own Bluetooth profile, on every firmware, and shows a live cockpit with pace per 500 m, stroke rate, watts, distance and heart rate, also live ECG from a Polar H10. Stroke data, force and drag factor stay with the session, which is saved as an activity and can be shared as a FIT file.",
     "equip_ftms": "Rowers from other brands and further indoor equipment with the standard Bluetooth fitness-machine profile (FTMS), such as indoor bikes, treadmills, cross trainers and stair climbers, record the same way. Add any standard heart-rate strap.",
     "equip_omron": "Blood pressure: Omron monitors with a supported model profile and monitors with the standard Bluetooth blood-pressure service hand over their stored readings; a Hilo cuff measures on request. Save your monitors once in the settings, then measure from the + menu.",
+    "equip_bp_method": "Research: <a href=\"pulse-wave-blood-pressure.html\">how Fjelia estimates blood pressure from the pulse wave</a>.",
     "equip_note": "Support depends on model and firmware. Compatible FTMS machines can accept workout targets after you authorize control for the session; Concept2 PM5 recording is read-only.",
     "metrics_summary": "Strength metrics and progression",
     "metrics_volume": "For linked sessions, compare planned and completed sets. Strength details show volume and estimate 1RM only for eligible loaded sets (1–10 reps).",
@@ -764,6 +765,7 @@ var copy = {
     "equip_c2": "Concept2 RowErg, SkiErg und BikeErg mit PM5: Fjelia verbindet sich über das eigene Bluetooth-Profil des PM5, mit jeder Firmware, und zeigt ein Live-Cockpit mit Pace pro 500 m, Schlagzahl, Watt, Strecke und Puls, auch Live-EKG von einem Polar H10. Schlagdaten, Kraft und Drag Factor bleiben bei der Einheit, die als Aktivität gespeichert wird und sich als FIT-Datei teilen lässt.",
     "equip_ftms": "Rudergeräte anderer Marken und weitere Indoor-Geräte mit dem Standard-Bluetooth-Profil für Fitnessgeräte (FTMS), etwa Indoor-Bikes, Laufbänder, Crosstrainer und Stepper, zeichnen genauso auf. Dazu passt jeder Standard-Pulsgurt.",
     "equip_omron": "Blutdruck: Omron-Geräte mit unterstütztem Modellprofil und Geräte mit dem Standard-Bluetooth-Blutdruckdienst übergeben ihre gespeicherten Messungen; eine Hilo-Manschette misst auf Abruf. Speichere deine Geräte einmal in den Einstellungen und miss dann über das +-Menü.",
+    "equip_bp_method": "Forschung: <a href=\"pulse-wave-blood-pressure.html\">wie Fjelia den Blutdruck aus der Pulswelle schätzt</a>.",
     "equip_note": "Die Unterstützung hängt von Modell und Firmware ab. Kompatible FTMS-Geräte können Trainingsziele übernehmen, nachdem du die Steuerung für die Einheit erlaubst. Concept2-PM5-Aufzeichnung ist nur lesend.",
     "metrics_summary": "Kraftwerte und Progression",
     "metrics_volume": "Bei verknüpften Einheiten kannst du geplante und absolvierte Sätze vergleichen. Kraftdetails zeigen das Volumen und schätzen das 1RM nur für geeignete Gewichtsätze (1–10 Wiederholungen).",
@@ -1207,6 +1209,7 @@ var copy = {
     "equip_c2": "Concept2 RowErg, SkiErg y BikeErg con PM5: Fjelia se conecta mediante el perfil Bluetooth propio del PM5, con cualquier firmware, y muestra un panel en directo con ritmo por 500 m, paladas por minuto, vatios, distancia y frecuencia cardiaca, también ECG en directo de un Polar H10. Los datos de palada, la fuerza y el factor de arrastre se guardan con la sesión, que queda como actividad y se puede compartir como archivo FIT.",
     "equip_ftms": "Remos de otras marcas y más equipos de interior con el perfil Bluetooth estándar para máquinas de fitness (FTMS), como bicis de interior, cintas, elípticas y escaladoras, se registran igual. Añade cualquier banda de frecuencia cardiaca estándar.",
     "equip_omron": "Presión arterial: los tensiómetros Omron con un perfil de modelo compatible y los que tienen el servicio Bluetooth estándar de presión arterial entregan sus mediciones guardadas; un manguito Hilo mide cuando lo pides. Guarda tus aparatos una vez en los ajustes y mide desde el menú +.",
+    "equip_bp_method": "Investigación: <a href=\"pulse-wave-blood-pressure.html\">cómo estima Fjelia la presión arterial a partir de la onda de pulso</a>.",
     "equip_note": "La compatibilidad depende del modelo y el firmware. Los equipos FTMS compatibles pueden recibir objetivos tras autorizar el control para la sesión. El registro de Concept2 PM5 es de solo lectura.",
     "metrics_summary": "Métricas de fuerza y progresión",
     "metrics_volume": "En sesiones vinculadas, compara las series planificadas y completadas. El detalle muestra el volumen y estima el 1RM solo en series con carga compatibles (1–10 repeticiones).",
@@ -1650,6 +1653,7 @@ var copy = {
     "equip_c2": "Concept2 RowErg, SkiErg et BikeErg avec PM5 : Fjelia se connecte via le profil Bluetooth propre au PM5, quel que soit le firmware, et affiche un cockpit en direct avec l’allure aux 500 m, la cadence, les watts, la distance et la fréquence cardiaque, ainsi que l’ECG en direct d’un Polar H10. Les données de coup, la force et le facteur de traînée restent avec la séance, enregistrée comme activité et partageable en fichier FIT.",
     "equip_ftms": "Les rameurs d’autres marques et d’autres appareils d’intérieur dotés du profil Bluetooth standard pour appareils de fitness (FTMS), comme les vélos d’intérieur, tapis de course, vélos elliptiques et steppers, s’enregistrent de la même façon. Ajoutez n’importe quelle ceinture cardio standard.",
     "equip_omron": "Tension : les tensiomètres Omron avec un profil de modèle pris en charge et ceux dotés du service Bluetooth standard de tension transmettent leurs mesures enregistrées ; un brassard Hilo mesure à la demande. Enregistrez vos appareils une fois dans les réglages, puis mesurez depuis le menu +.",
+    "equip_bp_method": "Recherche : <a href=\"pulse-wave-blood-pressure.html\">comment Fjelia estime la pression artérielle à partir de l’onde de pouls</a>.",
     "equip_note": "La compatibilité dépend du modèle et du firmware. Les appareils FTMS compatibles peuvent recevoir des cibles après autorisation du contrôle pour la séance. L’enregistrement Concept2 PM5 est en lecture seule.",
     "metrics_summary": "Mesures de force et progression",
     "metrics_volume": "Pour les séances liées, comparez les séries prévues et réalisées. Le détail affiche le volume et estime le 1RM uniquement pour les séries chargées admissibles (1 à 10 répétitions).",
@@ -2093,6 +2097,7 @@ var copy = {
     "equip_c2": "Concept2 RowErg, SkiErg e BikeErg con PM5: Fjelia si collega tramite il profilo Bluetooth proprio del PM5, con qualsiasi firmware, e mostra un cruscotto in tempo reale con passo ai 500 m, colpi al minuto, watt, distanza e frequenza cardiaca, anche l’ECG in tempo reale da un Polar H10. Dati di vogata, forza e fattore di resistenza restano con la sessione, salvata come attività e condivisibile come file FIT.",
     "equip_ftms": "I vogatori di altre marche e altri attrezzi indoor con il profilo Bluetooth standard per macchine fitness (FTMS), come bici indoor, tapis roulant, ellittiche e stepper, registrano allo stesso modo. Aggiungi qualsiasi fascia cardio standard.",
     "equip_omron": "Pressione: i misuratori Omron con un profilo di modello supportato e quelli con il servizio Bluetooth standard per la pressione trasmettono le misurazioni salvate; un bracciale Hilo misura su richiesta. Salva i tuoi dispositivi una volta nelle impostazioni, poi misura dal menu +.",
+    "equip_bp_method": "Ricerca: <a href=\"pulse-wave-blood-pressure.html\">come Fjelia stima la pressione arteriosa dall’onda del polso</a>.",
     "equip_note": "Il supporto dipende da modello e firmware. Gli attrezzi FTMS compatibili possono ricevere obiettivi dopo aver autorizzato il controllo per la sessione. La registrazione Concept2 PM5 è in sola lettura.",
     "metrics_summary": "Metriche di forza e progressione",
     "metrics_volume": "Nelle sessioni collegate, confronta le serie pianificate e completate. Il dettaglio mostra il volume e stima l’1RM solo per le serie con carico idonee (1–10 ripetizioni).",
@@ -2228,7 +2233,9 @@ var browserLocale = navigator.language || 'en';
 var browserLanguage = browserLocale.split('-')[0].toLowerCase();
 var current = supported.includes(requested) ? requested : supported.includes(selected) ? selected : supported.includes(browserLanguage) ? browserLanguage : 'en';
 var euCountries = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE']);
-function text(key) { return copy[current][key] || copy.en[key] || key; }
+// A page may bring its own translations (the technical notes) in window.FjeliaExtraCopy.
+var extra = window.FjeliaExtraCopy || {};
+function text(key) { return copy[current][key] || (extra[current] || {})[key] || copy.en[key] || (extra.en || {})[key] || key; }
 function plain(html) { var temp = document.createElement('div'); temp.innerHTML = html; return temp.textContent; }
 // Client-side obfuscation only: the browser decodes these for the imprint.
 var imprintAddressParts = ['U3RlaW5icmluayAyOQ==','MzA5NjYgSGVtbWluZ2Vu','RGV1dHNjaGxhbmQ='];
@@ -2310,9 +2317,10 @@ function apply(lang, remember) {
   if (originalTitle.indexOf('Privacy') === 0) document.title = text('t155') + ' — Fjelia';
   else if (originalTitle.indexOf('Impressum') === 0) document.title = text('imprint_title') + ' — Fjelia';
   else if (originalTitle.indexOf('Page not found') === 0) document.title = text('t204') + ' — Fjelia';
+  else if (document.body.dataset.titleKey) document.title = plain(text(document.body.dataset.titleKey)) + ' — Fjelia';
   else document.title = 'Fjelia — ' + plain(text('t010').replace(/<br\s*\/?>/g,' '));
   var description = document.querySelector('meta[name="description"]');
-  if (description) description.content = plain(text(originalTitle.indexOf('Privacy') === 0 ? 't157' : 't011'));
+  if (description) description.content = plain(text(document.body.dataset.descriptionKey || (originalTitle.indexOf('Privacy') === 0 ? 't157' : 't011')));
   var ogTitle=document.querySelector('meta[property="og:title"]'); if(ogTitle) ogTitle.content=document.title;
   var ogDescription=document.querySelector('meta[property="og:description"]'); if(ogDescription && description) ogDescription.content=description.content;
   updateLinks();
