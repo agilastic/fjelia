@@ -45,6 +45,8 @@
 .paper td { color: #c0cdda }
 .paper td code { white-space: nowrap }
 .paper table.num td + td { font-variant-numeric: tabular-nums; white-space: nowrap }
+.notice { border: 1px solid #e5484d; border-radius: 8px; padding: 16px 20px; margin: 26px 0 }
+.notice p { margin: 0 }
 .refs li { font-size: 14px !important }
 .toc { border-top: 1px solid var(--border); padding: 4px 0 14px; margin-bottom: 8px }
 .toc h2 { margin-top: 18px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
@@ -130,7 +132,7 @@
 <h2 data-i18n="bpm_abstract_h">Abstract</h2>
 <p data-i18n="bpm_abstract">We describe the method Fjelia uses to estimate systolic and diastolic blood pressure from 30 s photoplethysmography (PPG) recordings of a wrist-worn optical sensor. Each recording is reduced to a median beat template on which five waveform features are measured. A per-person ridge regression model learns the feature weights from the wearable’s own blood-pressure readings of the same recordings, while the absolute level is set by upper-arm cuff readings taken simultaneously. All computation runs on the user’s phone. In a first single-subject evaluation over three days, the model reproduced the wearable’s readings with a mean absolute error (MAE) of 4.5/3.5 mmHg (systolic/diastolic) and agreed with cuff readings with an MAE of 4.9/5.4 mmHg; this does not yet improve on a constant cuff-mean predictor (4.0/5.4 mmHg).</p>
 </section>
-<div class="callout"><p data-i18n="bpm_note"><strong>Research feature.</strong> The estimate is not a medical measurement and must not be used for diagnosis or treatment. Fjelia is not a medical device.</p></div>
+<div class="notice"><p data-i18n="bpm_note"><strong>Research feature.</strong> The estimate is not a medical measurement and must not be used for diagnosis or treatment. Fjelia is not a medical device.</p></div>
 
 <h2 id="h1" data-i18n="bpm_h1">1. Introduction</h2>
 <p data-i18n="bpm_intro1">Cuffless blood-pressure monitoring relies on the observation that the shape and timing of the arterial pulse wave change with arterial pressure and stiffness [1, 2]. Because this relation differs between individuals, practical systems combine a waveform model with periodic cuff calibration. The method presented here follows that structure with two separate sources of supervision: the wearable’s own blood-pressure readings, available for many recordings, determine how the waveform features relate to pressure; cuff readings, available only occasionally, determine the absolute level.</p>

@@ -217,7 +217,7 @@ ${toc}
 <h2 data-i18n="bpm_abstract_h">${t('bpm_abstract_h')}</h2>
 ${p('bpm_abstract')}
 </section>
-<div class="callout"><p data-i18n="bpm_note">${t('bpm_note')}</p></div>
+<div class="notice"><p data-i18n="bpm_note">${t('bpm_note')}</p></div>
 
 ${h2('bpm_h1')}
 ${p('bpm_intro1')}
