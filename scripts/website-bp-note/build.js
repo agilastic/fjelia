@@ -27,7 +27,7 @@ const SECTIONS = [
   ['bpm_h1', []],
   ['bpm_h2', []],
   ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h34']],
-  ['bpm_h4', ['bpm_h41', 'bpm_h42']],
+  ['bpm_h4', ['bpm_h41', 'bpm_h42', 'bpm_h43']],
   ['bpm_h5', ['bpm_h51', 'bpm_h52']],
   ['bpm_h6', []],
   ['bpm_h7', []],
@@ -268,6 +268,9 @@ ${p('bpm_m3')}
 ${display(R`g(x) = \hat\beta_\nu \nu + \sum_k \hat\beta_k z_k, \qquad a = \frac{1}{C}\sum_{j=1}^{C}\bigl(c_j - g(x_j)\bigr), \qquad \widehat{\text{BP}}(x) = a + g(x)`)}
 ${p('bpm_m4')}
 <figure class="plot">${calibration()}${cap('bpm_fig4').replace('<figcaption', '<figcaption id="f4"')}</figure>
+${h3('bpm_h43')}
+${p('bpm_m5')}
+${display(R`c_{\mathrm{v1}} = (\nu), \qquad c_{\mathrm{v2}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\Bigr), \qquad \widehat{\text{BP}} = \beta_0 + \sum_j \beta_{c_j} c_j + \sum_{k} \beta_k z_k`)}
 
 ${h2('bpm_h5')}
 ${h3('bpm_h51')}
@@ -281,20 +284,27 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th></tr>
 </thead>
 <tbody>
-<tr><td data-i18n="bpm_r1">${t('bpm_r1')}</td><td>43</td><td>−2.8 ± 4.8</td><td>4.5</td><td>+1.0 ± 4.1</td><td>3.5</td></tr>
-<tr><td data-i18n="bpm_r2">${t('bpm_r2')}</td><td>35 (18)</td><td>+0.3 ± 5.7</td><td>4.9</td><td>+0.1 ± 7.5</td><td>5.4</td></tr>
-<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>35 (18)</td><td>—</td><td>4.0</td><td>—</td><td>5.4</td></tr>
+<tr><td data-i18n="bpm_r1">${t('bpm_r1')}</td><td>60</td><td>−5.5 ± 5.2</td><td>6.2</td><td>−1.9 ± 4.5</td><td>4.0</td></tr>
+<tr><td data-i18n="bpm_r4">${t('bpm_r4')}</td><td>60</td><td>−5.4 ± 5.1</td><td>6.1</td><td>−2.1 ± 4.3</td><td>3.9</td></tr>
+<tr><td data-i18n="bpm_r2">${t('bpm_r2')}</td><td>53 (28)</td><td>+0.1 ± 6.4</td><td>5.3</td><td>0.0 ± 5.6</td><td>4.7</td></tr>
+<tr><td data-i18n="bpm_r5">${t('bpm_r5')}</td><td>53 (28)</td><td>+0.1 ± 4.5</td><td><b>3.8</b></td><td>0.0 ± 4.7</td><td><b>3.6</b></td></tr>
+<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>53 (28)</td><td>+0.1 ± 5.3</td><td>4.6</td><td>0.0 ± 5.5</td><td>4.3</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
-<div class="table-wrap narrow"><table class="num">
-<thead><tr><th data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr></thead>
+<div class="table-wrap"><table class="num">
+<thead>
+<tr><th rowspan="2" data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th colspan="2" data-i18n="bpm_th_v1">${t('bpm_th_v1')}</th><th colspan="2" data-i18n="bpm_th_v2">${t('bpm_th_v2')}</th></tr>
+<tr><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr>
+</thead>
 <tbody>
-<tr><td data-i18n="bpm_night">${t('bpm_night')}</td><td>−6.5</td><td>−6.7</td></tr>
-<tr><td><code>up_slope</code></td><td>−0.9</td><td>−3.2</td></tr>
-<tr><td><code>p1_t</code></td><td>+4.0</td><td>—</td></tr>
-<tr><td><code>w50_s</code></td><td>−4.5</td><td>—</td></tr>
-<tr><td><code>w75_s</code></td><td>—</td><td>−2.2</td></tr>
-<tr><td><code>hr</code></td><td>+0.2</td><td>+2.5</td></tr>
+<tr><td data-i18n="bpm_night">${t('bpm_night')}</td><td>−10.7</td><td>−10.6</td><td>−8.5</td><td>−7.6</td></tr>
+<tr><td><code>day_sin</code></td><td>—</td><td>—</td><td>−1.1</td><td>−1.8</td></tr>
+<tr><td><code>day_cos</code></td><td>—</td><td>—</td><td>−3.5</td><td>−3.6</td></tr>
+<tr><td><code>up_slope</code></td><td>−1.0</td><td>−2.6</td><td>−0.6</td><td>−1.7</td></tr>
+<tr><td><code>p1_t</code></td><td>+2.9</td><td>—</td><td>+2.1</td><td>—</td></tr>
+<tr><td><code>w50_s</code></td><td>−3.4</td><td>—</td><td>−3.0</td><td>—</td></tr>
+<tr><td><code>w75_s</code></td><td>—</td><td>−2.3</td><td>—</td><td>−1.8</td></tr>
+<tr><td><code>hr</code></td><td>−1.1</td><td>+0.3</td><td>−0.5</td><td>+0.8</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t3">${t('bpm_t3')}</p>
 ${p('bpm_e3')}
