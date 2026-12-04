@@ -78,6 +78,8 @@ import 'package:fjelia/screens/settings/hr_zones_tab.dart';
 import 'package:fjelia/screens/settings/display_tab.dart';
 import 'package:fjelia/screens/settings/training_tab.dart';
 import 'package:fjelia/screens/settings/race_goal_editor.dart';
+import 'package:fjelia/providers/race_library_provider.dart';
+import 'package:fjelia/services/race_library.dart';
 import 'package:fjelia/screens/settings/connections_tab.dart';
 import 'package:fjelia/screens/settings/ai_settings_tab.dart';
 import 'package:fjelia/screens/settings/credits_page.dart';
@@ -2800,6 +2802,42 @@ void main() {
     expect(goal.priority, 'b');
     expect(goal.distanceM, 80500);
     expect(goal.elevationM, 2400);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.binding.setSurfaceSize(null);
+  });
+  testWidgets('a race from Fjelia Races fills a new goal', (tester) async {
+    final library = RaceLibrary((url) async {
+      expect(url.path, '/v1/editions/ed-zut');
+      return (
+        status: 200,
+        body: utf8.encode(
+          jsonEncode({
+            'date_start': '2027-06-12',
+            'event': {'title': 'Zugspitz Ultratrail', 'sport': 'trail'},
+            'source': {'name': 'zut.de'},
+            'races': [
+              {'distance_km': 42.5, 'elevation_gain_m': 2300},
+            ],
+          }),
+        ),
+      );
+    });
+    await render(
+      tester,
+      const RaceGoalEditor(editionId: 'ed-zut'),
+      'race-goal-from-link',
+      extra: [raceLibraryProvider.overrideWithValue(library)],
+    );
+    await tester.pumpAndSettle();
+    final fields = tester.widgetList<TextFormField>(find.byType(TextFormField));
+    expect([for (final f in fields.take(3)) f.controller?.text], [
+      'Zugspitz Ultratrail',
+      '42.5',
+      '2300',
+    ]);
+    expect(find.textContaining('zut.de'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(Duration.zero);

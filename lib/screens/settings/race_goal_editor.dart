@@ -21,27 +21,35 @@ import '../../providers/race_library_provider.dart';
 import '../../services/race_library.dart';
 import '../../widgets/media_gallery.dart';
 
-/// Opens the race goal sheet: a new goal, or [goal] to change.
-Future<void> showRaceGoalEditor(BuildContext context, {RaceGoal? goal}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: panel,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (_) => FractionallySizedBox(
-        heightFactor: .8,
-        child: RaceGoalEditor(goal: goal),
-      ),
-    );
+/// Opens the race goal sheet: a new goal, or [goal] to change. [editionId]
+/// fills a new goal from that race library edition (a link from Fjelia
+/// Races).
+Future<void> showRaceGoalEditor(
+  BuildContext context, {
+  RaceGoal? goal,
+  String? editionId,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: panel,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+  ),
+  builder: (_) => FractionallySizedBox(
+    heightFactor: .8,
+    child: RaceGoalEditor(goal: goal, editionId: editionId),
+  ),
+);
 
 class RaceGoalEditor extends ConsumerStatefulWidget {
-  const RaceGoalEditor({super.key, this.goal});
+  const RaceGoalEditor({super.key, this.goal, this.editionId});
 
   /// The goal to change; null adds a new one.
   final RaceGoal? goal;
+
+  /// A race library edition to fill a new goal from.
+  final String? editionId;
   @override
   ConsumerState<RaceGoalEditor> createState() => _RaceEditorState();
 }
@@ -65,6 +73,9 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
   void initState() {
     super.initState();
     final g = widget.goal;
+    if (widget.editionId case final id? when g == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _fillFromEdition(id));
+    }
     if (g == null) return;
     name.text = g.name;
     sport = g.primarySport;
@@ -89,9 +100,27 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
     super.dispose();
   }
 
+  /// Fills the form from the library edition [id]; nothing when it cannot be
+  /// fetched.
+  Future<void> _fillFromEdition(String id) async {
+    final edition = await ref.read(raceLibraryProvider).edition(id);
+    if (edition == null || !mounted) return;
+    await _fillFromLibrary(
+      RaceHit(
+        eventId: '',
+        title: edition.title,
+        sport: edition.sport,
+        editionId: id,
+        date: edition.date,
+        upcoming: !edition.date.isBefore(DateUtils.dateOnly(DateTime.now())),
+      ),
+      edition: edition,
+    );
+  }
+
   /// Fills the form from a race library hit; several distances ask which.
-  Future<void> _fillFromLibrary(RaceHit hit) async {
-    final edition = hit.editionId == null
+  Future<void> _fillFromLibrary(RaceHit hit, {RaceEdition? edition}) async {
+    edition ??= hit.editionId == null
         ? null
         : await ref.read(raceLibraryProvider).edition(hit.editionId!);
     if (!mounted) return;

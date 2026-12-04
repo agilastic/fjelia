@@ -49,6 +49,7 @@ import 'services/short_session_reminder.dart' show ShortSessionPayload;
 import 'services/weekly_review_scheduler.dart' show WeeklyReviewPayload;
 import 'services/hr_zone_change_notice.dart' show HrZonesPayload;
 import 'screens/settings/hr_zones_tab.dart' show HrZonesTab;
+import 'screens/settings/race_goal_editor.dart' show showRaceGoalEditor;
 import 'providers/week_start_provider.dart';
 import 'services/pro_analysis.dart' show ProAnalysisRef;
 import 'providers/pro_analysis_provider.dart'
@@ -537,11 +538,18 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
     });
   }
 
-  /// A coaching invitation opened in Fjelia: Coaching, answering it.
+  /// A coaching invitation opened in Fjelia: Coaching, answering it. A race
+  /// from Fjelia Races (`fjelia://link?race=<edition id>`): a new race goal
+  /// filled from it.
   void _listenForCoachLinks() {
     CoachLinkInbox().listen((links) async {
       final context = await _homeContext();
       if (context == null || !context.mounted) return;
+      final race = Uri.tryParse(links.last)?.queryParameters['race'];
+      if (race != null && race.isNotEmpty) {
+        await showRaceGoalEditor(context, editionId: race);
+        return;
+      }
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => CoachingScreen(invite: links.last),
