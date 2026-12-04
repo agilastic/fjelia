@@ -37,7 +37,7 @@
 .paper .eq math { font-size: 1.12em }
 .plot { margin: 30px 0; display: grid; gap: 10px }
 .plot svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px }
-.plot figcaption, .table-cap { font-size: 14px !important; color: var(--muted) !important; margin: 0 }
+.plot figcaption, .table-cap { font-size: 13px !important; font-style: italic; line-height: 1.55 !important; color: var(--muted) !important; margin: 0 }
 .plot figcaption b, .table-cap b { color: var(--text) }
 .table-wrap { overflow-x: auto }
 .table-wrap.narrow table { max-width: 420px }
@@ -62,10 +62,13 @@
 .plot rect.k-signal { stroke: var(--accent) }
 .plot rect.k-ref { stroke: #8a97a8 }
 .plot rect.k-cuff { stroke: var(--peach) }
-.plot rect.k-est { fill: #b597f526 }
+.plot rect.k-est { fill: #b597f526; stroke: #b597f5; stroke-width: 1.5 }
 .plot text.est { fill: #b597f5 }
 .plot .arrow { stroke: var(--muted); stroke-width: 1.4 }
 .plot .head { fill: var(--muted) }
+.plot .tip { fill: #b597f5 }
+.plot rect.k-input { stroke-dasharray: 5 4 }
+.plot .leader { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3 }
 .plot .axis { stroke: #ffffff2e }
 .plot .grid { stroke: #ffffff1a; stroke-dasharray: 2 5 }
 .plot polyline { fill: none }

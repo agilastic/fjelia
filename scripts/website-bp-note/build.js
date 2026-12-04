@@ -58,20 +58,26 @@ function pipeline() {
   const box = (x, y, w, key, sub, cls) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="56" rx="10"/>`
     + label(key, x + w / 2, y + 24, 'class="b" text-anchor="middle"')
     + (sub.startsWith('bpm_') ? label(sub, x + w / 2, y + 42, 'class="s" text-anchor="middle"') : txt(x + w / 2, y + 42, sub, 'class="s" text-anchor="middle"'));
-  const arrow = (x1, y1, x2, y2) => `<line class="arrow" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#arr)"/>`;
-  return `<svg viewBox="0 0 760 260" role="img" aria-labelledby="f1">
+  const arrow = (pts) => `<polyline class="arrow" points="${pts.map((q) => q.join(',')).join(' ')}" marker-end="url(#arr)"/>`;
+  const line = (pts) => `<polyline class="arrow" points="${pts.map((q) => q.join(',')).join(' ')}"/>`;
+  // Row 1: every recording. Row 2: the two inputs (dashed) and the fit.
+  return `<svg viewBox="0 0 760 330" role="img" aria-labelledby="f1">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
 ${box(10, 20, 160, 'bpm_g_rec', '30 s · 100 Hz', 'k-signal')}
 ${box(200, 20, 160, 'bpm_g_on', 'bpm_g_on2', 'k-signal')}
 ${box(390, 20, 160, 'bpm_g_tpl', 'bpm_g_tpl2', 'k-signal')}
 ${box(580, 20, 170, 'bpm_g_ft', 'bpm_g_ft2', 'k-signal')}
-${arrow(170, 48, 198, 48)}${arrow(360, 48, 388, 48)}${arrow(550, 48, 578, 48)}
-${box(100, 160, 200, 'bpm_g_ref', 'bpm_g_ref2', 'k-ref')}
-${box(330, 160, 190, 'bpm_g_w', 'bpm_g_w2', 'k-ref')}
-${box(560, 160, 190, 'bpm_g_a', 'bpm_g_a2', 'k-cuff')}
-${arrow(300, 188, 328, 188)}${arrow(520, 188, 558, 188)}${arrow(665, 76, 655, 158)}
-<rect class="k-est" x="560" y="228" width="190" height="22" rx="6"/>
-${txt(655, 243, 'BP = a + g(x)', 'class="b est" text-anchor="middle"')}
+${arrow([[170, 48], [198, 48]])}${arrow([[360, 48], [388, 48]])}${arrow([[550, 48], [578, 48]])}
+${line([[665, 76], [665, 112], [280, 112]])}${arrow([[280, 112], [280, 148]])}${arrow([[470, 112], [470, 148]])}
+${box(10, 150, 160, 'bpm_g_ref', 'bpm_g_ref2', 'k-ref k-input')}
+${box(200, 150, 160, 'bpm_g_w', 'bpm_g_w2', 'k-ref')}
+${box(390, 150, 160, 'bpm_g_a', 'bpm_g_a2', 'k-cuff')}
+${box(580, 150, 170, 'bpm_g_cuff', 'bpm_g_cuff2', 'k-cuff k-input')}
+${arrow([[170, 178], [198, 178]])}${arrow([[360, 178], [388, 178]])}${arrow([[580, 178], [552, 178]])}
+${arrow([[470, 206], [470, 248]])}
+<rect class="k-est" x="390" y="250" width="160" height="56" rx="10"/>
+${label('bpm_g_est', 470, 274, 'class="b est" text-anchor="middle"')}
+${txt(470, 292, 'BP = a + g(x)', 'class="s est" text-anchor="middle"')}
 </svg>`;
 }
 
@@ -101,13 +107,17 @@ function rawSignal() {
     feet.push(argmin(a, b));
   }
   const lo = Math.min(...y), hi = Math.max(...y);
-  const X = (i) => 50 + i * (700 / N), Y = (v) => 190 - (v - lo) / (hi - lo) * 160;
+  const X = (i) => 50 + i * (700 / N), Y = (v) => 190 - (v - lo) / (hi - lo) * 150;
   let out = `<svg viewBox="0 0 760 230" role="img" aria-labelledby="f2"><line class="axis" x1="50" y1="195" x2="750" y2="195"/>`;
   for (let s = 0; s <= 10; s += 2) out += txt(X(s * fs_), 214, `${s} s`, 'class="s" text-anchor="middle"');
   out += poly(y.map((v, i) => [X(i), Y(v)]), 'l-signal');
   out += poly(slow.map((v, i) => [X(i), Y(v)]), 'l-dash');
   for (const f of feet) out += `<circle class="d-offline" cx="${X(f).toFixed(1)}" cy="${Y(y[f]).toFixed(1)}" r="3.6"/>`;
-  out += txt(50, 18, `y = −x   ·   L = ${L}   ·   - - - M₁₅₀(y)`, 'class="s"');
+  // Legend: the signal, its moving average, the onsets, and the period found.
+  out += `<line class="l-signal" x1="50" y1="14" x2="72" y2="14"/>` + txt(78, 18, 'y = −x', 'class="s"');
+  out += `<line class="l-dash" x1="150" y1="14" x2="172" y2="14"/>` + txt(178, 18, 'M₁₅₀(y)', 'class="s"');
+  out += `<circle class="d-offline" cx="262" cy="14" r="3.6"/>` + txt(272, 18, 'f₀, f₁, …', 'class="s"');
+  out += txt(750, 18, `L = ${L} (${Math.round(6000 / L)} min⁻¹)`, 'class="s" text-anchor="end"');
   return out + '</svg>';
 }
 
@@ -122,54 +132,71 @@ function template() {
   if (p1 < 0) p1 = tau.indexOf(Math.max(...tau));
   const span = (lvl) => { const idx = tau.map((v, p) => v >= lvl ? p : -1).filter((p) => p >= 0); return [idx[0], idx[idx.length - 1]]; };
   const ps = d.indexOf(Math.max(...d));
-  const X = (p) => 70 + p * (640 / (P - 1)), Y = (v) => 280 - v * 230;
-  let out = `<svg viewBox="0 0 760 330" role="img" aria-labelledby="f3"><line class="axis" x1="70" y1="280" x2="710" y2="280"/><line class="axis" x1="70" y1="280" x2="70" y2="40"/>`;
+  const X = (p) => 70 + p * (640 / (P - 1)), Y = (v) => 290 - v * 220;
+  let out = `<svg viewBox="0 0 760 350" role="img" aria-labelledby="f3"><line class="axis" x1="70" y1="290" x2="710" y2="290"/><line class="axis" x1="70" y1="290" x2="70" y2="62"/>`;
   for (const v of [0, .5, .75, 1]) {
     out += txt(62, Y(v) + 4, String(v), 'class="s" text-anchor="end"');
     if (v > 0) out += `<line class="grid" x1="70" y1="${Y(v)}" x2="710" y2="${Y(v)}"/>`;
   }
-  for (const s of [0, .2, .4, .6, .8]) out += txt(X(s / T * P), 300, `${s.toFixed(1)} s`, 'class="s" text-anchor="middle"');
+  for (const s of [0, .2, .4, .6, .8]) out += txt(X(s / T * P), 308, `${s.toFixed(1)} s`, 'class="s" text-anchor="middle"');
+  out += label('bpm_g_onset', X(0), 328, 'class="s" text-anchor="start"');
+  out += label('bpm_g_next', X(P - 1), 328, 'class="s" text-anchor="end"');
+  // Tangent of the steepest rise, kept between 0 and 1.
+  const slope = d[ps];
+  const at = (v) => ps + (v - tau[ps]) / slope;
+  out += poly([[X(at(0)), Y(0)], [X(at(1)), Y(1)]], 'l-ink');
+  out += `<line class="leader" x1="${X(at(.22)).toFixed(1)}" y1="${Y(.22)}" x2="${X(22).toFixed(1)}" y2="${Y(.22)}"/>`;
+  out += txt(X(22) + 6, Y(.22) + 4, `up_slope = ${(slope * P / T).toFixed(1)} s⁻¹`, 'class="c-ink"');
+  // The beat itself, over the tangent.
   out += poly(tau.map((v, p) => [X(p), Y(v)]), 'l-signal thick');
-  out += `<line class="l-offline" x1="${X(0)}" y1="52" x2="${X(p1)}" y2="52"/><line class="l-offline dash" x1="${X(p1)}" y1="48" x2="${X(p1)}" y2="${Y(tau[p1]).toFixed(1)}"/>`;
-  out += txt(X(p1) + 8, 56, `p1_t = ${(p1 / P * T).toFixed(2)} s`, 'class="c-offline"');
-  for (const [lvl, name] of [[.5, 'w50_s'], [.75, 'w75_s']]) {
+  // Time to first peak: a dimension line above the plot.
+  const dy = Y(1) - 22;
+  out += `<line class="l-offline" x1="${X(0)}" y1="${dy}" x2="${X(p1).toFixed(1)}" y2="${dy}"/>`;
+  out += `<line class="l-offline" x1="${X(0)}" y1="${dy - 5}" x2="${X(0)}" y2="${dy + 5}"/><line class="l-offline" x1="${X(p1).toFixed(1)}" y1="${dy - 5}" x2="${X(p1).toFixed(1)}" y2="${dy + 5}"/>`;
+  out += `<line class="l-offline dash" x1="${X(p1).toFixed(1)}" y1="${dy + 5}" x2="${X(p1).toFixed(1)}" y2="${Y(tau[p1]).toFixed(1)}"/>`;
+  out += txt(X(p1) + 10, dy + 4, `p1_t = ${(p1 / P * T).toFixed(2)} s`, 'class="c-offline"');
+  // Widths: the span at each level, its value at the right, away from the curve.
+  for (const [lvl, name] of [[.75, 'w75_s'], [.5, 'w50_s']]) {
     const [a, z] = span(lvl);
     out += `<line class="l-cuff" x1="${X(a).toFixed(1)}" y1="${Y(lvl)}" x2="${X(z).toFixed(1)}" y2="${Y(lvl)}"/>`;
-    out += txt(X(z) + 8, Y(lvl) + 4, `${name} = ${((z - a) / P * T).toFixed(2)} s`, 'class="c-cuff"');
+    out += `<line class="l-cuff" x1="${X(a).toFixed(1)}" y1="${Y(lvl) - 5}" x2="${X(a).toFixed(1)}" y2="${Y(lvl) + 5}"/><line class="l-cuff" x1="${X(z).toFixed(1)}" y1="${Y(lvl) - 5}" x2="${X(z).toFixed(1)}" y2="${Y(lvl) + 5}"/>`;
+    out += txt(708, Y(lvl) - 6, `${name} = ${((z - a) / P * T).toFixed(2)} s`, 'class="c-cuff" text-anchor="end"');
   }
-  const slope = d[ps];
-  const tx = (k) => [X(ps + k), Y(tau[ps] + slope * k)];
-  out += poly([tx(-4), tx(5)], 'l-ink');
-  out += txt(X(ps + 6), Y(tau[ps]) + 4, `up_slope = ${(slope * P / T).toFixed(1)} s⁻¹`, 'class="c-ink"');
-  out += label('bpm_g_onset', X(0), 320, 'class="s" text-anchor="middle"');
-  out += label('bpm_g_next', X(P - 1), 320, 'class="s" text-anchor="end"');
   return out + '</svg>';
 }
 
 function calibration() {
   let seed = 11;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - .5; };
-  const ref = Array.from({ length: 26 }, () => { const g = rnd() * 22; return [g, 128 + g + rnd() * 6]; });
+  // Synthetic reference pairs, kept off the ends where the labels are.
+  const ref = Array.from({ length: 26 }, () => { const g = rnd() * 18; return [g, 128 + g + rnd() * 6]; });
   const cuff = [[-3, 131], [1, 136], [4, 139], [-1, 134]];
   const n = ref.length, mx = ref.reduce((s, q) => s + q[0], 0) / n, my = ref.reduce((s, q) => s + q[1], 0) / n;
   const beta = ref.reduce((s, q) => s + (q[0] - mx) * (q[1] - my), 0) / ref.reduce((s, q) => s + (q[0] - mx) ** 2, 0);
   const b0 = my - beta * mx;
   const a = cuff.reduce((s, q) => s + q[1] - beta * q[0], 0) / cuff.length;
-  const X = (g) => 90 + (g + 13) * (620 / 26), Y = (v) => 320 - (v - 110) * (280 / 40);
-  let out = `<svg viewBox="0 0 760 370" role="img" aria-labelledby="f4"><line class="axis" x1="90" y1="320" x2="730" y2="320"/><line class="axis" x1="90" y1="320" x2="90" y2="30"/>`;
-  for (let v = 110; v <= 150; v += 10) out += txt(82, Y(v) + 4, String(v), 'class="s" text-anchor="end"');
+  const X = (g) => 90 + (g + 13) * (560 / 26), Y = (v) => 320 - (v - 110) * (280 / 40);
+  let out = `<svg viewBox="0 0 760 370" role="img" aria-labelledby="f4"><line class="axis" x1="90" y1="320" x2="650" y2="320"/><line class="axis" x1="90" y1="320" x2="90" y2="30"/>`;
+  for (let v = 110; v <= 150; v += 10) {
+    out += txt(82, Y(v) + 4, String(v), 'class="s" text-anchor="end"');
+    if (v > 110) out += `<line class="grid" x1="90" y1="${Y(v)}" x2="650" y2="${Y(v)}"/>`;
+  }
   for (let g = -10; g <= 10; g += 5) out += txt(X(g), 340, (g > 0 ? '+' : '') + g, 'class="s" text-anchor="middle"');
-  out += label('bpm_g_shape', 410, 362, 'class="s" text-anchor="middle"');
+  out += label('bpm_g_shape', 370, 362, 'class="s" text-anchor="middle"');
   out += label('bpm_g_sbp', 90, 20, 'class="s" text-anchor="middle"');
-  for (const [g, v] of ref) out += `<circle class="d-ref" cx="${X(g).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4"/>`;
   out += poly([[X(-13), Y(b0 - 13 * beta)], [X(13), Y(b0 + 13 * beta)]], 'l-ref');
   out += poly([[X(-13), Y(a - 13 * beta)], [X(13), Y(a + 13 * beta)]], 'l-offline thick');
+  for (const [g, v] of ref) out += `<circle class="d-ref" cx="${X(g).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4"/>`;
   for (const [g, v] of cuff) out += `<rect class="d-cuff" x="${(X(g) - 5).toFixed(1)}" y="${(Y(v) - 5).toFixed(1)}" width="10" height="10"/>`;
-  const gx = 9.5;
-  out += `<line class="l-offline dash" x1="${X(gx).toFixed(1)}" y1="${Y(b0 + beta * gx).toFixed(1)}" x2="${X(gx).toFixed(1)}" y2="${Y(a + beta * gx).toFixed(1)}"/>`;
-  out += txt(X(gx) + 8, Y((b0 + a) / 2 + beta * gx) + 4, `a − β₀ = ${(a - b0).toFixed(1)}`, 'class="c-offline"');
-  out += txt(X(-12.5), Y(a - 12.5 * beta) - 10, 'a + g(x)', 'class="c-offline b"');
-  out += txt(X(-12.5), Y(b0 - 12.5 * beta) + 20, 'β₀ + g(x)', 'class="c-ref"');
+  // Line names at the left ends, the shift between them as a dimension at the right.
+  // (the lines rise across a label: above the violet one at its right end,
+  // below the grey one at its left end)
+  out += txt(X(-12.5), Y(a + beta * -9) - 10, 'a + g(x)', 'class="c-offline b"');
+  out += txt(X(-12.5), Y(b0 + beta * -12.5) + 22, 'β₀ + g(x)', 'class="c-ref"');
+  const gx = 11.5, lo = Y(b0 + beta * gx), hi = Y(a + beta * gx);
+  out += `<line class="l-offline" x1="${X(gx).toFixed(1)}" y1="${(lo - 3).toFixed(1)}" x2="${X(gx).toFixed(1)}" y2="${(hi + 3).toFixed(1)}" marker-start="url(#tip)" marker-end="url(#tip)"/>`;
+  out += txt(X(gx) + 10, (lo + hi) / 2 + 4, `a − β₀ = ${(a - b0).toFixed(1)}`, 'class="c-offline"');
+  out = out.replace('<line class="axis"', '<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="tip"/></marker></defs><line class="axis"');
   return out + '</svg>';
 }
 
