@@ -90,6 +90,32 @@ List<BpVariationBucket> bpVariationBuckets(
   return buckets;
 }
 
+/// An offline estimate of blood pressure, for the chart.
+typedef BpOfflinePoint = ({DateTime at, double systolic, double diastolic});
+
+/// The offline estimates in each of [buckets] (hours of a day, or days),
+/// by local time.
+List<List<BpOfflinePoint>> bpOfflineBuckets(
+  List<BpVariationBucket> buckets,
+  BpPeriod period,
+  List<BpOfflinePoint> points,
+) {
+  final out = [for (final _ in buckets) <BpOfflinePoint>[]];
+  if (buckets.isEmpty) return out;
+  final first = buckets.first.date;
+  for (final p in points) {
+    final local = p.at.toLocal();
+    final days = DateTime.utc(
+      local.year,
+      local.month,
+      local.day,
+    ).difference(DateTime.utc(first.year, first.month, first.day)).inDays;
+    final index = period == BpPeriod.day ? (days == 0 ? local.hour : -1) : days;
+    if (index >= 0 && index < buckets.length) out[index].add(p);
+  }
+  return out;
+}
+
 /// Marks the hours of a day chart: workouts as training, and hours that have
 /// passed without any reading as not worn. A day without any reading is left
 /// unmarked, because then nothing can be said about the pod.

@@ -11328,4 +11328,20 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bluetoothDevicesTitle => 'Zariadenia Bluetooth';
+
+  @override
+  String get bpOfflineLegend => 'Offline odhad z pulzovej vlny (výskum)';
+
+  @override
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamov',
+      many: '$count záznamu',
+      few: '$count záznamy',
+      one: '$count záznam',
+    );
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+  }
 }

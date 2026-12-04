@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "La misurazione inizia tra {seconds} s. Stai seduto fermo, braccio rilassato.",
   "hiloStepMeasuring": "Il bracciale si gonfia mentre il pod misura: mancano circa {seconds} s. Non muoverti e non parlare.",
   "hiloStepFinishing": "Quasi fatto: il bracciale si sgonfia…",
-  "bluetoothDevicesTitle": "Dispositivi Bluetooth"
+  "bluetoothDevicesTitle": "Dispositivi Bluetooth",
+  "bpOfflineLegend": "Stima offline dall'onda del polso (ricerca)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}"
 }

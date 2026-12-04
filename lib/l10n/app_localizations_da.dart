@@ -11276,4 +11276,18 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get bluetoothDevicesTitle => 'Bluetooth-enheder';
+
+  @override
+  String get bpOfflineLegend => 'Offline-estimat fra pulsbølgen (forskning)';
+
+  @override
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count optagelser',
+      one: '$count optagelse',
+    );
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+  }
 }

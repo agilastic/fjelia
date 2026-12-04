@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "La mesura comença d’aquí a {seconds} s. Seu quiet, braç relaxat.",
   "hiloStepMeasuring": "El maniguet s’infla mentre el pod mesura: queden uns {seconds} s. No et moguis ni parlis.",
   "hiloStepFinishing": "Gairebé fet: el maniguet es desinfla…",
-  "bluetoothDevicesTitle": "Dispositius Bluetooth"
+  "bluetoothDevicesTitle": "Dispositius Bluetooth",
+  "bpOfflineLegend": "Estimació fora de línia a partir de l'ona de pols (recerca)",
+  "bpOfflineAverage": "Fora de línia {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}"
 }

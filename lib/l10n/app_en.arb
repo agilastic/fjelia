@@ -6256,5 +6256,20 @@
     }
   },
   "hiloStepFinishing": "Almost done: the cuff is releasing…",
-  "bluetoothDevicesTitle": "Bluetooth devices"
+  "bluetoothDevicesTitle": "Bluetooth devices",
+  "bpOfflineLegend": "Offline estimate from the pulse wave (research)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
+  "@bpOfflineAverage": {
+    "placeholders": {
+      "systolic": {
+        "type": "int"
+      },
+      "diastolic": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -4779,5 +4779,7 @@
   "hiloStepCountdownSingle": "Die Messung beginnt in {seconds} s. Sitz ruhig, Arm locker.",
   "hiloStepMeasuring": "Die Manschette pumpt auf, der Pod misst: noch etwa {seconds} s. Nicht bewegen, nicht sprechen.",
   "hiloStepFinishing": "Gleich fertig: Die Manschette lässt Luft ab…",
-  "bluetoothDevicesTitle": "Bluetooth-Geräte"
+  "bluetoothDevicesTitle": "Bluetooth-Geräte",
+  "bpOfflineLegend": "Offline-Schätzung aus der Pulswelle (Forschung)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}"
 }

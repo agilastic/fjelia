@@ -2,7 +2,12 @@ import '../../theme/fjelia_style.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../services/blood_pressure_chart_data.dart';
 export '../../services/blood_pressure_chart_data.dart'
-    show BpBucketMark, BpPeriod, BpVariationBucket, bpVariationBuckets;
+    show
+        BpBucketMark,
+        BpOfflinePoint,
+        BpPeriod,
+        BpVariationBucket,
+        bpVariationBuckets;
 
 import 'dart:math' as math;
 
@@ -11,15 +16,22 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../widgets/app_widgets.dart';
 
+/// Offline estimates from the pulse wave: violet, apart from the readings.
+const bpOfflineColor = Color(0xFFA77BF3);
+
 class BpVariationChart extends StatefulWidget {
   const BpVariationChart({
     super.key,
     required this.buckets,
     required this.period,
+    this.offline = const [],
     this.fullscreen = false,
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
+
+  /// Offline estimates, drawn as their own series.
+  final List<BpOfflinePoint> offline;
   final bool fullscreen;
   @override
   State<BpVariationChart> createState() => _BpVariationChartState();
@@ -27,10 +39,24 @@ class BpVariationChart extends StatefulWidget {
 
 class _BpVariationChartState extends State<BpVariationChart> {
   int? selected;
+  late var _offline = bpOfflineBuckets(
+    widget.buckets,
+    widget.period,
+    widget.offline,
+  );
+
   @override
   void didUpdateWidget(covariant BpVariationChart oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.buckets != widget.buckets) selected = null;
+    if (oldWidget.buckets != widget.buckets ||
+        oldWidget.offline != widget.offline) {
+      _offline = bpOfflineBuckets(
+        widget.buckets,
+        widget.period,
+        widget.offline,
+      );
+    }
   }
 
   void inspect(Offset position, Size size) {
@@ -40,21 +66,25 @@ class _BpVariationChartState extends State<BpVariationChart> {
       widget.buckets.length - 1,
     );
     final bucket = widget.buckets[i];
-    final values = [
-      for (final b in widget.buckets)
-        for (final r in b.readings) ...[r.systolic, r.diastolic],
-    ];
-    final range = BpAxisRange.fromValues(values);
+    final range = BpAxisRange.fromValues(
+      _chartValues(widget.buckets, _offline),
+    );
     final lo = range.minimum;
     final hi = range.maximum;
     double y(double v) =>
         size.height - 28 - (v - lo) / (hi - lo) * (size.height - 36);
     final hit =
-        bucket.readings.isNotEmpty &&
-        [true, false].any(
-          (sys) =>
-              position.dy >= y(bucket.maximum(sys).toDouble()) - 12 &&
-              position.dy <= y(bucket.minimum(sys).toDouble()) + 12,
+        (bucket.readings.isNotEmpty &&
+            [true, false].any(
+              (sys) =>
+                  position.dy >= y(bucket.maximum(sys).toDouble()) - 12 &&
+                  position.dy <= y(bucket.minimum(sys).toDouble()) + 12,
+            )) ||
+        _offline[i].any(
+          (p) => [
+            p.systolic,
+            p.diastolic,
+          ].any((v) => (position.dy - y(v)).abs() <= 12),
         );
     final next = x >= 34 && x <= width - 8 && hit ? i : null;
     if (selected != next) setState(() => selected = next);
@@ -89,6 +119,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       widget.buckets,
                       widget.period,
                       selected,
+                      _offline,
                     ),
                   ),
                 ),
@@ -102,7 +133,11 @@ class _BpVariationChartState extends State<BpVariationChart> {
                   ),
                   width: tooltipWidth,
                   child: IgnorePointer(
-                    child: _BpInfoBox(bucket: bucket, period: widget.period),
+                    child: _BpInfoBox(
+                      bucket: bucket,
+                      period: widget.period,
+                      offline: _offline[selected!],
+                    ),
                   ),
                 ),
             ],
@@ -114,7 +149,9 @@ class _BpVariationChartState extends State<BpVariationChart> {
 
   @override
   Widget build(BuildContext context) {
-    final empty = widget.buckets.every((b) => b.readings.isEmpty);
+    final empty =
+        widget.buckets.every((b) => b.readings.isEmpty) &&
+        _offline.every((o) => o.isEmpty);
     final graph = empty
         ? Center(
             child: Text(
@@ -155,6 +192,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                           builder: (_) => BpChartFullscreen(
                             buckets: widget.buckets,
                             period: widget.period,
+                            offline: widget.offline,
                           ),
                         ),
                       ),
@@ -171,6 +209,15 @@ class _BpVariationChartState extends State<BpVariationChart> {
             context.l10n.barsMinMaxLineDots,
             style: TextStyle(fontSize: 10, color: muted),
           ),
+          if (_offline.any((o) => o.isNotEmpty))
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: _MarkLegend(
+                Icons.circle_outlined,
+                bpOfflineColor,
+                context.l10n.bpOfflineLegend,
+              ),
+            ),
           if (widget.buckets.any((b) => b.mark != BpBucketMark.none))
             Padding(
               padding: EdgeInsets.only(top: 4),
@@ -195,9 +242,14 @@ class _BpVariationChartState extends State<BpVariationChart> {
 }
 
 class _BpInfoBox extends StatelessWidget {
-  const _BpInfoBox({required this.bucket, required this.period});
+  const _BpInfoBox({
+    required this.bucket,
+    required this.period,
+    required this.offline,
+  });
   final BpVariationBucket bucket;
   final BpPeriod period;
+  final List<BpOfflinePoint> offline;
   @override
   Widget build(BuildContext context) => Container(
     key: const ValueKey('bp-chart-tooltip'),
@@ -273,6 +325,18 @@ class _BpInfoBox extends StatelessWidget {
             style: TextStyle(color: muted, fontSize: 9),
           ),
         ],
+        if (offline.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              context.l10n.bpOfflineAverage(
+                _mean(offline, true).round(),
+                _mean(offline, false).round(),
+                offline.length,
+              ),
+              style: const TextStyle(color: bpOfflineColor, fontSize: 11),
+            ),
+          ),
       ],
     ),
   );
@@ -284,9 +348,11 @@ class BpChartFullscreen extends StatelessWidget {
     super.key,
     required this.buckets,
     required this.period,
+    this.offline = const [],
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
+  final List<BpOfflinePoint> offline;
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
@@ -322,6 +388,7 @@ class BpChartFullscreen extends StatelessWidget {
                   child: BpVariationChart(
                     buckets: buckets,
                     period: period,
+                    offline: offline,
                     fullscreen: true,
                   ),
                 ),
@@ -337,18 +404,34 @@ class BpChartFullscreen extends StatelessWidget {
   );
 }
 
+/// The mean systolic or diastolic of [points].
+double _mean(List<BpOfflinePoint> points, bool systolic) =>
+    points.fold<double>(
+      0,
+      (sum, p) => sum + (systolic ? p.systolic : p.diastolic),
+    ) /
+    points.length;
+
+/// Every value the chart shows, for its axis.
+List<num> _chartValues(
+  List<BpVariationBucket> buckets,
+  List<List<BpOfflinePoint>> offline,
+) => [
+  for (final b in buckets)
+    for (final r in b.readings) ...[r.systolic, r.diastolic],
+  for (final o in offline)
+    for (final p in o) ...[p.systolic, p.diastolic],
+];
+
 class _VariationPainter extends CustomPainter {
-  _VariationPainter(this.buckets, this.period, this.selected);
+  _VariationPainter(this.buckets, this.period, this.selected, this.offline);
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
   final int? selected;
+  final List<List<BpOfflinePoint>> offline;
   @override
   void paint(Canvas canvas, Size size) {
-    final values = [
-      for (final b in buckets)
-        for (final r in b.readings) ...[r.systolic, r.diastolic],
-    ];
-    final range = BpAxisRange.fromValues(values);
+    final range = BpAxisRange.fromValues(_chartValues(buckets, offline));
     final minY = range.minimum;
     final maxY = range.maximum;
     final plot = Rect.fromLTRB(34, 8, size.width - 8, size.height - 28);
@@ -507,13 +590,47 @@ class _VariationPainter extends CustomPainter {
         );
       }
     }
+    // Offline estimates: hollow violet dots beside the readings' columns,
+    // their averages joined by a thin line.
+    for (final systolic in [true, false]) {
+      final path = Path();
+      var begun = false;
+      for (var i = 0; i < buckets.length; i++) {
+        if (offline[i].isEmpty) continue;
+        final x =
+            plot.left + step * (i + .5) + (systolic ? -1 : 1) * step * .16;
+        final py = y(_mean(offline[i], systolic));
+        if (!begun) {
+          path.moveTo(x, py);
+          begun = true;
+        } else {
+          path.lineTo(x, py);
+        }
+        canvas.drawCircle(
+          Offset(x, py),
+          4.5,
+          Paint()
+            ..color = bpOfflineColor
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.8,
+        );
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = bpOfflineColor.withValues(alpha: .6)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+    }
   }
 
   @override
   bool shouldRepaint(covariant _VariationPainter old) =>
       old.buckets != buckets ||
       old.selected != selected ||
-      old.period != period;
+      old.period != period ||
+      old.offline != offline;
 }
 
 class _MarkLegend extends StatelessWidget {

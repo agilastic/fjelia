@@ -2,6 +2,10 @@ import '../../theme/fjelia_style.dart';
 import '../../l10n/formats.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/blood_pressure_insights_provider.dart';
+import '../../providers/offline_bp_provider.dart';
+
+import 'package:fjelia_core/services/hilo/offline_bp.dart'
+    show OfflineBpEstimate;
 
 import 'dart:math' as math;
 
@@ -14,7 +18,9 @@ import '../../widgets/app_widgets.dart';
 import 'package:intl/intl.dart';
 
 import 'bp_variation_chart.dart';
+
 import 'package:fjelia_core/utils/week.dart';
+
 import '../../providers/week_start_provider.dart';
 import '../../models/bp_category.dart';
 
@@ -53,6 +59,18 @@ class _BpState extends ConsumerState<BpScreen> {
     final state = ref.watch(
       bloodPressureInsightsProvider((start: start, end: end, period: period)),
     );
+    final offline = [
+      for (final e
+          in ref.watch(offlineBpProvider).valueOrNull?.estimates ??
+              const <OfflineBpEstimate>[])
+        if (!e.recording.start.toLocal().isBefore(start) &&
+            e.recording.start.toLocal().isBefore(end))
+          (
+            at: e.recording.start,
+            systolic: e.value.systolic,
+            diastolic: e.value.diastolic,
+          ),
+    ];
     final bp = state.valueOrNull?.summary;
     final buckets = state.valueOrNull?.buckets ?? <BpVariationBucket>[];
     final periodLabel = period == BpPeriod.month
@@ -217,7 +235,11 @@ class _BpState extends ConsumerState<BpScreen> {
                 else if (state.hasError)
                   DataError(state.error!)
                 else
-                  BpVariationChart(buckets: buckets, period: period),
+                  BpVariationChart(
+                    buckets: buckets,
+                    period: period,
+                    offline: offline,
+                  ),
               ],
             ),
           ),

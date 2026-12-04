@@ -11343,4 +11343,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bluetoothDevicesTitle => 'Dispositivi Bluetooth';
+
+  @override
+  String get bpOfflineLegend => 'Stima offline dall\'onda del polso (ricerca)';
+
+  @override
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registrazioni',
+      one: '$count registrazione',
+    );
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
+  }
 }

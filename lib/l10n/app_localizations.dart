@@ -19352,6 +19352,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bluetooth devices'**
   String get bluetoothDevicesTitle;
+
+  /// No description provided for @bpOfflineLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline estimate from the pulse wave (research)'**
+  String get bpOfflineLegend;
+
+  /// No description provided for @bpOfflineAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
+  String bpOfflineAverage(int systolic, int diastolic, int count);
 }
 
 class _AppLocalizationsDelegate

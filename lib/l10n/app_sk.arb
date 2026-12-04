@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "Meranie začne o {seconds} s. Seď pokojne, ruka uvoľnená.",
   "hiloStepMeasuring": "Manžeta sa nafukuje, kým pod meria: zostáva asi {seconds} s. Nehýb sa a nehovor.",
   "hiloStepFinishing": "Takmer hotovo: manžeta vypúšťa vzduch…",
-  "bluetoothDevicesTitle": "Zariadenia Bluetooth"
+  "bluetoothDevicesTitle": "Zariadenia Bluetooth",
+  "bpOfflineLegend": "Offline odhad z pulzovej vlny (výskum)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}"
 }

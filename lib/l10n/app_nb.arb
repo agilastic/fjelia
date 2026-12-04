@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "Målingen starter om {seconds} s. Sitt stille, armen avslappet.",
   "hiloStepMeasuring": "Mansjetten pumpes opp mens poden måler: omtrent {seconds} s igjen. Ikke beveg deg, ikke snakk.",
   "hiloStepFinishing": "Nesten ferdig: mansjetten tømmes…",
-  "bluetoothDevicesTitle": "Bluetooth-enheter"
+  "bluetoothDevicesTitle": "Bluetooth-enheter",
+  "bpOfflineLegend": "Offline-estimat fra pulsbølgen (forskning)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}"
 }

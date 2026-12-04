@@ -5909,5 +5909,7 @@
   "hiloStepCountdownSingle": "Pomiar zacznie się za {seconds} s. Siedź spokojnie, ramię rozluźnione.",
   "hiloStepMeasuring": "Mankiet się pompuje, a pod mierzy: zostało około {seconds} s. Nie ruszaj się i nie mów.",
   "hiloStepFinishing": "Prawie gotowe: mankiet wypuszcza powietrze…",
-  "bluetoothDevicesTitle": "Urządzenia Bluetooth"
+  "bluetoothDevicesTitle": "Urządzenia Bluetooth",
+  "bpOfflineLegend": "Szacunek offline z fali tętna (badania)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}"
 }

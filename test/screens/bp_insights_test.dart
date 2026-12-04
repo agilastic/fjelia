@@ -190,4 +190,86 @@ void main() {
     container.dispose();
     await db.close();
   });
+
+  test('offline estimates go to the hour or day they were measured in', () {
+    final day = DateTime(2026, 2, 10);
+    final hours = bpVariationBuckets(
+      const [],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    BpOfflinePoint at(DateTime t) => (at: t, systolic: 125, diastolic: 75);
+    final byHour = bpOfflineBuckets(hours, BpPeriod.day, [
+      at(DateTime(2026, 2, 10, 8, 30)),
+      at(DateTime(2026, 2, 10, 8, 50)),
+      at(DateTime(2026, 2, 11, 8, 30)),
+    ]);
+    expect(byHour[8], hasLength(2));
+    expect(byHour.expand((b) => b), hasLength(2), reason: 'next day left out');
+    final days = bpVariationBuckets(
+      const [],
+      day,
+      day.add(const Duration(days: 7)),
+      BpPeriod.week,
+    );
+    final byDay = bpOfflineBuckets(days, BpPeriod.week, [
+      at(DateTime(2026, 2, 12, 23)),
+    ]);
+    expect(byDay[2], hasLength(1));
+  });
+
+  testWidgets('offline estimates are their own violet series, with a legend '
+      'and a line in the tooltip', (tester) async {
+    final day = DateTime(2026, 2, 10);
+    final buckets = bpVariationBuckets(
+      [reading(DateTime(2026, 2, 10, 9, 10), 130, 80)],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    Widget chart(List<BpOfflinePoint> offline) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: BpVariationChart(
+          buckets: buckets,
+          period: BpPeriod.day,
+          offline: offline,
+        ),
+      ),
+    );
+    await tester.pumpWidget(chart(const []));
+    expect(
+      find.text('Offline estimate from the pulse wave (research)'),
+      findsNothing,
+    );
+    await tester.pumpWidget(
+      chart([
+        (at: DateTime(2026, 2, 10, 9, 5), systolic: 124, diastolic: 74),
+        (at: DateTime(2026, 2, 10, 9, 45), systolic: 128, diastolic: 78),
+      ]),
+    );
+    expect(
+      find.text('Offline estimate from the pulse wave (research)'),
+      findsOneWidget,
+    );
+    final rect = tester.getRect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter.runtimeType.toString() == '_VariationPainter',
+      ),
+    );
+    // The axis runs from 60 to 140; tap at 78 in the 9 o'clock hour.
+    await tester.tapAt(
+      Offset(
+        rect.left + 34 + (rect.width - 42) * 9.5 / 24,
+        rect.bottom - 28 - (78 - 60) / 80 * (rect.height - 36),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Offline 126/76 mmHg · 2 recordings'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

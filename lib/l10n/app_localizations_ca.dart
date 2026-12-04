@@ -11360,4 +11360,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get bluetoothDevicesTitle => 'Dispositius Bluetooth';
+
+  @override
+  String get bpOfflineLegend =>
+      'Estimació fora de línia a partir de l\'ona de pols (recerca)';
+
+  @override
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistraments',
+      one: '$count enregistrament',
+    );
+    return 'Fora de línia $systolic/$diastolic mmHg · $_temp0';
+  }
 }

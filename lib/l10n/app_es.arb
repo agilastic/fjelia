@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "La medición empieza en {seconds} s. Siéntate quieto, brazo relajado.",
   "hiloStepMeasuring": "El manguito se infla mientras el pod mide: quedan unos {seconds} s. No te muevas ni hables.",
   "hiloStepFinishing": "Casi listo: el manguito se desinfla…",
-  "bluetoothDevicesTitle": "Dispositivos Bluetooth"
+  "bluetoothDevicesTitle": "Dispositivos Bluetooth",
+  "bpOfflineLegend": "Estimación sin conexión a partir de la onda de pulso (investigación)",
+  "bpOfflineAverage": "Sin conexión {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}"
 }

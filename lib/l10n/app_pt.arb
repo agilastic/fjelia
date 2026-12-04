@@ -5909,5 +5909,7 @@
   "hiloStepCountdownSingle": "A medição começa dentro de {seconds} s. Fica sentado e quieto, braço relaxado.",
   "hiloStepMeasuring": "A braçadeira enche enquanto o pod mede: faltam cerca de {seconds} s. Não te mexas nem fales.",
   "hiloStepFinishing": "Quase pronto: a braçadeira está a esvaziar…",
-  "bluetoothDevicesTitle": "Dispositivos Bluetooth"
+  "bluetoothDevicesTitle": "Dispositivos Bluetooth",
+  "bpOfflineLegend": "Estimativa offline a partir da onda de pulso (investigação)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}"
 }

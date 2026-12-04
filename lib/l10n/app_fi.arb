@@ -4746,5 +4746,7 @@
   "hiloStepCountdownSingle": "Mittaus alkaa {seconds} s kuluttua. Istu hiljaa, käsi rentona.",
   "hiloStepMeasuring": "Mansetti täyttyy podin mitatessa: noin {seconds} s jäljellä. Älä liiku äläkä puhu.",
   "hiloStepFinishing": "Melkein valmis: mansetti tyhjenee…",
-  "bluetoothDevicesTitle": "Bluetooth-laitteet"
+  "bluetoothDevicesTitle": "Bluetooth-laitteet",
+  "bpOfflineLegend": "Offline-arvio pulssiaallosta (tutkimus)",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}"
 }
