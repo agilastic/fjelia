@@ -47,7 +47,11 @@
 .paper table.num td + td { font-variant-numeric: tabular-nums; white-space: nowrap }
 .notice { border: 1px solid #e5484d; border-radius: 8px; padding: 16px 20px; margin: 26px 0 }
 .notice p { margin: 0 }
-.refs li { font-size: 14px !important }
+.refs { list-style: none; padding-left: 0 }
+.refs li { font-size: 14px !important; padding-left: 2.2em; text-indent: -2.2em; scroll-margin-top: 90px }
+.refs li:target { color: var(--text) !important }
+.ref-n { display: inline-block; width: 2.2em; text-indent: 0; color: var(--muted) }
+.refs a { overflow-wrap: anywhere }
 .toc { border-top: 1px solid var(--border); padding: 4px 0 14px; margin-bottom: 8px }
 .toc h2 { margin-top: 18px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
 .toc ol { list-style: none; padding-left: 0; margin: 10px 0 0 }

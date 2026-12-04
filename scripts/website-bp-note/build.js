@@ -316,9 +316,9 @@ ${p('bpm_i1')}
 
 ${h2('bpm_refs')}
 <ol class="refs">
-<li>Elgendi M. On the analysis of fingertip photoplethysmogram signals. <i>Curr Cardiol Rev.</i> 2012;8(1):14–25.</li>
-<li>Mukkamala R, Hahn JO, Inan OT, et al. Toward ubiquitous blood pressure monitoring via pulse transit time: theory and practice. <i>IEEE Trans Biomed Eng.</i> 2015;62(8):1879–1901.</li>
-<li>Hoerl AE, Kennard RW. Ridge regression: biased estimation for nonorthogonal problems. <i>Technometrics.</i> 1970;12(1):55–67.</li>
+<li id="ref1"><span class="ref-n">[1]</span> Elgendi M. On the analysis of fingertip photoplethysmogram signals. <i>Curr Cardiol Rev.</i> 2012;8(1):14–25. <a href="https://doi.org/10.2174/157340312801215782">doi:10.2174/157340312801215782</a></li>
+<li id="ref2"><span class="ref-n">[2]</span> Mukkamala R, Hahn JO, Inan OT, Mestha LK, Kim CS, Töreyin H, Kyal S. Toward ubiquitous blood pressure monitoring via pulse transit time: theory and practice. <i>IEEE Trans Biomed Eng.</i> 2015;62(8):1879–1901. <a href="https://doi.org/10.1109/TBME.2015.2441951">doi:10.1109/TBME.2015.2441951</a></li>
+<li id="ref3"><span class="ref-n">[3]</span> Hoerl AE, Kennard RW. Ridge regression: biased estimation for nonorthogonal problems. <i>Technometrics.</i> 1970;12(1):55–67. <a href="https://doi.org/10.1080/00401706.1970.10488634">doi:10.1080/00401706.1970.10488634</a></li>
 </ol>
 <p class="back" data-i18n="bpm_back">${t('bpm_back')}</p>
 `;
