@@ -4752,5 +4752,6 @@
   "bpCuffLegend": "Manchetmåling",
   "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}",
   "briefingSourceOnDevice": "På enheden",
-  "briefingSourceRules": "Fjelias regler"
+  "briefingSourceRules": "Fjelias regler",
+  "sleepStagesNotMeasured": "Denne enhed registrerer, hvornår du sover, ikke dine søvnfaser."
 }

@@ -5915,5 +5915,6 @@
   "bpCuffLegend": "Pomiar mankietem",
   "bpCuffAverage": "Mankiet {systolic}/{diastolic} mmHg · {count, plural, one{{count} pomiar} few{{count} pomiary} many{{count} pomiarów} other{{count} pomiaru}}",
   "briefingSourceOnDevice": "Na urządzeniu",
-  "briefingSourceRules": "Reguły Fjelii"
+  "briefingSourceRules": "Reguły Fjelii",
+  "sleepStagesNotMeasured": "To urządzenie rejestruje, kiedy śpisz, a nie fazy snu."
 }

@@ -19388,6 +19388,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fjelia rules'**
   String get briefingSourceRules;
+
+  /// No description provided for @sleepStagesNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'This device records when you sleep, not your sleep stages.'**
+  String get sleepStagesNotMeasured;
 }
 
 class _AppLocalizationsDelegate

@@ -5915,5 +5915,6 @@
   "bpCuffLegend": "Manchetmeting",
   "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} meting} other{{count} metingen}}",
   "briefingSourceOnDevice": "Op het apparaat",
-  "briefingSourceRules": "Fjelia-regels"
+  "briefingSourceRules": "Fjelia-regels",
+  "sleepStagesNotMeasured": "Dit apparaat registreert wanneer je slaapt, niet je slaapfasen."
 }

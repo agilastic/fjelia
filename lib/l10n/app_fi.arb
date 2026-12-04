@@ -4752,5 +4752,6 @@
   "bpCuffLegend": "Mansettimittaus",
   "bpCuffAverage": "Mansetti {systolic}/{diastolic} mmHg · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "briefingSourceOnDevice": "Laitteella",
-  "briefingSourceRules": "Fjelian säännöt"
+  "briefingSourceRules": "Fjelian säännöt",
+  "sleepStagesNotMeasured": "Tämä laite tallentaa, milloin nukut, ei unen vaiheita."
 }

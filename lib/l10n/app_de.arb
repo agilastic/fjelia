@@ -4785,5 +4785,6 @@
   "bpCuffLegend": "Manschettenmessung",
   "bpCuffAverage": "Manschette {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "briefingSourceOnDevice": "Lokal",
-  "briefingSourceRules": "Fjelia-Regeln"
+  "briefingSourceRules": "Fjelia-Regeln",
+  "sleepStagesNotMeasured": "Dieses Gerät erfasst, wann du schläfst, nicht deine Schlafphasen."
 }

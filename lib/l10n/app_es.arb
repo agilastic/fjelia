@@ -4752,5 +4752,6 @@
   "bpCuffLegend": "Lectura del manguito",
   "bpCuffAverage": "Manguito {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lecturas}}",
   "briefingSourceOnDevice": "En el dispositivo",
-  "briefingSourceRules": "Reglas de Fjelia"
+  "briefingSourceRules": "Reglas de Fjelia",
+  "sleepStagesNotMeasured": "Este dispositivo registra cuándo duermes, no tus fases del sueño."
 }

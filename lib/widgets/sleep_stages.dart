@@ -76,6 +76,7 @@ class SleepStagesSection extends StatelessWidget {
       'light': sleep.lightSleep,
       'deep': sleep.deepSleep,
     };
+    final stagesMeasured = sleep.source != 'hilo_ble';
     final phases = sleep.phases
         .where((p) => sleepStageColors.containsKey(p.phase))
         .toList();
@@ -122,11 +123,15 @@ class SleepStagesSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(bottom: 14),
             child: Text(
-              context.l10n.noStageTimelineForThis,
+              // The Hilo bracelet knows when you slept, not the stages: its
+              // night is stored as light sleep and shows no breakdown.
+              stagesMeasured
+                  ? context.l10n.noStageTimelineForThis
+                  : context.l10n.sleepStagesNotMeasured,
               style: TextStyle(fontSize: 12, color: muted),
             ),
           ),
-        SleepStageBreakdown(durations: durations),
+        if (stagesMeasured) SleepStageBreakdown(durations: durations),
       ],
     );
   }

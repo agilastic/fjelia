@@ -4752,5 +4752,6 @@
   "bpCuffLegend": "Mesure au brassard",
   "bpCuffAverage": "Brassard {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesure} other{{count} mesures}}",
   "briefingSourceOnDevice": "Sur l’appareil",
-  "briefingSourceRules": "Règles de Fjelia"
+  "briefingSourceRules": "Règles de Fjelia",
+  "sleepStagesNotMeasured": "Cet appareil enregistre quand tu dors, pas tes phases de sommeil."
 }

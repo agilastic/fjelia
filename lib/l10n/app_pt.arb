@@ -5915,5 +5915,6 @@
   "bpCuffLegend": "Medição com braçadeira",
   "bpCuffAverage": "Braçadeira {systolic}/{diastolic} mmHg · {count, plural, one{{count} medição} other{{count} medições}}",
   "briefingSourceOnDevice": "No dispositivo",
-  "briefingSourceRules": "Regras da Fjelia"
+  "briefingSourceRules": "Regras da Fjelia",
+  "sleepStagesNotMeasured": "Este dispositivo regista quando dormes, não as fases do sono."
 }

@@ -587,6 +587,21 @@ class HiloArchiveStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The context transfer's frames of every capture, each capture's in the
+  /// order received (see fjelia_core's hilo_context.dart).
+  Future<List<List<Uint8List>>> contextFrames() async {
+    await flush();
+    final bySession = <String, List<Uint8List>>{};
+    for (final e in await db.rows('''SELECT session_id, bytes FROM events
+      WHERE transfer = 'context' AND direction = 'rx_notification'
+      AND bytes IS NOT NULL ORDER BY session_id, sequence''')) {
+      (bySession[e['session_id'] as String] ??= []).add(
+        e['bytes'] as Uint8List,
+      );
+    }
+    return bySession.values.toList();
+  }
+
   /// The cuff readings of calibrations and research measurements, oldest
   /// first; they are kept only here.
   Future<List<({DateTime at, int systolic, int diastolic})>>

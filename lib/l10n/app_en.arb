@@ -6288,5 +6288,6 @@
     }
   },
   "briefingSourceOnDevice": "On device",
-  "briefingSourceRules": "Fjelia rules"
+  "briefingSourceRules": "Fjelia rules",
+  "sleepStagesNotMeasured": "This device records when you sleep, not your sleep stages."
 }

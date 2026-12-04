@@ -4752,5 +4752,6 @@
   "bpCuffLegend": "Lectura del maniguet",
   "bpCuffAverage": "Maniguet {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lectures}}",
   "briefingSourceOnDevice": "Al dispositiu",
-  "briefingSourceRules": "Regles de Fjelia"
+  "briefingSourceRules": "Regles de Fjelia",
+  "sleepStagesNotMeasured": "Aquest dispositiu registra quan dorms, no les fases del son."
 }

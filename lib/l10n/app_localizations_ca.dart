@@ -11395,4 +11395,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get briefingSourceRules => 'Regles de Fjelia';
+
+  @override
+  String get sleepStagesNotMeasured =>
+      'Aquest dispositiu registra quan dorms, no les fases del son.';
 }

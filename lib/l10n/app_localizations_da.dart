@@ -11310,4 +11310,8 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get briefingSourceRules => 'Fjelias regler';
+
+  @override
+  String get sleepStagesNotMeasured =>
+      'Denne enhed registrerer, hvornår du sover, ikke dine søvnfaser.';
 }

@@ -11353,4 +11353,8 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get briefingSourceRules => 'Fjelian säännöt';
+
+  @override
+  String get sleepStagesNotMeasured =>
+      'Tämä laite tallentaa, milloin nukut, ei unen vaiheita.';
 }

@@ -69,4 +69,33 @@ void main() {
     expect(find.text('REM'), findsOneWidget);
     expect(find.text('1h 40m'), findsOneWidget);
   });
+
+  testWidgets('a Hilo night says it has no stages instead of 100 % light', (
+    tester,
+  ) async {
+    final start = DateTime(2026, 12, 1, 23, 30);
+    await tester.pumpWidget(
+      host(
+        SleepStagesSection(
+          sleep: SleepData(
+            date: DateTime(2026, 12, 2),
+            totalSleep: const Duration(hours: 7),
+            deepSleep: Duration.zero,
+            remSleep: Duration.zero,
+            lightSleep: const Duration(hours: 7),
+            awakeSleep: const Duration(minutes: 20),
+            sleepStart: start,
+            sleepEnd: start.add(const Duration(hours: 7, minutes: 20)),
+            source: 'hilo_ble',
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.text('This device records when you sleep, not your sleep stages.'),
+      findsOneWidget,
+    );
+    expect(find.byType(SleepStageBreakdown), findsNothing);
+    expect(find.text('● Hilo / Aktiia'), findsOneWidget);
+  });
 }

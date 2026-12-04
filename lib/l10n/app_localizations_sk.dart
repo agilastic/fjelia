@@ -11366,4 +11366,8 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get briefingSourceRules => 'Pravidlá Fjelie';
+
+  @override
+  String get sleepStagesNotMeasured =>
+      'Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku.';
 }
