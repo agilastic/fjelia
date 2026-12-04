@@ -19364,6 +19364,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
   String bpOfflineAverage(int systolic, int diastolic, int count);
+
+  /// No description provided for @bpCuffLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff reading'**
+  String get bpCuffLegend;
+
+  /// No description provided for @bpCuffAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}'**
+  String bpCuffAverage(int systolic, int diastolic, int count);
 }
 
 class _AppLocalizationsDelegate

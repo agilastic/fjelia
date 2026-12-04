@@ -4748,5 +4748,7 @@
   "hiloStepFinishing": "Næsten færdig: manchetten tømmes…",
   "bluetoothDevicesTitle": "Bluetooth-enheder",
   "bpOfflineLegend": "Offline-estimat fra pulsbølgen (forskning)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} optagelse} other{{count} optagelser}}"
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} optagelse} other{{count} optagelser}}",
+  "bpCuffLegend": "Manchetmåling",
+  "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}"
 }

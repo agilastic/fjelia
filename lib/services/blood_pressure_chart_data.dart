@@ -90,17 +90,40 @@ List<BpVariationBucket> bpVariationBuckets(
   return buckets;
 }
 
-/// An offline estimate of blood pressure, for the chart.
-typedef BpOfflinePoint = ({DateTime at, double systolic, double diastolic});
+/// A blood-pressure value drawn as its own series: an offline estimate or a
+/// cuff reading.
+typedef BpPoint = ({DateTime at, double systolic, double diastolic});
 
-/// The offline estimates in each of [buckets] (hours of a day, or days),
-/// by local time.
-List<List<BpOfflinePoint>> bpOfflineBuckets(
+/// Readings taken with a cuff (a bracelet's own cuff, a monitor, or typed
+/// in from one): drawn apart from the bracelet's readings.
+const bpCuffTypes = {'CUFF', 'OMRON', 'BLE_STANDARD', 'MANUAL'};
+
+/// [rows] split into the bracelet's readings and the cuff readings.
+({List<BpMeasurement> bracelet, List<BpPoint> cuff}) splitBpCuff(
+  List<BpMeasurement> rows,
+) => (
+  bracelet: [
+    for (final r in rows)
+      if (!bpCuffTypes.contains(r.measurementType)) r,
+  ],
+  cuff: [
+    for (final r in rows)
+      if (bpCuffTypes.contains(r.measurementType))
+        (
+          at: r.measuredAt,
+          systolic: r.systolic.toDouble(),
+          diastolic: r.diastolic.toDouble(),
+        ),
+  ],
+);
+
+/// The points in each of [buckets] (hours of a day, or days), by local time.
+List<List<BpPoint>> bpPointBuckets(
   List<BpVariationBucket> buckets,
   BpPeriod period,
-  List<BpOfflinePoint> points,
+  List<BpPoint> points,
 ) {
-  final out = [for (final _ in buckets) <BpOfflinePoint>[]];
+  final out = [for (final _ in buckets) <BpPoint>[]];
   if (buckets.isEmpty) return out;
   final first = buckets.first.date;
   for (final p in points) {

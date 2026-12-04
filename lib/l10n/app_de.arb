@@ -4781,5 +4781,7 @@
   "hiloStepFinishing": "Gleich fertig: Die Manschette lässt Luft ab…",
   "bluetoothDevicesTitle": "Bluetooth-Geräte",
   "bpOfflineLegend": "Offline-Schätzung aus der Pulswelle (Forschung)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}"
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
+  "bpCuffLegend": "Manschettenmessung",
+  "bpCuffAverage": "Manschette {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}"
 }

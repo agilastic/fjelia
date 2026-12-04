@@ -71,6 +71,27 @@ class _BpState extends ConsumerState<BpScreen> {
             diastolic: e.value.diastolic,
           ),
     ];
+    // Cuff readings: the stored ones, and those only the research archive
+    // keeps (calibrations), each once.
+    final stored = state.valueOrNull?.cuff ?? const <BpPoint>[];
+    final cuff = <BpPoint>[
+      ...stored,
+      for (final c
+          in ref.watch(archiveCuffReadingsProvider).valueOrNull ?? const [])
+        if (!c.at.toLocal().isBefore(start) &&
+            c.at.toLocal().isBefore(end) &&
+            !stored.any(
+              (s) =>
+                  s.at.difference(c.at).abs() < const Duration(minutes: 3) &&
+                  s.systolic == c.systolic &&
+                  s.diastolic == c.diastolic,
+            ))
+          (
+            at: c.at,
+            systolic: c.systolic.toDouble(),
+            diastolic: c.diastolic.toDouble(),
+          ),
+    ];
     final bp = state.valueOrNull?.summary;
     final buckets = state.valueOrNull?.buckets ?? <BpVariationBucket>[];
     final periodLabel = period == BpPeriod.month
@@ -239,6 +260,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     buckets: buckets,
                     period: period,
                     offline: offline,
+                    cuff: cuff,
                   ),
               ],
             ),

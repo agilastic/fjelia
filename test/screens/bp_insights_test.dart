@@ -199,8 +199,8 @@ void main() {
       day.add(const Duration(days: 1)),
       BpPeriod.day,
     );
-    BpOfflinePoint at(DateTime t) => (at: t, systolic: 125, diastolic: 75);
-    final byHour = bpOfflineBuckets(hours, BpPeriod.day, [
+    BpPoint at(DateTime t) => (at: t, systolic: 125, diastolic: 75);
+    final byHour = bpPointBuckets(hours, BpPeriod.day, [
       at(DateTime(2026, 2, 10, 8, 30)),
       at(DateTime(2026, 2, 10, 8, 50)),
       at(DateTime(2026, 2, 11, 8, 30)),
@@ -213,7 +213,7 @@ void main() {
       day.add(const Duration(days: 7)),
       BpPeriod.week,
     );
-    final byDay = bpOfflineBuckets(days, BpPeriod.week, [
+    final byDay = bpPointBuckets(days, BpPeriod.week, [
       at(DateTime(2026, 2, 12, 23)),
     ]);
     expect(byDay[2], hasLength(1));
@@ -228,7 +228,7 @@ void main() {
       day.add(const Duration(days: 1)),
       BpPeriod.day,
     );
-    Widget chart(List<BpOfflinePoint> offline) => MaterialApp(
+    Widget chart(List<BpPoint> offline) => MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
@@ -270,6 +270,69 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Offline 126/76 mmHg · 2 recordings'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('cuff readings are kept apart from the bracelet\'s', () {
+    BpMeasurement typed(int id, String type) => BpMeasurement(
+      id: id,
+      measuredAt: DateTime(2026, 2, 10, 8 + id),
+      timezone: 'UTC',
+      systolic: 120 + id,
+      diastolic: 70,
+      heartRate: 60,
+      measurementType: type,
+    );
+    final split = splitBpCuff([
+      typed(0, 'POD'),
+      for (final (i, t) in ['CUFF', 'OMRON', 'BLE_STANDARD', 'MANUAL'].indexed)
+        typed(i + 1, t),
+    ]);
+    expect(split.bracelet.single.measurementType, 'POD');
+    expect(split.cuff.map((c) => c.systolic), [121, 122, 123, 124]);
+  });
+
+  testWidgets('cuff readings are blue squares with a legend and a line in '
+      'the tooltip', (tester) async {
+    final day = DateTime(2026, 2, 10);
+    final buckets = bpVariationBuckets(
+      [reading(DateTime(2026, 2, 10, 9, 10), 130, 80)],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: buckets,
+            period: BpPeriod.day,
+            cuff: [
+              (at: DateTime(2026, 2, 10, 9, 30), systolic: 136, diastolic: 79),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Cuff reading'), findsOneWidget);
+    final rect = tester.getRect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter.runtimeType.toString() == '_VariationPainter',
+      ),
+    );
+    // The axis runs from 70 to 150; tap at 79 in the 9 o'clock hour.
+    await tester.tapAt(
+      Offset(
+        rect.left + 34 + (rect.width - 42) * 9.5 / 24,
+        rect.bottom - 28 - (79 - 70) / 80 * (rect.height - 36),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Cuff 136/79 mmHg · 1 reading'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

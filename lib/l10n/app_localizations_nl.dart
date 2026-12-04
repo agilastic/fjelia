@@ -11368,4 +11368,18 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Manchetmeting';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count metingen',
+      one: '$count meting',
+    );
+    return 'Manchet $systolic/$diastolic mmHg · $_temp0';
+  }
 }

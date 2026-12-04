@@ -6271,5 +6271,20 @@
         "type": "int"
       }
     }
+  },
+  "bpCuffLegend": "Cuff reading",
+  "bpCuffAverage": "Cuff {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}",
+  "@bpCuffAverage": {
+    "placeholders": {
+      "systolic": {
+        "type": "int"
+      },
+      "diastolic": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

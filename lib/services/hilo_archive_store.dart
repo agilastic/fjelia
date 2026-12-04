@@ -587,6 +587,23 @@ class HiloArchiveStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The cuff readings of calibrations and research measurements, oldest
+  /// first; they are kept only here.
+  Future<List<({DateTime at, int systolic, int diastolic})>>
+  cuffReadings() async {
+    await flush();
+    return [
+      for (final r in await db.rows(
+        'SELECT measured_at, systolic, diastolic FROM calibrations ORDER BY measured_at',
+      ))
+        (
+          at: DateTime.parse(r['measured_at'] as String),
+          systolic: r['systolic'] as int,
+          diastolic: r['diastolic'] as int,
+        ),
+    ];
+  }
+
   /// Finds the recordings in every capture's raw frames and keeps each as a
   /// Cuff measurements taken for research, kept on the phone only.
   Future<int> researchMeasurementCount() async {

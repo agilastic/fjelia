@@ -21,3 +21,18 @@ final offlineBpProvider = FutureProvider<OfflineBp>((ref) async {
     return OfflineBp.none;
   }
 });
+
+/// The cuff readings kept only in the research archive (calibrations and
+/// research measurements); nothing when the archive cannot be read.
+final archiveCuffReadingsProvider =
+    FutureProvider<List<({DateTime at, int systolic, int diastolic})>>((
+      ref,
+    ) async {
+      final store = ref.watch(hiloArchiveProvider);
+      try {
+        return await store.cuffReadings();
+      } catch (e) {
+        log('[OfflineBp] cuff readings failed: ${e.runtimeType}');
+        return const [];
+      }
+    });

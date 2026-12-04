@@ -11344,4 +11344,20 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Meranie manžetou';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meraní',
+      many: '$count merania',
+      few: '$count merania',
+      one: '$count meranie',
+    );
+    return 'Manžeta $systolic/$diastolic mmHg · $_temp0';
+  }
 }

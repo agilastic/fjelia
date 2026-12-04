@@ -11391,4 +11391,18 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return 'Hors ligne $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Mesure au brassard';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesures',
+      one: '$count mesure',
+    );
+    return 'Brassard $systolic/$diastolic mmHg · $_temp0';
+  }
 }

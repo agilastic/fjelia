@@ -11333,4 +11333,18 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Mansettimittaus';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mittausta',
+      one: '$count mittaus',
+    );
+    return 'Mansetti $systolic/$diastolic mmHg · $_temp0';
+  }
 }

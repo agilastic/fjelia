@@ -129,6 +129,10 @@ void main() {
       "UPDATE recordings SET calibration_id = 'cal-1' WHERE session_id = 'cuff'",
     );
 
+    // The archive's own cuff readings, for the chart.
+    final kept = await store.cuffReadings();
+    expect(kept.single.systolic, teacher(60) + 6);
+
     final bp = await offlineBpOf(store);
     expect(bp.teacherPairs, 10);
     expect(bp.cuffPairs, 1);

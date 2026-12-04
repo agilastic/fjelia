@@ -5911,5 +5911,7 @@
   "hiloStepFinishing": "Quase pronto: a braçadeira está a esvaziar…",
   "bluetoothDevicesTitle": "Dispositivos Bluetooth",
   "bpOfflineLegend": "Estimativa offline a partir da onda de pulso (investigação)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}"
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}",
+  "bpCuffLegend": "Medição com braçadeira",
+  "bpCuffAverage": "Braçadeira {systolic}/{diastolic} mmHg · {count, plural, one{{count} medição} other{{count} medições}}"
 }

@@ -11366,4 +11366,18 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return 'Sin conexión $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Lectura del manguito';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lecturas',
+      one: '$count lectura',
+    );
+    return 'Manguito $systolic/$diastolic mmHg · $_temp0';
+  }
 }

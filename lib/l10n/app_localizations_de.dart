@@ -11394,4 +11394,18 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get bpCuffLegend => 'Manschettenmessung';
+
+  @override
+  String bpCuffAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Messungen',
+      one: '$count Messung',
+    );
+    return 'Manschette $systolic/$diastolic mmHg · $_temp0';
+  }
 }

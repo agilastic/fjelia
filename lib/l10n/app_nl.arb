@@ -5911,5 +5911,7 @@
   "hiloStepFinishing": "Bijna klaar: de manchet loopt leeg…",
   "bluetoothDevicesTitle": "Bluetooth-apparaten",
   "bpOfflineLegend": "Offline schatting uit de polsgolf (onderzoek)",
-  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}"
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
+  "bpCuffLegend": "Manchetmeting",
+  "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} meting} other{{count} metingen}}"
 }

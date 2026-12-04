@@ -4748,5 +4748,7 @@
   "hiloStepFinishing": "Casi listo: el manguito se desinfla…",
   "bluetoothDevicesTitle": "Dispositivos Bluetooth",
   "bpOfflineLegend": "Estimación sin conexión a partir de la onda de pulso (investigación)",
-  "bpOfflineAverage": "Sin conexión {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}"
+  "bpOfflineAverage": "Sin conexión {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
+  "bpCuffLegend": "Lectura del manguito",
+  "bpCuffAverage": "Manguito {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lecturas}}"
 }

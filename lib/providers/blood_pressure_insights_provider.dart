@@ -1,12 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
+
 import '../services/blood_pressure_chart_data.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 
 final bloodPressureInsightsProvider =
     FutureProvider.family<
-      ({DailyBpSummary? summary, List<BpVariationBucket> buckets}),
+      ({
+        DailyBpSummary? summary,
+        List<BpVariationBucket> buckets,
+        List<BpPoint> cuff,
+      }),
       ({DateTime start, DateTime end, BpPeriod period})
     >((ref, request) async {
       if (request.period == BpPeriod.day)
@@ -14,13 +19,13 @@ final bloodPressureInsightsProvider =
       final rows = request.period == BpPeriod.day
           ? await ref.watch(bpForDateProvider(request.start).future)
           : await ref.watch(
-              bpPeriodReadingsProvider((
-                start: request.start,
-                end: request.end,
-              )).future,
+              bpPeriodReadingsProvider((start: request.start, end: request.end))
+                  .future,
             );
+      // Cuff readings are their own series; the buckets hold the bracelet's.
+      final split = splitBpCuff(rows);
       final buckets = bpVariationBuckets(
-        rows,
+        split.bracelet,
         request.start,
         request.end,
         request.period,
@@ -40,5 +45,6 @@ final bloodPressureInsightsProvider =
       return (
         summary: buildBpSummaryFromRecords(request.start, rows),
         buckets: buckets,
+        cuff: split.cuff,
       );
     });
