@@ -15,6 +15,7 @@ usage() {
   cat <<'EOF'
 Usage: fjelia/scripts/store-screenshots.sh [--device UDID] [--langs en,de] [--keep DIR] [--upload]
        fjelia/scripts/store-screenshots.sh --upload-only
+       fjelia/scripts/store-screenshots.sh --website [--device UDID] [--keep DIR]
 
 Installs a debug build on the iPhone and runs
 integration_test/store_screens_test.dart: the real app with your data walks
@@ -33,6 +34,10 @@ version being prepared; --upload-only uploads what is in ios/screenshots/
 without taking new pictures. The Apple ID comes from FJELIA_APPLE_ID or
 fastlane's saved session. --keep keeps the raw captures (default: a temp dir).
 
+--website instead runs integration_test/website_screens_test.dart: the
+screens shown on www.fjelia.com, in English, filed as docs/img/<name>-600.webp,
+<name>-942.webp and <name>.webp (full size). About 4 minutes.
+
 Device: --device, or FJELIA_IOS_DEVICE (set it in scripts/local.env). The iPhone
 must be paired, unlocked and in Developer Mode. Reinstall the TestFlight build
 afterwards for normal use.
@@ -43,6 +48,7 @@ device="${FJELIA_IOS_DEVICE:-}"
 langs=""
 raw=""
 upload=0
+website=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --device|--langs|--keep)
@@ -51,6 +57,7 @@ while [ "$#" -gt 0 ]; do
       shift 2 ;;
     --upload) upload=1; shift ;;
     --upload-only) upload=2; shift ;;
+    --website) website=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -74,7 +81,9 @@ log="$raw/walk.log"
 echo "Raw captures and log: $raw"
 # flutter test -d does not find the VM service of a debug app on iOS 26;
 # flutter run with DDS off does (as in dev-ios.sh).
-flutter run --debug --no-dds -d "$device" -t integration_test/store_screens_test.dart \
+walk=integration_test/store_screens_test.dart
+[ "$website" = 1 ] && walk=integration_test/website_screens_test.dart
+flutter run --debug --no-dds -d "$device" -t "$walk" \
   ${DEFINES[@]+"${DEFINES[@]}"} >> "$log" 2>&1 < /dev/null &
 run=$!
 trap 'kill $run 2>/dev/null || true' EXIT
@@ -100,6 +109,18 @@ if [ "$result" != done ] || grep -q "EXCEPTION CAUGHT" "$log"; then
   grep -m1 -A14 "EXCEPTION CAUGHT" "$log" >&2 || tail -20 "$log" >&2
   echo "The walk did not finish; nothing was filed. See $log" >&2
   exit 1
+fi
+
+if [ "$website" = 1 ]; then
+  # Each capture replaces the website's picture of the same name.
+  for shot in "$raw"/en/*.png; do
+    name="$(basename "$shot" .png)"
+    cwebp -quiet -q 82 -resize 600 0 "$shot" -o "docs/img/$name-600.webp"
+    cwebp -quiet -q 82 -resize 942 0 "$shot" -o "docs/img/$name-942.webp"
+    cwebp -quiet -q 82 "$shot" -o "docs/img/$name.webp"
+    echo "docs/img/$name"
+  done
+  exit 0
 fi
 
 # The order in the store, and which app language each store locale shows.
