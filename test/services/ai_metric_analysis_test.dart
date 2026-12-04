@@ -172,7 +172,10 @@ void main() {
     // The note about the app's preview is not for the model: it wrote it
     // into the briefing ("Du siehst die Startvorschau allein").
     expect(request.instructions, isNot(contains('preview')));
-    expect(request.instructions, contains('German du, never Sie'));
+    // Only the app language's form of address: a list of every language's
+    // made the on-device model write "Du" into English briefings.
+    expect(request.instructions, contains('Address the person'));
+    expect(request.instructions, isNot(contains('German du')));
     expect(request.instructions, contains('DO NOT list or repeat'));
   });
 

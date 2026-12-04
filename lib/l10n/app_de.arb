@@ -4783,5 +4783,7 @@
   "bpOfflineLegend": "Offline-Schätzung aus der Pulswelle (Forschung)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
   "bpCuffLegend": "Manschettenmessung",
-  "bpCuffAverage": "Manschette {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}"
+  "bpCuffAverage": "Manschette {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}",
+  "briefingSourceOnDevice": "Lokal",
+  "briefingSourceRules": "Fjelia-Regeln"
 }

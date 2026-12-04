@@ -11317,4 +11317,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Cuff $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'On device';
+
+  @override
+  String get briefingSourceRules => 'Fjelia rules';
 }

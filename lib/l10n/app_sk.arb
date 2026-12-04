@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Offline odhad z pulzovej vlny (výskum)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}",
   "bpCuffLegend": "Meranie manžetou",
-  "bpCuffAverage": "Manžeta {systolic}/{diastolic} mmHg · {count, plural, one{{count} meranie} few{{count} merania} many{{count} merania} other{{count} meraní}}"
+  "bpCuffAverage": "Manžeta {systolic}/{diastolic} mmHg · {count, plural, one{{count} meranie} few{{count} merania} many{{count} merania} other{{count} meraní}}",
+  "briefingSourceOnDevice": "V zariadení",
+  "briefingSourceRules": "Pravidlá Fjelie"
 }

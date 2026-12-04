@@ -134,4 +134,22 @@ void main() {
     expect(opened, 1);
     expect(container.read(pendingCoachPromptProvider), contains('Line four.'));
   });
+
+  test('the briefing source is shown in the app language', () async {
+    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    final de = await AppLocalizations.delegate.load(const Locale('de'));
+    expect(
+      briefingSourceLabel(en, 'Lokal · Apple Intelligence'),
+      'On device · Apple Intelligence',
+    );
+    expect(
+      briefingSourceLabel(en, 'Lokal · Fjelia-Regeln'),
+      'On device · Fjelia rules',
+    );
+    expect(
+      briefingSourceLabel(de, 'Lokal · Apple Intelligence'),
+      'Lokal · Apple Intelligence',
+    );
+    expect(briefingSourceLabel(en, 'Fjelia AI'), 'Fjelia AI');
+  });
 }

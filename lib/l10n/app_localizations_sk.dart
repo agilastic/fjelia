@@ -11360,4 +11360,10 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return 'Manžeta $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'V zariadení';
+
+  @override
+  String get briefingSourceRules => 'Pravidlá Fjelie';
 }

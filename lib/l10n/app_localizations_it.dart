@@ -11371,4 +11371,10 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return 'Bracciale $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Sul dispositivo';
+
+  @override
+  String get briefingSourceRules => 'Regole di Fjelia';
 }

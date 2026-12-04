@@ -11380,4 +11380,10 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return 'Manguito $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'En el dispositivo';
+
+  @override
+  String get briefingSourceRules => 'Reglas de Fjelia';
 }

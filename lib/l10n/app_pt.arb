@@ -5913,5 +5913,7 @@
   "bpOfflineLegend": "Estimativa offline a partir da onda de pulso (investigação)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}",
   "bpCuffLegend": "Medição com braçadeira",
-  "bpCuffAverage": "Braçadeira {systolic}/{diastolic} mmHg · {count, plural, one{{count} medição} other{{count} medições}}"
+  "bpCuffAverage": "Braçadeira {systolic}/{diastolic} mmHg · {count, plural, one{{count} medição} other{{count} medições}}",
+  "briefingSourceOnDevice": "No dispositivo",
+  "briefingSourceRules": "Regras da Fjelia"
 }

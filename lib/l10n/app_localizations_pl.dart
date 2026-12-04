@@ -11416,4 +11416,10 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return 'Mankiet $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Na urządzeniu';
+
+  @override
+  String get briefingSourceRules => 'Reguły Fjelii';
 }

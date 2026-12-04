@@ -163,6 +163,9 @@ class AppleCoachRequest {
         'You are Fjelia, a cautious endurance and recovery coach. '
         '${coachTodayLine()}'
         'Reply in ${coachLanguageName()}. '
+        // Only that language's form of address: a list of every language's
+        // made the on-device model write "Du" into English briefings.
+        '${briefingInstructions == null ? '' : coachAddressRule()}'
         '${forceLanguage ? 'IMPORTANT: write ONLY in ${coachLanguageName()}; not one English sentence. ' : ''}'
         'The data are excerpts; omitted data and na are unavailable. '
         'Reduce training when recovery is poor. For worrying symptoms advise seeing a doctor and DO NOT diagnose. '

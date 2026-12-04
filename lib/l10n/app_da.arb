@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Offline-estimat fra pulsbølgen (forskning)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} optagelse} other{{count} optagelser}}",
   "bpCuffLegend": "Manchetmåling",
-  "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}"
+  "bpCuffAverage": "Manchet {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}",
+  "briefingSourceOnDevice": "På enheden",
+  "briefingSourceRules": "Fjelias regler"
 }

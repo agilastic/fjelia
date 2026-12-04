@@ -11347,4 +11347,10 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return 'Mansetti $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Laitteella';
+
+  @override
+  String get briefingSourceRules => 'Fjelian säännöt';
 }

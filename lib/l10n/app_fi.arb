@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Offline-arvio pulssiaallosta (tutkimus)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
   "bpCuffLegend": "Mansettimittaus",
-  "bpCuffAverage": "Mansetti {systolic}/{diastolic} mmHg · {count, plural, one{{count} mittaus} other{{count} mittausta}}"
+  "bpCuffAverage": "Mansetti {systolic}/{diastolic} mmHg · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
+  "briefingSourceOnDevice": "Laitteella",
+  "briefingSourceRules": "Fjelian säännöt"
 }

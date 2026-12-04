@@ -6286,5 +6286,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "briefingSourceOnDevice": "On device",
+  "briefingSourceRules": "Fjelia rules"
 }

@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Estimació fora de línia a partir de l'ona de pols (recerca)",
   "bpOfflineAverage": "Fora de línia {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
   "bpCuffLegend": "Lectura del maniguet",
-  "bpCuffAverage": "Maniguet {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lectures}}"
+  "bpCuffAverage": "Maniguet {systolic}/{diastolic} mmHg · {count, plural, one{{count} lectura} other{{count} lectures}}",
+  "briefingSourceOnDevice": "Al dispositiu",
+  "briefingSourceRules": "Regles de Fjelia"
 }

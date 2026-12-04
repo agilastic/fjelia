@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
@@ -104,7 +105,7 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    source,
+                    briefingSourceLabel(context.l10n, source),
                     key: const ValueKey('briefing-source'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -383,4 +384,15 @@ class CoachDayMessageLine extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Where a briefing came from, in the app language. The stored names are
+/// German ("Lokal · Apple Intelligence", "Lokal · Fjelia-Regeln") and stay so,
+/// since briefings are compared by them.
+String briefingSourceLabel(AppLocalizations l, String source) {
+  const local = 'Lokal · ';
+  if (!source.startsWith(local)) return source;
+  final what = source.substring(local.length);
+  return '${l.briefingSourceOnDevice} · '
+      '${what == 'Fjelia-Regeln' ? l.briefingSourceRules : what}';
 }

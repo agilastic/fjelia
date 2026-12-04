@@ -11408,4 +11408,10 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return 'Manschette $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Lokal';
+
+  @override
+  String get briefingSourceRules => 'Fjelia-Regeln';
 }

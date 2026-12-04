@@ -5913,5 +5913,7 @@
   "bpOfflineLegend": "Szacunek offline z fali tętna (badania)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}",
   "bpCuffLegend": "Pomiar mankietem",
-  "bpCuffAverage": "Mankiet {systolic}/{diastolic} mmHg · {count, plural, one{{count} pomiar} few{{count} pomiary} many{{count} pomiarów} other{{count} pomiaru}}"
+  "bpCuffAverage": "Mankiet {systolic}/{diastolic} mmHg · {count, plural, one{{count} pomiar} few{{count} pomiary} many{{count} pomiarów} other{{count} pomiaru}}",
+  "briefingSourceOnDevice": "Na urządzeniu",
+  "briefingSourceRules": "Reguły Fjelii"
 }

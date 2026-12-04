@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Stima offline dall'onda del polso (ricerca)",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
   "bpCuffLegend": "Misurazione con bracciale",
-  "bpCuffAverage": "Bracciale {systolic}/{diastolic} mmHg · {count, plural, one{{count} misurazione} other{{count} misurazioni}}"
+  "bpCuffAverage": "Bracciale {systolic}/{diastolic} mmHg · {count, plural, one{{count} misurazione} other{{count} misurazioni}}",
+  "briefingSourceOnDevice": "Sul dispositivo",
+  "briefingSourceRules": "Regole di Fjelia"
 }

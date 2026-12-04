@@ -4750,5 +4750,7 @@
   "bpOfflineLegend": "Estimation hors ligne à partir de l'onde de pouls (recherche)",
   "bpOfflineAverage": "Hors ligne {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
   "bpCuffLegend": "Mesure au brassard",
-  "bpCuffAverage": "Brassard {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesure} other{{count} mesures}}"
+  "bpCuffAverage": "Brassard {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesure} other{{count} mesures}}",
+  "briefingSourceOnDevice": "Sur l’appareil",
+  "briefingSourceRules": "Règles de Fjelia"
 }

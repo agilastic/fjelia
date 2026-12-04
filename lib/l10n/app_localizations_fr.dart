@@ -11405,4 +11405,10 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return 'Brassard $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Sur l’appareil';
+
+  @override
+  String get briefingSourceRules => 'Règles de Fjelia';
 }

@@ -11304,4 +11304,10 @@ class AppLocalizationsDa extends AppLocalizations {
     );
     return 'Manchet $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'På enheden';
+
+  @override
+  String get briefingSourceRules => 'Fjelias regler';
 }

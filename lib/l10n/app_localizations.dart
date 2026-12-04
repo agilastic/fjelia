@@ -19376,6 +19376,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cuff {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}'**
   String bpCuffAverage(int systolic, int diastolic, int count);
+
+  /// No description provided for @briefingSourceOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On device'**
+  String get briefingSourceOnDevice;
+
+  /// No description provided for @briefingSourceRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia rules'**
+  String get briefingSourceRules;
 }
 
 class _AppLocalizationsDelegate

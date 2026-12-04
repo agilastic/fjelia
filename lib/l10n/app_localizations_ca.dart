@@ -11389,4 +11389,10 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return 'Maniguet $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'Al dispositiu';
+
+  @override
+  String get briefingSourceRules => 'Regles de Fjelia';
 }

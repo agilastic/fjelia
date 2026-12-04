@@ -11392,4 +11392,10 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return 'Braçadeira $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get briefingSourceOnDevice => 'No dispositivo';
+
+  @override
+  String get briefingSourceRules => 'Regras da Fjelia';
 }
