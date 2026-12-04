@@ -76,7 +76,7 @@ h1,h2,h3 {
   color: var(--white);
   line-height: 1.06;
   margin: 0 0 18px;
-  letter-spacing: -.055em
+  letter-spacing: -.02em
 }
 h1 {
   font-size: clamp(58px,6.15vw,92px);
@@ -786,7 +786,7 @@ header.site .btn {
 .ai-copy h2 {
   white-space: pre-line;
   font-size: clamp(42px,5vw,70px);
-  letter-spacing: -.055em
+  letter-spacing: -.02em
 }
 .ai-copy .section-lead {
   max-width: 460px;
@@ -858,7 +858,7 @@ header.site .btn {
 .pro-copy h2 {
   margin-bottom: 18px;
   font-size: clamp(52px,7vw,88px);
-  letter-spacing: -.065em
+  letter-spacing: -.02em
 }
 .pro-copy .section-lead {
   max-width: 650px
@@ -926,7 +926,7 @@ header.site .btn {
 .pro-price strong {
   color: var(--white);
   font-size: clamp(21px,3vw,29px);
-  letter-spacing: -.045em
+  letter-spacing: -.02em
 }
 .pro-billing,.pro-renewal {
   margin: 7px 0 0;
@@ -1216,7 +1216,7 @@ header.site .btn {
 .threshold-code {
   font-size: 28px;
   font-weight: 800;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
   line-height: 1
 }
 .threshold-metric h3 {
@@ -2444,7 +2444,7 @@ body.previews-paused .capture-halo {
   }
   .hero-copy h1 {
     font-size: clamp(43px,12.2vw,65px);
-    letter-spacing: -.055em
+    letter-spacing: -.02em
   }
   .hero-kicker {
     gap: 8px;
@@ -3084,7 +3084,7 @@ body.previews-paused .capture-halo {
 }
 .story-intro h2 {
   font-size: clamp(42px,5vw,72px);
-  letter-spacing: -.055em;
+  letter-spacing: -.02em;
   line-height: 1.08
 }
 .story-intro h2 span {
@@ -3166,7 +3166,7 @@ body.previews-paused .capture-halo {
   background: none;
   font-size: 25px;
   font-weight: 500;
-  letter-spacing: -.05em
+  letter-spacing: -.02em
 }
 .marketing #get-started {
   background: radial-gradient(ellipse at 50% 0,#4a8c7220,transparent 65%)
@@ -3382,7 +3382,7 @@ body.previews-paused .capture-halo {
     max-width: none;
     font-size: clamp(38px,3.7vw,55px);
     line-height: 1.1;
-    letter-spacing: -.05em;
+    letter-spacing: -.02em;
     text-wrap: balance
   }
   .story-ready .story-chapter .section-lead {
@@ -3590,7 +3590,7 @@ body.previews-paused .capture-halo {
 .daily-plan { border-top-color: #f8f8f880 }
 .daily-train { border-top-color: #ffb79b80 }
 .daily-step figcaption { min-height: 205px }
-.daily-step h3 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.035em; margin-bottom: 15px; text-wrap: balance }
+.daily-step h3 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 15px; text-wrap: balance }
 .daily-step figcaption p { color: var(--muted); font-size: 1rem; line-height: 1.65; margin: 0 0 26px }
 .daily-screen { padding: 18px 20px 0; overflow: hidden; background: radial-gradient(ellipse at 50% 60%,#09d2db14,transparent 70%); mask-image: linear-gradient(#000 88%,transparent) }
 .daily-plan .daily-screen { background: radial-gradient(ellipse at 50% 60%,#f8f8f818,transparent 70%) }
