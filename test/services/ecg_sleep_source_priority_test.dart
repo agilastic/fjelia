@@ -6,7 +6,11 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia_core/models/ecg_sleep_staging.dart';
+import 'package:fjelia/providers/database_provider.dart';
+import 'package:fjelia/providers/day_data_provider.dart';
+import 'package:fjelia/providers/source_priority_provider.dart';
 import 'package:fjelia/services/ecg_storage_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fjelia/services/source_priority_service.dart';
 
 void main() {
@@ -179,4 +183,37 @@ void main() {
     await ecg.reprocessSavedSleepStageSummaries();
     expect((await db.getHrvForDate(day))!.hrvLastNight, 38);
   });
+
+  test('the HRV tile alone starts the backfill and shows the H10 night, '
+      'with the order already loaded', () async {
+    await heartbeats();
+    order = ['fjelia_ecg', 'garmin_api'];
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        sourcePriorityProvider.overrideWith(
+          () => _Priorities({'sleep': order}),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final seen = <double?>[];
+    container.listen(
+      hrvForDateProvider(day),
+      (_, next) => seen.add(next.valueOrNull?.hrvLastNight),
+      fireImmediately: true,
+    );
+    // Nothing but the HRV reader is watched: it reads again once done.
+    for (var i = 0; i < 300 && seen.whereType<double>().isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(seen.whereType<double>().single, closeTo(100, 10));
+  });
+}
+
+class _Priorities extends SourcePriorityNotifier {
+  _Priorities(this.groups);
+  final Map<String, List<String>> groups;
+  @override
+  Future<Map<String, List<String>>> build() async => groups;
 }

@@ -1,10 +1,12 @@
 import 'package:fjelia_views/coach/plan_records.dart';
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/health.dart';
 
@@ -237,6 +239,8 @@ final hrvForDateProvider = FutureProvider.family<HrvRecord?, DateTime>((
   date,
 ) {
   ref.watch(syncStatusListenerProvider);
+  // The H10 nights' HRV comes from the backfill: read again once it is done.
+  ref.watch(savedEcgSleepSummaryBackfillProvider);
   return ref.watch(databaseProvider).getHrvForDate(date);
 });
 
@@ -286,6 +290,7 @@ final hrv30dProvider = FutureProvider<List<HrvRecord>>((ref) {
 final hrvSameSourceHistoryProvider =
     FutureProvider.family<List<HrvRecord>, DateTime>((ref, date) async {
       ref.watch(syncStatusListenerProvider);
+      ref.watch(savedEcgSleepSummaryBackfillProvider);
       final db = ref.watch(databaseProvider);
       final day = DateTime(date.year, date.month, date.day);
       return [
@@ -312,6 +317,7 @@ final hrvRangeProvider = FutureProvider.family<List<HrvRecord>, int>((
   days,
 ) {
   ref.watch(syncStatusListenerProvider);
+  ref.watch(savedEcgSleepSummaryBackfillProvider);
   return ref.watch(databaseProvider).getHrvRange(days);
 });
 
@@ -349,12 +355,21 @@ final hrvIntradayProvider =
 /// Rebuilds legacy H10 sleep summaries from saved model epochs whenever the
 /// selected source order changes, without rerunning ECG model inference.
 final savedEcgSleepSummaryBackfillProvider = FutureProvider<void>((ref) async {
-  final priorityState = ref.watch(sourcePriorityProvider);
-  if (priorityState.isLoading) {
-    await ref.watch(sourcePriorityProvider.future);
+  try {
+    // The order already loaded: no second keychain read.
+    final priorities = await ref.watch(sourcePriorityProvider.future);
+    await EcgStorageService(
+      ref.read(databaseProvider),
+      priorityReader: (group) async =>
+          priorities[group.name] ?? defaultSourcePriorities[group.name]!,
+    ).reprocessSavedSleepStageSummaries();
+  } catch (e) {
+    // A failed run (the device busy or locked) never blocks the sleep and
+    // HRV views; it is tried again in a minute.
+    debugPrint('[EcgSleep] summary backfill failed: $e');
+    final retry = Timer(const Duration(minutes: 1), ref.invalidateSelf);
+    ref.onDispose(retry.cancel);
   }
-  await EcgStorageService(ref.read(databaseProvider))
-      .reprocessSavedSleepStageSummaries();
 });
 
 final sleepDataProvider = FutureProvider.family<SleepData?, DateTime>((

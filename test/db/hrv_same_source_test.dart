@@ -4,6 +4,7 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/providers/health_monitor_trends_provider.dart';
+import 'package:fjelia/providers/source_priority_provider.dart';
 import 'package:fjelia/widgets/data_source_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,9 +65,14 @@ void main() {
     'the health monitor arrow and source line use the same device',
     () async {
       final container = ProviderContainer(
-        overrides: [databaseProvider.overrideWithValue(db)],
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          sourcePriorityProvider.overrideWith(_Priorities.new),
+        ],
       );
       addTearDown(container.dispose);
+      // The H10 backfill first: the readers read again once it is done.
+      await container.read(savedEcgSleepSummaryBackfillProvider.future);
       await container.read(hrvForDateProvider(day).future);
       await container.read(hrvRangeProvider(15).future);
       await container.read(hrvSameSourceHistoryProvider(day).future);
@@ -86,4 +92,11 @@ void main() {
     expect(dataSourceName('hilo_ble'), 'Hilo / Aktiia');
     expect(dataSourceName('health_connect'), 'Apple Health');
   });
+}
+
+class _Priorities extends SourcePriorityNotifier {
+  @override
+  Future<Map<String, List<String>>> build() async => {
+    'sleep': ['garmin_api', 'fjelia_ecg'],
+  };
 }
