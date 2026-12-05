@@ -7,6 +7,9 @@ import '../providers/health_monitor_alerts_provider.dart';
 import '../providers/health_monitor_trends_provider.dart';
 
 import 'package:flutter/material.dart';
+
+import 'data_source_label.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fjelia_core/models/scores.dart';
 
@@ -29,6 +32,7 @@ class HealthMonitorGrid extends ConsumerWidget {
         ref.watch(healthMonitorAlertsProvider(date)).valueOrNull ??
         <HealthMetric>{};
     final trends = ref.watch(healthMonitorTrendsProvider(date));
+    final hrvSource = ref.watch(hrvNightSourceProvider(date)).valueOrNull;
     final sleepScore = ref.watch(dayScoresProvider(date)).valueOrNull?.sleep;
     final need = sleepScore?.need;
     final values = <String, (HealthMetric, num?, String)>{
@@ -112,6 +116,9 @@ class HealthMonitorGrid extends ConsumerWidget {
                                 : context.l10n.sleepReference
                           : e.key == 'steps'
                           ? context.l10n.metricStepGoal
+                          // Devices measure HRV differently: say which one.
+                          : e.key == 'hrv' && hrvSource != null
+                          ? dataSourceName(hrvSource)
                           : null,
                       value: e.key == 'sleep' && need != null
                           ? '${need.inHours}h ${(need.inMinutes % 60).toString().padLeft(2, '0')}min'

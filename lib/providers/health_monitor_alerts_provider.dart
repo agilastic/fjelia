@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fjelia_core/models/health_metric.dart';
 import 'package:fjelia_core/models/metric_range_alert.dart';
+
+import '../db/database.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 
@@ -13,13 +15,18 @@ final healthMonitorAlertsProvider =
       final db = ref.watch(databaseProvider);
       final end = DateTime(date.year, date.month, date.day);
       final start = DateTime(end.year, end.month, end.day - 14);
-      final history =
+      final rows =
           await (db.select(db.hrvRecords)..where(
                 (t) =>
                     t.date.isBiggerOrEqualValue(start) &
                     t.date.isSmallerThanValue(end),
               ))
               .get();
+      // HRV only against nights of the same device as this one's.
+      final history = [
+        for (final r in await db.withSameHrvSource([...rows, ?current]))
+          if (r.date.isBefore(end)) r,
+      ];
       final alerts = <HealthMetric>{};
       void check(HealthMetric metric, num? value, Iterable<num?> readings) {
         if (outsideExpandedMetricRange(

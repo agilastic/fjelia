@@ -21,11 +21,18 @@ final healthMonitorTrendsProvider = Provider.family<HealthTrends, DateTime>((
   final current = ref.watch(hrvForDateProvider(date)).valueOrNull;
   final history = ref.watch(hrvRangeProvider(15)).valueOrNull ?? [];
   final before = DateTime(date.year, date.month, date.day);
-  double? delta(double? Function(HrvRecord) read, {double noise = 0}) {
+  // HRV only against nights of the same device as this one's.
+  final sameDevice =
+      ref.watch(hrvSameSourceHistoryProvider(date)).valueOrNull ?? const [];
+  double? delta(
+    double? Function(HrvRecord) read, {
+    double noise = 0,
+    List<HrvRecord>? from,
+  }) {
     final value = current == null ? null : read(current);
     if (value == null) return null;
     final values = [
-      for (final row in history)
+      for (final row in from ?? history)
         if (row.date.isBefore(before))
           if (read(row) case final double reading) reading,
     ];
@@ -36,7 +43,7 @@ final healthMonitorTrendsProvider = Provider.family<HealthTrends, DateTime>((
 
   return (
     rhr: delta((r) => r.restingHeartRate?.toDouble()),
-    hrv: delta((r) => r.hrvLastNight),
+    hrv: delta((r) => r.hrvLastNight, from: sameDevice),
     spo2: delta((r) => r.spo2, noise: 1),
     resp: delta((r) => r.respirationRate, noise: .5),
     stress: delta((r) => r.stressLevel, noise: 5),

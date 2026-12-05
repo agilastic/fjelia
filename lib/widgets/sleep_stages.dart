@@ -2,6 +2,9 @@ import '../theme/fjelia_style.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
+
+import 'data_source_label.dart';
+
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:fjelia_core/models/garmin_data.dart';
@@ -45,22 +48,11 @@ String _duration(Duration d) {
 
 String _clock(DateTime t) => DateFormat.jm().format(t.toLocal()).toLowerCase();
 
-String _sleepSourceLabel(BuildContext context, String source) {
-  final normalized = source.toLowerCase();
-  if (normalized == 'fjelia_ecg') {
-    return 'Fjelia · Polar H10 · ${context.l10n.estimated}';
-  }
-  if (normalized.contains('garmin')) return 'Garmin';
-  if (normalized.contains('coros')) return 'COROS';
-  if (normalized.contains('polar')) return 'Polar';
-  if (normalized.contains('suunto')) return 'Suunto';
-  if (const {'whoop', 'ownoop', 'noop'}.contains(normalized)) return 'Ownoop';
-  if (normalized.contains('aktiia') || normalized.contains('hilo')) {
-    return 'Hilo / Aktiia';
-  }
-  if (normalized.contains('health')) return 'Apple Health';
-  return source;
-}
+String _sleepSourceLabel(BuildContext context, String source) =>
+    // The H10's stages are estimated from its ECG.
+    source.toLowerCase() == 'fjelia_ecg'
+    ? 'Fjelia · Polar H10 · ${context.l10n.estimated}'
+    : dataSourceName(source);
 
 /// Sleep stages of one night: a timeline chart (when the night has stage
 /// data) and the time and share spent in each stage.

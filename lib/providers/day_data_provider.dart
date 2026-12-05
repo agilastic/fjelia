@@ -281,6 +281,32 @@ final hrv30dProvider = FutureProvider<List<HrvRecord>>((ref) {
   return ref.watch(databaseProvider).getHrvRange(30);
 });
 
+/// The two weeks before [date] for its night HRV: only nights measured by
+/// the same device as [date]'s, since devices measure HRV differently.
+final hrvSameSourceHistoryProvider =
+    FutureProvider.family<List<HrvRecord>, DateTime>((ref, date) async {
+      ref.watch(syncStatusListenerProvider);
+      final db = ref.watch(databaseProvider);
+      final day = DateTime(date.year, date.month, date.day);
+      return [
+        for (final r in await db.withSameHrvSource(
+          await db.getHrvRange(15, until: day),
+        ))
+          if (r.date.isBefore(day)) r,
+      ];
+    });
+
+/// The device the night HRV of [date] came from; null without one.
+final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
+  ref,
+  date,
+) async {
+  final row = await ref.watch(hrvForDateProvider(date).future);
+  if (row?.hrvLastNight == null) return null;
+  final sources = await ref.watch(databaseProvider).hrvNightSources([row!]);
+  return sources.values.firstOrNull;
+});
+
 final hrvRangeProvider = FutureProvider.family<List<HrvRecord>, int>((
   ref,
   days,

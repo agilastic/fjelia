@@ -49,17 +49,27 @@ class DailyReadinessService {
         bodyBatteryHighest: r.bodyBatteryHighest,
       );
 
-  Future<List<ReadinessHrvDay>> _hrvBefore(DateTime day, int days) async =>
-      (await _db.getHrvRange(
-        days,
-      )).where((r) => r.date.isBefore(day)).map(_hrv).toList();
+  /// The nights before [day] whose HRV came from the same device as [day]'s
+  /// own: devices measure it differently.
+  Future<List<ReadinessHrvDay>> _hrvBefore(DateTime day, int days) async {
+    final rows = [
+      ...(await _db.getHrvRange(days)).where((r) => r.date.isBefore(day)),
+      ?await _db.getHrvForDate(day),
+    ];
+    return [
+      for (final r in await _db.withSameHrvSource(rows))
+        if (r.date.isBefore(day)) _hrv(r),
+    ];
+  }
 
   Future<List<ReadinessSleepNight>> _sleepBefore(
     DateTime day,
     int days,
-  ) async => (await _db.getSleepRange(
-    days,
-  )).where((r) => r.date.isBefore(day)).map(_sleep).toList();
+  ) async =>
+      (await _db.getSleepRange(days))
+          .where((r) => r.date.isBefore(day))
+          .map(_sleep)
+          .toList();
 
   Future<ReadinessResult> compute(DateTime date) async {
     final day = _day(date);

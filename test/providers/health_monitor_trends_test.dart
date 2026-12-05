@@ -36,11 +36,15 @@ void main() {
       overrides: [
         hrvForDateProvider.overrideWith((ref, date) async => current),
         hrvRangeProvider.overrideWith((ref, days) async => history),
+        hrvSameSourceHistoryProvider.overrideWith(
+          (ref, date) async => history,
+        ),
       ],
     );
     addTearDown(container.dispose);
     await container.read(hrvForDateProvider(today).future);
     await container.read(hrvRangeProvider(15).future);
+    await container.read(hrvSameSourceHistoryProvider(today).future);
     return container.read(healthMonitorTrendsProvider(today));
   }
 
