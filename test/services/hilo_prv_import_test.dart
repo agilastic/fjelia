@@ -5,9 +5,13 @@ import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/db/hilo_archive_database.dart';
+import 'package:fjelia/providers/database_provider.dart';
+import 'package:fjelia/providers/day_data_provider.dart';
+import 'package:fjelia/providers/hilo_archive_provider.dart';
 import 'package:fjelia/services/hilo_archive_store.dart';
 import 'package:fjelia/services/hilo_prv_import.dart';
 import 'package:fjelia/services/hilo_sleep_import.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A 0x80 record ending at [end] with [asleep] seconds asleep (synthetic).
@@ -173,5 +177,31 @@ void main() {
 
     // Days later the night is not computed again.
     expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 6)), 0);
+  });
+
+  test('the HRV view alone computes the bracelet\'s nights', () async {
+    final day = DateTime.now();
+    night(DateTime(day.year, day.month, day.day - 1));
+    for (final h in [1, 2]) {
+      record('n$h', DateTime(day.year, day.month, day.day - 1, h), 950, 1050);
+    }
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        hiloArchiveProvider.overrideWith((_) => store),
+        savedEcgSleepSummaryBackfillProvider.overrideWith((_) async {}),
+      ],
+    );
+    addTearDown(container.dispose);
+    final seen = <List<HrvNightSource>>[];
+    container.listen(
+      hrvNightsBySourceProvider,
+      (_, next) => seen.add(next.valueOrNull ?? const []),
+      fireImmediately: true,
+    );
+    for (var i = 0; i < 300 && !seen.any((s) => s.isNotEmpty); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(seen.lastWhere((s) => s.isNotEmpty).single.source, hiloSleepSource);
   });
 }

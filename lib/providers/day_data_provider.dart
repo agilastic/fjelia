@@ -29,6 +29,8 @@ import 'package:fjelia_views/fjelia_views.dart'
 export 'package:fjelia_views/fjelia_views.dart' show buildBpSummaryFromRecords;
 
 import '../services/ecg_storage_service.dart';
+import '../services/hilo_prv_import.dart';
+import 'hilo_archive_provider.dart';
 
 import 'package:fjelia_core/utils/log.dart';
 
@@ -301,11 +303,27 @@ final hrvSameSourceHistoryProvider =
       ];
     });
 
+/// The bracelet's night pulse variability, computed from its archive when
+/// the app starts and after each sync; nights done are not computed again.
+/// A failure never blocks the HRV views.
+final hiloPrvImportProvider = FutureProvider<void>((ref) async {
+  ref.watch(syncStatusListenerProvider);
+  try {
+    await importHiloPrv(
+      ref.read(hiloArchiveProvider),
+      ref.read(databaseProvider),
+    );
+  } catch (e) {
+    debugPrint('[HiloPrv] import failed: $e');
+  }
+});
+
 /// Every device's own night HRV of the last year, oldest first: the
 /// bracelet's pulse variability and the H10's ECG beside the watches'.
 final hrvNightsBySourceProvider = FutureProvider<List<HrvNightSource>>((ref) {
   ref.watch(syncStatusListenerProvider);
   ref.watch(savedEcgSleepSummaryBackfillProvider);
+  ref.watch(hiloPrvImportProvider);
   return ref.watch(databaseProvider).getHrvNightsBySource(400);
 });
 

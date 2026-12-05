@@ -12,8 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/day_data_provider.dart';
 import 'app_widgets.dart';
 import 'data_gap_card.dart';
-import 'hrv_combined_card.dart';
 import 'hrv_device_nights_card.dart';
+import 'hrv_finish_prompt.dart';
 import '../screens/activities/load_visuals.dart';
 import '../l10n/metric_text.dart';
 
@@ -216,17 +216,11 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
                   ),
                 ],
               ),
-              if (widget.metric == HealthMetric.hrv)
-                HrvCombinedCard(
-                  start: start,
-                  end: end,
-                  sleepPoints: points,
-                  average: window.average,
-                  averageLabel: context.l10n.metricAvgShort(days),
-                ),
-              if (widget.metric == HealthMetric.hrv)
-                HrvDeviceNightsCard(start: start, end: end)
-              else ...[
+              // Night HRV: one chart, a line per device.
+              if (widget.metric == HealthMetric.hrv) ...[
+                HrvDeviceNightsCard(start: start, end: end),
+                const HrvFinishPrompt(),
+              ] else ...[
                 HistoryChart(
                   points: points,
                   bars: widget.metric == HealthMetric.steps,
@@ -248,14 +242,6 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
                     ),
                   ),
               ],
-              if (widget.metric == HealthMetric.hrv)
-                Padding(
-                  padding: EdgeInsets.only(top: 14),
-                  child: Text(
-                    context.l10n.overnightHrvReflectsRecoveryCompare,
-                    style: TextStyle(fontSize: 11, color: muted, height: 1.4),
-                  ),
-                ),
             ],
           );
         },

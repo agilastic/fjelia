@@ -1,6 +1,11 @@
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
+import 'package:drift/native.dart';
+import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
+import 'package:fjelia/providers/metric_history_provider.dart';
+import 'package:fjelia_core/models/chart_point.dart';
+import 'package:fjelia/widgets/metric_detail_sheet.dart';
 import 'package:fjelia/widgets/hrv_device_nights_card.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -63,14 +68,68 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a single device is already the chart above: no card', (
-    tester,
-  ) async {
+  testWidgets('a single device is one line', (tester) async {
     await show(tester, [
       for (var d = 0; d < 14; d++) night(d, 'garmin_api', 40),
     ]);
     await tester.pumpAndSettle();
+    expect(
+      tester.widget<LineChart>(find.byType(LineChart)).data.lineBarsData,
+      hasLength(1),
+    );
+  });
+
+  testWidgets('no device in view says so', (tester) async {
+    await show(tester, const []);
+    await tester.pumpAndSettle();
     expect(find.byType(LineChart), findsNothing);
+    expect(find.text('No HRV readings in this period'), findsOneWidget);
+  });
+
+  testWidgets('the HRV sheet is one chart of all devices, nothing else', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          selectedDateProvider.overrideWith((_) => DateTime(2026, 12, 5)),
+          metricHistoryProvider(HealthMetric.hrv).overrideWith(
+            (_) async => [ChartPoint(DateTime(2026, 12, 5), 28.8)],
+          ),
+          hrvNightsBySourceProvider.overrideWith(
+            (ref) async => [
+              night(13, 'garmin_api', 40),
+              night(13, 'fjelia_ecg', 28.8),
+              night(13, 'hilo_ble', 27.5, .91),
+            ],
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: MetricDetailSheet(metric: HealthMetric.hrv),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(LineChart), findsOneWidget);
+    expect(find.byType(HrvDeviceNightsCard), findsOneWidget);
+    // No spot-reading tiles, no posture switch.
+    expect(find.byType(SegmentedButton<String>), findsNothing);
+    expect(find.text('Before training'), findsNothing);
+    expect(find.text('Resting'), findsNothing);
+    expect(tester.takeException(), isNull);
+    // The database's streams close with the tree.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
   });
 
   test('every device keeps its color', () {

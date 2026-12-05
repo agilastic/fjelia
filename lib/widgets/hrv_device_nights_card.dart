@@ -57,8 +57,7 @@ List<HrvDeviceNights> hrvDevicesIn(
 }
 
 /// Night HRV with one line per device, each with its own average: devices
-/// measure HRV differently, so a device is only compared with itself. Shown
-/// when more than one device measured nights in view.
+/// measure HRV differently, so a device is only compared with itself.
 class HrvDeviceNightsCard extends ConsumerWidget {
   const HrvDeviceNightsCard({
     super.key,
@@ -71,9 +70,14 @@ class HrvDeviceNightsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final all = ref.watch(hrvNightsBySourceProvider).valueOrNull ?? const [];
     final devices = hrvDevicesIn(all, start, end);
-    if (devices.length < 2) return const SizedBox.shrink();
+    if (devices.isEmpty) {
+      return SizedBox(
+        height: 180,
+        child: EmptyState(context.l10n.noHrvReadingsInThis),
+      );
+    }
     return Padding(
-      padding: const EdgeInsets.only(top: 22),
+      padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -88,8 +92,8 @@ class HrvDeviceNightsCard extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           Wrap(
-            spacing: 14,
-            runSpacing: 8,
+            spacing: 18,
+            runSpacing: 10,
             children: [for (final d in devices) _Legend(d)],
           ),
           const SizedBox(height: 14),
@@ -116,27 +120,35 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = hrvDeviceColor(device.source);
     final name = dataSourceName(device.source);
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 14,
-          height: 3,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(2),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 14,
+              height: 3,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              device.estimated ? '$name · ${context.l10n.estimated}' : name,
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 20, top: 2),
+          child: Text(
+            'Ø ${device.average.fixed(0)} ms · '
+            '${context.l10n.hrvNightCount(device.nights.length)}',
+            style: TextStyle(fontSize: 10, color: muted),
           ),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          device.estimated ? '$name · ${context.l10n.estimated}' : name,
-          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          'Ø ${device.average.fixed(0)} ms · '
-          '${context.l10n.hrvNightCount(device.nights.length)}',
-          style: TextStyle(fontSize: 10, color: muted),
         ),
       ],
     );
