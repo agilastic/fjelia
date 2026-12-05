@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -9,8 +10,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/ecg.dart';
 import 'package:fjelia_core/models/ecg_sleep_staging.dart';
+import 'package:fjelia_core/services/ecg_analysis.dart' show analyzeEcg;
+
 import 'pdf_text_extractor.dart';
 import 'source_priority_service.dart'
     show SourceGroup, priorityForGroup, shouldOverwrite;
@@ -58,9 +62,9 @@ EcgImport decodeEcgImport(Uint8List bytes) {
           lines[headerIndex].trim().isEmpty)) {
     final line = lines[headerIndex++];
     if (line.startsWith('# fjelia-ecg-v1 ')) {
-      meta =
-          jsonDecode(line.substring('# fjelia-ecg-v1 '.length))
-              as Map<String, dynamic>;
+      meta = jsonDecode(
+        line.substring('# fjelia-ecg-v1 '.length),
+      ) as Map<String, dynamic>;
     }
   }
   if (headerIndex >= lines.length) {
@@ -165,6 +169,9 @@ class EcgStorageService {
   final Future<List<String>> Function(SourceGroup) _priority;
 
   static const _source = 'fjelia_ecg';
+
+  /// 2: the night's HRV is written too, so older nights are summarised again.
+  static const _summaryVersion = 2;
 
   /// The columns of one night's stage measurement; they move as one, the
   /// same set the summary merge treats as a night.
@@ -409,7 +416,7 @@ class EcgStorageService {
       throw StateError('Sleep-stage estimation is only for sleep recordings.');
     }
     metadata['sleep_stage_estimate'] = estimate.toJson();
-    metadata['sleep_stage_summary_version'] = 1;
+    metadata['sleep_stage_summary_version'] = _summaryVersion;
     metadata['sleep_stage_summary_step_seconds'] = 300;
     metadata['sleep_stage_summary_priority'] = await _priority(
       SourceGroup.sleep,
@@ -437,6 +444,7 @@ class EcgStorageService {
     final sleepStart = phases.first.start;
     final sleepEnd = phases.last.end;
     final date = DateTime(sleepEnd.year, sleepEnd.month, sleepEnd.day);
+    final hrv = await _sleepRmssd(row, sleepStart, sleepEnd);
     await db.transaction(() async {
       // The night this summary may replace: kept so it comes back when the
       // athlete ranks its source above the H10 again.
@@ -464,6 +472,17 @@ class EcgStorageService {
           source: const Value(_source),
         ),
       );
+      // The night's HRV for the health monitor: the source priority decides
+      // whether a watch's value stays.
+      if (hrv != null) {
+        await db.upsertHrv(
+          HrvRecordsCompanion(
+            date: Value(date),
+            hrvLastNight: Value(hrv),
+            source: const Value(_source),
+          ),
+        );
+      }
       if (before != null &&
           before.source != _source &&
           (await _night(date))?.source == _source) {
@@ -471,6 +490,29 @@ class EcgStorageService {
       }
       await _writeMetadata(id, metadata);
     });
+  }
+
+  /// RMSSD of the clean beats between falling asleep and waking, in ms, as
+  /// the ECG analysis finds them; null when there are too few.
+  Future<double?> _sleepRmssd(
+    EcgRecording row,
+    DateTime start,
+    DateTime end,
+  ) async {
+    final hz = row.sampleRateHz!;
+    final recorded = row.recordedAt.toUtc();
+    final asleep = [
+      for (final c in await chunks(row.recordingId))
+        if (!recorded
+                .add(Duration(microseconds: c.offsetUs))
+                .isBefore(start.toUtc()) &&
+            recorded
+                .add(Duration(microseconds: c.offsetUs))
+                .isBefore(end.toUtc()))
+          c,
+    ];
+    if (asleep.isEmpty) return null;
+    return Isolate.run(() => analyzeEcg(asleep, hz).heartRate?.rmssd);
   }
 
   Future<void> _writeMetadata(String id, Map<String, dynamic> metadata) =>
@@ -590,7 +632,7 @@ class EcgStorageService {
       final previousPriority =
           (metadata['sleep_stage_summary_priority'] as List?)?.cast<String>();
       final alreadyCurrent =
-          metadata['sleep_stage_summary_version'] == 1 &&
+          metadata['sleep_stage_summary_version'] == _summaryVersion &&
           metadata['sleep_stage_summary_step_seconds'] == 300 &&
           previousPriority != null &&
           previousPriority.length == currentPriority.length &&
@@ -616,7 +658,7 @@ class EcgStorageService {
           await _restoreNight(date, displaced);
           metadata
             ..remove('displaced_night')
-            ..['sleep_stage_summary_version'] = 1
+            ..['sleep_stage_summary_version'] = _summaryVersion
             ..['sleep_stage_summary_step_seconds'] = 300
             ..['sleep_stage_summary_priority'] = currentPriority;
           await _writeMetadata(row.recordingId, metadata);
@@ -676,9 +718,8 @@ class EcgStorageService {
       }
     }
     final dir = directory ?? await getTemporaryDirectory();
-    return File(
-      '${dir.path}/fjelia_ecg_${_fileId(row.recordingId)}.csv',
-    ).writeAsString(output.toString(), flush: true);
+    return File('${dir.path}/fjelia_ecg_${_fileId(row.recordingId)}.csv')
+        .writeAsString(output.toString(), flush: true);
   }
 
   /// Exports overnight raw signals as a pair of CSV files. Timestamps use the
@@ -706,8 +747,7 @@ class EcgStorageService {
       'recorded_at': row.recordedAt.toUtc().toIso8601String(),
       'source': row.source,
       'device_name': row.deviceName,
-      'time_basis':
-          'Polar device clock, nanoseconds since 2000-01-01; not UTC synchronized',
+      'time_basis': 'Polar device clock, nanoseconds since 2000-01-01; not UTC synchronized',
     });
     ecgSink
       ..writeln('# fjelia-sleep-ecg-v1 $common')
@@ -822,9 +862,8 @@ class EcgStorageService {
         ],
     ];
     final dir = directory ?? await getTemporaryDirectory();
-    return File(
-      '${dir.path}/fjelia_ecg_metadata.csv',
-    ).writeAsString(lines.map((r) => r.map(cell).join(',')).join('\n'));
+    return File('${dir.path}/fjelia_ecg_metadata.csv')
+        .writeAsString(lines.map((r) => r.map(cell).join(',')).join('\n'));
   }
 
   /// Extracts selectable text from an imported ECG PDF for an explicitly

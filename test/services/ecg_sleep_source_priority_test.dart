@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
@@ -114,5 +115,68 @@ void main() {
       ),
     );
     expect((await db.getSleepForDate(day))!.totalSleepSeconds, 6 * 3600);
+  });
+
+  /// Ten minutes of synthetic ECG from the start of the night (no real
+  /// data): R waves with intervals of 950 and 1050 ms in turn, so an RMSSD
+  /// of 100 ms.
+  Future<void> heartbeats() async {
+    const hz = 130.0;
+    final beats = <double>[];
+    for (var t = .5; t < 600; t += beats.length.isEven ? .95 : 1.05) {
+      beats.add(t);
+    }
+    final samples = <int>[];
+    for (var i = 0; i < 600 * hz; i++) {
+      final t = i / hz;
+      var v = 0.0;
+      for (final b in beats) {
+        final d = t - b;
+        if (d.abs() > .5) continue;
+        v +=
+            1500 * math.exp(-math.pow(d / .012, 2)) +
+            250 * math.exp(-math.pow((d - .25) / .05, 2));
+      }
+      samples.add(v.round());
+    }
+    for (var c = 0; c * 73 < samples.length; c++) {
+      final part = samples.sublist(
+        c * 73,
+        math.min(samples.length, c * 73 + 73),
+      );
+      await db
+          .into(db.ecgSampleChunks)
+          .insert(
+            EcgSampleChunksCompanion.insert(
+              recordingId: 'h10',
+              sequence: c,
+              dataJson: jsonEncode({
+                'offset_us': (c * 73 / hz * 1e6).round(),
+                'uv': part,
+              }),
+            ),
+          );
+    }
+  }
+
+  test('the H10 night gives the night HRV, unless a watch ranks first', () async {
+    await heartbeats();
+    order = ['fjelia_ecg', 'garmin_api'];
+    await ecg.reprocessSavedSleepStageSummaries();
+    final hrv = (await db.getHrvForDate(day))!;
+    expect(hrv.hrvLastNight, closeTo(100, 10));
+    expect(hrv.source, 'fjelia_ecg');
+
+    // Garmin first: Garmin's own value replaces it, a later H10 one stays out.
+    order = ['garmin_api', 'fjelia_ecg'];
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        hrvLastNight: const Value(38),
+        source: const Value('garmin_api'),
+      ),
+    );
+    await ecg.reprocessSavedSleepStageSummaries();
+    expect((await db.getHrvForDate(day))!.hrvLastNight, 38);
   });
 }
