@@ -11430,4 +11430,22 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return 'Hors ligne v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'VFC du sommeil par appareil';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Chaque appareil mesure la VFC à sa manière : chaque ligne n\'est comparée qu\'à elle-même. La valeur du bracelet est estimée à partir du pouls au poignet.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nuits',
+      one: '1 nuit',
+    );
+    return '$_temp0';
+  }
 }

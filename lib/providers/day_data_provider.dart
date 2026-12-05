@@ -301,6 +301,14 @@ final hrvSameSourceHistoryProvider =
       ];
     });
 
+/// Every device's own night HRV of the last year, oldest first: the
+/// bracelet's pulse variability and the H10's ECG beside the watches'.
+final hrvNightsBySourceProvider = FutureProvider<List<HrvNightSource>>((ref) {
+  ref.watch(syncStatusListenerProvider);
+  ref.watch(savedEcgSleepSummaryBackfillProvider);
+  return ref.watch(databaseProvider).getHrvNightsBySource(400);
+});
+
 /// The device the night HRV of [date] came from; null without one.
 final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
   ref,
@@ -308,7 +316,7 @@ final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
 ) async {
   final row = await ref.watch(hrvForDateProvider(date).future);
   if (row?.hrvLastNight == null) return null;
-  final sources = await ref.watch(databaseProvider).hrvNightSources([row!]);
+  final sources = await ref.watch(databaseProvider).hrvSourcesOfNights([row!]);
   return sources.values.firstOrNull;
 });
 

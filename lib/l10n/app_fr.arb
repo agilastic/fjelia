@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Règles de Fjelia",
   "sleepStagesNotMeasured": "Cet appareil enregistre quand tu dors, pas tes phases de sommeil.",
   "bpOfflineV2Legend": "Estimation hors ligne v2 : onde de pouls et heure de la journée (recherche)",
-  "bpOfflineV2Average": "Hors ligne v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}"
+  "bpOfflineV2Average": "Hors ligne v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "hrvByDeviceTitle": "VFC du sommeil par appareil",
+  "hrvByDeviceNote": "Chaque appareil mesure la VFC à sa manière : chaque ligne n'est comparée qu'à elle-même. La valeur du bracelet est estimée à partir du pouls au poignet.",
+  "hrvNightCount": "{count, plural, one{1 nuit} other{{count} nuits}}"
 }

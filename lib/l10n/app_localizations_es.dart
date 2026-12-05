@@ -11405,4 +11405,22 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return 'Sin conexión v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'VFC del sueño por dispositivo';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Cada dispositivo mide la VFC a su manera, así que cada línea solo se compara consigo misma. El valor de la pulsera se estima a partir del pulso en la muñeca.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count noches',
+      one: '1 noche',
+    );
+    return '$_temp0';
+  }
 }

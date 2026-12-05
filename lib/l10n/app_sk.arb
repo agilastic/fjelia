@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Pravidlá Fjelie",
   "sleepStagesNotMeasured": "Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku.",
   "bpOfflineV2Legend": "Offline odhad v2: pulzová vlna a denná doba (výskum)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}",
+  "hrvByDeviceTitle": "HRV spánku podľa zariadenia",
+  "hrvByDeviceNote": "Každé zariadenie meria HRV po svojom, preto sa každá čiara porovnáva len sama so sebou. Hodnota náramku je odhadnutá z pulzu na zápästí.",
+  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noci} many{{count} noci} other{{count} nocí}}"
 }

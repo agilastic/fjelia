@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Regles de Fjelia",
   "sleepStagesNotMeasured": "Aquest dispositiu registra quan dorms, no les fases del son.",
   "bpOfflineV2Legend": "Estimació fora de línia v2: ona de pols i hora del dia (recerca)",
-  "bpOfflineV2Average": "Fora de línia v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}"
+  "bpOfflineV2Average": "Fora de línia v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
+  "hrvByDeviceTitle": "VFC del son per dispositiu",
+  "hrvByDeviceNote": "Cada dispositiu mesura la VFC a la seva manera, així que cada línia només es compara amb ella mateixa. El valor de la polsera s'estima a partir del pols al canell.",
+  "hrvNightCount": "{count, plural, one{1 nit} other{{count} nits}}"
 }

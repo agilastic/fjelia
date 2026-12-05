@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Fjelias regler",
   "sleepStagesNotMeasured": "Denne enheten registrerer når du sover, ikke søvnfasene dine.",
   "bpOfflineV2Legend": "Offline-estimat v2: pulsbølge og tid på døgnet (forskning)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}",
+  "hrvByDeviceTitle": "Søvn-HRV per enhet",
+  "hrvByDeviceNote": "Hver enhet måler HRV på sin egen måte, så hver linje sammenlignes bare med seg selv. Armbåndets verdi er estimert fra pulsen ved håndleddet.",
+  "hrvNightCount": "{count, plural, one{1 natt} other{{count} netter}}"
 }

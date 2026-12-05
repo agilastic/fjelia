@@ -1,0 +1,177 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:fjelia/db/database.dart';
+import 'package:fjelia/db/hilo_archive_database.dart';
+import 'package:fjelia/services/hilo_archive_store.dart';
+import 'package:fjelia/services/hilo_prv_import.dart';
+import 'package:fjelia/services/hilo_sleep_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// A 0x80 record ending at [end] with [asleep] seconds asleep (synthetic).
+List<int> _window(DateTime end, int asleep) {
+  final b = ByteData(18)
+    ..setUint8(0, 0x80)
+    ..setUint8(1, 16)
+    ..setUint32(2, end.millisecondsSinceEpoch ~/ 1000, Endian.little)
+    ..setUint16(8, asleep, Endian.little)
+    ..setUint16(16, 600 - asleep, Endian.little);
+  return b.buffer.asUint8List();
+}
+
+/// A synthetic 30 s night recording in the band's framing (no real data):
+/// beats [a] and [b] ms apart in turn, each a fast rise and an exponential
+/// fall, upside down as light is.
+List<Uint8List> _recording(DateTime start, double a, double b) {
+  final onsets = <double>[.3];
+  while (onsets.last < 29) {
+    onsets.add(onsets.last + (onsets.length.isOdd ? a : b) / 1000);
+  }
+  final payload = BytesBuilder()
+    ..add(
+      (ByteData(4)..setUint32(0, start.millisecondsSinceEpoch ~/ 1000)).buffer
+          .asUint8List(),
+    )
+    ..add([0, 12, 0, 100, 1, 12]);
+  for (var i = 0; i < 3000; i++) {
+    final t = i / 100;
+    var v = 0.0;
+    for (final o in onsets) {
+      final d = t - o - .15;
+      if (d < -.3 || d > 1.5) continue;
+      v += d < 0
+          ? math.exp(-math.pow(d / .06, 2))
+          : math.exp(-d / .3) + .1 * math.exp(-math.pow((d - .3) / .05, 2));
+    }
+    final s = -(10000 * v).round() & 0xffffff;
+    payload.add([s >> 16, s >> 8 & 0xff, s & 0xff]);
+  }
+  payload.add(List.filled(13, 14));
+  final bytes = payload.takeBytes();
+  return [
+    for (var o = 0; o < bytes.length; o += 241)
+      Uint8List.fromList([
+        o == 0 ? 0xc7 : 0x47,
+        o ~/ 241,
+        math.min(241, bytes.length - o),
+        ...bytes.sublist(o, math.min(bytes.length, o + 241)),
+      ]),
+  ];
+}
+
+Map<String, dynamic> _event(
+  String session,
+  int seq,
+  String kind,
+  String transfer, {
+  List<int>? bytes,
+}) => {
+  'sessionId': session,
+  'sequence': seq,
+  'receivedAt': '2026-12-02T09:00:00.000Z',
+  'elapsedUs': seq * 1000,
+  'kind': kind,
+  'transfer': transfer,
+  'service': 'service',
+  'characteristic': 'characteristic',
+  'direction': bytes == null ? null : 'rx_notification',
+  'bytes': bytes,
+  'metadata': kind == 'start'
+      ? {'deviceId': 'band-A', 'ownerKey': 'owner-A'}
+      : kind == 'end'
+      ? {'status': 'complete'}
+      : <String, dynamic>{},
+};
+
+void main() {
+  setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
+  tearDownAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = false);
+  late HiloArchiveStore store;
+  late AppDatabase db;
+  setUp(() {
+    store = HiloArchiveStore(HiloArchiveDatabase(NativeDatabase.memory()));
+    db = AppDatabase(
+      NativeDatabase.memory(),
+      metricPriorityReader: (_) async => ['garmin_api', hiloSleepSource],
+    );
+  });
+  tearDown(() async {
+    await store.close();
+    await db.close();
+  });
+
+  /// Asleep from 23:00 to 06:30 local time, the night ending on [day].
+  void night(DateTime day) {
+    final evening = DateTime(day.year, day.month, day.day - 1, 22);
+    final stream = <int>[];
+    for (var i = 1; i <= 60; i++) {
+      final end = evening.add(Duration(minutes: 10 * i));
+      final asleep =
+          end.isAfter(evening.add(const Duration(hours: 1))) &&
+              !end.isAfter(evening.add(const Duration(hours: 8, minutes: 30)))
+          ? 600
+          : 0;
+      stream.addAll(_window(end.toUtc(), asleep));
+    }
+    store.capture(_event('ctx', 0, 'start', 'context'));
+    var seq = 1;
+    for (var o = 0; o < stream.length; o += 240) {
+      final part = stream.sublist(o, math.min(stream.length, o + 240));
+      store.capture(
+        _event(
+          'ctx',
+          seq,
+          'frame',
+          'context',
+          bytes: [0x02, seq & 0xff, seq >> 8, 0, ...part],
+        ),
+      );
+      seq++;
+    }
+    store.capture(_event('ctx', seq, 'end', 'context'));
+  }
+
+  void record(String session, DateTime start, double a, double b) {
+    store.capture(_event(session, 0, 'start', 'raw'));
+    var seq = 1;
+    for (final f in _recording(start, a, b)) {
+      store.capture(_event(session, seq++, 'frame', 'raw', bytes: f));
+    }
+    store.capture(_event(session, seq, 'end', 'raw'));
+  }
+
+  test('the night pulse variability is the bracelet\'s own night HRV, '
+      'beside the watch\'s and never merged into it', () async {
+    final day = DateTime(2026, 12, 2);
+    night(day);
+    // Three recordings while asleep: 950 and 1050 ms in turn, RMSSD 100.
+    for (final h in [1, 2, 3]) {
+      record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+    }
+    // In the afternoon, awake: not part of the night.
+    record('day', DateTime(2026, 12, 2, 15), 900, 1100);
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        hrvLastNight: const Value(40),
+        source: const Value('garmin_api'),
+      ),
+    );
+
+    final now = DateTime(2026, 12, 2, 18);
+    expect(await importHiloPrv(store, db, now: now), 1);
+    final nights = await db.getHrvNightsBySource(10000);
+    final hilo = nights.singleWhere((n) => n.source == hiloSleepSource);
+    expect(hilo.date, day);
+    expect(hilo.rmssd, closeTo(100, 8));
+    expect(hilo.coverage, 1);
+    expect(nights.singleWhere((n) => n.source == 'garmin_api').rmssd, 40);
+    // The night's HRV stays the watch's.
+    expect((await db.getHrvForDate(day))!.hrvLastNight, 40);
+
+    // Days later the night is not computed again.
+    expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 6)), 0);
+  });
+}

@@ -1,6 +1,9 @@
 import '../l10n/l10n_ext.dart';
+
 import 'package:fjelia_core/models/health_metric.dart';
+
 import '../providers/metric_history_provider.dart';
+
 export 'package:fjelia_core/models/health_metric.dart';
 
 import 'package:flutter/material.dart';
@@ -10,6 +13,7 @@ import '../providers/day_data_provider.dart';
 import 'app_widgets.dart';
 import 'data_gap_card.dart';
 import 'hrv_combined_card.dart';
+import 'hrv_device_nights_card.dart';
 import '../screens/activities/load_visuals.dart';
 import '../l10n/metric_text.dart';
 
@@ -219,7 +223,9 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
                   sleepPoints: points,
                   average: window.average,
                   averageLabel: context.l10n.metricAvgShort(days),
-                )
+                ),
+              if (widget.metric == HealthMetric.hrv)
+                HrvDeviceNightsCard(start: start, end: end)
               else ...[
                 HistoryChart(
                   points: points,

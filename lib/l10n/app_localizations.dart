@@ -19406,6 +19406,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
   String bpOfflineV2Average(int systolic, int diastolic, int count);
+
+  /// No description provided for @hrvByDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep HRV by device'**
+  String get hrvByDeviceTitle;
+
+  /// No description provided for @hrvByDeviceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each device measures HRV its own way, so each line is compared only with itself. The bracelet\'s value is estimated from the pulse at the wrist.'**
+  String get hrvByDeviceNote;
+
+  /// No description provided for @hrvNightCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 night} other{{count} nights}}'**
+  String hrvNightCount(int count);
 }
 
 class _AppLocalizationsDelegate

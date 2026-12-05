@@ -11329,4 +11329,22 @@ class AppLocalizationsDa extends AppLocalizations {
     );
     return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'Søvn-HRV pr. enhed';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Hver enhed måler HRV på sin egen måde, så hver linje sammenlignes kun med sig selv. Armbåndets værdi er estimeret ud fra pulsen ved håndleddet.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nætter',
+      one: '1 nat',
+    );
+    return '$_temp0';
+  }
 }

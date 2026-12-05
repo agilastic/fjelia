@@ -5918,5 +5918,8 @@
   "briefingSourceRules": "Regras da Fjelia",
   "sleepStagesNotMeasured": "Este dispositivo regista quando dormes, não as fases do sono.",
   "bpOfflineV2Legend": "Estimativa offline v2: onda de pulso e hora do dia (investigação)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} gravação} other{{count} gravações}}",
+  "hrvByDeviceTitle": "VFC do sono por dispositivo",
+  "hrvByDeviceNote": "Cada dispositivo mede a VFC à sua maneira, por isso cada linha só é comparada consigo mesma. O valor da pulseira é estimado a partir do pulso.",
+  "hrvNightCount": "{count, plural, one{1 noite} other{{count} noites}}"
 }

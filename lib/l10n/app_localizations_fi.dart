@@ -11372,4 +11372,22 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'Unen HRV laitteittain';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Jokainen laite mittaa HRV:n omalla tavallaan, joten kutakin viivaa verrataan vain itseensä. Rannekkeen arvo on arvioitu ranteen pulssista.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yötä',
+      one: '1 yö',
+    );
+    return '$_temp0';
+  }
 }

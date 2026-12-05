@@ -170,8 +170,9 @@ class EcgStorageService {
 
   static const _source = 'fjelia_ecg';
 
-  /// 2: the night's HRV is written too, so older nights are summarised again.
-  static const _summaryVersion = 2;
+  /// 2: the night's HRV is written too; 3: also kept as the H10's own
+  /// (beside the other devices'), so older nights are summarised again.
+  static const _summaryVersion = 3;
 
   /// The columns of one night's stage measurement; they move as one, the
   /// same set the summary merge treats as a night.

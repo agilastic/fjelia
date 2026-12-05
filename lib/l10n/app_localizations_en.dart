@@ -11342,4 +11342,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'Sleep HRV by device';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Each device measures HRV its own way, so each line is compared only with itself. The bracelet\'s value is estimated from the pulse at the wrist.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return '$_temp0';
+  }
 }

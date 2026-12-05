@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Fjelian säännöt",
   "sleepStagesNotMeasured": "Tämä laite tallentaa, milloin nukut, ei unen vaiheita.",
   "bpOfflineV2Legend": "Offline-arvio v2: pulssiaalto ja kellonaika (tutkimus)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
+  "hrvByDeviceTitle": "Unen HRV laitteittain",
+  "hrvByDeviceNote": "Jokainen laite mittaa HRV:n omalla tavallaan, joten kutakin viivaa verrataan vain itseensä. Rannekkeen arvo on arvioitu ranteen pulssista.",
+  "hrvNightCount": "{count, plural, one{1 yö} other{{count} yötä}}"
 }

@@ -5918,5 +5918,8 @@
   "briefingSourceRules": "Reguły Fjelii",
   "sleepStagesNotMeasured": "To urządzenie rejestruje, kiedy śpisz, a nie fazy snu.",
   "bpOfflineV2Legend": "Szacunek offline v2: fala tętna i pora dnia (badania)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}",
+  "hrvByDeviceTitle": "HRV snu według urządzenia",
+  "hrvByDeviceNote": "Każde urządzenie mierzy HRV na swój sposób, więc każda linia jest porównywana tylko ze sobą. Wartość opaski jest szacowana z tętna na nadgarstku.",
+  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noce} many{{count} nocy} other{{count} nocy}}"
 }

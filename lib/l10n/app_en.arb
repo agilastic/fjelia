@@ -6304,5 +6304,15 @@
         "type": "int"
       }
     }
+  },
+  "hrvByDeviceTitle": "Sleep HRV by device",
+  "hrvByDeviceNote": "Each device measures HRV its own way, so each line is compared only with itself. The bracelet's value is estimated from the pulse at the wrist.",
+  "hrvNightCount": "{count, plural, one{1 night} other{{count} nights}}",
+  "@hrvNightCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -11387,4 +11387,24 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'HRV spánku podľa zariadenia';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Každé zariadenie meria HRV po svojom, preto sa každá čiara porovnáva len sama so sebou. Hodnota náramku je odhadnutá z pulzu na zápästí.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nocí',
+      many: '$count noci',
+      few: '$count noci',
+      one: '1 noc',
+    );
+    return '$_temp0';
+  }
 }

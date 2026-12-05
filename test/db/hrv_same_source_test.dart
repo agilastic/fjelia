@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
@@ -44,7 +46,7 @@ void main() {
 
   test('a night is compared only with nights of its own device', () async {
     final rows = await db.getHrvRange(15);
-    final sources = await db.hrvNightSources(rows);
+    final sources = await db.hrvSourcesOfNights(rows);
     expect(sources[ago(0)], 'fjelia_ecg');
     expect(sources[ago(5)], 'garmin_api');
     final same = await db.withSameHrvSource(rows);
@@ -91,6 +93,58 @@ void main() {
     expect(dataSourceName('garmin_api'), 'Garmin');
     expect(dataSourceName('hilo_ble'), 'Hilo / Aktiia');
     expect(dataSourceName('health_connect'), 'Apple Health');
+  });
+
+  test('each device keeps its own night, also the one that loses', () async {
+    // Garmin ranks first: it takes the night, the H10's value stays its own.
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(ago(0)),
+        hrvLastNight: const Value(38),
+        source: const Value('garmin_api'),
+      ),
+    );
+    expect((await db.getHrvForDate(ago(0)))!.hrvLastNight, 38);
+    final today = {
+      for (final n in await db.getHrvNightsBySource(30))
+        if (n.date == ago(0)) n.source: n.rmssd,
+    };
+    expect(today, {'fjelia_ecg': 26.0, 'garmin_api': 38.0});
+    final all = await db.getHrvNightsBySource(30);
+    expect(all.where((n) => n.source == 'garmin_api'), hasLength(8));
+  });
+
+  test('an older database keeps its nights under their device', () async {
+    final file = File(
+      '${Directory.systemTemp.createTempSync().path}/db.sqlite',
+    );
+    final old = AppDatabase(NativeDatabase(file));
+    await old.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(ago(1)),
+        hrvLastNight: const Value(41),
+        source: const Value('mixed'),
+      ),
+      metricSources: const {'hrv_last_night': 'garmin_api'},
+    );
+    await old.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(ago(2)),
+        hrvLastNight: const Value(35),
+        source: const Value('coros'),
+      ),
+    );
+    await old.customStatement('DROP TABLE hrv_night_sources');
+    await old.customStatement('PRAGMA user_version = 78');
+    await old.close();
+
+    final migrated = AppDatabase(NativeDatabase(file));
+    addTearDown(migrated.close);
+    final nights = {
+      for (final n in await migrated.getHrvNightsBySource(30))
+        n.source: n.rmssd,
+    };
+    expect(nights, {'garmin_api': 41.0, 'coros': 35.0});
   });
 }
 

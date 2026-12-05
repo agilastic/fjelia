@@ -4755,5 +4755,8 @@
   "briefingSourceRules": "Regole di Fjelia",
   "sleepStagesNotMeasured": "Questo dispositivo registra quando dormi, non le fasi del sonno.",
   "bpOfflineV2Legend": "Stima offline v2: onda del polso e ora del giorno (ricerca)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
+  "hrvByDeviceTitle": "HRV del sonno per dispositivo",
+  "hrvByDeviceNote": "Ogni dispositivo misura l'HRV a modo suo, quindi ogni linea si confronta solo con sé stessa. Il valore del bracciale è stimato dal polso.",
+  "hrvNightCount": "{count, plural, one{1 notte} other{{count} notti}}"
 }

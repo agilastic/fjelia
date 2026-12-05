@@ -4788,5 +4788,8 @@
   "briefingSourceRules": "Fjelia-Regeln",
   "sleepStagesNotMeasured": "Dieses Gerät erfasst, wann du schläfst, nicht deine Schlafphasen.",
   "bpOfflineV2Legend": "Offline-Schätzung v2: Pulswelle und Tageszeit (Forschung)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
+  "hrvByDeviceTitle": "Schlaf-HRV nach Gerät",
+  "hrvByDeviceNote": "Jedes Gerät misst die HRV auf seine Weise, deshalb wird jede Linie nur mit sich selbst verglichen. Der Wert des Armbands ist aus dem Puls am Handgelenk geschätzt.",
+  "hrvNightCount": "{count, plural, one{1 Nacht} other{{count} Nächte}}"
 }

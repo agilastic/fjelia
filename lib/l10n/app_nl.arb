@@ -5918,5 +5918,8 @@
   "briefingSourceRules": "Fjelia-regels",
   "sleepStagesNotMeasured": "Dit apparaat registreert wanneer je slaapt, niet je slaapfasen.",
   "bpOfflineV2Legend": "Offline schatting v2: polsgolf en tijdstip (onderzoek)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}"
+  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
+  "hrvByDeviceTitle": "Slaap-HRV per apparaat",
+  "hrvByDeviceNote": "Elk apparaat meet HRV op zijn eigen manier, dus elke lijn wordt alleen met zichzelf vergeleken. De waarde van de armband is geschat uit de pols.",
+  "hrvNightCount": "{count, plural, one{1 nacht} other{{count} nachten}}"
 }

@@ -11414,4 +11414,22 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return 'Fora de línia v2 $systolic/$diastolic mmHg · $_temp0';
   }
+
+  @override
+  String get hrvByDeviceTitle => 'VFC del son per dispositiu';
+
+  @override
+  String get hrvByDeviceNote =>
+      'Cada dispositiu mesura la VFC a la seva manera, així que cada línia només es compara amb ella mateixa. El valor de la polsera s\'estima a partir del pols al canell.';
+
+  @override
+  String hrvNightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nits',
+      one: '1 nit',
+    );
+    return '$_temp0';
+  }
 }
