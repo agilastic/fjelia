@@ -11419,4 +11419,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Cuff readings from $date on test v3 on data it never saw.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cuff readings left out: pod and cuff counted different pulses.',
+      one: '1 cuff reading left out: pod and cuff counted different pulses.',
+    );
+    return '$_temp0';
+  }
 }

@@ -4767,5 +4767,6 @@
   "bpOfflineV3Average": "Fora de línia v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
   "bpOfflineV3Check": "v3 contra el teu maneguet, cada lectura estimada només amb l'anterior: ±{estimate} mmHg, només la teva mitjana ±{baseline} · {count, plural, one{{count} lectura} other{{count} lectures}}",
   "bpOfflineV3Fixed": "Des del {date}, lectures que v3 no ha vist mai: ±{estimate} mmHg, només la teva mitjana ±{baseline} · {count, plural, one{{count} lectura} other{{count} lectures}}",
-  "bpOfflineV3FixedNone": "Les lectures del maneguet a partir del {date} proven v3 amb dades que no ha vist mai."
+  "bpOfflineV3FixedNone": "Les lectures del maneguet a partir del {date} proven v3 amb dades que no ha vist mai.",
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 lectura del braçalet descartada: el pod i el braçalet han comptat polsos diferents.} other{{count} lectures del braçalet descartades: el pod i el braçalet han comptat polsos diferents.}}"
 }

@@ -22,6 +22,7 @@ class OfflineBp {
     this.checksV3 = const [],
     this.teacherPairs = 0,
     this.cuffPairs = 0,
+    this.pulseMismatches = 0,
   });
   static const none = OfflineBp([]);
 
@@ -34,6 +35,10 @@ class OfflineBp {
   /// before it alone ([offlineBpChecks]).
   final List<OfflineBpCheck> checksV3;
   final int teacherPairs, cuffPairs;
+
+  /// Cuff pairs left out because the pod and the cuff counted different
+  /// pulses ([offlineBpPulseAgrees]).
+  final int pulseMismatches;
 }
 
 /// A recording as read from the archive, before its pulse is measured.
@@ -86,13 +91,15 @@ Future<OfflineBp> offlineBpOf(HiloArchiveStore store) async {
   // calibration round were taken with it.
   final cuffs = [
     for (final x in await db.rows(
-      '''SELECT r.session_id, c.systolic, c.diastolic, c.metadata_json
+      '''SELECT r.session_id, c.systolic, c.diastolic, c.heart_rate,
+      c.metadata_json
       FROM recordings r JOIN calibrations c ON c.id = r.calibration_id''',
     ))
       (
         session: x['session_id'] as String,
         systolic: x['systolic'] as int,
         diastolic: x['diastolic'] as int,
+        heartRate: x['heart_rate'] as int?,
         calibration:
             (jsonDecode(x['metadata_json'] as String) as Map)['source'] !=
             'research-cuff',
@@ -105,7 +112,16 @@ Future<OfflineBp> offlineBpOf(HiloArchiveStore store) async {
 OfflineBp _fit(
   List<_Raw> raws,
   List<({DateTime at, int systolic, int diastolic})> readings,
-  List<({String session, int systolic, int diastolic, bool calibration})> cuffs,
+  List<
+    ({
+      String session,
+      int systolic,
+      int diastolic,
+      int? heartRate,
+      bool calibration,
+    })
+  >
+  cuffs,
 ) {
   final recordings = [
     for (final r in raws)
@@ -123,7 +139,14 @@ OfflineBp _fit(
   final cuff = [
     for (final r in recordings)
       if (cuffOf[session[r.id]] case final c?)
-        (r, BpValue(c.systolic.toDouble(), c.diastolic.toDouble())),
+        (
+          r,
+          BpValue(
+            c.systolic.toDouble(),
+            c.diastolic.toDouble(),
+            heartRate: c.heartRate?.toDouble(),
+          ),
+        ),
   ];
   final calibrations = [
     for (final r in recordings)
@@ -166,5 +189,6 @@ OfflineBp _fit(
     ),
     teacherPairs: model.teacherPairs,
     cuffPairs: model.cuffPairs,
+    pulseMismatches: cuff.where((p) => !offlineBpPulseAgrees(p)).length,
   );
 }

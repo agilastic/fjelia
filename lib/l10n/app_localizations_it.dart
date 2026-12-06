@@ -11473,4 +11473,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Le misure col bracciale dal $date mettono alla prova v3 su dati mai visti.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count letture del bracciale scartate: pod e bracciale hanno contato polsi diversi.',
+      one: '1 lettura del bracciale scartata: pod e bracciale hanno contato polsi diversi.',
+    );
+    return '$_temp0';
+  }
 }

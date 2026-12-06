@@ -19483,6 +19483,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cuff readings from {date} on test v3 on data it never saw.'**
   String bpOfflineV3FixedNone(String date);
+
+  /// No description provided for @bpOfflinePulseMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}'**
+  String bpOfflinePulseMismatch(int count);
 }
 
 class _AppLocalizationsDelegate

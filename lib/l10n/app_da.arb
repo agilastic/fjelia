@@ -4767,5 +4767,6 @@
   "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} optagelse} other{{count} optagelser}}",
   "bpOfflineV3Check": "v3 mod din manchet, hver måling estimeret kun ud fra det foregående: ±{estimate} mmHg, kun dit gennemsnit ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
   "bpOfflineV3Fixed": "Siden {date}, målinger v3 aldrig har set: ±{estimate} mmHg, kun dit gennemsnit ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
-  "bpOfflineV3FixedNone": "Manchetmålinger fra {date} tester v3 på data, den aldrig har set."
+  "bpOfflineV3FixedNone": "Manchetmålinger fra {date} tester v3 på data, den aldrig har set.",
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmåling udeladt: pod og manchet talte forskellig puls.} other{{count} manchetmålinger udeladt: pod og manchet talte forskellig puls.}}"
 }

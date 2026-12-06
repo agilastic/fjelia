@@ -11506,4 +11506,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Les mesures au brassard à partir du $date testent v3 sur des données jamais vues.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count mesures au brassard écartées : le pod et le brassard ont compté des pouls différents.',
+      one: '1 mesure au brassard écartée : le pod et le brassard ont compté des pouls différents.',
+    );
+    return '$_temp0';
+  }
 }

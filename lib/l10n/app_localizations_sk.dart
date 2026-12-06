@@ -11469,4 +11469,18 @@ class AppLocalizationsSk extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Merania manžetou od $date testujú v3 na dátach, ktoré nikdy nevidel.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count meraní manžetou vynechaných: pod a manžeta namerali rôzny pulz.',
+      few:
+          '$count merania manžetou vynechané: pod a manžeta namerali rôzny pulz.',
+      one: '1 meranie manžetou vynechané: pod a manžeta namerali rôzny pulz.',
+    );
+    return '$_temp0';
+  }
 }

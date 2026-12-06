@@ -11491,4 +11491,16 @@ class AppLocalizationsCa extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Les lectures del maneguet a partir del $date proven v3 amb dades que no ha vist mai.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lectures del braçalet descartades: el pod i el braçalet han comptat polsos diferents.',
+      one: '1 lectura del braçalet descartada: el pod i el braçalet han comptat polsos diferents.',
+    );
+    return '$_temp0';
+  }
 }

@@ -11494,4 +11494,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'As medições com braçadeira a partir de $date testam a v3 com dados que nunca viu.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count medições da braçadeira excluídas: o pod e a braçadeira contaram pulsações diferentes.',
+      one: '1 medição da braçadeira excluída: o pod e a braçadeira contaram pulsações diferentes.',
+    );
+    return '$_temp0';
+  }
 }

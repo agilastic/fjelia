@@ -182,5 +182,36 @@ void main() {
     expect(check.baseline.systolic, teacher(60) + 6);
     // The faster pulse, as the bracelet taught: above the first reading.
     expect(check.estimate.systolic, greaterThan(teacher(60) + 6));
+    expect(check.cuff.heartRate, 70);
+    expect(bp.pulseMismatches, 0);
+
+    // A third, whose cuff counted 95 against the pod's 65: one of them
+    // misread, so it neither sets the level nor is checked.
+    final third = day.add(const Duration(hours: 18));
+    record('cuff-3', third, 65);
+    await store.decodeRecordings();
+    await store.saveCalibration({
+      'id': 'cal-3',
+      'ownerKey': 'owner-A',
+      'measuredAt': third.toIso8601String(),
+      'systolic': teacher(65) + 40,
+      'diastolic': teacher(65) - 10,
+      'heartRate': 95,
+      'device': 'cuff',
+      'metadata': {'source': 'research-cuff'},
+    });
+    await store.db.customStatement(
+      "UPDATE recordings SET calibration_id = 'cal-3' "
+      "WHERE session_id = 'cuff-3'",
+    );
+    final before = bp;
+    bp = await offlineBpOf(store);
+    expect(bp.pulseMismatches, 1);
+    expect(bp.cuffPairs, before.cuffPairs);
+    expect(bp.checksV3.single.at, later);
+    expect(
+      bp.estimatesV3.first.value.systolic,
+      closeTo(before.estimatesV3.first.value.systolic, 1e-9),
+    );
   });
 }

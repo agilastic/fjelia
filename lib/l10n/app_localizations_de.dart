@@ -11509,4 +11509,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Manschetten-Messungen ab $date prüfen v3 an Daten, die es nie gesehen hat.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Manschettenwerte nicht verwendet: Pod und Manschette zählten verschiedene Pulse.',
+      one: '1 Manschettenwert nicht verwendet: Pod und Manschette zählten verschiedene Pulse.',
+    );
+    return '$_temp0';
+  }
 }

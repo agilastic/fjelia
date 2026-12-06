@@ -5930,5 +5930,6 @@
   "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registo} other{{count} registos}}",
   "bpOfflineV3Check": "v3 contra a tua braçadeira, cada medição estimada só com o que veio antes: ±{estimate} mmHg, só a tua média ±{baseline} · {count, plural, one{{count} medição} other{{count} medições}}",
   "bpOfflineV3Fixed": "Desde {date}, medições que a v3 nunca viu: ±{estimate} mmHg, só a tua média ±{baseline} · {count, plural, one{{count} medição} other{{count} medições}}",
-  "bpOfflineV3FixedNone": "As medições com braçadeira a partir de {date} testam a v3 com dados que nunca viu."
+  "bpOfflineV3FixedNone": "As medições com braçadeira a partir de {date} testam a v3 com dados que nunca viu.",
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 medição da braçadeira excluída: o pod e a braçadeira contaram pulsações diferentes.} other{{count} medições da braçadeira excluídas: o pod e a braçadeira contaram pulsações diferentes.}}"
 }

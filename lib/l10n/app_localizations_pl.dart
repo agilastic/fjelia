@@ -11525,4 +11525,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Pomiary mankietem od $date sprawdzają v3 na danych, których nigdy nie widział.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Pominięto $count pomiarów mankietem: pod i mankiet zliczyły różne tętno.',
+      few:
+          'Pominięto $count pomiary mankietem: pod i mankiet zliczyły różne tętno.',
+      one: 'Pominięto 1 pomiar mankietem: pod i mankiet zliczyły różne tętno.',
+    );
+    return '$_temp0';
+  }
 }

@@ -11412,4 +11412,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Mansjettmålinger fra $date tester v3 på data den aldri har sett.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count mansjettmålinger utelatt: pod og mansjett talte ulik puls.',
+      one: '1 mansjettmåling utelatt: pod og mansjett talte ulik puls.',
+    );
+    return '$_temp0';
+  }
 }

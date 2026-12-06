@@ -11449,4 +11449,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Mansettimittaukset $date alkaen testaavat v3:a datalla, jota se ei ole nähnyt.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count mansettimittausta jätetty pois: pod ja mansetti laskivat eri pulssin.',
+      one: '1 mansettimittaus jätetty pois: pod ja mansetti laskivat eri pulssin.',
+    );
+    return '$_temp0';
+  }
 }

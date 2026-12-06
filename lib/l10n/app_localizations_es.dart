@@ -11482,4 +11482,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String bpOfflineV3FixedNone(String date) {
     return 'Las lecturas del manguito desde el $date prueban v3 con datos que nunca vio.';
   }
+
+  @override
+  String bpOfflinePulseMismatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lecturas del manguito descartadas: el pod y el manguito contaron pulsos distintos.',
+      one: '1 lectura del manguito descartada: el pod y el manguito contaron pulsos distintos.',
+    );
+    return '$_temp0';
+  }
 }

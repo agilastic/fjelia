@@ -376,6 +376,28 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('· 2 readings'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('bp-offline-pulse-mismatch')),
+      findsNothing,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: OfflineBpCheckText([
+            check(before, 130, 134, 136),
+          ], pulseMismatches: 1),
+        ),
+      ),
+    );
+    expect(
+      find.text(
+        '1 cuff reading left out: pod and cuff counted different pulses.',
+      ),
+      findsOneWidget,
+    );
   });
 
   test('cuff readings are kept apart from the bracelet\'s', () {

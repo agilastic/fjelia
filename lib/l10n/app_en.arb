@@ -6320,5 +6320,7 @@
   "bpOfflineV3Fixed": "Since {date}, readings v3 never saw: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}",
   "@bpOfflineV3Fixed": {"placeholders": {"date": {"type": "String"}, "estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
   "bpOfflineV3FixedNone": "Cuff readings from {date} on test v3 on data it never saw.",
-  "@bpOfflineV3FixedNone": {"placeholders": {"date": {"type": "String"}}}
+  "@bpOfflineV3FixedNone": {"placeholders": {"date": {"type": "String"}}},
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}",
+  "@bpOfflinePulseMismatch": {"placeholders": {"count": {"type": "int"}}}
 }

@@ -4767,5 +4767,6 @@
   "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamov}}",
   "bpOfflineV3Check": "v3 oproti tvojej manžete, každé meranie odhadnuté len z predchádzajúcich: ±{estimate} mmHg, len tvoj priemer ±{baseline} · {count, plural, one{{count} meranie} few{{count} merania} other{{count} meraní}}",
   "bpOfflineV3Fixed": "Od {date}, merania, ktoré v3 nikdy nevidel: ±{estimate} mmHg, len tvoj priemer ±{baseline} · {count, plural, one{{count} meranie} few{{count} merania} other{{count} meraní}}",
-  "bpOfflineV3FixedNone": "Merania manžetou od {date} testujú v3 na dátach, ktoré nikdy nevidel."
+  "bpOfflineV3FixedNone": "Merania manžetou od {date} testujú v3 na dátach, ktoré nikdy nevidel.",
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 meranie manžetou vynechané: pod a manžeta namerali rôzny pulz.} few{{count} merania manžetou vynechané: pod a manžeta namerali rôzny pulz.} other{{count} meraní manžetou vynechaných: pod a manžeta namerali rôzny pulz.}}"
 }

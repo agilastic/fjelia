@@ -272,7 +272,10 @@ class _BpState extends ConsumerState<BpScreen> {
                     cuff: cuff,
                   ),
                 if (offlineBp != null && offlineBp.estimatesV3.isNotEmpty)
-                  OfflineBpCheckText(offlineBp.checksV3),
+                  OfflineBpCheckText(
+                    offlineBp.checksV3,
+                    pulseMismatches: offlineBp.pulseMismatches,
+                  ),
               ],
             ),
           ),
@@ -334,8 +337,11 @@ class _BpArc extends CustomPainter {
 /// estimated from what came before it, and over those after the version
 /// was fixed, which it never saw; beside knowing only the cuff's average.
 class OfflineBpCheckText extends StatelessWidget {
-  const OfflineBpCheckText(this.checks, {super.key});
+  const OfflineBpCheckText(this.checks, {super.key, this.pulseMismatches = 0});
   final List<OfflineBpCheck> checks;
+
+  /// Cuff pairs left out because pod and cuff counted different pulses.
+  final int pulseMismatches;
   @override
   Widget build(BuildContext context) {
     String pair(BpValue v) =>
@@ -372,6 +378,12 @@ class OfflineBpCheckText extends StatelessWidget {
                   ),
             style: style,
           ),
+          if (pulseMismatches > 0)
+            Text(
+              context.l10n.bpOfflinePulseMismatch(pulseMismatches),
+              key: const ValueKey('bp-offline-pulse-mismatch'),
+              style: style,
+            ),
         ],
       ),
     );
