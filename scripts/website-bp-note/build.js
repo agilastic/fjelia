@@ -11,7 +11,9 @@ const DOCS = process.argv[2];
 const LANGS = ['en', 'de', 'es', 'fr', 'it'];
 const R = String.raw;
 
-const math = (tex, display) => temml.renderToString(tex, { displayMode: display, throwOnError: true });
+let splitFormulas = false;
+// The paper's formulas carry their TeX, from which paper.js writes LaTeX.
+const math = (tex, display) => temml.renderToString(tex, { displayMode: display, throwOnError: true, annotate: splitFormulas });
 const inline = (s) => s.replace(/\\\((.+?)\\\)/g, (_, tex) => math(tex, false));
 const t = (key, lang = 'en') => inline(content[key][LANGS.indexOf(lang)]);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -21,7 +23,6 @@ const plain = (s) => s.replace(/<[^>]+>/g, '');
 const PAGE_KEYS = Object.keys(content).filter((k) => k.startsWith('bpm_'));
 
 // The paper's narrow columns take a long formula as one line per part.
-let splitFormulas = false;
 const display = (tex, parts) => splitFormulas
   ? (parts ?? tex.split(/\\qquad/).map((part) => part.trim().replace(/,$/, ''))).map((part) => `<div class="eq">${math(part, true)}</div>`).join('')
   : `<div class="eq">${math(tex, true)}</div>`;
@@ -294,7 +295,7 @@ const makeBody = () => `
 <header class="paper-head">
 <p class="paper-meta" data-i18n="bpm_meta">${t('bpm_meta')}</p>
 <h1 data-i18n="bpm_title">${t('bpm_title')}</h1>
-<p class="paper-author">Alexander Ebeling-Hoppe · <span data-i18n="bpm_indep">${t('bpm_indep')}</span></p>
+<p class="paper-author">Dipl.-Ing. (FH) Alexander Ebeling-Hoppe, M.Eng. · <span data-i18n="bpm_indep">${t('bpm_indep')}</span></p>
 <p class="paper-pdf"><a href="pulse-wave-blood-pressure.pdf" download data-i18n="bpm_pdf">${t('bpm_pdf')}</a> · CC BY 4.0</p>
 </header>
 ${toc}
@@ -446,35 +447,9 @@ splitFormulas = true;
 const paperBody = makeBody();
 splitFormulas = false;
 
-// The same note as a two-column paper in IEEE style, English only, for the
-// PDF: printed by a headless browser from out/ieee.html (render-pdf.mjs).
-function ieee(html) {
-  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-  const romanTable = (n) => roman[n - 1];
-  let out = html
-    .replace(/<header class="paper-head">[\s\S]*?<\/header>/, '')
-    .replace(/<nav class="toc"[\s\S]*?<\/nav>/, '')
-    .replace(/<p class="back"[\s\S]*?<\/p>/, '')
-    .replace(/ data-i18n="[^"]*"/g, '')
-    .replace(/<section class="abstract">\s*<h2>[^<]*<\/h2>\s*<p>([\s\S]*?)<\/p>\s*<\/section>/,
-      (_, a) => `<p class="abs"><i>Abstract</i>—${a}</p>\n<p class="abs"><i>Index Terms</i>—Cuffless blood pressure, photoplethysmography, pulse wave analysis, pulse rate variability, harmonic phase, ridge regression.</p>`)
-    .replace(/<h2 id="[^"]*">(\d+)\. ([^<]*)<\/h2>/g, (_, n, t) => `<h2>${roman[n - 1]}. ${t}</h2>`)
-    .replace(/<h2 id="refs">([^<]*)<\/h2>/, '<h2>$1</h2>')
-    .replace(/<h3 id="[^"]*">\d+\.(\d+)\. ([^<]*)<\/h3>/g, (_, n, t) => `<h3>${String.fromCharCode(64 + Number(n))}. ${t}</h3>`)
-    .replace(/<b>Figure (\d+)\.<\/b>/g, '<b>Fig. $1.</b>')
-    // Tables: the caption above, "TABLE I" on its own line.
-    .replace(/(<div class="table-wrap[^"]*">[\s\S]*?<\/table><\/div>)\s*<p class="table-cap">\s*<b>Table (\d+)\.<\/b>\s*([\s\S]*?)<\/p>/g,
-      (_, table, n, cap) => `<div class="tbl${/rowspan/.test(table) ? ' wide' : ''}"><p class="cap-top"><b>TABLE ${romanTable(Number(n))}</b>${cap}</p>\n${table}</div>`);
-  // Declarations and citation in small print.
-  out = out.replace(/(<h2>VIII\. [^<]*<\/h2>)([\s\S]*?)(<h2>)/, (_, h, body, next) => `${h}<div class="decl">${body}</div>${next}`);
-  return out;
-}
-
+// The same text for the paper (paper.js turns it into LaTeX).
 fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
-fs.writeFileSync(
-  path.join(__dirname, 'out', 'ieee.html'),
-  fs.readFileSync(path.join(__dirname, 'ieee.html'), 'utf8').replace('{{BODY}}', ieee(paperBody)),
-);
+fs.writeFileSync(path.join(__dirname, 'out', 'paper.html'), paperBody);
 
 const shell = fs.readFileSync(path.join(__dirname, 'shell.html'), 'utf8');
 const html = shell
