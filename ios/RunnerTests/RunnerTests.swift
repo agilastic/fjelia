@@ -31,6 +31,7 @@ class RunnerTests: XCTestCase {
   func testPhaseCorrelationFindsTheBeltShiftWithItsSign() {
     let pc = PhaseCorrelator(side: 128)
     pc.removeStatic = false  // two pictures only, nothing to take out
+    pc.ignoreBelow = 0
     XCTAssertNil(pc.shift(texture(128, dx: 0, dy: 0, seed: 7)))
     let r = pc.shift(texture(128, dx: 5, dy: -3, seed: 7))!
     XCTAssertEqual(r.dx, 5, accuracy: 0.05)
@@ -220,10 +221,44 @@ class RunnerTests: XCTestCase {
     }
     let plain = PhaseCorrelator(side: side)
     plain.removeStatic = false
+    plain.ignoreBelow = 0
     XCTAssertEqual(last(plain).dx, 0, accuracy: 0.5)  // the old reading: standing still
     let moving = last(PhaseCorrelator(side: side))
     XCTAssertEqual(moving.dx, -3, accuracy: 0.05)
     XCTAssertEqual(moving.dy, 0, accuracy: 0.05)
     XCTAssertGreaterThan(moving.prominence, 10)
+  }
+
+  func testALampFlickeringOnTheBeltDoesNotReadAsAStandingBelt() {
+    // A pattern fixed in the picture whose brightness steps every three
+    // frames (a lamp's flicker against the exposure): the running mean
+    // cannot take it out, and it leaves a peak at zero, as on the treadmill.
+    let side = 128
+    var rng: UInt64 = 5
+    func rand() -> Float {
+      rng = rng &* 6364136223846793005 &+ 1442695040888963407
+      return Float(rng >> 33) / Float(1 << 31)
+    }
+    let fixed = (0..<(side * side)).map { _ in rand() * 4 }
+    let belt = (0..<(side * 8 * side)).map { _ in rand() }
+    func frame(_ k: Int) -> [Float] {
+      let pulse: Float = (k / 3) % 2 == 0 ? 1.6 : 0.4
+      var out = [Float](repeating: 0, count: side * side)
+      for y in 0..<side {
+        for x in 0..<side {
+          out[y * side + x] = fixed[y * side + x] * pulse + belt[y * side * 8 + x + 3 * k + 4]
+        }
+      }
+      return out
+    }
+    func shifts(_ pc: PhaseCorrelator) -> [Double] {
+      (0..<40).compactMap { pc.shift(frame($0))?.dx }
+    }
+    let blind = PhaseCorrelator(side: side)
+    blind.ignoreBelow = 0
+    let old = shifts(blind)
+    XCTAssertGreaterThan(old.filter { abs($0) < 0.5 }.count, old.count / 2)  // the treadmill's reading
+    let now = shifts(PhaseCorrelator(side: side))
+    XCTAssertTrue(now.allSatisfy { abs($0 + 3) < 0.1 })
   }
 }

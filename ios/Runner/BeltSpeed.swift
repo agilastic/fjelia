@@ -124,6 +124,11 @@ final class PhaseCorrelator {
   var warmUp = 10
   /// Off only to compare: then what stays put counts too.
   var removeStatic = true
+  /// Shifts of at most this many pixels are not looked for. What blinks
+  /// in place (a lamp's flicker on the belt) leaves a peak at zero that the
+  /// running mean cannot take out; a treadmill belt at its slowest still
+  /// moves farther than this between frames. Zero turns this off.
+  var ignoreBelow = 1.5
   private var background: [Float]?
   private var seen = 0
   let side: Int
@@ -195,12 +200,18 @@ final class PhaseCorrelator {
     }
     fft(&cr, &ci, inverse: true)
 
-    var best = 0
-    for i in 1..<n where cr[i] > cr[best] { best = i }
+    // Near zero: within [ignoreBelow] pixels of no shift, wrapped around.
+    func still(_ i: Int) -> Bool {
+      let y = i / side, x = i % side
+      let ax = min(x, side - x), ay = min(y, side - y)
+      return ignoreBelow > 0 && Double(ax) <= ignoreBelow && Double(ay) <= ignoreBelow
+    }
+    var best = -1
+    for i in 0..<n where !still(i) && (best < 0 || cr[i] > cr[best]) { best = i }
     let by = best / side, bx = best % side
-    // The highest value at least three pixels from the peak.
+    // The highest value at least three pixels from the peak, not at zero.
     var second: Float = 0
-    for i in 0..<n {
+    for i in 0..<n where !still(i) {
       let y = i / side, x = i % side
       let ddx = min(abs(x - bx), side - abs(x - bx)), ddy = min(abs(y - by), side - abs(y - by))
       if (ddx > 2 || ddy > 2) && cr[i] > second { second = cr[i] }
