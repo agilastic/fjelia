@@ -6120,8 +6120,14 @@
   "chestStrapReminderBody": "Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.",
   "hiloCalibrationTitle": "BP measurement (offline)",
   "hiloMeasureNowTitle": "Measure now (offline)",
-  "hiloMeasureNowSubtitle": "One measurement with pod and cuff, kept on this phone",
+  "hiloMeasureNowSubtitle": "Two measurements a minute apart, kept on this phone",
   "hiloMeasureReady": "Ready to measure.",
+  "hiloMeasureRound": "Measurement {round} of {count}",
+  "@hiloMeasureRound": {"placeholders": {"round": {"type": "int"}, "count": {"type": "int"}}},
+  "hiloMeasurePause": "Second measurement in {seconds} s. Sit still, arm relaxed.",
+  "@hiloMeasurePause": {"placeholders": {"seconds": {"type": "int"}}},
+  "hiloMeasureAverage": "Average {systolic}/{diastolic} mmHg",
+  "@hiloMeasureAverage": {"placeholders": {"systolic": {"type": "int"}, "diastolic": {"type": "int"}}},
   "hiloBusyRetry": "Hilo is busy, probably syncing. Trying again in {seconds} s.",
   "@hiloBusyRetry": {
     "placeholders": {
@@ -6166,7 +6172,7 @@
     }
   },
   "hiloResearchTitle": "24 h BP measurement (offline)",
-  "hiloResearchIntro": "Pod and cuff measure together; the cuff inflates by itself. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.",
+  "hiloResearchIntro": "Pod and cuff measure together twice, a minute apart; the cuff inflates by itself and the two readings are averaged. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.",
   "hiloResearchCount": "Stored on this phone: {count}",
   "hiloResearchMeasure": "Measure now",
   "hiloResearchSaved": "Saved on this phone.",

@@ -18,6 +18,12 @@ Future<void> cancelOldHiloReminders(LocalNotificationGateway gateway) async {
 const hiloBusyWait = Duration(seconds: 20);
 const hiloBusyTries = 9;
 
+/// Measure now takes this many pairs, [hiloMeasurePause] apart: a single
+/// cuff reading scatters by several mmHg, two averaged by less. Within ten
+/// minutes, the offline model counts them as one round ([offlineBpRound]).
+const hiloMeasureRounds = 2;
+const hiloMeasurePause = Duration(seconds: 60);
+
 /// Starts a research measurement and, while another Hilo operation holds
 /// the devices, tries again every [hiloBusyWait]. [onWait] gets the time of
 /// the next try while waiting, null once it no longer waits; [stopped] ends

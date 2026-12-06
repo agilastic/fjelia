@@ -11121,10 +11121,25 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Én måling med pod og manchet, gemmes på denne telefon';
+      'To målinger med et minuts mellemrum, gemmes på denne telefon';
 
   @override
   String get hiloMeasureReady => 'Klar til at måle.';
+
+  @override
+  String hiloMeasureRound(int round, int count) {
+    return 'Måling $round af $count';
+  }
+
+  @override
+  String hiloMeasurePause(int seconds) {
+    return 'Anden måling om $seconds s. Sid stille, armen afslappet.';
+  }
+
+  @override
+  String hiloMeasureAverage(int systolic, int diastolic) {
+    return 'Gennemsnit $systolic/$diastolic mmHg';
+  }
 
   @override
   String hiloBusyRetry(int seconds) {
@@ -11212,7 +11227,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod og manchet måler samtidig; manchetten pumper selv op. Alt bliver på denne telefon, intet sendes til Hilo. Sid stille et par minutter, før du måler.';
+      'Pod og manchet måler sammen to gange med et minuts mellemrum; manchetten pumper selv op, og de to målinger midles. Alt bliver på denne telefon, intet sendes til Hilo. Sid stille et par minutter, før du måler.';
 
   @override
   String hiloResearchCount(int count) {

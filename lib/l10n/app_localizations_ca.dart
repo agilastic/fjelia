@@ -11205,10 +11205,25 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Una mesura amb pod i braçalet, es desa en aquest telèfon';
+      'Dues mesures amb un minut de diferència, es desen en aquest telèfon';
 
   @override
   String get hiloMeasureReady => 'A punt per mesurar.';
+
+  @override
+  String hiloMeasureRound(int round, int count) {
+    return 'Mesura $round de $count';
+  }
+
+  @override
+  String hiloMeasurePause(int seconds) {
+    return 'Segona mesura d’aquí a $seconds s. Estigues quiet, braç relaxat.';
+  }
+
+  @override
+  String hiloMeasureAverage(int systolic, int diastolic) {
+    return 'Mitjana $systolic/$diastolic mmHg';
+  }
 
   @override
   String hiloBusyRetry(int seconds) {
@@ -11297,7 +11312,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'El pod i el braçalet mesuren alhora; el braçalet s’infla sol. Tot es queda en aquest telèfon, no s’envia res a Hilo. Estigues quiet uns minuts abans de mesurar.';
+      'El pod i el braçalet mesuren junts dues vegades, amb un minut de diferència; el braçalet s’infla sol i es fa la mitjana de les dues lectures. Tot es queda en aquest telèfon, no s’envia res a Hilo. Estigues quiet uns minuts abans de mesurar.';
 
   @override
   String hiloResearchCount(int count) {

@@ -11187,10 +11187,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Una misurazione con pod e bracciale, resta su questo telefono';
+      'Due misurazioni a un minuto di distanza, restano su questo telefono';
 
   @override
   String get hiloMeasureReady => 'Pronto per misurare.';
+
+  @override
+  String hiloMeasureRound(int round, int count) {
+    return 'Misurazione $round di $count';
+  }
+
+  @override
+  String hiloMeasurePause(int seconds) {
+    return 'Seconda misurazione tra $seconds s. Resta fermo, braccio rilassato.';
+  }
+
+  @override
+  String hiloMeasureAverage(int systolic, int diastolic) {
+    return 'Media $systolic/$diastolic mmHg';
+  }
 
   @override
   String hiloBusyRetry(int seconds) {
@@ -11279,7 +11294,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod e bracciale misurano insieme; il bracciale si gonfia da solo. Tutto resta su questo telefono, niente viene inviato a Hilo. Resta fermo qualche minuto prima di misurare.';
+      'Pod e bracciale misurano insieme due volte, a un minuto di distanza; il bracciale si gonfia da solo e le due letture vengono mediate. Tutto resta su questo telefono, niente viene inviato a Hilo. Resta fermo qualche minuto prima di misurare.';
 
   @override
   String hiloResearchCount(int count) {

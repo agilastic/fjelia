@@ -21,6 +21,12 @@ class FakeCalibration implements HiloCalibrationService {
   /// The first so many research measurements find the devices held by a
   /// sync.
   int busy = 0;
+
+  /// Research measurements run until the test completes one of these with
+  /// the cuff's reading, as the real service's do; otherwise they return
+  /// while measuring.
+  bool finish = false;
+  final pending = <Completer<(int, int)>>[];
   @override
   bool get calibrationAvailable => true;
   @override
@@ -61,6 +67,19 @@ class FakeCalibration implements HiloCalibrationService {
       const HiloCalibrationState(
         phase: HiloCalibrationPhase.measuring,
         round: 1,
+        research: true,
+      ),
+    );
+    if (!finish) return;
+    final done = Completer<(int, int)>();
+    pending.add(done);
+    final (systolic, diastolic) = await done.future;
+    emit(
+      HiloCalibrationState(
+        phase: HiloCalibrationPhase.complete,
+        round: 1,
+        systolic: systolic,
+        diastolic: diastolic,
         research: true,
       ),
     );
@@ -270,35 +289,130 @@ void main() {
   );
 
   testWidgets(
-    'Measure now takes one measurement, kept on the phone, and shows it',
+    'Measure now takes two measurements a minute apart, kept on the phone, '
+    'and shows them with their average',
     (tester) async {
-      final s = FakeCalibration();
+      final s = FakeCalibration()..finish = true;
       addTearDown(s.events.close);
-      await pump(tester, s, home: const HiloMeasureNowPage());
+      final pause = Completer<void>();
+      final waits = <Duration>[];
+      await pump(
+        tester,
+        s,
+        home: HiloMeasureNowPage(
+          delay: (d) {
+            waits.add(d);
+            return d == hiloMeasurePause
+                ? pause.future
+                : Completer<void>().future;
+          },
+        ),
+      );
       expect(text(tester, 'hilo-now-idle'), 'Ready to measure.');
       expect(find.text('Stored on this phone: 3'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
       await settle(tester);
       expect(s.researchStarts, 1);
       expect(s.starts, 0);
+      expect(text(tester, 'hilo-now-round'), 'Measurement 1 of 2');
       expect(
         text(tester, 'hilo-now-step'),
         startsWith('The cuff inflates while the pod measures'),
       );
-      s.emit(
-        const HiloCalibrationState(
-          phase: HiloCalibrationPhase.complete,
-          round: 1,
-          systolic: 131,
-          diastolic: 82,
-          research: true,
+
+      s.pending.last.complete((131, 82));
+      await settle(tester);
+      // A minute's rest before the second, counted down.
+      expect(waits, [hiloMeasurePause]);
+      expect(
+        text(tester, 'hilo-now-pause'),
+        matches(
+          RegExp(
+            r'^Second measurement in (59|60) s\. Sit still, arm '
+            r'relaxed\.$',
+          ),
         ),
       );
+      expect(text(tester, 'hilo-now-results'), '131/82 mmHg');
+      expect(find.byKey(const ValueKey('hilo-now-cancel')), findsOneWidget);
+      expect(s.researchStarts, 1);
+
+      pause.complete();
+      await settle(tester);
+      expect(s.researchStarts, 2);
+      expect(text(tester, 'hilo-now-round'), 'Measurement 2 of 2');
+      s.pending.last.complete((127, 80));
       await settle(tester);
       expect(text(tester, 'hilo-now-idle'), 'Saved on this phone.');
-      expect(find.text('131/82 mmHg'), findsOneWidget);
+      expect(text(tester, 'hilo-now-results'), '131/82 · 127/80 mmHg');
+      expect(text(tester, 'hilo-now-average'), 'Average 129/81 mmHg');
+      final again = tester.widget<FilledButton>(
+        find.byKey(const ValueKey('hilo-research-start')),
+      );
+      expect(again.onPressed, isNotNull);
     },
   );
+
+  testWidgets(
+    'cancel in the pause keeps the first measurement and takes no second',
+    (tester) async {
+      final s = FakeCalibration()..finish = true;
+      addTearDown(s.events.close);
+      final pause = Completer<void>();
+      await pump(
+        tester,
+        s,
+        home: HiloMeasureNowPage(
+          delay: (d) =>
+              d == hiloMeasurePause ? pause.future : Completer<void>().future,
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+      await settle(tester);
+      s.pending.last.complete((131, 82));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('hilo-now-cancel')));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('hilo-now-pause')), findsNothing);
+      expect(s.cancels, 0);
+      pause.complete();
+      await settle(tester);
+      expect(s.researchStarts, 1);
+      expect(text(tester, 'hilo-now-results'), '131/82 mmHg');
+      expect(find.byKey(const ValueKey('hilo-now-average')), findsNothing);
+    },
+  );
+
+  testWidgets('a failed first measurement takes no second', (tester) async {
+    final s = FakeCalibration()..finish = true;
+    addTearDown(s.events.close);
+    final waits = <Duration>[];
+    await pump(
+      tester,
+      s,
+      home: HiloMeasureNowPage(
+        delay: (d) {
+          waits.add(d);
+          return Completer<void>().future;
+        },
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await settle(tester);
+    // The pod's signal was poor: the service ends the run as failed.
+    s.pending.removeLast();
+    s.emit(
+      const HiloCalibrationState(
+        phase: HiloCalibrationPhase.failed,
+        problem: HiloCalibrationProblem.signalQuality,
+        research: true,
+      ),
+    );
+    await settle(tester);
+    expect(waits, isEmpty);
+    expect(s.researchStarts, 1);
+    expect(find.byKey(const ValueKey('hilo-now-results')), findsNothing);
+  });
 
   testWidgets('back waits for cancellation cleanup before closing the page', (
     tester,
@@ -409,7 +523,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('One measurement with pod and cuff, kept on this phone'),
+        find.text('Two measurements a minute apart, kept on this phone'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const ValueKey('hilo-hub-auto')));

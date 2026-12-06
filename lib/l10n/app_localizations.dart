@@ -19116,7 +19116,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloMeasureNowSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'One measurement with pod and cuff, kept on this phone'**
+  /// **'Two measurements a minute apart, kept on this phone'**
   String get hiloMeasureNowSubtitle;
 
   /// No description provided for @hiloMeasureReady.
@@ -19124,6 +19124,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready to measure.'**
   String get hiloMeasureReady;
+
+  /// No description provided for @hiloMeasureRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement {round} of {count}'**
+  String hiloMeasureRound(int round, int count);
+
+  /// No description provided for @hiloMeasurePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Second measurement in {seconds} s. Sit still, arm relaxed.'**
+  String hiloMeasurePause(int seconds);
+
+  /// No description provided for @hiloMeasureAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {systolic}/{diastolic} mmHg'**
+  String hiloMeasureAverage(int systolic, int diastolic);
 
   /// No description provided for @hiloBusyRetry.
   ///
@@ -19266,7 +19284,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchIntro.
   ///
   /// In en, this message translates to:
-  /// **'Pod and cuff measure together; the cuff inflates by itself. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.'**
+  /// **'Pod and cuff measure together twice, a minute apart; the cuff inflates by itself and the two readings are averaged. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.'**
   String get hiloResearchIntro;
 
   /// No description provided for @hiloResearchCount.

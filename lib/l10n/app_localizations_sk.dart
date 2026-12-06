@@ -11173,10 +11173,25 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Jedno meranie podom a manžetou, uložené v tomto telefóne';
+      'Dve merania s odstupom jednej minúty, uložené v tomto telefóne';
 
   @override
   String get hiloMeasureReady => 'Pripravené na meranie.';
+
+  @override
+  String hiloMeasureRound(int round, int count) {
+    return 'Meranie $round z $count';
+  }
+
+  @override
+  String hiloMeasurePause(int seconds) {
+    return 'Druhé meranie o $seconds s. Seď pokojne, ruka uvoľnená.';
+  }
+
+  @override
+  String hiloMeasureAverage(int systolic, int diastolic) {
+    return 'Priemer $systolic/$diastolic mmHg';
+  }
 
   @override
   String hiloBusyRetry(int seconds) {
@@ -11265,7 +11280,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloResearchIntro =>
-      'Pod a manžeta merajú súčasne; manžeta sa nafúkne sama. Všetko zostáva v tomto telefóne, nič sa neposiela do Hilo. Pred meraním pár minút pokojne seď.';
+      'Pod a manžeta merajú spolu dvakrát, s odstupom jednej minúty; manžeta sa nafúkne sama a z oboch hodnôt sa vypočíta priemer. Všetko zostáva v tomto telefóne, nič sa neposiela do Hilo. Pred meraním pár minút pokojne seď.';
 
   @override
   String hiloResearchCount(int count) {
