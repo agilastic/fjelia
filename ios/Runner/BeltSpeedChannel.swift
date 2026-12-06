@@ -70,6 +70,11 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     var rotation = 0.0
     var distanceToBelt: Double?
     var exposure = ""
+    /// The flashlight as it really is: on, allowed by iOS (not too warm),
+    /// and how often it had to be switched on again.
+    var torchOn = false
+    var torchAllowed = true
+    var torchRestarts = 0
   }
 
   /// Side of the straightened patch in pixels, and of the patch in metres:
@@ -411,17 +416,31 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
         format: "%.4f,%.5f,%.5f,%.4f,%.2f,%.3f,%.3f,%@,%.2f,%@,%.2f,%.4f,%d\n", time, frame.du,
         frame.dv, elapsed, shift.prominence, occluded, rotation,
         reading.speed.map { String(format: "%.3f", $0) } ?? "", reading.distance,
-        reading.state.rawValue, reading.confidence, estimator.scale, light ? 1 : 0)
+        reading.state.rawValue, reading.confidence, estimator.scale,
+        (device?.isTorchActive ?? false) ? 1 : 0)
       log.write(line.data(using: .utf8)!)
     }
     publish()
   }
 
   private var lastPublished = 0.0
+  private var lastTorchRestart = 0.0
   private func publish() {
     let now = CACurrentMediaTime()
     guard now - lastPublished > 0.2 else { return }
     lastPublished = now
+    if let device {
+      status.torchOn = device.isTorchActive
+      status.torchAllowed = device.isTorchAvailable
+      // iOS or the session switched the light off although it is wanted:
+      // on again, at most every two seconds.
+      if light && !device.isTorchActive && device.isTorchAvailable && now - lastTorchRestart > 2 {
+        lastTorchRestart = now
+        status.torchRestarts += 1
+        log?.write("# light restarted\n".data(using: .utf8)!)
+        sessionQueue.async { self.applyLight() }
+      }
+    }
     let snapshot = status
     DispatchQueue.main.async { self.onStatus?(snapshot) }
   }
@@ -535,14 +554,14 @@ final class BeltSpeedViewController: UIViewController {
         detailLabel.text = String(format: "%.0f m", r.distance)
       }
       diagnosticsLabel.text = String(
-        format: "%@  confidence %.2f  invalid %.0f s\nfps %.0f  peak %.1f  covered %.0f%%  shake %.2f rad/s\nbelt %@  scale %.3f  %@  %@",
+        format: "%@  confidence %.2f  invalid %.0f s\nfps %.0f  peak %.1f  covered %.0f%%  shake %.2f rad/s\nbelt %@  scale %.3f  %@  %@\n%@",
         r.state.rawValue, r.confidence, r.invalidSeconds, s.fps, s.prominence, s.occluded * 100,
         s.rotation, s.distanceToBelt.map { String(format: "%.2f m", $0) } ?? "–", camera.estimator.scale,
-        s.exposure, thermal())
+        s.exposure, thermal(), lightText(s))
     } else {
       diagnosticsLabel.text = String(
-        format: "%@\nfps %.0f  belt %@  %@", s.corners.isEmpty ? "finding the belt…" : "starting…", s.fps,
-        s.distanceToBelt.map { String(format: "%.2f m", $0) } ?? "–", thermal())
+        format: "%@\nfps %.0f  belt %@  %@\n%@", s.corners.isEmpty ? "finding the belt…" : "starting…",
+        s.fps, s.distanceToBelt.map { String(format: "%.2f m", $0) } ?? "–", thermal(), lightText(s))
     }
     let path = UIBezierPath()
     for (i, c) in s.corners.enumerated() {
@@ -551,6 +570,12 @@ final class BeltSpeedViewController: UIViewController {
     }
     if !s.corners.isEmpty { path.close() }
     patchLayer.path = path.cgPath
+  }
+
+  private func lightText(_ s: BeltSpeedCamera.Status) -> String {
+    let wanted = camera.light ? "wanted on" : "wanted off"
+    let actual = !s.torchAllowed ? "blocked by iOS (warm)" : s.torchOn ? "on" : "off"
+    return "light \(actual), \(wanted), switched on again \(s.torchRestarts)×"
   }
 
   private func thermal() -> String {
