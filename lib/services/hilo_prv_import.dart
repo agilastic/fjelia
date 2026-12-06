@@ -32,10 +32,10 @@ Future<int> importHiloPrv(
       n.date,
   };
   final recent = DateTime(clock.year, clock.month, clock.day - 1);
+  final windows = hiloActivityWindows(records);
   final nights = [
-    for (final n in hiloSleepNights(hiloActivityWindows(records)))
-      // The last window may still be open: only nights over an hour ago.
-      if (clock.difference(n.end) >= const Duration(hours: 1))
+    for (final n in hiloSleepNights(windows))
+      if (hiloNightOver(n, windows, clock))
         (night: n, day: _day(n.end.toLocal())),
   ].where((n) => !done.contains(n.day) || !n.day.isBefore(recent)).toList();
   if (nights.isEmpty) return 0;

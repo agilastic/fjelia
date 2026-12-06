@@ -11,7 +11,6 @@ import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/providers/source_priority_provider.dart';
 import 'package:fjelia/services/ecg_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fjelia/services/source_priority_service.dart';
 
 void main() {
   late AppDatabase db;

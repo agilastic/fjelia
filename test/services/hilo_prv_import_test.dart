@@ -106,11 +106,12 @@ void main() {
     await db.close();
   });
 
-  /// Asleep from 23:00 to 06:30 local time, the night ending on [day].
-  void night(DateTime day) {
+  /// Asleep from 23:00 to 06:30 local time, the night ending on [day]; the
+  /// bracelet's windows until 08:00, or only the first [windows] of them.
+  void night(DateTime day, {int windows = 60, String session = 'ctx'}) {
     final evening = DateTime(day.year, day.month, day.day - 1, 22);
     final stream = <int>[];
-    for (var i = 1; i <= 60; i++) {
+    for (var i = 1; i <= windows; i++) {
       final end = evening.add(Duration(minutes: 10 * i));
       final asleep =
           end.isAfter(evening.add(const Duration(hours: 1))) &&
@@ -119,13 +120,13 @@ void main() {
           : 0;
       stream.addAll(_window(end.toUtc(), asleep));
     }
-    store.capture(_event('ctx', 0, 'start', 'context'));
+    store.capture(_event(session, 0, 'start', 'context'));
     var seq = 1;
     for (var o = 0; o < stream.length; o += 240) {
       final part = stream.sublist(o, math.min(stream.length, o + 240));
       store.capture(
         _event(
-          'ctx',
+          session,
           seq,
           'frame',
           'context',
@@ -134,7 +135,7 @@ void main() {
       );
       seq++;
     }
-    store.capture(_event('ctx', seq, 'end', 'context'));
+    store.capture(_event(session, seq, 'end', 'context'));
   }
 
   void record(String session, DateTime start, double a, double b) {
@@ -177,6 +178,53 @@ void main() {
 
     // Days later the night is not computed again.
     expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 6)), 0);
+  });
+
+  test('a night is computed once the bracelet saw you awake, not an hour '
+      'later', () async {
+    final day = DateTime(2026, 12, 2);
+    // Up to 06:30, all asleep: the night may go on.
+    night(day, windows: 51);
+    for (final h in [1, 2, 3]) {
+      record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+    }
+    final morning = DateTime(2026, 12, 2, 6, 45);
+    expect(await importHiloPrv(store, db, now: morning), 0);
+    // The windows after 06:30 show you awake: it is over.
+    night(day, session: 'ctx2');
+    expect(await importHiloPrv(store, db, now: morning), 1);
+  });
+
+  test('the bracelet\'s transfer alone brings the night in', () async {
+    final day = DateTime.now();
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        hiloArchiveProvider.overrideWith((_) => store),
+        savedEcgSleepSummaryBackfillProvider.overrideWith((_) async {}),
+        hiloPrvQuietProvider.overrideWithValue(
+          const Duration(milliseconds: 50),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final seen = <List<HrvNightSource>>[];
+    container.listen(
+      hrvNightsBySourceProvider,
+      (_, next) => seen.add(next.valueOrNull ?? const []),
+      fireImmediately: true,
+    );
+    // Nothing yet, then the morning's transfer, no sync.
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    expect(seen.any((s) => s.isNotEmpty), isFalse);
+    night(DateTime(day.year, day.month, day.day - 1));
+    for (final h in [1, 2]) {
+      record('n$h', DateTime(day.year, day.month, day.day - 1, h), 950, 1050);
+    }
+    for (var i = 0; i < 300 && !seen.any((s) => s.isNotEmpty); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(seen.lastWhere((s) => s.isNotEmpty).single.source, hiloSleepSource);
   });
 
   test('the HRV view alone computes the bracelet\'s nights', () async {

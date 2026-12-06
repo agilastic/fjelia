@@ -127,6 +127,12 @@ void main() {
 
   test('a night still going on waits', () async {
     capture([DateTime(2026, 12, 2)]);
-    expect(await importHiloSleep(store, db, now: DateTime(2026, 12, 2, 7)), 0);
+    // Asleep until 06:30; no window after it has ended yet.
+    expect(
+      await importHiloSleep(store, db, now: DateTime(2026, 12, 2, 6, 35)),
+      0,
+    );
+    // At 07:00 the bracelet has seen you awake for half an hour.
+    expect(await importHiloSleep(store, db, now: DateTime(2026, 12, 2, 7)), 1);
   });
 }

@@ -303,16 +303,32 @@ final hrvSameSourceHistoryProvider =
       ];
     });
 
+/// How long the archive stays unchanged before the nights are computed again.
+final hiloPrvQuietProvider = Provider<Duration>(
+  (_) => const Duration(seconds: 20),
+);
+
 /// The bracelet's night pulse variability, computed from its archive when
-/// the app starts and after each sync; nights done are not computed again.
-/// A failure never blocks the HRV views.
+/// the app starts, after each sync and after the bracelet's transfers;
+/// nights done are not computed again. A failure never blocks the HRV views.
 final hiloPrvImportProvider = FutureProvider<void>((ref) async {
   ref.watch(syncStatusListenerProvider);
+  final store = ref.read(hiloArchiveProvider);
+  // Again once the bracelet's transfer is done (its writes have gone
+  // quiet): the morning's windows end the night.
+  Timer? quiet;
+  void changed() {
+    quiet?.cancel();
+    quiet = Timer(ref.read(hiloPrvQuietProvider), ref.invalidateSelf);
+  }
+
+  store.addListener(changed);
+  ref.onDispose(() {
+    store.removeListener(changed);
+    quiet?.cancel();
+  });
   try {
-    await importHiloPrv(
-      ref.read(hiloArchiveProvider),
-      ref.read(databaseProvider),
-    );
+    await importHiloPrv(store, ref.read(databaseProvider));
   } catch (e) {
     debugPrint('[HiloPrv] import failed: $e');
   }
