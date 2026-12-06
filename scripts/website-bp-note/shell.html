@@ -96,6 +96,25 @@
 .plot .c-ref { fill: #8a97a8 }
 .plot .c-ink { fill: var(--text) }
 @media (max-width: 640px) { .plot svg { min-width: 0 } .paper h2 { font-size: 20px } }
+.paper-pdf { margin: 0; font-size: 14px !important }
+/* Print and PDF: a light paper, without the site around it. */
+@page { size: A4; margin: 16mm 15mm 18mm }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --accent: #0b6e5a; --peach: #b5562a; --border: #bbb }
+  html, body { background: #fff !important; color: #111 !important }
+  header.site, footer.site, .skip, .paper-pdf, .back, .language-picker { display: none !important }
+  .page, .paper .wrap { padding: 0 !important; max-width: none !important }
+  .paper p, .paper li, .paper td, .paper th { color: #111 !important; font-size: 10.5pt !important; line-height: 1.45 !important }
+  .paper h1 { font-size: 22pt !important; color: #111 !important; -webkit-text-fill-color: #111 !important; background: none !important }
+  .paper h2, .paper h3, .paper-meta, .paper-author, .abstract h2, .toc h2 { color: #111 !important; -webkit-text-fill-color: #111 !important }
+  .paper th { color: #111 !important } .paper h2 { font-size: 14pt; break-after: avoid } .paper h3 { font-size: 11.5pt; break-after: avoid }
+  .plot, .table-wrap, .eq, .notice { break-inside: avoid }
+  .plot svg { border-color: #ccc }
+  .plot .axis { stroke: #0004 } .plot .grid { stroke: #0002 }
+  .plot rect.k-est { fill: #b597f522 } .plot text.est, .plot .c-offline { fill: #6b46c1 } .plot .d-offline { fill: #8b6be0 } .plot .l-offline { stroke: #6b46c1 }
+  a { color: #0b4f8a !important; text-decoration: none }
+  .toc { break-after: page }
+}
 </style>
 </head>
 <body data-title-key="bpm_title" data-description-key="bpm_abstract">
@@ -127,5 +146,5 @@
 </nav>
 </div>
 </footer>
-<script defer="" src="pulse-wave-blood-pressure-i18n.js?v=20261204shots"></script><script defer="" src="i18n.js?v=20261204shots"></script></body>
+<script defer="" src="pulse-wave-blood-pressure-i18n.js?v=20261206v3"></script><script defer="" src="i18n.js?v=20261206v3"></script></body>
 </html>

@@ -26,11 +26,12 @@ const p = (key) => `<p data-i18n="${key}">${t(key)}</p>`;
 const SECTIONS = [
   ['bpm_h1', []],
   ['bpm_h2', []],
-  ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h34']],
-  ['bpm_h4', ['bpm_h41', 'bpm_h42', 'bpm_h43']],
+  ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h34', 'bpm_h35', 'bpm_h36']],
+  ['bpm_h4', ['bpm_h41', 'bpm_h42', 'bpm_h43', 'bpm_h44']],
   ['bpm_h5', ['bpm_h51', 'bpm_h52']],
   ['bpm_h6', []],
   ['bpm_h7', []],
+  ['bpm_h8', []],
   ['bpm_refs', []],
 ];
 const id = (key) => key.replace('bpm_', '');
@@ -81,6 +82,93 @@ ${txt(470, 292, 'BP = a + g(x)', 'class="s est" text-anchor="middle"')}
 </svg>`;
 }
 
+// One synthetic recording through every step (Figure 2): beats at known
+// onsets with varying intervals, the same detrending, the intervals and
+// their RMSSD, one beat's harmonics, the version-3 columns and the estimate.
+function flow() {
+  const fs_ = 100, dur = 6.4;
+  const gaps = [0.95, 0.99, 0.92, 1.0, 0.94, 0.98, 0.93];
+  const onsets = [0.25];
+  for (const g of gaps) onsets.push(onsets[onsets.length - 1] + g);
+  const N = Math.round(dur * fs_);
+  const beat = (t) => { let v = 0; for (const o of onsets) { const d = t - o; if (d > -.3 && d < 1.6) v += beatAt(d - .15); } return v; };
+  const x = Array.from({ length: N }, (_, i) => { const t = i / fs_; return -(10000 * beat(t) + 2500 * Math.sin(2 * Math.PI * t / 7) + 700 * Math.sin(2 * Math.PI * t / 2.9)); });
+  const y = x.map((v) => -v);
+  const ma = (a, w) => a.map((_, i) => { let s = 0; for (let j = 0; j < w; j++) s += a[Math.min(a.length - 1, Math.max(0, i - (w >> 1) + j))]; return s / w; });
+  const slow = ma(y, 150);
+  const z = ma(y.map((v, i) => v - slow[i]), 5);
+  const X = (i) => 60 + i * (680 / N);
+  const panel = (top, h, key) => label(key, 20, top + 16, 'class="b" text-anchor="start"')
+    + `<line class="axis" x1="60" y1="${top + h}" x2="740" y2="${top + h}"/>`;
+  const curve = (a, top, h, cls) => {
+    const lo = Math.min(...a), hi = Math.max(...a);
+    return { svg: poly(a.map((v, i) => [X(i), top + h - 6 - (v - lo) / (hi - lo) * (h - 34)]), cls), Y: (v) => top + h - 6 - (v - lo) / (hi - lo) * (h - 34) };
+  };
+  let out = `<svg viewBox="0 0 760 1060" role="img" aria-labelledby="f-flow">`;
+  // (a) raw, (b) detrended with onsets.
+  out += panel(0, 120, 'bpm_x_a') + curve(x, 0, 120, 'l-signal').svg;
+  const zc = curve(z, 140, 130, 'l-signal');
+  out += panel(140, 130, 'bpm_x_b') + zc.svg;
+  for (const o of onsets) { const i = Math.round(o * fs_); if (i < N) out += `<circle class="d-offline" cx="${X(i).toFixed(1)}" cy="${zc.Y(z[i]).toFixed(1)}" r="3.6"/>`; }
+  for (let s = 0; s <= 6; s += 2) out += txt(X(s * fs_), 288, `${s} s`, 'class="s" text-anchor="middle"');
+  // (c) intervals and successive differences.
+  const iv = gaps.map((g) => g * 1000);
+  const diffs = iv.slice(1).map((v, i) => v - iv[i]);
+  const rmssd = Math.sqrt(diffs.reduce((a, d) => a + d * d, 0) / diffs.length);
+  out += panel(300, 150, 'bpm_x_c');
+  const IY = (v) => 440 - (v - 880) / 160 * 110;
+  const IX = (k) => 110 + k * 95;
+  out += poly(iv.map((v, k) => [IX(k), IY(v)]), 'l-ref');
+  iv.forEach((v, k) => { out += `<circle class="d-ref" cx="${IX(k)}" cy="${IY(v).toFixed(1)}" r="4"/>` + txt(IX(k), IY(v) - 10, String(Math.round(v)), 'class="s" text-anchor="middle"'); });
+  diffs.forEach((d, k) => { out += txt((IX(k) + IX(k + 1)) / 2, 462, (d > 0 ? '+' : '') + Math.round(d), 'class="s c-offline" text-anchor="middle"'); });
+  out += txt(740, 318, `RMSSD = ${rmssd.toFixed(0)} ms · ln = ${Math.log(rmssd).toFixed(2)}`, 'class="c-offline" text-anchor="end"');
+  // (d) one beat and its first three harmonics.
+  const a0 = Math.round(onsets[2] * fs_), e0 = Math.round(onsets[3] * fs_), len = e0 - a0;
+  const s3 = ma(y, 3);
+  const b = Array.from({ length: len }, (_, m) => s3[a0 + m] - (s3[a0] + (s3[e0] - s3[a0]) * m / len));
+  const dft = (k) => { let re = 0, im = 0; for (let m = 0; m < len; m++) { re += b[m] * Math.cos(2 * Math.PI * k * m / len); im -= b[m] * Math.sin(2 * Math.PI * k * m / len); } return [Math.hypot(re, im), Math.atan2(im, re)]; };
+  const H = [1, 2, 3].map(dft);
+  const wrap = (v) => Math.atan2(Math.sin(v), Math.cos(v));
+  const d2 = wrap(H[1][1] - 2 * H[0][1]), d3 = wrap(H[2][1] - 3 * H[0][1]);
+  out += panel(480, 190, 'bpm_x_d');
+  const bmax = Math.max(...b.map(Math.abs));
+  const BX = (m) => 80 + m * (420 / len), BY = (v) => 590 - v / bmax * 80;
+  out += poly(b.map((v, m) => [BX(m), BY(v)]), 'l-signal thick');
+  const comp = (k) => Array.from({ length: len }, (_, m) => 2 / len * H[k - 1][0] * Math.cos(2 * Math.PI * k * m / len + H[k - 1][1]));
+  [['l-ref', 1], ['l-offline', 2], ['l-cuff', 3]].forEach(([cls, k]) => { out += poly(comp(k).map((v, m) => [BX(m), BY(v)]), `${cls} dash`); });
+  out += txt(530, 540, 'k = 1', 'class="s c-ref"') + txt(530, 560, 'k = 2', 'class="s c-offline"') + txt(530, 580, 'k = 3', 'class="s c-cuff"');
+  out += txt(530, 612, `δ₂ = φ₂ − 2φ₁ = ${(d2 * 180 / Math.PI).toFixed(0)}°`, 'class="c-offline"');
+  out += txt(530, 634, `δ₃ = φ₃ − 3φ₁ = ${(d3 * 180 / Math.PI).toFixed(0)}°`, 'class="c-cuff"');
+  out += label('bpm_x_kept', 530, 656, 'class="s"');
+  // (e) the columns.
+  const hour = 14.5, ang = 2 * Math.PI * hour / 24;
+  const hr = 60000 / (iv.reduce((a, v) => a + v) / iv.length);
+  const cols = [['night', 0], ['day_sin', Math.sin(ang)], ['day_cos', Math.cos(ang)], ['hr', hr], ['ln_prv', Math.log(rmssd)], ['h2_cos', Math.cos(d2)], ['h2_sin', Math.sin(d2)], ['h3_cos', Math.cos(d3)], ['h3_sin', Math.sin(d3)]];
+  out += panel(690, 120, 'bpm_x_e');
+  cols.forEach(([n, v], k) => {
+    const cx = 60 + (k % 5) * 136, cy = 728 + Math.floor(k / 5) * 44;
+    out += `<rect class="k-signal" x="${cx}" y="${cy}" width="126" height="36" rx="8"/>`;
+    out += txt(cx + 63, cy + 15, n, 'class="s" text-anchor="middle"') + txt(cx + 63, cy + 30, v.toFixed(2), 'class="b" text-anchor="middle"');
+  });
+  // (f) the estimate: anchor plus each column's weighted, standardised part.
+  const mu = [.3, 0, 0, 62, 3.3, 0, 0, 0, 0], sd = [.46, .7, .7, 6, .4, .7, .7, .7, .7];
+  const w = [-5.6, -0.2, -1.8, 2.0, 1.5, 2.7, 1.7, 2.4, -0.1];
+  const parts = cols.map(([, v], k) => w[k] * (v - mu[k]) / sd[k]);
+  const anchor = 131;
+  const est = anchor + parts.reduce((a, v) => a + v, 0);
+  out += panel(830, 220, 'bpm_x_f');
+  const PX = (v) => 400 + v * 22;
+  out += `<line class="axis" x1="400" y1="852" x2="400" y2="1020"/>`;
+  parts.forEach((v, k) => {
+    const yy = 858 + k * 17;
+    out += `<rect class="${v >= 0 ? 'd-offline' : 'd-cuff'}" x="${Math.min(PX(0), PX(v)).toFixed(1)}" y="${yy}" width="${Math.abs(PX(v) - PX(0)).toFixed(1)}" height="11"/>`;
+    out += txt(300, yy + 10, cols[k][0], 'class="s" text-anchor="end"') + txt(v >= 0 ? PX(v) + 6 : PX(0) + 6, yy + 10, (v > 0 ? '+' : '') + v.toFixed(1), 'class="s"');
+  });
+  out += label('bpm_x_anchor', 60, 1022, 'class="s"') + txt(60, 1040, `a = ${anchor}`, 'class="b"');
+  out += txt(740, 1040, `BP = a + Σ βⱼ zⱼ = ${anchor} ${est - anchor >= 0 ? '+' : '−'} ${Math.abs(est - anchor).toFixed(1)} = ${est.toFixed(1)}`, 'class="b est" text-anchor="end"');
+  return out + '</svg>';
+}
+
 function rawSignal() {
   const fs_ = 100, N = 1000, period = 60 / 64;
   const y = Array.from({ length: N }, (_, i) => {
@@ -127,11 +215,9 @@ function template() {
   const b = raw.map((v, p) => v - (raw[0] + (raw[P - 1] - raw[0]) * p / (P - 1)));
   const top = Math.max(...b);
   const tau = b.map((v) => v / top);
-  const d = tau.map((_, p) => p === 0 ? tau[1] - tau[0] : p === P - 1 ? tau[P - 1] - tau[P - 2] : (tau[p + 1] - tau[p - 1]) / 2);
   let p1 = tau.findIndex((v, p) => p > 0 && p < P - 1 && v >= tau[p - 1] && v > tau[p + 1] && v > .6);
   if (p1 < 0) p1 = tau.indexOf(Math.max(...tau));
   const span = (lvl) => { const idx = tau.map((v, p) => v >= lvl ? p : -1).filter((p) => p >= 0); return [idx[0], idx[idx.length - 1]]; };
-  const ps = d.indexOf(Math.max(...d));
   const X = (p) => 70 + p * (640 / (P - 1)), Y = (v) => 290 - v * 220;
   let out = `<svg viewBox="0 0 760 350" role="img" aria-labelledby="f3"><line class="axis" x1="70" y1="290" x2="710" y2="290"/><line class="axis" x1="70" y1="290" x2="70" y2="62"/>`;
   for (const v of [0, .5, .75, 1]) {
@@ -141,12 +227,6 @@ function template() {
   for (const s of [0, .2, .4, .6, .8]) out += txt(X(s / T * P), 308, `${s.toFixed(1)} s`, 'class="s" text-anchor="middle"');
   out += label('bpm_g_onset', X(0), 328, 'class="s" text-anchor="start"');
   out += label('bpm_g_next', X(P - 1), 328, 'class="s" text-anchor="end"');
-  // Tangent of the steepest rise, kept between 0 and 1.
-  const slope = d[ps];
-  const at = (v) => ps + (v - tau[ps]) / slope;
-  out += poly([[X(at(0)), Y(0)], [X(at(1)), Y(1)]], 'l-ink');
-  out += `<line class="leader" x1="${X(at(.22)).toFixed(1)}" y1="${Y(.22)}" x2="${X(22).toFixed(1)}" y2="${Y(.22)}"/>`;
-  out += txt(X(22) + 6, Y(.22) + 4, `up_slope = ${(slope * P / T).toFixed(1)} s⁻¹`, 'class="c-ink"');
   // The beat itself, over the tangent.
   out += poly(tau.map((v, p) => [X(p), Y(v)]), 'l-signal thick');
   // Time to first peak: a dimension line above the plot.
@@ -210,7 +290,8 @@ const body = `
 <header class="paper-head">
 <p class="paper-meta" data-i18n="bpm_meta">${t('bpm_meta')}</p>
 <h1 data-i18n="bpm_title">${t('bpm_title')}</h1>
-<p class="paper-author">Alexander Ebeling-Hoppe</p>
+<p class="paper-author">Alexander Ebeling-Hoppe · <span data-i18n="bpm_indep">${t('bpm_indep')}</span></p>
+<p class="paper-pdf"><a href="pulse-wave-blood-pressure.pdf" download data-i18n="bpm_pdf">${t('bpm_pdf')}</a> · CC BY 4.0</p>
 </header>
 ${toc}
 <section class="abstract">
@@ -223,6 +304,7 @@ ${h2('bpm_h1')}
 ${p('bpm_intro1')}
 ${p('bpm_intro2')}
 <figure class="plot">${pipeline()}${cap('bpm_fig1').replace('<figcaption', '<figcaption id="f1"')}</figure>
+<figure class="plot">${flow()}${cap('bpm_fig_flow').replace('<figcaption', '<figcaption id="f-flow"')}</figure>
 
 ${h2('bpm_h2')}
 ${p('bpm_data1')}
@@ -248,29 +330,39 @@ ${p('bpm_sp4')}
 <thead><tr><th data-i18n="bpm_th_feature">${t('bpm_th_feature')}</th><th data-i18n="bpm_th_symbol">${t('bpm_th_symbol')}</th><th data-i18n="bpm_th_def">${t('bpm_th_def')}</th></tr></thead>
 <tbody>
 ${feature('bpm_f_hr', 'hr', R`\(60/T\) min⁻¹`)}
-${feature('bpm_f_up', 'up_slope', R`\(\max_p \tau'[p]\, P/T\) s⁻¹`)}
 ${feature('bpm_f_p1', 'p1_t', 'bpm_d_p1')}
 ${feature('bpm_f_w50', 'w50_s', 'bpm_d_w50')}
 ${feature('bpm_f_w75', 'w75_s', 'bpm_d_w75')}
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t1">${t('bpm_t1')}</p>
 <figure class="plot">${template()}${cap('bpm_fig3').replace('<figcaption', '<figcaption id="f3"')}</figure>
+${h3('bpm_h35')}
+${p('bpm_sp5')}
+${display(R`\Delta_i = 1000\,(t_{i+1} - t_i), \qquad \mathrm{RMSSD} = \sqrt{\frac{1}{|V|}\sum_{i \in V} (\Delta_{i+1} - \Delta_i)^2}, \qquad x_{\mathrm{ln\_prv}} = \ln \max(5,\ \mathrm{RMSSD})`)}
+${h3('bpm_h36')}
+${p('bpm_sp6')}
+${display(R`B_{jk} = \sum_{m=0}^{\ell_j - 1} b_j[m]\, e^{-2\pi i k m/\ell_j}, \qquad \delta_{jk} = \arg B_{jk} - k \arg B_{j1}, \qquad \bar\delta_k = \arg \sum_{j} e^{i\delta_{jk}}`)}
+${p('bpm_sp6b')}
 
 ${h2('bpm_h4')}
 ${h3('bpm_h41')}
 ${p('bpm_m1')}
-${display(R`z_k = \frac{x_k - \mu_k}{\sigma_k}, \qquad \widehat{\text{BP}} = \beta_0 + \beta_\nu \nu + \sum_{k \in K} \beta_k z_k`)}
-${display(R`K_{\mathrm{sys}} = \{\mathrm{up\_slope},\ \mathrm{p1\_t},\ \mathrm{w50\_s},\ \mathrm{hr}\}, \qquad K_{\mathrm{dia}} = \{\mathrm{w75\_s},\ \mathrm{up\_slope},\ \mathrm{hr}\}`)}
+${display(R`z_j = \frac{x_j - \mu_j}{\sigma_j}, \qquad \widehat{\text{BP}} = \beta_0 + \sum_{j} \beta_j z_j`)}
+${display(R`K_{\mathrm{sys}} = \{\mathrm{p1\_t},\ \mathrm{w50\_s},\ \mathrm{hr}\}, \qquad K_{\mathrm{dia}} = \{\mathrm{w75\_s},\ \mathrm{hr}\}`)}
 ${p('bpm_m2')}
-${display(R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \beta_\nu\nu_i - \sum_k \beta_k z_{ik}\Bigr)^2 + \lambda\Bigl(\beta_\nu^2 + \sum_k \beta_k^2\Bigr) = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`)}
+${display(R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2 = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`)}
 ${h3('bpm_h42')}
 ${p('bpm_m3')}
-${display(R`g(x) = \hat\beta_\nu \nu + \sum_k \hat\beta_k z_k, \qquad a = \frac{1}{C}\sum_{j=1}^{C}\bigl(c_j - g(x_j)\bigr), \qquad \widehat{\text{BP}}(x) = a + g(x)`)}
+${display(R`g(x) = \sum_j \hat\beta_j z_j, \qquad a = \frac{1}{|R|}\sum_{r} \frac{1}{|R_r|}\sum_{j \in R_r}\bigl(c_j - g(x_j)\bigr), \qquad \widehat{\text{BP}}(x) = a + g(x)`)}
 ${p('bpm_m4')}
 <figure class="plot">${calibration()}${cap('bpm_fig4').replace('<figcaption', '<figcaption id="f4"')}</figure>
 ${h3('bpm_h43')}
 ${p('bpm_m5')}
-${display(R`c_{\mathrm{v1}} = (\nu), \qquad c_{\mathrm{v2}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\Bigr), \qquad \widehat{\text{BP}} = \beta_0 + \sum_j \beta_{c_j} c_j + \sum_{k} \beta_k z_k`)}
+${display(R`c_{\mathrm{v1}} = (\nu) \cup K, \qquad c_{\mathrm{v2}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\Bigr) \cup K`)}
+${h3('bpm_h44')}
+${p('bpm_m6')}
+${display(R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},\ \cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`)}
+${p('bpm_m6b')}
 
 ${h2('bpm_h5')}
 ${h3('bpm_h51')}
@@ -284,27 +376,26 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th></tr>
 </thead>
 <tbody>
-<tr><td data-i18n="bpm_r1">${t('bpm_r1')}</td><td>60</td><td>−5.5 ± 5.2</td><td>6.2</td><td>−1.9 ± 4.5</td><td>4.0</td></tr>
-<tr><td data-i18n="bpm_r4">${t('bpm_r4')}</td><td>60</td><td>−5.4 ± 5.1</td><td>6.1</td><td>−2.1 ± 4.3</td><td>3.9</td></tr>
-<tr><td data-i18n="bpm_r2">${t('bpm_r2')}</td><td>53 (28)</td><td>+0.1 ± 6.4</td><td>5.3</td><td>0.0 ± 5.6</td><td>4.7</td></tr>
-<tr><td data-i18n="bpm_r5">${t('bpm_r5')}</td><td>53 (28)</td><td>+0.1 ± 4.5</td><td><b>3.8</b></td><td>0.0 ± 4.7</td><td><b>3.6</b></td></tr>
-<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>53 (28)</td><td>+0.1 ± 5.3</td><td>4.6</td><td>0.0 ± 5.5</td><td>4.3</td></tr>
+<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 1</td><td>20</td><td>+1.9 ± 7.3</td><td>6.6</td><td>+2.6 ± 6.5</td><td>5.2</td></tr>
+<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 2</td><td>20</td><td>+1.4 ± 7.0</td><td>6.0</td><td>+1.7 ± 6.5</td><td><b>4.9</b></td></tr>
+<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 3</td><td>20</td><td>+0.6 ± 5.8</td><td><b>4.4</b></td><td>+1.8 ± 6.3</td><td>5.1</td></tr>
+<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>20</td><td>+0.6 ± 7.1</td><td>6.1</td><td>+2.9 ± 5.3</td><td>5.0</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
-<div class="table-wrap"><table class="num">
+<div class="table-wrap narrow"><table class="num">
 <thead>
-<tr><th rowspan="2" data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th colspan="2" data-i18n="bpm_th_v1">${t('bpm_th_v1')}</th><th colspan="2" data-i18n="bpm_th_v2">${t('bpm_th_v2')}</th></tr>
-<tr><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr>
+<tr><th data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr>
 </thead>
 <tbody>
-<tr><td data-i18n="bpm_night">${t('bpm_night')}</td><td>−10.7</td><td>−10.6</td><td>−8.5</td><td>−7.6</td></tr>
-<tr><td><code>day_sin</code></td><td>—</td><td>—</td><td>−1.1</td><td>−1.8</td></tr>
-<tr><td><code>day_cos</code></td><td>—</td><td>—</td><td>−3.5</td><td>−3.6</td></tr>
-<tr><td><code>up_slope</code></td><td>−1.0</td><td>−2.6</td><td>−0.6</td><td>−1.7</td></tr>
-<tr><td><code>p1_t</code></td><td>+2.9</td><td>—</td><td>+2.1</td><td>—</td></tr>
-<tr><td><code>w50_s</code></td><td>−3.4</td><td>—</td><td>−3.0</td><td>—</td></tr>
-<tr><td><code>w75_s</code></td><td>—</td><td>−2.3</td><td>—</td><td>−1.8</td></tr>
-<tr><td><code>hr</code></td><td>−1.1</td><td>+0.3</td><td>−0.5</td><td>+0.8</td></tr>
+<tr><td><span data-i18n="bpm_night">${t('bpm_night')}</span></td><td>−5.6</td><td>−4.0</td></tr>
+<tr><td><code>day_sin</code></td><td>−0.2</td><td>−0.5</td></tr>
+<tr><td><code>day_cos</code></td><td>−1.8</td><td>−1.9</td></tr>
+<tr><td><code>hr</code></td><td>+2.0</td><td>+2.0</td></tr>
+<tr><td><code>ln_prv</code></td><td>+1.5</td><td>+1.0</td></tr>
+<tr><td><code>h2_cos</code></td><td>+2.7</td><td>+2.3</td></tr>
+<tr><td><code>h2_sin</code></td><td>+1.7</td><td>+1.4</td></tr>
+<tr><td><code>h3_cos</code></td><td>+2.4</td><td>+2.5</td></tr>
+<tr><td><code>h3_sin</code></td><td>−0.1</td><td>+0.2</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t3">${t('bpm_t3')}</p>
 ${p('bpm_e3')}
@@ -324,11 +415,18 @@ ${p('bpm_d2')}
 ${h2('bpm_h7')}
 ${p('bpm_i1')}
 
+${h2('bpm_h8')}
+${p('bpm_decl')}
+${p('bpm_cite')}
+
 ${h2('bpm_refs')}
 <ol class="refs">
 <li id="ref1"><span class="ref-n">[1]</span> Elgendi M. On the analysis of fingertip photoplethysmogram signals. <i>Curr Cardiol Rev.</i> 2012;8(1):14–25. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3394104/">PMC3394104 · doi:10.2174/157340312801215782</a></li>
 <li id="ref2"><span class="ref-n">[2]</span> Mukkamala R, Hahn JO, Inan OT, Mestha LK, Kim CS, Töreyin H, Kyal S. Toward ubiquitous blood pressure monitoring via pulse transit time: theory and practice. <i>IEEE Trans Biomed Eng.</i> 2015;62(8):1879–1901. <a href="https://pubmed.ncbi.nlm.nih.gov/26057530/">PMID 26057530</a></li>
 <li id="ref3"><span class="ref-n">[3]</span> Hoerl AE, Kennard RW. Ridge regression: biased estimation for nonorthogonal problems. <i>Technometrics.</i> 1970;12(1):55–67. <a href="https://dl.acm.org/doi/10.2307/1271436">doi:10.2307/1271436</a></li>
+<li id="ref4"><span class="ref-n">[4]</span> Kern F, Bernhard S. Estimation of quasi-continuous blood pressure based on harmonic phase-shifts in signals using non-invasive photoplethysmographic measurements. <i>medRxiv</i> preprint, 2019. <a href="https://doi.org/10.1101/2019.12.19.19015321">doi:10.1101/2019.12.19.19015321</a></li>
+<li id="ref5"><span class="ref-n">[5]</span> Mukkamala R, Yavarimanesh M, Natarajan K, Hahn JO, Kyriakoulis KG, Avolio AP, et al. Evaluation of the accuracy of cuffless blood pressure measurement devices: challenges and proposals. <i>Hypertension.</i> 2021;78:1161–1167.</li>
+<li id="ref6"><span class="ref-n">[6]</span> Tan I, Gnanenthiran SR, Chan J, Kyriakoulis KG, Schlaich MP, Rodgers A, Stergiou GS, Schutte AE. Evaluation of the ability of a commercially available cuffless wearable device to track blood pressure changes. <i>J Hypertens.</i> 2023;41(6):1003–1010. <a href="https://doi.org/10.1097/HJH.0000000000003428">doi:10.1097/HJH.0000000000003428</a></li>
 </ol>
 <p class="back" data-i18n="bpm_back">${t('bpm_back')}</p>
 `;

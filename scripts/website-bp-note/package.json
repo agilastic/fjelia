@@ -2,6 +2,7 @@
   "name": "fjelia-website-bp-note",
   "private": true,
   "description": "Builds docs/pulse-wave-blood-pressure.html: formulas as MathML, diagrams as SVG",
-  "scripts": { "build": "node build.js ../../docs" },
+  "scripts": { "build": "node build.js ../../docs && node check.js ../../docs",
+    "check": "node check.js ../../docs" },
   "dependencies": { "temml": "0.10.32" }
 }
