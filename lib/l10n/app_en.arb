@@ -6328,5 +6328,10 @@
   "bpOfflineV3FixedNone": "Cuff readings from {date} on test v3 on data it never saw.",
   "@bpOfflineV3FixedNone": {"placeholders": {"date": {"type": "String"}}},
   "bpOfflinePulseMismatch": "{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}",
-  "@bpOfflinePulseMismatch": {"placeholders": {"count": {"type": "int"}}}
+  "@bpOfflinePulseMismatch": {"placeholders": {"count": {"type": "int"}}},
+  "recCameraSpeed": "Speed from the iPhone camera",
+  "recCameraSpeedHelp": "Experimental: the phone on the console, its camera on the belt. Tap to place where it measures.",
+  "recCameraMeasuring": "Camera measuring",
+  "recCameraFinding": "Camera: finding the belt",
+  "recCameraLost": "Camera: belt not in view"
 }

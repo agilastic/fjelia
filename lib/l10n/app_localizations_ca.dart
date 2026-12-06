@@ -11518,4 +11518,20 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Velocitat amb la càmera de l’iPhone';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimental: el telèfon a la consola, la càmera cap a la cinta. Toca per triar on mesura.';
+
+  @override
+  String get recCameraMeasuring => 'La càmera mesura';
+
+  @override
+  String get recCameraFinding => 'Càmera: cercant la cinta';
+
+  @override
+  String get recCameraLost => 'Càmera: la cinta no es veu';
 }

@@ -11476,4 +11476,20 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Nopeus iPhonen kamerasta';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Kokeellinen: puhelin konsolilla, kamera kohti mattoa. Napauta valitaksesi mittauskohdan.';
+
+  @override
+  String get recCameraMeasuring => 'Kamera mittaa';
+
+  @override
+  String get recCameraFinding => 'Kamera: etsii mattoa';
+
+  @override
+  String get recCameraLost => 'Kamera: matto ei näy';
 }

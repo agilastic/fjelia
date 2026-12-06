@@ -11500,4 +11500,20 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Velocità dalla fotocamera dell’iPhone';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Sperimentale: il telefono sulla console, la fotocamera sul nastro. Tocca per scegliere dove misura.';
+
+  @override
+  String get recCameraMeasuring => 'La fotocamera misura';
+
+  @override
+  String get recCameraFinding => 'Fotocamera: cerca il nastro';
+
+  @override
+  String get recCameraLost => 'Fotocamera: nastro non visibile';
 }

@@ -11509,4 +11509,20 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Velocidad con la cámara del iPhone';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimental: el teléfono en la consola, la cámara hacia la cinta. Toca para elegir dónde mide.';
+
+  @override
+  String get recCameraMeasuring => 'La cámara mide';
+
+  @override
+  String get recCameraFinding => 'Cámara: buscando la cinta';
+
+  @override
+  String get recCameraLost => 'Cámara: la cinta no se ve';
 }

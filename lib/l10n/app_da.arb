@@ -4771,5 +4771,10 @@
   "bpOfflineV3Check": "v3 mod din manchet, hver måling estimeret kun ud fra det foregående: ±{estimate} mmHg, kun dit gennemsnit ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
   "bpOfflineV3Fixed": "Siden {date}, målinger v3 aldrig har set: ±{estimate} mmHg, kun dit gennemsnit ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
   "bpOfflineV3FixedNone": "Manchetmålinger fra {date} tester v3 på data, den aldrig har set.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmåling udeladt: pod og manchet talte forskellig puls.} other{{count} manchetmålinger udeladt: pod og manchet talte forskellig puls.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmåling udeladt: pod og manchet talte forskellig puls.} other{{count} manchetmålinger udeladt: pod og manchet talte forskellig puls.}}",
+  "recCameraSpeed": "Fart fra iPhone-kameraet",
+  "recCameraSpeedHelp": "Eksperimentelt: telefonen på konsollen, kameraet mod båndet. Tryk for at vælge, hvor der måles.",
+  "recCameraMeasuring": "Kameraet måler",
+  "recCameraFinding": "Kamera: leder efter båndet",
+  "recCameraLost": "Kamera: båndet er ikke i billedet"
 }

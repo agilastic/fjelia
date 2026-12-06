@@ -4771,5 +4771,10 @@
   "bpOfflineV3Check": "v3 mansettiasi vastaan, jokainen mittaus arvioitu vain aiemmasta: ±{estimate} mmHg, pelkkä keskiarvosi ±{baseline} · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "bpOfflineV3Fixed": "{date} alkaen, mittaukset joita v3 ei ole nähnyt: ±{estimate} mmHg, pelkkä keskiarvosi ±{baseline} · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "bpOfflineV3FixedNone": "Mansettimittaukset {date} alkaen testaavat v3:a datalla, jota se ei ole nähnyt.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 mansettimittaus jätetty pois: pod ja mansetti laskivat eri pulssin.} other{{count} mansettimittausta jätetty pois: pod ja mansetti laskivat eri pulssin.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 mansettimittaus jätetty pois: pod ja mansetti laskivat eri pulssin.} other{{count} mansettimittausta jätetty pois: pod ja mansetti laskivat eri pulssin.}}",
+  "recCameraSpeed": "Nopeus iPhonen kamerasta",
+  "recCameraSpeedHelp": "Kokeellinen: puhelin konsolilla, kamera kohti mattoa. Napauta valitaksesi mittauskohdan.",
+  "recCameraMeasuring": "Kamera mittaa",
+  "recCameraFinding": "Kamera: etsii mattoa",
+  "recCameraLost": "Kamera: matto ei näy"
 }

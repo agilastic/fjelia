@@ -11536,4 +11536,20 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Tempo von der iPhone-Kamera';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimentell: Telefon auf der Konsole, Kamera aufs Band. Tippen, um festzulegen, wo gemessen wird.';
+
+  @override
+  String get recCameraMeasuring => 'Kamera misst';
+
+  @override
+  String get recCameraFinding => 'Kamera: sucht das Band';
+
+  @override
+  String get recCameraLost => 'Kamera: Band nicht im Blick';
 }

@@ -4804,5 +4804,10 @@
   "bpOfflineV3Check": "v3 gegen deine Manschette, jede Messung nur aus dem Vorherigen geschätzt: ±{estimate} mmHg, nur dein Durchschnitt ±{baseline} · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "bpOfflineV3Fixed": "Seit {date}, Messungen, die v3 nie gesehen hat: ±{estimate} mmHg, nur dein Durchschnitt ±{baseline} · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "bpOfflineV3FixedNone": "Manschetten-Messungen ab {date} prüfen v3 an Daten, die es nie gesehen hat.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 Manschettenwert nicht verwendet: Pod und Manschette zählten verschiedene Pulse.} other{{count} Manschettenwerte nicht verwendet: Pod und Manschette zählten verschiedene Pulse.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 Manschettenwert nicht verwendet: Pod und Manschette zählten verschiedene Pulse.} other{{count} Manschettenwerte nicht verwendet: Pod und Manschette zählten verschiedene Pulse.}}",
+  "recCameraSpeed": "Tempo von der iPhone-Kamera",
+  "recCameraSpeedHelp": "Experimentell: Telefon auf der Konsole, Kamera aufs Band. Tippen, um festzulegen, wo gemessen wird.",
+  "recCameraMeasuring": "Kamera misst",
+  "recCameraFinding": "Kamera: sucht das Band",
+  "recCameraLost": "Kamera: Band nicht im Blick"
 }

@@ -13,13 +13,41 @@ import simd
 /// anywhere and no image is stored; a measurement log (numbers only) can be
 /// written to the app's documents for analysis.
 enum BeltSpeedChannel {
+  /// The camera measuring during a recording, without a screen of its own.
+  private static var recording: BeltSpeedCamera?
+  private static let readings = BeltSpeedReadings()
+
   static func register(messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "fjelia/belt_speed", binaryMessenger: messenger)
+    FlutterEventChannel(name: "fjelia/belt_speed/readings", binaryMessenger: messenger)
+      .setStreamHandler(readings)
     channel.setMethodCallHandler { call, result in
       switch call.method {
       case "available":
         result(BeltSpeedCamera.device() != nil)
-      case "open":
+      case "start":
+        // Measures for a recording: the patch where it was placed last.
+        AVCaptureDevice.requestAccess(for: .video) { granted in
+          DispatchQueue.main.async {
+            guard granted, BeltSpeedCamera.device() != nil else {
+              result(FlutterError(code: "camera", message: "No camera access or no LiDAR.", details: nil))
+              return
+            }
+            recording?.stop()
+            let camera = BeltSpeedCamera()
+            camera.onStatus = { readings.send($0) }
+            recording = camera
+            UIApplication.shared.isIdleTimerDisabled = true
+            camera.start()
+            result(nil)
+          }
+        }
+      case "stop":
+        recording?.stop()
+        recording = nil
+        UIApplication.shared.isIdleTimerDisabled = false
+        result(nil)
+      case "open", "setup":
         AVCaptureDevice.requestAccess(for: .video) { granted in
           DispatchQueue.main.async {
             guard granted else {
@@ -42,6 +70,8 @@ enum BeltSpeedChannel {
     }
   }
 
+  fileprivate static var isRecording: Bool { recording != nil }
+
   private static func topController() -> UIViewController? {
     let window = UIApplication.shared.connectedScenes
       .compactMap { $0 as? UIWindowScene }
@@ -50,6 +80,33 @@ enum BeltSpeedChannel {
     var top = window?.rootViewController
     while let presented = top?.presentedViewController { top = presented }
     return top
+  }
+}
+
+/// Sends each reading to the app: speed (m/s, or none), whether it is held,
+/// the state, the confidence and the distance.
+final class BeltSpeedReadings: NSObject, FlutterStreamHandler {
+  private var sink: FlutterEventSink?
+
+  func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+    sink = events
+    return nil
+  }
+
+  func onCancel(withArguments arguments: Any?) -> FlutterError? {
+    sink = nil
+    return nil
+  }
+
+  func send(_ status: BeltSpeedCamera.Status) {
+    guard let sink, let r = status.reading else { return }
+    sink([
+      "speed": r.speed as Any? ?? NSNull(),
+      "held": r.held,
+      "state": r.state.rawValue,
+      "confidence": r.confidence,
+      "distance": r.distance,
+    ])
   }
 }
 
@@ -101,16 +158,19 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
   private var plane: BeltPlane?
   private var patch: BeltPatch?
   private var occluded = 1.0
-  private var target: (u: Double, v: Double)?
+  /// Where the patch is centred, normalised to the video (0…1).
+  private var target: CGPoint?
   private var lastTime: Double?
   private var frameTimes: [Double] = []
   private var status = Status()
   private var log: FileHandle?
 
-  /// Where on the video (normalised 0…1) the patch is centred.
+  /// Where on the video (normalised 0…1) the patch is centred; kept for
+  /// the next measurement.
   func aim(at point: CGPoint) {
+    UserDefaults.standard.set([Double(point.x), Double(point.y)], forKey: "belt_speed_aim")
     dataQueue.async {
-      self.target = (Double(point.x) * self.videoSize.width, Double(point.y) * self.videoSize.height)
+      self.target = point
       self.patch = nil
       self.correlator.reset()
     }
@@ -180,6 +240,11 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     estimator.scale = UserDefaults.standard.object(forKey: "belt_speed_scale") as? Double ?? 1
     // The belt's length, learned from its label in earlier sessions.
     estimator.rawLengths = UserDefaults.standard.array(forKey: "belt_lengths_raw") as? [Double] ?? []
+    if let aim = UserDefaults.standard.array(forKey: "belt_speed_aim") as? [Double], aim.count == 2 {
+      dataQueue.async {
+        self.target = CGPoint(x: aim[0], y: aim[1])
+      }
+    }
     sessionQueue.async {
       self.configure()
       self.session.startRunning()
@@ -300,7 +365,8 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     guard let base = CVPixelBufferGetBaseAddress(map)?.assumingMemoryBound(to: Float32.self)
     else { return }
     let camera = full.scaled(Double(w) / Double(reference.width))
-    let aim = target ?? (Double(videoSize.width) / 2, Double(videoSize.height) / 2)
+    let centre = target ?? CGPoint(x: 0.5, y: 0.5)
+    let aim = (u: Double(centre.x) * Double(videoSize.width), v: Double(centre.y) * Double(videoSize.height))
     let au = aim.u * Double(w) / Double(videoSize.width)
     let av = aim.v * Double(h) / Double(videoSize.height)
 

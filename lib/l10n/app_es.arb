@@ -4771,5 +4771,10 @@
   "bpOfflineV3Check": "v3 frente a tu manguito, cada lectura estimada solo con lo anterior: ±{estimate} mmHg, solo tu media ±{baseline} · {count, plural, one{{count} lectura} other{{count} lecturas}}",
   "bpOfflineV3Fixed": "Desde el {date}, lecturas que v3 nunca vio: ±{estimate} mmHg, solo tu media ±{baseline} · {count, plural, one{{count} lectura} other{{count} lecturas}}",
   "bpOfflineV3FixedNone": "Las lecturas del manguito desde el {date} prueban v3 con datos que nunca vio.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 lectura del manguito descartada: el pod y el manguito contaron pulsos distintos.} other{{count} lecturas del manguito descartadas: el pod y el manguito contaron pulsos distintos.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 lectura del manguito descartada: el pod y el manguito contaron pulsos distintos.} other{{count} lecturas del manguito descartadas: el pod y el manguito contaron pulsos distintos.}}",
+  "recCameraSpeed": "Velocidad con la cámara del iPhone",
+  "recCameraSpeedHelp": "Experimental: el teléfono en la consola, la cámara hacia la cinta. Toca para elegir dónde mide.",
+  "recCameraMeasuring": "La cámara mide",
+  "recCameraFinding": "Cámara: buscando la cinta",
+  "recCameraLost": "Cámara: la cinta no se ve"
 }

@@ -22,7 +22,7 @@ class BeltSpeedPrototypeTile extends ConsumerWidget {
       trailing: const Icon(Icons.chevron_right),
       onTap: () => runUiAction(
         context,
-        () => ref.read(beltSpeedPrototypeProvider).open(),
+        () => ref.read(beltSpeedCameraProvider).setup(),
       ),
     );
   }

@@ -5934,5 +5934,10 @@
   "bpOfflineV3Check": "v3 wobec twojego mankietu, każdy pomiar szacowany tylko z wcześniejszych: ±{estimate} mmHg, sama twoja średnia ±{baseline} · {count, plural, one{{count} pomiar} few{{count} pomiary} other{{count} pomiarów}}",
   "bpOfflineV3Fixed": "Od {date}, pomiary, których v3 nigdy nie widział: ±{estimate} mmHg, sama twoja średnia ±{baseline} · {count, plural, one{{count} pomiar} few{{count} pomiary} other{{count} pomiarów}}",
   "bpOfflineV3FixedNone": "Pomiary mankietem od {date} sprawdzają v3 na danych, których nigdy nie widział.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{Pominięto 1 pomiar mankietem: pod i mankiet zliczyły różne tętno.} few{Pominięto {count} pomiary mankietem: pod i mankiet zliczyły różne tętno.} other{Pominięto {count} pomiarów mankietem: pod i mankiet zliczyły różne tętno.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{Pominięto 1 pomiar mankietem: pod i mankiet zliczyły różne tętno.} few{Pominięto {count} pomiary mankietem: pod i mankiet zliczyły różne tętno.} other{Pominięto {count} pomiarów mankietem: pod i mankiet zliczyły różne tętno.}}",
+  "recCameraSpeed": "Prędkość z aparatu iPhone’a",
+  "recCameraSpeedHelp": "Eksperymentalne: telefon na konsoli, aparat skierowany na pas. Dotknij, aby wybrać miejsce pomiaru.",
+  "recCameraMeasuring": "Aparat mierzy",
+  "recCameraFinding": "Aparat: szuka pasa",
+  "recCameraLost": "Aparat: pas poza kadrem"
 }

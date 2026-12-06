@@ -5934,5 +5934,10 @@
   "bpOfflineV3Check": "v3 contra a tua braçadeira, cada medição estimada só com o que veio antes: ±{estimate} mmHg, só a tua média ±{baseline} · {count, plural, one{{count} medição} other{{count} medições}}",
   "bpOfflineV3Fixed": "Desde {date}, medições que a v3 nunca viu: ±{estimate} mmHg, só a tua média ±{baseline} · {count, plural, one{{count} medição} other{{count} medições}}",
   "bpOfflineV3FixedNone": "As medições com braçadeira a partir de {date} testam a v3 com dados que nunca viu.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 medição da braçadeira excluída: o pod e a braçadeira contaram pulsações diferentes.} other{{count} medições da braçadeira excluídas: o pod e a braçadeira contaram pulsações diferentes.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 medição da braçadeira excluída: o pod e a braçadeira contaram pulsações diferentes.} other{{count} medições da braçadeira excluídas: o pod e a braçadeira contaram pulsações diferentes.}}",
+  "recCameraSpeed": "Velocidade pela câmara do iPhone",
+  "recCameraSpeedHelp": "Experimental: o telemóvel na consola, a câmara virada para a passadeira. Toca para escolher onde mede.",
+  "recCameraMeasuring": "A câmara mede",
+  "recCameraFinding": "Câmara: à procura da passadeira",
+  "recCameraLost": "Câmara: passadeira fora de vista"
 }

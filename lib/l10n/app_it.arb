@@ -4771,5 +4771,10 @@
   "bpOfflineV3Check": "v3 contro il tuo bracciale, ogni misura stimata solo da ciò che la precede: ±{estimate} mmHg, solo la tua media ±{baseline} · {count, plural, one{{count} misura} other{{count} misure}}",
   "bpOfflineV3Fixed": "Dal {date}, misure mai viste da v3: ±{estimate} mmHg, solo la tua media ±{baseline} · {count, plural, one{{count} misura} other{{count} misure}}",
   "bpOfflineV3FixedNone": "Le misure col bracciale dal {date} mettono alla prova v3 su dati mai visti.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 lettura del bracciale scartata: pod e bracciale hanno contato polsi diversi.} other{{count} letture del bracciale scartate: pod e bracciale hanno contato polsi diversi.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 lettura del bracciale scartata: pod e bracciale hanno contato polsi diversi.} other{{count} letture del bracciale scartate: pod e bracciale hanno contato polsi diversi.}}",
+  "recCameraSpeed": "Velocità dalla fotocamera dell’iPhone",
+  "recCameraSpeedHelp": "Sperimentale: il telefono sulla console, la fotocamera sul nastro. Tocca per scegliere dove misura.",
+  "recCameraMeasuring": "La fotocamera misura",
+  "recCameraFinding": "Fotocamera: cerca il nastro",
+  "recCameraLost": "Fotocamera: nastro non visibile"
 }

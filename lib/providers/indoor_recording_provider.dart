@@ -9,16 +9,20 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/database.dart' show TrainingSession;
+
 import 'package:fjelia_core/models/concept2.dart';
 import 'package:fjelia_core/models/ftms.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
 import 'package:fjelia_core/models/rowing_stroke_average.dart';
+
+import '../services/belt_speed_camera.dart';
 import '../services/ftms_device_service.dart';
 import '../services/indoor_fit_export.dart';
 import '../services/indoor_recording_service.dart';
 import '../services/training_ble.dart';
 import '../services/activity_background.dart';
 import 'activity_background_provider.dart';
+import 'belt_speed_provider.dart';
 import '../theme/activity_colors.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
@@ -32,6 +36,7 @@ import 'sync_provider.dart';
 export 'package:fjelia_core/models/ftms.dart';
 export 'package:fjelia_core/models/indoor_recording.dart';
 export 'package:fjelia_core/models/rowing_stroke_average.dart';
+
 export '../services/training_ble.dart' show TrainingDevice;
 
 final indoorStorageProvider = Provider(
@@ -108,9 +113,8 @@ class IndoorActions {
     final bp = await ref.read(indoorStorageProvider).bloodPressure(capture);
     final bytes = indoorFit(capture, bloodPressure: bp);
     final dir = await getTemporaryDirectory();
-    final file = await File(
-      '${dir.path}/fjelia_$id.fit',
-    ).writeAsBytes(bytes, flush: true);
+    final file = await File('${dir.path}/fjelia_$id.fit')
+        .writeAsBytes(bytes, flush: true);
     return file.path;
   }
 }
@@ -143,6 +147,7 @@ class IndoorRecorderState {
     this.automaticPower = false,
     this.ranges = const {},
     this.reconnecting = false,
+    this.camera,
   });
   final IndoorPhase phase;
   final TrainingDevice? device, heartRateDevice;
@@ -155,6 +160,10 @@ class IndoorRecorderState {
       reconnecting;
   final IndoorCapture? capture;
   final Map<String, num> live;
+
+  /// The iPhone camera's last reading, when it measures the treadmill's
+  /// speed; null without it.
+  final BeltSpeedReading? camera;
   final RowingLiveMetrics rowing;
   final Map<FtmsTarget, FtmsRange> ranges;
   final String? error;
@@ -222,6 +231,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   int? _lastPowerStep;
   Object? _writeError;
   Map<String, num> _equipmentLive = {};
+
+  /// The iPhone camera measuring a treadmill run's speed.
+  StreamSubscription<BeltSpeedReading>? _beltSpeed;
+  BeltSpeedReading? _camera;
+  bool _cameraOn = false;
   final _equipmentTimes = <String, DateTime>{};
   bool _foreground = true;
   ProviderSubscription<EcgRecorderState>? _activityEcgSubscription;
@@ -298,6 +312,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       error: error,
       heartRateDevice: heartRate ?? state.heartRateDevice,
       heartRateConnected: hrConnected ?? state.heartRateConnected,
+      camera: _camera,
       preferExternal:
           preferExternal ??
           _capture?.preferExternalHeartRate ??
@@ -519,6 +534,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     TrainingDevice? heartRateDevice,
     bool recordGps = false,
     bool includeBloodPressure = false,
+    bool cameraSpeed = false,
   }) async {
     if (state.active || !_foreground) return;
     if (!{
@@ -531,6 +547,9 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     }
     if (type == 'treadmill_running' && recordGps) {
       throw ArgumentError('Turn off GPS for an indoor treadmill activity.');
+    }
+    if (cameraSpeed && type != 'treadmill_running') {
+      throw ArgumentError('The camera measures a treadmill only.');
     }
     if (ref.read(deviceRecordingOwnerProvider) != null ||
         ref.read(hrvCaptureActiveProvider)) {
@@ -596,6 +615,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       if (hr != null) {
         _capture!.externalHeartRate(hr.bpm, hr.at, contact: hr.contact);
       }
+      if (cameraSpeed) {
+        await _startCamera();
+        if (generation != _generation) return;
+        _capture!.event('camera_speed', now);
+      }
       _capture!.event('start', now);
       _baseMs = 0;
       _writeError = null;
@@ -614,6 +638,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       );
     } catch (_) {
       if (generation != _generation) return;
+      await _stopCamera();
       await _stopActivityEcg();
       await _background.stop('activity');
       if (ref.read(deviceRecordingOwnerProvider) == 'indoor') {
@@ -622,6 +647,37 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       _publish(phase: _capture == null ? IndoorPhase.idle : IndoorPhase.paused);
       rethrow;
     }
+  }
+
+  /// The iPhone camera as the treadmill's speed: each reading with a speed
+  /// goes into the recording as a machine's would, and the distance grows
+  /// from it; a reading without one (the belt not seen) adds nothing.
+  Future<void> _startCamera() async {
+    final camera = ref.read(beltSpeedCameraProvider);
+    await _beltSpeed?.cancel();
+    _beltSpeed = camera.readings.listen((r) {
+      _camera = r;
+      final speed = r.speed;
+      if (speed != null && speed >= 0) {
+        _capture?.ingest(
+          {'spd': speed},
+          DateTime.now().toUtc(),
+          recording: state.phase == IndoorPhase.recording,
+        );
+      }
+      _publish();
+    });
+    await camera.start();
+    _cameraOn = true;
+  }
+
+  Future<void> _stopCamera() async {
+    await _beltSpeed?.cancel();
+    _beltSpeed = null;
+    _camera = null;
+    if (!_cameraOn) return;
+    _cameraOn = false;
+    await ref.read(beltSpeedCameraProvider).stop();
   }
 
   Future<String?> _startActivityEcg(TrainingDevice device) async {
@@ -761,9 +817,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         }
       }
       _publish(
-        error: _writeError == null
-            ? state.error
-            : 'Could not save a recording checkpoint. Pause and try saving again.',
+        error: _writeError == null ? state.error : 'Could not save a recording checkpoint. Pause and try saving again.',
       );
     } finally {
       _tickBusy = false;
@@ -1171,6 +1225,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
 
   Future<void> _closeDevices({bool stopEcg = true}) async {
     await _background.stop('activity');
+    await _stopCamera();
     if (stopEcg) await _stopActivityEcg();
     _activityEcgSubscription?.close();
     _activityEcgSubscription = null;

@@ -14,6 +14,7 @@ import '../l10n/l10n_ext.dart';
 import 'package:fjelia_core/models/gym_workout.dart';
 
 import '../providers/ecg_provider.dart';
+import '../providers/belt_speed_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../providers/polar_h10_provider.dart';
 import '../theme/activity_colors.dart';
@@ -107,6 +108,10 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       : _sessionSport(widget.session!);
   bool withEcg = true, busy = false, showMap = false;
   bool withHr = true, withBp = true;
+
+  /// A treadmill run's speed from the iPhone camera, and a run's live
+  /// figure in km/h instead of pace (a tap on it switches).
+  bool withCamera = false, showKmh = false;
   late bool withGps = !_machines.containsKey(type);
   late final IndoorRecorder recorder;
   @override
@@ -333,6 +338,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           heartRateDevice: withHr && !withEcg ? hrDevice : null,
           recordGps: withGps,
           includeBloodPressure: withBp,
+          cameraSpeed:
+              withCamera && type == 'treadmill_running' && session == null,
         );
       }
     });
@@ -430,6 +437,27 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                   icon: Icons.history_rounded,
                   title: '${l.connect} ${pairedMachine.name}',
                   onTap: waiting ? null : () => connectMachine(pairedMachine),
+                ),
+              // Without a machine, the iPhone's LiDAR camera can measure
+              // the belt; a tap places where on the belt it measures.
+              if (type == 'treadmill_running' &&
+                  session == null &&
+                  !machineReady &&
+                  ref.watch(beltSpeedAvailableProvider).valueOrNull == true)
+                _OptionRow(
+                  key: const ValueKey('record-camera'),
+                  icon: Icons.videocam_rounded,
+                  title: l.recCameraSpeed,
+                  subtitle: l.recCameraSpeedHelp,
+                  value: withCamera,
+                  onChanged: waiting
+                      ? null
+                      : (v) => setState(() => withCamera = v),
+                  onTap: waiting
+                      ? null
+                      : () => run(
+                          () => ref.read(beltSpeedCameraProvider).setup(),
+                        ),
                 ),
             ],
             _OptionRow(
@@ -558,6 +586,10 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       ActivityKind.rowing ||
       ActivityKind.other when skiErg => (_pace(speed, per: 500), l.recPace500),
       ActivityKind.rowing => (_pace(speed, per: 500), l.recPace500),
+      ActivityKind.running || ActivityKind.walking when showKmh => (
+        speed == null ? '0.0' : (speed * 3.6).fixed(1),
+        l.recSpeedKmh,
+      ),
       ActivityKind.running || ActivityKind.walking => (_pace(speed), l.recPace),
       _ when power != null => ('${power.round()}', l.recPowerW),
       _ => (
@@ -616,6 +648,15 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
             time: _clock(capture.elapsedMs),
             status: paused
                 ? l.recordingPaused
+                : state.camera != null
+                ? switch (state.camera!) {
+                    final c when c.measuring => l.recCameraMeasuring,
+                    final c
+                        when c.state == 'calibrating' ||
+                            c.state == 'initializing' =>
+                      l.recCameraFinding,
+                    _ => l.recCameraLost,
+                  }
                 : capture.isManual
                 ? l.recLive
                 : state.reconnecting
@@ -623,7 +664,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                 : state.connected
                 ? '${capture.device.name} · ${l.connected}'
                 : l.recordingInterrupted,
-            warn: !paused && !capture.isManual && !state.connected,
+            warn:
+                !paused &&
+                (state.camera != null
+                    ? !state.camera!.measuring
+                    : !capture.isManual && !state.connected),
           ),
         Expanded(
           child: LayoutBuilder(
@@ -644,11 +689,21 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                         : () => run(recorder.restartActivityEcg),
                   )
                 else ...[
-                  _BigFigure(
-                    value: primary.$1,
-                    label: primary.$2,
-                    size: 96,
-                    key: const ValueKey('record-primary'),
+                  GestureDetector(
+                    key: const ValueKey('record-primary-switch'),
+                    behavior: HitTestBehavior.opaque,
+                    // Pace or km/h for a run, a tap switches.
+                    onTap:
+                        kind == ActivityKind.running ||
+                            kind == ActivityKind.walking
+                        ? () => setState(() => showKmh = !showKmh)
+                        : null,
+                    child: _BigFigure(
+                      value: primary.$1,
+                      label: primary.$2,
+                      size: 96,
+                      key: const ValueKey('record-primary'),
+                    ),
                   ),
                   if (hasDistance) ...[
                     const SizedBox(height: 8),

@@ -11439,4 +11439,20 @@ class AppLocalizationsNb extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Fart fra iPhone-kameraet';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Eksperimentelt: telefonen på konsollen, kameraet mot båndet. Trykk for å velge hvor det måles.';
+
+  @override
+  String get recCameraMeasuring => 'Kameraet måler';
+
+  @override
+  String get recCameraFinding => 'Kamera: leter etter båndet';
+
+  @override
+  String get recCameraLost => 'Kamera: båndet er ikke i bildet';
 }

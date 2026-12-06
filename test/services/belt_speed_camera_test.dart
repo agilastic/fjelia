@@ -1,6 +1,6 @@
 import 'package:fjelia/providers/belt_speed_provider.dart';
 import 'package:fjelia/screens/settings/belt_speed_prototype_tile.dart';
-import 'package:fjelia/services/belt_speed_prototype.dart';
+import 'package:fjelia/services/belt_speed_camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,8 +28,8 @@ void main() {
       tester.pumpWidget(
         ProviderScope(
           overrides: [
-            beltSpeedPrototypeProvider.overrideWithValue(
-              const BeltSpeedPrototype(channel),
+            beltSpeedCameraProvider.overrideWithValue(
+              const BeltSpeedCamera(channel: channel),
             ),
             beltSpeedAvailableProvider.overrideWith((ref) async => available),
           ],
@@ -46,7 +46,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('belt-speed-prototype')));
     await tester.pump();
-    expect(calls, ['open']);
+    expect(calls, ['setup']);
   });
 
   testWidgets('a phone without LiDAR does not offer it', (tester) async {
@@ -56,6 +56,6 @@ void main() {
   });
 
   test('off iOS, or without the native side, it is not available', () async {
-    expect(await const BeltSpeedPrototype(channel).available(), isFalse);
+    expect(await const BeltSpeedCamera(channel: channel).available(), isFalse);
   });
 }

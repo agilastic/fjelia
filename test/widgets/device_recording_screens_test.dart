@@ -9,7 +9,9 @@ import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/widgets/activity_blood_pressure_card.dart';
 import 'package:fjelia/providers/activity_blood_pressure_provider.dart';
 import 'package:fjelia/providers/ecg_provider.dart';
+import 'package:fjelia/providers/belt_speed_provider.dart';
 import 'package:fjelia/providers/indoor_recording_provider.dart';
+import 'package:fjelia/services/belt_speed_camera.dart';
 import 'package:fjelia/providers/polar_h10_provider.dart';
 import 'package:fjelia/screens/activities/activities_screen.dart';
 import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
@@ -30,6 +32,7 @@ class _PreviewIndoor extends IndoorRecorder {
     super.ref,
     IndoorCapture capture, {
     IndoorPhase phase = IndoorPhase.paused,
+    BeltSpeedReading? camera,
   }) {
     state = IndoorRecorderState(
       phase: phase,
@@ -38,6 +41,7 @@ class _PreviewIndoor extends IndoorRecorder {
       capture: capture,
       connected: false,
       live: const {'spd': 2.68, 'hr': 142, 'incline': 3.5},
+      camera: camera,
     );
   }
   @override
@@ -245,6 +249,126 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
+
+  testWidgets(
+    'a run shows its pace big, and a tap switches it to km/h and back',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final c = IndoorCapture(
+        id: 'treadmill-camera',
+        startedAt: DateTime.utc(2026, 12, 6),
+        device: const TrainingDevice(id: 'phone', name: 'Fjelia'),
+        machine: FtmsMachine.treadmill,
+        dataProtocol: 'manual',
+        activityTypeOverride: 'treadmill_running',
+        name: 'Treadmill run',
+      );
+      await tester.pumpWidget(
+        app(
+          const ManualActivitySheet(),
+          overrides: [
+            indoorRecorderProvider.overrideWith(
+              (ref) => _PreviewIndoor(
+                ref,
+                c,
+                phase: IndoorPhase.recording,
+                camera: const BeltSpeedReading(speed: 2.68, state: 'lap'),
+              ),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      // 2.68 m/s: 6:13 per kilometre first, 9.6 km/h after a tap.
+      expect(find.text('6:13'), findsOneWidget);
+      expect(find.text('CAMERA MEASURING'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('record-primary-switch')));
+      await tester.pumpAndSettle();
+      expect(find.text('9.6'), findsOneWidget);
+      expect(find.text('6:13'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('record-primary-switch')));
+      await tester.pumpAndSettle();
+      expect(find.text('6:13'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets('the camera that lost the belt says so', (tester) async {
+    final c = IndoorCapture(
+      id: 'treadmill-camera-lost',
+      startedAt: DateTime.utc(2026, 12, 6),
+      device: const TrainingDevice(id: 'phone', name: 'Fjelia'),
+      machine: FtmsMachine.treadmill,
+      dataProtocol: 'manual',
+      activityTypeOverride: 'treadmill_running',
+      name: 'Treadmill run',
+    );
+    await tester.pumpWidget(
+      app(
+        const ManualActivitySheet(),
+        overrides: [
+          indoorRecorderProvider.overrideWith(
+            (ref) => _PreviewIndoor(
+              ref,
+              c,
+              phase: IndoorPhase.recording,
+              camera: const BeltSpeedReading(
+                speed: null,
+                state: 'trackingLost',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('CAMERA: BELT NOT IN VIEW'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+    'a treadmill run without a machine offers the iPhone camera where it '
+    'has LiDAR, and only for a treadmill',
+    (tester) async {
+      await tester.pumpWidget(
+        app(
+          const ManualActivitySheet(),
+          overrides: [
+            beltSpeedAvailableProvider.overrideWith((ref) async => true),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('record-camera')), findsNothing);
+      await pickSport(tester, 'Treadmill run');
+      expect(find.byKey(const ValueKey('record-camera')), findsOneWidget);
+      expect(find.text('Speed from the iPhone camera'), findsOneWidget);
+      final camera = tester.widget<Switch>(switchOf('record-camera'));
+      expect(camera.value, isFalse);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      // Without LiDAR, no such option.
+      await tester.pumpWidget(
+        app(
+          const ManualActivitySheet(),
+          overrides: [
+            beltSpeedAvailableProvider.overrideWith((ref) async => false),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await pickSport(tester, 'Treadmill run');
+      expect(find.byKey(const ValueKey('record-camera')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
 
   testWidgets('a treadmill run offers the Bluetooth treadmill', (tester) async {
     await tester.pumpWidget(app(const ManualActivitySheet()));

@@ -5934,5 +5934,10 @@
   "bpOfflineV3Check": "v3 tegen je manchet, elke meting alleen geschat uit wat eraan voorafging: ±{estimate} mmHg, alleen je gemiddelde ±{baseline} · {count, plural, one{{count} meting} other{{count} metingen}}",
   "bpOfflineV3Fixed": "Sinds {date}, metingen die v3 nooit zag: ±{estimate} mmHg, alleen je gemiddelde ±{baseline} · {count, plural, one{{count} meting} other{{count} metingen}}",
   "bpOfflineV3FixedNone": "Manchetmetingen vanaf {date} testen v3 op gegevens die het nooit zag.",
-  "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmeting weggelaten: pod en manchet telden een verschillende pols.} other{{count} manchetmetingen weggelaten: pod en manchet telden een verschillende pols.}}"
+  "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmeting weggelaten: pod en manchet telden een verschillende pols.} other{{count} manchetmetingen weggelaten: pod en manchet telden een verschillende pols.}}",
+  "recCameraSpeed": "Snelheid via de iPhone-camera",
+  "recCameraSpeedHelp": "Experimenteel: telefoon op de console, camera op de band. Tik om te kiezen waar gemeten wordt.",
+  "recCameraMeasuring": "Camera meet",
+  "recCameraFinding": "Camera: zoekt de band",
+  "recCameraLost": "Camera: band niet in beeld"
 }

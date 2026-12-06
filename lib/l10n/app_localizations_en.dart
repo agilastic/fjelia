@@ -11446,4 +11446,20 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Speed from the iPhone camera';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimental: the phone on the console, its camera on the belt. Tap to place where it measures.';
+
+  @override
+  String get recCameraMeasuring => 'Camera measuring';
+
+  @override
+  String get recCameraFinding => 'Camera: finding the belt';
+
+  @override
+  String get recCameraLost => 'Camera: belt not in view';
 }

@@ -11512,4 +11512,20 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Snelheid via de iPhone-camera';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimenteel: telefoon op de console, camera op de band. Tik om te kiezen waar gemeten wordt.';
+
+  @override
+  String get recCameraMeasuring => 'Camera meet';
+
+  @override
+  String get recCameraFinding => 'Camera: zoekt de band';
+
+  @override
+  String get recCameraLost => 'Camera: band niet in beeld';
 }

@@ -19507,6 +19507,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}'**
   String bpOfflinePulseMismatch(int count);
+
+  /// No description provided for @recCameraSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed from the iPhone camera'**
+  String get recCameraSpeed;
+
+  /// No description provided for @recCameraSpeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Experimental: the phone on the console, its camera on the belt. Tap to place where it measures.'**
+  String get recCameraSpeedHelp;
+
+  /// No description provided for @recCameraMeasuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera measuring'**
+  String get recCameraMeasuring;
+
+  /// No description provided for @recCameraFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera: finding the belt'**
+  String get recCameraFinding;
+
+  /// No description provided for @recCameraLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera: belt not in view'**
+  String get recCameraLost;
 }
 
 class _AppLocalizationsDelegate

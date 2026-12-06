@@ -5,9 +5,11 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia/models/spot_hrv.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/activity_background_provider.dart';
+import 'package:fjelia/providers/belt_speed_provider.dart';
 import 'package:fjelia_core/models/activity_location.dart';
 import 'package:fjelia/providers/ecg_provider.dart';
 import 'package:fjelia/providers/indoor_recording_provider.dart';
+import 'package:fjelia/services/belt_speed_camera.dart';
 import 'package:fjelia/services/ecg_ble_service.dart';
 import 'package:fjelia/services/ftms_device_service.dart';
 import 'package:flutter/widgets.dart';
@@ -100,12 +102,27 @@ class _Hr extends IndoorHeartRateService {
   }
 }
 
+/// The iPhone camera, its readings sent by the test.
+class _Camera implements BeltSpeedCamera {
+  final controller = StreamController<BeltSpeedReading>.broadcast();
+  int starts = 0, stops = 0;
+  @override
+  Stream<BeltSpeedReading> get readings => controller.stream;
+  @override
+  Future<void> start() async => starts++;
+  @override
+  Future<void> stop() async => stops++;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late AppDatabase db;
   late ProviderContainer container;
   late IndoorRecorder recorder;
   late FakeActivityBackground background;
+  late _Camera camera;
   final sensors = <_H10>[];
   final hrSensors = <_Hr>[];
   final treadmills = <_Treadmill>[];
@@ -119,8 +136,10 @@ void main() {
     treadmills.clear();
     next = null;
     background = FakeActivityBackground();
+    camera = _Camera();
     container = ProviderContainer(
       overrides: [
+        beltSpeedCameraProvider.overrideWithValue(camera),
         databaseProvider.overrideWithValue(db),
         activityBackgroundProvider.overrideWithValue(background),
         ftmsDeviceFactoryProvider.overrideWithValue(() {
@@ -150,6 +169,55 @@ void main() {
     await background.dispose();
     await db.close();
   });
+  test(
+    'a treadmill run takes its speed from the iPhone camera; a reading '
+    'without one adds nothing, and the camera stops with the recording',
+    () async {
+      await recorder.startManual(
+        type: 'treadmill_running',
+        name: 'Treadmill',
+        cameraSpeed: true,
+      );
+      final started = container.read(indoorRecorderProvider);
+      expect(started.phase, IndoorPhase.recording);
+      expect(camera.starts, 1);
+      expect(
+        started.capture!.events.map((e) => e['type']),
+        contains('camera_speed'),
+      );
+      for (var i = 0; i < 3; i++) {
+        camera.controller.add(
+          const BeltSpeedReading(speed: 2.5, state: 'lap', confidence: .9),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      var state = container.read(indoorRecorderProvider);
+      expect(state.live['spd'], 2.5);
+      expect(state.camera!.measuring, isTrue);
+      expect(state.capture!.distanceMeters, closeTo(2.5 * .4, .2));
+      final before = state.capture!.distanceMeters;
+      // The belt out of view: no speed, the distance stays.
+      camera.controller.add(
+        const BeltSpeedReading(speed: null, state: 'trackingLost'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      state = container.read(indoorRecorderProvider);
+      expect(state.camera!.measuring, isFalse);
+      expect(state.capture!.distanceMeters, before);
+      await recorder.discard();
+      expect(camera.stops, 1);
+      expect(container.read(indoorRecorderProvider).camera, isNull);
+    },
+  );
+
+  test('the camera measures a treadmill only', () async {
+    await expectLater(
+      recorder.startManual(type: 'running', name: 'Run', cameraSpeed: true),
+      throwsArgumentError,
+    );
+    expect(camera.starts, 0);
+  });
+
   test('a timed run starts without equipment, a watch, or Bluetooth', () async {
     await recorder.startManual(type: 'running', name: 'Run');
     expect(container.read(indoorRecorderProvider).phase, IndoorPhase.recording);

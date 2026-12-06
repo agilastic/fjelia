@@ -11533,4 +11533,20 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Vitesse par la caméra de l’iPhone';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Expérimental : le téléphone sur la console, la caméra vers le tapis. Touchez pour choisir où mesurer.';
+
+  @override
+  String get recCameraMeasuring => 'La caméra mesure';
+
+  @override
+  String get recCameraFinding => 'Caméra : recherche du tapis';
+
+  @override
+  String get recCameraLost => 'Caméra : tapis hors de vue';
 }

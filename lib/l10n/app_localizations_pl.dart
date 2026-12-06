@@ -11554,4 +11554,20 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Prędkość z aparatu iPhone’a';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Eksperymentalne: telefon na konsoli, aparat skierowany na pas. Dotknij, aby wybrać miejsce pomiaru.';
+
+  @override
+  String get recCameraMeasuring => 'Aparat mierzy';
+
+  @override
+  String get recCameraFinding => 'Aparat: szuka pasa';
+
+  @override
+  String get recCameraLost => 'Aparat: pas poza kadrem';
 }

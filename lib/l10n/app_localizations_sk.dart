@@ -11498,4 +11498,20 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recCameraSpeed => 'Rýchlosť z kamery iPhonu';
+
+  @override
+  String get recCameraSpeedHelp =>
+      'Experimentálne: telefón na konzole, kamera na pás. Ťuknutím vyberte, kde sa meria.';
+
+  @override
+  String get recCameraMeasuring => 'Kamera meria';
+
+  @override
+  String get recCameraFinding => 'Kamera: hľadá pás';
+
+  @override
+  String get recCameraLost => 'Kamera: pás nie je v zábere';
 }

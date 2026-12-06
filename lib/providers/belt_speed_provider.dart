@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../services/belt_speed_prototype.dart';
+import '../services/belt_speed_camera.dart';
 
-final beltSpeedPrototypeProvider = Provider(
-  (ref) => const BeltSpeedPrototype(),
-);
+final beltSpeedCameraProvider = Provider((ref) => const BeltSpeedCamera());
 
 final beltSpeedAvailableProvider = FutureProvider(
-  (ref) => ref.watch(beltSpeedPrototypeProvider).available(),
+  (ref) => ref.watch(beltSpeedCameraProvider).available(),
 );
