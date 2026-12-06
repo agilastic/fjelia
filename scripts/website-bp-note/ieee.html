@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Blood-pressure estimation from the wrist pulse wave</title>
+<style>
+/* The technical note as a two-column paper in the style of IEEE
+   conference papers, printed to PDF. */
+@page { size: A4; margin: 19mm 15mm 22mm }
+:root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --accent: #0b6e5a; --peach: #b5562a; --border: #999; --font: 'Times New Roman', Times, serif }
+html, body { margin: 0; background: #fff; color: #000 }
+body { font: 10pt/1.22 'Times New Roman', Times, serif; text-align: justify; hyphens: auto }
+.title { column-span: all; text-align: center; margin: 0 0 14pt }
+.title h1 { font: 22pt/1.15 'Times New Roman', Times, serif; margin: 0 0 12pt }
+.title .author { font-size: 11pt; margin: 0 }
+.title .aff { font-size: 10pt; font-style: italic; margin: 1pt 0 0 }
+.cols { column-count: 2; column-gap: 5mm; column-fill: auto }
+p { margin: 0; text-indent: 1em }
+.abs { font-weight: bold; font-size: 9pt; text-indent: 1em; margin-bottom: 4pt }
+.abs i { font-weight: bold }
+h2 { font: 10pt 'Times New Roman', Times, serif; font-variant: small-caps; text-align: center; margin: 10pt 0 4pt; break-after: avoid }
+h3 { font: italic 10pt 'Times New Roman', Times, serif; margin: 8pt 0 3pt; break-after: avoid }
+h2 + p, h3 + p, .eq + p, figure + p, .cap-top + .table-wrap + p { text-indent: 0 }
+.eq { margin: 5pt 0; text-align: center; font-size: 9pt; overflow: visible }
+math { font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', serif }
+figure.plot { column-span: all; margin: 8pt 0 10pt; break-inside: avoid }
+figure.plot svg { display: block; width: 100%; height: auto; max-height: 215mm }
+figcaption { font-size: 8pt; text-align: justify; margin-top: 3pt }
+figcaption b { font-weight: normal }
+.table-wrap { break-inside: avoid; margin: 4pt 0 8pt }
+.tbl { break-inside: avoid }
+.tbl.wide { column-span: all }
+table { border-collapse: collapse; margin: 0 auto; font-size: 8pt }
+th, td { padding: 1.5pt 5pt; text-align: left }
+thead tr:first-child th { border-top: .8pt solid #000 }
+thead tr:last-child th { border-bottom: .5pt solid #000 }
+tbody tr:last-child td { border-bottom: .8pt solid #000 }
+.num td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.cap-top { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 8pt 0 2pt; text-indent: 0; break-after: avoid }
+.cap-top b { font-weight: normal; display: block; font-variant: normal; letter-spacing: .04em }
+code { font: 8.5pt 'Courier New', monospace }
+ul { margin: 2pt 0; padding-left: 12pt }
+li { margin: 0 0 2pt }
+.notice { border: .6pt solid #000; padding: 4pt 6pt; margin: 6pt 0; font-size: 8.5pt }
+.notice p { text-indent: 0 }
+.refs { list-style: none; padding: 0; font-size: 8pt; text-align: left }
+.refs li { padding-left: 2.2em; text-indent: -2.2em; margin-bottom: 2pt }
+.ref-n { display: inline-block; width: 2.2em; text-indent: 0 }
+a { color: inherit; text-decoration: none }
+.decl p { font-size: 8.5pt }
+.plot text { font: 12px 'Helvetica Neue', Arial, sans-serif; fill: #333 }
+.plot text.b { font-weight: 600; fill: #000; font-size: 13px }
+.plot text.s { font-size: 11px }
+.plot rect.k-signal, .plot rect.k-ref, .plot rect.k-cuff { fill: #fff; stroke-width: 1.5 }
+.plot rect.k-signal { stroke: var(--accent) } .plot rect.k-ref { stroke: #6b7787 } .plot rect.k-cuff { stroke: var(--peach) }
+.plot rect.k-est { fill: #6b46c11a; stroke: #6b46c1; stroke-width: 1.5 }
+.plot text.est, .plot .c-offline { fill: #6b46c1 }
+.plot .arrow { stroke: #333; stroke-width: 1.4 } .plot .head { fill: #333 } .plot .tip { fill: #6b46c1 }
+.plot rect.k-input { stroke-dasharray: 5 4 }
+.plot .leader { stroke: #000; stroke-width: 1; stroke-dasharray: 2 3 }
+.plot .axis { stroke: #0006 } .plot .grid { stroke: #0002; stroke-dasharray: 2 5 }
+.plot polyline { fill: none }
+.plot .l-signal { stroke: var(--accent); stroke-width: 1.6 } .plot .thick { stroke-width: 2.4 }
+.plot .l-dash { stroke: #555; stroke-width: 1; stroke-dasharray: 4 4 }
+.plot .l-offline { stroke: #6b46c1; stroke-width: 1.6 } .plot .dash { stroke-dasharray: 3 3 }
+.plot .l-cuff { stroke: var(--peach); stroke-width: 2.4 } .plot .l-ref { stroke: #6b7787; stroke-width: 2 } .plot .l-ink { stroke: #000; stroke-width: 1.6 }
+.plot .d-offline { fill: #8b6be0 } .plot .d-ref { fill: #6b7787 } .plot .d-cuff { fill: var(--peach) }
+.plot .c-cuff { fill: var(--peach) } .plot .c-ref { fill: #6b7787 } .plot .c-ink { fill: #000 }
+</style>
+</head>
+<body>
+<div class="title">
+<h1>Blood-Pressure Estimation from the Wrist Pulse Wave</h1>
+<p class="author">Alexander Ebeling-Hoppe</p>
+<p class="aff">Developer, Leibniz Universität Hannover</p>
+<p class="aff">Hannover, Germany</p>
+</div>
+<div class="cols">
+{{BODY}}
+</div>
+</body>
+</html>

@@ -20,7 +20,11 @@ const plain = (s) => s.replace(/<[^>]+>/g, '');
 // The home page's link lives in the site's own translations.
 const PAGE_KEYS = Object.keys(content).filter((k) => k.startsWith('bpm_'));
 
-const display = (tex) => `<div class="eq">${math(tex, true)}</div>`;
+// The paper's narrow columns take a long formula as one line per part.
+let splitFormulas = false;
+const display = (tex, parts) => splitFormulas
+  ? (parts ?? tex.split(/\\qquad/).map((part) => part.trim().replace(/,$/, ''))).map((part) => `<div class="eq">${math(part, true)}</div>`).join('')
+  : `<div class="eq">${math(tex, true)}</div>`;
 const p = (key) => `<p data-i18n="${key}">${t(key)}</p>`;
 // Sections and their subsections, for the headings' ids and the contents.
 const SECTIONS = [
@@ -286,7 +290,7 @@ function calibration() {
 const feature = (nameKey, sym, def) =>
   `<tr><td data-i18n="${nameKey}">${t(nameKey)}</td><td><code>${sym}</code></td><td${def.startsWith('bpm_') ? ` data-i18n="${def}">${t(def)}` : `>${inline(def)}`}</td></tr>`;
 
-const body = `
+const makeBody = () => `
 <header class="paper-head">
 <p class="paper-meta" data-i18n="bpm_meta">${t('bpm_meta')}</p>
 <h1 data-i18n="bpm_title">${t('bpm_title')}</h1>
@@ -350,7 +354,10 @@ ${p('bpm_m1')}
 ${display(R`z_j = \frac{x_j - \mu_j}{\sigma_j}, \qquad \widehat{\text{BP}} = \beta_0 + \sum_{j} \beta_j z_j`)}
 ${display(R`K_{\mathrm{sys}} = \{\mathrm{p1\_t},\ \mathrm{w50\_s},\ \mathrm{hr}\}, \qquad K_{\mathrm{dia}} = \{\mathrm{w75\_s},\ \mathrm{hr}\}`)}
 ${p('bpm_m2')}
-${display(R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2 = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`)}
+${display(R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2 = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`, [
+  R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2`,
+  R`\hat\beta = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`,
+])}
 ${h3('bpm_h42')}
 ${p('bpm_m3')}
 ${display(R`g(x) = \sum_j \hat\beta_j z_j, \qquad a = \frac{1}{|R|}\sum_{r} \frac{1}{|R_r|}\sum_{j \in R_r}\bigl(c_j - g(x_j)\bigr), \qquad \widehat{\text{BP}}(x) = a + g(x)`)}
@@ -361,7 +368,10 @@ ${p('bpm_m5')}
 ${display(R`c_{\mathrm{v1}} = (\nu) \cup K, \qquad c_{\mathrm{v2}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\Bigr) \cup K`)}
 ${h3('bpm_h44')}
 ${p('bpm_m6')}
-${display(R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},\ \cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`)}
+${display(R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},\ \cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`, [
+  R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},`,
+  R`\cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`,
+])}
 ${p('bpm_m6b')}
 
 ${h2('bpm_h5')}
@@ -430,6 +440,41 @@ ${h2('bpm_refs')}
 </ol>
 <p class="back" data-i18n="bpm_back">${t('bpm_back')}</p>
 `;
+
+const body = makeBody();
+splitFormulas = true;
+const paperBody = makeBody();
+splitFormulas = false;
+
+// The same note as a two-column paper in IEEE style, English only, for the
+// PDF: printed by a headless browser from out/ieee.html (render-pdf.mjs).
+function ieee(html) {
+  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+  const romanTable = (n) => roman[n - 1];
+  let out = html
+    .replace(/<header class="paper-head">[\s\S]*?<\/header>/, '')
+    .replace(/<nav class="toc"[\s\S]*?<\/nav>/, '')
+    .replace(/<p class="back"[\s\S]*?<\/p>/, '')
+    .replace(/ data-i18n="[^"]*"/g, '')
+    .replace(/<section class="abstract">\s*<h2>[^<]*<\/h2>\s*<p>([\s\S]*?)<\/p>\s*<\/section>/,
+      (_, a) => `<p class="abs"><i>Abstract</i>—${a}</p>\n<p class="abs"><i>Index Terms</i>—Cuffless blood pressure, photoplethysmography, pulse wave analysis, pulse rate variability, harmonic phase, ridge regression.</p>`)
+    .replace(/<h2 id="[^"]*">(\d+)\. ([^<]*)<\/h2>/g, (_, n, t) => `<h2>${roman[n - 1]}. ${t}</h2>`)
+    .replace(/<h2 id="refs">([^<]*)<\/h2>/, '<h2>$1</h2>')
+    .replace(/<h3 id="[^"]*">\d+\.(\d+)\. ([^<]*)<\/h3>/g, (_, n, t) => `<h3>${String.fromCharCode(64 + Number(n))}. ${t}</h3>`)
+    .replace(/<b>Figure (\d+)\.<\/b>/g, '<b>Fig. $1.</b>')
+    // Tables: the caption above, "TABLE I" on its own line.
+    .replace(/(<div class="table-wrap[^"]*">[\s\S]*?<\/table><\/div>)\s*<p class="table-cap">\s*<b>Table (\d+)\.<\/b>\s*([\s\S]*?)<\/p>/g,
+      (_, table, n, cap) => `<div class="tbl${/rowspan/.test(table) ? ' wide' : ''}"><p class="cap-top"><b>TABLE ${romanTable(Number(n))}</b>${cap}</p>\n${table}</div>`);
+  // Declarations and citation in small print.
+  out = out.replace(/(<h2>VIII\. [^<]*<\/h2>)([\s\S]*?)(<h2>)/, (_, h, body, next) => `${h}<div class="decl">${body}</div>${next}`);
+  return out;
+}
+
+fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
+fs.writeFileSync(
+  path.join(__dirname, 'out', 'ieee.html'),
+  fs.readFileSync(path.join(__dirname, 'ieee.html'), 'utf8').replace('{{BODY}}', ieee(paperBody)),
+);
 
 const shell = fs.readFileSync(path.join(__dirname, 'shell.html'), 'utf8');
 const html = shell
