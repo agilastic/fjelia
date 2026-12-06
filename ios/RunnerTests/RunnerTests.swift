@@ -30,6 +30,7 @@ class RunnerTests: XCTestCase {
 
   func testPhaseCorrelationFindsTheBeltShiftWithItsSign() {
     let pc = PhaseCorrelator(side: 128)
+    pc.removeStatic = false  // two pictures only, nothing to take out
     XCTAssertNil(pc.shift(texture(128, dx: 0, dy: 0, seed: 7)))
     let r = pc.shift(texture(128, dx: 5, dy: -3, seed: 7))!
     XCTAssertEqual(r.dx, 5, accuracy: 0.05)
@@ -192,5 +193,37 @@ class RunnerTests: XCTestCase {
     // Kept when the distance is reset: the belt has not changed.
     e.reset()
     XCTAssertNotNil(e.beltLength)
+  }
+
+  func testWhatStaysPutInThePictureDoesNotReadAsAStandingBelt() {
+    // A strong pattern fixed to the picture (the lamp's glare, the
+    // sensor's noise) over the faint grain of a belt moving 3 px a frame.
+    let side = 128
+    var rng: UInt64 = 3
+    func rand() -> Float {
+      rng = rng &* 6364136223846793005 &+ 1442695040888963407
+      return Float(rng >> 33) / Float(1 << 31)
+    }
+    let fixed = (0..<(side * side)).map { _ in rand() * 4 }
+    let belt = (0..<(side * 8 * side)).map { _ in rand() }
+    func frame(_ k: Int) -> [Float] {
+      var out = [Float](repeating: 0, count: side * side)
+      for y in 0..<side {
+        for x in 0..<side { out[y * side + x] = fixed[y * side + x] + belt[y * side * 8 + x + 3 * k + 4] }
+      }
+      return out
+    }
+    func last(_ pc: PhaseCorrelator) -> (dx: Double, dy: Double, prominence: Double) {
+      var result: (dx: Double, dy: Double, prominence: Double)?
+      for k in 0..<40 { if let r = pc.shift(frame(k)) { result = r } }
+      return result!
+    }
+    let plain = PhaseCorrelator(side: side)
+    plain.removeStatic = false
+    XCTAssertEqual(last(plain).dx, 0, accuracy: 0.5)  // the old reading: standing still
+    let moving = last(PhaseCorrelator(side: side))
+    XCTAssertEqual(moving.dx, -3, accuracy: 0.05)
+    XCTAssertEqual(moving.dy, 0, accuracy: 0.05)
+    XCTAssertGreaterThan(moving.prominence, 10)
   }
 }

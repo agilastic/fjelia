@@ -111,7 +111,21 @@ struct BeltPatch {
 /// How far one square grey image is shifted against the previous one, by
 /// phase correlation: the peak of the inverse transform of the normalised
 /// cross-power spectrum. The images are side × side, side a power of two.
+///
+/// What does not move is taken out first: each image less the running mean
+/// of the last frames. A lamp's glare on the belt and the sensor's own noise
+/// pattern stay put in the picture and would otherwise outweigh the faint
+/// grain of a moving black belt, reading as a belt standing still.
 final class PhaseCorrelator {
+  /// How fast the running mean follows: a time constant of 1/[follow]
+  /// frames.
+  var follow: Float = 0.1
+  /// Frames to build the running mean before shifts are measured.
+  var warmUp = 10
+  /// Off only to compare: then what stays put counts too.
+  var removeStatic = true
+  private var background: [Float]?
+  private var seen = 0
   let side: Int
   private let log2Side: vDSP_Length
   private let setup: FFTSetup
@@ -133,7 +147,11 @@ final class PhaseCorrelator {
 
   deinit { vDSP_destroy_fftsetup(setup) }
 
-  func reset() { previous = nil }
+  func reset() {
+    previous = nil
+    background = nil
+    seen = 0
+  }
 
   /// The shift of [pixels] (row-major, side × side) against the previous
   /// image in pixels, with the peak's prominence (its height over the
@@ -141,10 +159,25 @@ final class PhaseCorrelator {
   /// for the first image.
   func shift(_ pixels: [Float]) -> (dx: Double, dy: Double, prominence: Double)? {
     let n = side * side
+    // Less what stays put: the running mean of the last frames.
+    var moving = pixels
+    if !removeStatic {
+      seen = warmUp
+    } else if var b = background {
+      for i in 0..<n {
+        moving[i] = pixels[i] - b[i]
+        b[i] += follow * (pixels[i] - b[i])
+      }
+      background = b
+    } else {
+      background = pixels
+    }
+    seen += 1
+    guard seen > warmUp else { return nil }
     var mean: Float = 0
-    vDSP_meanv(pixels, 1, &mean, vDSP_Length(n))
+    vDSP_meanv(moving, 1, &mean, vDSP_Length(n))
     var real = [Float](repeating: 0, count: n)
-    for i in 0..<n { real[i] = (pixels[i] - mean) * window[i] }
+    for i in 0..<n { real[i] = (moving[i] - mean) * window[i] }
     var imag = [Float](repeating: 0, count: n)
     fft(&real, &imag, inverse: false)
     defer { previous = (real, imag) }
