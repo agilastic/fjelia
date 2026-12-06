@@ -178,6 +178,8 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
 
   func start() {
     estimator.scale = UserDefaults.standard.object(forKey: "belt_speed_scale") as? Double ?? 1
+    // The belt's length, learned from its label in earlier sessions.
+    estimator.rawLengths = UserDefaults.standard.array(forKey: "belt_lengths_raw") as? [Double] ?? []
     sessionQueue.async {
       self.configure()
       self.session.startRunning()
@@ -407,7 +409,11 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     let frame = BeltShift(
       time: time, du: shift.dx * metres, dv: shift.dy * metres, elapsed: elapsed,
       prominence: shift.prominence, occluded: occluded, rotation: rotation)
+    let lengths = estimator.rawLengths.count
     let reading = estimator.add(frame)
+    if estimator.rawLengths.count != lengths {
+      UserDefaults.standard.set(estimator.rawLengths, forKey: "belt_lengths_raw")
+    }
     status.reading = reading
     status.prominence = shift.prominence
     status.occluded = occluded
@@ -554,8 +560,9 @@ final class BeltSpeedViewController: UIViewController {
         detailLabel.text = String(format: "%.0f m", r.distance)
       }
       diagnosticsLabel.text = String(
-        format: "%@  confidence %.2f  invalid %.0f s\nfps %.0f  peak %.1f  covered %.0f%%  shake %.2f rad/s\nbelt %@  scale %.3f  %@  %@\n%@",
-        r.state.rawValue, r.confidence, r.invalidSeconds, s.fps, s.prominence, s.occluded * 100,
+        format: "%@  confidence %.2f  invalid %.0f s  belt length %@  laps %d\nfps %.0f  peak %.1f  covered %.0f%%  shake %.2f rad/s\nbelt %@  scale %.3f  %@  %@\n%@",
+        r.state.rawValue, r.confidence, r.invalidSeconds,
+        r.beltLength.map { String(format: "%.2f m", $0) } ?? "–", r.laps, s.fps, s.prominence, s.occluded * 100,
         s.rotation, s.distanceToBelt.map { String(format: "%.2f m", $0) } ?? "–", camera.estimator.scale,
         s.exposure, thermal(), lightText(s))
     } else {

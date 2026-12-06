@@ -125,4 +125,72 @@ class RunnerTests: XCTestCase {
     // About 2 m/s over the 12 s, less the start before the first label.
     XCTAssertEqual(r.distance, 2.0 * 12, accuracy: 2.5)
   }
+
+  /// A belt [length] metres long at [speed] m/s whose label is in the
+  /// patch 0.15 s a revolution; its measured speed is off by up to
+  /// [noise] (a share); [hidden] passes are covered by a foot.
+  private func run(
+    _ e: BeltSpeedEstimator, from start: Double, seconds: Double, length: Double, speed: Double,
+    noise: Double = 0.05, hidden: (Double) -> Bool = { _ in false }
+  ) -> [BeltSpeedEstimator.Reading] {
+    var rng: UInt64 = 1
+    func jitter() -> Double {
+      rng = rng &* 6364136223846793005 &+ 1442695040888963407
+      return Double(rng >> 11) / Double(1 << 53) * 2 - 1
+    }
+    var out: [BeltSpeedEstimator.Reading] = []
+    for i in 0..<Int(seconds * 60) {
+      let t = start + Double(i) / 60
+      let label = (speed * t).truncatingRemainder(dividingBy: length) < speed * 0.15 && !hidden(t)
+      let measured = speed * (1 + noise * jitter())
+      out.append(
+        e.add(
+          BeltShift(
+            time: t, du: 0, dv: label ? measured / 60 : 0, elapsed: 1.0 / 60,
+            prominence: label ? 8 : 1.1, occluded: 0, rotation: 0.05)))
+    }
+    return out
+  }
+
+  func testTheLabelIsALapMarker() {
+    let e = BeltSpeedEstimator()
+    let readings = run(e, from: 0, seconds: 40, length: 3.2, speed: 2.0)
+    let last = readings.last!
+    XCTAssertEqual(last.beltLength!, 3.2, accuracy: 0.1)
+    XCTAssertEqual(last.speed!, 2.0, accuracy: 0.05)
+    XCTAssertEqual(last.state, .lap)
+    XCTAssertGreaterThan(last.laps, 15)
+    XCTAssertEqual(last.distance, 80, accuracy: 4)
+    // Once the length is known, the speed never drops out between passes.
+    XCTAssertTrue(readings.dropFirst(60 * 12).allSatisfy { $0.speed != nil })
+  }
+
+  func testAHiddenPassDoesNotDoubleTheBeltOrHalveTheSpeed() {
+    let e = BeltSpeedEstimator()
+    _ = run(e, from: 0, seconds: 20, length: 3.2, speed: 2.0)
+    // Every second pass covered by a foot for the next 20 s.
+    let readings = run(
+      e, from: 20, seconds: 20, length: 3.2, speed: 2.0,
+      hidden: { Int(($0 * 2.0) / 3.2) % 2 == 0 })
+    XCTAssertEqual(readings.last!.beltLength!, 3.2, accuracy: 0.1)
+    XCTAssertEqual(readings.last!.speed!, 2.0, accuracy: 0.1)
+  }
+
+  func testASpeedChangeShowsAtTheNextPass() {
+    let e = BeltSpeedEstimator()
+    _ = run(e, from: 0, seconds: 20, length: 3.2, speed: 2.0)
+    let faster = run(e, from: 20, seconds: 20, length: 3.2, speed: 3.0)
+    XCTAssertEqual(faster.last!.speed!, 3.0, accuracy: 0.1)
+    XCTAssertEqual(faster.last!.beltLength!, 3.2, accuracy: 0.1)
+  }
+
+  func testTheBeltLengthFollowsTheCalibration() {
+    let e = BeltSpeedEstimator()
+    _ = run(e, from: 0, seconds: 30, length: 3.2, speed: 2.0)
+    e.scale = 1.1
+    XCTAssertEqual(e.beltLength!, 3.2 * 1.1, accuracy: 0.11)
+    // Kept when the distance is reset: the belt has not changed.
+    e.reset()
+    XCTAssertNotNil(e.beltLength)
+  }
 }

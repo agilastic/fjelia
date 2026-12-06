@@ -223,16 +223,23 @@ struct BeltShift {
 
 /// The states a measurement goes through.
 enum BeltTracking: String {
-  case initializing, calibrating, tracking, lowConfidence, held, trackingLost, stopped, unavailable
+  case initializing, calibrating, tracking, lowConfidence, lap, held, trackingLost, stopped,
+    unavailable
 }
 
 /// Turns frame shifts into a belt speed: frames that are blurred, covered
 /// or shaken are left out, the belt's direction is learned from the
 /// movement itself, the speed is the median over the last second, and the
-/// distance only grows over stretches the speed was measured. A belt with
-/// texture in one place only (a label) is measured once a revolution; in
-/// between, the last speed is held for at most [holdSeconds], marked as
-/// held.
+/// distance only grows over stretches the speed was measured.
+///
+/// A belt with texture in one place only (a label) is a lap marker: each
+/// pass of the label through the patch is measured, the belt's length is
+/// the label's speed times the time to its next pass (the shortest
+/// consistent value, so a pass hidden by a foot does not double it), and
+/// from then on the speed is that length over the time of a revolution,
+/// held between passes. When the label's own speed disagrees with the
+/// revolution's by more than a fifth, the treadmill changed speed, and the
+/// label's speed counts.
 final class BeltSpeedEstimator {
   struct Reading {
     let speed: Double?  // m/s along the belt; nil when not measured
@@ -241,6 +248,8 @@ final class BeltSpeedEstimator {
     let invalidSeconds: Double
     let confidence: Double  // 0…1
     let state: BeltTracking
+    let beltLength: Double?  // metres, once learned from the label
+    let laps: Int
   }
 
   var minProminence = 2.0
@@ -249,10 +258,17 @@ final class BeltSpeedEstimator {
   /// Multiplies every speed; 1 until a known treadmill speed calibrates it.
   var scale = 1.0
   /// How long the last measured speed is held while the belt shows no
-  /// texture: about one revolution of a belt at walking pace.
+  /// texture, before a revolution's time is known.
   var holdSeconds = 3.0
-  /// Clear frames within the last second that make a speed.
+  /// Clear frames within the last second that make a speed, and that make
+  /// a pass of the label.
   var minFrames = 5
+  /// Without clear frames for this long, the label has passed.
+  var passGap = 0.3
+
+  /// Belt lengths measured from single revolutions, before calibration
+  /// (multiplied by [scale] when used); kept by [reset].
+  var rawLengths: [Double] = []
 
   private var recent: [(time: Double, speed: Double, valid: Bool, prominence: Double)] = []
   private var direction: simd_double2?
@@ -262,6 +278,12 @@ final class BeltSpeedEstimator {
   private var lastTime: Double?
   private var lastSpeed: Double?
   private var measured: (time: Double, speed: Double)?
+  // The label: the clear frames of the pass under way, and the last pass.
+  private var pass: [(time: Double, raw: Double)] = []
+  private var lastClear: Double?
+  private var lastPass: (time: Double, raw: Double)?
+  private var lap: (time: Double, speed: Double, period: Double)?
+  private(set) var laps = 0
 
   func reset() {
     recent = []
@@ -272,6 +294,20 @@ final class BeltSpeedEstimator {
     lastTime = nil
     lastSpeed = nil
     measured = nil
+    pass = []
+    lastClear = nil
+    lastPass = nil
+    lap = nil
+    laps = 0
+  }
+
+  /// The belt's length, once at least three revolutions agree: the median
+  /// of the measurements within 15 % of the shortest.
+  var beltLength: Double? {
+    guard rawLengths.count >= 3, let shortest = rawLengths.min() else { return nil }
+    let near = rawLengths.filter { $0 <= shortest * 1.15 }.sorted()
+    guard near.count >= 3 else { return nil }
+    return near[near.count / 2] * scale
   }
 
   /// Adds one frame; the reading reflects the last second.
@@ -287,6 +323,7 @@ final class BeltSpeedEstimator {
     let along = direction.map { simd_dot(velocity, $0) } ?? simd_length(velocity)
     recent.append((s.time, along * scale, valid, s.prominence))
     recent.removeAll { s.time - $0.time > 1.0 }
+    trackLabel(time: s.time, raw: along, clear: valid && along > 0.3)
 
     let good = recent.filter { $0.valid }.map { $0.speed }.sorted()
     let share = Double(good.count) / Double(max(recent.count, 1))
@@ -296,8 +333,17 @@ final class BeltSpeedEstimator {
     if let v = speed, abs(v) < 0.05 { speed = 0 }
     if let v = speed, v < 0 { speed = nil }  // against the learned direction
     var held = false
+    var fromLap = false
     if let v = speed {
-      measured = (s.time, v)
+      // The revolution's speed is the finer one, while the label agrees.
+      if let l = lap, v > 0, abs(l.speed - v) / v < 0.2 {
+        speed = l.speed
+        fromLap = true
+      }
+      measured = (s.time, speed!)
+    } else if let l = lap, s.time - l.time <= max(holdSeconds, 1.5 * l.period + passGap) {
+      speed = l.speed
+      fromLap = true
     } else if let m = measured, s.time - m.time <= holdSeconds {
       speed = m.speed
       held = true
@@ -314,7 +360,8 @@ final class BeltSpeedEstimator {
 
     let prominence = recent.map { $0.prominence }.sorted()[recent.count / 2]
     let confidence =
-      speed == nil ? 0 : held ? 0.5 : min(1, share * min(1, prominence / (2 * minProminence)))
+      speed == nil
+      ? 0 : fromLap ? 0.9 : held ? 0.5 : min(1, share * min(1, prominence / (2 * minProminence)))
     let state: BeltTracking
     if direction == nil && speed.map({ $0 > 0.3 }) != true {
       state = speed == 0 ? .stopped : .calibrating
@@ -322,6 +369,8 @@ final class BeltSpeedEstimator {
       state = .trackingLost
     } else if speed == 0 {
       state = .stopped
+    } else if fromLap {
+      state = .lap
     } else if held {
       state = .held
     } else {
@@ -329,6 +378,45 @@ final class BeltSpeedEstimator {
     }
     return Reading(
       speed: speed, held: held, distance: distance, invalidSeconds: invalidSeconds,
-      confidence: confidence, state: state)
+      confidence: confidence, state: state, beltLength: beltLength, laps: laps)
+  }
+
+  /// Collects the clear frames of a pass of the label; when the pass is
+  /// over, measures the revolution since the last one.
+  private func trackLabel(time: Double, raw: Double, clear: Bool) {
+    if clear {
+      pass.append((time, raw))
+      lastClear = time
+      return
+    }
+    guard let last = lastClear, time - last > passGap, !pass.isEmpty else { return }
+    let frames = pass
+    pass = []
+    guard frames.count >= minFrames else { return }
+    let current = (
+      time: frames.map(\.time).sorted()[frames.count / 2],
+      raw: frames.map(\.raw).sorted()[frames.count / 2]
+    )
+    defer { lastPass = current }
+    guard let previous = lastPass else { return }
+    let elapsed = current.time - previous.time
+    guard elapsed > 0.2 else { return }
+    // The distance the label travelled, from its speed at both passes.
+    let travelled = (current.raw + previous.raw) / 2 * elapsed
+    if let length = beltLength.map({ $0 / scale }) {
+      // Revolutions in between: more than one when a foot hid a pass.
+      let turns = max(1, (travelled / length).rounded())
+      if abs(travelled / turns - length) / length < 0.15 {
+        rawLengths.append(travelled / turns)
+        rawLengths = Array(rawLengths.suffix(30))
+      }
+      let period = elapsed / turns
+      lap = (current.time, length * scale / period, period)
+      laps += Int(turns)
+    } else if abs(current.raw - previous.raw) / max(current.raw, previous.raw) < 0.15,
+      (1.0...10.0).contains(travelled)
+    {
+      rawLengths.append(travelled)
+    }
   }
 }
