@@ -10,8 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/day_data_provider.dart';
+import '../services/hilo_sleep_import.dart' show hiloSleepSource;
 import 'app_widgets.dart';
 import 'data_gap_card.dart';
+import 'data_source_label.dart';
 import 'hrv_device_nights_card.dart';
 import 'hrv_finish_prompt.dart';
 import '../screens/activities/load_visuals.dart';
@@ -130,6 +132,15 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
                   ),
                 ],
               ),
+              if (widget.metric == HealthMetric.hrv && shown != null)
+                if (ref.watch(hrvNightSourceProvider(shown.at)).valueOrNull
+                    case final String source)
+                  Text(
+                    source == hiloSleepSource
+                        ? '${dataSourceName(source)} · ${context.l10n.estimated}'
+                        : dataSourceName(source),
+                    style: TextStyle(color: muted, fontSize: 10),
+                  ),
               if (gap)
                 Padding(
                   padding: const EdgeInsets.only(top: 14),

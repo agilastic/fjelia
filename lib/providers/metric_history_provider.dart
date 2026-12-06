@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fjelia_core/models/chart_point.dart';
 import 'package:fjelia_core/models/health_metric.dart';
+
+import '../db/database.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 
@@ -58,7 +60,11 @@ final metricHistoryProvider =
             if (r.steps != null) ChartPoint(r.date, r.steps!.toDouble()),
         ];
       }
-      final rows = await db.getHrvRange(365);
+      final all = await db.getHrvRange(365);
+      // Night HRV is compared only within one device: the latest night's.
+      final rows = metric == HealthMetric.hrv
+          ? await db.withSameHrvSource(all)
+          : all;
       return [
         for (final r in rows)
           if ((switch (metric) {

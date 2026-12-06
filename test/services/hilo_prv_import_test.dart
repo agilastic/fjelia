@@ -180,6 +180,34 @@ void main() {
     expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 6)), 0);
   });
 
+  test('without a watch the bracelet\'s night is the night\'s HRV, until '
+      'a source ranked above it brings one', () async {
+    final day = DateTime(2026, 12, 2);
+    night(day);
+    for (final h in [1, 2, 3]) {
+      record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+    }
+    expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 2, 18)), 1);
+    final merged = (await db.getHrvForDate(day))!;
+    expect(merged.hrvLastNight, closeTo(100, 8));
+    expect(merged.source, hiloSleepSource);
+    // Its coverage stays with its own night.
+    final own = (await db.getHrvNightsBySource(10000)).single;
+    expect(own.coverage, 1);
+
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        hrvLastNight: const Value(40),
+        source: const Value('garmin_api'),
+      ),
+    );
+    expect((await db.getHrvForDate(day))!.hrvLastNight, 40);
+    // Computed again the same day, it does not take the night back.
+    await importHiloPrv(store, db, now: DateTime(2026, 12, 2, 19));
+    expect((await db.getHrvForDate(day))!.hrvLastNight, 40);
+  });
+
   test('a night is computed once the bracelet saw you awake, not an hour '
       'later', () async {
     final day = DateTime(2026, 12, 2);

@@ -1,5 +1,6 @@
 import 'dart:isolate';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:fjelia_core/services/hilo/hilo_context.dart';
 import 'package:fjelia_core/services/hilo/hilo_raw.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
@@ -11,10 +12,10 @@ import 'hilo_sleep_import.dart';
 
 /// Saves each night's pulse rate variability (PRV) from the bracelet's
 /// recordings while it saw you asleep, as the bracelet's own night HRV
-/// beside the other devices' ([AppDatabase.saveHrvNight]). An estimate from
-/// the pulse at the wrist: never merged into the night's HRV, which stays
-/// with the devices that measure it. Nights already saved are not computed
-/// again, except the last two days'. Returns how many nights were saved.
+/// beside the other devices' ([AppDatabase.saveHrvNight]). It is the
+/// night's HRV where no source ranked above the bracelet has one (the
+/// sleep order). Nights already saved are not computed again, except the
+/// last two days'. Returns how many nights were saved.
 Future<int> importHiloPrv(
   HiloArchiveStore store,
   AppDatabase db, {
@@ -68,6 +69,13 @@ Future<int> importHiloPrv(
   for (final e in results.entries) {
     final prv = e.value;
     if (prv == null) continue;
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(e.key),
+        hrvLastNight: Value(prv.rmssd),
+        source: const Value(hiloSleepSource),
+      ),
+    );
     await db.saveHrvNight(
       e.key,
       hiloSleepSource,

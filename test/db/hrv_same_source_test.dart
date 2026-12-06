@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
+import 'package:fjelia_core/models/health_metric.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/providers/health_monitor_trends_provider.dart';
+import 'package:fjelia/providers/metric_history_provider.dart';
 import 'package:fjelia/providers/source_priority_provider.dart';
 import 'package:fjelia/widgets/data_source_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -145,6 +147,18 @@ void main() {
         n.source: n.rmssd,
     };
     expect(nights, {'garmin_api': 41.0, 'coros': 35.0});
+  });
+
+  test('the HRV history and its averages are the latest night\'s device '
+      'alone', () async {
+    final container = ProviderContainer(
+      overrides: [databaseProvider.overrideWithValue(db)],
+    );
+    addTearDown(container.dispose);
+    final points = await container.read(
+      metricHistoryProvider(HealthMetric.hrv).future,
+    );
+    expect(points.map((p) => p.value), unorderedEquals([29.0, 27.0, 26.0]));
   });
 }
 
