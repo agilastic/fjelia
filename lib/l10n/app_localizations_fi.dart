@@ -11157,18 +11157,41 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämän päivän ohjelmassa on DFA α1 -harjoitus. Käytä sykevyötä RR-välien tallentamiseen; optiset rannesensorit eivät tuota tarvittavia tietoja.';
 
   @override
-  String get hiloCalibrationTitle => 'Hilo-kalibrointi';
+  String get hiloCalibrationTitle => 'Verenpaineen mittaus (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod ja mansetti yhdessä';
+  String get hiloMeasureNowTitle => 'Mittaa nyt (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Lepää viisi minuuttia. Pidä podia tavallisessa ranteessasi ja mansettia vastakkaisessa olkavarressa. Pidä molemmat päällä ja pysy paikallasi kaikkien kolmen mittauksen ajan. Tallenteesi ja mansettimittauksesi lähetetään Hilolle.';
+  String get hiloMeasureNowSubtitle =>
+      'Yksi mittaus podilla ja mansetilla, tallennetaan tähän puhelimeen';
+
+  @override
+  String get hiloMeasureReady => 'Valmis mittaamaan.';
+
+  @override
+  String get hiloDevicesTitle => 'Laitteet';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Mansetti';
+
+  @override
+  String get hiloDeviceNotPaired => 'Ei pariliitetty';
+
+  @override
+  String get hiloDevicesRole =>
+      'Jokainen mittaus tarvitsee molemmat: pod tallentaa pulssiaallon, mansetti mittaa paineen. Yhdessä ne asettavat offline-arvion tason.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod ja mansetti yhdessä, tallennetaan tähän puhelimeen';
 
   @override
   String get hiloCalibrationRequired =>
-      'Yhdistä ensin Hilo-tilisi, pod ja mansetti kohdassa Yhteydet.';
+      'Muodosta ensin pari podin ja mansetin kanssa kohdassa Yhteydet.';
 
   @override
   String get hiloCalibrationReady => 'Valmis kalibrointiin';
@@ -11208,11 +11231,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kalibrointi ei ole käytettävissä tässä versiossa.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Hilon vastaus: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Mansetti palautti mittausmuodon, jota ei tueta. Kalibroi Hilo-sovelluksella.';
 
@@ -11229,11 +11247,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.';
 
   @override
-  String get hiloResearchTitle => '24 h kalibrointi';
+  String get hiloResearchTitle => '24 h verenpaineen mittaus (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod ja mansetti mittaavat samanaikaisesti; mansetti täyttyy itsestään. Molemmat jäävät tähän puhelimeen: mitään ei lähetetä Hilolle, eikä Hilo-kalibrointisi muutu. Istu hiljaa muutama minuutti ennen mittausta.';
+      'Pod ja mansetti mittaavat yhtä aikaa; mansetti täyttyy itsestään. Kaikki pysyy tässä puhelimessa, Hilolle ei lähetetä mitään. Istu paikallasi muutama minuutti ennen mittausta.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11273,18 +11291,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod ja mansetti tunnin välein, jää tähän puhelimeen';
-
-  @override
-  String get hiloStandardTitle => 'Vakiokalibrointi';
-
-  @override
-  String get hiloStandardSubtitle => 'Kolme mittausta, lähetetään Hilolle';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Valmis. Kestää noin $minutes min: signaalin tarkistus ja sitten kolme mittausta.';
-  }
+      'Pod ja mansetti kerran tunnissa 24 tunnin ajan, tallennetaan tähän puhelimeen';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11292,7 +11299,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Ei käynnissä. Aloita alta tai mittaa kerran.';
+  String get hiloAutoOff => 'Ei käynnissä. Käynnistä se alta.';
 
   @override
   String hiloStepRecording(int seconds) {

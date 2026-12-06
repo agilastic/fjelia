@@ -11222,18 +11222,41 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dzisiejszy plan obejmuje trening DFA α1. Załóż pas piersiowy, aby rejestrować odstępy RR; optyczne czujniki nadgarstkowe nie dostarczają wymaganych danych.';
 
   @override
-  String get hiloCalibrationTitle => 'Kalibracja Hilo';
+  String get hiloCalibrationTitle => 'Pomiar ciśnienia (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod i mankiet razem';
+  String get hiloMeasureNowTitle => 'Zmierz teraz (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Odpocznij przez pięć minut. Załóż pod na zwykle używany nadgarstek, a mankiet na przeciwległe ramię. Pozostaw oba urządzenia włączone i nie ruszaj się podczas trzech pomiarów. Nagrania i pomiary mankietu zostaną wysłane do Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Jeden pomiar podem i mankietem, zapisywany na tym telefonie';
+
+  @override
+  String get hiloMeasureReady => 'Gotowe do pomiaru.';
+
+  @override
+  String get hiloDevicesTitle => 'Urządzenia';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Mankiet';
+
+  @override
+  String get hiloDeviceNotPaired => 'Niesparowane';
+
+  @override
+  String get hiloDevicesRole =>
+      'Każdy pomiar wymaga obu: pod rejestruje falę tętna, mankiet mierzy ciśnienie. Razem ustalają poziom szacunku offline.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod i mankiet razem, zapisywane na tym telefonie';
 
   @override
   String get hiloCalibrationRequired =>
-      'Najpierw połącz konto Hilo, pod i mankiet w Połączeniach.';
+      'Najpierw sparuj pod i mankiet w Połączeniach.';
 
   @override
   String get hiloCalibrationReady => 'Gotowe do kalibracji';
@@ -11273,11 +11296,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kalibracja jest niedostępna w tej wersji.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Odpowiedź Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Mankiet zwrócił nieobsługiwany format pomiaru. Skalibruj urządzenie w aplikacji Hilo.';
 
@@ -11294,11 +11312,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się zakończyć kalibracji. Sprawdź Bluetooth, połączenie z internetem i oba urządzenia, a następnie spróbuj ponownie.';
 
   @override
-  String get hiloResearchTitle => 'Kalibracja 24 h';
+  String get hiloResearchTitle => '24-godzinny pomiar ciśnienia (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod i mankiet mierzą jednocześnie; mankiet pompuje się sam. Wszystko zostaje na tym telefonie: nic nie jest wysyłane do Hilo, a Twoja kalibracja Hilo pozostaje bez zmian. Przed pomiarem posiedź spokojnie kilka minut.';
+      'Pod i mankiet mierzą jednocześnie; mankiet pompuje się sam. Wszystko zostaje na tym telefonie, nic nie jest wysyłane do Hilo. Posiedź spokojnie kilka minut przed pomiarem.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11338,18 +11356,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod i mankiet co godzinę, zostaje na tym telefonie';
-
-  @override
-  String get hiloStandardTitle => 'Kalibracja standardowa';
-
-  @override
-  String get hiloStandardSubtitle => 'Trzy pomiary, wysyłane do Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Gotowe. Trwa około $minutes min: kontrola sygnału, potem trzy pomiary.';
-  }
+      'Pod i mankiet co godzinę przez 24 godziny, zapisywane na tym telefonie';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11357,7 +11364,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Nie uruchomiono. Uruchom poniżej lub zmierz raz.';
+  String get hiloAutoOff => 'Nie działa. Uruchom poniżej.';
 
   @override
   String hiloStepRecording(int seconds) {

@@ -2,15 +2,16 @@ import 'dart:async';
 
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_ext.dart';
+import '../../providers/hilo_calibration_provider.dart';
+import '../../widgets/app_widgets.dart';
 
 /// How long the pod records, and about how long the cuff needs beside it.
 const hiloPodSeconds = 30;
 const hiloPairSeconds = 40;
-
-/// A standard calibration from start to end, in minutes.
-const hiloStandardMinutes = 4;
 
 /// Rebuilds every second while [active] and passes the seconds since [step]
 /// last changed, for countdowns of steps whose length is known.
@@ -131,10 +132,7 @@ String hiloOutcomeText(
     HiloCalibrationProblem.signalQuality => l10n.hiloCalibrationSignal,
     _ => l10n.hiloCalibrationError,
   },
-  _ =>
-    ready
-        ? l10n.hiloStandardReady(hiloStandardMinutes)
-        : l10n.hiloCalibrationRequired,
+  _ => ready ? l10n.hiloMeasureReady : l10n.hiloCalibrationRequired,
 };
 
 /// Time left as 42:05 or 1:02:05.
@@ -143,4 +141,50 @@ String hiloCountdown(Duration d) {
   String two(int n) => n.toString().padLeft(2, '0');
   final h = d.inHours, m = d.inMinutes % 60, s = d.inSeconds % 60;
   return h > 0 ? '$h:${two(m)}:${two(s)}' : '$m:${two(s)}';
+}
+
+/// Which pod and which cuff a measurement would pair, and what each one
+/// gives: the pod the pulse wave, the cuff the pressure.
+class HiloDevicesCard extends ConsumerWidget {
+  const HiloDevicesCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final devices = ref.watch(hiloDevicesProvider).valueOrNull;
+    final l10n = context.l10n;
+    Widget row(String key, IconData icon, String role, String? name) =>
+        ListTile(
+          key: ValueKey(key),
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+          leading: Icon(icon),
+          title: Text(role),
+          subtitle: Text(name ?? l10n.hiloDeviceNotPaired),
+          trailing: Icon(
+            name == null ? Icons.link_off : Icons.check_circle,
+            color: name == null ? Theme.of(context).colorScheme.error : mint,
+          ),
+        );
+    return SectionCard(
+      key: const ValueKey('hilo-devices'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.hiloDevicesTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          row('hilo-device-pod', Icons.watch, l10n.hiloDevicePod, devices?.pod),
+          row(
+            'hilo-device-cuff',
+            Icons.monitor_heart_outlined,
+            l10n.hiloDeviceCuff,
+            devices?.cuff,
+          ),
+          const SizedBox(height: 4),
+          Text(l10n.hiloDevicesRole),
+        ],
+      ),
+    );
+  }
 }

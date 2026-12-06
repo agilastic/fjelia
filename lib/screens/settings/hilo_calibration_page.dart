@@ -6,10 +6,11 @@ import '../../providers/hilo_calibration_provider.dart';
 import '../../widgets/app_widgets.dart';
 import 'hilo_auto_calibration_page.dart';
 import 'hilo_calibration_status.dart';
-import 'hilo_standard_calibration_page.dart';
+import 'hilo_measure_now_page.dart';
 
-/// The two ways to calibrate, each on its own page; each entry tells how its
-/// measurement stands, with a countdown while one runs.
+/// The two ways to measure with pod and cuff, both kept on the phone, each on
+/// its own page; each entry tells how its measurement stands, with a
+/// countdown while one runs. Below them, which devices a measurement pairs.
 class HiloCalibrationPage extends ConsumerWidget {
   const HiloCalibrationPage({super.key});
 
@@ -39,7 +40,7 @@ class HiloCalibrationPage extends ConsumerWidget {
                 key: const ValueKey('hilo-hub-auto'),
                 icon: Icons.schedule,
                 title: l10n.hiloResearchTitle,
-                status: state.running && state.research
+                status: state.running && state.research && auto.active
                     ? step!
                     : auto.next != null && auto.active
                     ? l10n.hiloAutoNextIn(
@@ -52,16 +53,18 @@ class HiloCalibrationPage extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               _Entry(
-                key: const ValueKey('hilo-hub-standard'),
+                key: const ValueKey('hilo-hub-now'),
                 icon: Icons.monitor_heart_outlined,
-                title: l10n.hiloStandardTitle,
-                status: state.running && !state.research
+                title: l10n.hiloMeasureNowTitle,
+                status: state.running && state.research && !auto.active
                     ? step!
                     : ready
-                    ? l10n.hiloStandardSubtitle
+                    ? l10n.hiloMeasureNowSubtitle
                     : l10n.hiloCalibrationRequired,
-                page: const HiloStandardCalibrationPage(),
+                page: const HiloMeasureNowPage(),
               ),
+              const SizedBox(height: 12),
+              const HiloDevicesCard(),
             ],
           );
         },
@@ -89,9 +92,9 @@ class _Entry extends StatelessWidget {
       title: Text(title),
       subtitle: Text(status),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => page)),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => page)),
     ),
   );
 }

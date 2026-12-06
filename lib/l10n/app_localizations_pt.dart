@@ -11201,18 +11201,41 @@ class AppLocalizationsPt extends AppLocalizations {
       'O plano de hoje inclui um treino DFA α1. Usa a banda peitoral para registar intervalos RR; os sensores óticos de pulso não fornecem os dados necessários.';
 
   @override
-  String get hiloCalibrationTitle => 'Calibração Hilo';
+  String get hiloCalibrationTitle => 'Medição da pressão (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod e braçadeira em conjunto';
+  String get hiloMeasureNowTitle => 'Medir agora (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Descansa durante cinco minutos. Usa o pod no pulso habitual e a braçadeira no braço oposto. Mantém ambos ligados e fica imóvel durante as três medições. Os teus registos e medições da braçadeira serão enviados para a Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Uma medição com pod e braçadeira, guardada neste telemóvel';
+
+  @override
+  String get hiloMeasureReady => 'Pronto para medir.';
+
+  @override
+  String get hiloDevicesTitle => 'Dispositivos';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Braçadeira';
+
+  @override
+  String get hiloDeviceNotPaired => 'Não emparelhado';
+
+  @override
+  String get hiloDevicesRole =>
+      'Cada medição precisa dos dois: o pod regista a onda de pulso, a braçadeira mede a pressão. Juntos fixam o nível da estimativa offline.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod e braçadeira juntos, guardado neste telemóvel';
 
   @override
   String get hiloCalibrationRequired =>
-      'Liga primeiro a tua conta Hilo, o pod e a braçadeira em Ligações.';
+      'Emparelha primeiro o pod e a braçadeira em Ligações.';
 
   @override
   String get hiloCalibrationReady => 'Pronto para calibrar';
@@ -11252,11 +11275,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'A calibração não está disponível nesta versão.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Resposta da Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'A braçadeira devolveu um formato de medição não suportado. Calibra com a aplicação Hilo.';
 
@@ -11273,11 +11291,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível concluir a calibração. Verifica o Bluetooth, a ligação à internet e ambos os dispositivos e tenta novamente.';
 
   @override
-  String get hiloResearchTitle => 'Calibração de 24 h';
+  String get hiloResearchTitle => 'Medição da pressão de 24 h (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'O pod e a braçadeira medem ao mesmo tempo; a braçadeira enche-se sozinha. Tudo fica neste telemóvel: nada é enviado à Hilo e a tua calibração Hilo não muda. Fica sentado e quieto alguns minutos antes de medir.';
+      'O pod e a braçadeira medem ao mesmo tempo; a braçadeira enche sozinha. Tudo fica neste telemóvel, nada é enviado para a Hilo. Fica quieto alguns minutos antes de medir.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11317,18 +11335,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod e braçadeira a cada hora, fica neste telemóvel';
-
-  @override
-  String get hiloStandardTitle => 'Calibração padrão';
-
-  @override
-  String get hiloStandardSubtitle => 'Três medições, enviadas à Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Pronto. Demora cerca de $minutes min: uma verificação do sinal e depois três medições.';
-  }
+      'Pod e braçadeira a cada hora durante 24 horas, guardado neste telemóvel';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11336,7 +11343,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Não iniciada. Inicia-a abaixo ou mede uma vez.';
+  String get hiloAutoOff => 'Não está ativa. Inicia-a abaixo.';
 
   @override
   String hiloStepRecording(int seconds) {

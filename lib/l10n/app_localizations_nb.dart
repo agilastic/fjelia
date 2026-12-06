@@ -11120,18 +11120,41 @@ class AppLocalizationsNb extends AppLocalizations {
       'Dagens plan inneholder en DFA α1-økt. Bruk pulsbeltet til å registrere RR-intervaller; optiske håndleddssensorer gir ikke de nødvendige dataene.';
 
   @override
-  String get hiloCalibrationTitle => 'Hilo-kalibrering';
+  String get hiloCalibrationTitle => 'Blodtrykksmåling (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod og mansjett sammen';
+  String get hiloMeasureNowTitle => 'Mål nå (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Hvil i fem minutter. Bruk poden på det vanlige håndleddet og mansjetten på motsatt overarm. La begge være slått på, og sitt stille under alle tre målingene. Opptakene og mansjettmålingene dine sendes til Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Én måling med pod og mansjett, lagres på denne telefonen';
+
+  @override
+  String get hiloMeasureReady => 'Klar til å måle.';
+
+  @override
+  String get hiloDevicesTitle => 'Enheter';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Mansjett';
+
+  @override
+  String get hiloDeviceNotPaired => 'Ikke paret';
+
+  @override
+  String get hiloDevicesRole =>
+      'Hver måling trenger begge: poden registrerer pulsbølgen, mansjetten måler trykket. Sammen fastsetter de nivået for offline-estimatet.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod og mansjett sammen, lagres på denne telefonen';
 
   @override
   String get hiloCalibrationRequired =>
-      'Koble først til Hilo-kontoen, poden og mansjetten under Tilkoblinger.';
+      'Par først pod og mansjett under Tilkoblinger.';
 
   @override
   String get hiloCalibrationReady => 'Klar til kalibrering';
@@ -11171,11 +11194,6 @@ class AppLocalizationsNb extends AppLocalizations {
       'Kalibrering er ikke tilgjengelig i denne versjonen.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Hilo-svar: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Mansjetten returnerte et måleformat som ikke støttes. Kalibrer med Hilo-appen.';
 
@@ -11192,11 +11210,11 @@ class AppLocalizationsNb extends AppLocalizations {
       'Kalibreringen kunne ikke fullføres. Kontroller Bluetooth, internettforbindelsen og begge enhetene, og prøv igjen.';
 
   @override
-  String get hiloResearchTitle => '24-timers kalibrering';
+  String get hiloResearchTitle => '24-timers blodtrykksmåling (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod og mansjett måler samtidig; mansjetten pumpes opp av seg selv. Begge deler blir på denne telefonen: ingenting sendes til Hilo, og Hilo-kalibreringen din forblir uendret. Sitt stille noen minutter før en måling.';
+      'Pod og mansjett måler samtidig; mansjetten pumper seg opp selv. Alt blir på denne telefonen, ingenting sendes til Hilo. Sitt stille noen minutter før du måler.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11236,18 +11254,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod og mansjett hver time, blir på denne telefonen';
-
-  @override
-  String get hiloStandardTitle => 'Standardkalibrering';
-
-  @override
-  String get hiloStandardSubtitle => 'Tre målinger, sendt til Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Klar. Tar omtrent $minutes min: en signalsjekk og deretter tre målinger.';
-  }
+      'Pod og mansjett hver time i 24 timer, lagres på denne telefonen';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11255,8 +11262,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff =>
-      'Ikke startet. Start den nedenfor eller mål én gang.';
+  String get hiloAutoOff => 'Kjører ikke. Start den nedenfor.';
 
   @override
   String hiloStepRecording(int seconds) {

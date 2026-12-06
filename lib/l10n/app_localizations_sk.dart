@@ -11166,18 +11166,41 @@ class AppLocalizationsSk extends AppLocalizations {
       'Dnešný plán obsahuje tréning DFA α1. Použi hrudný pás na záznam RR intervalov; optické snímače na zápästí neposkytujú potrebné údaje.';
 
   @override
-  String get hiloCalibrationTitle => 'Kalibrácia Hilo';
+  String get hiloCalibrationTitle => 'Meranie tlaku (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod a manžeta spolu';
+  String get hiloMeasureNowTitle => 'Merať teraz (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Odpočívaj päť minút. Pod si nasaď na obvyklé zápästie a manžetu na opačné rameno. Nechaj obe zariadenia zapnuté a počas všetkých troch meraní sa nehýb. Tvoje záznamy a merania manžetou sa odošlú do Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Jedno meranie podom a manžetou, uložené v tomto telefóne';
+
+  @override
+  String get hiloMeasureReady => 'Pripravené na meranie.';
+
+  @override
+  String get hiloDevicesTitle => 'Zariadenia';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Manžeta';
+
+  @override
+  String get hiloDeviceNotPaired => 'Nespárované';
+
+  @override
+  String get hiloDevicesRole =>
+      'Každé meranie potrebuje obe: pod zaznamenáva pulzovú vlnu, manžeta meria tlak. Spolu určujú úroveň offline odhadu.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod a manžeta spolu, uložené v tomto telefóne';
 
   @override
   String get hiloCalibrationRequired =>
-      'Najprv pripoj účet Hilo, pod a manžetu v Pripojeniach.';
+      'Najprv spáruj pod a manžetu v Pripojeniach.';
 
   @override
   String get hiloCalibrationReady => 'Pripravené na kalibráciu';
@@ -11217,11 +11240,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Kalibrácia nie je v tejto verzii dostupná.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Odpoveď Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Manžeta vrátila nepodporovaný formát merania. Kalibruj pomocou aplikácie Hilo.';
 
@@ -11238,11 +11256,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Kalibráciu sa nepodarilo dokončiť. Skontroluj Bluetooth, internetové pripojenie a obe zariadenia a skús to znova.';
 
   @override
-  String get hiloResearchTitle => '24 h kalibrácia';
+  String get hiloResearchTitle => '24-hodinové meranie tlaku (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod a manžeta merajú súčasne; manžeta sa nafúkne sama. Všetko zostáva v tomto telefóne: nič sa neposiela do Hilo a tvoja kalibrácia Hilo zostáva bez zmeny. Pred meraním niekoľko minút pokojne seď.';
+      'Pod a manžeta merajú súčasne; manžeta sa nafúkne sama. Všetko zostáva v tomto telefóne, nič sa neposiela do Hilo. Pred meraním pár minút pokojne seď.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11282,18 +11300,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod a manžeta každú hodinu, zostáva v tomto telefóne';
-
-  @override
-  String get hiloStandardTitle => 'Štandardná kalibrácia';
-
-  @override
-  String get hiloStandardSubtitle => 'Tri merania, odoslané do Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Pripravené. Trvá asi $minutes min: kontrola signálu, potom tri merania.';
-  }
+      'Pod a manžeta každú hodinu počas 24 hodín, uložené v tomto telefóne';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11301,7 +11308,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Nespustené. Spusti ju nižšie alebo meraj raz.';
+  String get hiloAutoOff => 'Nebeží. Spusti ho nižšie.';
 
   @override
   String hiloStepRecording(int seconds) {

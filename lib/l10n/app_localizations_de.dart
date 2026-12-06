@@ -11215,18 +11215,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'Heute steht ein DFA-α1-Training im Plan. Trage deinen Brustgurt, um RR-Intervalle aufzuzeichnen; optische Handgelenksensoren liefern die benötigten Daten nicht.';
 
   @override
-  String get hiloCalibrationTitle => 'Hilo-Kalibrierung';
+  String get hiloCalibrationTitle => 'Blutdruckmessung (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod und Manschette gemeinsam';
+  String get hiloMeasureNowTitle => 'Jetzt messen (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Ruhe dich fünf Minuten aus. Trage den Pod am gewohnten Handgelenk und die Manschette am gegenüberliegenden Oberarm. Lass beide eingeschaltet und halte dich während aller drei Messrunden ruhig. Deine Aufzeichnungen und Manschettenmessungen werden an Hilo gesendet.';
+  String get hiloMeasureNowSubtitle =>
+      'Eine Messung mit Pod und Manschette, bleibt auf diesem Telefon';
+
+  @override
+  String get hiloMeasureReady => 'Bereit zur Messung.';
+
+  @override
+  String get hiloDevicesTitle => 'Geräte';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Manschette';
+
+  @override
+  String get hiloDeviceNotPaired => 'Nicht gekoppelt';
+
+  @override
+  String get hiloDevicesRole =>
+      'Jede Messung braucht beide: Der Pod zeichnet die Pulswelle auf, die Manschette misst den Druck. Zusammen legen sie das Niveau der Offline-Schätzung fest.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod und Manschette gemeinsam, bleibt auf diesem Telefon';
 
   @override
   String get hiloCalibrationRequired =>
-      'Verbinde zuerst dein Hilo-Konto, deinen Pod und deine Manschette unter Verbindungen.';
+      'Kopple zuerst den Pod und die Manschette unter Verbindungen.';
 
   @override
   String get hiloCalibrationReady => 'Bereit zur Kalibrierung';
@@ -11266,11 +11289,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kalibrierung ist in dieser Version nicht verfügbar.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Hilo-Antwort: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Die Manschette hat ein nicht unterstütztes Messformat gesendet. Kalibriere mit der Hilo-App.';
 
@@ -11287,11 +11305,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.';
 
   @override
-  String get hiloResearchTitle => '24-h-Kalibrierung';
+  String get hiloResearchTitle => '24-h-Blutdruckmessung (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod und Manschette messen gleichzeitig; die Manschette pumpt von selbst auf. Beides bleibt auf diesem Telefon: Nichts wird an Hilo gesendet und deine Hilo-Kalibrierung bleibt, wie sie ist. Sitz vor einer Messung ein paar Minuten still.';
+      'Pod und Manschette messen gleichzeitig; die Manschette pumpt von selbst auf. Alles bleibt auf diesem Telefon, nichts wird an Hilo gesendet. Sitz vor einer Messung ein paar Minuten still.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11331,18 +11349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod und Manschette stündlich, bleibt auf diesem Telefon';
-
-  @override
-  String get hiloStandardTitle => 'Standard-Kalibrierung';
-
-  @override
-  String get hiloStandardSubtitle => 'Drei Messungen, an Hilo gesendet';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Bereit. Dauert etwa $minutes Minuten: eine Signalprüfung, dann drei Messungen.';
-  }
+      'Pod und Manschette 24 Stunden lang stündlich, bleibt auf diesem Telefon';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11350,8 +11357,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff =>
-      'Nicht gestartet. Starte sie unten oder miss einmal.';
+  String get hiloAutoOff => 'Nicht gestartet. Starte sie unten.';
 
   @override
   String hiloStepRecording(int seconds) {

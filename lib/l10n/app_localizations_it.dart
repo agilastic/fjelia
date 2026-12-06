@@ -11180,18 +11180,41 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il piano di oggi include un allenamento DFA α1. Indossa la fascia cardio per registrare gli intervalli RR; i sensori ottici al polso non forniscono i dati necessari.';
 
   @override
-  String get hiloCalibrationTitle => 'Calibrazione Hilo';
+  String get hiloCalibrationTitle => 'Misurazione della pressione (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod e bracciale insieme';
+  String get hiloMeasureNowTitle => 'Misura ora (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Riposa per cinque minuti. Indossa il pod sul polso abituale e il bracciale sul braccio opposto. Tieni entrambi accesi e resta fermo durante le tre misurazioni. Le registrazioni e le misurazioni del bracciale saranno inviate a Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Una misurazione con pod e bracciale, resta su questo telefono';
+
+  @override
+  String get hiloMeasureReady => 'Pronto per misurare.';
+
+  @override
+  String get hiloDevicesTitle => 'Dispositivi';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Bracciale';
+
+  @override
+  String get hiloDeviceNotPaired => 'Non associato';
+
+  @override
+  String get hiloDevicesRole =>
+      'Ogni misurazione richiede entrambi: il pod registra l’onda del polso, il bracciale misura la pressione. Insieme fissano il livello della stima offline.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod e bracciale insieme, resta su questo telefono';
 
   @override
   String get hiloCalibrationRequired =>
-      'Collega prima il tuo account Hilo, il pod e il bracciale in Connessioni.';
+      'Associa prima il pod e il bracciale in Connessioni.';
 
   @override
   String get hiloCalibrationReady => 'Pronto per la calibrazione';
@@ -11231,11 +11254,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'La calibrazione non è disponibile in questa versione.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Risposta Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Il bracciale ha restituito un formato di misurazione non supportato. Calibra con l’app Hilo.';
 
@@ -11252,11 +11270,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile completare la calibrazione. Controlla Bluetooth, la connessione internet ed entrambi i dispositivi, poi riprova.';
 
   @override
-  String get hiloResearchTitle => 'Calibrazione 24 h';
+  String get hiloResearchTitle => 'Misurazione della pressione 24 h (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod e bracciale misurano insieme; il bracciale si gonfia da solo. Tutto resta su questo telefono: nulla viene inviato a Hilo e la tua calibrazione Hilo resta invariata. Stai seduto fermo qualche minuto prima di una misurazione.';
+      'Pod e bracciale misurano insieme; il bracciale si gonfia da solo. Tutto resta su questo telefono, niente viene inviato a Hilo. Resta fermo qualche minuto prima di misurare.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11296,18 +11314,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod e bracciale ogni ora, restano su questo telefono';
-
-  @override
-  String get hiloStandardTitle => 'Calibrazione standard';
-
-  @override
-  String get hiloStandardSubtitle => 'Tre misurazioni, inviate a Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Pronto. Dura circa $minutes min: un controllo del segnale, poi tre misurazioni.';
-  }
+      'Pod e bracciale ogni ora per 24 ore, resta su questo telefono';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11315,8 +11322,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff =>
-      'Non avviata. Avviala qui sotto o misura una volta.';
+  String get hiloAutoOff => 'Non attiva. Avviala qui sotto.';
 
   @override
   String hiloStepRecording(int seconds) {

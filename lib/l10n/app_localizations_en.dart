@@ -11126,18 +11126,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'Today’s plan includes a DFA α1 workout. Wear your chest strap to record beat-to-beat RR intervals; optical wrist sensors cannot provide the data needed.';
 
   @override
-  String get hiloCalibrationTitle => 'Hilo calibration';
+  String get hiloCalibrationTitle => 'BP measurement (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod and cuff together';
+  String get hiloMeasureNowTitle => 'Measure now (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Rest for five minutes. Wear the pod on your usual wrist and the cuff on the opposite upper arm. Keep both switched on and stay still for all three rounds. Your recordings and cuff measurements will be sent to Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'One measurement with pod and cuff, kept on this phone';
+
+  @override
+  String get hiloMeasureReady => 'Ready to measure.';
+
+  @override
+  String get hiloDevicesTitle => 'Devices';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Cuff';
+
+  @override
+  String get hiloDeviceNotPaired => 'Not paired';
+
+  @override
+  String get hiloDevicesRole =>
+      'Every measurement needs both: the pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod and cuff together, kept on this phone';
 
   @override
   String get hiloCalibrationRequired =>
-      'Connect your Hilo account, pod and cuff in Connections first.';
+      'Pair the pod and the cuff in Connections first.';
 
   @override
   String get hiloCalibrationReady => 'Ready to calibrate';
@@ -11177,11 +11200,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calibration is not available in this build.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Hilo response: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'The cuff returned an unsupported measurement format. Use the Hilo app to calibrate.';
 
@@ -11198,11 +11216,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.';
 
   @override
-  String get hiloResearchTitle => '24 h calibration';
+  String get hiloResearchTitle => '24 h BP measurement (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.';
+      'Pod and cuff measure together; the cuff inflates by itself. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11242,18 +11260,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod and cuff every hour, kept on this phone';
-
-  @override
-  String get hiloStandardTitle => 'Standard calibration';
-
-  @override
-  String get hiloStandardSubtitle => 'Three measurements, sent to Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Ready. Takes about $minutes min: a signal check, then three measurements.';
-  }
+      'Pod and cuff every hour for 24 hours, kept on this phone';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11261,7 +11268,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Not running. Start it below or measure once.';
+  String get hiloAutoOff => 'Not running. Start it below.';
 
   @override
   String hiloStepRecording(int seconds) {

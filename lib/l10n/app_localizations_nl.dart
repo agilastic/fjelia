@@ -11192,18 +11192,41 @@ class AppLocalizationsNl extends AppLocalizations {
       'Vandaag staat een DFA α1-training op het programma. Draag je borstband om RR-intervallen vast te leggen; optische polssensoren leveren de benodigde gegevens niet.';
 
   @override
-  String get hiloCalibrationTitle => 'Hilo-kalibratie';
+  String get hiloCalibrationTitle => 'Bloeddrukmeting (offline)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod en manchet samen';
+  String get hiloMeasureNowTitle => 'Nu meten (offline)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Rust vijf minuten. Draag de pod om je gebruikelijke pols en de manchet om de andere bovenarm. Laat beide aan en blijf stilzitten tijdens alle drie de metingen. Je opnamen en manchetmetingen worden naar Hilo gestuurd.';
+  String get hiloMeasureNowSubtitle =>
+      'Eén meting met pod en manchet, blijft op deze telefoon';
+
+  @override
+  String get hiloMeasureReady => 'Klaar om te meten.';
+
+  @override
+  String get hiloDevicesTitle => 'Apparaten';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Manchet';
+
+  @override
+  String get hiloDeviceNotPaired => 'Niet gekoppeld';
+
+  @override
+  String get hiloDevicesRole =>
+      'Elke meting heeft beide nodig: de pod registreert de polsgolf, de manchet meet de druk. Samen bepalen ze het niveau van de offline schatting.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod en manchet samen, blijft op deze telefoon';
 
   @override
   String get hiloCalibrationRequired =>
-      'Verbind eerst je Hilo-account, pod en manchet bij Verbindingen.';
+      'Koppel eerst de pod en de manchet bij Verbindingen.';
 
   @override
   String get hiloCalibrationReady => 'Klaar om te kalibreren';
@@ -11243,11 +11266,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kalibratie is niet beschikbaar in deze versie.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Hilo-antwoord: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'De manchet gaf een niet-ondersteund meetformaat terug. Kalibreer met de Hilo-app.';
 
@@ -11264,11 +11282,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.';
 
   @override
-  String get hiloResearchTitle => '24-uurskalibratie';
+  String get hiloResearchTitle => '24-uurs bloeddrukmeting (offline)';
 
   @override
   String get hiloResearchIntro =>
-      'Pod en manchet meten tegelijk; de manchet pompt zichzelf op. Beide blijven op deze telefoon: er wordt niets naar Hilo gestuurd en je Hilo-kalibratie blijft zoals hij is. Zit een paar minuten stil voor een meting.';
+      'Pod en manchet meten tegelijk; de manchet pompt zichzelf op. Alles blijft op deze telefoon, er wordt niets naar Hilo gestuurd. Zit een paar minuten stil voordat je meet.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11308,18 +11326,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod en manchet elk uur, blijft op deze telefoon';
-
-  @override
-  String get hiloStandardTitle => 'Standaardkalibratie';
-
-  @override
-  String get hiloStandardSubtitle => 'Drie metingen, naar Hilo gestuurd';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Klaar. Duurt ongeveer $minutes min: een signaalcontrole en dan drie metingen.';
-  }
+      'Pod en manchet elk uur gedurende 24 uur, blijft op deze telefoon';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11327,7 +11334,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Niet gestart. Start hieronder of meet één keer.';
+  String get hiloAutoOff => 'Niet actief. Start hem hieronder.';
 
   @override
   String hiloStepRecording(int seconds) {

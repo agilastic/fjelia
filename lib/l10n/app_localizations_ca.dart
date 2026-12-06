@@ -11198,18 +11198,41 @@ class AppLocalizationsCa extends AppLocalizations {
       'El pla d’avui inclou un entrenament DFA α1. Porta la banda pectoral per registrar intervals RR; els sensors òptics del canell no proporcionen les dades necessàries.';
 
   @override
-  String get hiloCalibrationTitle => 'Calibratge de Hilo';
+  String get hiloCalibrationTitle => 'Mesura de pressió (sense connexió)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod i braçal junts';
+  String get hiloMeasureNowTitle => 'Mesura ara (sense connexió)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Descansa cinc minuts. Porta el pod al canell habitual i el braçal al braç contrari. Mantén tots dos encesos i queda’t quiet durant els tres mesuraments. Els teus registres i mesuraments del braçal s’enviaran a Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Una mesura amb pod i braçalet, es desa en aquest telèfon';
+
+  @override
+  String get hiloMeasureReady => 'A punt per mesurar.';
+
+  @override
+  String get hiloDevicesTitle => 'Dispositius';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Braçalet';
+
+  @override
+  String get hiloDeviceNotPaired => 'No vinculat';
+
+  @override
+  String get hiloDevicesRole =>
+      'Cada mesura necessita tots dos: el pod registra l’ona del pols i el braçalet mesura la pressió. Junts fixen el nivell de l’estimació sense connexió.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod i braçalet junts, es desa en aquest telèfon';
 
   @override
   String get hiloCalibrationRequired =>
-      'Connecta primer el teu compte de Hilo, el pod i el braçal a Connexions.';
+      'Primer vincula el pod i el braçalet a Connexions.';
 
   @override
   String get hiloCalibrationReady => 'A punt per calibrar';
@@ -11249,11 +11272,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'El calibratge no està disponible en aquesta versió.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Resposta de Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'El braçal ha retornat un format de mesurament no compatible. Calibra amb l’app Hilo.';
 
@@ -11270,11 +11288,11 @@ class AppLocalizationsCa extends AppLocalizations {
       'No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.';
 
   @override
-  String get hiloResearchTitle => 'Calibratge de 24 h';
+  String get hiloResearchTitle => 'Mesura de pressió de 24 h (sense connexió)';
 
   @override
   String get hiloResearchIntro =>
-      'El pod i el maniguet mesuren alhora; el maniguet s’infla sol. Tot es queda en aquest telèfon: no s’envia res a Hilo i el teu calibratge de Hilo no canvia. Seu quiet uns minuts abans de mesurar.';
+      'El pod i el braçalet mesuren alhora; el braçalet s’infla sol. Tot es queda en aquest telèfon, no s’envia res a Hilo. Estigues quiet uns minuts abans de mesurar.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11314,18 +11332,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod i maniguet cada hora, es queda en aquest telèfon';
-
-  @override
-  String get hiloStandardTitle => 'Calibratge estàndard';
-
-  @override
-  String get hiloStandardSubtitle => 'Tres mesures, enviades a Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'A punt. Dura uns $minutes min: una comprovació del senyal i després tres mesures.';
-  }
+      'Pod i braçalet cada hora durant 24 hores, es desa en aquest telèfon';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11333,7 +11340,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'No iniciat. Inicia’l a sota o mesura una vegada.';
+  String get hiloAutoOff => 'No està en marxa. Inicia-la a sota.';
 
   @override
   String hiloStepRecording(int seconds) {

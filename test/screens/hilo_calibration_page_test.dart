@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
+import 'package:fjelia/providers/hilo_sync_provider.dart';
 import 'package:fjelia/screens/settings/hilo_auto_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_calibration_page.dart';
-import 'package:fjelia/screens/settings/hilo_standard_calibration_page.dart';
+import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
@@ -58,12 +59,28 @@ class FakeCalibration implements HiloCalibrationService {
   }
 }
 
+/// Paired devices only; everything else a sync needs is never called.
+class FakeBle implements HiloBleService {
+  FakeBle({this.pod, this.cuff});
+  final String? pod, cuff;
+  @override
+  Future<String?> getPairedMac() async => pod == null ? null : 'AA';
+  @override
+  Future<String?> getPairedName() async => pod;
+  @override
+  Future<String?> getCuffMac() async => cuff == null ? null : 'BB';
+  @override
+  Future<String?> getCuffName() async => cuff;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   Future<void> pump(
     WidgetTester tester,
     HiloCalibrationService service, {
-    bool ready = true,
-    Widget home = const HiloStandardCalibrationPage(),
+    HiloDevices devices = (pod: 'Hilo 1234', cuff: 'Hilo Cuff'),
+    Widget home = const HiloCalibrationPage(),
     double scale = 1,
   }) async {
     // Every card on one screen, unless a test chose its own size.
@@ -76,7 +93,7 @@ void main() {
         key: UniqueKey(),
         overrides: [
           hiloCalibrationServiceProvider.overrideWith((ref) => service),
-          hiloCalibrationReadyProvider.overrideWith((ref) async => ready),
+          hiloDevicesProvider.overrideWith((ref) async => devices),
           hiloResearchCountProvider.overrideWith((ref) async => 3),
           // The day's waits never end in a test; stop ends the day.
           hiloAutoProvider.overrideWith(
@@ -94,9 +111,8 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: home,
@@ -112,116 +128,184 @@ void main() {
     await tester.pump();
   }
 
-  String status(WidgetTester tester) => tester
-      .widget<Text>(find.byKey(const ValueKey('hilo-calibration-status')))
-      .data!;
+  String text(WidgetTester tester, String key) =>
+      tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
   testWidgets(
-    'the settings entry opens both calibrations, each on its own page',
+    'the settings entry opens the 24 h measurement and Measure now, both '
+    'offline; there is no Hilo cloud calibration',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
       await pump(
         tester,
         s,
-        ready: false,
         home: const Scaffold(body: HiloCalibrationSettingsTile()),
       );
+      expect(find.text('BP measurement (offline)'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('hilo-calibration-settings')));
       await tester.pumpAndSettle();
       expect(find.byType(HiloCalibrationPage), findsOneWidget);
-      expect(find.text('24 h calibration'), findsOneWidget);
-      expect(find.text('Standard calibration'), findsOneWidget);
-      // The 24 h calibration comes first.
+      expect(find.text('24 h BP measurement (offline)'), findsOneWidget);
+      expect(find.text('Measure now (offline)'), findsOneWidget);
+      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
+      expect(find.textContaining('Standard calibration'), findsNothing);
+      expect(find.textContaining('sent to Hilo'), findsNothing);
+      // The 24 h measurement comes first.
       expect(
-        tester.getTopLeft(find.text('24 h calibration')).dy,
-        lessThan(tester.getTopLeft(find.text('Standard calibration')).dy),
+        tester.getTopLeft(find.text('24 h BP measurement (offline)')).dy,
+        lessThan(tester.getTopLeft(find.text('Measure now (offline)')).dy),
       );
-      await tester.tap(find.byKey(const ValueKey('hilo-hub-standard')));
+      await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
       await tester.pumpAndSettle();
-      expect(find.byType(HiloStandardCalibrationPage), findsOneWidget);
-      expect(
-        status(tester),
-        'Connect your Hilo account, pod and cuff in Connections first.',
-      );
-      final button = tester.widget<FilledButton>(
-        find.byKey(const ValueKey('hilo-calibration-start')),
-      );
-      expect(button.onPressed, isNull);
+      expect(find.byType(HiloMeasureNowPage), findsOneWidget);
+      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('hilo-hub-auto')));
       await tester.pumpAndSettle();
       expect(find.byType(HiloAutoCalibrationPage), findsOneWidget);
+      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
       expect(s.starts + s.researchStarts, 0);
     },
   );
 
-  testWidgets('the standard calibration tells each step with its countdown', (
+  testWidgets('each page shows which pod and cuff a measurement pairs', (
     tester,
   ) async {
     final s = FakeCalibration();
     addTearDown(s.events.close);
-    await pump(tester, s);
-    expect(status(tester), startsWith('Ready. Takes about 4 min'));
-    await tester.tap(find.byKey(const ValueKey('hilo-calibration-start')));
-    await settle(tester);
-    expect(s.starts, 1);
-    expect(find.text('Measurement 1 of 3'), findsOneWidget);
-    expect(
-      status(tester),
-      startsWith('The cuff inflates while the pod measures'),
-    );
-    final bar = tester.widget<LinearProgressIndicator>(
-      find.byType(LinearProgressIndicator),
-    );
-    expect(bar.value, isNotNull);
-    s.emit(
-      const HiloCalibrationState(
-        phase: HiloCalibrationPhase.countdown,
-        round: 2,
-        secondsRemaining: 7,
-      ),
-    );
-    await settle(tester);
-    expect(
-      status(tester),
-      'Measurement 2 of 3 starts in 7 s. Sit still, arm relaxed.',
-    );
-    s.emit(
-      const HiloCalibrationState(phase: HiloCalibrationPhase.qualityRecording),
-    );
-    await settle(tester);
-    expect(status(tester), startsWith('The pod records your pulse: 30 s left'));
-    await tester.tap(find.text('Cancel'));
-    await settle(tester);
-    expect(s.cancels, 1);
-    expect(status(tester), 'Calibration stopped.');
+    for (final home in const [
+      HiloCalibrationPage(),
+      HiloMeasureNowPage(),
+      HiloAutoCalibrationPage(),
+    ]) {
+      await pump(tester, s, home: home);
+      final pod = find.byKey(const ValueKey('hilo-device-pod'));
+      final cuff = find.byKey(const ValueKey('hilo-device-cuff'));
+      expect(
+        find.descendant(of: pod, matching: find.text('Hilo 1234')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: cuff, matching: find.text('Hilo Cuff')),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'the pod records the pulse wave, the cuff '
+          'measures the pressure',
+        ),
+        findsOneWidget,
+      );
+    }
   });
 
+  testWidgets('without a cuff nothing can start, and the cuff says so', (
+    tester,
+  ) async {
+    final s = FakeCalibration();
+    addTearDown(s.events.close);
+    const devices = (pod: 'Hilo 1234', cuff: null);
+    await pump(tester, s, devices: devices, home: const HiloMeasureNowPage());
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('hilo-device-cuff')),
+        matching: find.text('Not paired'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      text(tester, 'hilo-now-idle'),
+      'Pair the pod and the cuff in Connections first.',
+    );
+    final now = tester.widget<FilledButton>(
+      find.byKey(const ValueKey('hilo-research-start')),
+    );
+    expect(now.onPressed, isNull);
+    await pump(
+      tester,
+      s,
+      devices: devices,
+      home: const HiloAutoCalibrationPage(),
+    );
+    final day = tester.widget<FilledButton>(
+      find.byKey(const ValueKey('hilo-research-series-start')),
+    );
+    expect(day.onPressed, isNull);
+  });
+
+  test(
+    'a measurement needs the pod and the cuff, but no Hilo account',
+    () async {
+      Future<bool> ready(FakeBle ble) async {
+        final c = ProviderContainer(
+          overrides: [hiloBleServiceProvider.overrideWithValue(ble)],
+        );
+        addTearDown(c.dispose);
+        final sub = c.listen(hiloCalibrationReadyProvider, (_, _) {});
+        addTearDown(sub.close);
+        return c.read(hiloCalibrationReadyProvider.future);
+      }
+
+      expect(await ready(FakeBle(pod: 'Hilo', cuff: 'Cuff')), isTrue);
+      expect(await ready(FakeBle(pod: 'Hilo')), isFalse);
+      expect(await ready(FakeBle(cuff: 'Cuff')), isFalse);
+    },
+  );
+
   testWidgets(
-    'server attention is not presented as calibrated; unavailable stub cannot start',
+    'Measure now takes one measurement, kept on the phone, and shows it',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
-      await pump(tester, s);
+      await pump(tester, s, home: const HiloMeasureNowPage());
+      expect(text(tester, 'hilo-now-idle'), 'Ready to measure.');
+      expect(find.text('Stored on this phone: 3'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+      await settle(tester);
+      expect(s.researchStarts, 1);
+      expect(s.starts, 0);
+      expect(
+        text(tester, 'hilo-now-step'),
+        startsWith('The cuff inflates while the pod measures'),
+      );
       s.emit(
         const HiloCalibrationState(
-          phase: HiloCalibrationPhase.attention,
-          round: 3,
-          coachingCode: 15,
+          phase: HiloCalibrationPhase.complete,
+          round: 1,
+          systolic: 131,
+          diastolic: 82,
+          research: true,
         ),
       );
       await settle(tester);
-      expect(find.text('Hilo accepted the calibration.'), findsNothing);
-      expect(find.text('Hilo response: 15'), findsOneWidget);
-      await pump(tester, const UnavailableHiloCalibrationService());
-      final button = tester.widget<FilledButton>(
-        find.byKey(const ValueKey('hilo-calibration-start')),
-      );
-      expect(button.onPressed, isNull);
+      expect(text(tester, 'hilo-now-idle'), 'Saved on this phone.');
+      expect(find.text('131/82 mmHg'), findsOneWidget);
     },
   );
+
+  testWidgets('back waits for cancellation cleanup before closing the page', (
+    tester,
+  ) async {
+    final service = FakeCalibration();
+    final stopped = Completer<void>();
+    service.cancellationWait = stopped.future;
+    addTearDown(service.events.close);
+    await pump(tester, service);
+    await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await settle(tester);
+    await tester.pageBack();
+    await tester.pump();
+    expect(service.cancels, 1);
+    expect(find.byType(HiloMeasureNowPage), findsOneWidget);
+    stopped.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(HiloMeasureNowPage), findsNothing);
+    expect(find.byType(HiloCalibrationPage), findsOneWidget);
+  });
 
   testWidgets('small screen and large text scroll without overflow', (
     tester,
@@ -234,13 +318,14 @@ void main() {
     for (final home in const [
       HiloCalibrationPage(),
       HiloAutoCalibrationPage(),
-      HiloStandardCalibrationPage(),
+      HiloMeasureNowPage(),
     ]) {
       await pump(tester, s, scale: 1.5, home: home);
       s.emit(
         const HiloCalibrationState(
           phase: HiloCalibrationPhase.failed,
           problem: HiloCalibrationProblem.invalidCuffData,
+          research: true,
         ),
       );
       await settle(tester);
@@ -250,73 +335,13 @@ void main() {
     }
   });
 
-  testWidgets('back waits for cancellation cleanup before closing the page', (
-    tester,
-  ) async {
-    final service = FakeCalibration();
-    final stopped = Completer<void>();
-    service.cancellationWait = stopped.future;
-    addTearDown(service.events.close);
-    await pump(tester, service, home: const HiloCalibrationPage());
-    await tester.tap(find.byKey(const ValueKey('hilo-hub-standard')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('hilo-calibration-start')));
-    await settle(tester);
-    await tester.pageBack();
-    await tester.pump();
-    expect(service.cancels, 1);
-    expect(find.byType(HiloStandardCalibrationPage), findsOneWidget);
-    stopped.complete();
-    await tester.pumpAndSettle();
-    expect(find.byType(HiloStandardCalibrationPage), findsNothing);
-    expect(find.byType(HiloCalibrationPage), findsOneWidget);
-  });
-
   testWidgets(
-    'a single 24 h measurement stays on the phone and is not a calibration',
+    'the 24 h measurement starts at once, counts down to the next one and stops',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
       await pump(tester, s, home: const HiloAutoCalibrationPage());
-      expect(find.text('Stored on this phone: 3'), findsOneWidget);
-      expect(
-        find.text('Not running. Start it below or measure once.'),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
-      await settle(tester);
-      expect(s.researchStarts, 1);
-      expect(s.starts, 0);
-      expect(find.text('Measurement 1 of 3'), findsNothing);
-      expect(
-        find.textContaining('The cuff inflates while the pod measures'),
-        findsOneWidget,
-      );
-      s.emit(
-        const HiloCalibrationState(
-          phase: HiloCalibrationPhase.complete,
-          round: 1,
-          systolic: 131,
-          diastolic: 82,
-          research: true,
-        ),
-      );
-      await settle(tester);
-      expect(find.text('Saved on this phone.'), findsOneWidget);
-      expect(find.text('131/82 mmHg'), findsOneWidget);
-      // The standard calibration does not claim it.
-      await pump(tester, s);
-      expect(status(tester), startsWith('Ready.'));
-      expect(find.text('131/82 mmHg'), findsNothing);
-    },
-  );
-
-  testWidgets(
-    'the 24 h calibration starts at once, counts down to the next one and stops',
-    (tester) async {
-      final s = FakeCalibration();
-      addTearDown(s.events.close);
-      await pump(tester, s, home: const HiloAutoCalibrationPage());
+      expect(text(tester, 'hilo-auto-idle'), 'Not running. Start it below.');
       await tester.tap(
         find.byKey(const ValueKey('hilo-research-series-start')),
       );
@@ -332,11 +357,6 @@ void main() {
         find.byKey(const ValueKey('hilo-research-progress')),
         findsOneWidget,
       );
-      // A pair by hand waits while the day runs.
-      final now = tester.widget<FilledButton>(
-        find.byKey(const ValueKey('hilo-research-start')),
-      );
-      expect(now.onPressed, isNull);
       // Between measurements the status counts down to the next one.
       s.emit(
         const HiloCalibrationState(
@@ -348,10 +368,10 @@ void main() {
         ),
       );
       await settle(tester);
-      final countdown = tester
-          .widget<Text>(find.byKey(const ValueKey('hilo-auto-countdown')))
-          .data!;
-      expect(countdown, matches(RegExp(r'^Next measurement in \d+:\d\d$')));
+      expect(
+        text(tester, 'hilo-auto-countdown'),
+        matches(RegExp(r'^Next measurement in \d+:\d\d$')),
+      );
       await tester.tap(find.byKey(const ValueKey('hilo-research-series-stop')));
       await settle(tester);
       expect(
@@ -363,13 +383,18 @@ void main() {
   );
 
   testWidgets(
-    'the overview shows the countdown, and leaving the day does not stop it',
+    'the overview shows the countdown, leaving the day does not stop it, and '
+    'Measure now waits while it runs',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
-      await pump(tester, s, home: const HiloCalibrationPage());
+      await pump(tester, s);
       expect(
-        find.text('Pod and cuff every hour, kept on this phone'),
+        find.text('Pod and cuff every hour for 24 hours, kept on this phone'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('One measurement with pod and cuff, kept on this phone'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const ValueKey('hilo-hub-auto')));
@@ -396,7 +421,12 @@ void main() {
       );
       await settle(tester);
       expect(find.textContaining('Next measurement in '), findsOneWidget);
-      expect(find.text('Three measurements, sent to Hilo'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
+      await tester.pumpAndSettle();
+      final now = tester.widget<FilledButton>(
+        find.byKey(const ValueKey('hilo-research-start')),
+      );
+      expect(now.onPressed, isNull);
     },
   );
 }

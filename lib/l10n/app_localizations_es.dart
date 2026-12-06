@@ -11189,18 +11189,41 @@ class AppLocalizationsEs extends AppLocalizations {
       'El plan de hoy incluye un entrenamiento DFA α1. Usa la banda pectoral para registrar intervalos RR; los sensores ópticos de muñeca no proporcionan los datos necesarios.';
 
   @override
-  String get hiloCalibrationTitle => 'Calibración de Hilo';
+  String get hiloCalibrationTitle => 'Medición de presión (sin conexión)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod y manguito juntos';
+  String get hiloMeasureNowTitle => 'Medir ahora (sin conexión)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Descansa cinco minutos. Lleva el pod en la muñeca habitual y el manguito en el brazo contrario. Mantén ambos encendidos y permanece quieto durante las tres mediciones. Tus registros y mediciones del manguito se enviarán a Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Una medición con pod y manguito, se guarda en este teléfono';
+
+  @override
+  String get hiloMeasureReady => 'Listo para medir.';
+
+  @override
+  String get hiloDevicesTitle => 'Dispositivos';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Manguito';
+
+  @override
+  String get hiloDeviceNotPaired => 'No vinculado';
+
+  @override
+  String get hiloDevicesRole =>
+      'Cada medición necesita los dos: el pod registra la onda del pulso y el manguito mide la presión. Juntos fijan el nivel de la estimación sin conexión.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod y manguito juntos, se guarda en este teléfono';
 
   @override
   String get hiloCalibrationRequired =>
-      'Conecta primero tu cuenta de Hilo, el pod y el manguito en Conexiones.';
+      'Primero vincula el pod y el manguito en Conexiones.';
 
   @override
   String get hiloCalibrationReady => 'Listo para calibrar';
@@ -11240,11 +11263,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'La calibración no está disponible en esta versión.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Respuesta de Hilo: $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'El manguito devolvió un formato de medición no compatible. Calibra con la app Hilo.';
 
@@ -11261,11 +11279,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo completar la calibración. Comprueba Bluetooth, la conexión a internet y ambos dispositivos e inténtalo de nuevo.';
 
   @override
-  String get hiloResearchTitle => 'Calibración de 24 h';
+  String get hiloResearchTitle => 'Medición de presión de 24 h (sin conexión)';
 
   @override
   String get hiloResearchIntro =>
-      'El pod y el manguito miden a la vez; el manguito se infla solo. Todo se queda en este teléfono: no se envía nada a Hilo y tu calibración de Hilo no cambia. Siéntate quieto unos minutos antes de medir.';
+      'El pod y el manguito miden a la vez; el manguito se infla solo. Todo se queda en este teléfono, no se envía nada a Hilo. Quédate quieto unos minutos antes de medir.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11305,18 +11323,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod y manguito cada hora, se queda en este teléfono';
-
-  @override
-  String get hiloStandardTitle => 'Calibración estándar';
-
-  @override
-  String get hiloStandardSubtitle => 'Tres mediciones, enviadas a Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Listo. Dura unos $minutes min: una comprobación de la señal y luego tres mediciones.';
-  }
+      'Pod y manguito cada hora durante 24 horas, se guarda en este teléfono';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11324,7 +11331,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff => 'Sin iniciar. Iníciala abajo o mide una vez.';
+  String get hiloAutoOff => 'No está en marcha. Iníciala abajo.';
 
   @override
   String hiloStepRecording(int seconds) {

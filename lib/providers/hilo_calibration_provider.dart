@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../services/hilo_research_series.dart';
-import 'auth_provider.dart';
 import 'hilo_archive_provider.dart';
 import 'hilo_sync_provider.dart';
 
@@ -40,14 +39,30 @@ final hiloCalibrationStateProvider =
       yield* controller.stream;
     });
 
+/// The pod and the cuff a measurement pairs, by name, or null where none is
+/// paired. The pod records the pulse wave, the cuff measures the pressure.
+typedef HiloDevices = ({String? pod, String? cuff});
+
+final hiloDevicesProvider = FutureProvider.autoDispose<HiloDevices>((
+  ref,
+) async {
+  final ble = ref.watch(hiloBleServiceProvider);
+  final pod = await ble.getPairedMac() == null
+      ? null
+      : await ble.getPairedName() ?? 'Hilo';
+  final cuff = await ble.getCuffMac() == null
+      ? null
+      : await ble.getCuffName() ?? 'Cuff';
+  return (pod: pod, cuff: cuff);
+});
+
+/// A measurement stays on the phone, so it needs both devices but no Hilo
+/// account.
 final hiloCalibrationReadyProvider = FutureProvider.autoDispose<bool>((
   ref,
 ) async {
-  final connected = ref.watch(authProvider).aktiiaConnected;
-  final ble = ref.watch(hiloBleServiceProvider);
-  return connected &&
-      await ble.getPairedMac() != null &&
-      await ble.getCuffMac() != null;
+  final d = await ref.watch(hiloDevicesProvider.future);
+  return d.pod != null && d.cuff != null;
 });
 
 /// The automatic day of research measurements. It lives as long as the app,
@@ -59,7 +74,8 @@ class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
         auto ??
         HiloAutoMeasurement(
           service,
-          keepAwake: (on) => on ? WakelockPlus.enable() : WakelockPlus.disable(),
+          keepAwake: (on) =>
+              on ? WakelockPlus.enable() : WakelockPlus.disable(),
         );
     this.auto.onChange = (s) {
       if (mounted) state = s;

@@ -11214,18 +11214,41 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le programme du jour comprend une séance DFA α1. Porte ta ceinture pour enregistrer les intervalles RR ; les capteurs optiques au poignet ne fournissent pas les données nécessaires.';
 
   @override
-  String get hiloCalibrationTitle => 'Étalonnage Hilo';
+  String get hiloCalibrationTitle => 'Mesure de tension (hors ligne)';
 
   @override
-  String get hiloCalibrationSubtitle => 'Pod et brassard ensemble';
+  String get hiloMeasureNowTitle => 'Mesurer maintenant (hors ligne)';
 
   @override
-  String get hiloCalibrationIntro =>
-      'Repose-toi cinq minutes. Porte le pod au poignet habituel et le brassard sur le bras opposé. Laisse les deux allumés et reste immobile pendant les trois mesures. Tes enregistrements et les mesures du brassard seront envoyés à Hilo.';
+  String get hiloMeasureNowSubtitle =>
+      'Une mesure avec pod et brassard, conservée sur ce téléphone';
+
+  @override
+  String get hiloMeasureReady => 'Prêt à mesurer.';
+
+  @override
+  String get hiloDevicesTitle => 'Appareils';
+
+  @override
+  String get hiloDevicePod => 'Pod';
+
+  @override
+  String get hiloDeviceCuff => 'Brassard';
+
+  @override
+  String get hiloDeviceNotPaired => 'Non associé';
+
+  @override
+  String get hiloDevicesRole =>
+      'Chaque mesure a besoin des deux : le pod enregistre l’onde de pouls, le brassard mesure la pression. Ensemble, ils fixent le niveau de l’estimation hors ligne.';
+
+  @override
+  String get hiloCalibrationSubtitle =>
+      'Pod et brassard ensemble, conservé sur ce téléphone';
 
   @override
   String get hiloCalibrationRequired =>
-      'Connecte d’abord ton compte Hilo, ton pod et ton brassard dans Connexions.';
+      'Associe d’abord le pod et le brassard dans Connexions.';
 
   @override
   String get hiloCalibrationReady => 'Prêt pour l’étalonnage';
@@ -11264,11 +11287,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’étalonnage n’est pas disponible dans cette version.';
 
   @override
-  String hiloCalibrationCode(int code) {
-    return 'Réponse Hilo : $code';
-  }
-
-  @override
   String get hiloCalibrationUnsupportedCuff =>
       'Le brassard a renvoyé un format de mesure non pris en charge. Utilise l’app Hilo pour l’étalonnage.';
 
@@ -11285,11 +11303,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’étalonnage n’a pas pu aboutir. Vérifie Bluetooth, la connexion internet et les deux appareils, puis réessaie.';
 
   @override
-  String get hiloResearchTitle => 'Étalonnage 24 h';
+  String get hiloResearchTitle => 'Mesure de tension sur 24 h (hors ligne)';
 
   @override
   String get hiloResearchIntro =>
-      'Le pod et le brassard mesurent en même temps ; le brassard se gonfle tout seul. Tout reste sur ce téléphone : rien n’est envoyé à Hilo et ton étalonnage Hilo reste inchangé. Reste assis au calme quelques minutes avant une mesure.';
+      'Le pod et le brassard mesurent ensemble ; le brassard se gonfle tout seul. Tout reste sur ce téléphone, rien n’est envoyé à Hilo. Reste immobile quelques minutes avant de mesurer.';
 
   @override
   String hiloResearchCount(int count) {
@@ -11329,18 +11347,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod et brassard toutes les heures, conservés sur ce téléphone';
-
-  @override
-  String get hiloStandardTitle => 'Étalonnage standard';
-
-  @override
-  String get hiloStandardSubtitle => 'Trois mesures, envoyées à Hilo';
-
-  @override
-  String hiloStandardReady(int minutes) {
-    return 'Prêt. Environ $minutes min : un contrôle du signal, puis trois mesures.';
-  }
+      'Pod et brassard toutes les heures pendant 24 heures, conservé sur ce téléphone';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -11348,8 +11355,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hiloAutoOff =>
-      'Non démarré. Lance-le ci-dessous ou mesure une fois.';
+  String get hiloAutoOff => 'Pas en cours. Lance-la ci-dessous.';
 
   @override
   String hiloStepRecording(int seconds) {

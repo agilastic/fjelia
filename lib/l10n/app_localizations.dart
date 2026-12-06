@@ -19104,25 +19104,67 @@ abstract class AppLocalizations {
   /// No description provided for @hiloCalibrationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hilo calibration'**
+  /// **'BP measurement (offline)'**
   String get hiloCalibrationTitle;
+
+  /// No description provided for @hiloMeasureNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure now (offline)'**
+  String get hiloMeasureNowTitle;
+
+  /// No description provided for @hiloMeasureNowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One measurement with pod and cuff, kept on this phone'**
+  String get hiloMeasureNowSubtitle;
+
+  /// No description provided for @hiloMeasureReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to measure.'**
+  String get hiloMeasureReady;
+
+  /// No description provided for @hiloDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get hiloDevicesTitle;
+
+  /// No description provided for @hiloDevicePod.
+  ///
+  /// In en, this message translates to:
+  /// **'Pod'**
+  String get hiloDevicePod;
+
+  /// No description provided for @hiloDeviceCuff.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff'**
+  String get hiloDeviceCuff;
+
+  /// No description provided for @hiloDeviceNotPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paired'**
+  String get hiloDeviceNotPaired;
+
+  /// No description provided for @hiloDevicesRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Every measurement needs both: the pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.'**
+  String get hiloDevicesRole;
 
   /// No description provided for @hiloCalibrationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pod and cuff together'**
+  /// **'Pod and cuff together, kept on this phone'**
   String get hiloCalibrationSubtitle;
-
-  /// No description provided for @hiloCalibrationIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Rest for five minutes. Wear the pod on your usual wrist and the cuff on the opposite upper arm. Keep both switched on and stay still for all three rounds. Your recordings and cuff measurements will be sent to Hilo.'**
-  String get hiloCalibrationIntro;
 
   /// No description provided for @hiloCalibrationRequired.
   ///
   /// In en, this message translates to:
-  /// **'Connect your Hilo account, pod and cuff in Connections first.'**
+  /// **'Pair the pod and the cuff in Connections first.'**
   String get hiloCalibrationRequired;
 
   /// No description provided for @hiloCalibrationReady.
@@ -19185,12 +19227,6 @@ abstract class AppLocalizations {
   /// **'Calibration is not available in this build.'**
   String get hiloCalibrationUnavailable;
 
-  /// No description provided for @hiloCalibrationCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Hilo response: {code}'**
-  String hiloCalibrationCode(int code);
-
   /// No description provided for @hiloCalibrationUnsupportedCuff.
   ///
   /// In en, this message translates to:
@@ -19218,13 +19254,13 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchTitle.
   ///
   /// In en, this message translates to:
-  /// **'24 h calibration'**
+  /// **'24 h BP measurement (offline)'**
   String get hiloResearchTitle;
 
   /// No description provided for @hiloResearchIntro.
   ///
   /// In en, this message translates to:
-  /// **'Pod and cuff measure together; the cuff inflates by itself. Both stay on this phone: nothing is sent to Hilo and your Hilo calibration stays as it is. Sit still for a few minutes before a measurement.'**
+  /// **'Pod and cuff measure together; the cuff inflates by itself. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.'**
   String get hiloResearchIntro;
 
   /// No description provided for @hiloResearchCount.
@@ -19284,26 +19320,8 @@ abstract class AppLocalizations {
   /// No description provided for @hiloResearchSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pod and cuff every hour, kept on this phone'**
+  /// **'Pod and cuff every hour for 24 hours, kept on this phone'**
   String get hiloResearchSubtitle;
-
-  /// No description provided for @hiloStandardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard calibration'**
-  String get hiloStandardTitle;
-
-  /// No description provided for @hiloStandardSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Three measurements, sent to Hilo'**
-  String get hiloStandardSubtitle;
-
-  /// No description provided for @hiloStandardReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready. Takes about {minutes} min: a signal check, then three measurements.'**
-  String hiloStandardReady(int minutes);
 
   /// No description provided for @hiloAutoNextIn.
   ///
@@ -19314,7 +19332,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloAutoOff.
   ///
   /// In en, this message translates to:
-  /// **'Not running. Start it below or measure once.'**
+  /// **'Not running. Start it below.'**
   String get hiloAutoOff;
 
   /// No description provided for @hiloStepRecording.
