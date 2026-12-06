@@ -34,7 +34,10 @@ String dayHeading(BuildContext context, DateTime d) {
   };
 }
 
+/// A sheet sliding up from the bottom; inside an [AppSheetNavigator] (the
+/// settings) a page sliding in within that same sheet instead.
 Future<T?> showAppSheet<T>(BuildContext context, Widget child) =>
+    AppSheetNavigator.maybeOf(context)?.push<T>(child) ??
     showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -45,6 +48,57 @@ Future<T?> showAppSheet<T>(BuildContext context, Widget child) =>
       ),
       builder: (_) => FractionallySizedBox(heightFactor: .94, child: child),
     );
+
+/// One sheet whose pages slide in within it, as the settings are: every
+/// [showAppSheet] and every page pushed inside it opens here, not as a sheet
+/// on a sheet. Back goes one page back; close, and dragging the sheet down
+/// by its top, closes the whole sheet from any page.
+class AppSheetNavigator extends StatefulWidget {
+  const AppSheetNavigator({super.key, required this.root});
+  final Widget root;
+
+  static AppSheetNavigatorState? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_AppSheetScope>()?.state;
+
+  @override
+  State<AppSheetNavigator> createState() => AppSheetNavigatorState();
+}
+
+class AppSheetNavigatorState extends State<AppSheetNavigator> {
+  final _navigator = GlobalKey<NavigatorState>();
+
+  /// Slides [page] in within the sheet, on the sheet's background.
+  Future<T?> push<T>(Widget page) => _navigator.currentState!.push<T>(
+    MaterialPageRoute<T>(
+      builder: (_) =>
+          ColoredBox(color: duo(0xFF111111, 0xFFF2F4F7), child: page),
+    ),
+  );
+
+  /// Closes the whole sheet, whatever page is open.
+  void close() => Navigator.of(context).pop();
+
+  @override
+  Widget build(BuildContext context) => _AppSheetScope(
+    state: this,
+    // The system back goes one page back, on the first page out of the sheet.
+    child: NavigatorPopHandler(
+      onPopWithResult: (_) => _navigator.currentState!.maybePop(),
+      child: Navigator(
+        key: _navigator,
+        onGenerateRoute: (_) =>
+            MaterialPageRoute<void>(builder: (_) => widget.root),
+      ),
+    ),
+  );
+}
+
+class _AppSheetScope extends InheritedWidget {
+  const _AppSheetScope({required this.state, required super.child});
+  final AppSheetNavigatorState state;
+  @override
+  bool updateShouldNotify(_AppSheetScope old) => old.state != state;
+}
 
 class SheetPage extends StatelessWidget {
   const SheetPage({
@@ -69,64 +123,72 @@ class SheetPage extends StatelessWidget {
   final Color backgroundColor;
   final double? titleSize;
   @override
-  Widget build(BuildContext context) => asPage
-      ? Scaffold(
-          backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
-          appBar: AppBar(
-            leading: BackButton(color: duo(0xFFCCCCCC, 0xFF374151)),
-            title: Text(title),
-            actions: actions,
+  Widget build(BuildContext context) {
+    final sheet = AppSheetNavigator.maybeOf(context);
+    // Within a sheet's own pages, a page looks like every other one there.
+    if (asPage && sheet == null) {
+      return Scaffold(
+        backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
+        appBar: AppBar(
+          leading: BackButton(color: duo(0xFFCCCCCC, 0xFF374151)),
+          title: Text(title),
+          actions: actions,
+        ),
+        body: SafeArea(child: child),
+      );
+    }
+    return Material(
+      color: sheet != null && backgroundColor == Colors.transparent
+          ? duo(0xFF111111, 0xFFF2F4F7)
+          : backgroundColor,
+      child: Column(
+        children: [
+          const SizedBox(height: 9),
+          Container(
+            width: 36,
+            height: 4,
+            decoration: BoxDecoration(
+              color: fjInk24,
+              borderRadius: BorderRadius.circular(3),
+            ),
           ),
-          body: SafeArea(child: child),
-        )
-      : Material(
-          color: backgroundColor,
-          child: Column(
-            children: [
-              const SizedBox(height: 9),
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: fjInk24,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-              if (showHeader)
-                SizedBox(
-                  height: 52,
-                  child: Row(
-                    children: [
-                      if (showBack)
-                        IconButton(
-                          tooltip: context.l10n.back,
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.chevron_left, size: 20),
-                        ),
-                      if (!showBack) const SizedBox(width: 20),
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                            fontSize: titleSize ?? (showBack ? 14 : 20),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+          if (showHeader)
+            SizedBox(
+              height: 52,
+              child: Row(
+                children: [
+                  if (showBack)
+                    IconButton(
+                      tooltip: context.l10n.back,
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.chevron_left, size: 20),
+                    ),
+                  if (!showBack) const SizedBox(width: 20),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: titleSize ?? (showBack ? 14 : 20),
+                        fontWeight: FontWeight.w700,
                       ),
-                      ...actions,
-                      IconButton(
-                        tooltip: context.l10n.close,
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.close, size: 18),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              if (headerDivider) Divider(height: 1, color: fjInk12),
-              Expanded(child: child),
-            ],
-          ),
-        );
+                  ...actions,
+                  IconButton(
+                    tooltip: context.l10n.close,
+                    onPressed: () =>
+                        sheet != null ? sheet.close() : Navigator.pop(context),
+                    icon: const Icon(Icons.close, size: 18),
+                  ),
+                ],
+              ),
+            ),
+          if (headerDivider) Divider(height: 1, color: fjInk12),
+          Expanded(child: child),
+        ],
+      ),
+    );
+  }
 }
 
 class SectionCard extends StatelessWidget {

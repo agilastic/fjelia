@@ -25,8 +25,11 @@ import '../onboarding/welcome_screen.dart';
 
 class SettingsSheet extends ConsumerWidget {
   const SettingsSheet({super.key});
+
+  /// The settings in one sheet: every page opens within it, and dragging it
+  /// down by its top closes it from any page.
   static Future<void> show(BuildContext context) =>
-      showAppSheet(context, const SettingsSheet());
+      showAppSheet(context, const AppSheetNavigator(root: SettingsSheet()));
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -143,7 +146,12 @@ class SettingsSheet extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right, size: 20),
                 onTap: () {
                   final root = Navigator.of(context, rootNavigator: true);
-                  Navigator.of(context).pop();
+                  final sheet = AppSheetNavigator.maybeOf(context);
+                  if (sheet != null) {
+                    sheet.close();
+                  } else {
+                    Navigator.of(context).pop();
+                  }
                   root.push(
                     MaterialPageRoute<void>(
                       builder: (_) => const WelcomeScreen(),

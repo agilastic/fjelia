@@ -1,4 +1,5 @@
 import '../theme/fjelia_style.dart';
+
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
@@ -51,6 +52,7 @@ class SettingsPage extends StatelessWidget {
                 _NavigationButton(
                   icon: Icons.close,
                   label: AppLocalizations.of(context).close,
+                  closesSheet: true,
                 ),
               ],
             ),
@@ -78,13 +80,27 @@ class SettingsPage extends StatelessWidget {
 }
 
 class _NavigationButton extends StatelessWidget {
-  const _NavigationButton({required this.icon, required this.label});
+  const _NavigationButton({
+    required this.icon,
+    required this.label,
+    this.closesSheet = false,
+  });
   final IconData icon;
   final String label;
+
+  /// Closes the whole settings sheet, not only this page.
+  final bool closesSheet;
   @override
   Widget build(BuildContext context) => IconButton.filledTonal(
     tooltip: label,
-    onPressed: () => Navigator.pop(context),
+    onPressed: () {
+      final sheet = AppSheetNavigator.maybeOf(context);
+      if (sheet != null && closesSheet) {
+        sheet.close();
+      } else {
+        Navigator.pop(context);
+      }
+    },
     style: IconButton.styleFrom(
       backgroundColor: duo(0xFF252527, 0xFFEEF1F5),
       foregroundColor: fjInk,

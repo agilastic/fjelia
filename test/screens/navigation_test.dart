@@ -22,6 +22,8 @@ import 'package:fjelia/screens/onboarding/missed_workout_onboarding_screen.dart'
 import 'package:fjelia/screens/onboarding/connect_devices_screen.dart';
 import 'package:fjelia/screens/onboarding/welcome_screen.dart';
 import 'package:fjelia/screens/settings/settings_sheet.dart';
+import 'package:fjelia/screens/settings/display_tab.dart';
+import 'package:fjelia/screens/settings/connections_tab.dart';
 import 'package:fjelia/providers/user_profile_provider.dart';
 import 'package:fjelia/screens/home/home_screen.dart';
 import 'package:fjelia/widgets/day_summary_card.dart';
@@ -287,6 +289,78 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(Duration.zero);
   });
+
+  Future<void> openSettings(WidgetTester tester) async {
+    await show(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => SettingsSheet.show(context),
+            child: const Text('open settings'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open settings'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'Settings is one sheet: every page slides in within it and back goes '
+    'one page back',
+    (tester) async {
+      await openSettings(tester);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tester.tap(find.text('Connections'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ConnectionsTab), findsOneWidget);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tester.tap(find.text('Connected Services'));
+      await tester.pumpAndSettle();
+      // A pushed page, too, stays in the same sheet, with the sheet's top.
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byType(AppBar), findsNothing);
+      await tester.tap(find.byTooltip('Back').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(ConnectionsTab), findsOneWidget);
+      await tester.tap(find.byTooltip('Back').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(ConnectionsTab), findsNothing);
+      expect(find.byType(SettingsSheet), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(Duration.zero);
+    },
+  );
+
+  testWidgets(
+    'dragging the settings down by the top, or close, ends the settings from '
+    'any page',
+    (tester) async {
+      await openSettings(tester);
+      await tester.tap(find.text('Connections'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Connected Services'));
+      await tester.pumpAndSettle();
+      final top = tester.getTopLeft(find.byType(BottomSheet));
+      await tester.dragFrom(top + const Offset(200, 8), const Offset(0, 600));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.byType(SettingsSheet), findsNothing);
+
+      await tester.tap(find.text('open settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Display'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DisplayTab), findsOneWidget);
+      await tester.tap(find.byTooltip('Close').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.byType(SettingsSheet), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(Duration.zero);
+    },
+  );
 
   testWidgets('onboarding groups Bluetooth devices and accounts', (
     tester,
