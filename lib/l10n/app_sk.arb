@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Merať teraz (offline)",
   "hiloMeasureNowSubtitle": "Jedno meranie podom a manžetou, uložené v tomto telefóne",
   "hiloMeasureReady": "Pripravené na meranie.",
+  "hiloBusyRetry": "Hilo je zaneprázdnené, asi synchronizuje. Nový pokus o {seconds} s.",
   "hiloDevicesTitle": "Zariadenia",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Manžeta",

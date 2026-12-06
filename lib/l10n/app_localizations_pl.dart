@@ -11235,6 +11235,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hiloMeasureReady => 'Gotowe do pomiaru.';
 
   @override
+  String hiloBusyRetry(int seconds) {
+    return 'Hilo jest zajęte, prawdopodobnie synchronizuje. Kolejna próba za $seconds s.';
+  }
+
+  @override
   String get hiloDevicesTitle => 'Urządzenia';
 
   @override

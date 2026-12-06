@@ -12,6 +12,9 @@ class FakeService implements HiloCalibrationService {
   final DateTime Function() clock;
   final List<bool> results;
   final at = <DateTime>[];
+
+  /// The first so many measurements find the devices held by a sync.
+  int busy = 0;
   int cancels = 0;
   Completer<void>? hold;
   var _state = const HiloCalibrationState();
@@ -32,6 +35,15 @@ class FakeService implements HiloCalibrationService {
       research: true,
     );
     await hold?.future;
+    if (busy > 0) {
+      busy--;
+      _state = const HiloCalibrationState(
+        phase: HiloCalibrationPhase.failed,
+        problem: HiloCalibrationProblem.busy,
+        research: true,
+      );
+      return;
+    }
     final ok = at.length > results.length || results[at.length - 1];
     _state = HiloCalibrationState(
       phase: ok ? HiloCalibrationPhase.complete : HiloCalibrationPhase.failed,
@@ -128,6 +140,59 @@ void main() {
       final gateway = FakeNotificationGateway();
       await cancelOldHiloReminders(gateway);
       expect(gateway.cancelled, [for (var h = 1; h <= 24; h++) 7700000 + h]);
+    },
+  );
+
+  test('while a sync holds the devices, a measurement waits 20 s and tries '
+      'again, telling when', () async {
+    final service = FakeService(() => now)..busy = 2;
+    final waits = <DateTime?>[];
+    await startResearchWhenFree(
+      service,
+      now: () => now,
+      delay: wait,
+      onWait: waits.add,
+    );
+    expect(service.at, [
+      start,
+      start.add(hiloBusyWait),
+      start.add(hiloBusyWait * 2),
+    ]);
+    expect(service.calibrationState.phase, HiloCalibrationPhase.complete);
+    expect(waits.whereType<DateTime>(), [
+      start.add(hiloBusyWait),
+      start.add(hiloBusyWait * 2),
+    ]);
+    expect(waits.last, isNull);
+  });
+
+  test(
+    'the waiting gives up after about three minutes, or when stopped',
+    () async {
+      final service = FakeService(() => now)..busy = 100;
+      await startResearchWhenFree(service, now: () => now, delay: wait);
+      expect(service.at, hasLength(hiloBusyTries));
+      expect(service.calibrationState.problem, HiloCalibrationProblem.busy);
+      final stopped = FakeService(() => now)..busy = 100;
+      await startResearchWhenFree(
+        stopped,
+        now: () => now,
+        delay: wait,
+        stopped: () => stopped.at.length >= 2,
+      );
+      expect(stopped.at, hasLength(2));
+    },
+  );
+
+  test(
+    'the 24 h day waits for a sync instead of counting a failed pair',
+    () async {
+      final service = FakeService(() => now)..busy = 1;
+      final auto = HiloAutoMeasurement(service, now: () => now, delay: wait);
+      await auto.start();
+      expect(service.at.take(2), [start, start.add(hiloBusyWait)]);
+      expect(auto.state.failed, 0);
+      expect(auto.state.done, 24);
     },
   );
 }

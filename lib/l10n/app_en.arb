@@ -6122,6 +6122,14 @@
   "hiloMeasureNowTitle": "Measure now (offline)",
   "hiloMeasureNowSubtitle": "One measurement with pod and cuff, kept on this phone",
   "hiloMeasureReady": "Ready to measure.",
+  "hiloBusyRetry": "Hilo is busy, probably syncing. Trying again in {seconds} s.",
+  "@hiloBusyRetry": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "hiloDevicesTitle": "Devices",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Cuff",

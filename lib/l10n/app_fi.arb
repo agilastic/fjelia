@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Mittaa nyt (offline)",
   "hiloMeasureNowSubtitle": "Yksi mittaus podilla ja mansetilla, tallennetaan tähän puhelimeen",
   "hiloMeasureReady": "Valmis mittaamaan.",
+  "hiloBusyRetry": "Hilo on varattu, luultavasti synkronoi. Uusi yritys {seconds} s kuluttua.",
   "hiloDevicesTitle": "Laitteet",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Mansetti",

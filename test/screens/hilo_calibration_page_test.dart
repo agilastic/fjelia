@@ -17,6 +17,10 @@ class FakeCalibration implements HiloCalibrationService {
   Future<void>? cancellationWait;
   final events = StreamController<HiloCalibrationState>.broadcast();
   int starts = 0, researchStarts = 0, cancels = 0;
+
+  /// The first so many research measurements find the devices held by a
+  /// sync.
+  int busy = 0;
   @override
   bool get calibrationAvailable => true;
   @override
@@ -42,6 +46,17 @@ class FakeCalibration implements HiloCalibrationService {
   @override
   Future<void> startResearchMeasurement() async {
     researchStarts++;
+    if (busy > 0) {
+      busy--;
+      emit(
+        const HiloCalibrationState(
+          phase: HiloCalibrationPhase.failed,
+          problem: HiloCalibrationProblem.busy,
+          research: true,
+        ),
+      );
+      return;
+    }
     emit(
       const HiloCalibrationState(
         phase: HiloCalibrationPhase.measuring,
@@ -427,6 +442,54 @@ void main() {
         find.byKey(const ValueKey('hilo-research-start')),
       );
       expect(now.onPressed, isNull);
+    },
+  );
+
+  testWidgets(
+    'Measure now counts down while a sync holds the devices, then measures; '
+    'cancel ends the waiting',
+    (tester) async {
+      final s = FakeCalibration()..busy = 1;
+      addTearDown(s.events.close);
+      final next = Completer<void>();
+      await pump(
+        tester,
+        s,
+        home: HiloMeasureNowPage(delay: (_) => next.future),
+      );
+      await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+      await settle(tester);
+      expect(s.researchStarts, 1);
+      expect(
+        text(tester, 'hilo-now-wait'),
+        matches(
+          RegExp(
+            r'^Hilo is busy, probably syncing\. Trying again in '
+            r'(19|20) s\.$',
+          ),
+        ),
+      );
+      expect(find.byKey(const ValueKey('hilo-now-cancel')), findsOneWidget);
+      next.complete();
+      await settle(tester);
+      expect(s.researchStarts, 2);
+      expect(find.byKey(const ValueKey('hilo-now-wait')), findsNothing);
+      expect(find.byKey(const ValueKey('hilo-now-step')), findsOneWidget);
+
+      final t = FakeCalibration()..busy = 5;
+      addTearDown(t.events.close);
+      await pump(
+        tester,
+        t,
+        home: HiloMeasureNowPage(delay: (_) => Completer<void>().future),
+      );
+      await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('hilo-now-cancel')));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('hilo-now-wait')), findsNothing);
+      expect(t.researchStarts, 1);
+      expect(t.cancels, 0);
     },
   );
 }

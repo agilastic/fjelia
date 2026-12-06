@@ -5872,6 +5872,7 @@
   "hiloMeasureNowTitle": "Nu meten (offline)",
   "hiloMeasureNowSubtitle": "Eén meting met pod en manchet, blijft op deze telefoon",
   "hiloMeasureReady": "Klaar om te meten.",
+  "hiloBusyRetry": "Hilo is bezig, waarschijnlijk met synchroniseren. Nieuwe poging over {seconds} s.",
   "hiloDevicesTitle": "Apparaten",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Manchet",

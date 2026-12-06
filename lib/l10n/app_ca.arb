@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Mesura ara (sense connexió)",
   "hiloMeasureNowSubtitle": "Una mesura amb pod i braçalet, es desa en aquest telèfon",
   "hiloMeasureReady": "A punt per mesurar.",
+  "hiloBusyRetry": "Hilo està ocupat, probablement sincronitzant. Nou intent d’aquí a {seconds} s.",
   "hiloDevicesTitle": "Dispositius",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Braçalet",

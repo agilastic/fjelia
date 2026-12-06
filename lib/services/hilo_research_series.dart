@@ -12,6 +12,46 @@ Future<void> cancelOldHiloReminders(LocalNotificationGateway gateway) async {
   }
 }
 
+/// How long a research measurement waits while another Hilo operation (a
+/// sync, which takes a minute or two) holds the devices, and how often it
+/// tries: about three minutes in all.
+const hiloBusyWait = Duration(seconds: 20);
+const hiloBusyTries = 9;
+
+/// Starts a research measurement and, while another Hilo operation holds
+/// the devices, tries again every [hiloBusyWait]. [onWait] gets the time of
+/// the next try while waiting, null once it no longer waits; [stopped] ends
+/// the waiting. Ends with the measurement, as
+/// [HiloCalibrationService.startResearchMeasurement] does.
+Future<void> startResearchWhenFree(
+  HiloCalibrationService service, {
+  Future<void> Function(Duration)? delay,
+  DateTime Function()? now,
+  void Function(DateTime? next)? onWait,
+  bool Function()? stopped,
+}) async {
+  final wait = delay ?? Future<void>.delayed;
+  final clock = now ?? DateTime.now;
+  bool done() => stopped?.call() ?? false;
+  try {
+    for (var tries = 1; ; tries++) {
+      await service.startResearchMeasurement();
+      final s = service.calibrationState;
+      final busy =
+          s.phase == HiloCalibrationPhase.failed &&
+          s.problem == HiloCalibrationProblem.busy;
+      if (!busy || tries >= hiloBusyTries || done()) return;
+      log('[HiloAuto] devices busy, try $tries; again in $hiloBusyWait');
+      onWait?.call(clock().add(hiloBusyWait));
+      await wait(hiloBusyWait);
+      onWait?.call(null);
+      if (done()) return;
+    }
+  } finally {
+    onWait?.call(null);
+  }
+}
+
 /// Where a day of automatic research measurements stands.
 class HiloAutoState {
   const HiloAutoState({
@@ -38,7 +78,8 @@ class HiloAutoState {
 /// hour the pod records while the app inflates the cuff, for 24 hours, as
 /// long as Fjelia stays open (the screen is kept on). A pair that fails
 /// (movement, signal, a missing device) is tried again after five minutes,
-/// twice at most, then at the next hour. A good pair counts for its block of
+/// twice at most, then at the next hour; while a sync holds the devices, it
+/// waits for it first. A good pair counts for its block of
 /// three hours; the day wants one in each.
 class HiloAutoMeasurement {
   HiloAutoMeasurement(
@@ -87,7 +128,7 @@ class HiloAutoMeasurement {
       if (run != _run) return;
       final at = _now();
       if (!at.isBefore(_state.until!)) return stop();
-      final ok = await _measure();
+      final ok = await _measure(run);
       if (run != _run) return;
       final s = service.calibrationState;
       log(
@@ -124,13 +165,18 @@ class HiloAutoMeasurement {
   }
 
   /// A good pair: the pod's recording and the cuff's reading both arrived.
-  Future<bool> _measure() async {
+  Future<bool> _measure(int run) async {
     if (service.calibrationState.running) {
       log('[HiloAuto] skipped: another Hilo measurement is running');
       return false;
     }
     try {
-      await service.startResearchMeasurement();
+      await startResearchWhenFree(
+        service,
+        delay: _delay,
+        now: _now,
+        stopped: () => run != _run,
+      );
     } catch (e) {
       log('[HiloAuto] measurement threw ${e.runtimeType}');
       return false;

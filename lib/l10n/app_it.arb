@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Misura ora (offline)",
   "hiloMeasureNowSubtitle": "Una misurazione con pod e bracciale, resta su questo telefono",
   "hiloMeasureReady": "Pronto per misurare.",
+  "hiloBusyRetry": "Hilo è occupato, probabilmente sta sincronizzando. Nuovo tentativo tra {seconds} s.",
   "hiloDevicesTitle": "Dispositivi",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Bracciale",

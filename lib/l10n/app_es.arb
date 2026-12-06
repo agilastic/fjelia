@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Medir ahora (sin conexión)",
   "hiloMeasureNowSubtitle": "Una medición con pod y manguito, se guarda en este teléfono",
   "hiloMeasureReady": "Listo para medir.",
+  "hiloBusyRetry": "Hilo está ocupado, probablemente sincronizando. Nuevo intento en {seconds} s.",
   "hiloDevicesTitle": "Dispositivos",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Manguito",

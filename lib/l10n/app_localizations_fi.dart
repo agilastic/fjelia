@@ -11170,6 +11170,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hiloMeasureReady => 'Valmis mittaamaan.';
 
   @override
+  String hiloBusyRetry(int seconds) {
+    return 'Hilo on varattu, luultavasti synkronoi. Uusi yritys $seconds s kuluttua.';
+  }
+
+  @override
   String get hiloDevicesTitle => 'Laitteet';
 
   @override

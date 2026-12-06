@@ -19125,6 +19125,12 @@ abstract class AppLocalizations {
   /// **'Ready to measure.'**
   String get hiloMeasureReady;
 
+  /// No description provided for @hiloBusyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo is busy, probably syncing. Trying again in {seconds} s.'**
+  String hiloBusyRetry(int seconds);
+
   /// No description provided for @hiloDevicesTitle.
   ///
   /// In en, this message translates to:

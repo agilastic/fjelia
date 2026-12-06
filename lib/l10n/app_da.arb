@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Mål nu (offline)",
   "hiloMeasureNowSubtitle": "Én måling med pod og manchet, gemmes på denne telefon",
   "hiloMeasureReady": "Klar til at måle.",
+  "hiloBusyRetry": "Hilo er optaget, sandsynligvis med synkronisering. Prøver igen om {seconds} s.",
   "hiloDevicesTitle": "Enheder",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Manchet",

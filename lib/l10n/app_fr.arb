@@ -4709,6 +4709,7 @@
   "hiloMeasureNowTitle": "Mesurer maintenant (hors ligne)",
   "hiloMeasureNowSubtitle": "Une mesure avec pod et brassard, conservée sur ce téléphone",
   "hiloMeasureReady": "Prêt à mesurer.",
+  "hiloBusyRetry": "Hilo est occupé, sans doute en synchronisation. Nouvel essai dans {seconds} s.",
   "hiloDevicesTitle": "Appareils",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Brassard",

@@ -5872,6 +5872,7 @@
   "hiloMeasureNowTitle": "Medir agora (offline)",
   "hiloMeasureNowSubtitle": "Uma medição com pod e braçadeira, guardada neste telemóvel",
   "hiloMeasureReady": "Pronto para medir.",
+  "hiloBusyRetry": "A Hilo está ocupada, provavelmente a sincronizar. Nova tentativa dentro de {seconds} s.",
   "hiloDevicesTitle": "Dispositivos",
   "hiloDevicePod": "Pod",
   "hiloDeviceCuff": "Braçadeira",

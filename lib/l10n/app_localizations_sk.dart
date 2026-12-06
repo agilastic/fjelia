@@ -11179,6 +11179,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get hiloMeasureReady => 'Pripravené na meranie.';
 
   @override
+  String hiloBusyRetry(int seconds) {
+    return 'Hilo je zaneprázdnené, asi synchronizuje. Nový pokus o $seconds s.';
+  }
+
+  @override
   String get hiloDevicesTitle => 'Zariadenia';
 
   @override
