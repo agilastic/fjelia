@@ -11321,7 +11321,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automatisch: elk uur een meting, 24 uur lang. Laat de telefoon aan de lader met Fjelia open; het scherm blijft aan.';
+      'Automatisch: elk uur een meting gedurende 24 uur. Hij gaat door met vergrendeld scherm of in een andere app: zolang hij loopt, houdt Fjelia een grove locatiesessie open (blauwe indicator; er wordt geen positie gebruikt). Houd de telefoon bij de pod en de manchet, liefst aan de lader.';
 
   @override
   String hiloResearchSeriesActive(String time) {

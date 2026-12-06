@@ -220,12 +220,16 @@ final class PolarPushChannel: NSObject, FlutterPlugin {
 
 /// A user-started workout can receive GPS and BLE events while locked. This
 /// does not use a finite UIApplication background task or keep the screen on.
+/// A 24 h blood pressure series asks only to keep running ("keepAlive"): a
+/// coarse location session (about 3 km), whose fixes are not passed on, with
+/// the blue indicator showing, so that its hourly timer fires while locked.
 final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
   static let shared = ActivityRecordingChannel()
   private let manager = CLLocationManager()
   private var channel: FlutterMethodChannel?
   private var session: CLBackgroundActivitySession?
   private var recordingGPS = false
+  private var keepingAlive = false
 
   func attach(messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "fjelia/activity_recording", binaryMessenger: messenger)
@@ -247,19 +251,26 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
         result(FlutterMethodNotImplemented)
         return
       }
-      let gps = args["active"] as? Bool == true && args["gps"] as? Bool == true
-      if gps && !self.recordingGPS {
+      let active = args["active"] as? Bool == true
+      let gps = active && args["gps"] as? Bool == true
+      let keepAlive = active && !gps && args["keepAlive"] as? Bool == true
+      if (gps && !self.recordingGPS) || (keepAlive && !self.keepingAlive) {
         guard CLLocationManager.locationServicesEnabled(),
           [.authorizedWhenInUse, .authorizedAlways].contains(self.manager.authorizationStatus) else {
           result(FlutterError(code: "location_permission", message: "Allow location access to record GPS.", details: nil))
           return
         }
+        // A workout's route wants every metre; staying awake wants none.
+        self.manager.desiredAccuracy = gps ? kCLLocationAccuracyBest : kCLLocationAccuracyThreeKilometers
+        self.manager.distanceFilter = gps ? 3 : CLLocationDistanceMax
         self.manager.allowsBackgroundLocationUpdates = true
-        self.session = CLBackgroundActivitySession()
-        self.recordingGPS = true
+        if self.session == nil { self.session = CLBackgroundActivitySession() }
+        self.recordingGPS = gps
+        self.keepingAlive = keepAlive
         self.manager.startUpdatingLocation()
-      } else if !gps {
+      } else if !gps && !keepAlive {
         self.recordingGPS = false
+        self.keepingAlive = false
         self.manager.stopUpdatingLocation()
         self.manager.allowsBackgroundLocationUpdates = false
         self.session?.invalidate()

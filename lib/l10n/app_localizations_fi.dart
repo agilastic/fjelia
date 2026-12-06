@@ -11286,7 +11286,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automaattinen: mittaus joka tunti 24 tunnin ajan. Pidä puhelin laturissa Fjelia auki; näyttö pysyy päällä.';
+      'Automaattinen: mittaus kerran tunnissa 24 tunnin ajan. Se jatkuu näytön ollessa lukittuna tai toisessa sovelluksessa: sen aikana Fjelia pitää auki karkean sijaintiistunnon (sininen ilmaisin; sijaintia ei käytetä). Pidä puhelin lähellä podia ja mansettia, mieluiten laturissa.';
 
   @override
   String hiloResearchSeriesActive(String time) {

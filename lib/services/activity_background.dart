@@ -7,6 +7,7 @@ import 'package:location/location.dart';
 import 'package:permission_handler/permission_handler.dart' as permissions;
 
 import 'package:fjelia_core/models/activity_location.dart';
+
 import '../l10n/app_localizations.dart';
 
 /// One native recording session shared by a workout and its ECG segments.
@@ -18,7 +19,8 @@ class ActivityBackground {
     _channel.setMethodCallHandler(_receive);
   }
   final MethodChannel _channel;
-  final _owners = <String, ({bool gps, bool bluetooth, String name})>{};
+  final _owners =
+      <String, ({bool gps, bool bluetooth, bool keepAlive, String name})>{};
   final _locations = StreamController<ActivityLocation>.broadcast();
   final _actions = StreamController<String>.broadcast();
   final _errors = StreamController<String>.broadcast();
@@ -65,9 +67,15 @@ class ActivityBackground {
     required bool gps,
     required bool bluetooth,
     required String name,
+    bool keepAlive = false,
   }) => _serial(() async {
     final previous = _owners[owner];
-    _owners[owner] = (gps: gps, bluetooth: bluetooth, name: name);
+    _owners[owner] = (
+      gps: gps,
+      bluetooth: bluetooth,
+      keepAlive: keepAlive,
+      name: name,
+    );
     try {
       await _configure();
     } catch (_) {
@@ -108,6 +116,9 @@ class ActivityBackground {
         'active': _owners.isNotEmpty,
         'gps': _owners.values.any((v) => v.gps),
         'bluetooth': _owners.values.any((v) => v.bluetooth),
+        // Only to keep running while locked: iOS keeps a coarse location
+        // session whose fixes are not passed on.
+        'keepAlive': _owners.values.any((v) => v.keepAlive),
         'name':
             (_owners['activity'] ?? _owners.values.firstOrNull)?.name ??
             'Fjelia',

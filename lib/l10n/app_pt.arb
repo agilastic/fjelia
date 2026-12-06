@@ -5902,7 +5902,7 @@
   "hiloResearchCount": "Guardadas neste telemóvel: {count}",
   "hiloResearchMeasure": "Medir agora",
   "hiloResearchSaved": "Guardada neste telemóvel.",
-  "hiloResearchSeries": "Automático: uma medição a cada hora durante 24 horas. Deixa o telemóvel a carregar com o Fjelia aberto; o ecrã fica ligado.",
+  "hiloResearchSeries": "Automática: uma medição a cada hora durante 24 horas. Continua com o ecrã bloqueado ou noutra app: enquanto decorre, a Fjelia mantém aberta uma sessão de localização aproximada (indicador azul; nenhuma posição é usada). Mantém o telemóvel perto do pod e da braçadeira, de preferência a carregar.",
   "hiloResearchSeriesActive": "Mede a cada hora até {time}",
   "hiloResearchSeriesStart": "Iniciar calibração de 24 h",
   "hiloResearchSeriesStop": "Parar medição",

@@ -11327,7 +11327,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automàtic: una mesura cada hora durant 24 hores. Deixa el telèfon carregant amb Fjelia obert; la pantalla es queda encesa.';
+      'Automàtica: una mesura cada hora durant 24 hores. Continua amb la pantalla bloquejada o en una altra app: mentre dura, Fjelia manté oberta una sessió d’ubicació aproximada (indicador blau; no s’utilitza cap posició). Deixa el telèfon a prop del pod i el braçalet, millor carregant.';
 
   @override
   String hiloResearchSeriesActive(String time) {

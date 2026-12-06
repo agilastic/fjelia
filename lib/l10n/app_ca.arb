@@ -4739,7 +4739,7 @@
   "hiloResearchCount": "Desades en aquest telèfon: {count}",
   "hiloResearchMeasure": "Mesura ara",
   "hiloResearchSaved": "Desada en aquest telèfon.",
-  "hiloResearchSeries": "Automàtic: una mesura cada hora durant 24 hores. Deixa el telèfon carregant amb Fjelia obert; la pantalla es queda encesa.",
+  "hiloResearchSeries": "Automàtica: una mesura cada hora durant 24 hores. Continua amb la pantalla bloquejada o en una altra app: mentre dura, Fjelia manté oberta una sessió d’ubicació aproximada (indicador blau; no s’utilitza cap posició). Deixa el telèfon a prop del pod i el braçalet, millor carregant.",
   "hiloResearchSeriesActive": "Mesura cada hora fins a {time}",
   "hiloResearchSeriesStart": "Inicia el calibratge de 24 h",
   "hiloResearchSeriesStop": "Atura la mesura",

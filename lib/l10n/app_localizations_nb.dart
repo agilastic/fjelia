@@ -11249,7 +11249,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automatisk: en måling hver time i 24 timer. La telefonen lade med Fjelia åpen; skjermen forblir på.';
+      'Automatisk: en måling hver time i 24 timer. Den fortsetter med låst skjerm eller i en annen app: mens den kjører, holder Fjelia en grov posisjonsøkt åpen (blå indikator; ingen posisjon brukes). Ha telefonen nær pod og mansjett, helst på lading.';
 
   @override
   String hiloResearchSeriesActive(String time) {

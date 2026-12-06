@@ -35,6 +35,7 @@ class FakeActivityBackground extends ActivityBackground {
     required bool gps,
     required bool bluetooth,
     required String name,
+    bool keepAlive = false,
   }) async {
     if (failStart) throw StateError('Background service unavailable');
     owners[owner] = (gps: gps, bluetooth: bluetooth);

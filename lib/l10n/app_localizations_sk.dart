@@ -11295,7 +11295,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automaticky: meranie každú hodinu počas 24 hodín. Nechaj telefón na nabíjačke s otvoreným Fjelia; obrazovka zostane zapnutá.';
+      'Automaticky: meranie každú hodinu počas 24 hodín. Pokračuje aj pri zamknutej obrazovke alebo v inej aplikácii: počas behu Fjelia drží otvorenú približnú reláciu polohy (modrý indikátor; žiadna poloha sa nepoužíva). Maj telefón blízko podu a manžety, najlepšie na nabíjačke.';
 
   @override
   String hiloResearchSeriesActive(String time) {

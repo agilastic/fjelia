@@ -11344,7 +11344,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automatisch: 24 Stunden lang jede Stunde eine Messung. Lass das Telefon mit geöffnetem Fjelia am Ladegerät; der Bildschirm bleibt an.';
+      'Automatisch: 24 Stunden lang jede Stunde eine Messung. Sie läuft auch bei gesperrtem Bildschirm oder in einer anderen App weiter: Solange sie läuft, hält Fjelia eine grobe Standortsitzung offen (blaue Anzeige; keine Position wird verwendet). Lass das Telefon in der Nähe von Pod und Manschette, am besten am Ladegerät.';
 
   @override
   String hiloResearchSeriesActive(String time) {

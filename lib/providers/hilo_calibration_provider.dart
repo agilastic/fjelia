@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../services/activity_background.dart';
 import '../services/hilo_research_series.dart';
+import 'activity_background_provider.dart';
 import 'hilo_archive_provider.dart';
 import 'hilo_sync_provider.dart';
 
@@ -65,17 +68,54 @@ final hiloCalibrationReadyProvider = FutureProvider.autoDispose<bool>((
   return d.pod != null && d.cuff != null;
 });
 
+/// The background session's owner while a 24 h series runs.
+const hiloSeriesOwner = 'hilo-24h';
+
+/// Keeps Fjelia running while a 24 h series runs, with the screen locked or
+/// in another app: a background session (iOS: coarse location, whose fixes
+/// are not used; Android: a foreground service). Without location access,
+/// the screen stays on instead, as before.
+Future<void> hiloKeepRunning(
+  bool on,
+  ActivityBackground? background, {
+  Future<void> Function(bool on)? screen,
+}) async {
+  final keepScreen =
+      screen ?? (on) => on ? WakelockPlus.enable() : WakelockPlus.disable();
+  if (!on) {
+    await keepScreen(false);
+    await background?.stop(hiloSeriesOwner);
+    return;
+  }
+  try {
+    if (background == null) throw StateError('no background session');
+    await background.prepare(gps: true, bluetooth: true);
+    await background.start(
+      hiloSeriesOwner,
+      gps: false,
+      bluetooth: true,
+      keepAlive: true,
+      name: 'Fjelia',
+    );
+  } catch (e) {
+    log('[HiloAuto] background session unavailable: ${e.runtimeType}');
+    await keepScreen(true);
+  }
+}
+
 /// The automatic day of research measurements. It lives as long as the app,
-/// not the page, and keeps the screen on while it runs.
+/// not the page, and keeps Fjelia running while it does ([hiloKeepRunning]).
 class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
-  HiloAutoNotifier(HiloCalibrationService service, {HiloAutoMeasurement? auto})
-    : super(const HiloAutoState()) {
+  HiloAutoNotifier(
+    HiloCalibrationService service, {
+    HiloAutoMeasurement? auto,
+    ActivityBackground? background,
+  }) : super(const HiloAutoState()) {
     this.auto =
         auto ??
         HiloAutoMeasurement(
           service,
-          keepAwake: (on) =>
-              on ? WakelockPlus.enable() : WakelockPlus.disable(),
+          keepAwake: (on) => hiloKeepRunning(on, background),
         );
     this.auto.onChange = (s) {
       if (mounted) state = s;
@@ -95,7 +135,10 @@ class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
 }
 
 final hiloAutoProvider = StateNotifierProvider<HiloAutoNotifier, HiloAutoState>(
-  (ref) => HiloAutoNotifier(ref.watch(hiloCalibrationServiceProvider)),
+  (ref) => HiloAutoNotifier(
+    ref.watch(hiloCalibrationServiceProvider),
+    background: ref.watch(activityBackgroundProvider),
+  ),
 );
 
 final hiloResearchCountProvider = FutureProvider.autoDispose<int>(

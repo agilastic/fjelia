@@ -11342,7 +11342,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automatique : une mesure toutes les heures pendant 24 heures. Laisse le téléphone en charge avec Fjelia ouvert ; l’écran reste allumé.';
+      'Automatique : une mesure toutes les heures pendant 24 heures. Elle continue écran verrouillé ou dans une autre app : pendant ce temps, Fjelia garde ouverte une session de localisation approximative (indicateur bleu ; aucune position n’est utilisée). Garde le téléphone près du pod et du brassard, idéalement en charge.';
 
   @override
   String hiloResearchSeriesActive(String time) {

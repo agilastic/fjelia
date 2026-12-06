@@ -6176,7 +6176,7 @@
   "hiloResearchCount": "Stored on this phone: {count}",
   "hiloResearchMeasure": "Measure now",
   "hiloResearchSaved": "Saved on this phone.",
-  "hiloResearchSeries": "Automatic: a measurement every hour for 24 hours. Keep the phone on the charger with Fjelia open; the screen stays on.",
+  "hiloResearchSeries": "Automatic: a measurement every hour for 24 hours. It goes on with the screen locked or in another app: while it runs, Fjelia keeps a coarse location session open (blue indicator; no position is used). Keep the phone near the pod and cuff, ideally on the charger.",
   "hiloResearchSeriesActive": "Measuring every hour until {time}",
   "hiloResearchSeriesStart": "Start 24 h calibration",
   "hiloResearchSeriesStop": "Stop measuring",

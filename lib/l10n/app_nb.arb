@@ -4739,7 +4739,7 @@
   "hiloResearchCount": "Lagret på denne telefonen: {count}",
   "hiloResearchMeasure": "Mål nå",
   "hiloResearchSaved": "Lagret på denne telefonen.",
-  "hiloResearchSeries": "Automatisk: en måling hver time i 24 timer. La telefonen lade med Fjelia åpen; skjermen forblir på.",
+  "hiloResearchSeries": "Automatisk: en måling hver time i 24 timer. Den fortsetter med låst skjerm eller i en annen app: mens den kjører, holder Fjelia en grov posisjonsøkt åpen (blå indikator; ingen posisjon brukes). Ha telefonen nær pod og mansjett, helst på lading.",
   "hiloResearchSeriesActive": "Måler hver time til {time}",
   "hiloResearchSeriesStart": "Start 24-timers kalibrering",
   "hiloResearchSeriesStop": "Stopp måling",

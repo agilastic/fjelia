@@ -4772,7 +4772,7 @@
   "hiloResearchCount": "Auf diesem Telefon gespeichert: {count}",
   "hiloResearchMeasure": "Jetzt messen",
   "hiloResearchSaved": "Auf diesem Telefon gespeichert.",
-  "hiloResearchSeries": "Automatisch: 24 Stunden lang jede Stunde eine Messung. Lass das Telefon mit geöffnetem Fjelia am Ladegerät; der Bildschirm bleibt an.",
+  "hiloResearchSeries": "Automatisch: 24 Stunden lang jede Stunde eine Messung. Sie läuft auch bei gesperrtem Bildschirm oder in einer anderen App weiter: Solange sie läuft, hält Fjelia eine grobe Standortsitzung offen (blaue Anzeige; keine Position wird verwendet). Lass das Telefon in der Nähe von Pod und Manschette, am besten am Ladegerät.",
   "hiloResearchSeriesActive": "Misst jede Stunde bis {time}",
   "hiloResearchSeriesStart": "24-h-Kalibrierung starten",
   "hiloResearchSeriesStop": "Messung beenden",

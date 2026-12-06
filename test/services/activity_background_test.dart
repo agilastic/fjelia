@@ -1,3 +1,4 @@
+import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/services/activity_background.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,4 +95,36 @@ void main() {
       expect(observed.accuracy, 5);
     },
   );
+
+  test('a 24 h series keeps Fjelia running while locked without GPS, and a '
+      'workout during it still gets its GPS', () async {
+    final screen = <bool>[];
+    Future<void> keep(bool on) async => screen.add(on);
+    await hiloKeepRunning(true, service, screen: keep);
+    expect(configs.last['active'], true);
+    expect(configs.last['keepAlive'], true);
+    expect(configs.last['gps'], false);
+    expect(screen, isEmpty);
+    // A workout starts and ends during the day: the day keeps running.
+    await service.start('activity', gps: true, bluetooth: false, name: 'Run');
+    expect(configs.last['gps'], true);
+    await service.stop('activity');
+    expect(configs.last['active'], true);
+    expect(configs.last['keepAlive'], true);
+    expect(configs.last['gps'], false);
+    await hiloKeepRunning(false, service, screen: keep);
+    expect(configs.last['active'], false);
+    expect(configs.last['keepAlive'], false);
+    expect(screen, [false]);
+  });
+
+  test('without the background session, the screen stays on instead', () async {
+    final screen = <bool>[];
+    Future<void> keep(bool on) async => screen.add(on);
+    failNext = true;
+    await hiloKeepRunning(true, service, screen: keep);
+    expect(screen, [true]);
+    await hiloKeepRunning(true, null, screen: keep);
+    expect(screen, [true, true]);
+  });
 }
