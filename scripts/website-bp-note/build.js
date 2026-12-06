@@ -31,8 +31,8 @@ const p = (key) => `<p data-i18n="${key}">${t(key)}</p>`;
 const SECTIONS = [
   ['bpm_h1', []],
   ['bpm_h2', []],
-  ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h34', 'bpm_h35', 'bpm_h36']],
-  ['bpm_h4', ['bpm_h41', 'bpm_h42', 'bpm_h43', 'bpm_h44']],
+  ['bpm_h3', ['bpm_h31', 'bpm_h32', 'bpm_h33', 'bpm_h35', 'bpm_h36']],
+  ['bpm_h4', ['bpm_h41', 'bpm_h42']],
   ['bpm_h5', ['bpm_h51', 'bpm_h52']],
   ['bpm_h6', []],
   ['bpm_h7', []],
@@ -214,42 +214,6 @@ function rawSignal() {
   return out + '</svg>';
 }
 
-function template() {
-  const P = 100, T = .9375;
-  const raw = Array.from({ length: P }, (_, p) => beatAt(p / (P - 1) * T - .15));
-  const b = raw.map((v, p) => v - (raw[0] + (raw[P - 1] - raw[0]) * p / (P - 1)));
-  const top = Math.max(...b);
-  const tau = b.map((v) => v / top);
-  let p1 = tau.findIndex((v, p) => p > 0 && p < P - 1 && v >= tau[p - 1] && v > tau[p + 1] && v > .6);
-  if (p1 < 0) p1 = tau.indexOf(Math.max(...tau));
-  const span = (lvl) => { const idx = tau.map((v, p) => v >= lvl ? p : -1).filter((p) => p >= 0); return [idx[0], idx[idx.length - 1]]; };
-  const X = (p) => 70 + p * (640 / (P - 1)), Y = (v) => 290 - v * 220;
-  let out = `<svg viewBox="0 0 760 350" role="img" aria-labelledby="f3"><line class="axis" x1="70" y1="290" x2="710" y2="290"/><line class="axis" x1="70" y1="290" x2="70" y2="62"/>`;
-  for (const v of [0, .5, .75, 1]) {
-    out += txt(62, Y(v) + 4, String(v), 'class="s" text-anchor="end"');
-    if (v > 0) out += `<line class="grid" x1="70" y1="${Y(v)}" x2="710" y2="${Y(v)}"/>`;
-  }
-  for (const s of [0, .2, .4, .6, .8]) out += txt(X(s / T * P), 308, `${s.toFixed(1)} s`, 'class="s" text-anchor="middle"');
-  out += label('bpm_g_onset', X(0), 328, 'class="s" text-anchor="start"');
-  out += label('bpm_g_next', X(P - 1), 328, 'class="s" text-anchor="end"');
-  // The beat itself, over the tangent.
-  out += poly(tau.map((v, p) => [X(p), Y(v)]), 'l-signal thick');
-  // Time to first peak: a dimension line above the plot.
-  const dy = Y(1) - 22;
-  out += `<line class="l-offline" x1="${X(0)}" y1="${dy}" x2="${X(p1).toFixed(1)}" y2="${dy}"/>`;
-  out += `<line class="l-offline" x1="${X(0)}" y1="${dy - 5}" x2="${X(0)}" y2="${dy + 5}"/><line class="l-offline" x1="${X(p1).toFixed(1)}" y1="${dy - 5}" x2="${X(p1).toFixed(1)}" y2="${dy + 5}"/>`;
-  out += `<line class="l-offline dash" x1="${X(p1).toFixed(1)}" y1="${dy + 5}" x2="${X(p1).toFixed(1)}" y2="${Y(tau[p1]).toFixed(1)}"/>`;
-  out += txt(X(p1) + 10, dy + 4, `p1_t = ${(p1 / P * T).toFixed(2)} s`, 'class="c-offline"');
-  // Widths: the span at each level, its value at the right, away from the curve.
-  for (const [lvl, name] of [[.75, 'w75_s'], [.5, 'w50_s']]) {
-    const [a, z] = span(lvl);
-    out += `<line class="l-cuff" x1="${X(a).toFixed(1)}" y1="${Y(lvl)}" x2="${X(z).toFixed(1)}" y2="${Y(lvl)}"/>`;
-    out += `<line class="l-cuff" x1="${X(a).toFixed(1)}" y1="${Y(lvl) - 5}" x2="${X(a).toFixed(1)}" y2="${Y(lvl) + 5}"/><line class="l-cuff" x1="${X(z).toFixed(1)}" y1="${Y(lvl) - 5}" x2="${X(z).toFixed(1)}" y2="${Y(lvl) + 5}"/>`;
-    out += txt(708, Y(lvl) - 6, `${name} = ${((z - a) / P * T).toFixed(2)} s`, 'class="c-cuff" text-anchor="end"');
-  }
-  return out + '</svg>';
-}
-
 function calibration() {
   let seed = 11;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - .5; };
@@ -288,9 +252,6 @@ function calibration() {
   return out + '</svg>';
 }
 
-const feature = (nameKey, sym, def) =>
-  `<tr><td data-i18n="${nameKey}">${t(nameKey)}</td><td><code>${sym}</code></td><td${def.startsWith('bpm_') ? ` data-i18n="${def}">${t(def)}` : `>${inline(def)}`}</td></tr>`;
-
 const makeBody = () => `
 <header class="paper-head">
 <p class="paper-meta" data-i18n="bpm_meta">${t('bpm_meta')}</p>
@@ -327,20 +288,7 @@ ${display(R`f_0 = \operatorname*{arg\,min}_{0 \le n < L} z_n, \qquad f_{j+1} = \
 <figure class="plot">${rawSignal()}${cap('bpm_fig2').replace('<figcaption', '<figcaption id="f2"')}</figure>
 ${h3('bpm_h33')}
 ${p('bpm_sp3')}
-${display(R`b_j[m] = s[f_j + m] - \Bigl(s[f_j] + \bigl(s[f_{j+1}] - s[f_j]\bigr)\tfrac{m}{\ell_j}\Bigr), \qquad \ell_j = f_{j+1} - f_j`)}
-${display(R`\hat b_j[p] = \frac{b_j\!\left(p\,\ell_j/(P-1)\right)}{\max_q b_j\!\left(q\,\ell_j/(P-1)\right)}, \qquad \tau[p] = \operatorname*{median}_{j \in \mathcal C} \hat b_j[p], \qquad T = \frac{1}{f_s}\operatorname*{median}_{j \in \mathcal C} \ell_j`)}
-${h3('bpm_h34')}
-${p('bpm_sp4')}
-<div class="table-wrap"><table>
-<thead><tr><th data-i18n="bpm_th_feature">${t('bpm_th_feature')}</th><th data-i18n="bpm_th_symbol">${t('bpm_th_symbol')}</th><th data-i18n="bpm_th_def">${t('bpm_th_def')}</th></tr></thead>
-<tbody>
-${feature('bpm_f_hr', 'hr', R`\(60/T\) min⁻¹`)}
-${feature('bpm_f_p1', 'p1_t', 'bpm_d_p1')}
-${feature('bpm_f_w50', 'w50_s', 'bpm_d_w50')}
-${feature('bpm_f_w75', 'w75_s', 'bpm_d_w75')}
-</tbody></table></div>
-<p class="table-cap" data-i18n="bpm_t1">${t('bpm_t1')}</p>
-<figure class="plot">${template()}${cap('bpm_fig3').replace('<figcaption', '<figcaption id="f3"')}</figure>
+${display(R`b_j[m] = s[f_j + m] - \Bigl(s[f_j] + \bigl(s[f_{j+1}] - s[f_j]\bigr)\tfrac{m}{\ell_j}\Bigr), \qquad \ell_j = f_{j+1} - f_j, \qquad T = \frac{1}{f_s}\operatorname*{median}_{j \in \mathcal C} \ell_j`)}
 ${h3('bpm_h35')}
 ${p('bpm_sp5')}
 ${display(R`\Delta_i = 1000\,(t_{i+1} - t_i), \qquad \mathrm{RMSSD} = \sqrt{\frac{1}{|V|}\sum_{i \in V} (\Delta_{i+1} - \Delta_i)^2}, \qquad x_{\mathrm{ln\_prv}} = \ln \max(5,\ \mathrm{RMSSD})`)}
@@ -352,8 +300,11 @@ ${p('bpm_sp6b')}
 ${h2('bpm_h4')}
 ${h3('bpm_h41')}
 ${p('bpm_m1')}
+${display(R`c = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},\ \cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`, [
+  R`c = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},`,
+  R`\cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`,
+])}
 ${display(R`z_j = \frac{x_j - \mu_j}{\sigma_j}, \qquad \widehat{\text{BP}} = \beta_0 + \sum_{j} \beta_j z_j`)}
-${display(R`K_{\mathrm{sys}} = \{\mathrm{p1\_t},\ \mathrm{w50\_s},\ \mathrm{hr}\}, \qquad K_{\mathrm{dia}} = \{\mathrm{w75\_s},\ \mathrm{hr}\}`)}
 ${p('bpm_m2')}
 ${display(R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2 = \bigl(A^{\top}A + \lambda D\bigr)^{-1} A^{\top} y`, [
   R`\hat\beta = \operatorname*{arg\,min}_\beta \sum_i \Bigl(y_i - \beta_0 - \sum_j \beta_j z_{ij}\Bigr)^2 + \lambda \sum_j \beta_j^2`,
@@ -364,16 +315,6 @@ ${p('bpm_m3')}
 ${display(R`g(x) = \sum_j \hat\beta_j z_j, \qquad a = \frac{1}{|R|}\sum_{r} \frac{1}{|R_r|}\sum_{j \in R_r}\bigl(c_j - g(x_j)\bigr), \qquad \widehat{\text{BP}}(x) = a + g(x)`)}
 ${p('bpm_m4')}
 <figure class="plot">${calibration()}${cap('bpm_fig4').replace('<figcaption', '<figcaption id="f4"')}</figure>
-${h3('bpm_h43')}
-${p('bpm_m5')}
-${display(R`c_{\mathrm{v1}} = (\nu) \cup K, \qquad c_{\mathrm{v2}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\Bigr) \cup K`)}
-${h3('bpm_h44')}
-${p('bpm_m6')}
-${display(R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},\ \cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`, [
-  R`c_{\mathrm{v3}} = \Bigl(\nu,\ \sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24},\ \mathrm{hr},\ \ln \mathrm{RMSSD},`,
-  R`\cos\bar\delta_2,\ \sin\bar\delta_2,\ \cos\bar\delta_3,\ \sin\bar\delta_3\Bigr)`,
-])}
-${p('bpm_m6b')}
 
 ${h2('bpm_h5')}
 ${h3('bpm_h51')}
@@ -387,10 +328,8 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th></tr>
 </thead>
 <tbody>
-<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 1</td><td>20</td><td>+1.9 ± 7.3</td><td>6.6</td><td>+2.6 ± 6.5</td><td>5.2</td></tr>
-<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 2</td><td>20</td><td>+1.4 ± 7.0</td><td>6.0</td><td>+1.7 ± 6.5</td><td><b>4.9</b></td></tr>
-<tr><td><span data-i18n="bpm_rv">${t('bpm_rv')}</span> 3</td><td>20</td><td>+0.6 ± 5.8</td><td><b>4.4</b></td><td>+1.8 ± 6.3</td><td>5.1</td></tr>
-<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>20</td><td>+0.6 ± 7.1</td><td>6.1</td><td>+2.9 ± 5.3</td><td>5.0</td></tr>
+<tr><td data-i18n="bpm_rv">${t('bpm_rv')}</td><td>20</td><td>+0.6 ± 5.8</td><td><b>4.4</b></td><td>+1.8 ± 6.3</td><td>5.1</td></tr>
+<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>20</td><td>+0.6 ± 7.1</td><td>6.1</td><td>+2.9 ± 5.3</td><td><b>5.0</b></td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
 <div class="table-wrap narrow"><table class="num">
