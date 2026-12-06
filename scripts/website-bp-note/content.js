@@ -196,11 +196,11 @@ module.exports = {
     R`La calibrazione sposta quindi la superficie di regressione al livello del bracciale senza modificarne le pendenze (figura 4). Poiché durante il sonno non sono disponibili letture del bracciale, il coefficiente di notte è determinato dalle sole letture di riferimento. Colonne, penalità e calibrazione sono stati fissati il 6 dicembre 2026 alle 09:00 UTC; la sezione 5 spiega come sono stati scelti e come vengono verificati da allora.`,
   ],
   bpm_fig4: [
-    R`<b>Figure 4.</b> Calibration, illustrated with synthetic values. Ridge regression on the reference pairs (grey) determines the slope; the anchor shifts the line to the cuff readings (squares) without changing the slope (violet).`,
-    R`<b>Abbildung 4.</b> Kalibrierung, dargestellt mit synthetischen Werten. Die Ridge-Regression über die Referenzpaare (grau) bestimmt die Steigung; der Anker verschiebt die Gerade zu den Manschettenwerten (Quadrate), ohne die Steigung zu ändern (violett).`,
-    R`<b>Figura 4.</b> Calibración, ilustrada con valores sintéticos. La regresión ridge sobre los pares de referencia (gris) determina la pendiente; el anclaje desplaza la recta hasta las lecturas del manguito (cuadrados) sin cambiar la pendiente (violeta).`,
-    R`<b>Figure 4.</b> Étalonnage, illustré par des valeurs synthétiques. La régression ridge sur les paires de référence (gris) détermine la pente ; l’ancrage déplace la droite vers les mesures au brassard (carrés) sans en changer la pente (violet).`,
-    R`<b>Figura 4.</b> Calibrazione, illustrata con valori sintetici. La regressione ridge sulle coppie di riferimento (grigio) determina la pendenza; l’ancoraggio sposta la retta verso le letture del bracciale (quadrati) senza cambiarne la pendenza (viola).`,
+    R`<b>Figure 4.</b> Calibration, illustrated with synthetic values. Ridge regression on the reference pairs (circles, lower line) determines the slope; the anchor shifts the line to the cuff readings (squares, upper line) without changing the slope.`,
+    R`<b>Abbildung 4.</b> Kalibrierung, dargestellt mit synthetischen Werten. Die Ridge-Regression über die Referenzpaare (Kreise, untere Gerade) bestimmt die Steigung; der Anker verschiebt die Gerade zu den Manschettenwerten (Quadrate, obere Gerade), ohne die Steigung zu ändern.`,
+    R`<b>Figura 4.</b> Calibración, ilustrada con valores sintéticos. La regresión ridge sobre los pares de referencia (círculos, recta inferior) determina la pendiente; el anclaje desplaza la recta hasta las lecturas del manguito (cuadrados, recta superior) sin cambiar la pendiente.`,
+    R`<b>Figure 4.</b> Étalonnage, illustré par des valeurs synthétiques. La régression ridge sur les paires de référence (cercles, droite inférieure) détermine la pente ; l’ancrage déplace la droite vers les mesures au brassard (carrés, droite supérieure) sans en changer la pente.`,
+    R`<b>Figura 4.</b> Calibrazione, illustrata con valori sintetici. La regressione ridge sulle coppie di riferimento (cerchi, retta inferiore) determina la pendenza; l’ancoraggio sposta la retta verso le letture del bracciale (quadrati, retta superiore) senza cambiarne la pendenza.`,
   ],
 
   bpm_h5: ['5. Evaluation', '5. Auswertung', '5. Evaluación', '5. Évaluation', '5. Valutazione'],

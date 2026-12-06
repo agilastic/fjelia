@@ -36,21 +36,23 @@ function tex(s) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]).replace(/\s+/g, ' ').trim();
 }
 
-// Plot colours for print, as the web page's classes.
+// The paper's figures in black, white and grey, square corners: series
+// differ by line style (solid, dashed, dotted) and weight, not colour.
 const SVG_STYLE = `<style>
-text { font: 12px Helvetica, Arial, sans-serif; fill: #333 }
+text { font: 12px Helvetica, Arial, sans-serif; fill: #222 }
 text.b { font-weight: bold; fill: #000; font-size: 13px } text.s { font-size: 11px }
-rect.k-signal, rect.k-ref, rect.k-cuff { fill: #fff; stroke-width: 1.5 }
-rect.k-signal { stroke: #0b6e5a } rect.k-ref { stroke: #6b7787 } rect.k-cuff { stroke: #b5562a }
-rect.k-est { fill: #efeaf9; stroke: #6b46c1; stroke-width: 1.5 } text.est, .c-offline { fill: #6b46c1 }
-.arrow { stroke: #333; stroke-width: 1.4 } .head { fill: #333 } .tip { fill: #6b46c1 }
+rect.k-signal, rect.k-ref, rect.k-cuff { fill: #fff; stroke: #000; stroke-width: 1.2 }
+rect.k-ref { stroke: #666 } rect.k-est { fill: #e6e6e6; stroke: #000; stroke-width: 1.6 }
+text.est, .c-offline, .c-cuff, .c-ink { fill: #000 } .c-ref { fill: #666 }
+.arrow { stroke: #000; stroke-width: 1.2 } .head, .tip { fill: #000 }
 rect.k-input { stroke-dasharray: 5 4 } .leader { stroke: #000; stroke-width: 1; stroke-dasharray: 2 3 }
-.axis { stroke: #999 } .grid { stroke: #ddd; stroke-dasharray: 2 5 } polyline { fill: none }
-.l-signal { stroke: #0b6e5a; stroke-width: 1.6 } .thick { stroke-width: 2.4 }
-.l-dash { stroke: #555; stroke-width: 1; stroke-dasharray: 4 4 } .l-offline { stroke: #6b46c1; stroke-width: 1.6 }
-.dash { stroke-dasharray: 3 3 } .l-cuff { stroke: #b5562a; stroke-width: 2.4 } .l-ref { stroke: #6b7787; stroke-width: 2 }
-.l-ink { stroke: #000; stroke-width: 1.6 } .d-offline { fill: #8b6be0 } .d-ref { fill: #6b7787 } .d-cuff { fill: #b5562a }
-.c-cuff { fill: #b5562a } .c-ref { fill: #6b7787 } .c-ink { fill: #000 }
+.axis { stroke: #000; stroke-width: .8 } .grid { stroke: #ccc; stroke-dasharray: 2 5 } polyline { fill: none }
+.l-signal { stroke: #000; stroke-width: 1.4 } .thick { stroke-width: 2.2 }
+.l-dash { stroke: #777; stroke-width: 1; stroke-dasharray: 4 4 }
+.l-offline { stroke: #000; stroke-width: 1.4 } .l-cuff { stroke: #000; stroke-width: 2 } .l-ref { stroke: #888; stroke-width: 1.6 } .l-ink { stroke: #000; stroke-width: 1.4 }
+.l-ref.dash { stroke-dasharray: 4 3 } .l-offline.dash { stroke: #444; stroke-dasharray: 1.2 2.4 } .l-cuff.dash { stroke-width: 1.4; stroke-dasharray: 8 3 }
+.d-offline { fill: #000 } .d-ref { fill: #999 } .d-cuff { fill: #000 }
+rect.d-offline { fill: #9a9a9a } rect.d-cuff { fill: #222 }
 </style>`;
 
 function table(t, caption) {
@@ -101,7 +103,7 @@ for (const [b] of html.replace(/<header class="paper-head">[\s\S]*?<\/header>/, 
     parts.push(`\\begin{gather*}\n${eqs.join(' \\\\\n')}\n\\end{gather*}`);
   } else if (b.startsWith('<figure')) {
     figure++;
-    const svg = /<svg[\s\S]*<\/svg>/.exec(b)[0].replace(/<svg([^>]*)>/, `<svg xmlns="http://www.w3.org/2000/svg"$1>${SVG_STYLE}`).replace(/ data-i18n="[^"]*"/g, '');
+    const svg = /<svg[\s\S]*<\/svg>/.exec(b)[0].replace(/<svg([^>]*)>/, `<svg xmlns="http://www.w3.org/2000/svg"$1>${SVG_STYLE}`).replace(/ data-i18n="[^"]*"/g, '').replace(/ rx="[^"]*"/g, '');
     fs.writeFileSync(path.join(OUT, `fig${figure}.svg`), svg);
     const cap = tex(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(b)[1].replace(/^\s*<b>[^<]*<\/b>\s*/, ''));
     const size = figure === 2 ? 'width=\\textwidth,height=0.8\\textheight,keepaspectratio' : 'width=\\textwidth';

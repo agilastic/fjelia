@@ -141,7 +141,11 @@ function flow() {
   out += poly(b.map((v, m) => [BX(m), BY(v)]), 'l-signal thick');
   const comp = (k) => Array.from({ length: len }, (_, m) => 2 / len * H[k - 1][0] * Math.cos(2 * Math.PI * k * m / len + H[k - 1][1]));
   [['l-ref', 1], ['l-offline', 2], ['l-cuff', 3]].forEach(([cls, k]) => { out += poly(comp(k).map((v, m) => [BX(m), BY(v)]), `${cls} dash`); });
-  out += txt(530, 540, 'k = 1', 'class="s c-ref"') + txt(530, 560, 'k = 2', 'class="s c-offline"') + txt(530, 580, 'k = 3', 'class="s c-cuff"');
+  // A sample of each line beside its label, so the styles tell them apart.
+  [['l-ref', 'c-ref', 1], ['l-offline', 'c-offline', 2], ['l-cuff', 'c-cuff', 3]].forEach(([line, label, k]) => {
+    const yy = 520 + 20 * k;
+    out += `<line class="${line} dash" x1="530" y1="${yy - 4}" x2="560" y2="${yy - 4}"/>` + txt(568, yy, `k = ${k}`, `class="s ${label}"`);
+  });
   out += txt(530, 612, `δ₂ = φ₂ − 2φ₁ = ${(d2 * 180 / Math.PI).toFixed(0)}°`, 'class="c-offline"');
   out += txt(530, 634, `δ₃ = φ₃ − 3φ₁ = ${(d3 * 180 / Math.PI).toFixed(0)}°`, 'class="c-cuff"');
   out += label('bpm_x_kept', 530, 656, 'class="s"');
