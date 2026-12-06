@@ -11360,4 +11360,51 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Offline estimate v3: time of day, pulse rate, its variability and harmonic phases (research)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recordings',
+      one: '$count recording',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count readings',
+      one: '$count reading',
+    );
+    return 'v3 against your cuff, each reading estimated from what came before it: ±$estimate mmHg, your average alone ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count readings',
+      one: '$count reading',
+    );
+    return 'Since $date, readings v3 never saw: ±$estimate mmHg, your average alone ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Cuff readings from $date on test v3 on data it never saw.';
+  }
 }

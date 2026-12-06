@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
   "hrvByDeviceTitle": "HRV del sonno per dispositivo",
   "hrvByDeviceNote": "Ogni dispositivo misura l'HRV a modo suo, quindi ogni linea si confronta solo con sé stessa. Il valore del bracciale è stimato dal polso.",
-  "hrvNightCount": "{count, plural, one{1 notte} other{{count} notti}}"
+  "hrvNightCount": "{count, plural, one{1 notte} other{{count} notti}}",
+  "bpOfflineV3Legend": "Stima offline v3: ora del giorno, polso, la sua variabilità e fasi armoniche (ricerca)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
+  "bpOfflineV3Check": "v3 contro il tuo bracciale, ogni misura stimata solo da ciò che la precede: ±{estimate} mmHg, solo la tua media ±{baseline} · {count, plural, one{{count} misura} other{{count} misure}}",
+  "bpOfflineV3Fixed": "Dal {date}, misure mai viste da v3: ±{estimate} mmHg, solo la tua media ±{baseline} · {count, plural, one{{count} misura} other{{count} misure}}",
+  "bpOfflineV3FixedNone": "Le misure col bracciale dal {date} mettono alla prova v3 su dati mai visti."
 }

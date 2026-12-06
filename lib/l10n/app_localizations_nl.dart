@@ -11426,4 +11426,51 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Offline schatting v3: tijdstip, polsslag, de variabiliteit en harmonische fasen (onderzoek)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opnames',
+      one: '$count opname',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count metingen',
+      one: '$count meting',
+    );
+    return 'v3 tegen je manchet, elke meting alleen geschat uit wat eraan voorafging: ±$estimate mmHg, alleen je gemiddelde ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count metingen',
+      one: '$count meting',
+    );
+    return 'Sinds $date, metingen die v3 nooit zag: ±$estimate mmHg, alleen je gemiddelde ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Manchetmetingen vanaf $date testen v3 op gegevens die het nooit zag.';
+  }
 }

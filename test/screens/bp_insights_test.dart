@@ -10,6 +10,7 @@ import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/screens/bloodpressure/bp_screen.dart';
 import 'package:fjelia/screens/bloodpressure/bp_variation_chart.dart';
+import 'package:fjelia_core/services/hilo/offline_bp.dart';
 
 BpMeasurement reading(DateTime date, int sys, int dia) => BpMeasurement(
   id: sys,
@@ -281,6 +282,100 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('version 3 is its own lime series with a legend and a line in '
+      'the tooltip', (tester) async {
+    final day = DateTime(2026, 2, 10);
+    final buckets = bpVariationBuckets(
+      [reading(DateTime(2026, 2, 10, 9, 10), 130, 80)],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: buckets,
+            period: BpPeriod.day,
+            offlineV3: [
+              (at: DateTime(2026, 2, 10, 9, 5), systolic: 127, diastolic: 79),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.text(
+        'Offline estimate v3: time of day, pulse rate, its variability and '
+        'harmonic phases (research)',
+      ),
+      findsOneWidget,
+    );
+    final legend = tester.widget<Icon>(
+      find.byWidgetPredicate((w) => w is Icon && w.color == bpOfflineV3Color),
+    );
+    expect(legend.icon, Icons.circle_outlined);
+    final rect = tester.getRect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter.runtimeType.toString() == '_VariationPainter',
+      ),
+    );
+    final axis = BpAxisRange.fromValues([130, 80, 127, 79]);
+    await tester.tapAt(
+      Offset(
+        rect.left + 34 + (rect.width - 42) * 9.5 / 24,
+        rect.bottom -
+            28 -
+            (79 - axis.minimum) /
+                (axis.maximum - axis.minimum) *
+                (rect.height - 36),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Offline v3 127/79 mmHg · 1 recording'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('version 3\'s check: every reading from what came before, and '
+      'those it never saw since it was fixed', (tester) async {
+    OfflineBpCheck check(DateTime at, double cuff, double v3, double base) =>
+        OfflineBpCheck(
+          at: at,
+          cuff: BpValue(cuff, 80),
+          estimate: BpValue(v3, 80),
+          baseline: BpValue(base, 80),
+        );
+    Widget text(List<OfflineBpCheck> checks) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: OfflineBpCheckText(checks)),
+    );
+    final before = offlineBpV3FixedAt.subtract(const Duration(days: 1));
+    await tester.pumpWidget(text([check(before, 130, 134, 136)]));
+    expect(
+      find.textContaining('your average alone ±6.0/0.0 · 1 reading'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('test v3 on data it never saw'), findsOneWidget);
+
+    final after = offlineBpV3FixedAt.add(const Duration(hours: 3));
+    await tester.pumpWidget(
+      text([check(before, 130, 134, 136), check(after, 140, 138, 133)]),
+    );
+    expect(
+      find.textContaining(
+        'readings v3 never saw: ±2.0/0.0 mmHg, your average alone ±7.0/0.0 '
+        '· 1 reading',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('· 2 readings'), findsOneWidget);
   });
 
   test('cuff readings are kept apart from the bracelet\'s', () {

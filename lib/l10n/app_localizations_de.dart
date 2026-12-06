@@ -11451,4 +11451,51 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Offline-Schätzung v3: Tageszeit, Puls, seine Variabilität und Oberwellen-Phasen (Forschung)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufnahmen',
+      one: '$count Aufnahme',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Messungen',
+      one: '$count Messung',
+    );
+    return 'v3 gegen deine Manschette, jede Messung nur aus dem Vorherigen geschätzt: ±$estimate mmHg, nur dein Durchschnitt ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Messungen',
+      one: '$count Messung',
+    );
+    return 'Seit $date, Messungen, die v3 nie gesehen hat: ±$estimate mmHg, nur dein Durchschnitt ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Manschetten-Messungen ab $date prüfen v3 an Daten, die es nie gesehen hat.';
+  }
 }

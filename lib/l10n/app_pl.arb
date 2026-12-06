@@ -5921,5 +5921,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} many{{count} nagrań} other{{count} nagrania}}",
   "hrvByDeviceTitle": "HRV snu według urządzenia",
   "hrvByDeviceNote": "Każde urządzenie mierzy HRV na swój sposób, więc każda linia jest porównywana tylko ze sobą. Wartość opaski jest szacowana z tętna na nadgarstku.",
-  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noce} many{{count} nocy} other{{count} nocy}}"
+  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noce} many{{count} nocy} other{{count} nocy}}",
+  "bpOfflineV3Legend": "Estymacja offline v3: pora dnia, tętno, jego zmienność i fazy harmoniczne (badania)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} other{{count} nagrań}}",
+  "bpOfflineV3Check": "v3 wobec twojego mankietu, każdy pomiar szacowany tylko z wcześniejszych: ±{estimate} mmHg, sama twoja średnia ±{baseline} · {count, plural, one{{count} pomiar} few{{count} pomiary} other{{count} pomiarów}}",
+  "bpOfflineV3Fixed": "Od {date}, pomiary, których v3 nigdy nie widział: ±{estimate} mmHg, sama twoja średnia ±{baseline} · {count, plural, one{{count} pomiar} few{{count} pomiary} other{{count} pomiarów}}",
+  "bpOfflineV3FixedNone": "Pomiary mankietem od {date} sprawdzają v3 na danych, których nigdy nie widział."
 }

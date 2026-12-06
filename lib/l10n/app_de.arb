@@ -4791,5 +4791,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
   "hrvByDeviceTitle": "Schlaf-HRV nach Gerät",
   "hrvByDeviceNote": "Jedes Gerät misst die HRV auf seine Weise, deshalb wird jede Linie nur mit sich selbst verglichen. Der Wert des Armbands ist aus dem Puls am Handgelenk geschätzt.",
-  "hrvNightCount": "{count, plural, one{1 Nacht} other{{count} Nächte}}"
+  "hrvNightCount": "{count, plural, one{1 Nacht} other{{count} Nächte}}",
+  "bpOfflineV3Legend": "Offline-Schätzung v3: Tageszeit, Puls, seine Variabilität und Oberwellen-Phasen (Forschung)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
+  "bpOfflineV3Check": "v3 gegen deine Manschette, jede Messung nur aus dem Vorherigen geschätzt: ±{estimate} mmHg, nur dein Durchschnitt ±{baseline} · {count, plural, one{{count} Messung} other{{count} Messungen}}",
+  "bpOfflineV3Fixed": "Seit {date}, Messungen, die v3 nie gesehen hat: ±{estimate} mmHg, nur dein Durchschnitt ±{baseline} · {count, plural, one{{count} Messung} other{{count} Messungen}}",
+  "bpOfflineV3FixedNone": "Manschetten-Messungen ab {date} prüfen v3 an Daten, die es nie gesehen hat."
 }

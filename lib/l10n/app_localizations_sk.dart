@@ -11407,4 +11407,54 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Offline odhad v3: denná doba, pulz, jeho variabilita a harmonické fázy (výskum)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamov',
+      few: '$count záznamy',
+      one: '$count záznam',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meraní',
+      few: '$count merania',
+      one: '$count meranie',
+    );
+    return 'v3 oproti tvojej manžete, každé meranie odhadnuté len z predchádzajúcich: ±$estimate mmHg, len tvoj priemer ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meraní',
+      few: '$count merania',
+      one: '$count meranie',
+    );
+    return 'Od $date, merania, ktoré v3 nikdy nevidel: ±$estimate mmHg, len tvoj priemer ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Merania manžetou od $date testujú v3 na dátach, ktoré nikdy nevidel.';
+  }
 }

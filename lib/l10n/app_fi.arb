@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
   "hrvByDeviceTitle": "Unen HRV laitteittain",
   "hrvByDeviceNote": "Jokainen laite mittaa HRV:n omalla tavallaan, joten kutakin viivaa verrataan vain itseensä. Rannekkeen arvo on arvioitu ranteen pulssista.",
-  "hrvNightCount": "{count, plural, one{1 yö} other{{count} yötä}}"
+  "hrvNightCount": "{count, plural, one{1 yö} other{{count} yötä}}",
+  "bpOfflineV3Legend": "Offline-arvio v3: vuorokaudenaika, pulssi, sen vaihtelu ja harmonisten vaiheet (tutkimus)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
+  "bpOfflineV3Check": "v3 mansettiasi vastaan, jokainen mittaus arvioitu vain aiemmasta: ±{estimate} mmHg, pelkkä keskiarvosi ±{baseline} · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
+  "bpOfflineV3Fixed": "{date} alkaen, mittaukset joita v3 ei ole nähnyt: ±{estimate} mmHg, pelkkä keskiarvosi ±{baseline} · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
+  "bpOfflineV3FixedNone": "Mansettimittaukset {date} alkaen testaavat v3:a datalla, jota se ei ole nähnyt."
 }

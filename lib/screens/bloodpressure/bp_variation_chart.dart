@@ -17,6 +17,10 @@ const bpOfflineColor = Color(0xFFA77BF3);
 /// Offline estimates of model version 2 (with the time of day): pink.
 const bpOfflineV2Color = Color(0xFFF26DB8);
 
+/// Offline estimates of model version 3 (time of day, heart rate, pulse
+/// rate variability, harmonic phases): lime.
+const bpOfflineV3Color = Color(0xFFC6FF4D);
+
 /// Cuff readings: blue squares, apart from the bracelet's readings.
 const bpCuffColor = Color(0xFF4FA8FF);
 
@@ -27,14 +31,15 @@ class BpVariationChart extends StatefulWidget {
     required this.period,
     this.offline = const [],
     this.offlineV2 = const [],
+    this.offlineV3 = const [],
     this.cuff = const [],
     this.fullscreen = false,
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
 
-  /// Offline estimates of model versions 1 and 2, each its own series.
-  final List<BpPoint> offline, offlineV2;
+  /// Offline estimates of model versions 1, 2 and 3, each its own series.
+  final List<BpPoint> offline, offlineV2, offlineV3;
 
   /// Cuff readings, drawn as their own series, each one.
   final List<BpPoint> cuff;
@@ -55,6 +60,11 @@ class _BpVariationChartState extends State<BpVariationChart> {
     widget.period,
     widget.offlineV2,
   );
+  late var _offlineV3 = bpPointBuckets(
+    widget.buckets,
+    widget.period,
+    widget.offlineV3,
+  );
   late var _cuff = bpPointBuckets(widget.buckets, widget.period, widget.cuff);
 
   @override
@@ -64,12 +74,18 @@ class _BpVariationChartState extends State<BpVariationChart> {
     if (oldWidget.buckets != widget.buckets ||
         oldWidget.offline != widget.offline ||
         oldWidget.offlineV2 != widget.offlineV2 ||
+        oldWidget.offlineV3 != widget.offlineV3 ||
         oldWidget.cuff != widget.cuff) {
       _offline = bpPointBuckets(widget.buckets, widget.period, widget.offline);
       _offlineV2 = bpPointBuckets(
         widget.buckets,
         widget.period,
         widget.offlineV2,
+      );
+      _offlineV3 = bpPointBuckets(
+        widget.buckets,
+        widget.period,
+        widget.offlineV3,
       );
       _cuff = bpPointBuckets(widget.buckets, widget.period, widget.cuff);
     }
@@ -83,7 +99,12 @@ class _BpVariationChartState extends State<BpVariationChart> {
     );
     final bucket = widget.buckets[i];
     final range = BpAxisRange.fromValues(
-      _chartValues(widget.buckets, [..._offline, ..._offlineV2, ..._cuff]),
+      _chartValues(widget.buckets, [
+        ..._offline,
+        ..._offlineV2,
+        ..._offlineV3,
+        ..._cuff,
+      ]),
     );
     final lo = range.minimum;
     final hi = range.maximum;
@@ -96,7 +117,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                   position.dy >= y(bucket.maximum(sys).toDouble()) - 12 &&
                   position.dy <= y(bucket.minimum(sys).toDouble()) + 12,
             )) ||
-        [..._offline[i], ..._offlineV2[i], ..._cuff[i]].any(
+        [..._offline[i], ..._offlineV2[i], ..._offlineV3[i], ..._cuff[i]].any(
           (p) => [
             p.systolic,
             p.diastolic,
@@ -137,6 +158,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       selected,
                       _offline,
                       _offlineV2,
+                      _offlineV3,
                       _cuff,
                     ),
                   ),
@@ -156,6 +178,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       period: widget.period,
                       offline: _offline[selected!],
                       offlineV2: _offlineV2[selected!],
+                      offlineV3: _offlineV3[selected!],
                       cuff: _cuff[selected!],
                     ),
                   ),
@@ -173,6 +196,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
         widget.buckets.every((b) => b.readings.isEmpty) &&
         _offline.every((o) => o.isEmpty) &&
         _offlineV2.every((o) => o.isEmpty) &&
+        _offlineV3.every((o) => o.isEmpty) &&
         _cuff.every((c) => c.isEmpty);
     final graph = empty
         ? Center(
@@ -216,6 +240,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                             period: widget.period,
                             offline: widget.offline,
                             offlineV2: widget.offlineV2,
+                            offlineV3: widget.offlineV3,
                             cuff: widget.cuff,
                           ),
                         ),
@@ -235,7 +260,8 @@ class _BpVariationChartState extends State<BpVariationChart> {
           ),
           if (_cuff.any((c) => c.isNotEmpty) ||
               _offline.any((o) => o.isNotEmpty) ||
-              _offlineV2.any((o) => o.isNotEmpty))
+              _offlineV2.any((o) => o.isNotEmpty) ||
+              _offlineV3.any((o) => o.isNotEmpty))
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Wrap(
@@ -247,6 +273,12 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       Icons.square_rounded,
                       bpCuffColor,
                       context.l10n.bpCuffLegend,
+                    ),
+                  if (_offlineV3.any((o) => o.isNotEmpty))
+                    _MarkLegend(
+                      Icons.circle_outlined,
+                      bpOfflineV3Color,
+                      context.l10n.bpOfflineV3Legend,
                     ),
                   if (_offline.any((o) => o.isNotEmpty))
                     _MarkLegend(
@@ -292,11 +324,12 @@ class _BpInfoBox extends StatelessWidget {
     required this.period,
     required this.offline,
     required this.offlineV2,
+    required this.offlineV3,
     required this.cuff,
   });
   final BpVariationBucket bucket;
   final BpPeriod period;
-  final List<BpPoint> offline, offlineV2;
+  final List<BpPoint> offline, offlineV2, offlineV3;
   final List<BpPoint> cuff;
   @override
   Widget build(BuildContext context) => Container(
@@ -329,6 +362,7 @@ class _BpInfoBox extends StatelessWidget {
         if (bucket.readings.isEmpty &&
             offline.isEmpty &&
             offlineV2.isEmpty &&
+            offlineV3.isEmpty &&
             cuff.isEmpty)
           Text(
             context.l10n.noMeasurements,
@@ -388,9 +422,21 @@ class _BpInfoBox extends StatelessWidget {
               style: const TextStyle(color: bpCuffColor, fontSize: 11),
             ),
           ),
-        if (offline.isNotEmpty)
+        if (offlineV3.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              context.l10n.bpOfflineV3Average(
+                _mean(offlineV3, true).round(),
+                _mean(offlineV3, false).round(),
+                offlineV3.length,
+              ),
+              style: const TextStyle(color: bpOfflineV3Color, fontSize: 11),
+            ),
+          ),
+        if (offline.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
             child: Text(
               context.l10n.bpOfflineAverage(
                 _mean(offline, true).round(),
@@ -425,11 +471,12 @@ class BpChartFullscreen extends StatelessWidget {
     required this.period,
     this.offline = const [],
     this.offlineV2 = const [],
+    this.offlineV3 = const [],
     this.cuff = const [],
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
-  final List<BpPoint> offline, offlineV2;
+  final List<BpPoint> offline, offlineV2, offlineV3;
   final List<BpPoint> cuff;
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -468,6 +515,7 @@ class BpChartFullscreen extends StatelessWidget {
                     period: period,
                     offline: offline,
                     offlineV2: offlineV2,
+                    offlineV3: offlineV3,
                     cuff: cuff,
                     fullscreen: true,
                   ),
@@ -510,16 +558,17 @@ class _VariationPainter extends CustomPainter {
     this.selected,
     this.offline,
     this.offlineV2,
+    this.offlineV3,
     this.cuff,
   );
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
   final int? selected;
-  final List<List<BpPoint>> offline, offlineV2, cuff;
+  final List<List<BpPoint>> offline, offlineV2, offlineV3, cuff;
   @override
   void paint(Canvas canvas, Size size) {
     final range = BpAxisRange.fromValues(
-      _chartValues(buckets, [...offline, ...offlineV2, ...cuff]),
+      _chartValues(buckets, [...offline, ...offlineV2, ...offlineV3, ...cuff]),
     );
     final minY = range.minimum;
     final maxY = range.maximum;
@@ -680,7 +729,8 @@ class _VariationPainter extends CustomPainter {
       }
     }
     // Offline estimates: hollow dots beside the readings' columns, their
-    // averages joined by a thin line; violet for version 1, pink for 2.
+    // averages joined by a thin line; violet for version 1, pink for 2,
+    // lime for 3.
     void series(List<List<BpPoint>> points, Color color) {
       for (final systolic in [true, false]) {
         final path = Path();
@@ -717,6 +767,7 @@ class _VariationPainter extends CustomPainter {
 
     series(offline, bpOfflineColor);
     series(offlineV2, bpOfflineV2Color);
+    series(offlineV3, bpOfflineV3Color);
     // Cuff readings: a blue square for each, in the readings' columns.
     for (var i = 0; i < buckets.length; i++) {
       for (final c in cuff[i]) {
@@ -742,6 +793,7 @@ class _VariationPainter extends CustomPainter {
       old.period != period ||
       old.offline != offline ||
       old.offlineV2 != offlineV2 ||
+      old.offlineV3 != offlineV3 ||
       old.cuff != cuff;
 }
 
@@ -756,7 +808,10 @@ class _MarkLegend extends StatelessWidget {
     children: [
       Icon(icon, size: 12, color: color),
       const SizedBox(width: 3),
-      Text(text, style: TextStyle(fontSize: 10, color: muted)),
+      // A long label wraps within the legend's width.
+      Flexible(
+        child: Text(text, style: TextStyle(fontSize: 10, color: muted)),
+      ),
     ],
   );
 }

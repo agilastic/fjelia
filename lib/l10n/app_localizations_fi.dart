@@ -11390,4 +11390,51 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Offline-arvio v3: vuorokaudenaika, pulssi, sen vaihtelu ja harmonisten vaiheet (tutkimus)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tallennetta',
+      one: '$count tallenne',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mittausta',
+      one: '$count mittaus',
+    );
+    return 'v3 mansettiasi vastaan, jokainen mittaus arvioitu vain aiemmasta: ±$estimate mmHg, pelkkä keskiarvosi ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mittausta',
+      one: '$count mittaus',
+    );
+    return '$date alkaen, mittaukset joita v3 ei ole nähnyt: ±$estimate mmHg, pelkkä keskiarvosi ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Mansettimittaukset $date alkaen testaavat v3:a datalla, jota se ei ole nähnyt.';
+  }
 }

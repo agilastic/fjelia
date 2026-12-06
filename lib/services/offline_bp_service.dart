@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:isolate';
 
+import 'package:fjelia_core/services/hilo/harmonic_phase.dart';
 import 'package:fjelia_core/services/hilo/hilo_raw.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
+import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 
 import 'hilo_archive_store.dart';
@@ -16,13 +18,21 @@ class OfflineBp {
   const OfflineBp(
     this.estimates, {
     this.estimatesV2 = const [],
+    this.estimatesV3 = const [],
+    this.checksV3 = const [],
     this.teacherPairs = 0,
     this.cuffPairs = 0,
   });
   static const none = OfflineBp([]);
 
-  /// By model version 1 (night only) and version 2 (night and time of day).
-  final List<OfflineBpEstimate> estimates, estimatesV2;
+  /// By model version 1 (night and the pulse shape's times), 2 (and the
+  /// time of day) and 3 (the time of day, heart rate, pulse rate
+  /// variability and harmonic phases), every recording of the archive's.
+  final List<OfflineBpEstimate> estimates, estimatesV2, estimatesV3;
+
+  /// Each research cuff reading against version 3's estimate from what came
+  /// before it alone ([offlineBpChecks]).
+  final List<OfflineBpCheck> checksV3;
   final int teacherPairs, cuffPairs;
 }
 
@@ -42,12 +52,14 @@ Future<OfflineBp> offlineBpOf(HiloArchiveStore store) async {
   await store.decodeRecordings();
   final db = store.db;
   final raws = <_Raw>[];
+  final latest = DateTime.now().add(const Duration(days: 1));
   for (final row in await db.rows(
     'SELECT id, session_id FROM recordings ORDER BY measured_at',
   )) {
     final id = row['id'] as String;
     final r = HiloRecording.parse(await store.recordingBytes(id));
-    if (r == null) continue;
+    // A header whose time is not plausible is no recording to estimate.
+    if (r == null || r.start.year < 2020 || r.start.isAfter(latest)) continue;
     raws.add((
       id: id,
       session: row['session_id'] as String,
@@ -102,6 +114,8 @@ OfflineBp _fit(
         start: r.start,
         night: r.night,
         shape: pulseShapeOf(r.samples, r.rate),
+        prv: pulseRateOf(r.samples, r.rate)?.rmssd,
+        harmonics: harmonicPhasesOf(r.samples, r.rate),
       ),
   ];
   final session = {for (final r in raws) r.id: r.session};
@@ -126,6 +140,16 @@ OfflineBp _fit(
     cuff: cuff,
     version: OfflineBpVersion.v2,
   );
+  final v3 = OfflineBpModel.fit(
+    teacher: teacher,
+    cuff: cuff,
+    version: OfflineBpVersion.v3,
+  );
+  // Calibration rounds set the bracelet's level, so they test nothing.
+  final research = {
+    for (final r in recordings)
+      if (cuffOf[session[r.id]] case final c? when !c.calibration) r.id,
+  };
   List<OfflineBpEstimate> of(OfflineBpModel? m) => [
     if (m != null)
       for (final r in recordings)
@@ -134,6 +158,12 @@ OfflineBp _fit(
   return OfflineBp(
     of(model),
     estimatesV2: of(v2),
+    estimatesV3: of(v3),
+    checksV3: offlineBpChecks(
+      teacher: teacher,
+      cuff: cuff,
+      isTest: (r) => research.contains(r.id),
+    ),
     teacherPairs: model.teacherPairs,
     cuffPairs: model.cuffPairs,
   );

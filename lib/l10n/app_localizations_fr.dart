@@ -11448,4 +11448,51 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Estimation hors ligne v3 : heure, pouls, sa variabilité et phases harmoniques (recherche)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistrements',
+      one: '$count enregistrement',
+    );
+    return 'Hors ligne v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesures',
+      one: '$count mesure',
+    );
+    return 'v3 face à ton brassard, chaque mesure estimée à partir de ce qui précède : ±$estimate mmHg, ta moyenne seule ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesures',
+      one: '$count mesure',
+    );
+    return 'Depuis le $date, mesures jamais vues par v3 : ±$estimate mmHg, ta moyenne seule ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Les mesures au brassard à partir du $date testent v3 sur des données jamais vues.';
+  }
 }

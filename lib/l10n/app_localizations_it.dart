@@ -11415,4 +11415,51 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Stima offline v3: ora del giorno, polso, la sua variabilità e fasi armoniche (ricerca)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registrazioni',
+      one: '$count registrazione',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count misure',
+      one: '$count misura',
+    );
+    return 'v3 contro il tuo bracciale, ogni misura stimata solo da ciò che la precede: ±$estimate mmHg, solo la tua media ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count misure',
+      one: '$count misura',
+    );
+    return 'Dal $date, misure mai viste da v3: ±$estimate mmHg, solo la tua media ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Le misure col bracciale dal $date mettono alla prova v3 su dati mai visti.';
+  }
 }

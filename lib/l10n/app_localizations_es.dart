@@ -11423,4 +11423,51 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Estimación sin conexión v3: hora del día, pulso, su variabilidad y fases armónicas (investigación)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros',
+      one: '$count registro',
+    );
+    return 'Sin conexión v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lecturas',
+      one: '$count lectura',
+    );
+    return 'v3 frente a tu manguito, cada lectura estimada solo con lo anterior: ±$estimate mmHg, solo tu media ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lecturas',
+      one: '$count lectura',
+    );
+    return 'Desde el $date, lecturas que v3 nunca vio: ±$estimate mmHg, solo tu media ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Las lecturas del manguito desde el $date prueban v3 con datos que nunca vio.';
+  }
 }

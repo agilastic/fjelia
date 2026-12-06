@@ -19424,6 +19424,41 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 night} other{{count} nights}}'**
   String hrvNightCount(int count);
+
+  /// No description provided for @bpOfflineV3Legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline estimate v3: time of day, pulse rate, its variability and harmonic phases (research)'**
+  String get bpOfflineV3Legend;
+
+  /// No description provided for @bpOfflineV3Average.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
+  String bpOfflineV3Average(int systolic, int diastolic, int count);
+
+  /// No description provided for @bpOfflineV3Check.
+  ///
+  /// In en, this message translates to:
+  /// **'v3 against your cuff, each reading estimated from what came before it: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}'**
+  String bpOfflineV3Check(String estimate, String baseline, int count);
+
+  /// No description provided for @bpOfflineV3Fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}, readings v3 never saw: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}'**
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  );
+
+  /// No description provided for @bpOfflineV3FixedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff readings from {date} on test v3 on data it never saw.'**
+  String bpOfflineV3FixedNone(String date);
 }
 
 class _AppLocalizationsDelegate

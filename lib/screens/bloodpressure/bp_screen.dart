@@ -5,7 +5,12 @@ import '../../providers/blood_pressure_insights_provider.dart';
 import '../../providers/offline_bp_provider.dart';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
-    show OfflineBpEstimate;
+    show
+        BpValue,
+        OfflineBpCheck,
+        OfflineBpEstimate,
+        OfflineBpScore,
+        offlineBpV3FixedAt;
 
 import 'dart:math' as math;
 
@@ -72,6 +77,7 @@ class _BpState extends ConsumerState<BpScreen> {
     ];
     final offline = inPeriod(offlineBp?.estimates ?? const []);
     final offlineV2 = inPeriod(offlineBp?.estimatesV2 ?? const []);
+    final offlineV3 = inPeriod(offlineBp?.estimatesV3 ?? const []);
     // Cuff readings: the stored ones, and those only the research archive
     // keeps (calibrations), each once.
     final stored = state.valueOrNull?.cuff ?? const <BpPoint>[];
@@ -262,8 +268,11 @@ class _BpState extends ConsumerState<BpScreen> {
                     period: period,
                     offline: offline,
                     offlineV2: offlineV2,
+                    offlineV3: offlineV3,
                     cuff: cuff,
                   ),
+                if (offlineBp != null && offlineBp.estimatesV3.isNotEmpty)
+                  OfflineBpCheckText(offlineBp.checksV3),
               ],
             ),
           ),
@@ -319,4 +328,52 @@ class _BpArc extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BpArc oldDelegate) =>
       oldDelegate.systolic != systolic;
+}
+
+/// How version 3 fares against the cuff: over every research reading, each
+/// estimated from what came before it, and over those after the version
+/// was fixed, which it never saw; beside knowing only the cuff's average.
+class OfflineBpCheckText extends StatelessWidget {
+  const OfflineBpCheckText(this.checks, {super.key});
+  final List<OfflineBpCheck> checks;
+  @override
+  Widget build(BuildContext context) {
+    String pair(BpValue v) =>
+        '${v.systolic.toStringAsFixed(1)}/${v.diastolic.toStringAsFixed(1)}';
+    final all = OfflineBpScore.of(checks);
+    final fixed = OfflineBpScore.of(
+      checks.where((c) => !c.at.isBefore(offlineBpV3FixedAt)),
+    );
+    final since = dayText(offlineBpV3FixedAt.toLocal());
+    final style = TextStyle(fontSize: 10, color: muted);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        key: const ValueKey('bp-offline-check'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (all != null)
+            Text(
+              context.l10n.bpOfflineV3Check(
+                pair(all.estimate),
+                pair(all.baseline),
+                all.count,
+              ),
+              style: style,
+            ),
+          Text(
+            fixed == null
+                ? context.l10n.bpOfflineV3FixedNone(since)
+                : context.l10n.bpOfflineV3Fixed(
+                    since,
+                    pair(fixed.estimate),
+                    pair(fixed.baseline),
+                    fixed.count,
+                  ),
+            style: style,
+          ),
+        ],
+      ),
+    );
+  }
 }

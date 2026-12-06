@@ -6314,5 +6314,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "bpOfflineV3Legend": "Offline estimate v3: time of day, pulse rate, its variability and harmonic phases (research)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
+  "@bpOfflineV3Average": {"placeholders": {"systolic": {"type": "int"}, "diastolic": {"type": "int"}, "count": {"type": "int"}}},
+  "bpOfflineV3Check": "v3 against your cuff, each reading estimated from what came before it: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}",
+  "@bpOfflineV3Check": {"placeholders": {"estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
+  "bpOfflineV3Fixed": "Since {date}, readings v3 never saw: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}",
+  "@bpOfflineV3Fixed": {"placeholders": {"date": {"type": "String"}, "estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
+  "bpOfflineV3FixedNone": "Cuff readings from {date} on test v3 on data it never saw.",
+  "@bpOfflineV3FixedNone": {"placeholders": {"date": {"type": "String"}}}
 }

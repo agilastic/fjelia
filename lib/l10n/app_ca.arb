@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Fora de línia v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
   "hrvByDeviceTitle": "VFC del son per dispositiu",
   "hrvByDeviceNote": "Cada dispositiu mesura la VFC a la seva manera, així que cada línia només es compara amb ella mateixa. El valor de la polsera s'estima a partir del pols al canell.",
-  "hrvNightCount": "{count, plural, one{1 nit} other{{count} nits}}"
+  "hrvNightCount": "{count, plural, one{1 nit} other{{count} nits}}",
+  "bpOfflineV3Legend": "Estimació fora de línia v3: hora del dia, pols, la seva variabilitat i fases harmòniques (recerca)",
+  "bpOfflineV3Average": "Fora de línia v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
+  "bpOfflineV3Check": "v3 contra el teu maneguet, cada lectura estimada només amb l'anterior: ±{estimate} mmHg, només la teva mitjana ±{baseline} · {count, plural, one{{count} lectura} other{{count} lectures}}",
+  "bpOfflineV3Fixed": "Des del {date}, lectures que v3 no ha vist mai: ±{estimate} mmHg, només la teva mitjana ±{baseline} · {count, plural, one{{count} lectura} other{{count} lectures}}",
+  "bpOfflineV3FixedNone": "Les lectures del maneguet a partir del {date} proven v3 amb dades que no ha vist mai."
 }

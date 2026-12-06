@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Sin conexión v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
   "hrvByDeviceTitle": "VFC del sueño por dispositivo",
   "hrvByDeviceNote": "Cada dispositivo mide la VFC a su manera, así que cada línea solo se compara consigo misma. El valor de la pulsera se estima a partir del pulso en la muñeca.",
-  "hrvNightCount": "{count, plural, one{1 noche} other{{count} noches}}"
+  "hrvNightCount": "{count, plural, one{1 noche} other{{count} noches}}",
+  "bpOfflineV3Legend": "Estimación sin conexión v3: hora del día, pulso, su variabilidad y fases armónicas (investigación)",
+  "bpOfflineV3Average": "Sin conexión v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
+  "bpOfflineV3Check": "v3 frente a tu manguito, cada lectura estimada solo con lo anterior: ±{estimate} mmHg, solo tu media ±{baseline} · {count, plural, one{{count} lectura} other{{count} lecturas}}",
+  "bpOfflineV3Fixed": "Desde el {date}, lecturas que v3 nunca vio: ±{estimate} mmHg, solo tu media ±{baseline} · {count, plural, one{{count} lectura} other{{count} lecturas}}",
+  "bpOfflineV3FixedNone": "Las lecturas del manguito desde el {date} prueban v3 con datos que nunca vio."
 }

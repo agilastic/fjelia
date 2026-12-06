@@ -133,12 +133,20 @@ void main() {
     final kept = await store.cuffReadings();
     expect(kept.single.systolic, teacher(60) + 6);
 
-    final bp = await offlineBpOf(store);
+    // A recording whose header time is not plausible is left out.
+    record('bogus', DateTime.utc(2056, 3, 26), 60);
+
+    var bp = await offlineBpOf(store);
     expect(bp.teacherPairs, 10);
     expect(bp.cuffPairs, 1);
     expect(bp.estimates, hasLength(11));
-    // Version 2 is fitted from the same pairs, each recording estimated.
+    // Versions 2 and 3 are fitted from the same pairs, each recording
+    // estimated.
     expect(bp.estimatesV2, hasLength(11));
+    expect(bp.estimatesV3, hasLength(11));
+    expect(bp.estimatesV3.map((e) => e.recording.start.year).toSet(), {2026});
+    // One research reading, nothing before it: nothing to check yet.
+    expect(bp.checksV3, isEmpty);
     final byStart = {for (final e in bp.estimates) e.recording.start: e.value};
     // The cuff's own recording comes out at the cuff's reading.
     expect(byStart[cuffAt]!.systolic, closeTo(teacher(60) + 6, .5));
@@ -147,5 +155,32 @@ void main() {
       byStart[day.add(const Duration(hours: 9))]!.systolic,
       greaterThan(byStart[day]!.systolic + 5),
     );
+
+    // A second research reading hours later is checked against the
+    // estimate from the first alone.
+    final later = day.add(const Duration(hours: 15));
+    record('cuff-2', later, 70);
+    await store.decodeRecordings();
+    await store.saveCalibration({
+      'id': 'cal-2',
+      'ownerKey': 'owner-A',
+      'measuredAt': later.toIso8601String(),
+      'systolic': teacher(70) + 6,
+      'diastolic': teacher(70) - 44,
+      'heartRate': 70,
+      'device': 'cuff',
+      'metadata': {'source': 'research-cuff'},
+    });
+    await store.db.customStatement(
+      "UPDATE recordings SET calibration_id = 'cal-2' "
+      "WHERE session_id = 'cuff-2'",
+    );
+    bp = await offlineBpOf(store);
+    final check = bp.checksV3.single;
+    expect(check.at, later);
+    expect(check.cuff.systolic, teacher(70) + 6);
+    expect(check.baseline.systolic, teacher(60) + 6);
+    // The faster pulse, as the bracelet taught: above the first reading.
+    expect(check.estimate.systolic, greaterThan(teacher(60) + 6));
   });
 }

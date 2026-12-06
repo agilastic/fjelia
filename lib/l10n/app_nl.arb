@@ -5921,5 +5921,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
   "hrvByDeviceTitle": "Slaap-HRV per apparaat",
   "hrvByDeviceNote": "Elk apparaat meet HRV op zijn eigen manier, dus elke lijn wordt alleen met zichzelf vergeleken. De waarde van de armband is geschat uit de pols.",
-  "hrvNightCount": "{count, plural, one{1 nacht} other{{count} nachten}}"
+  "hrvNightCount": "{count, plural, one{1 nacht} other{{count} nachten}}",
+  "bpOfflineV3Legend": "Offline schatting v3: tijdstip, polsslag, de variabiliteit en harmonische fasen (onderzoek)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
+  "bpOfflineV3Check": "v3 tegen je manchet, elke meting alleen geschat uit wat eraan voorafging: ±{estimate} mmHg, alleen je gemiddelde ±{baseline} · {count, plural, one{{count} meting} other{{count} metingen}}",
+  "bpOfflineV3Fixed": "Sinds {date}, metingen die v3 nooit zag: ±{estimate} mmHg, alleen je gemiddelde ±{baseline} · {count, plural, one{{count} meting} other{{count} metingen}}",
+  "bpOfflineV3FixedNone": "Manchetmetingen vanaf {date} testen v3 op gegevens die het nooit zag."
 }

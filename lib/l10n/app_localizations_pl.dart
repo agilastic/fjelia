@@ -11463,4 +11463,54 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Estymacja offline v3: pora dnia, tętno, jego zmienność i fazy harmoniczne (badania)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nagrań',
+      few: '$count nagrania',
+      one: '$count nagranie',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pomiarów',
+      few: '$count pomiary',
+      one: '$count pomiar',
+    );
+    return 'v3 wobec twojego mankietu, każdy pomiar szacowany tylko z wcześniejszych: ±$estimate mmHg, sama twoja średnia ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pomiarów',
+      few: '$count pomiary',
+      one: '$count pomiar',
+    );
+    return 'Od $date, pomiary, których v3 nigdy nie widział: ±$estimate mmHg, sama twoja średnia ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Pomiary mankietem od $date sprawdzają v3 na danych, których nigdy nie widział.';
+  }
 }

@@ -11432,4 +11432,51 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Estimació fora de línia v3: hora del dia, pols, la seva variabilitat i fases harmòniques (recerca)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistraments',
+      one: '$count enregistrament',
+    );
+    return 'Fora de línia v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lectures',
+      one: '$count lectura',
+    );
+    return 'v3 contra el teu maneguet, cada lectura estimada només amb l\'anterior: ±$estimate mmHg, només la teva mitjana ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lectures',
+      one: '$count lectura',
+    );
+    return 'Des del $date, lectures que v3 no ha vist mai: ±$estimate mmHg, només la teva mitjana ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'Les lectures del maneguet a partir del $date proven v3 amb dades que no ha vist mai.';
+  }
 }

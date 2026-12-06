@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Hors ligne v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
   "hrvByDeviceTitle": "VFC du sommeil par appareil",
   "hrvByDeviceNote": "Chaque appareil mesure la VFC à sa manière : chaque ligne n'est comparée qu'à elle-même. La valeur du bracelet est estimée à partir du pouls au poignet.",
-  "hrvNightCount": "{count, plural, one{1 nuit} other{{count} nuits}}"
+  "hrvNightCount": "{count, plural, one{1 nuit} other{{count} nuits}}",
+  "bpOfflineV3Legend": "Estimation hors ligne v3 : heure, pouls, sa variabilité et phases harmoniques (recherche)",
+  "bpOfflineV3Average": "Hors ligne v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "bpOfflineV3Check": "v3 face à ton brassard, chaque mesure estimée à partir de ce qui précède : ±{estimate} mmHg, ta moyenne seule ±{baseline} · {count, plural, one{{count} mesure} other{{count} mesures}}",
+  "bpOfflineV3Fixed": "Depuis le {date}, mesures jamais vues par v3 : ±{estimate} mmHg, ta moyenne seule ±{baseline} · {count, plural, one{{count} mesure} other{{count} mesures}}",
+  "bpOfflineV3FixedNone": "Les mesures au brassard à partir du {date} testent v3 sur des données jamais vues."
 }

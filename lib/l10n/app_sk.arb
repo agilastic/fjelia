@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} many{{count} záznamu} other{{count} záznamov}}",
   "hrvByDeviceTitle": "HRV spánku podľa zariadenia",
   "hrvByDeviceNote": "Každé zariadenie meria HRV po svojom, preto sa každá čiara porovnáva len sama so sebou. Hodnota náramku je odhadnutá z pulzu na zápästí.",
-  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noci} many{{count} noci} other{{count} nocí}}"
+  "hrvNightCount": "{count, plural, one{1 noc} few{{count} noci} many{{count} noci} other{{count} nocí}}",
+  "bpOfflineV3Legend": "Offline odhad v3: denná doba, pulz, jeho variabilita a harmonické fázy (výskum)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamov}}",
+  "bpOfflineV3Check": "v3 oproti tvojej manžete, každé meranie odhadnuté len z predchádzajúcich: ±{estimate} mmHg, len tvoj priemer ±{baseline} · {count, plural, one{{count} meranie} few{{count} merania} other{{count} meraní}}",
+  "bpOfflineV3Fixed": "Od {date}, merania, ktoré v3 nikdy nevidel: ±{estimate} mmHg, len tvoj priemer ±{baseline} · {count, plural, one{{count} meranie} few{{count} merania} other{{count} meraní}}",
+  "bpOfflineV3FixedNone": "Merania manžetou od {date} testujú v3 na dátach, ktoré nikdy nevidel."
 }

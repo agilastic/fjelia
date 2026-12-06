@@ -11435,4 +11435,51 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bpOfflineV3Legend =>
+      'Estimativa offline v3: hora do dia, pulso, a sua variabilidade e fases harmónicas (investigação)';
+
+  @override
+  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registos',
+      one: '$count registo',
+    );
+    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Check(String estimate, String baseline, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medições',
+      one: '$count medição',
+    );
+    return 'v3 contra a tua braçadeira, cada medição estimada só com o que veio antes: ±$estimate mmHg, só a tua média ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3Fixed(
+    String date,
+    String estimate,
+    String baseline,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medições',
+      one: '$count medição',
+    );
+    return 'Desde $date, medições que a v3 nunca viu: ±$estimate mmHg, só a tua média ±$baseline · $_temp0';
+  }
+
+  @override
+  String bpOfflineV3FixedNone(String date) {
+    return 'As medições com braçadeira a partir de $date testam a v3 com dados que nunca viu.';
+  }
 }

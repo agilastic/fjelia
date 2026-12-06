@@ -4758,5 +4758,10 @@
   "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}",
   "hrvByDeviceTitle": "Søvn-HRV per enhet",
   "hrvByDeviceNote": "Hver enhet måler HRV på sin egen måte, så hver linje sammenlignes bare med seg selv. Armbåndets verdi er estimert fra pulsen ved håndleddet.",
-  "hrvNightCount": "{count, plural, one{1 natt} other{{count} netter}}"
+  "hrvNightCount": "{count, plural, one{1 natt} other{{count} netter}}",
+  "bpOfflineV3Legend": "Offline-estimat v3: tid på døgnet, puls, variasjonen og harmoniske faser (forskning)",
+  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} opptak} other{{count} opptak}}",
+  "bpOfflineV3Check": "v3 mot mansjetten din, hver måling estimert bare fra det som kom før: ±{estimate} mmHg, bare gjennomsnittet ditt ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
+  "bpOfflineV3Fixed": "Siden {date}, målinger v3 aldri har sett: ±{estimate} mmHg, bare gjennomsnittet ditt ±{baseline} · {count, plural, one{{count} måling} other{{count} målinger}}",
+  "bpOfflineV3FixedNone": "Mansjettmålinger fra {date} tester v3 på data den aldri har sett."
 }
