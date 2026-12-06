@@ -214,6 +214,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // For debugging what runs while locked (the 24 h blood pressure series).
+    log('[App] lifecycle ${state.name}');
     if (state == AppLifecycleState.resumed) {
       unawaited(ref.read(planProposalLifecycleProvider).foreground());
       unawaited(ref.read(fjeliaProProvider.notifier).refresh());

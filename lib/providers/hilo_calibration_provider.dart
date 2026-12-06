@@ -85,6 +85,7 @@ Future<void> hiloKeepRunning(
   if (!on) {
     await keepScreen(false);
     await background?.stop(hiloSeriesOwner);
+    log('[HiloAuto] background session off');
     return;
   }
   try {
@@ -97,6 +98,7 @@ Future<void> hiloKeepRunning(
       keepAlive: true,
       name: 'Fjelia',
     );
+    log('[HiloAuto] background session on');
   } catch (e) {
     log('[HiloAuto] background session unavailable: ${e.runtimeType}');
     await keepScreen(true);
