@@ -161,7 +161,7 @@ function flow() {
   });
   // (f) the estimate: anchor plus each column's weighted, standardised part.
   const mu = [.3, 0, 0, 62, 3.3, 0, 0, 0, 0], sd = [.46, .7, .7, 6, .4, .7, .7, .7, .7];
-  const w = [-5.6, -0.2, -1.8, 2.0, 1.5, 2.7, 1.7, 2.4, -0.1];
+  const w = [-6.1, 0.0, -1.7, 1.9, 1.5, 2.7, 0.0, 2.2, -0.2];
   const parts = cols.map(([, v], k) => w[k] * (v - mu[k]) / sd[k]);
   const anchor = 131;
   const est = anchor + parts.reduce((a, v) => a + v, 0);
@@ -287,7 +287,7 @@ ${p('bpm_sp1')}
 ${display(R`M_w(y)[n] = \frac{1}{w}\sum_{j=0}^{w-1} y\!\left[\min\!\bigl(N-1,\ \max(0,\ n - \lfloor w/2\rfloor + j)\bigr)\right], \qquad z = M_5\bigl(y - M_{150}(y)\bigr)`)}
 ${h3('bpm_h32')}
 ${p('bpm_sp2')}
-${display(R`\rho(k) = \frac{\sum_n (z_n - \bar z)(z_{n+k} - \bar z)}{\sum_n (z_n - \bar z)^2}, \qquad L = \operatorname*{arg\,max}_{\lfloor 60 f_s/180\rfloor \le k < \lfloor 60 f_s/35\rfloor} \rho(k)`)}
+${display(R`\rho(k) = \frac{\sum_{n=0}^{N-1-k} (z_n - \bar z)(z_{n+k} - \bar z)}{\sum_{n=0}^{N-1} (z_n - \bar z)^2}, \qquad L = \operatorname*{arg\,max}_{\lfloor 60 f_s/180\rfloor \le k < \lfloor 60 f_s/35\rfloor} \rho(k)`)}
 ${display(R`f_0 = \operatorname*{arg\,min}_{0 \le n < L} z_n, \qquad f_{j+1} = \operatorname*{arg\,min}_{f_j + \lfloor 0.7L\rfloor \,\le\, n \,<\, \min(N,\ f_j + \lfloor 1.3L\rfloor)} z_n`)}
 <figure class="plot">${rawSignal()}${cap('bpm_fig2').replace('<figcaption', '<figcaption id="f2"')}</figure>
 ${h3('bpm_h33')}
@@ -332,7 +332,7 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th></tr>
 </thead>
 <tbody>
-<tr><td data-i18n="bpm_rv">${t('bpm_rv')}</td><td>20</td><td>+0.6 ± 5.8</td><td><b>4.4</b></td><td>+1.8 ± 6.3</td><td>5.1</td></tr>
+<tr><td data-i18n="bpm_rv">${t('bpm_rv')}</td><td>20</td><td>+0.7 ± 5.7</td><td><b>4.3</b></td><td>+1.9 ± 6.1</td><td>5.1</td></tr>
 <tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>20</td><td>+0.6 ± 7.1</td><td>6.1</td><td>+2.9 ± 5.3</td><td><b>5.0</b></td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
@@ -341,15 +341,15 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr>
 </thead>
 <tbody>
-<tr><td><span data-i18n="bpm_night">${t('bpm_night')}</span></td><td>−5.6</td><td>−4.0</td></tr>
-<tr><td><code>day_sin</code></td><td>−0.2</td><td>−0.5</td></tr>
-<tr><td><code>day_cos</code></td><td>−1.8</td><td>−1.9</td></tr>
-<tr><td><code>hr</code></td><td>+2.0</td><td>+2.0</td></tr>
-<tr><td><code>ln_prv</code></td><td>+1.5</td><td>+1.0</td></tr>
-<tr><td><code>h2_cos</code></td><td>+2.7</td><td>+2.3</td></tr>
-<tr><td><code>h2_sin</code></td><td>+1.7</td><td>+1.4</td></tr>
-<tr><td><code>h3_cos</code></td><td>+2.4</td><td>+2.5</td></tr>
-<tr><td><code>h3_sin</code></td><td>−0.1</td><td>+0.2</td></tr>
+<tr><td><span data-i18n="bpm_night">${t('bpm_night')}</span></td><td>−6.1</td><td>−4.5</td></tr>
+<tr><td><code>day_sin</code></td><td>0.0</td><td>−0.4</td></tr>
+<tr><td><code>day_cos</code></td><td>−1.7</td><td>−1.7</td></tr>
+<tr><td><code>hr</code></td><td>+1.9</td><td>+1.8</td></tr>
+<tr><td><code>ln_prv</code></td><td>+1.5</td><td>+0.9</td></tr>
+<tr><td><code>h2_cos</code></td><td>+2.7</td><td>+2.1</td></tr>
+<tr><td><code>h2_sin</code></td><td>0.0</td><td>+0.1</td></tr>
+<tr><td><code>h3_cos</code></td><td>+2.2</td><td>+2.2</td></tr>
+<tr><td><code>h3_sin</code></td><td>−0.2</td><td>+0.1</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t3">${t('bpm_t3')}</p>
 ${p('bpm_e3')}
