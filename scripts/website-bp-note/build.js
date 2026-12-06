@@ -161,7 +161,7 @@ function flow() {
   });
   // (f) the estimate: anchor plus each column's weighted, standardised part.
   const mu = [.3, 0, 0, 62, 3.3, 0, 0, 0, 0], sd = [.46, .7, .7, 6, .4, .7, .7, .7, .7];
-  const w = [-6.1, 0.0, -1.7, 1.9, 1.5, 2.7, 0.0, 2.2, -0.2];
+  const w = [-6.2, 0.5, -1.4, 2.0, 1.2, 2.6, 0.5, 2.9, 0.2];
   const parts = cols.map(([, v], k) => w[k] * (v - mu[k]) / sd[k]);
   const anchor = 131;
   const est = anchor + parts.reduce((a, v) => a + v, 0);
@@ -332,8 +332,8 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th><th data-i18n="bpm_th_bias">${t('bpm_th_bias')}</th><th>MAE</th></tr>
 </thead>
 <tbody>
-<tr><td data-i18n="bpm_rv">${t('bpm_rv')}</td><td>20</td><td>+0.7 ± 5.7</td><td><b>4.3</b></td><td>+1.9 ± 6.1</td><td>5.1</td></tr>
-<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>20</td><td>+0.6 ± 7.1</td><td>6.1</td><td>+2.9 ± 5.3</td><td><b>5.0</b></td></tr>
+<tr><td data-i18n="bpm_rv">${t('bpm_rv')}</td><td>26</td><td>+0.2 ± 5.4</td><td><b>4.1</b></td><td>+2.0 ± 5.7</td><td><b>4.6</b></td></tr>
+<tr><td data-i18n="bpm_r3">${t('bpm_r3')}</td><td>26</td><td>+0.1 ± 6.6</td><td>5.7</td><td>+2.5 ± 5.2</td><td>4.7</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t2">${t('bpm_t2')}</p>
 <div class="table-wrap narrow"><table class="num">
@@ -341,15 +341,15 @@ ${p('bpm_e2')}
 <tr><th data-i18n="bpm_th_coef">${t('bpm_th_coef')}</th><th data-i18n="bpm_th_sbp">${t('bpm_th_sbp')}</th><th data-i18n="bpm_th_dbp">${t('bpm_th_dbp')}</th></tr>
 </thead>
 <tbody>
-<tr><td><span data-i18n="bpm_night">${t('bpm_night')}</span></td><td>−6.1</td><td>−4.5</td></tr>
-<tr><td><code>day_sin</code></td><td>0.0</td><td>−0.4</td></tr>
-<tr><td><code>day_cos</code></td><td>−1.7</td><td>−1.7</td></tr>
-<tr><td><code>hr</code></td><td>+1.9</td><td>+1.8</td></tr>
-<tr><td><code>ln_prv</code></td><td>+1.5</td><td>+0.9</td></tr>
-<tr><td><code>h2_cos</code></td><td>+2.7</td><td>+2.1</td></tr>
-<tr><td><code>h2_sin</code></td><td>0.0</td><td>+0.1</td></tr>
-<tr><td><code>h3_cos</code></td><td>+2.2</td><td>+2.2</td></tr>
-<tr><td><code>h3_sin</code></td><td>−0.2</td><td>+0.1</td></tr>
+<tr><td><span data-i18n="bpm_night">${t('bpm_night')}</span></td><td>−6.2</td><td>−4.8</td></tr>
+<tr><td><code>day_sin</code></td><td>+0.5</td><td>+0.1</td></tr>
+<tr><td><code>day_cos</code></td><td>−1.4</td><td>−1.6</td></tr>
+<tr><td><code>hr</code></td><td>+2.0</td><td>+2.0</td></tr>
+<tr><td><code>ln_prv</code></td><td>+1.2</td><td>+0.8</td></tr>
+<tr><td><code>h2_cos</code></td><td>+2.6</td><td>+2.0</td></tr>
+<tr><td><code>h2_sin</code></td><td>+0.5</td><td>+0.4</td></tr>
+<tr><td><code>h3_cos</code></td><td>+2.9</td><td>+2.5</td></tr>
+<tr><td><code>h3_sin</code></td><td>+0.2</td><td>+0.3</td></tr>
 </tbody></table></div>
 <p class="table-cap" data-i18n="bpm_t3">${t('bpm_t3')}</p>
 ${p('bpm_e3')}
