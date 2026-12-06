@@ -223,16 +223,20 @@ struct BeltShift {
 
 /// The states a measurement goes through.
 enum BeltTracking: String {
-  case initializing, calibrating, tracking, lowConfidence, trackingLost, stopped, unavailable
+  case initializing, calibrating, tracking, lowConfidence, held, trackingLost, stopped, unavailable
 }
 
 /// Turns frame shifts into a belt speed: frames that are blurred, covered
 /// or shaken are left out, the belt's direction is learned from the
 /// movement itself, the speed is the median over the last second, and the
-/// distance only grows over stretches the speed was measured.
+/// distance only grows over stretches the speed was measured. A belt with
+/// texture in one place only (a label) is measured once a revolution; in
+/// between, the last speed is held for at most [holdSeconds], marked as
+/// held.
 final class BeltSpeedEstimator {
   struct Reading {
     let speed: Double?  // m/s along the belt; nil when not measured
+    let held: Bool  // the last measured speed, not measured now
     let distance: Double  // metres over measured stretches
     let invalidSeconds: Double
     let confidence: Double  // 0…1
@@ -244,6 +248,11 @@ final class BeltSpeedEstimator {
   var maxRotation = 0.35
   /// Multiplies every speed; 1 until a known treadmill speed calibrates it.
   var scale = 1.0
+  /// How long the last measured speed is held while the belt shows no
+  /// texture: about one revolution of a belt at walking pace.
+  var holdSeconds = 3.0
+  /// Clear frames within the last second that make a speed.
+  var minFrames = 5
 
   private var recent: [(time: Double, speed: Double, valid: Bool, prominence: Double)] = []
   private var direction: simd_double2?
@@ -252,6 +261,7 @@ final class BeltSpeedEstimator {
   private(set) var invalidSeconds = 0.0
   private var lastTime: Double?
   private var lastSpeed: Double?
+  private var measured: (time: Double, speed: Double)?
 
   func reset() {
     recent = []
@@ -261,6 +271,7 @@ final class BeltSpeedEstimator {
     invalidSeconds = 0
     lastTime = nil
     lastSpeed = nil
+    measured = nil
   }
 
   /// Adds one frame; the reading reflects the last second.
@@ -279,9 +290,18 @@ final class BeltSpeedEstimator {
 
     let good = recent.filter { $0.valid }.map { $0.speed }.sorted()
     let share = Double(good.count) / Double(max(recent.count, 1))
-    var speed: Double? = good.isEmpty || share < 0.3 ? nil : good[good.count / 2]
+    // A label passing the patch gives a few clear frames a revolution;
+    // their share of the second only lowers the confidence.
+    var speed: Double? = good.count < minFrames ? nil : good[good.count / 2]
     if let v = speed, abs(v) < 0.05 { speed = 0 }
     if let v = speed, v < 0 { speed = nil }  // against the learned direction
+    var held = false
+    if let v = speed {
+      measured = (s.time, v)
+    } else if let m = measured, s.time - m.time <= holdSeconds {
+      speed = m.speed
+      held = true
+    }
 
     if let t = lastTime {
       let dt = s.time - t
@@ -293,7 +313,8 @@ final class BeltSpeedEstimator {
     lastSpeed = speed
 
     let prominence = recent.map { $0.prominence }.sorted()[recent.count / 2]
-    let confidence = speed == nil ? 0 : min(1, share * min(1, prominence / (2 * minProminence)))
+    let confidence =
+      speed == nil ? 0 : held ? 0.5 : min(1, share * min(1, prominence / (2 * minProminence)))
     let state: BeltTracking
     if direction == nil && speed.map({ $0 > 0.3 }) != true {
       state = speed == 0 ? .stopped : .calibrating
@@ -301,11 +322,13 @@ final class BeltSpeedEstimator {
       state = .trackingLost
     } else if speed == 0 {
       state = .stopped
+    } else if held {
+      state = .held
     } else {
       state = confidence < 0.5 ? .lowConfidence : .tracking
     }
     return Reading(
-      speed: speed, distance: distance, invalidSeconds: invalidSeconds,
+      speed: speed, held: held, distance: distance, invalidSeconds: invalidSeconds,
       confidence: confidence, state: state)
   }
 }

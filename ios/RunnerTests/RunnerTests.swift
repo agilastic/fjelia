@@ -71,15 +71,24 @@ class RunnerTests: XCTestCase {
           rotation: 0.05))
     }
     XCTAssertEqual(r.speed!, 2.5, accuracy: 1e-9)
-    XCTAssertEqual(r.distance, 2.5 * 119 / 60, accuracy: 0.01)
+    // From the fifth clear frame on, the first to make a speed.
+    XCTAssertEqual(r.distance, 2.5 * 115 / 60, accuracy: 0.01)
     XCTAssertEqual(r.state, .tracking)
-    // Feet over the patch: no speed, and the time counts as invalid.
-    for i in 120..<240 {
+    // Feet over the patch: the last speed is held for up to three seconds,
+    // then there is none, and that time counts as invalid.
+    var heldSeen = false
+    for i in 120..<480 {
       r = estimator.add(
         BeltShift(
           time: Double(i) / 60, du: 0, dv: 2.5 / 60, elapsed: 1.0 / 60, prominence: 6, occluded: 0.5,
           rotation: 0.05))
+      if r.held {
+        heldSeen = true
+        XCTAssertEqual(r.speed!, 2.5, accuracy: 1e-9)
+        XCTAssertEqual(r.state, .held)
+      }
     }
+    XCTAssertTrue(heldSeen)
     XCTAssertNil(r.speed)
     XCTAssertEqual(r.state, .trackingLost)
     XCTAssertGreaterThan(r.invalidSeconds, 1)
@@ -94,5 +103,26 @@ class RunnerTests: XCTestCase {
     }
     XCTAssertEqual(r.speed, 0)
     XCTAssertGreaterThan(distance, 0)
+  }
+
+  func testAPlainBeltWithOneLabelIsMeasuredOnceARevolutionAndHeldBetween() {
+    let estimator = BeltSpeedEstimator()
+    var r: BeltSpeedEstimator.Reading!
+    var lost = 0
+    // 3 m belt at 2 m/s: the label is in the patch 0.2 s of every 1.5 s;
+    // the rest of the belt shows no texture (no clear peak).
+    for i in 0..<(60 * 12) {
+      let t = Double(i) / 60
+      let label = t.truncatingRemainder(dividingBy: 1.5) < 0.2
+      r = estimator.add(
+        BeltShift(
+          time: t, du: 0, dv: label ? 2.0 / 60 : 0, elapsed: 1.0 / 60,
+          prominence: label ? 8 : 1.1, occluded: 0, rotation: 0.05))
+      if t > 3 && r.speed == nil { lost += 1 }
+    }
+    XCTAssertEqual(lost, 0)
+    XCTAssertEqual(r.speed!, 2.0, accuracy: 1e-9)
+    // About 2 m/s over the 12 s, less the start before the first label.
+    XCTAssertEqual(r.distance, 2.0 * 12, accuracy: 2.5)
   }
 }

@@ -8,7 +8,8 @@ import simd
 /// Prototype: the treadmill belt's speed from the iPhone's LiDAR camera.
 /// The LiDAR depth gives the belt's plane and so the metric scale and the
 /// feet above it; the video gives the belt's movement, by phase correlation
-/// of a straightened 40 × 40 cm patch from frame to frame. Nothing is sent
+/// of a straightened 40 × 40 cm patch from frame to frame; the flashlight
+/// lights the belt so that its grain shows at a short exposure. Nothing is sent
 /// anywhere and no image is stored; a measurement log (numbers only) can be
 /// written to the app's documents for analysis.
 enum BeltSpeedChannel {
@@ -71,8 +72,9 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     var exposure = ""
   }
 
-  /// Side of the straightened patch in pixels, and of the patch in metres.
-  static let side = 128
+  /// Side of the straightened patch in pixels, and of the patch in metres:
+  /// 1.6 mm a pixel, fine enough for the grain of a plain belt.
+  static let side = 256
   static let patchSize = 0.40
 
   let session = AVCaptureSession()
@@ -111,6 +113,28 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
 
   func resetDistance() { dataQueue.async { self.estimator.reset() } }
 
+  /// The flashlight on the belt: a plain black belt shows its grain only
+  /// when lit. On by default.
+  private(set) var light = true
+  func setLight(_ on: Bool) {
+    light = on
+    sessionQueue.async {
+      self.applyLight()
+      // The exposure follows the new brightness.
+      self.sessionQueue.asyncAfter(deadline: .now() + 0.6) { self.shortenExposure() }
+    }
+  }
+
+  private func applyLight() {
+    guard let device, device.hasTorch, (try? device.lockForConfiguration()) != nil else { return }
+    if light {
+      try? device.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
+    } else {
+      device.torchMode = .off
+    }
+    device.unlockForConfiguration()
+  }
+
   /// Calibrates against the treadmill's own display: the speed now shown,
   /// in km/h.
   func calibrate(kmh: Double) {
@@ -134,7 +158,7 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
         let url = folder.appendingPathComponent("belt-\(formatter.string(from: Date())).csv")
         FileManager.default.createFile(
           atPath: url.path,
-          contents: "time,du,dv,elapsed,prominence,occluded,rotation,speed,distance,state,confidence,scale\n"
+          contents: "time,du,dv,elapsed,prominence,occluded,rotation,speed,distance,state,confidence,scale,light\n"
             .data(using: .utf8))
         log = try? FileHandle(forWritingTo: url)
         log?.seekToEndOfFile()
@@ -152,8 +176,11 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     sessionQueue.async {
       self.configure()
       self.session.startRunning()
+      self.applyLight()
       // Exposure: as short as the light allows, so the moving belt is sharp.
-      self.sessionQueue.asyncAfter(deadline: .now() + 1) { self.shortenExposure() }
+      // It is measured once the automatic exposure has settled on the lit
+      // belt.
+      self.sessionQueue.asyncAfter(deadline: .now() + 1.5) { self.shortenExposure() }
     }
     if motion.isDeviceMotionAvailable {
       motion.deviceMotionUpdateInterval = 1.0 / 60
@@ -163,7 +190,13 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
 
   func stop() {
     motion.stopDeviceMotionUpdates()
-    sessionQueue.async { self.session.stopRunning() }
+    sessionQueue.async {
+      if let device = self.device, device.hasTorch, (try? device.lockForConfiguration()) != nil {
+        device.torchMode = .off
+        device.unlockForConfiguration()
+      }
+      self.session.stopRunning()
+    }
     _ = setLogging(false)
   }
 
@@ -221,6 +254,13 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
 
   private func shortenExposure() {
     guard let device, (try? device.lockForConfiguration()) != nil else { return }
+    // From the automatic exposure for the current light.
+    if device.exposureMode == .custom, device.isExposureModeSupported(.continuousAutoExposure) {
+      device.exposureMode = .continuousAutoExposure
+      device.unlockForConfiguration()
+      sessionQueue.asyncAfter(deadline: .now() + 0.8) { self.shortenExposure() }
+      return
+    }
     let format = device.activeFormat
     let wanted = CMTimeMaximum(format.minExposureDuration, CMTime(value: 1, timescale: 1000))
     let now = device.exposureDuration.seconds
@@ -368,10 +408,10 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     status.occluded = occluded
     if let log {
       let line = String(
-        format: "%.4f,%.5f,%.5f,%.4f,%.2f,%.3f,%.3f,%@,%.2f,%@,%.2f,%.4f\n", time, frame.du, frame.dv,
-        elapsed, shift.prominence, occluded, rotation,
+        format: "%.4f,%.5f,%.5f,%.4f,%.2f,%.3f,%.3f,%@,%.2f,%@,%.2f,%.4f,%d\n", time, frame.du,
+        frame.dv, elapsed, shift.prominence, occluded, rotation,
         reading.speed.map { String(format: "%.3f", $0) } ?? "", reading.distance,
-        reading.state.rawValue, reading.confidence, estimator.scale)
+        reading.state.rawValue, reading.confidence, estimator.scale, light ? 1 : 0)
       log.write(line.data(using: .utf8)!)
     }
     publish()
@@ -397,6 +437,7 @@ final class BeltSpeedViewController: UIViewController {
   private let detailLabel = UILabel()
   private let diagnosticsLabel = UILabel()
   private var logButton: UIButton!
+  private var lightButton: UIButton!
   private var logging = false
 
   override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
@@ -437,9 +478,10 @@ final class BeltSpeedViewController: UIViewController {
       return b
     }
     logButton = button("Log", #selector(toggleLog))
+    lightButton = button("Light off", #selector(toggleLight))
     let buttons = UIStackView(arrangedSubviews: [
       button("Close", #selector(close)), button("Reset", #selector(reset)),
-      button("Calibrate", #selector(calibrate)), logButton,
+      button("Calibrate", #selector(calibrate)), lightButton, logButton,
     ])
     buttons.distribution = .fillEqually
     buttons.spacing = 8
@@ -483,7 +525,7 @@ final class BeltSpeedViewController: UIViewController {
   private func show(_ s: BeltSpeedCamera.Status) {
     if let r = s.reading {
       if let v = r.speed {
-        speedLabel.text = String(format: "%.1f km/h", v * 3.6)
+        speedLabel.text = String(format: r.held ? "%.1f km/h ·" : "%.1f km/h", v * 3.6)
         let pace = v > 0.3 ? 1000 / v : 0
         detailLabel.text =
           (v > 0.3 ? String(format: "%d:%02d /km", Int(pace) / 60, Int(pace) % 60) : "--:-- /km")
@@ -529,6 +571,11 @@ final class BeltSpeedViewController: UIViewController {
 
   @objc private func close() { dismiss(animated: true) }
   @objc private func reset() { camera.resetDistance() }
+
+  @objc private func toggleLight() {
+    camera.setLight(!camera.light)
+    lightButton.configuration?.title = camera.light ? "Light off" : "Light on"
+  }
 
   @objc private func toggleLog() {
     logging.toggle()
