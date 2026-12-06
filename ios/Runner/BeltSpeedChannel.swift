@@ -98,14 +98,23 @@ final class BeltSpeedReadings: NSObject, FlutterStreamHandler {
     return nil
   }
 
+  /// Also when nothing is measured yet: what the camera sees, for the log.
   func send(_ status: BeltSpeedCamera.Status) {
-    guard let sink, let r = status.reading else { return }
+    guard let sink else { return }
+    let r = status.reading
     sink([
-      "speed": r.speed as Any? ?? NSNull(),
-      "held": r.held,
-      "state": r.state.rawValue,
-      "confidence": r.confidence,
-      "distance": r.distance,
+      "speed": r?.speed as Any? ?? NSNull(),
+      "held": r?.held ?? false,
+      "state": r?.state.rawValue ?? (status.corners.isEmpty ? "initializing" : "calibrating"),
+      "confidence": r?.confidence ?? 0,
+      "distance": r?.distance ?? 0,
+      "fps": status.fps,
+      "belt": status.distanceToBelt as Any? ?? NSNull(),
+      "patch": !status.corners.isEmpty,
+      "prominence": status.prominence,
+      "covered": status.occluded,
+      "light": status.torchOn,
+      "error": status.error as Any? ?? NSNull(),
     ])
   }
 }
@@ -132,6 +141,8 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     var torchOn = false
     var torchAllowed = true
     var torchRestarts = 0
+    /// The camera session's last error or interruption, for the log.
+    var error: String?
   }
 
   /// Side of the straightened patch in pixels, and of the patch in metres:
@@ -236,7 +247,30 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     return name
   }
 
+  private var observers: [NSObjectProtocol] = []
+
   func start() {
+    let center = NotificationCenter.default
+    observers = [
+      center.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) {
+        [weak self] note in
+        let error = note.userInfo?[AVCaptureSessionErrorKey] as? NSError
+        NSLog("[BeltSpeed] session error %@", error?.localizedDescription ?? "?")
+        self?.dataQueue.async { self?.status.error = "session error \(error?.code ?? 0)" }
+      },
+      center.addObserver(forName: AVCaptureSession.wasInterruptedNotification, object: session, queue: nil) {
+        [weak self] note in
+        let reason = (note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? Int) ?? -1
+        NSLog("[BeltSpeed] session interrupted reason %d", reason)
+        self?.dataQueue.async { self?.status.error = "interrupted \(reason)" }
+      },
+      center.addObserver(forName: AVCaptureSession.interruptionEndedNotification, object: session, queue: nil) {
+        [weak self] _ in
+        NSLog("[BeltSpeed] session interruption ended")
+        self?.dataQueue.async { self?.status.error = nil }
+      },
+    ]
+    NSLog("[BeltSpeed] start")
     estimator.scale = UserDefaults.standard.object(forKey: "belt_speed_scale") as? Double ?? 1
     // The belt's length, learned from its label in earlier sessions.
     estimator.rawLengths = UserDefaults.standard.array(forKey: "belt_lengths_raw") as? [Double] ?? []
@@ -261,6 +295,9 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
   }
 
   func stop() {
+    NSLog("[BeltSpeed] stop")
+    observers.forEach { NotificationCenter.default.removeObserver($0) }
+    observers = []
     motion.stopDeviceMotionUpdates()
     sessionQueue.async {
       if let device = self.device, device.hasTorch, (try? device.lockForConfiguration()) != nil {

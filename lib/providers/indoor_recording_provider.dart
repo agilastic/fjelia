@@ -11,6 +11,7 @@ import 'package:uuid/uuid.dart';
 import '../db/database.dart' show TrainingSession;
 
 import 'package:fjelia_core/models/concept2.dart';
+import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/models/ftms.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
 import 'package:fjelia_core/models/rowing_stroke_average.dart';
@@ -655,7 +656,17 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   Future<void> _startCamera() async {
     final camera = ref.read(beltSpeedCameraProvider);
     await _beltSpeed?.cancel();
+    var logged = DateTime(0);
     _beltSpeed = camera.readings.listen((r) {
+      final now = DateTime.now();
+      if (now.difference(logged).inSeconds >= 2 ||
+          r.measuring != _camera?.measuring) {
+        logged = now;
+        log(
+          '[Camera] ${r.state} speed=${r.speed?.toStringAsFixed(2)} '
+          'held=${r.held} ${r.details}',
+        );
+      }
       _camera = r;
       final speed = r.speed;
       if (speed != null && speed >= 0) {
@@ -667,7 +678,13 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       }
       _publish();
     });
-    await camera.start();
+    log('[Camera] start');
+    try {
+      await camera.start();
+    } catch (e) {
+      log('[Camera] start failed: $e');
+      rethrow;
+    }
     _cameraOn = true;
   }
 
@@ -677,6 +694,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     _camera = null;
     if (!_cameraOn) return;
     _cameraOn = false;
+    log('[Camera] stop');
     await ref.read(beltSpeedCameraProvider).stop();
   }
 

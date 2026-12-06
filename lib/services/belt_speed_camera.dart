@@ -10,6 +10,7 @@ class BeltSpeedReading {
     required this.state,
     this.held = false,
     this.confidence = 0,
+    this.details = const {},
   });
 
   /// Metres a second along the belt; null when the belt is not measured.
@@ -22,6 +23,11 @@ class BeltSpeedReading {
   final bool held;
   final double confidence;
 
+  /// What the camera sees (frames a second, distance to the belt, whether
+  /// the measured patch fits in the picture, the light, errors), for the
+  /// log.
+  final Map<String, Object?> details;
+
   /// Whether the camera sees the belt well enough to give a speed.
   bool get measuring => speed != null;
 
@@ -33,6 +39,19 @@ class BeltSpeedReading {
       state: event['state'] as String? ?? 'initializing',
       held: event['held'] == true,
       confidence: (event['confidence'] as num?)?.toDouble() ?? 0,
+      details: {
+        for (final key in const [
+          'fps',
+          'belt',
+          'patch',
+          'prominence',
+          'covered',
+          'light',
+          'error',
+          'distance',
+        ])
+          key: event[key],
+      },
     );
   }
 }
