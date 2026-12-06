@@ -42,6 +42,9 @@ import shared_preferences_foundation
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LocalModelChannel") {
       LocalModelChannel.register(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BeltSpeedChannel") {
+      BeltSpeedChannel.register(messenger: registrar.messenger())
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PdfTextChannel") {
       PdfTextChannel.register(messenger: registrar.messenger())
     }

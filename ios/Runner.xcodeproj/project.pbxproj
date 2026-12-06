@@ -20,6 +20,8 @@
 		A1F6000000000000000000BB /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1F5000000000000000000AA /* Localizable.strings */; };
 		A2F100000000000000000001 /* FjeliaMLX in Frameworks */ = {isa = PBXBuildFile; productRef = A2F400000000000000000001 /* FjeliaMLX */; };
 		A2F100000000000000000002 /* LocalModelChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F200000000000000000001 /* LocalModelChannel.swift */; };
+		A2F100000000000000000011 /* BeltSpeedChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F200000000000000000011 /* BeltSpeedChannel.swift */; };
+		A2F100000000000000000010 /* BeltSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F200000000000000000010 /* BeltSpeed.swift */; };
 		D71BA4D6F8F474CB15F3E8F2 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 812CEC8A7D04C562AB6D9DA6 /* Pods_RunnerTests.framework */; };
 		F78710A26F0B4F95191FA461 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8CAE21C5D26616BFA3AF4BD /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
@@ -96,6 +98,8 @@
 		A1F411000000000000000011 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1F412000000000000000012 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A2F200000000000000000001 /* LocalModelChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelChannel.swift; sourceTree = "<group>"; };
+		A2F200000000000000000011 /* BeltSpeedChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeltSpeedChannel.swift; sourceTree = "<group>"; };
+		A2F200000000000000000010 /* BeltSpeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeltSpeed.swift; sourceTree = "<group>"; };
 		B3396817D3FB832B33D50670 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		C7E2AB8B4ABE7A1BC0C53312 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		F54F3E28DD126AB291FE32E7 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
@@ -169,6 +173,8 @@
 			isa = PBXGroup;
 			children = (
 				A2F200000000000000000001 /* LocalModelChannel.swift */,
+				A2F200000000000000000011 /* BeltSpeedChannel.swift */,
+				A2F200000000000000000010 /* BeltSpeed.swift */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				A1F2000000000000000000AA /* InfoPlist.strings */,
 				A1F5000000000000000000AA /* Localizable.strings */,
@@ -442,6 +448,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A2F100000000000000000002 /* LocalModelChannel.swift in Sources */,
+				A2F100000000000000000011 /* BeltSpeedChannel.swift in Sources */,
+				A2F100000000000000000010 /* BeltSpeed.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,

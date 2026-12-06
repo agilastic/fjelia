@@ -17,6 +17,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../providers/user_profile_provider.dart';
 import '../../providers/day_data_provider.dart';
 import '../../widgets/activity_file_import_sheet.dart';
+import 'belt_speed_prototype_tile.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/settings_widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -244,6 +245,7 @@ class DeveloperPage extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showAppSheet(context, const HiloArchivePage()),
           ),
+          const BeltSpeedPrototypeTile(),
           SectionLabel(l10n.support),
           ListTile(
             title: Text(l10n.reportBug),

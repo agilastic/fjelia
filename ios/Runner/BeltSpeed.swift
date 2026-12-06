@@ -1,0 +1,311 @@
+import Accelerate
+import Foundation
+import simd
+
+/// The treadmill belt as the camera sees it: a plane in camera coordinates
+/// (x right, y down, z forward, metres), found in the LiDAR depth map.
+/// Everything here is plain maths, so that it can be tested without a
+/// camera.
+struct BeltPlane {
+  /// Unit normal; `normal · X + offset = 0` for points X on the plane.
+  let normal: simd_double3
+  let offset: Double
+
+  /// Signed distance of [point] from the plane, positive on the camera's
+  /// side: a foot above the belt is positive.
+  func height(of point: simd_double3) -> Double {
+    let s = simd_dot(normal, point) + offset
+    return offset >= 0 ? s : -s
+  }
+
+  /// Where the ray through [direction] from the camera meets the plane;
+  /// nil when it runs parallel to it or meets it behind the camera.
+  func intersect(_ direction: simd_double3) -> simd_double3? {
+    let denominator = simd_dot(normal, direction)
+    guard abs(denominator) > 1e-9 else { return nil }
+    let t = -offset / denominator
+    return t > 0 ? direction * t : nil
+  }
+
+  /// Least squares fit of z = a·x + b·y + c to [points], then a refit
+  /// without the points more than [tolerance] metres off the first fit
+  /// (feet, legs). Nil with fewer than 30 points or a degenerate fit.
+  static func fit(_ points: [simd_double3], tolerance: Double = 0.03) -> BeltPlane? {
+    guard let first = fitOnce(points) else { return nil }
+    let kept = points.filter { abs(first.height(of: $0)) <= tolerance }
+    return kept.count >= points.count / 2 ? fitOnce(kept) ?? first : first
+  }
+
+  private static func fitOnce(_ points: [simd_double3]) -> BeltPlane? {
+    guard points.count >= 30 else { return nil }
+    var m = simd_double3x3()
+    var v = simd_double3()
+    for p in points {
+      let row = simd_double3(p.x, p.y, 1)
+      m += simd_double3x3(rows: [row * row.x, row * row.y, row * row.z])
+      v += row * p.z
+    }
+    guard abs(m.determinant) > 1e-12 else { return nil }
+    let abc = m.inverse * v
+    // z = a x + b y + c  ⇔  a x + b y − z + c = 0
+    let raw = simd_double3(abc.x, abc.y, -1)
+    let length = simd_length(raw)
+    return BeltPlane(normal: raw / length, offset: abc.z / length)
+  }
+}
+
+/// A pinhole camera: focal lengths and principal point in pixels.
+struct PinholeCamera {
+  let fx, fy, cx, cy: Double
+
+  /// The direction from the camera through pixel (u, v).
+  func ray(u: Double, v: Double) -> simd_double3 {
+    simd_double3((u - cx) / fx, (v - cy) / fy, 1)
+  }
+
+  /// The pixel a point in camera coordinates is seen at.
+  func project(_ p: simd_double3) -> (u: Double, v: Double) {
+    (fx * p.x / p.z + cx, fy * p.y / p.z + cy)
+  }
+
+  /// The same camera for an image scaled by [factor] (a depth map is
+  /// smaller than the video frame).
+  func scaled(_ factor: Double) -> PinholeCamera {
+    PinholeCamera(fx: fx * factor, fy: fy * factor, cx: cx * factor, cy: cy * factor)
+  }
+}
+
+/// The square patch of belt that is measured: [size] metres on a side,
+/// centred where the ray through the chosen pixel meets the belt. Its
+/// corners are returned in image pixels, so the patch can be cut out and
+/// straightened to a top-down view in which one pixel is a known length.
+struct BeltPatch {
+  let center: simd_double3
+  let axisU, axisV: simd_double3
+  let size: Double
+
+  init?(plane: BeltPlane, camera: PinholeCamera, u: Double, v: Double, size: Double) {
+    guard let c = plane.intersect(camera.ray(u: u, v: v)) else { return nil }
+    // The image's x axis laid onto the belt, and the belt's own second axis.
+    let x = simd_double3(1, 0, 0)
+    let onPlane = x - plane.normal * simd_dot(plane.normal, x)
+    guard simd_length(onPlane) > 1e-6 else { return nil }
+    center = c
+    axisU = simd_normalize(onPlane)
+    axisV = simd_normalize(simd_cross(plane.normal, axisU))
+    self.size = size
+  }
+
+  /// Corner on the belt at (s, t) in units of half the size, each −1 or 1.
+  func corner(_ s: Double, _ t: Double) -> simd_double3 {
+    center + axisU * (s * size / 2) + axisV * (t * size / 2)
+  }
+
+  /// Whether a point on (or above) the belt lies inside the patch.
+  func contains(_ p: simd_double3) -> Bool {
+    let d = p - center
+    return abs(simd_dot(d, axisU)) <= size / 2 && abs(simd_dot(d, axisV)) <= size / 2
+  }
+}
+
+/// How far one square grey image is shifted against the previous one, by
+/// phase correlation: the peak of the inverse transform of the normalised
+/// cross-power spectrum. The images are side × side, side a power of two.
+final class PhaseCorrelator {
+  let side: Int
+  private let log2Side: vDSP_Length
+  private let setup: FFTSetup
+  private let window: [Float]
+  private var previous: (real: [Float], imag: [Float])?
+
+  init(side: Int) {
+    precondition(side > 0 && side & (side - 1) == 0, "side must be a power of two")
+    self.side = side
+    log2Side = vDSP_Length(log2(Double(side)))
+    setup = vDSP_create_fftsetup(log2Side, FFTRadix(kFFTRadix2))!
+    // A 2-D Hann window keeps the patch's edges from looking like a shift
+    // of zero.
+    let hann = (0..<side).map { 0.5 - 0.5 * cos(2 * Float.pi * Float($0) / Float(side)) }
+    var w = [Float](repeating: 0, count: side * side)
+    for y in 0..<side { for x in 0..<side { w[y * side + x] = hann[x] * hann[y] } }
+    window = w
+  }
+
+  deinit { vDSP_destroy_fftsetup(setup) }
+
+  func reset() { previous = nil }
+
+  /// The shift of [pixels] (row-major, side × side) against the previous
+  /// image in pixels, with the peak's prominence (its height over the
+  /// next-highest peak away from it, 1 when there is no clear peak); nil
+  /// for the first image.
+  func shift(_ pixels: [Float]) -> (dx: Double, dy: Double, prominence: Double)? {
+    let n = side * side
+    var mean: Float = 0
+    vDSP_meanv(pixels, 1, &mean, vDSP_Length(n))
+    var real = [Float](repeating: 0, count: n)
+    for i in 0..<n { real[i] = (pixels[i] - mean) * window[i] }
+    var imag = [Float](repeating: 0, count: n)
+    fft(&real, &imag, inverse: false)
+    defer { previous = (real, imag) }
+    guard let (pr, pi) = previous else { return nil }
+
+    // R = F_previous · conj(F_current), normalised to unit magnitude.
+    var cr = [Float](repeating: 0, count: n)
+    var ci = [Float](repeating: 0, count: n)
+    for i in 0..<n {
+      let a = pr[i], b = pi[i], c = real[i], d = -imag[i]
+      let re = a * c - b * d, im = a * d + b * c
+      let m = sqrt(re * re + im * im) + 1e-12
+      cr[i] = re / m
+      ci[i] = im / m
+    }
+    fft(&cr, &ci, inverse: true)
+
+    var best = 0
+    for i in 1..<n where cr[i] > cr[best] { best = i }
+    let by = best / side, bx = best % side
+    // The highest value at least three pixels from the peak.
+    var second: Float = 0
+    for i in 0..<n {
+      let y = i / side, x = i % side
+      let ddx = min(abs(x - bx), side - abs(x - bx)), ddy = min(abs(y - by), side - abs(y - by))
+      if (ddx > 2 || ddy > 2) && cr[i] > second { second = cr[i] }
+    }
+    func at(_ x: Int, _ y: Int) -> Double {
+      Double(cr[((y + side) % side) * side + (x + side) % side])
+    }
+    // A parabola through the peak and its neighbours, along each axis.
+    func refine(_ l: Double, _ c: Double, _ r: Double) -> Double {
+      let denominator = l - 2 * c + r
+      return abs(denominator) < 1e-12 ? 0 : 0.5 * (l - r) / denominator
+    }
+    let fx = Double(bx) + refine(at(bx - 1, by), at(bx, by), at(bx + 1, by))
+    let fy = Double(by) + refine(at(bx, by - 1), at(bx, by), at(bx, by + 1))
+    // The peak sits at minus the shift, wrapped around the image.
+    func signed(_ p: Double) -> Double {
+      let wrapped = p > Double(side) / 2 ? p - Double(side) : p
+      return -wrapped
+    }
+    let peak = Double(cr[best])
+    let prominence = second > 0 ? peak / Double(second) : 1
+    return (signed(fx), signed(fy), prominence)
+  }
+
+  private func fft(_ real: inout [Float], _ imag: inout [Float], inverse: Bool) {
+    real.withUnsafeMutableBufferPointer { r in
+      imag.withUnsafeMutableBufferPointer { i in
+        var split = DSPSplitComplex(realp: r.baseAddress!, imagp: i.baseAddress!)
+        vDSP_fft2d_zip(
+          setup, &split, 1, 0, log2Side, log2Side,
+          FFTDirection(inverse ? kFFTDirection_Inverse : kFFTDirection_Forward))
+      }
+    }
+  }
+}
+
+/// One frame's measurement of the belt.
+struct BeltShift {
+  /// Seconds since some fixed moment (the frame's presentation time).
+  let time: Double
+  /// The belt's movement since the previous frame on the belt, metres, in
+  /// the patch's two axes.
+  let du, dv: Double
+  /// Seconds since the previous frame.
+  let elapsed: Double
+  /// How clear the correlation peak was (1 = no clear peak).
+  let prominence: Double
+  /// The share of the patch covered by something above the belt (feet).
+  let occluded: Double
+  /// The phone's rotation rate, radians per second (vibration).
+  let rotation: Double
+}
+
+/// The states a measurement goes through.
+enum BeltTracking: String {
+  case initializing, calibrating, tracking, lowConfidence, trackingLost, stopped, unavailable
+}
+
+/// Turns frame shifts into a belt speed: frames that are blurred, covered
+/// or shaken are left out, the belt's direction is learned from the
+/// movement itself, the speed is the median over the last second, and the
+/// distance only grows over stretches the speed was measured.
+final class BeltSpeedEstimator {
+  struct Reading {
+    let speed: Double?  // m/s along the belt; nil when not measured
+    let distance: Double  // metres over measured stretches
+    let invalidSeconds: Double
+    let confidence: Double  // 0…1
+    let state: BeltTracking
+  }
+
+  var minProminence = 2.0
+  var maxOccluded = 0.15
+  var maxRotation = 0.35
+  /// Multiplies every speed; 1 until a known treadmill speed calibrates it.
+  var scale = 1.0
+
+  private var recent: [(time: Double, speed: Double, valid: Bool, prominence: Double)] = []
+  private var direction: simd_double2?
+  private var directionSum = simd_double2()
+  private(set) var distance = 0.0
+  private(set) var invalidSeconds = 0.0
+  private var lastTime: Double?
+  private var lastSpeed: Double?
+
+  func reset() {
+    recent = []
+    direction = nil
+    directionSum = simd_double2()
+    distance = 0
+    invalidSeconds = 0
+    lastTime = nil
+    lastSpeed = nil
+  }
+
+  /// Adds one frame; the reading reflects the last second.
+  func add(_ s: BeltShift) -> Reading {
+    let valid = s.elapsed > 0 && s.elapsed < 0.2 && s.prominence >= minProminence
+      && s.occluded <= maxOccluded && s.rotation <= maxRotation
+    let velocity = simd_double2(s.du, s.dv) / max(s.elapsed, 1e-6)
+    // The belt moves one way: learn which from the first clear movement.
+    if valid && simd_length(velocity) > 0.3 {
+      directionSum += simd_normalize(velocity) * simd_length(velocity)
+      if simd_length(directionSum) > 3 { direction = simd_normalize(directionSum) }
+    }
+    let along = direction.map { simd_dot(velocity, $0) } ?? simd_length(velocity)
+    recent.append((s.time, along * scale, valid, s.prominence))
+    recent.removeAll { s.time - $0.time > 1.0 }
+
+    let good = recent.filter { $0.valid }.map { $0.speed }.sorted()
+    let share = Double(good.count) / Double(max(recent.count, 1))
+    var speed: Double? = good.isEmpty || share < 0.3 ? nil : good[good.count / 2]
+    if let v = speed, abs(v) < 0.05 { speed = 0 }
+    if let v = speed, v < 0 { speed = nil }  // against the learned direction
+
+    if let t = lastTime {
+      let dt = s.time - t
+      if dt > 0 && dt < 1 {
+        if let v = speed, let p = lastSpeed { distance += (v + p) / 2 * dt } else { invalidSeconds += dt }
+      }
+    }
+    lastTime = s.time
+    lastSpeed = speed
+
+    let prominence = recent.map { $0.prominence }.sorted()[recent.count / 2]
+    let confidence = speed == nil ? 0 : min(1, share * min(1, prominence / (2 * minProminence)))
+    let state: BeltTracking
+    if direction == nil && speed.map({ $0 > 0.3 }) != true {
+      state = speed == 0 ? .stopped : .calibrating
+    } else if speed == nil {
+      state = .trackingLost
+    } else if speed == 0 {
+      state = .stopped
+    } else {
+      state = confidence < 0.5 ? .lowConfidence : .tracking
+    }
+    return Reading(
+      speed: speed, distance: distance, invalidSeconds: invalidSeconds,
+      confidence: confidence, state: state)
+  }
+}
