@@ -1233,7 +1233,7 @@ abstract class AppLocalizations {
   /// No description provided for @barsMinMaxLineDots.
   ///
   /// In en, this message translates to:
-  /// **'Bars: min–max · line/dots: average · tap or drag to inspect'**
+  /// **'Bars: min–max · dots: average · tap for details'**
   String get barsMinMaxLineDots;
 
   /// No description provided for @noMeasurements.
@@ -19395,18 +19395,6 @@ abstract class AppLocalizations {
   /// **'Bluetooth devices'**
   String get bluetoothDevicesTitle;
 
-  /// No description provided for @bpOfflineLegend.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline estimate from the pulse wave v1 (research)'**
-  String get bpOfflineLegend;
-
-  /// No description provided for @bpOfflineAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
-  String bpOfflineAverage(int systolic, int diastolic, int count);
-
   /// No description provided for @bpCuffLegend.
   ///
   /// In en, this message translates to:
@@ -19437,18 +19425,6 @@ abstract class AppLocalizations {
   /// **'This device records when you sleep, not your sleep stages.'**
   String get sleepStagesNotMeasured;
 
-  /// No description provided for @bpOfflineV2Legend.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline estimate v2: pulse wave and time of day (research)'**
-  String get bpOfflineV2Legend;
-
-  /// No description provided for @bpOfflineV2Average.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
-  String bpOfflineV2Average(int systolic, int diastolic, int count);
-
   /// No description provided for @hrvByDeviceTitle.
   ///
   /// In en, this message translates to:
@@ -19467,40 +19443,34 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 night} other{{count} nights}}'**
   String hrvNightCount(int count);
 
-  /// No description provided for @bpOfflineV3Legend.
+  /// No description provided for @bpOfflineLegend.
   ///
   /// In en, this message translates to:
-  /// **'Offline estimate v3: time of day, pulse rate, its variability and harmonic phases (research)'**
-  String get bpOfflineV3Legend;
+  /// **'Offline estimate'**
+  String get bpOfflineLegend;
 
-  /// No description provided for @bpOfflineV3Average.
+  /// No description provided for @bpOfflineAverage.
   ///
   /// In en, this message translates to:
-  /// **'Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
-  String bpOfflineV3Average(int systolic, int diastolic, int count);
+  /// **'Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
+  String bpOfflineAverage(int systolic, int diastolic, int count);
 
-  /// No description provided for @bpOfflineV3Check.
+  /// No description provided for @bpOfflineCheck.
   ///
   /// In en, this message translates to:
-  /// **'v3 against your cuff, each reading estimated from what came before it: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}'**
-  String bpOfflineV3Check(String estimate, String baseline, int count);
-
-  /// No description provided for @bpOfflineV3Fixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Since {date}, readings v3 never saw: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}'**
-  String bpOfflineV3Fixed(
+  /// **'Offline vs. cuff since {date}: ±{estimate} mmHg (your average alone ±{baseline}) · {count, plural, one{{count} reading} other{{count} readings}}'**
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
     int count,
   );
 
-  /// No description provided for @bpOfflineV3FixedNone.
+  /// No description provided for @bpOfflineCheckNone.
   ///
   /// In en, this message translates to:
-  /// **'Cuff readings from {date} on test v3 on data it never saw.'**
-  String bpOfflineV3FixedNone(String date);
+  /// **'Cuff readings from {date} on check the offline estimate.'**
+  String bpOfflineCheckNone(String date);
 
   /// No description provided for @bpOfflinePulseMismatch.
   ///
@@ -19627,6 +19597,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Three measurements with cuff and pod, or a 24 h measurement, calibrate it again.'**
   String get offlineBpCalibratePushBody;
+
+  /// No description provided for @bpNotWornLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Not worn'**
+  String get bpNotWornLegend;
+
+  /// No description provided for @bpNightDippingPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} % lower at night'**
+  String bpNightDippingPercent(String percent);
 }
 
 class _AppLocalizationsDelegate

@@ -76,9 +76,7 @@ class _BpState extends ConsumerState<BpScreen> {
             diastolic: e.value.diastolic,
           ),
     ];
-    final offline = inPeriod(offlineBp?.estimates ?? const []);
-    final offlineV2 = inPeriod(offlineBp?.estimatesV2 ?? const []);
-    final offlineV3 = inPeriod(offlineBp?.estimatesV3 ?? const []);
+    final offline = inPeriod(offlineBp?.estimatesV3 ?? const []);
     // Cuff readings: the stored ones, and those only the research archive
     // keeps (calibrations), each once.
     final stored = state.valueOrNull?.cuff ?? const <BpPoint>[];
@@ -220,23 +218,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Icon(Icons.horizontal_rule, color: mint, size: 18),
-                    Text(
-                      context.l10n.sys,
-                      style: TextStyle(fontSize: 11, color: muted),
-                    ),
-                    SizedBox(width: 12),
-                    Icon(Icons.horizontal_rule, color: Colors.orange, size: 18),
-                    Text(
-                      context.l10n.diaMmhg,
-                      style: TextStyle(fontSize: 11, color: muted),
-                    ),
-                  ],
-                ),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     IconButton(
@@ -268,8 +250,6 @@ class _BpState extends ConsumerState<BpScreen> {
                     buckets: buckets,
                     period: period,
                     offline: offline,
-                    offlineV2: offlineV2,
-                    offlineV3: offlineV3,
                     cuff: cuff,
                   ),
                 if (offlineBp != null && offlineBp.estimatesV3.isNotEmpty)
@@ -286,7 +266,9 @@ class _BpState extends ConsumerState<BpScreen> {
             child: Text(
               bp?.nightDippingPercent == null
                   ? context.l10n.notEnoughDaytimeAndNighttime
-                  : '${bp!.nightDippingPercent!.fixed(1)}% nocturnal BP reduction',
+                  : context.l10n.bpNightDippingPercent(
+                      bp!.nightDippingPercent!.fixed(1),
+                    ),
               style: const TextStyle(color: mint),
             ),
           ),
@@ -335,9 +317,9 @@ class _BpArc extends CustomPainter {
       oldDelegate.systolic != systolic;
 }
 
-/// How version 3 fares against the cuff: over every research reading, each
-/// estimated from what came before it, and over those after the version
-/// was fixed, which it never saw; beside knowing only the cuff's average.
+/// How the offline estimate fares against the cuff on readings it never
+/// saw (those since [offlineBpV3FixedAt]), beside knowing only the cuff's
+/// average.
 class OfflineBpCheckText extends StatelessWidget {
   const OfflineBpCheckText(this.checks, {super.key, this.pulseMismatches = 0});
   final List<OfflineBpCheck> checks;
@@ -348,7 +330,6 @@ class OfflineBpCheckText extends StatelessWidget {
   Widget build(BuildContext context) {
     String pair(BpValue v) =>
         '${v.systolic.toStringAsFixed(1)}/${v.diastolic.toStringAsFixed(1)}';
-    final all = OfflineBpScore.of(checks);
     final fixed = OfflineBpScore.of(
       checks.where((c) => !c.at.isBefore(offlineBpV3FixedAt)),
     );
@@ -360,19 +341,10 @@ class OfflineBpCheckText extends StatelessWidget {
         key: const ValueKey('bp-offline-check'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (all != null)
-            Text(
-              context.l10n.bpOfflineV3Check(
-                pair(all.estimate),
-                pair(all.baseline),
-                all.count,
-              ),
-              style: style,
-            ),
           Text(
             fixed == null
-                ? context.l10n.bpOfflineV3FixedNone(since)
-                : context.l10n.bpOfflineV3Fixed(
+                ? context.l10n.bpOfflineCheckNone(since)
+                : context.l10n.bpOfflineCheck(
                     since,
                     pair(fixed.estimate),
                     pair(fixed.baseline),

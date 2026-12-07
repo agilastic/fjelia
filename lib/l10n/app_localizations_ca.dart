@@ -660,7 +660,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Barres: mín–màx · línia/punts: mitjana · toca o arrossega per inspeccionar';
+      'Barres: mín–màx · punts: mitjana · toca per veure detalls';
 
   @override
   String get noMeasurements => 'Sense mesuraments';
@@ -11389,21 +11389,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Dispositius Bluetooth';
 
   @override
-  String get bpOfflineLegend =>
-      'Estimació fora de línia a partir de l\'ona de pols v1 (recerca)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count enregistraments',
-      one: '$count enregistrament',
-    );
-    return 'Fora de línia v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Lectura del maniguet';
 
   @override
@@ -11428,21 +11413,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'Aquest dispositiu registra quan dorms, no les fases del son.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Estimació fora de línia v2: ona de pols i hora del dia (recerca)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count enregistraments',
-      one: '$count enregistrament',
-    );
-    return 'Fora de línia v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'VFC del son per dispositiu';
 
   @override
@@ -11461,33 +11431,21 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Estimació fora de línia v3: hora del dia, pols, la seva variabilitat i fases harmòniques (recerca)';
+  String get bpOfflineLegend => 'Estimació fora de línia';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count enregistraments',
       one: '$count enregistrament',
     );
-    return 'Fora de línia v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Fora de línia $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lectures',
-      one: '$count lectura',
-    );
-    return 'v3 contra el teu maneguet, cada lectura estimada només amb l\'anterior: ±$estimate mmHg, només la teva mitjana ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11499,12 +11457,12 @@ class AppLocalizationsCa extends AppLocalizations {
       other: '$count lectures',
       one: '$count lectura',
     );
-    return 'Des del $date, lectures que v3 no ha vist mai: ±$estimate mmHg, només la teva mitjana ±$baseline · $_temp0';
+    return 'Fora de línia vs. maniguet des del $date: ±$estimate mmHg (només la teva mitjana ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Les lectures del maneguet a partir del $date proven v3 amb dades que no ha vist mai.';
+  String bpOfflineCheckNone(String date) {
+    return 'Les lectures del maniguet a partir del $date comproven l\'estimació fora de línia.';
   }
 
   @override
@@ -11594,4 +11552,12 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Tres mesures amb el maniguet i el pod, o una mesura de 24 h, el tornen a calibrar.';
+
+  @override
+  String get bpNotWornLegend => 'No portat';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % més baixa a la nit';
+  }
 }

@@ -659,7 +659,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Barras: mín–máx · línea/puntos: media · toca o arrastra para inspeccionar';
+      'Barras: mín–máx · puntos: media · toca para ver detalles';
 
   @override
   String get noMeasurements => 'Sin mediciones';
@@ -11380,21 +11380,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Dispositivos Bluetooth';
 
   @override
-  String get bpOfflineLegend =>
-      'Estimación sin conexión a partir de la onda de pulso v1 (investigación)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count registros',
-      one: '$count registro',
-    );
-    return 'Sin conexión v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Lectura del manguito';
 
   @override
@@ -11419,21 +11404,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este dispositivo registra cuándo duermes, no tus fases del sueño.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Estimación sin conexión v2: onda de pulso y hora del día (investigación)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count registros',
-      one: '$count registro',
-    );
-    return 'Sin conexión v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'VFC del sueño por dispositivo';
 
   @override
@@ -11452,33 +11422,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Estimación sin conexión v3: hora del día, pulso, su variabilidad y fases armónicas (investigación)';
+  String get bpOfflineLegend => 'Estimación sin conexión';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count registros',
       one: '$count registro',
     );
-    return 'Sin conexión v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Sin conexión $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lecturas',
-      one: '$count lectura',
-    );
-    return 'v3 frente a tu manguito, cada lectura estimada solo con lo anterior: ±$estimate mmHg, solo tu media ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11490,12 +11448,12 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$count lecturas',
       one: '$count lectura',
     );
-    return 'Desde el $date, lecturas que v3 nunca vio: ±$estimate mmHg, solo tu media ±$baseline · $_temp0';
+    return 'Sin conexión vs. manguito desde el $date: ±$estimate mmHg (solo tu media ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Las lecturas del manguito desde el $date prueban v3 con datos que nunca vio.';
+  String bpOfflineCheckNone(String date) {
+    return 'Las lecturas del manguito desde el $date comprueban la estimación sin conexión.';
   }
 
   @override
@@ -11585,4 +11543,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Tres mediciones con el manguito y el pod, o una medición de 24 h, la vuelven a calibrar.';
+
+  @override
+  String get bpNotWornLegend => 'No llevado';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % más baja por la noche';
+  }
 }

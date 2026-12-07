@@ -296,7 +296,7 @@
   "nightDipping": "Night Dipping",
   "noMeasurementsInThisPeriod": "No measurements in this period",
   "fullscreenBloodPressureChart": "Fullscreen blood-pressure chart",
-  "barsMinMaxLineDots": "Bars: min–max · line/dots: average · tap or drag to inspect",
+  "barsMinMaxLineDots": "Bars: min–max · dots: average · tap for details",
   "noMeasurements": "No measurements",
   "round": "{round}",
   "@round": {
@@ -6260,21 +6260,6 @@
   },
   "hiloStepFinishing": "Almost done: the cuff is releasing…",
   "bluetoothDevicesTitle": "Bluetooth devices",
-  "bpOfflineLegend": "Offline estimate from the pulse wave v1 (research)",
-  "bpOfflineAverage": "Offline v1 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
-  "@bpOfflineAverage": {
-    "placeholders": {
-      "systolic": {
-        "type": "int"
-      },
-      "diastolic": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bpCuffLegend": "Cuff reading",
   "bpCuffAverage": "Cuff {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}",
   "@bpCuffAverage": {
@@ -6293,21 +6278,6 @@
   "briefingSourceOnDevice": "On device",
   "briefingSourceRules": "Fjelia rules",
   "sleepStagesNotMeasured": "This device records when you sleep, not your sleep stages.",
-  "bpOfflineV2Legend": "Offline estimate v2: pulse wave and time of day (research)",
-  "bpOfflineV2Average": "Offline v2 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
-  "@bpOfflineV2Average": {
-    "placeholders": {
-      "systolic": {
-        "type": "int"
-      },
-      "diastolic": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "hrvByDeviceTitle": "Sleep HRV by device",
   "hrvByDeviceNote": "Each device measures HRV its own way, so each line is compared only with itself. The bracelet's value is estimated from the pulse at the wrist.",
   "hrvNightCount": "{count, plural, one{1 night} other{{count} nights}}",
@@ -6318,15 +6288,13 @@
       }
     }
   },
-  "bpOfflineV3Legend": "Offline estimate v3: time of day, pulse rate, its variability and harmonic phases (research)",
-  "bpOfflineV3Average": "Offline v3 {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
-  "@bpOfflineV3Average": {"placeholders": {"systolic": {"type": "int"}, "diastolic": {"type": "int"}, "count": {"type": "int"}}},
-  "bpOfflineV3Check": "v3 against your cuff, each reading estimated from what came before it: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}",
-  "@bpOfflineV3Check": {"placeholders": {"estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
-  "bpOfflineV3Fixed": "Since {date}, readings v3 never saw: ±{estimate} mmHg, your average alone ±{baseline} · {count, plural, one{{count} reading} other{{count} readings}}",
-  "@bpOfflineV3Fixed": {"placeholders": {"date": {"type": "String"}, "estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
-  "bpOfflineV3FixedNone": "Cuff readings from {date} on test v3 on data it never saw.",
-  "@bpOfflineV3FixedNone": {"placeholders": {"date": {"type": "String"}}},
+  "bpOfflineLegend": "Offline estimate",
+  "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}",
+  "@bpOfflineAverage": {"placeholders": {"systolic": {"type": "int"}, "diastolic": {"type": "int"}, "count": {"type": "int"}}},
+  "bpOfflineCheck": "Offline vs. cuff since {date}: ±{estimate} mmHg (your average alone ±{baseline}) · {count, plural, one{{count} reading} other{{count} readings}}",
+  "@bpOfflineCheck": {"placeholders": {"date": {"type": "String"}, "estimate": {"type": "String"}, "baseline": {"type": "String"}, "count": {"type": "int"}}},
+  "bpOfflineCheckNone": "Cuff readings from {date} on check the offline estimate.",
+  "@bpOfflineCheckNone": {"placeholders": {"date": {"type": "String"}}},
   "bpOfflinePulseMismatch": "{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}",
   "@bpOfflinePulseMismatch": {"placeholders": {"count": {"type": "int"}}},
   "recCameraSpeed": "Speed from the iPhone camera",
@@ -6353,5 +6321,8 @@
   "offlineBpCheckPushTitle": "Blood pressure check",
   "offlineBpCheckPushBody": "Measure once with cuff and pod to check the offline calibration.",
   "offlineBpCalibratePushTitle": "Offline calibration expired",
-  "offlineBpCalibratePushBody": "Three measurements with cuff and pod, or a 24 h measurement, calibrate it again."
+  "offlineBpCalibratePushBody": "Three measurements with cuff and pod, or a 24 h measurement, calibrate it again.",
+  "bpNotWornLegend": "Not worn",
+  "bpNightDippingPercent": "{percent} % lower at night",
+  "@bpNightDippingPercent": {"placeholders": {"percent": {"type": "String"}}}
 }

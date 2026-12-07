@@ -659,7 +659,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Stĺpce: min–max · čiara/body: priemer · ťuknutím alebo ťahaním si zobrazíte detail';
+      'Stĺpce: min–max · body: priemer · ťuknutím zobrazíte detail';
 
   @override
   String get noMeasurements => 'Žiadne merania';
@@ -11357,22 +11357,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Zariadenia Bluetooth';
 
   @override
-  String get bpOfflineLegend => 'Offline odhad z pulzovej vlny v1 (výskum)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count záznamov',
-      many: '$count záznamu',
-      few: '$count záznamy',
-      one: '$count záznam',
-    );
-    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Meranie manžetou';
 
   @override
@@ -11399,23 +11383,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Toto zariadenie zaznamenáva, kedy spíš, nie fázy spánku.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Offline odhad v2: pulzová vlna a denná doba (výskum)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count záznamov',
-      many: '$count záznamu',
-      few: '$count záznamy',
-      one: '$count záznam',
-    );
-    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'HRV spánku podľa zariadenia';
 
   @override
@@ -11436,11 +11403,10 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Offline odhad v3: denná doba, pulz, jeho variabilita a harmonické fázy (výskum)';
+  String get bpOfflineLegend => 'Offline odhad';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -11448,23 +11414,11 @@ class AppLocalizationsSk extends AppLocalizations {
       few: '$count záznamy',
       one: '$count záznam',
     );
-    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count meraní',
-      few: '$count merania',
-      one: '$count meranie',
-    );
-    return 'v3 oproti tvojej manžete, každé meranie odhadnuté len z predchádzajúcich: ±$estimate mmHg, len tvoj priemer ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11477,12 +11431,12 @@ class AppLocalizationsSk extends AppLocalizations {
       few: '$count merania',
       one: '$count meranie',
     );
-    return 'Od $date, merania, ktoré v3 nikdy nevidel: ±$estimate mmHg, len tvoj priemer ±$baseline · $_temp0';
+    return 'Offline vs. manžeta od $date: ±$estimate mmHg (len tvoj priemer ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Merania manžetou od $date testujú v3 na dátach, ktoré nikdy nevidel.';
+  String bpOfflineCheckNone(String date) {
+    return 'Merania manžetou od $date kontrolujú offline odhad.';
   }
 
   @override
@@ -11574,4 +11528,12 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Tri merania manžetou a podom alebo 24 h meranie kalibrujú znova.';
+
+  @override
+  String get bpNotWornLegend => 'Nenosené';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % nižší v noci';
+  }
 }

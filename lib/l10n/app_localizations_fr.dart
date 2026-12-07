@@ -663,7 +663,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Barres : min–max · ligne/points : moyenne · touche ou fais glisser pour inspecter';
+      'Barres : min–max · points : moyenne · touche pour les détails';
 
   @override
   String get noMeasurements => 'Aucune mesure';
@@ -11404,21 +11404,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Appareils Bluetooth';
 
   @override
-  String get bpOfflineLegend =>
-      'Estimation hors ligne à partir de l\'onde de pouls v1 (recherche)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count enregistrements',
-      one: '$count enregistrement',
-    );
-    return 'Hors ligne v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Mesure au brassard';
 
   @override
@@ -11443,21 +11428,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet appareil enregistre quand tu dors, pas tes phases de sommeil.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Estimation hors ligne v2 : onde de pouls et heure de la journée (recherche)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count enregistrements',
-      one: '$count enregistrement',
-    );
-    return 'Hors ligne v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'VFC du sommeil par appareil';
 
   @override
@@ -11476,33 +11446,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Estimation hors ligne v3 : heure, pouls, sa variabilité et phases harmoniques (recherche)';
+  String get bpOfflineLegend => 'Estimation hors ligne';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count enregistrements',
       one: '$count enregistrement',
     );
-    return 'Hors ligne v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Hors ligne $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mesures',
-      one: '$count mesure',
-    );
-    return 'v3 face à ton brassard, chaque mesure estimée à partir de ce qui précède : ±$estimate mmHg, ta moyenne seule ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11514,12 +11472,12 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count mesures',
       one: '$count mesure',
     );
-    return 'Depuis le $date, mesures jamais vues par v3 : ±$estimate mmHg, ta moyenne seule ±$baseline · $_temp0';
+    return 'Hors ligne vs. brassard depuis le $date : ±$estimate mmHg (ta moyenne seule ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Les mesures au brassard à partir du $date testent v3 sur des données jamais vues.';
+  String bpOfflineCheckNone(String date) {
+    return 'Les mesures au brassard à partir du $date vérifient l\'estimation hors ligne.';
   }
 
   @override
@@ -11609,4 +11567,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Trois mesures avec le brassard et le pod, ou une mesure sur 24 h, l’étalonnent à nouveau.';
+
+  @override
+  String get bpNotWornLegend => 'Non porté';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % plus basse la nuit';
+  }
 }

@@ -18,7 +18,6 @@ import 'hilo_archive_store.dart';
 class OfflineBp {
   const OfflineBp(
     this.estimates, {
-    this.estimatesV2 = const [],
     this.estimatesV3 = const [],
     this.checksV3 = const [],
     this.teacherPairs = 0,
@@ -29,10 +28,10 @@ class OfflineBp {
   });
   static const none = OfflineBp([]);
 
-  /// By model version 1 (night and the pulse shape's times), 2 (and the
-  /// time of day) and 3 (the time of day, heart rate, pulse rate
-  /// variability and harmonic phases), every recording of the archive's.
-  final List<OfflineBpEstimate> estimates, estimatesV2, estimatesV3;
+  /// By model version 1 (night and the pulse shape's times) and 3 (the time
+  /// of day, heart rate, pulse rate variability and harmonic phases), every
+  /// recording of the archive's. Version 3 is the one shown.
+  final List<OfflineBpEstimate> estimates, estimatesV3;
 
   /// Each research cuff reading against version 3's estimate from what came
   /// before it alone ([offlineBpChecks]).
@@ -177,11 +176,6 @@ OfflineBp _fit(
   ], calibrations: calibrations);
   final model = OfflineBpModel.fit(teacher: teacher, cuff: cuff);
   if (model == null) return OfflineBp.none;
-  final v2 = OfflineBpModel.fit(
-    teacher: teacher,
-    cuff: cuff,
-    version: OfflineBpVersion.v2,
-  );
   final v3 = OfflineBpModel.fit(
     teacher: teacher,
     cuff: cuff,
@@ -204,7 +198,6 @@ OfflineBp _fit(
   );
   return OfflineBp(
     of(model),
-    estimatesV2: of(v2),
     estimatesV3: [
       for (final r in recordings)
         if ((offlineBpCalibrationAt(frozen, r.start)?.model ?? v3)?.estimate(r)

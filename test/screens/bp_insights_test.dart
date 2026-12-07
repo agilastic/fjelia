@@ -180,7 +180,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('bp-chart-tooltip')), findsOneWidget);
-    expect(find.text('SYS'), findsOneWidget);
+    expect(find.text('Sys'), findsOneWidget);
     expect(find.text('DIA'), findsOneWidget);
     expect(find.text('120–140 mmHg'), findsOneWidget);
     await tester.tapAt(
@@ -226,72 +226,8 @@ void main() {
     expect(byDay[2], hasLength(1));
   });
 
-  testWidgets('offline estimates are their own violet series, with a legend '
-      'and a line in the tooltip', (tester) async {
-    final day = DateTime(2026, 2, 10);
-    final buckets = bpVariationBuckets(
-      [reading(DateTime(2026, 2, 10, 9, 10), 130, 80)],
-      day,
-      day.add(const Duration(days: 1)),
-      BpPeriod.day,
-    );
-    Widget chart(List<BpPoint> offline, [List<BpPoint> v2 = const []]) =>
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: BpVariationChart(
-              buckets: buckets,
-              period: BpPeriod.day,
-              offline: offline,
-              offlineV2: v2,
-            ),
-          ),
-        );
-    await tester.pumpWidget(chart(const []));
-    expect(
-      find.text('Offline estimate from the pulse wave v1 (research)'),
-      findsNothing,
-    );
-    await tester.pumpWidget(
-      chart(
-        [
-          (at: DateTime(2026, 2, 10, 9, 5), systolic: 124, diastolic: 74),
-          (at: DateTime(2026, 2, 10, 9, 45), systolic: 128, diastolic: 78),
-        ],
-        [(at: DateTime(2026, 2, 10, 9, 5), systolic: 121, diastolic: 77)],
-      ),
-    );
-    expect(
-      find.text('Offline estimate from the pulse wave v1 (research)'),
-      findsOneWidget,
-    );
-    final rect = tester.getRect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is CustomPaint &&
-            w.painter.runtimeType.toString() == '_VariationPainter',
-      ),
-    );
-    // The axis runs from 60 to 140; tap at 78 in the 9 o'clock hour.
-    await tester.tapAt(
-      Offset(
-        rect.left + 34 + (rect.width - 42) * 9.5 / 24,
-        rect.bottom - 28 - (78 - 60) / 80 * (rect.height - 36),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Offline v1 126/76 mmHg · 2 recordings'), findsOneWidget);
-    expect(find.text('Offline v2 121/77 mmHg · 1 recording'), findsOneWidget);
-    expect(
-      find.text('Offline estimate v2: pulse wave and time of day (research)'),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('version 3 is its own lime series with a legend and a line in '
-      'the tooltip', (tester) async {
+  testWidgets('the offline estimate is the one lime series, with a legend and '
+      'a line in the tooltip', (tester) async {
     final day = DateTime(2026, 2, 10);
     final buckets = bpVariationBuckets(
       [reading(DateTime(2026, 2, 10, 9, 10), 130, 80)],
@@ -307,22 +243,18 @@ void main() {
           body: BpVariationChart(
             buckets: buckets,
             period: BpPeriod.day,
-            offlineV3: [
+            offline: [
               (at: DateTime(2026, 2, 10, 9, 5), systolic: 127, diastolic: 79),
             ],
           ),
         ),
       ),
     );
-    expect(
-      find.text(
-        'Offline estimate v3: time of day, pulse rate, its variability and '
-        'harmonic phases (research)',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Offline estimate'), findsOneWidget);
+    // Sys and dia are in the same legend.
+    expect(find.text('Sys'), findsOneWidget);
     final legend = tester.widget<Icon>(
-      find.byWidgetPredicate((w) => w is Icon && w.color == bpOfflineV3Color),
+      find.byWidgetPredicate((w) => w is Icon && w.color == bpOfflineColor),
     );
     expect(legend.icon, Icons.circle_outlined);
     final rect = tester.getRect(
@@ -344,12 +276,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Offline v3 127/79 mmHg · 1 recording'), findsOneWidget);
+    expect(find.text('Offline 127/79 mmHg · 1 recording'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('version 3\'s check: every reading from what came before, and '
-      'those it never saw since it was fixed', (tester) async {
+  testWidgets('the offline check counts only the readings it never saw, in '
+      'one line', (tester) async {
     OfflineBpCheck check(DateTime at, double cuff, double v3, double base) =>
         OfflineBpCheck(
           at: at,
@@ -365,10 +297,9 @@ void main() {
     final before = offlineBpV3FixedAt.subtract(const Duration(days: 1));
     await tester.pumpWidget(text([check(before, 130, 134, 136)]));
     expect(
-      find.textContaining('your average alone ±6.0/0.0 · 1 reading'),
+      find.textContaining('on check the offline estimate'),
       findsOneWidget,
     );
-    expect(find.textContaining('test v3 on data it never saw'), findsOneWidget);
 
     final after = offlineBpV3FixedAt.add(const Duration(hours: 3));
     await tester.pumpWidget(
@@ -376,12 +307,11 @@ void main() {
     );
     expect(
       find.textContaining(
-        'readings v3 never saw: ±2.0/0.0 mmHg, your average alone ±7.0/0.0 '
-        '· 1 reading',
+        ': ±2.0/0.0 mmHg (your average alone ±7.0/0.0) · 1 reading',
       ),
       findsOneWidget,
     );
-    expect(find.textContaining('· 2 readings'), findsOneWidget);
+    expect(find.textContaining('· 2 readings'), findsNothing);
     expect(
       find.byKey(const ValueKey('bp-offline-pulse-mismatch')),
       findsNothing,

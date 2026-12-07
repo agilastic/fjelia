@@ -655,7 +655,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Palkit: pienin–suurin · viiva/pisteet: keskiarvo · napauta tai vedä tarkastellaksesi';
+      'Palkit: pienin–suurin · pisteet: keskiarvo · napauta nähdäksesi tiedot';
 
   @override
   String get noMeasurements => 'Ei mittauksia';
@@ -11348,20 +11348,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Bluetooth-laitteet';
 
   @override
-  String get bpOfflineLegend => 'Offline-arvio pulssiaallosta v1 (tutkimus)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tallennetta',
-      one: '$count tallenne',
-    );
-    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Mansettimittaus';
 
   @override
@@ -11386,21 +11372,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämä laite tallentaa, milloin nukut, ei unen vaiheita.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Offline-arvio v2: pulssiaalto ja kellonaika (tutkimus)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tallennetta',
-      one: '$count tallenne',
-    );
-    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'Unen HRV laitteittain';
 
   @override
@@ -11419,33 +11390,21 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Offline-arvio v3: vuorokaudenaika, pulssi, sen vaihtelu ja harmonisten vaiheet (tutkimus)';
+  String get bpOfflineLegend => 'Offline-arvio';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count tallennetta',
       one: '$count tallenne',
     );
-    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mittausta',
-      one: '$count mittaus',
-    );
-    return 'v3 mansettiasi vastaan, jokainen mittaus arvioitu vain aiemmasta: ±$estimate mmHg, pelkkä keskiarvosi ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11457,12 +11416,12 @@ class AppLocalizationsFi extends AppLocalizations {
       other: '$count mittausta',
       one: '$count mittaus',
     );
-    return '$date alkaen, mittaukset joita v3 ei ole nähnyt: ±$estimate mmHg, pelkkä keskiarvosi ±$baseline · $_temp0';
+    return 'Offline vs. mansetti $date alkaen: ±$estimate mmHg (pelkkä keskiarvosi ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Mansettimittaukset $date alkaen testaavat v3:a datalla, jota se ei ole nähnyt.';
+  String bpOfflineCheckNone(String date) {
+    return 'Mansettimittaukset $date alkaen tarkistavat offline-arvion.';
   }
 
   @override
@@ -11552,4 +11511,12 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Kolme mittausta mansetilla ja podilla tai 24 h mittaus kalibroi uudelleen.';
+
+  @override
+  String get bpNotWornLegend => 'Ei käytössä';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % matalampi yöllä';
+  }
 }

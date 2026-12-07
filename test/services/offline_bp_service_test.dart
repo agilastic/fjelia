@@ -142,7 +142,6 @@ void main() {
     expect(bp.estimates, hasLength(11));
     // Versions 2 and 3 are fitted from the same pairs, each recording
     // estimated.
-    expect(bp.estimatesV2, hasLength(11));
     expect(bp.estimatesV3, hasLength(11));
     expect(bp.estimatesV3.map((e) => e.recording.start.year).toSet(), {2026});
     // One research reading, nothing before it: nothing to check yet.

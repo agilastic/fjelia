@@ -661,7 +661,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get barsMinMaxLineDots =>
-      'Słupki: min–maks · linia/punkty: średnia · dotknij lub przeciągnij, aby sprawdzić';
+      'Słupki: min–maks · punkty: średnia · dotknij, aby zobaczyć szczegóły';
 
   @override
   String get noMeasurements => 'Brak pomiarów';
@@ -11413,22 +11413,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bluetoothDevicesTitle => 'Urządzenia Bluetooth';
 
   @override
-  String get bpOfflineLegend => 'Szacunek offline z fali tętna v1 (badania)';
-
-  @override
-  String bpOfflineAverage(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count nagrania',
-      many: '$count nagrań',
-      few: '$count nagrania',
-      one: '$count nagranie',
-    );
-    return 'Offline v1 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get bpCuffLegend => 'Pomiar mankietem';
 
   @override
@@ -11455,23 +11439,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'To urządzenie rejestruje, kiedy śpisz, a nie fazy snu.';
 
   @override
-  String get bpOfflineV2Legend =>
-      'Szacunek offline v2: fala tętna i pora dnia (badania)';
-
-  @override
-  String bpOfflineV2Average(int systolic, int diastolic, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count nagrania',
-      many: '$count nagrań',
-      few: '$count nagrania',
-      one: '$count nagranie',
-    );
-    return 'Offline v2 $systolic/$diastolic mmHg · $_temp0';
-  }
-
-  @override
   String get hrvByDeviceTitle => 'HRV snu według urządzenia';
 
   @override
@@ -11492,11 +11459,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get bpOfflineV3Legend =>
-      'Estymacja offline v3: pora dnia, tętno, jego zmienność i fazy harmoniczne (badania)';
+  String get bpOfflineLegend => 'Estymacja offline';
 
   @override
-  String bpOfflineV3Average(int systolic, int diastolic, int count) {
+  String bpOfflineAverage(int systolic, int diastolic, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -11504,23 +11470,11 @@ class AppLocalizationsPl extends AppLocalizations {
       few: '$count nagrania',
       one: '$count nagranie',
     );
-    return 'Offline v3 $systolic/$diastolic mmHg · $_temp0';
+    return 'Offline $systolic/$diastolic mmHg · $_temp0';
   }
 
   @override
-  String bpOfflineV3Check(String estimate, String baseline, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pomiarów',
-      few: '$count pomiary',
-      one: '$count pomiar',
-    );
-    return 'v3 wobec twojego mankietu, każdy pomiar szacowany tylko z wcześniejszych: ±$estimate mmHg, sama twoja średnia ±$baseline · $_temp0';
-  }
-
-  @override
-  String bpOfflineV3Fixed(
+  String bpOfflineCheck(
     String date,
     String estimate,
     String baseline,
@@ -11533,12 +11487,12 @@ class AppLocalizationsPl extends AppLocalizations {
       few: '$count pomiary',
       one: '$count pomiar',
     );
-    return 'Od $date, pomiary, których v3 nigdy nie widział: ±$estimate mmHg, sama twoja średnia ±$baseline · $_temp0';
+    return 'Offline a mankiet od $date: ±$estimate mmHg (sama twoja średnia ±$baseline) · $_temp0';
   }
 
   @override
-  String bpOfflineV3FixedNone(String date) {
-    return 'Pomiary mankietem od $date sprawdzają v3 na danych, których nigdy nie widział.';
+  String bpOfflineCheckNone(String date) {
+    return 'Pomiary mankietem od $date sprawdzają estymację offline.';
   }
 
   @override
@@ -11630,4 +11584,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get offlineBpCalibratePushBody =>
       'Trzy pomiary mankietem i podem lub pomiar 24 h kalibrują ponownie.';
+
+  @override
+  String get bpNotWornLegend => 'Nienoszone';
+
+  @override
+  String bpNightDippingPercent(String percent) {
+    return '$percent % niższe w nocy';
+  }
 }
