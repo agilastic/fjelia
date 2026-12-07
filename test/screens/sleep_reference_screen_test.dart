@@ -43,8 +43,9 @@ void main() {
         ],
         child: MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           locale: const Locale('en'),
@@ -109,6 +110,28 @@ void main() {
     expect(find.text('DEVICE ESTIMATE'), findsOneWidget);
     expect(find.text('11:00'), findsOneWidget);
     expect(find.textContaining('8 h reference'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a bracelet night without stages shows no 0 % deep and REM '
+      'sleep and is not scored as poor', (tester) async {
+    final sleep = SleepData(
+      date: date,
+      totalSleep: const Duration(hours: 6, minutes: 40),
+      deepSleep: Duration.zero,
+      remSleep: Duration.zero,
+      lightSleep: const Duration(hours: 6, minutes: 40),
+      awakeSleep: Duration.zero,
+      sleepStart: DateTime(2026, 12, 1, 0, 24),
+      sleepEnd: DateTime(2026, 12, 1, 7, 4),
+      source: 'hilo_ble',
+    );
+    final score = const ScoreCalculator().calculateSleep(sleep)!;
+    expect(score.score, greaterThan(80));
+    await open(tester, sleep, score);
+    expect(find.text('0%'), findsNothing);
+    expect(find.text('—'), findsNWidgets(2));
+    expect(find.textContaining('below'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

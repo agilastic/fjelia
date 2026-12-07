@@ -133,7 +133,7 @@ class SleepScreen extends ConsumerWidget {
                   t == null ? '—' : DateFormat.Hm().format(t.toLocal());
               final tip = sleep == null
                   ? null
-                  : sleep.deepPercent < 15
+                  : sleep.hasStages && sleep.deepPercent < 15
                   ? context.l10n.deepSleepIsBelowOptimal(
                       sleep.deepPercent.round(),
                     )
@@ -244,7 +244,7 @@ class SleepScreen extends ConsumerWidget {
                             children: [
                               metric(
                                 context.l10n.deepSleep,
-                                sleep == null
+                                sleep == null || !sleep.hasStages
                                     ? '—'
                                     : '${sleep.deepPercent.round()}%',
                                 Icons.bedtime_outlined,
@@ -252,7 +252,7 @@ class SleepScreen extends ConsumerWidget {
                               ),
                               metric(
                                 'REM SLEEP',
-                                sleep == null
+                                sleep == null || !sleep.hasStages
                                     ? '—'
                                     : '${sleep.remPercent.round()}%',
                                 Icons.psychology_outlined,
