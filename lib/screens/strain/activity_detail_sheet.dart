@@ -17,12 +17,15 @@ import 'package:fjelia_views/fjelia_views.dart'
 import 'package:intl/intl.dart';
 
 import '../planner/session_comments.dart';
+
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../db/database.dart';
 import '../../models/strength_workout.dart';
+
 import 'package:fjelia_core/services/activity_decoder.dart';
+
 import '../../widgets/app_widgets.dart';
 import '../../widgets/activity_performance_chart.dart';
 import '../../widgets/activity_route_map.dart';
@@ -227,327 +230,341 @@ class ActivityDetailSheet extends ConsumerWidget {
       title: a.name,
       showHeader: false,
       backgroundColor: panel,
-      child: ListView(
+      // Every card is built once and kept. A lazy list built the charts
+      // only as they scrolled near and dropped them again behind: they load
+      // their data with no height at first, so the list kept ending early
+      // and bouncing back.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        children: [
-          Row(
-            children: [
-              GestureDetector(
-                onTap: () => _changeSport(context, ref),
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF4FC3F7).withValues(alpha: .15),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(
-                    workoutSportIcon(a.type),
-                    color: const Color(0xFF4FC3F7),
-                    size: 28,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () => _changeSport(context, ref),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4FC3F7).withValues(alpha: .15),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(
+                      workoutSportIcon(a.type),
+                      color: const Color(0xFF4FC3F7),
+                      size: 28,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // The name, renamed in place: here at the top, far from
-                    // the delete button at the end of the sheet.
-                    InkWell(
-                      borderRadius: BorderRadius.circular(8),
-                      onTap: () => _rename(context, ref),
-                      child: Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              a.name,
-                              style: const TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Tooltip(
-                            message: context.l10n.renameActivity,
-                            child: Icon(
-                              Icons.edit_outlined,
-                              size: 16,
-                              color: fjInk54,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    // The sport looks like a choice: a done activity the
-                    // watch saved as the wrong sport is fixed here.
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        // A standard chip with a drop-down arrow: it reads
-                        // as a choice, in the theme's look.
-                        ActionChip(
-                          tooltip: context.l10n.changeSport,
-                          visualDensity: VisualDensity.compact,
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                          onPressed: () => _changeSport(context, ref),
-                          label: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  activitySportLabel(context.l10n, a.type),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // The name, renamed in place: here at the top, far from
+                      // the delete button at the end of the sheet.
+                      InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () => _rename(context, ref),
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                a.name,
+                                style: const TextStyle(
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              const Icon(
-                                Icons.arrow_drop_down_rounded,
-                                size: 20,
+                            ),
+                            const SizedBox(width: 6),
+                            Tooltip(
+                              message: context.l10n.renameActivity,
+                              child: Icon(
+                                Icons.edit_outlined,
+                                size: 16,
+                                color: fjInk54,
                               ),
-                            ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      // The sport looks like a choice: a done activity the
+                      // watch saved as the wrong sport is fixed here.
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          // A standard chip with a drop-down arrow: it reads
+                          // as a choice, in the theme's look.
+                          ActionChip(
+                            tooltip: context.l10n.changeSport,
+                            visualDensity: VisualDensity.compact,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            onPressed: () => _changeSport(context, ref),
+                            label: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    activitySportLabel(context.l10n, a.type),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const Icon(
+                                  Icons.arrow_drop_down_rounded,
+                                  size: 20,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        Text(
-                          DateFormat.MMMd().add_Hm().format(a.startTime),
-                          style: TextStyle(fontSize: 12, color: fjInk70),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                tooltip: context.l10n.shareWorkout,
-                onPressed: () => showActivityShareMenu(
-                  context,
-                  ref,
-                  activity: activity,
-                  shareCard: () async {
-                    // Indoor rowing also offers the bundled gym background.
-                    final service = ref.read(mediaServiceProvider);
-                    final photos = [
-                      for (final item in media)
-                        if (item.kind == 'photo')
-                          await service.file(item.fileName),
-                    ];
-                    if (!context.mounted) return;
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            MediaShareCardPage(info: shareInfo, photos: photos),
-                      ),
-                    );
-                  },
-                ),
-                icon: Icon(Icons.ios_share, color: fjInk70, size: 22),
-              ),
-              IconButton(
-                tooltip: context.l10n.close,
-                onPressed: () => Navigator.pop(context),
-                icon: Icon(Icons.close, color: fjInk70, size: 24),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          GridView.count(
-            crossAxisCount: 2,
-            childAspectRatio: 2.6,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              for (final c in cells)
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: duo(0xFF282828, 0xFFEEF1F5),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        _cellIcon(context, c.$1),
-                        size: 18,
-                        color: _cellColor(context, c.$1),
-                      ),
-                      const SizedBox(width: 9),
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: StatPair(c.$1, c.$2),
-                        ),
+                          Text(
+                            DateFormat.MMMd().add_Hm().format(a.startTime),
+                            style: TextStyle(fontSize: 12, color: fjInk70),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          ActivityNoteCard(activityId: activity.activityId),
-          ActivityGearPicker(activityId: activity.activityId),
-          if (strength) CompletedStrengthSection(activity: activity),
-          ActivityNutritionCard(activity: activity),
-          ActivityHeatCard(activityId: a.id),
-          MediaGallery(owner: mediaOwner, shareInfo: shareInfo),
-          if ({'ftms', 'manual_recording'}.contains(activity.source)) ...[
-            OutlinedButton.icon(
-              icon: const Icon(Icons.ios_share),
-              label: Text(context.l10n.indoorExportFit),
-              onPressed: () => runUiAction(context, () async {
-                final path = await ref
-                    .read(indoorActionsProvider)
-                    .exportFit(activity.activityId);
-                if (context.mounted) await shareRecordingFile(context, path);
-              }),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 6, bottom: 12),
-              child: Text(
-                context.l10n.indoorFitHint,
-                style: TextStyle(fontSize: 12, color: muted),
-              ),
-            ),
-          ],
-          if (route.isNotEmpty) ...[
-            Padding(
-              padding: EdgeInsets.only(top: 12, bottom: 12),
-              child: Text(
-                context.l10n.route,
-                style: TextStyle(
-                  color: fjInk70,
-                  fontSize: 11,
-                  letterSpacing: 1,
-                ),
-              ),
-            ),
-            ActivityRouteMap(
-              route: route,
-              pins: pins,
-              exportGpx: (buttonContext) async {
-                final file = File(
-                  '${(await getTemporaryDirectory()).path}/activity-${a.startTime.millisecondsSinceEpoch}.gpx',
-                );
-                await file.writeAsString(
-                  '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Fjelia" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>${a.route.map((p) => '<trkpt lat="${p.lat}" lon="${p.lng}"/>').join()}</trkseg></trk></gpx>',
-                );
-                if (!buttonContext.mounted) return;
-                final box = buttonContext.findRenderObject() as RenderBox?;
-                await SharePlus.instance.share(
-                  ShareParams(
-                    files: [XFile(file.path)],
-                    sharePositionOrigin: box == null
-                        ? null
-                        : box.localToGlobal(Offset.zero) & box.size,
-                  ),
-                );
-              },
-            ),
-          ],
-          if (a.samples.isNotEmpty && !strength)
-            ActivityPerformanceChart(activity: a, showStrokeRate: strokeSport),
-          // Blood pressure on its own, below heart rate, pace and elevation.
-          if ({'ftms', 'manual_recording'}.contains(activity.source))
-            RecordedActivityBloodPressureCard(activityId: activity.activityId),
-          if (a.hrZoneSeconds.isNotEmpty) ActivityZoneChart(activity: a),
-          ActivityEcgCard(activityId: activity.activityId),
-          if (!strength)
-            DfaAlpha1Card(activityId: activity.activityId, running: running),
-          WorkoutHrvCard(
-            activityId: activity.activityId,
-            onExplain: () => openCoachTab(
-              context,
-              prompt: context.l10n.explainMyHrvBeforeAnd,
-              activity: activity,
-              card: CoachContextCard.completed(a),
-            ),
-          ),
-          if (activity.description?.trim().isNotEmpty ?? false)
-            SectionCard(
-              title: context.l10n.activityDescription,
-              child: SelectableText(
-                activity.description!.trim(),
-                style: const TextStyle(height: 1.4),
-              ),
-            ),
-          if (a.activityFeedbackPhrase != null)
-            SectionCard(
-              title: context.l10n.feedback,
-              child: Text(a.activityFeedbackPhrase!),
-            ),
-          if (a.plannedWorkoutName != null)
-            SectionCard(
-              title: context.l10n.plannedWorkout,
-              child: Text(a.plannedWorkoutName!),
-            ),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.redAccent,
-                    side: BorderSide(
-                      color: Colors.redAccent.withValues(alpha: .5),
-                    ),
-                    minimumSize: const Size(0, 44),
-                  ),
-                  icon: const Icon(Icons.delete_outline, size: 16),
-                  label: Text(context.l10n.delete),
-                  onPressed: () async {
-                    if (!await confirmAction(
-                      context,
-                      context.l10n.deleteActivity,
-                      context.l10n.removeThisActivityFromThe,
-                    )) {
-                      return;
-                    }
-                    if (!context.mounted) return;
-                    await runUiAction(context, () async {
-                      await deleteActivityWithUndo(context, activity);
-                      if (context.mounted) Navigator.pop(context);
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: mint,
-                    side: const BorderSide(color: mint),
-                    minimumSize: const Size(0, 44),
-                  ),
-                  icon: const Icon(Icons.chat_bubble_outline, size: 18),
-                  label: Text(context.l10n.chatAi),
-                  onPressed: () => openCoachTab(
+                IconButton(
+                  tooltip: context.l10n.shareWorkout,
+                  onPressed: () => showActivityShareMenu(
                     context,
-                    prompt: context.l10n.howDidThisSessionGo,
+                    ref,
                     activity: activity,
-                    card: CoachContextCard.completed(a),
+                    shareCard: () async {
+                      // Indoor rowing also offers the bundled gym background.
+                      final service = ref.read(mediaServiceProvider);
+                      final photos = [
+                        for (final item in media)
+                          if (item.kind == 'photo')
+                            await service.file(item.fileName),
+                      ];
+                      if (!context.mounted) return;
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => MediaShareCardPage(
+                            info: shareInfo,
+                            photos: photos,
+                          ),
+                        ),
+                      );
+                    },
                   ),
+                  icon: Icon(Icons.ios_share, color: fjInk70, size: 22),
+                ),
+                IconButton(
+                  tooltip: context.l10n.close,
+                  onPressed: () => Navigator.pop(context),
+                  icon: Icon(Icons.close, color: fjInk70, size: 24),
+                ),
+              ],
+            ),
+            const SizedBox(height: 22),
+            GridView.count(
+              crossAxisCount: 2,
+              childAspectRatio: 2.6,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (final c in cells)
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: duo(0xFF282828, 0xFFEEF1F5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          _cellIcon(context, c.$1),
+                          size: 18,
+                          color: _cellColor(context, c.$1),
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: StatPair(c.$1, c.$2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            ActivityNoteCard(activityId: activity.activityId),
+            ActivityGearPicker(activityId: activity.activityId),
+            if (strength) CompletedStrengthSection(activity: activity),
+            ActivityNutritionCard(activity: activity),
+            ActivityHeatCard(activityId: a.id),
+            MediaGallery(owner: mediaOwner, shareInfo: shareInfo),
+            if ({'ftms', 'manual_recording'}.contains(activity.source)) ...[
+              OutlinedButton.icon(
+                icon: const Icon(Icons.ios_share),
+                label: Text(context.l10n.indoorExportFit),
+                onPressed: () => runUiAction(context, () async {
+                  final path = await ref
+                      .read(indoorActionsProvider)
+                      .exportFit(activity.activityId);
+                  if (context.mounted) await shareRecordingFile(context, path);
+                }),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 12),
+                child: Text(
+                  context.l10n.indoorFitHint,
+                  style: TextStyle(fontSize: 12, color: muted),
                 ),
               ),
             ],
-          ),
-          // Talking it over with the coach, when there is one.
-          SessionComments(
-            about: ThreadAbout(
-              kind: 'activity',
-              id: activity.activityId,
-              title: a.name.length > maxTitleLength
-                  ? a.name.substring(0, maxTitleLength)
-                  : a.name,
-              day: DateFormat('yyyy-MM-dd').format(activity.startDate),
+            if (route.isNotEmpty) ...[
+              Padding(
+                padding: EdgeInsets.only(top: 12, bottom: 12),
+                child: Text(
+                  context.l10n.route,
+                  style: TextStyle(
+                    color: fjInk70,
+                    fontSize: 11,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ),
+              ActivityRouteMap(
+                route: route,
+                pins: pins,
+                exportGpx: (buttonContext) async {
+                  final file = File(
+                    '${(await getTemporaryDirectory()).path}/activity-${a.startTime.millisecondsSinceEpoch}.gpx',
+                  );
+                  await file.writeAsString(
+                    '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Fjelia" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>${a.route.map((p) => '<trkpt lat="${p.lat}" lon="${p.lng}"/>').join()}</trkseg></trk></gpx>',
+                  );
+                  if (!buttonContext.mounted) return;
+                  final box = buttonContext.findRenderObject() as RenderBox?;
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      files: [XFile(file.path)],
+                      sharePositionOrigin: box == null
+                          ? null
+                          : box.localToGlobal(Offset.zero) & box.size,
+                    ),
+                  );
+                },
+              ),
+            ],
+            if (a.samples.isNotEmpty && !strength)
+              ActivityPerformanceChart(
+                activity: a,
+                showStrokeRate: strokeSport,
+              ),
+            // Blood pressure on its own, below heart rate, pace and elevation.
+            if ({'ftms', 'manual_recording'}.contains(activity.source))
+              RecordedActivityBloodPressureCard(
+                activityId: activity.activityId,
+              ),
+            if (a.hrZoneSeconds.isNotEmpty) ActivityZoneChart(activity: a),
+            ActivityEcgCard(activityId: activity.activityId),
+            if (!strength)
+              DfaAlpha1Card(activityId: activity.activityId, running: running),
+            WorkoutHrvCard(
+              activityId: activity.activityId,
+              onExplain: () => openCoachTab(
+                context,
+                prompt: context.l10n.explainMyHrvBeforeAnd,
+                activity: activity,
+                card: CoachContextCard.completed(a),
+              ),
             ),
-          ),
-        ],
+            if (activity.description?.trim().isNotEmpty ?? false)
+              SectionCard(
+                title: context.l10n.activityDescription,
+                child: SelectableText(
+                  activity.description!.trim(),
+                  style: const TextStyle(height: 1.4),
+                ),
+              ),
+            if (a.activityFeedbackPhrase != null)
+              SectionCard(
+                title: context.l10n.feedback,
+                child: Text(a.activityFeedbackPhrase!),
+              ),
+            if (a.plannedWorkoutName != null)
+              SectionCard(
+                title: context.l10n.plannedWorkout,
+                child: Text(a.plannedWorkoutName!),
+              ),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.redAccent,
+                      side: BorderSide(
+                        color: Colors.redAccent.withValues(alpha: .5),
+                      ),
+                      minimumSize: const Size(0, 44),
+                    ),
+                    icon: const Icon(Icons.delete_outline, size: 16),
+                    label: Text(context.l10n.delete),
+                    onPressed: () async {
+                      if (!await confirmAction(
+                        context,
+                        context.l10n.deleteActivity,
+                        context.l10n.removeThisActivityFromThe,
+                      )) {
+                        return;
+                      }
+                      if (!context.mounted) return;
+                      await runUiAction(context, () async {
+                        await deleteActivityWithUndo(context, activity);
+                        if (context.mounted) Navigator.pop(context);
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: mint,
+                      side: const BorderSide(color: mint),
+                      minimumSize: const Size(0, 44),
+                    ),
+                    icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                    label: Text(context.l10n.chatAi),
+                    onPressed: () => openCoachTab(
+                      context,
+                      prompt: context.l10n.howDidThisSessionGo,
+                      activity: activity,
+                      card: CoachContextCard.completed(a),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            // Talking it over with the coach, when there is one.
+            SessionComments(
+              about: ThreadAbout(
+                kind: 'activity',
+                id: activity.activityId,
+                title: a.name.length > maxTitleLength
+                    ? a.name.substring(0, maxTitleLength)
+                    : a.name,
+                day: DateFormat('yyyy-MM-dd').format(activity.startDate),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

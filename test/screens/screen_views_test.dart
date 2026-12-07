@@ -2377,6 +2377,28 @@ void main() {
       await tester.binding.setSurfaceSize(null);
     },
   );
+  testWidgets('an activity\'s cards are all built at once and kept, so the '
+      'page does not end early and bounce back', (tester) async {
+    final row = (await db.select(db.activityRecords).get()).single;
+    await render(
+      tester,
+      ActivityDetailSheet(activity: row),
+      'activity-all-cards',
+    );
+    // The last row of the page exists before anything is scrolled.
+    expect(find.text('Chat AI', skipOffstage: false), findsOneWidget);
+    final title = find.text(row.name, skipOffstage: false);
+    final top = tester.element(title);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    // Scrolled to the end: the title above is still the same element.
+    expect(tester.element(title), same(top));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.binding.setSurfaceSize(null);
+  });
+
   testWidgets('activity AI button opens an editable activity-specific draft', (
     tester,
   ) async {
