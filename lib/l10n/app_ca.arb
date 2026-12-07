@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Calibratge fora de línia caducat",
   "offlineBpCalibratePushBody": "Tres mesures amb el maniguet i el pod, o una mesura de 24 h, el tornen a calibrar.",
   "bpNotWornLegend": "No portat",
-  "bpNightDippingPercent": "{percent} % més baixa a la nit"
+  "bpNightDippingPercent": "{percent} % més baixa a la nit",
+  "offlineBpAccuracy": "{count, plural, one{1 comprovació} other{{count} comprovacions}} fins ara: fora de línia {estimate} mmHg · només el valor de calibratge {baseline} mmHg",
+  "offlineBpAccuracyIso": "Error mitjà ± DE, sistòlica / diastòlica. La ISO 81060-2 demana una mitjana dins de ±5 i una DE de com a màxim 8 mmHg.",
+  "offlineBpChangeTest": "Prova de canvi",
+  "offlineBpChangeTestIntro": "L'estimació fora de línia segueix la teva pressió quan puja? Una mesura en repòs, 2 minuts de cadira a la paret i una mesura tot seguit.",
+  "offlineBpChangeTestSafety": "No la facis amb pressió alta, malalties del cor o problemes de genoll, i atura't si et marejes o et trobes malament.",
+  "offlineBpChangeTestStart": "Inicia la prova de canvi",
+  "offlineBpChangeTestRest": "Mesurant en repòs…",
+  "offlineBpChangeTestExercise": "Cadira a la paret: esquena a la paret, genolls doblegats. Queden {seconds} s.",
+  "offlineBpChangeTestRaised": "Seu, braç quiet: mesurant de seguida…",
+  "offlineBpChangeTestSaved": "Desat en aquest telèfon.",
+  "offlineBpChangeTestFailed": "Una mesura no s'ha completat; la prova no s'ha desat.",
+  "offlineBpChangeTestCuff": "Maniguet {change} mmHg",
+  "offlineBpChangeTestPending": "El canvi de l'estimació fora de línia apareix quan s'ha tornat a calcular.",
+  "offlineBpChangeTestLine": "Prova de canvi {date}: maniguet {cuff}, fora de línia {estimate} mmHg"
 }

@@ -5,14 +5,17 @@ import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/providers/hilo_sync_provider.dart';
 import 'package:fjelia/providers/offline_bp_provider.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
+import 'package:fjelia/screens/bloodpressure/offline_bp_change_test_page.dart';
 import 'package:fjelia/screens/settings/hilo_auto_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
+import 'package:fjelia/services/offline_bp_calibration_store.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeCalibration implements HiloCalibrationService {
   var state = const HiloCalibrationState();
@@ -352,6 +355,74 @@ void main() {
         find.byKey(const ValueKey('hilo-research-start')),
       );
       expect(again.onPressed, isNotNull);
+    },
+  );
+
+  testWidgets(
+    'the change test measures at rest, waits out the wall sit, measures '
+    'again and keeps when both started',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final s = FakeCalibration()..finish = true;
+      addTearDown(s.events.close);
+      final sit = Completer<void>();
+      final waits = <Duration>[];
+      await pump(
+        tester,
+        s,
+        home: OfflineBpChangeTestPage(
+          delay: (d) {
+            waits.add(d);
+            return d == offlineBpWallSit
+                ? sit.future
+                : Completer<void>().future;
+          },
+        ),
+      );
+      expect(text(tester, 'change-test-step'), 'Ready to measure.');
+      expect(
+        find.textContaining('Skip it with high blood pressure'),
+        findsOneWidget,
+      );
+      final before = DateTime.now();
+      await tester.tap(find.byKey(const ValueKey('change-test-start')));
+      await settle(tester);
+      expect(s.researchStarts, 1);
+      expect(text(tester, 'change-test-step'), 'Measuring at rest…');
+
+      s.pending.last.complete((121, 79));
+      await settle(tester);
+      expect(waits, [offlineBpWallSit]);
+      expect(
+        text(tester, 'change-test-step'),
+        startsWith('Wall sit: back against the wall, knees bent.'),
+      );
+      expect(text(tester, 'change-test-readings'), '121/79 mmHg');
+      expect(s.researchStarts, 1);
+
+      sit.complete();
+      await settle(tester);
+      expect(s.researchStarts, 2);
+      expect(
+        text(tester, 'change-test-step'),
+        'Sit down, arm still: measuring right away…',
+      );
+      s.pending.last.complete((140, 90));
+      for (var i = 0; i < 5; i++) {
+        await settle(tester);
+      }
+      expect(text(tester, 'change-test-step'), 'Saved on this phone.');
+      expect(text(tester, 'change-test-readings'), '121/79 → 140/90 mmHg');
+      expect(text(tester, 'change-test-cuff'), 'Cuff +19/+11 mmHg');
+      // No estimate yet: the archive is not computed again in a test.
+      expect(
+        text(tester, 'change-test-result'),
+        startsWith("The offline estimate's change appears"),
+      );
+      final marks = await const OfflineBpCalibrationStore().changeMarks();
+      expect(marks, hasLength(1));
+      expect(marks.single.rest.isBefore(before), isFalse);
+      expect(marks.single.raised.isAfter(marks.single.rest), isTrue);
     },
   );
 

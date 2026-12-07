@@ -5951,5 +5951,19 @@
   "offlineBpCalibratePushTitle": "Kalibracja offline wygasła",
   "offlineBpCalibratePushBody": "Trzy pomiary mankietem i podem lub pomiar 24 h kalibrują ponownie.",
   "bpNotWornLegend": "Nienoszone",
-  "bpNightDippingPercent": "{percent} % niższe w nocy"
+  "bpNightDippingPercent": "{percent} % niższe w nocy",
+  "offlineBpAccuracy": "{count, plural, one{1 sprawdzenie} few{{count} sprawdzenia} other{{count} sprawdzeń}} dotąd: offline {estimate} mmHg · sama wartość kalibracji {baseline} mmHg",
+  "offlineBpAccuracyIso": "Średni błąd ± SD, skurczowe / rozkurczowe. ISO 81060-2 wymaga średniej w granicach ±5 i SD najwyżej 8 mmHg.",
+  "offlineBpChangeTest": "Test zmiany",
+  "offlineBpChangeTestIntro": "Czy estymacja offline podąża za ciśnieniem, gdy rośnie? Jeden pomiar w spoczynku, 2 minuty krzesełka przy ścianie, potem od razu pomiar.",
+  "offlineBpChangeTestSafety": "Pomiń go przy wysokim ciśnieniu, chorobach serca lub problemach z kolanami i przerwij, jeśli masz zawroty głowy lub źle się czujesz.",
+  "offlineBpChangeTestStart": "Rozpocznij test zmiany",
+  "offlineBpChangeTestRest": "Pomiar w spoczynku…",
+  "offlineBpChangeTestExercise": "Krzesełko przy ścianie: plecy przy ścianie, kolana zgięte. Zostało {seconds} s.",
+  "offlineBpChangeTestRaised": "Usiądź, ręka nieruchomo: pomiar od razu…",
+  "offlineBpChangeTestSaved": "Zapisano na tym telefonie.",
+  "offlineBpChangeTestFailed": "Pomiar się nie zakończył; test nie został zapisany.",
+  "offlineBpChangeTestCuff": "Mankiet {change} mmHg",
+  "offlineBpChangeTestPending": "Zmiana estymacji offline pojawi się po ponownym przeliczeniu.",
+  "offlineBpChangeTestLine": "Test zmiany {date}: mankiet {cuff}, offline {estimate} mmHg"
 }

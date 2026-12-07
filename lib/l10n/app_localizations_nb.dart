@@ -11482,4 +11482,66 @@ class AppLocalizationsNb extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % lavere om natten';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontroller',
+      one: '1 kontroll',
+    );
+    return '$_temp0 så langt: offline $estimate mmHg · bare kalibreringsverdien $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Gjennomsnittlig feil ± SD, systolisk / diastolisk. ISO 81060-2 krever et gjennomsnitt innenfor ±5 og en SD på høyst 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Endringstest';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'Følger offline-estimatet blodtrykket ditt når det stiger? Én måling i hvile, 2 minutter veggsitting og straks én måling til.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Hopp over den ved høyt blodtrykk, hjertesykdom eller kneproblemer, og stopp hvis du blir svimmel eller uvel.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Start endringstest';
+
+  @override
+  String get offlineBpChangeTestRest => 'Måler i hvile…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Veggsitting: ryggen mot veggen, knærne bøyd. $seconds s igjen.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Sett deg, armen i ro: måler med en gang…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Lagret på denne telefonen.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'En måling ble ikke ferdig; testen ble ikke lagret.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Mansjett $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'Endringen i offline-estimatet vises når det er beregnet på nytt.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Endringstest $date: mansjett $cuff, offline $estimate mmHg';
+  }
 }

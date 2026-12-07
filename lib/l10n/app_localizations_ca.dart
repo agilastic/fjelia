@@ -11560,4 +11560,66 @@ class AppLocalizationsCa extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % més baixa a la nit';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comprovacions',
+      one: '1 comprovació',
+    );
+    return '$_temp0 fins ara: fora de línia $estimate mmHg · només el valor de calibratge $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Error mitjà ± DE, sistòlica / diastòlica. La ISO 81060-2 demana una mitjana dins de ±5 i una DE de com a màxim 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Prova de canvi';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'L\'estimació fora de línia segueix la teva pressió quan puja? Una mesura en repòs, 2 minuts de cadira a la paret i una mesura tot seguit.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'No la facis amb pressió alta, malalties del cor o problemes de genoll, i atura\'t si et marejes o et trobes malament.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Inicia la prova de canvi';
+
+  @override
+  String get offlineBpChangeTestRest => 'Mesurant en repòs…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Cadira a la paret: esquena a la paret, genolls doblegats. Queden $seconds s.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Seu, braç quiet: mesurant de seguida…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Desat en aquest telèfon.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'Una mesura no s\'ha completat; la prova no s\'ha desat.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Maniguet $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'El canvi de l\'estimació fora de línia apareix quan s\'ha tornat a calcular.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Prova de canvi $date: maniguet $cuff, fora de línia $estimate mmHg';
+  }
 }

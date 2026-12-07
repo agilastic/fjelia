@@ -4821,5 +4821,19 @@
   "offlineBpCalibratePushTitle": "Offline-Kalibrierung abgelaufen",
   "offlineBpCalibratePushBody": "Drei Messungen mit Manschette und Pod oder eine 24-h-Messung kalibrieren neu.",
   "bpNotWornLegend": "Nicht getragen",
-  "bpNightDippingPercent": "{percent} % niedriger in der Nacht"
+  "bpNightDippingPercent": "{percent} % niedriger in der Nacht",
+  "offlineBpAccuracy": "{count, plural, one{1 Prüfung} other{{count} Prüfungen}} bisher: offline {estimate} mmHg · nur Kalibrierwert {baseline} mmHg",
+  "offlineBpAccuracyIso": "Mittlerer Fehler ± SD, systolisch / diastolisch. ISO 81060-2 verlangt einen Mittelwert innerhalb ±5 und eine SD von höchstens 8 mmHg.",
+  "offlineBpChangeTest": "Änderungstest",
+  "offlineBpChangeTestIntro": "Folgt die Offline-Schätzung deinem Blutdruck, wenn er steigt? Eine Messung in Ruhe, 2 Minuten Wandsitzen, dann sofort eine Messung.",
+  "offlineBpChangeTestSafety": "Lass ihn bei hohem Blutdruck, Herzerkrankungen oder Knieproblemen aus und brich ab, wenn dir schwindlig oder unwohl wird.",
+  "offlineBpChangeTestStart": "Änderungstest starten",
+  "offlineBpChangeTestRest": "Messung in Ruhe…",
+  "offlineBpChangeTestExercise": "Wandsitzen: Rücken an die Wand, Knie gebeugt. Noch {seconds} s.",
+  "offlineBpChangeTestRaised": "Hinsetzen, Arm ruhig: Messung startet sofort…",
+  "offlineBpChangeTestSaved": "Auf diesem Telefon gespeichert.",
+  "offlineBpChangeTestFailed": "Eine Messung wurde nicht fertig; der Test wurde nicht gespeichert.",
+  "offlineBpChangeTestCuff": "Manschette {change} mmHg",
+  "offlineBpChangeTestPending": "Die Änderung der Offline-Schätzung erscheint, sobald sie neu berechnet ist.",
+  "offlineBpChangeTestLine": "Änderungstest {date}: Manschette {cuff}, offline {estimate} mmHg"
 }

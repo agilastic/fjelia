@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Offline-kalibrointi vanhentunut",
   "offlineBpCalibratePushBody": "Kolme mittausta mansetilla ja podilla tai 24 h mittaus kalibroi uudelleen.",
   "bpNotWornLegend": "Ei käytössä",
-  "bpNightDippingPercent": "{percent} % matalampi yöllä"
+  "bpNightDippingPercent": "{percent} % matalampi yöllä",
+  "offlineBpAccuracy": "{count, plural, one{1 tarkistus} other{{count} tarkistusta}} tähän mennessä: offline {estimate} mmHg · pelkkä kalibrointiarvo {baseline} mmHg",
+  "offlineBpAccuracyIso": "Keskivirhe ± SD, systolinen / diastolinen. ISO 81060-2 edellyttää keskiarvoa ±5 sisällä ja enintään 8 mmHg:n SD:tä.",
+  "offlineBpChangeTest": "Muutostesti",
+  "offlineBpChangeTestIntro": "Seuraako offline-arvio verenpainettasi, kun se nousee? Yksi mittaus levossa, 2 minuuttia seinäistuntaa ja heti perään mittaus.",
+  "offlineBpChangeTestSafety": "Jätä väliin, jos sinulla on korkea verenpaine, sydänsairaus tai polviongelmia, ja lopeta, jos huimaa tai olo on huono.",
+  "offlineBpChangeTestStart": "Aloita muutostesti",
+  "offlineBpChangeTestRest": "Mitataan levossa…",
+  "offlineBpChangeTestExercise": "Seinäistunta: selkä seinää vasten, polvet koukussa. {seconds} s jäljellä.",
+  "offlineBpChangeTestRaised": "Istu alas, käsi paikallaan: mitataan heti…",
+  "offlineBpChangeTestSaved": "Tallennettu tähän puhelimeen.",
+  "offlineBpChangeTestFailed": "Mittaus ei valmistunut; testiä ei tallennettu.",
+  "offlineBpChangeTestCuff": "Mansetti {change} mmHg",
+  "offlineBpChangeTestPending": "Offline-arvion muutos näkyy, kun se on laskettu uudelleen.",
+  "offlineBpChangeTestLine": "Muutostesti {date}: mansetti {cuff}, offline {estimate} mmHg"
 }

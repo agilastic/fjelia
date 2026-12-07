@@ -11563,4 +11563,66 @@ class AppLocalizationsPt extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % mais baixa à noite';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verificações',
+      one: '1 verificação',
+    );
+    return '$_temp0 até agora: offline $estimate mmHg · só o valor de calibração $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Erro médio ± DP, sistólica / diastólica. A ISO 81060-2 exige uma média dentro de ±5 e um DP de no máximo 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Teste de variação';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'A estimativa offline acompanha a tua pressão quando sobe? Uma medição em repouso, 2 minutos de cadeira na parede e logo a seguir uma medição.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Não o faças com pressão alta, doença cardíaca ou problemas nos joelhos, e para se ficares tonto ou mal disposto.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Iniciar teste de variação';
+
+  @override
+  String get offlineBpChangeTestRest => 'A medir em repouso…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Cadeira na parede: costas na parede, joelhos dobrados. Faltam $seconds s.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Senta-te, braço quieto: a medir de imediato…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Guardado neste telefone.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'Uma medição não terminou; o teste não foi guardado.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Braçadeira $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'A variação da estimativa offline aparece depois de recalculada.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Teste de variação $date: braçadeira $cuff, offline $estimate mmHg';
+  }
 }

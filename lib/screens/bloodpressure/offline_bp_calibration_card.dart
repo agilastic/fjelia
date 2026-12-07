@@ -1,12 +1,32 @@
+import 'package:fjelia_core/services/hilo/offline_bp.dart' show BpValue;
 import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n_ext.dart';
+import '../../theme/fjelia_style.dart';
 import '../../providers/offline_bp_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../settings/hilo_auto_calibration_page.dart';
 import '../settings/hilo_measure_now_page.dart';
+import 'offline_bp_change_test_page.dart';
+
+String _signed(double v) =>
+    '${v >= 0 ? '+' : '−'}${v.abs().toStringAsFixed(0)}';
+
+/// A change test in a line: how far the cuff rose, how far the estimate.
+String offlineBpChangeTestText(BuildContext context, OfflineBpChangeTest t) =>
+    context.l10n.offlineBpChangeTestLine(
+      dayText(t.at.toLocal()),
+      '${_signed(t.cuffChange.systolic)}/${_signed(t.cuffChange.diastolic)}',
+      '${_signed(t.estimateChange.systolic)}/'
+          '${_signed(t.estimateChange.diastolic)}',
+    );
+
+/// Mean ± SD, systolic / diastolic.
+String _meanSd(BpValue mean, BpValue sd) =>
+    '${_signed(mean.systolic)} ± ${sd.systolic.toStringAsFixed(0)} / '
+    '${_signed(mean.diastolic)} ± ${sd.diastolic.toStringAsFixed(0)}';
 
 /// Opens a measurement page with pod and cuff: within the sheet it is
 /// opened from, else as a page of its own.
@@ -51,9 +71,11 @@ class _OfflineBpCalibrationCardState
     final now = DateTime.now();
     final ready = status?.roundsReady ?? 0;
     final canCalibrate = bp.valueOrNull?.candidate != null;
+    final accuracy = OfflineBpAccuracy.of(status?.allChecks ?? const []);
+    final changeTests =
+        bp.valueOrNull?.changeTests ?? const <OfflineBpChangeTest>[];
     final style = TextStyle(fontSize: 12, color: muted);
-    String signed(double v) =>
-        '${v >= 0 ? '+' : '−'}${v.abs().toStringAsFixed(0)}';
+    String signed(double v) => _signed(v);
     return SectionCard(
       key: const ValueKey('offline-bp-calibration'),
       title: l10n.offlineBpCalibrationTitle,
@@ -110,6 +132,25 @@ class _OfflineBpCalibrationCardState
                 style: style,
               ),
           ],
+          if (accuracy != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.offlineBpAccuracy(
+                accuracy.count,
+                _meanSd(accuracy.mean, accuracy.sd),
+                _meanSd(accuracy.baselineMean, accuracy.baselineSd),
+              ),
+              key: const ValueKey('offline-bp-accuracy'),
+              style: style.copyWith(color: fjInk70),
+            ),
+            Text(l10n.offlineBpAccuracyIso, style: style),
+          ],
+          for (final t in changeTests.reversed.take(3))
+            Text(
+              offlineBpChangeTestText(context, t),
+              key: ValueKey('offline-bp-change-${t.at.millisecondsSinceEpoch}'),
+              style: style.copyWith(color: fjInk70),
+            ),
           const SizedBox(height: 8),
           Text(l10n.offlineBpCalibrationInfo, style: style),
           const SizedBox(height: 10),
@@ -135,6 +176,14 @@ class _OfflineBpCalibrationCardState
                   const HiloAutoCalibrationPage(),
                 ),
                 child: Text(l10n.hiloResearchTitle),
+              ),
+              OutlinedButton(
+                key: const ValueKey('offline-bp-change-test'),
+                onPressed: () => openHiloMeasurement(
+                  context,
+                  const OfflineBpChangeTestPage(),
+                ),
+                child: Text(l10n.offlineBpChangeTest),
               ),
             ],
           ),

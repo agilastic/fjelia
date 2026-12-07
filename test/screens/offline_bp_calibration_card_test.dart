@@ -6,6 +6,7 @@ import 'package:fjelia/screens/bloodpressure/offline_bp_calibration_card.dart';
 import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
 import 'package:fjelia/services/offline_bp_calibration_store.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
+import 'package:fjelia_core/services/hilo/offline_bp.dart' show BpValue;
 import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -108,6 +109,56 @@ void main() {
     );
     expect(find.textContaining('Check, day 1: off by'), findsOneWidget);
     expect(find.byKey(const ValueKey('offline-bp-check-due')), findsOneWidget);
+  });
+
+  testWidgets('the checks sum up as ISO counts them, beside the calibration '
+      'value alone, and change tests show how far each rose', (tester) async {
+    final c = offlineBpFixtureCalibration();
+    final checks = [
+      ...offlineBpRound(c.at.add(const Duration(days: 2)), 60, offset: 2),
+      ...offlineBpRound(c.at.add(const Duration(days: 5)), 80, offset: -2),
+    ];
+    final rest = c.at.add(const Duration(days: 6));
+    await pump(
+      tester,
+      () => OfflineBp(
+        const [],
+        calibration: OfflineBpCalibrationStatus.of(
+          calibrations: [c],
+          cuff: [...offlineBpFixtureRounds, ...checks],
+          now: c.at.add(const Duration(days: 6)),
+        ),
+        changeTests: [
+          OfflineBpChangeTest(
+            at: rest,
+            restCuff: const BpValue(120, 80),
+            raisedCuff: const BpValue(142, 93),
+            restEstimate: const BpValue(121, 80),
+            raisedEstimate: const BpValue(133, 86),
+          ),
+        ],
+      ),
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('offline-bp-accuracy')))
+          .data,
+      matches(
+        RegExp(
+          r'^2 checks so far: offline [+−]\d+ ± \d+ / [+−]\d+ ± \d+ mmHg · '
+          r'calibration value alone [+−]\d+ ± \d+ / [+−]\d+ ± \d+ mmHg$',
+        ),
+      ),
+    );
+    expect(find.textContaining('ISO 81060-2'), findsOneWidget);
+    expect(
+      find.textContaining(': cuff +22/+13, offline +12/+6 mmHg'),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('offline-bp-change-test')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('"+" offers both measurements with pod and cuff only when both '

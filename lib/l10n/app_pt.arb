@@ -5951,5 +5951,19 @@
   "offlineBpCalibratePushTitle": "Calibração offline expirada",
   "offlineBpCalibratePushBody": "Três medições com a braçadeira e o pod, ou uma medição de 24 h, voltam a calibrar.",
   "bpNotWornLegend": "Não usado",
-  "bpNightDippingPercent": "{percent} % mais baixa à noite"
+  "bpNightDippingPercent": "{percent} % mais baixa à noite",
+  "offlineBpAccuracy": "{count, plural, one{1 verificação} other{{count} verificações}} até agora: offline {estimate} mmHg · só o valor de calibração {baseline} mmHg",
+  "offlineBpAccuracyIso": "Erro médio ± DP, sistólica / diastólica. A ISO 81060-2 exige uma média dentro de ±5 e um DP de no máximo 8 mmHg.",
+  "offlineBpChangeTest": "Teste de variação",
+  "offlineBpChangeTestIntro": "A estimativa offline acompanha a tua pressão quando sobe? Uma medição em repouso, 2 minutos de cadeira na parede e logo a seguir uma medição.",
+  "offlineBpChangeTestSafety": "Não o faças com pressão alta, doença cardíaca ou problemas nos joelhos, e para se ficares tonto ou mal disposto.",
+  "offlineBpChangeTestStart": "Iniciar teste de variação",
+  "offlineBpChangeTestRest": "A medir em repouso…",
+  "offlineBpChangeTestExercise": "Cadeira na parede: costas na parede, joelhos dobrados. Faltam {seconds} s.",
+  "offlineBpChangeTestRaised": "Senta-te, braço quieto: a medir de imediato…",
+  "offlineBpChangeTestSaved": "Guardado neste telefone.",
+  "offlineBpChangeTestFailed": "Uma medição não terminou; o teste não foi guardado.",
+  "offlineBpChangeTestCuff": "Braçadeira {change} mmHg",
+  "offlineBpChangeTestPending": "A variação da estimativa offline aparece depois de recalculada.",
+  "offlineBpChangeTestLine": "Teste de variação {date}: braçadeira {cuff}, offline {estimate} mmHg"
 }

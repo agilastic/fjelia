@@ -11536,4 +11536,67 @@ class AppLocalizationsSk extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % nižší v noci';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontrol',
+      few: '$count kontroly',
+      one: '1 kontrola',
+    );
+    return '$_temp0 doteraz: offline $estimate mmHg · len kalibračná hodnota $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Priemerná chyba ± SD, systolický / diastolický. ISO 81060-2 vyžaduje priemer v rozsahu ±5 a SD najviac 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Test zmeny';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'Sleduje offline odhad tvoj tlak, keď stúpa? Jedno meranie v pokoji, 2 minúty sedu pri stene a hneď potom meranie.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Vynechaj ho pri vysokom tlaku, srdcovom ochorení alebo problémoch s kolenami a prestaň, ak sa ti točí hlava alebo je ti zle.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Spustiť test zmeny';
+
+  @override
+  String get offlineBpChangeTestRest => 'Meranie v pokoji…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Sed pri stene: chrbát pri stene, kolená pokrčené. Zostáva $seconds s.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Sadni si, ruka v pokoji: meria sa hneď…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Uložené v tomto telefóne.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'Meranie sa nedokončilo; test sa neuložil.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Manžeta $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'Zmena offline odhadu sa zobrazí po prepočítaní.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Test zmeny $date: manžeta $cuff, offline $estimate mmHg';
+  }
 }

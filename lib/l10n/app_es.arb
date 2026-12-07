@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Calibración sin conexión caducada",
   "offlineBpCalibratePushBody": "Tres mediciones con el manguito y el pod, o una medición de 24 h, la vuelven a calibrar.",
   "bpNotWornLegend": "No llevado",
-  "bpNightDippingPercent": "{percent} % más baja por la noche"
+  "bpNightDippingPercent": "{percent} % más baja por la noche",
+  "offlineBpAccuracy": "{count, plural, one{1 comprobación} other{{count} comprobaciones}} hasta ahora: sin conexión {estimate} mmHg · solo el valor de calibración {baseline} mmHg",
+  "offlineBpAccuracyIso": "Error medio ± DE, sistólica / diastólica. La ISO 81060-2 exige una media dentro de ±5 y una DE de 8 mmHg como máximo.",
+  "offlineBpChangeTest": "Prueba de cambio",
+  "offlineBpChangeTestIntro": "¿Sigue la estimación sin conexión a tu presión cuando sube? Una medición en reposo, 2 minutos de sentadilla en la pared y enseguida otra medición.",
+  "offlineBpChangeTestSafety": "No la hagas si tienes la presión alta, problemas de corazón o de rodilla, y para si te mareas o te encuentras mal.",
+  "offlineBpChangeTestStart": "Iniciar prueba de cambio",
+  "offlineBpChangeTestRest": "Midiendo en reposo…",
+  "offlineBpChangeTestExercise": "Sentadilla en la pared: espalda contra la pared, rodillas flexionadas. Quedan {seconds} s.",
+  "offlineBpChangeTestRaised": "Siéntate, brazo quieto: midiendo enseguida…",
+  "offlineBpChangeTestSaved": "Guardado en este teléfono.",
+  "offlineBpChangeTestFailed": "Una medición no terminó; la prueba no se guardó.",
+  "offlineBpChangeTestCuff": "Manguito {change} mmHg",
+  "offlineBpChangeTestPending": "El cambio de la estimación sin conexión aparece cuando se ha vuelto a calcular.",
+  "offlineBpChangeTestLine": "Prueba de cambio {date}: manguito {cuff}, sin conexión {estimate} mmHg"
 }

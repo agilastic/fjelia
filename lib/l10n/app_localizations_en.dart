@@ -11488,4 +11488,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % lower at night';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checks',
+      one: '1 check',
+    );
+    return '$_temp0 so far: offline $estimate mmHg · calibration value alone $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Mean error ± SD, systolic / diastolic. ISO 81060-2 asks for a mean within ±5 and an SD of at most 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Change test';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'Does the offline estimate follow your blood pressure when it rises? One measurement at rest, 2 minutes of wall sit, then one measurement right away.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Skip it with high blood pressure, heart disease or knee problems, and stop if you feel dizzy or unwell.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Start change test';
+
+  @override
+  String get offlineBpChangeTestRest => 'Measuring at rest…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Wall sit: back against the wall, knees bent. $seconds s left.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Sit down, arm still: measuring right away…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Saved on this phone.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'A measurement did not complete; the test was not saved.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Cuff $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'The offline estimate\'s change appears once it has been computed again.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Change test $date: cuff $cuff, offline $estimate mmHg';
+  }
 }

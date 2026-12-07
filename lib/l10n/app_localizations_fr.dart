@@ -11575,4 +11575,66 @@ class AppLocalizationsFr extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % plus basse la nuit';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contrôles',
+      one: '1 contrôle',
+    );
+    return '$_temp0 jusqu\'ici : hors ligne $estimate mmHg · valeur de calibrage seule $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Erreur moyenne ± ET, systolique / diastolique. L\'ISO 81060-2 demande une moyenne dans ±5 et un ET d\'au plus 8 mmHg.';
+
+  @override
+  String get offlineBpChangeTest => 'Test de variation';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'L\'estimation hors ligne suit-elle ta tension quand elle monte ? Une mesure au repos, 2 minutes de chaise contre le mur, puis une mesure aussitôt.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Évite-le en cas d\'hypertension, de maladie cardiaque ou de problème de genou, et arrête si tu as des vertiges ou te sens mal.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Lancer le test de variation';
+
+  @override
+  String get offlineBpChangeTestRest => 'Mesure au repos…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Chaise contre le mur : dos au mur, genoux fléchis. Encore $seconds s.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Assieds-toi, bras immobile : mesure immédiate…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Enregistré sur ce téléphone.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'Une mesure n\'a pas abouti ; le test n\'a pas été enregistré.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Brassard $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'La variation de l\'estimation hors ligne apparaît une fois recalculée.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Test de variation $date : brassard $cuff, hors ligne $estimate mmHg';
+  }
 }

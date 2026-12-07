@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Offline kalibrácia vypršala",
   "offlineBpCalibratePushBody": "Tri merania manžetou a podom alebo 24 h meranie kalibrujú znova.",
   "bpNotWornLegend": "Nenosené",
-  "bpNightDippingPercent": "{percent} % nižší v noci"
+  "bpNightDippingPercent": "{percent} % nižší v noci",
+  "offlineBpAccuracy": "{count, plural, one{1 kontrola} few{{count} kontroly} other{{count} kontrol}} doteraz: offline {estimate} mmHg · len kalibračná hodnota {baseline} mmHg",
+  "offlineBpAccuracyIso": "Priemerná chyba ± SD, systolický / diastolický. ISO 81060-2 vyžaduje priemer v rozsahu ±5 a SD najviac 8 mmHg.",
+  "offlineBpChangeTest": "Test zmeny",
+  "offlineBpChangeTestIntro": "Sleduje offline odhad tvoj tlak, keď stúpa? Jedno meranie v pokoji, 2 minúty sedu pri stene a hneď potom meranie.",
+  "offlineBpChangeTestSafety": "Vynechaj ho pri vysokom tlaku, srdcovom ochorení alebo problémoch s kolenami a prestaň, ak sa ti točí hlava alebo je ti zle.",
+  "offlineBpChangeTestStart": "Spustiť test zmeny",
+  "offlineBpChangeTestRest": "Meranie v pokoji…",
+  "offlineBpChangeTestExercise": "Sed pri stene: chrbát pri stene, kolená pokrčené. Zostáva {seconds} s.",
+  "offlineBpChangeTestRaised": "Sadni si, ruka v pokoji: meria sa hneď…",
+  "offlineBpChangeTestSaved": "Uložené v tomto telefóne.",
+  "offlineBpChangeTestFailed": "Meranie sa nedokončilo; test sa neuložil.",
+  "offlineBpChangeTestCuff": "Manžeta {change} mmHg",
+  "offlineBpChangeTestPending": "Zmena offline odhadu sa zobrazí po prepočítaní.",
+  "offlineBpChangeTestLine": "Test zmeny {date}: manžeta {cuff}, offline {estimate} mmHg"
 }

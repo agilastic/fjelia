@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const _calibrationsKey = 'offline_bp_calibrations_v1';
 const _afterSeriesKey = 'offline_bp_calibrate_after_series_v1';
+const _changeTestsKey = 'offline_bp_change_tests_v1';
 
 /// The offline calibrations, kept on this phone: each a frozen model
 /// ([OfflineBpCalibration]), oldest first. Estimates after a calibration
@@ -55,6 +56,41 @@ class OfflineBpCalibrationStore {
     on
         ? await prefs.setBool(_afterSeriesKey, true)
         : await prefs.remove(_afterSeriesKey);
+  }
+
+  /// When the measurements of each change test started, oldest first: the
+  /// archive keeps their readings like any other.
+  Future<List<OfflineBpChangeMark>> changeMarks() async {
+    try {
+      final raw = (await SharedPreferences.getInstance()).getString(
+        _changeTestsKey,
+      );
+      if (raw == null) return const [];
+      return [
+        for (final j in jsonDecode(raw) as List)
+          (
+            rest: DateTime.parse((j as Map)['rest'] as String),
+            raised: DateTime.parse(j['raised'] as String),
+          ),
+      ];
+    } catch (e) {
+      log('[OfflineBp] change tests unreadable: $e');
+      return const [];
+    }
+  }
+
+  Future<void> addChangeMark(OfflineBpChangeMark mark) async {
+    final all = [...await changeMarks(), mark];
+    await (await SharedPreferences.getInstance()).setString(
+      _changeTestsKey,
+      jsonEncode([
+        for (final m in all)
+          {
+            'rest': m.rest.toUtc().toIso8601String(),
+            'raised': m.raised.toUtc().toIso8601String(),
+          },
+      ]),
+    );
   }
 }
 

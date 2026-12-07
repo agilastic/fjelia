@@ -25,6 +25,7 @@ class OfflineBp {
     this.pulseMismatches = 0,
     this.calibration,
     this.candidate,
+    this.changeTests = const [],
   });
   static const none = OfflineBp([]);
 
@@ -48,6 +49,9 @@ class OfflineBp {
   /// The calibration that could be made now from the cuff rounds since the
   /// last one ([offlineBpCalibrate]); null with too few.
   final OfflineBpCalibration? candidate;
+
+  /// The change tests with both readings in the archive, oldest first.
+  final List<OfflineBpChangeTest> changeTests;
 }
 
 /// A recording as read from the archive, before its pulse is measured.
@@ -63,10 +67,13 @@ typedef _Raw = ({
 /// Reads the archive and fits the model. The pulse shapes and the fit run
 /// in a background isolate. A recording after a calibration of
 /// [calibrations] takes its frozen model's estimate as version 3's; one
-/// before the first, version 3 fitted on everything.
+/// before the first, version 3 fitted on everything. The readings of the
+/// change tests at [changeMarks] are compared on their own and take no part
+/// in anything else.
 Future<OfflineBp> offlineBpOf(
   HiloArchiveStore store, {
   List<OfflineBpCalibration> calibrations = const [],
+  List<OfflineBpChangeMark> changeMarks = const [],
   DateTime? now,
 }) async {
   final at = now ?? DateTime.now();
@@ -122,7 +129,9 @@ Future<OfflineBp> offlineBpOf(
       ),
   ];
   if (raws.isEmpty || cuffs.isEmpty) return OfflineBp.none;
-  return Isolate.run(() => _fit(raws, readings, cuffs, calibrations, at));
+  return Isolate.run(
+    () => _fit(raws, readings, cuffs, calibrations, changeMarks, at),
+  );
 }
 
 OfflineBp _fit(
@@ -139,6 +148,7 @@ OfflineBp _fit(
   >
   cuffs,
   List<OfflineBpCalibration> frozen,
+  List<OfflineBpChangeMark> changeMarks,
   DateTime now,
 ) {
   final recordings = [
@@ -154,7 +164,7 @@ OfflineBp _fit(
   ];
   final session = {for (final r in raws) r.id: r.session};
   final cuffOf = {for (final c in cuffs) c.session: c};
-  final cuff = [
+  final measured = [
     for (final r in recordings)
       if (cuffOf[session[r.id]] case final c?)
         (
@@ -165,6 +175,11 @@ OfflineBp _fit(
             heartRate: c.heartRate?.toDouble(),
           ),
         ),
+  ];
+  // A change test's raised reading would lift a calibration's level.
+  final cuff = [
+    for (final p in measured)
+      if (!offlineBpInChangeTest(p, changeMarks)) p,
   ];
   final calibrations = [
     for (final r in recordings)
@@ -205,6 +220,12 @@ OfflineBp _fit(
           OfflineBpEstimate(r, e),
     ],
     calibration: status,
+    changeTests: offlineBpChangeTests(
+      cuff: measured,
+      marks: changeMarks,
+      estimate: (r) =>
+          (offlineBpCalibrationAt(frozen, r.start)?.model ?? v3)?.estimate(r),
+    ),
     candidate: offlineBpCalibrate(
       teacher: teacher,
       cuff: cuff,

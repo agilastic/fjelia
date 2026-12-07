@@ -133,4 +133,25 @@ void main() {
     await reminder.reconcile(at(now));
     expect(gateway.pending, isEmpty);
   });
+
+  test('change tests keep when their two measurements started; an '
+      'unreadable list is none', () async {
+    const store = OfflineBpCalibrationStore();
+    expect(await store.changeMarks(), isEmpty);
+    final rest = DateTime.utc(2026, 12, 7, 18);
+    final raised = rest.add(const Duration(minutes: 4));
+    await store.addChangeMark((rest: rest, raised: raised));
+    await store.addChangeMark((
+      rest: rest.add(const Duration(days: 1)),
+      raised: raised.add(const Duration(days: 1)),
+    ));
+    final marks = await store.changeMarks();
+    expect(marks, hasLength(2));
+    expect(marks.first.rest, rest);
+    expect(marks.first.raised, raised);
+    SharedPreferences.setMockInitialValues({
+      'offline_bp_change_tests_v1': 'nope',
+    });
+    expect(await store.changeMarks(), isEmpty);
+  });
 }

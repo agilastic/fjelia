@@ -11519,4 +11519,66 @@ class AppLocalizationsFi extends AppLocalizations {
   String bpNightDippingPercent(String percent) {
     return '$percent % matalampi yöllä';
   }
+
+  @override
+  String offlineBpAccuracy(int count, String estimate, String baseline) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tarkistusta',
+      one: '1 tarkistus',
+    );
+    return '$_temp0 tähän mennessä: offline $estimate mmHg · pelkkä kalibrointiarvo $baseline mmHg';
+  }
+
+  @override
+  String get offlineBpAccuracyIso =>
+      'Keskivirhe ± SD, systolinen / diastolinen. ISO 81060-2 edellyttää keskiarvoa ±5 sisällä ja enintään 8 mmHg:n SD:tä.';
+
+  @override
+  String get offlineBpChangeTest => 'Muutostesti';
+
+  @override
+  String get offlineBpChangeTestIntro =>
+      'Seuraako offline-arvio verenpainettasi, kun se nousee? Yksi mittaus levossa, 2 minuuttia seinäistuntaa ja heti perään mittaus.';
+
+  @override
+  String get offlineBpChangeTestSafety =>
+      'Jätä väliin, jos sinulla on korkea verenpaine, sydänsairaus tai polviongelmia, ja lopeta, jos huimaa tai olo on huono.';
+
+  @override
+  String get offlineBpChangeTestStart => 'Aloita muutostesti';
+
+  @override
+  String get offlineBpChangeTestRest => 'Mitataan levossa…';
+
+  @override
+  String offlineBpChangeTestExercise(int seconds) {
+    return 'Seinäistunta: selkä seinää vasten, polvet koukussa. $seconds s jäljellä.';
+  }
+
+  @override
+  String get offlineBpChangeTestRaised =>
+      'Istu alas, käsi paikallaan: mitataan heti…';
+
+  @override
+  String get offlineBpChangeTestSaved => 'Tallennettu tähän puhelimeen.';
+
+  @override
+  String get offlineBpChangeTestFailed =>
+      'Mittaus ei valmistunut; testiä ei tallennettu.';
+
+  @override
+  String offlineBpChangeTestCuff(String change) {
+    return 'Mansetti $change mmHg';
+  }
+
+  @override
+  String get offlineBpChangeTestPending =>
+      'Offline-arvion muutos näkyy, kun se on laskettu uudelleen.';
+
+  @override
+  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
+    return 'Muutostesti $date: mansetti $cuff, offline $estimate mmHg';
+  }
 }

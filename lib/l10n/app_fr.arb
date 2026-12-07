@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Étalonnage hors ligne expiré",
   "offlineBpCalibratePushBody": "Trois mesures avec le brassard et le pod, ou une mesure sur 24 h, l’étalonnent à nouveau.",
   "bpNotWornLegend": "Non porté",
-  "bpNightDippingPercent": "{percent} % plus basse la nuit"
+  "bpNightDippingPercent": "{percent} % plus basse la nuit",
+  "offlineBpAccuracy": "{count, plural, one{1 contrôle} other{{count} contrôles}} jusqu'ici : hors ligne {estimate} mmHg · valeur de calibrage seule {baseline} mmHg",
+  "offlineBpAccuracyIso": "Erreur moyenne ± ET, systolique / diastolique. L'ISO 81060-2 demande une moyenne dans ±5 et un ET d'au plus 8 mmHg.",
+  "offlineBpChangeTest": "Test de variation",
+  "offlineBpChangeTestIntro": "L'estimation hors ligne suit-elle ta tension quand elle monte ? Une mesure au repos, 2 minutes de chaise contre le mur, puis une mesure aussitôt.",
+  "offlineBpChangeTestSafety": "Évite-le en cas d'hypertension, de maladie cardiaque ou de problème de genou, et arrête si tu as des vertiges ou te sens mal.",
+  "offlineBpChangeTestStart": "Lancer le test de variation",
+  "offlineBpChangeTestRest": "Mesure au repos…",
+  "offlineBpChangeTestExercise": "Chaise contre le mur : dos au mur, genoux fléchis. Encore {seconds} s.",
+  "offlineBpChangeTestRaised": "Assieds-toi, bras immobile : mesure immédiate…",
+  "offlineBpChangeTestSaved": "Enregistré sur ce téléphone.",
+  "offlineBpChangeTestFailed": "Une mesure n'a pas abouti ; le test n'a pas été enregistré.",
+  "offlineBpChangeTestCuff": "Brassard {change} mmHg",
+  "offlineBpChangeTestPending": "La variation de l'estimation hors ligne apparaît une fois recalculée.",
+  "offlineBpChangeTestLine": "Test de variation {date} : brassard {cuff}, hors ligne {estimate} mmHg"
 }

@@ -4788,5 +4788,19 @@
   "offlineBpCalibratePushTitle": "Offline-kalibrering udløbet",
   "offlineBpCalibratePushBody": "Tre målinger med manchet og pod, eller en 24-timers måling, kalibrerer igen.",
   "bpNotWornLegend": "Ikke båret",
-  "bpNightDippingPercent": "{percent} % lavere om natten"
+  "bpNightDippingPercent": "{percent} % lavere om natten",
+  "offlineBpAccuracy": "{count, plural, one{1 kontrol} other{{count} kontroller}} indtil nu: offline {estimate} mmHg · kun kalibreringsværdien {baseline} mmHg",
+  "offlineBpAccuracyIso": "Gennemsnitlig fejl ± SD, systolisk / diastolisk. ISO 81060-2 kræver et gennemsnit inden for ±5 og en SD på højst 8 mmHg.",
+  "offlineBpChangeTest": "Ændringstest",
+  "offlineBpChangeTestIntro": "Følger offline-estimatet dit blodtryk, når det stiger? En måling i hvile, 2 minutters vægsid og straks derefter en måling.",
+  "offlineBpChangeTestSafety": "Spring den over ved højt blodtryk, hjertesygdom eller knæproblemer, og stop hvis du bliver svimmel eller utilpas.",
+  "offlineBpChangeTestStart": "Start ændringstest",
+  "offlineBpChangeTestRest": "Måler i hvile…",
+  "offlineBpChangeTestExercise": "Vægsid: ryggen mod væggen, knæene bøjede. {seconds} s tilbage.",
+  "offlineBpChangeTestRaised": "Sæt dig, armen i ro: måler med det samme…",
+  "offlineBpChangeTestSaved": "Gemt på denne telefon.",
+  "offlineBpChangeTestFailed": "En måling blev ikke færdig; testen blev ikke gemt.",
+  "offlineBpChangeTestCuff": "Manchet {change} mmHg",
+  "offlineBpChangeTestPending": "Ændringen i offline-estimatet vises, når det er beregnet igen.",
+  "offlineBpChangeTestLine": "Ændringstest {date}: manchet {cuff}, offline {estimate} mmHg"
 }
