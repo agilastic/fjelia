@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -11,6 +12,7 @@ import 'package:fjelia/providers/hilo_archive_provider.dart';
 import 'package:fjelia/services/hilo_archive_store.dart';
 import 'package:fjelia/services/hilo_prv_import.dart';
 import 'package:fjelia/services/hilo_sleep_import.dart';
+import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -279,5 +281,42 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
     expect(seen.lastWhere((s) => s.isNotEmpty).single.source, hiloSleepSource);
+  });
+
+  test('every bracelet sync brings its own night in, without the cloud '
+      'or a watch', () async {
+    final day = DateTime(2026, 12, 2);
+    night(day);
+    for (final h in [1, 2, 3]) {
+      record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+    }
+    // Only the watch's empty day: it ran no night.
+    await db.upsertSleep(
+      SleepRecordsCompanion(
+        date: Value(day),
+        totalSleepSeconds: const Value(0),
+        deepSleepSeconds: const Value(0),
+        remSleepSeconds: const Value(0),
+        lightSleepSeconds: const Value(0),
+        awakeSleepSeconds: const Value(0),
+        source: const Value('garmin_api'),
+      ),
+    );
+    final states = StreamController<HiloSyncState>.broadcast();
+    addTearDown(states.close);
+    final done = Completer<bool>();
+    final sub = importAfterHiloSync(states.stream, () async {
+      done.complete(
+        await importHiloNights(store, db, now: DateTime(2026, 12, 2, 9)),
+      );
+    });
+    addTearDown(sub.cancel);
+
+    states.add(const HiloSyncState(status: HiloSyncStatus.syncing));
+    states.add(const HiloSyncState(status: HiloSyncStatus.done));
+    expect(await done.future, isTrue);
+    final sleep = (await db.getSleepForDate(day))!;
+    expect(sleep.totalSleepSeconds, 7.5 * 3600);
+    expect((await db.getHrvForDate(day))!.hrvLastNight, closeTo(100, 8));
   });
 }

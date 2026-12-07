@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:isolate';
 
 import 'package:drift/drift.dart' show Value;
@@ -5,6 +6,7 @@ import 'package:fjelia_core/services/hilo/hilo_context.dart';
 import 'package:fjelia_core/services/hilo/hilo_raw.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/utils/log.dart';
+import 'package:fjelia_service_api/fjelia_service_api.dart';
 
 import '../db/database.dart';
 import 'hilo_archive_store.dart';
@@ -86,6 +88,33 @@ Future<int> importHiloPrv(
   }
   if (saved > 0) log('[HiloPrv] $saved nights of pulse variability');
   return saved;
+}
+
+/// The bracelet's own nights, its sleep and its pulse variability, from its
+/// archive: they need no cloud and no watch. Returns whether any was saved.
+Future<bool> importHiloNights(
+  HiloArchiveStore store,
+  AppDatabase db, {
+  DateTime? now,
+}) async {
+  final slept = await importHiloSleep(store, db, now: now);
+  final prv = await importHiloPrv(store, db, now: now);
+  return slept + prv > 0;
+}
+
+/// Runs [import] after each of the bracelet's syncs, whether or not it
+/// uploaded to the cloud: the morning's windows end the night. One run at
+/// a time; a sync done while one runs is covered by it.
+StreamSubscription<HiloSyncState> importAfterHiloSync(
+  Stream<HiloSyncState> states,
+  Future<void> Function() import,
+) {
+  Future<void>? running;
+  return states.where((s) => s.status == HiloSyncStatus.done).listen((_) {
+    running ??= import()
+        .catchError((Object e) => log('[HiloNights] import failed: $e'))
+        .whenComplete(() => running = null);
+  });
 }
 
 DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
