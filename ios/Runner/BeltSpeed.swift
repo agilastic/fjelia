@@ -52,6 +52,55 @@ struct BeltPlane {
     let length = simd_length(raw)
     return BeltPlane(normal: raw / length, offset: abc.z / length)
   }
+
+  /// The share of [points] within [tolerance] metres of the plane.
+  func share(of points: [simd_double3], tolerance: Double = 0.03) -> Double {
+    guard !points.isEmpty else { return 0 }
+    return Double(points.filter { abs(height(of: $0)) <= tolerance }.count) / Double(points.count)
+  }
+
+  /// Whether [other] is the same plane, give or take [distance] metres and
+  /// [degrees].
+  func near(_ other: BeltPlane, distance: Double = 0.02, degrees: Double = 3) -> Bool {
+    let cosine = simd_dot(normal, other.normal)
+    return abs(offset - other.offset) <= distance && cosine >= cos(degrees * .pi / 180)
+  }
+}
+
+/// The belt's plane over the frames. The phone stands still, and so does
+/// the plane: a leg in front of the camera can fill most of the depth map,
+/// and a fit on it would lift the belt to the leg, move the patch and hide
+/// the foot on it. A fit counts only when most points lie on it and it is
+/// near the plane there is; a different plane counts once it has held for
+/// [settle] seconds (the phone was moved).
+final class BeltPlaneTracker {
+  var settle = 2.0
+  private(set) var plane: BeltPlane?
+  private var candidate: (plane: BeltPlane, since: Double)?
+
+  func reset() {
+    plane = nil
+    candidate = nil
+  }
+
+  /// The plane after the depth points of one frame at [time] seconds.
+  func update(_ points: [simd_double3], time: Double) -> BeltPlane? {
+    guard let fitted = BeltPlane.fit(points), fitted.share(of: points) >= 0.5 else { return plane }
+    guard let current = plane, !current.near(fitted) else {
+      plane = fitted
+      candidate = nil
+      return plane
+    }
+    if let c = candidate, c.plane.near(fitted) {
+      if time - c.since >= settle {
+        plane = fitted
+        candidate = nil
+      }
+    } else {
+      candidate = (fitted, time)
+    }
+    return plane
+  }
 }
 
 /// A pinhole camera: focal lengths and principal point in pixels.
@@ -282,8 +331,8 @@ enum BeltTracking: String {
 /// consistent value, so a pass hidden by a foot does not double it), and
 /// from then on the speed is that length over the time of a revolution,
 /// held between passes. When the label's own speed disagrees with the
-/// revolution's by more than a fifth, the treadmill changed speed, and the
-/// label's speed counts.
+/// revolution's by more than a fifth for two seconds, the treadmill changed
+/// speed, and the label's speed counts.
 final class BeltSpeedEstimator {
   struct Reading {
     let speed: Double?  // m/s along the belt; nil when not measured
@@ -309,6 +358,9 @@ final class BeltSpeedEstimator {
   var minFrames = 5
   /// Without clear frames for this long, the label has passed.
   var passGap = 0.3
+  /// How long the measured speed has to disagree with the revolution's
+  /// before it counts.
+  var changeSeconds = 2.0
 
   /// Belt lengths measured from single revolutions, before calibration
   /// (multiplied by [scale] when used); kept by [reset].
@@ -327,9 +379,13 @@ final class BeltSpeedEstimator {
   private var lastClear: Double?
   private var lastPass: (time: Double, raw: Double)?
   private var lap: (time: Double, speed: Double, period: Double)?
+  // Since when the measured speed disagrees with the revolution's, and when
+  // it last did.
+  private var disagreeing: (since: Double, last: Double)?
   private(set) var laps = 0
 
   func reset() {
+    disagreeing = nil
     recent = []
     direction = nil
     directionSum = simd_double2()
@@ -379,10 +435,21 @@ final class BeltSpeedEstimator {
     var held = false
     var fromLap = false
     if let v = speed {
-      // The revolution's speed is the finer one, while the label agrees.
-      if let l = lap, v > 0, abs(l.speed - v) / v < 0.2 {
-        speed = l.speed
-        fromLap = true
+      // The revolution's speed is the finer one, while the label agrees,
+      // and until it has disagreed for [changeSeconds]: a foot swinging
+      // through the patch disagrees for a moment only.
+      if let l = lap, v > 0 {
+        if abs(l.speed - v) / v < 0.2 {
+          disagreeing = nil
+        } else if let d = disagreeing, s.time - d.last <= passGap {
+          disagreeing = (d.since, s.time)
+        } else {
+          disagreeing = (s.time, s.time)
+        }
+        if s.time - (disagreeing?.since ?? s.time) < changeSeconds {
+          speed = l.speed
+          fromLap = true
+        }
       }
       measured = (s.time, speed!)
     } else if let l = lap, s.time - l.time <= max(holdSeconds, 1.5 * l.period + passGap) {
@@ -450,10 +517,10 @@ final class BeltSpeedEstimator {
     if let length = beltLength.map({ $0 / scale }) {
       // Revolutions in between: more than one when a foot hid a pass.
       let turns = max(1, (travelled / length).rounded())
-      if abs(travelled / turns - length) / length < 0.15 {
-        rawLengths.append(travelled / turns)
-        rawLengths = Array(rawLengths.suffix(30))
-      }
+      // A pass that does not fit the belt is something else (a foot).
+      guard abs(travelled / turns - length) / length < 0.15 else { return }
+      rawLengths.append(travelled / turns)
+      rawLengths = Array(rawLengths.suffix(30))
       let period = elapsed / turns
       lap = (current.time, length * scale / period, period)
       laps += Int(turns)

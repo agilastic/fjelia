@@ -63,6 +63,51 @@ class RunnerTests: XCTestCase {
     XCTAssertEqual(simd_dot(patch.axisV, plane.normal), 0, accuracy: 1e-9)
   }
 
+  /// The belt 1 m away as depth points, the share [covered] of them on a
+  /// leg [lift] metres nearer the camera.
+  private func beltPoints(covered: Double = 0, lift: Double = 0.3) -> [simd_double3] {
+    (0..<400).map { i in
+      let x = Double(i % 20) * 0.02 - 0.2, y = Double(i / 20) * 0.02 - 0.2
+      let onLeg = Double(i) / 400 < covered
+      return simd_double3(x, y, 0.5 * y + 1.0 - (onLeg ? lift + 0.2 * x : 0))
+    }
+  }
+
+  func testALegFillingTheViewDoesNotMoveTheBeltAndCountsAsCovering() {
+    let tracker = BeltPlaneTracker()
+    let belt = tracker.update(beltPoints(), time: 0)!
+    // A leg over 70 % of the view while a step lasts: the belt stays put,
+    // so the foot stands above it.
+    for i in 1...30 {
+      let plane = tracker.update(beltPoints(covered: 0.7), time: Double(i) / 30)!
+      XCTAssertTrue(plane.near(belt, distance: 1e-6, degrees: 0.01))
+    }
+    XCTAssertGreaterThan(tracker.plane!.height(of: beltPoints(covered: 0.7)[0]), 0.2)
+    // A plane that holds for longer is the belt after the phone moved.
+    let moved = (0..<400).map { beltPoints()[$0] + simd_double3(0, 0, 0.1) }
+    for i in 0..<90 { _ = tracker.update(moved, time: 2 + Double(i) / 30) }
+    XCTAssertEqual(tracker.plane!.height(of: moved[0]), 0, accuracy: 1e-6)
+  }
+
+  func testAFootSwingingThroughThePatchDoesNotChangeTheLapSpeed() {
+    let e = BeltSpeedEstimator()
+    _ = run(e, from: 0, seconds: 20, length: 3.2, speed: 2.0)
+    // Half a second of a foot moving at 3.5 m/s with a clear peak.
+    var r: BeltSpeedEstimator.Reading!
+    for i in 0..<30 {
+      r = e.add(
+        BeltShift(
+          time: 20 + Double(i) / 60, du: 0, dv: 3.5 / 60, elapsed: 1.0 / 60, prominence: 15,
+          occluded: 0, rotation: 0))
+      XCTAssertEqual(r.speed!, 2.0, accuracy: 0.05)
+    }
+    XCTAssertEqual(r.state, .lap)
+    // Nor is the foot a pass of the label that makes a short revolution.
+    let after = run(e, from: 20.5, seconds: 10, length: 3.2, speed: 2.0)
+    XCTAssertTrue(after.allSatisfy { $0.speed.map { abs($0 - 2.0) < 0.1 } ?? true })
+    XCTAssertEqual(after.last!.speed!, 2.0, accuracy: 0.05)
+  }
+
   func testSpeedAndDistanceOnlyWhileTheBeltIsMeasured() {
     let estimator = BeltSpeedEstimator()
     var r: BeltSpeedEstimator.Reading!

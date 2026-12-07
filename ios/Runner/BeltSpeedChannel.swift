@@ -166,7 +166,7 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
   // Only touched on dataQueue.
   private var videoSize = CGSize(width: 1920, height: 1440)
   private var videoCamera: PinholeCamera?
-  private var plane: BeltPlane?
+  private let planes = BeltPlaneTracker()
   private var patch: BeltPatch?
   private var occluded = 1.0
   /// Where the patch is centred, normalised to the video (0…1).
@@ -407,7 +407,8 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
     let au = aim.u * Double(w) / Double(videoSize.width)
     let av = aim.v * Double(h) / Double(videoSize.height)
 
-    // The plane from the depth around the aimed point.
+    // The plane from the depth around the aimed point. A leg in front of
+    // the belt does not move it: see [BeltPlaneTracker].
     var points: [simd_double3] = []
     let reach = w / 4
     for y in stride(from: max(0, Int(av) - reach), to: min(h, Int(av) + reach), by: 3) {
@@ -417,8 +418,7 @@ final class BeltSpeedCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDeleg
         points.append(camera.ray(u: Double(x), v: Double(y)) * z)
       }
     }
-    guard let fitted = BeltPlane.fit(points) else { return }
-    plane = fitted
+    guard let fitted = planes.update(points, time: timestamp.seconds) else { return }
     status.distanceToBelt = fitted.intersect(camera.ray(u: au, v: av)).map { simd_length($0) }
 
     // The patch is placed once and moved only when the aim changes or the
