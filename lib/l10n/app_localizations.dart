@@ -14000,7 +14000,7 @@ abstract class AppLocalizations {
   /// No description provided for @recPace.
   ///
   /// In en, this message translates to:
-  /// **'Pace (/km)'**
+  /// **'Pace (min/km)'**
   String get recPace;
 
   /// No description provided for @recAvgPace.
@@ -14012,7 +14012,7 @@ abstract class AppLocalizations {
   /// No description provided for @recPace500.
   ///
   /// In en, this message translates to:
-  /// **'Pace (/500 m)'**
+  /// **'Pace (min/500 m)'**
   String get recPace500;
 
   /// No description provided for @recSpeedKmh.

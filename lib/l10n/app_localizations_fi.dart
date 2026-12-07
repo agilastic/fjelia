@@ -8076,13 +8076,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get plusSleepHint => 'Kesto, syvä ja REM';
 
   @override
-  String get recPace => 'Vauhti (/km)';
+  String get recPace => 'Vauhti (min/km)';
 
   @override
   String get recAvgPace => 'Keskivauhti';
 
   @override
-  String get recPace500 => 'Vauhti (/500 m)';
+  String get recPace500 => 'Vauhti (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Nopeus (km/h)';

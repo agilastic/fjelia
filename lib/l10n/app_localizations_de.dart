@@ -8115,13 +8115,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get plusSleepHint => 'Dauer, Tief- und REM-Schlaf';
 
   @override
-  String get recPace => 'Tempo (/km)';
+  String get recPace => 'Tempo (min/km)';
 
   @override
   String get recAvgPace => 'Ø Tempo';
 
   @override
-  String get recPace500 => 'Tempo (/500 m)';
+  String get recPace500 => 'Tempo (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Geschwindigkeit (km/h)';

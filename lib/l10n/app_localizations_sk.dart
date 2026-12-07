@@ -8077,13 +8077,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get plusSleepHint => 'Trvanie, hlboký a REM';
 
   @override
-  String get recPace => 'Tempo (/km)';
+  String get recPace => 'Tempo (min/km)';
 
   @override
   String get recAvgPace => 'Ø tempo';
 
   @override
-  String get recPace500 => 'Tempo (/500 m)';
+  String get recPace500 => 'Tempo (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Rýchlosť (km/h)';

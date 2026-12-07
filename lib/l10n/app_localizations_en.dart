@@ -8048,13 +8048,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plusSleepHint => 'Duration, deep and REM';
 
   @override
-  String get recPace => 'Pace (/km)';
+  String get recPace => 'Pace (min/km)';
 
   @override
   String get recAvgPace => 'Avg pace';
 
   @override
-  String get recPace500 => 'Pace (/500 m)';
+  String get recPace500 => 'Pace (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Speed (km/h)';

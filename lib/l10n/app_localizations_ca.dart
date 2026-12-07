@@ -8104,13 +8104,13 @@ class AppLocalizationsCa extends AppLocalizations {
   String get plusSleepHint => 'Durada, profund i REM';
 
   @override
-  String get recPace => 'Ritme (/km)';
+  String get recPace => 'Ritme (min/km)';
 
   @override
   String get recAvgPace => 'Ritme mitjà';
 
   @override
-  String get recPace500 => 'Ritme (/500 m)';
+  String get recPace500 => 'Ritme (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Velocitat (km/h)';

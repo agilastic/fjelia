@@ -50,6 +50,14 @@ void main() {
     );
   }
 
+  test('pace labels name minutes as their unit in every language', () {
+    for (final code in supportedLanguageCodes) {
+      final arb = _arb(code);
+      expect(arb['recPace'], contains('(min/km)'), reason: code);
+      expect(arb['recPace500'], contains('(min/500 m)'), reason: code);
+    }
+  });
+
   test('reading counts use singular, plural and Slovak few forms', () {
     const forms = {
       'en': ['readings', 'reading', 'readings', 'readings'],

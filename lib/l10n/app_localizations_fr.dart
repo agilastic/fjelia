@@ -8122,13 +8122,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get plusSleepHint => 'Durée, profond et paradoxal';
 
   @override
-  String get recPace => 'Allure (/km)';
+  String get recPace => 'Allure (min/km)';
 
   @override
   String get recAvgPace => 'Allure moy.';
 
   @override
-  String get recPace500 => 'Allure (/500 m)';
+  String get recPace500 => 'Allure (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Vitesse (km/h)';

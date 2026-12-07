@@ -8091,13 +8091,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get plusSleepHint => 'Durata, profondo e REM';
 
   @override
-  String get recPace => 'Passo (/km)';
+  String get recPace => 'Passo (min/km)';
 
   @override
   String get recAvgPace => 'Passo medio';
 
   @override
-  String get recPace500 => 'Passo (/500 m)';
+  String get recPace500 => 'Passo (min/500 m)';
 
   @override
   String get recSpeedKmh => 'Velocità (km/h)';
