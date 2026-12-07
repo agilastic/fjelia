@@ -573,6 +573,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     final power = state.live['w'];
     final distanceKm = capture.distanceMeters / 1000;
     final hasDistance = capture.totals['d'] != null || capture.gpsEnabled;
+    // No machine reports a phone-recorded treadmill's incline: it is set here.
+    final handIncline = capture.isManual && sport == 'treadmill_running';
     // The one figure that matters most for the sport, shown huge.
     final (String, String) primary = switch (kind) {
       ActivityKind.cycling when power != null => (
@@ -620,7 +622,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
         ),
       if (power != null && primary.$2 != l.recPowerW)
         (Icons.bolt_rounded, '${power.round()}', 'W', const Color(0xFFFFC53D)),
-      if (state.live['incline'] != null)
+      if (state.live['incline'] != null && !handIncline)
         (
           Icons.trending_up_rounded,
           '${state.live['incline']!.fixed(1)}%',
@@ -734,6 +736,13 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                             color: s.$4,
                           ),
                       ],
+                    ),
+                  ],
+                  if (handIncline) ...[
+                    const SizedBox(height: 12),
+                    _InclineControl(
+                      incline: recorder.manualIncline,
+                      onChanged: recorder.setIncline,
                     ),
                   ],
                 ],
@@ -1376,6 +1385,106 @@ class _StatPill extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// The treadmill's incline by hand: − and + by half a percent, a tap on the
+/// figure to type it.
+class _InclineControl extends StatelessWidget {
+  const _InclineControl({required this.incline, required this.onChanged});
+  final double? incline;
+  final ValueChanged<double> onChanged;
+
+  Future<void> _type(BuildContext context) async {
+    final value = await showDialog<double>(
+      context: context,
+      builder: (_) => _InclineDialog(incline: incline),
+    );
+    if (value != null && value.isFinite) onChanged(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = incline ?? 0;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton.filledTonal(
+          key: const ValueKey('record-incline-down'),
+          onPressed: () => onChanged(now - .5),
+          icon: const Icon(Icons.remove_rounded),
+        ),
+        const SizedBox(width: 8),
+        GestureDetector(
+          key: const ValueKey('record-incline'),
+          onTap: () => _type(context),
+          child: _StatPill(
+            icon: Icons.trending_up_rounded,
+            value: incline == null ? '–' : '${incline!.fixed(1)}%',
+            unit: context.l10n.recordingIncline,
+            color: const Color(0xFFA78BFA),
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton.filledTonal(
+          key: const ValueKey('record-incline-up'),
+          onPressed: () => onChanged(now + .5),
+          icon: const Icon(Icons.add_rounded),
+        ),
+      ],
+    );
+  }
+}
+
+/// The incline typed in; the field lives as long as the dialog does.
+class _InclineDialog extends StatefulWidget {
+  const _InclineDialog({required this.incline});
+  final double? incline;
+
+  @override
+  State<_InclineDialog> createState() => _InclineDialogState();
+}
+
+class _InclineDialogState extends State<_InclineDialog> {
+  late final controller = TextEditingController(
+    text: widget.incline?.fixed(1) ?? '',
+  );
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.recordingIncline),
+      content: TextField(
+        key: const ValueKey('record-incline-field'),
+        controller: controller,
+        autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(
+          decimal: true,
+          signed: true,
+        ),
+        decoration: const InputDecoration(suffixText: '%'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(
+            context,
+            double.tryParse(controller.text.replaceAll(',', '.')),
+          ),
+          child: Text(l.ok),
+        ),
+      ],
+    );
+  }
 }
 
 class _GlassCard extends StatelessWidget {

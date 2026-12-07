@@ -46,6 +46,24 @@ class _PreviewIndoor extends IndoorRecorder {
   }
   @override
   Future<void> disconnectIdle() async {}
+
+  double? incline;
+  @override
+  double? get manualIncline => incline;
+  @override
+  void setIncline(double percent) {
+    incline = percent;
+    // A fresh state, so the screen shows it.
+    state = IndoorRecorderState(
+      phase: state.phase,
+      device: state.device,
+      machine: state.machine,
+      capture: state.capture,
+      connected: false,
+      live: {...state.live, 'incline': percent},
+      camera: state.camera,
+    );
+  }
 }
 
 void main() {
@@ -292,6 +310,67 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('record-primary-switch')));
       await tester.pumpAndSettle();
       expect(find.text('6:13'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'a treadmill run the phone records takes its incline by hand: − and + '
+    'by half a percent, a tap on it to type it',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final c = IndoorCapture(
+        id: 'treadmill-incline',
+        startedAt: DateTime.utc(2026, 12, 7),
+        device: const TrainingDevice(id: 'phone', name: 'Fjelia'),
+        machine: FtmsMachine.treadmill,
+        dataProtocol: 'manual',
+        activityTypeOverride: 'treadmill_running',
+        name: 'Treadmill run',
+      );
+      late _PreviewIndoor recorder;
+      await tester.pumpWidget(
+        app(
+          const ManualActivitySheet(),
+          overrides: [
+            indoorRecorderProvider.overrideWith(
+              (ref) => recorder = _PreviewIndoor(
+                ref,
+                c,
+                phase: IndoorPhase.recording,
+                camera: const BeltSpeedReading(speed: 0.67, state: 'lap'),
+              ),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      final up = find.byKey(const ValueKey('record-incline-up'));
+      await tester.ensureVisible(up);
+      await tester.tap(up);
+      await tester.pumpAndSettle();
+      await tester.tap(up);
+      await tester.pumpAndSettle();
+      expect(recorder.incline, 1.0);
+      expect(find.text('1.0%'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('record-incline-down')));
+      await tester.pumpAndSettle();
+      expect(recorder.incline, .5);
+      await tester.tap(find.byKey(const ValueKey('record-incline')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('record-incline-field')),
+        '7,5',
+      );
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(recorder.incline, 7.5);
+      expect(find.text('7.5%'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();

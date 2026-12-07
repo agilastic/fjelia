@@ -237,6 +237,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   StreamSubscription<BeltSpeedReading>? _beltSpeed;
   BeltSpeedReading? _camera;
   bool _cameraOn = false;
+
+  /// The treadmill's incline in percent as entered by hand, for a run the
+  /// phone records: no machine reports it.
+  double? get manualIncline => _manualIncline;
+  double? _manualIncline;
   final _equipmentTimes = <String, DateTime>{};
   bool _foreground = true;
   ProviderSubscription<EcgRecorderState>? _activityEcgSubscription;
@@ -559,6 +564,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     final generation = ++_generation;
     ref.read(deviceRecordingOwnerProvider.notifier).state = 'indoor';
     _capture = null;
+    _manualIncline = null;
     _equipmentLive = {};
     _equipmentTimes.clear();
     _lastExternal = null;
@@ -670,8 +676,9 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       _camera = r;
       final speed = r.speed;
       if (speed != null && speed >= 0) {
+        // With the incline, the distance it adds also climbs.
         _capture?.ingest(
-          {'spd': speed},
+          {'spd': speed, 'incline': ?_manualIncline},
           DateTime.now().toUtc(),
           recording: state.phase == IndoorPhase.recording,
         );
@@ -686,6 +693,30 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       rethrow;
     }
     _cameraOn = true;
+  }
+
+  /// Sets the treadmill's incline by hand, −5 to 25 %, for a treadmill run
+  /// the phone records; ignored otherwise.
+  void setIncline(double percent) {
+    final capture = _capture;
+    if (capture == null ||
+        !capture.isManual ||
+        capture.activityType != 'treadmill_running') {
+      return;
+    }
+    _manualIncline = percent.clamp(-5.0, 25.0);
+    _ingestIncline(DateTime.now().toUtc());
+    _publish();
+  }
+
+  void _ingestIncline(DateTime at) {
+    final incline = _manualIncline;
+    if (incline == null) return;
+    _capture?.ingest(
+      {'incline': incline},
+      at,
+      recording: state.phase == IndoorPhase.recording,
+    );
   }
 
   Future<void> _stopCamera() async {
@@ -823,6 +854,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
             state.phase != IndoorPhase.recording) {
           return;
         }
+        // Kept fresh, so every sample carries it.
+        _ingestIncline(DateTime.now().toUtc());
         capture.snapshot(DateTime.now().toUtc(), elapsed);
         if (capture.elapsedMs - _lastCheckpoint >= 5000) {
           _lastCheckpoint = capture.elapsedMs;

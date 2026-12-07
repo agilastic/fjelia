@@ -210,6 +210,40 @@ void main() {
     },
   );
 
+  test('a phone-recorded treadmill run takes its incline by hand: in every '
+      'sample, and the distance climbs', () async {
+    await recorder.startManual(
+      type: 'treadmill_running',
+      name: 'Treadmill',
+      cameraSpeed: true,
+    );
+    expect(recorder.manualIncline, isNull);
+    recorder.setIncline(7);
+    expect(recorder.manualIncline, 7);
+    expect(container.read(indoorRecorderProvider).live['incline'], 7);
+    for (var i = 0; i < 6; i++) {
+      camera.controller.add(
+        const BeltSpeedReading(speed: 2.0, state: 'lap', confidence: .9),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    final capture = container.read(indoorRecorderProvider).capture!;
+    expect(capture.distanceMeters, greaterThan(1.5));
+    // 7 % over the distance: sin(atan(0.07)) of it is climbed.
+    expect(
+      capture.totals['ascent'],
+      closeTo(capture.distanceMeters * .0698, .01),
+    );
+    recorder.setIncline(40);
+    expect(recorder.manualIncline, 25);
+  });
+
+  test('the incline by hand is for a phone-recorded treadmill only', () async {
+    await recorder.startManual(type: 'running', name: 'Run');
+    recorder.setIncline(5);
+    expect(recorder.manualIncline, isNull);
+  });
+
   test('the camera measures a treadmill only', () async {
     await expectLater(
       recorder.startManual(type: 'running', name: 'Run', cameraSpeed: true),
