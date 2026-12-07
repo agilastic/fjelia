@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:fjelia_core/services/hilo/harmonic_phase.dart';
 import 'package:fjelia_core/services/hilo/hilo_raw.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
+import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 
@@ -23,6 +24,8 @@ class OfflineBp {
     this.teacherPairs = 0,
     this.cuffPairs = 0,
     this.pulseMismatches = 0,
+    this.calibration,
+    this.candidate,
   });
   static const none = OfflineBp([]);
 
@@ -39,6 +42,13 @@ class OfflineBp {
   /// Cuff pairs left out because the pod and the cuff counted different
   /// pulses ([offlineBpPulseAgrees]).
   final int pulseMismatches;
+
+  /// Where calibrating stands; null without cuff or teacher pairs.
+  final OfflineBpCalibrationStatus? calibration;
+
+  /// The calibration that could be made now from the cuff rounds since the
+  /// last one ([offlineBpCalibrate]); null with too few.
+  final OfflineBpCalibration? candidate;
 }
 
 /// A recording as read from the archive, before its pulse is measured.
@@ -52,8 +62,15 @@ typedef _Raw = ({
 });
 
 /// Reads the archive and fits the model. The pulse shapes and the fit run
-/// in a background isolate.
-Future<OfflineBp> offlineBpOf(HiloArchiveStore store) async {
+/// in a background isolate. A recording after a calibration of
+/// [calibrations] takes its frozen model's estimate as version 3's; one
+/// before the first, version 3 fitted on everything.
+Future<OfflineBp> offlineBpOf(
+  HiloArchiveStore store, {
+  List<OfflineBpCalibration> calibrations = const [],
+  DateTime? now,
+}) async {
+  final at = now ?? DateTime.now();
   await store.decodeRecordings();
   final db = store.db;
   final raws = <_Raw>[];
@@ -106,7 +123,7 @@ Future<OfflineBp> offlineBpOf(HiloArchiveStore store) async {
       ),
   ];
   if (raws.isEmpty || cuffs.isEmpty) return OfflineBp.none;
-  return Isolate.run(() => _fit(raws, readings, cuffs));
+  return Isolate.run(() => _fit(raws, readings, cuffs, calibrations, at));
 }
 
 OfflineBp _fit(
@@ -122,6 +139,8 @@ OfflineBp _fit(
     })
   >
   cuffs,
+  List<OfflineBpCalibration> frozen,
+  DateTime now,
 ) {
   final recordings = [
     for (final r in raws)
@@ -178,10 +197,27 @@ OfflineBp _fit(
       for (final r in recordings)
         if (m.estimate(r) case final v?) OfflineBpEstimate(r, v),
   ];
+  final status = OfflineBpCalibrationStatus.of(
+    calibrations: frozen,
+    cuff: cuff,
+    now: now,
+  );
   return OfflineBp(
     of(model),
     estimatesV2: of(v2),
-    estimatesV3: of(v3),
+    estimatesV3: [
+      for (final r in recordings)
+        if ((offlineBpCalibrationAt(frozen, r.start)?.model ?? v3)?.estimate(r)
+            case final e?)
+          OfflineBpEstimate(r, e),
+    ],
+    calibration: status,
+    candidate: offlineBpCalibrate(
+      teacher: teacher,
+      cuff: cuff,
+      at: now,
+      since: status.current?.at,
+    ),
     checksV3: offlineBpChecks(
       teacher: teacher,
       cuff: cuff,

@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Experimental: el teléfono en la consola, la cámara hacia la cinta. Toca para elegir dónde mide.",
   "recCameraMeasuring": "La cámara mide",
   "recCameraFinding": "Cámara: buscando la cinta",
-  "recCameraLost": "Cámara: la cinta no se ve"
+  "recCameraLost": "Cámara: la cinta no se ve",
+  "offlineBpCalibrationTitle": "Calibración sin conexión",
+  "offlineBpCalibrated": "Calibrado el {date} con {rounds} mediciones del manguito · válido hasta el {until}",
+  "offlineBpCalibrationExpired": "La calibración del {date} ha caducado.",
+  "offlineBpNotCalibrated": "Aún sin calibrar.",
+  "offlineBpRoundsReady": "Mediciones del manguito para la próxima calibración: {count} de 3",
+  "offlineBpCheckLine": "Control, día {day}: desviación de {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Control semanal pendiente: mide una vez con el manguito y el pod.",
+  "offlineBpDrifted": "El último control se desvió más de 8 mmHg: vuelve a calibrar.",
+  "offlineBpCalibrate": "Calibrar",
+  "offlineBpCalibrateMissing": "Faltan {count} mediciones del manguito: Medir ahora, o una medición de 24 h.",
+  "offlineBpCalibrationInfo": "La estimación queda fija durante 14 días; las mediciones del manguito entre medias solo la comprueban. Mide al menos una vez por semana: tres mediciones en las dos semanas forman la próxima calibración.",
+  "offlineBpCheckPushTitle": "Control de la presión arterial",
+  "offlineBpCheckPushBody": "Mide una vez con el manguito y el pod para comprobar la calibración sin conexión.",
+  "offlineBpCalibratePushTitle": "Calibración sin conexión caducada",
+  "offlineBpCalibratePushBody": "Tres mediciones con el manguito y el pod, o una medición de 24 h, la vuelven a calibrar."
 }

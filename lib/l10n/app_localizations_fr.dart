@@ -11549,4 +11549,64 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Caméra : tapis hors de vue';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Étalonnage hors ligne';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Étalonné le $date avec $rounds mesures au brassard · valable jusqu’au $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'L’étalonnage du $date a expiré.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Pas encore étalonné.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Mesures au brassard pour le prochain étalonnage : $count sur 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Contrôle, jour $day : écart de $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Contrôle hebdomadaire à faire : mesure une fois avec le brassard et le pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Le dernier contrôle s’écartait de plus de 8 mmHg : étalonne à nouveau.';
+
+  @override
+  String get offlineBpCalibrate => 'Étalonner';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Encore $count mesures au brassard : Mesurer maintenant, ou une mesure sur 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'L’estimation reste figée 14 jours ; les mesures au brassard entre-temps ne font que la contrôler. Mesure au moins une fois par semaine : trois mesures sur les deux semaines font le prochain étalonnage.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Contrôle de la tension';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mesure une fois avec le brassard et le pod pour contrôler l’étalonnage hors ligne.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Étalonnage hors ligne expiré';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Trois mesures avec le brassard et le pod, ou une mesure sur 24 h, l’étalonnent à nouveau.';
 }

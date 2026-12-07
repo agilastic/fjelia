@@ -19537,6 +19537,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Camera: belt not in view'**
   String get recCameraLost;
+
+  /// No description provided for @offlineBpCalibrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline calibration'**
+  String get offlineBpCalibrationTitle;
+
+  /// No description provided for @offlineBpCalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrated on {date} from {rounds} cuff measurements · valid until {until}'**
+  String offlineBpCalibrated(String date, int rounds, String until);
+
+  /// No description provided for @offlineBpCalibrationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The calibration of {date} has expired.'**
+  String offlineBpCalibrationExpired(String date);
+
+  /// No description provided for @offlineBpNotCalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not calibrated yet.'**
+  String get offlineBpNotCalibrated;
+
+  /// No description provided for @offlineBpRoundsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff measurements for the next calibration: {count} of 3'**
+  String offlineBpRoundsReady(int count);
+
+  /// No description provided for @offlineBpCheckLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Check, day {day}: off by {systolic}/{diastolic} mmHg'**
+  String offlineBpCheckLine(int day, String systolic, String diastolic);
+
+  /// No description provided for @offlineBpCheckDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly check due: measure once with cuff and pod.'**
+  String get offlineBpCheckDue;
+
+  /// No description provided for @offlineBpDrifted.
+  ///
+  /// In en, this message translates to:
+  /// **'The last check was more than 8 mmHg off: calibrate again.'**
+  String get offlineBpDrifted;
+
+  /// No description provided for @offlineBpCalibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrate'**
+  String get offlineBpCalibrate;
+
+  /// No description provided for @offlineBpCalibrateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more cuff measurements needed: Measure now, or a 24 h measurement.'**
+  String offlineBpCalibrateMissing(int count);
+
+  /// No description provided for @offlineBpCalibrationInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimate stays frozen for 14 days; cuff measurements in between only check it. Measure at least once a week: three measurements over the two weeks make the next calibration.'**
+  String get offlineBpCalibrationInfo;
+
+  /// No description provided for @offlineBpCheckPushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure check'**
+  String get offlineBpCheckPushTitle;
+
+  /// No description provided for @offlineBpCheckPushBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure once with cuff and pod to check the offline calibration.'**
+  String get offlineBpCheckPushBody;
+
+  /// No description provided for @offlineBpCalibratePushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline calibration expired'**
+  String get offlineBpCalibratePushTitle;
+
+  /// No description provided for @offlineBpCalibratePushBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three measurements with cuff and pod, or a 24 h measurement, calibrate it again.'**
+  String get offlineBpCalibratePushBody;
 }
 
 class _AppLocalizationsDelegate

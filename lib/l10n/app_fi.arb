@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Kokeellinen: puhelin konsolilla, kamera kohti mattoa. Napauta valitaksesi mittauskohdan.",
   "recCameraMeasuring": "Kamera mittaa",
   "recCameraFinding": "Kamera: etsii mattoa",
-  "recCameraLost": "Kamera: matto ei näy"
+  "recCameraLost": "Kamera: matto ei näy",
+  "offlineBpCalibrationTitle": "Offline-kalibrointi",
+  "offlineBpCalibrated": "Kalibroitu {date} {rounds} mansettimittauksesta · voimassa {until} asti",
+  "offlineBpCalibrationExpired": "{date} tehty kalibrointi on vanhentunut.",
+  "offlineBpNotCalibrated": "Ei vielä kalibroitu.",
+  "offlineBpRoundsReady": "Mansettimittauksia seuraavaan kalibrointiin: {count}/3",
+  "offlineBpCheckLine": "Tarkistus, päivä {day}: poikkeama {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Viikkotarkistus: mittaa kerran mansetilla ja podilla.",
+  "offlineBpDrifted": "Edellinen tarkistus poikkesi yli 8 mmHg: kalibroi uudelleen.",
+  "offlineBpCalibrate": "Kalibroi",
+  "offlineBpCalibrateMissing": "Tarvitaan vielä {count} mansettimittausta: Mittaa nyt tai 24 h mittaus.",
+  "offlineBpCalibrationInfo": "Arvio pysyy lukittuna 14 päivää; välillä tehdyt mansettimittaukset vain tarkistavat sen. Mittaa vähintään kerran viikossa: kolme mittausta kahdessa viikossa muodostaa seuraavan kalibroinnin.",
+  "offlineBpCheckPushTitle": "Verenpaineen tarkistus",
+  "offlineBpCheckPushBody": "Mittaa kerran mansetilla ja podilla tarkistaaksesi offline-kalibroinnin.",
+  "offlineBpCalibratePushTitle": "Offline-kalibrointi vanhentunut",
+  "offlineBpCalibratePushBody": "Kolme mittausta mansetilla ja podilla tai 24 h mittaus kalibroi uudelleen."
 }

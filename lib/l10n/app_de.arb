@@ -4809,5 +4809,20 @@
   "recCameraSpeedHelp": "Experimentell: Telefon auf der Konsole, Kamera aufs Band. Tippen, um festzulegen, wo gemessen wird.",
   "recCameraMeasuring": "Kamera misst",
   "recCameraFinding": "Kamera: sucht das Band",
-  "recCameraLost": "Kamera: Band nicht im Blick"
+  "recCameraLost": "Kamera: Band nicht im Blick",
+  "offlineBpCalibrationTitle": "Offline-Kalibrierung",
+  "offlineBpCalibrated": "Kalibriert am {date} aus {rounds} Manschettenmessungen · gültig bis {until}",
+  "offlineBpCalibrationExpired": "Die Kalibrierung vom {date} ist abgelaufen.",
+  "offlineBpNotCalibrated": "Noch nicht kalibriert.",
+  "offlineBpRoundsReady": "Manschettenmessungen für die nächste Kalibrierung: {count} von 3",
+  "offlineBpCheckLine": "Kontrolle, Tag {day}: Abweichung {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Wöchentliche Kontrolle fällig: einmal mit Manschette und Pod messen.",
+  "offlineBpDrifted": "Die letzte Kontrolle lag mehr als 8 mmHg daneben: neu kalibrieren.",
+  "offlineBpCalibrate": "Kalibrieren",
+  "offlineBpCalibrateMissing": "Noch {count} Manschettenmessungen nötig: Jetzt messen oder eine 24-h-Messung.",
+  "offlineBpCalibrationInfo": "Die Schätzung bleibt 14 Tage eingefroren; Manschettenmessungen dazwischen prüfen sie nur. Miss mindestens einmal pro Woche: drei Messungen in den zwei Wochen ergeben die nächste Kalibrierung.",
+  "offlineBpCheckPushTitle": "Blutdruck-Kontrolle",
+  "offlineBpCheckPushBody": "Miss einmal mit Manschette und Pod, um die Offline-Kalibrierung zu prüfen.",
+  "offlineBpCalibratePushTitle": "Offline-Kalibrierung abgelaufen",
+  "offlineBpCalibratePushBody": "Drei Messungen mit Manschette und Pod oder eine 24-h-Messung kalibrieren neu."
 }

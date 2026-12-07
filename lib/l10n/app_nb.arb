@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Eksperimentelt: telefonen på konsollen, kameraet mot båndet. Trykk for å velge hvor det måles.",
   "recCameraMeasuring": "Kameraet måler",
   "recCameraFinding": "Kamera: leter etter båndet",
-  "recCameraLost": "Kamera: båndet er ikke i bildet"
+  "recCameraLost": "Kamera: båndet er ikke i bildet",
+  "offlineBpCalibrationTitle": "Offline-kalibrering",
+  "offlineBpCalibrated": "Kalibrert {date} fra {rounds} mansjettmålinger · gyldig til {until}",
+  "offlineBpCalibrationExpired": "Kalibreringen fra {date} har utløpt.",
+  "offlineBpNotCalibrated": "Ikke kalibrert ennå.",
+  "offlineBpRoundsReady": "Mansjettmålinger til neste kalibrering: {count} av 3",
+  "offlineBpCheckLine": "Kontroll, dag {day}: avvik {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Ukentlig kontroll: mål én gang med mansjett og pod.",
+  "offlineBpDrifted": "Siste kontroll avvek mer enn 8 mmHg: kalibrer på nytt.",
+  "offlineBpCalibrate": "Kalibrer",
+  "offlineBpCalibrateMissing": "Det trengs {count} mansjettmålinger til: Mål nå, eller en 24-timers måling.",
+  "offlineBpCalibrationInfo": "Estimatet er låst i 14 dager; mansjettmålinger i mellomtiden kontrollerer det bare. Mål minst én gang i uken: tre målinger i løpet av de to ukene gir neste kalibrering.",
+  "offlineBpCheckPushTitle": "Blodtrykkskontroll",
+  "offlineBpCheckPushBody": "Mål én gang med mansjett og pod for å kontrollere offline-kalibreringen.",
+  "offlineBpCalibratePushTitle": "Offline-kalibrering utløpt",
+  "offlineBpCalibratePushBody": "Tre målinger med mansjett og pod, eller en 24-timers måling, kalibrerer på nytt."
 }

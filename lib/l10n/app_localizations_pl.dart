@@ -11570,4 +11570,64 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Aparat: pas poza kadrem';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Kalibracja offline';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Skalibrowano $date z $rounds pomiarów mankietem · ważna do $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'Kalibracja z $date wygasła.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Jeszcze nie skalibrowano.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Pomiary mankietem do następnej kalibracji: $count z 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Kontrola, dzień $day: odchylenie $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Cotygodniowa kontrola: zmierz raz mankietem i podem.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Ostatnia kontrola odbiegała o ponad 8 mmHg: skalibruj ponownie.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibruj';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Potrzeba jeszcze $count pomiarów mankietem: Zmierz teraz lub pomiar 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Szacunek pozostaje zamrożony przez 14 dni; pomiary mankietem w tym czasie tylko go sprawdzają. Mierz co najmniej raz w tygodniu: trzy pomiary w ciągu dwóch tygodni tworzą następną kalibrację.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Kontrola ciśnienia';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Zmierz raz mankietem i podem, aby sprawdzić kalibrację offline.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Kalibracja offline wygasła';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Trzy pomiary mankietem i podem lub pomiar 24 h kalibrują ponownie.';
 }

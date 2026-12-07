@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Experimental: el telèfon a la consola, la càmera cap a la cinta. Toca per triar on mesura.",
   "recCameraMeasuring": "La càmera mesura",
   "recCameraFinding": "Càmera: cercant la cinta",
-  "recCameraLost": "Càmera: la cinta no es veu"
+  "recCameraLost": "Càmera: la cinta no es veu",
+  "offlineBpCalibrationTitle": "Calibratge fora de línia",
+  "offlineBpCalibrated": "Calibrat el {date} amb {rounds} mesures del maniguet · vàlid fins al {until}",
+  "offlineBpCalibrationExpired": "El calibratge del {date} ha caducat.",
+  "offlineBpNotCalibrated": "Encara no calibrat.",
+  "offlineBpRoundsReady": "Mesures del maniguet per al proper calibratge: {count} de 3",
+  "offlineBpCheckLine": "Control, dia {day}: desviació de {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Control setmanal pendent: mesura un cop amb el maniguet i el pod.",
+  "offlineBpDrifted": "L’últim control es va desviar més de 8 mmHg: torna a calibrar.",
+  "offlineBpCalibrate": "Calibra",
+  "offlineBpCalibrateMissing": "Calen {count} mesures més del maniguet: Mesura ara, o una mesura de 24 h.",
+  "offlineBpCalibrationInfo": "L’estimació queda fixada durant 14 dies; les mesures del maniguet entremig només la comproven. Mesura almenys un cop per setmana: tres mesures en les dues setmanes fan el proper calibratge.",
+  "offlineBpCheckPushTitle": "Control de la pressió arterial",
+  "offlineBpCheckPushBody": "Mesura un cop amb el maniguet i el pod per comprovar el calibratge fora de línia.",
+  "offlineBpCalibratePushTitle": "Calibratge fora de línia caducat",
+  "offlineBpCalibratePushBody": "Tres mesures amb el maniguet i el pod, o una mesura de 24 h, el tornen a calibrar."
 }

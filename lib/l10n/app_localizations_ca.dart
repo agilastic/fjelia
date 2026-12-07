@@ -11534,4 +11534,64 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Càmera: la cinta no es veu';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Calibratge fora de línia';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Calibrat el $date amb $rounds mesures del maniguet · vàlid fins al $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'El calibratge del $date ha caducat.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Encara no calibrat.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Mesures del maniguet per al proper calibratge: $count de 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Control, dia $day: desviació de $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Control setmanal pendent: mesura un cop amb el maniguet i el pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'L’últim control es va desviar més de 8 mmHg: torna a calibrar.';
+
+  @override
+  String get offlineBpCalibrate => 'Calibra';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Calen $count mesures més del maniguet: Mesura ara, o una mesura de 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'L’estimació queda fixada durant 14 dies; les mesures del maniguet entremig només la comproven. Mesura almenys un cop per setmana: tres mesures en les dues setmanes fan el proper calibratge.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Control de la pressió arterial';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mesura un cop amb el maniguet i el pod per comprovar el calibratge fora de línia.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Calibratge fora de línia caducat';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tres mesures amb el maniguet i el pod, o una mesura de 24 h, el tornen a calibrar.';
 }

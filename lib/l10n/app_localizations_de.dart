@@ -11552,4 +11552,64 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Kamera: Band nicht im Blick';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline-Kalibrierung';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Kalibriert am $date aus $rounds Manschettenmessungen · gültig bis $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'Die Kalibrierung vom $date ist abgelaufen.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Noch nicht kalibriert.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Manschettenmessungen für die nächste Kalibrierung: $count von 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Kontrolle, Tag $day: Abweichung $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Wöchentliche Kontrolle fällig: einmal mit Manschette und Pod messen.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Die letzte Kontrolle lag mehr als 8 mmHg daneben: neu kalibrieren.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibrieren';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Noch $count Manschettenmessungen nötig: Jetzt messen oder eine 24-h-Messung.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Die Schätzung bleibt 14 Tage eingefroren; Manschettenmessungen dazwischen prüfen sie nur. Miss mindestens einmal pro Woche: drei Messungen in den zwei Wochen ergeben die nächste Kalibrierung.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Blutdruck-Kontrolle';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Miss einmal mit Manschette und Pod, um die Offline-Kalibrierung zu prüfen.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline-Kalibrierung abgelaufen';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Drei Messungen mit Manschette und Pod oder eine 24-h-Messung kalibrieren neu.';
 }

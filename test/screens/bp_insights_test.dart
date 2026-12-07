@@ -4,6 +4,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:fjelia/providers/offline_bp_provider.dart';
+import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/providers/database_provider.dart';
@@ -82,7 +84,11 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     final db = AppDatabase(NativeDatabase.memory());
     final container = ProviderContainer(
-      overrides: [databaseProvider.overrideWithValue(db)],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        // The archive is not read here: no offline estimate.
+        offlineBpProvider.overrideWith((ref) async => OfflineBp.none),
+      ],
     );
     container.read(selectedDateProvider.notifier).state = DateTime(2026, 2, 10);
     await db.insertBpMeasurements([

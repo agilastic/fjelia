@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart'
+    show offlineBpCalibrationRounds;
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,7 @@ import '../services/hilo_research_series.dart';
 import 'activity_background_provider.dart';
 import 'hilo_archive_provider.dart';
 import 'hilo_sync_provider.dart';
+import 'offline_bp_provider.dart';
 
 final hiloCalibrationServiceProvider =
     Provider.autoDispose<HiloCalibrationService>((ref) {
@@ -112,6 +115,7 @@ class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
     HiloCalibrationService service, {
     HiloAutoMeasurement? auto,
     ActivityBackground? background,
+    this.onFinished,
   }) : super(const HiloAutoState()) {
     this.auto =
         auto ??
@@ -120,11 +124,18 @@ class HiloAutoNotifier extends StateNotifier<HiloAutoState> {
           keepAwake: (on) => hiloKeepRunning(on, background),
         );
     this.auto.onChange = (s) {
+      final ended = state.active && !s.active;
       if (mounted) state = s;
+      if (ended && s.done >= offlineBpCalibrationRounds) {
+        unawaited(onFinished?.call());
+      }
     };
   }
 
   late final HiloAutoMeasurement auto;
+
+  /// After a day that brought enough good pairs: it calibrates.
+  final Future<void> Function()? onFinished;
 
   void start() => unawaited(auto.start());
   Future<void> stop() => auto.stop();
@@ -140,6 +151,13 @@ final hiloAutoProvider = StateNotifierProvider<HiloAutoNotifier, HiloAutoState>(
   (ref) => HiloAutoNotifier(
     ref.watch(hiloCalibrationServiceProvider),
     background: ref.watch(activityBackgroundProvider),
+    // The finished 24 h measurement is the offline calibration.
+    onFinished: () async {
+      await ref
+          .read(offlineBpCalibrationStoreProvider)
+          .setCalibrateAfterSeries(true);
+      ref.invalidate(offlineBpProvider);
+    },
   ),
 );
 

@@ -5939,5 +5939,20 @@
   "recCameraSpeedHelp": "Experimenteel: telefoon op de console, camera op de band. Tik om te kiezen waar gemeten wordt.",
   "recCameraMeasuring": "Camera meet",
   "recCameraFinding": "Camera: zoekt de band",
-  "recCameraLost": "Camera: band niet in beeld"
+  "recCameraLost": "Camera: band niet in beeld",
+  "offlineBpCalibrationTitle": "Offline kalibratie",
+  "offlineBpCalibrated": "Gekalibreerd op {date} uit {rounds} manchetmetingen · geldig tot {until}",
+  "offlineBpCalibrationExpired": "De kalibratie van {date} is verlopen.",
+  "offlineBpNotCalibrated": "Nog niet gekalibreerd.",
+  "offlineBpRoundsReady": "Manchetmetingen voor de volgende kalibratie: {count} van 3",
+  "offlineBpCheckLine": "Controle, dag {day}: afwijking {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Wekelijkse controle: meet één keer met manchet en pod.",
+  "offlineBpDrifted": "De laatste controle week meer dan 8 mmHg af: kalibreer opnieuw.",
+  "offlineBpCalibrate": "Kalibreren",
+  "offlineBpCalibrateMissing": "Nog {count} manchetmetingen nodig: Nu meten, of een 24-uursmeting.",
+  "offlineBpCalibrationInfo": "De schatting blijft 14 dagen vast; manchetmetingen daartussen controleren haar alleen. Meet minstens één keer per week: drie metingen in de twee weken vormen de volgende kalibratie.",
+  "offlineBpCheckPushTitle": "Bloeddrukcontrole",
+  "offlineBpCheckPushBody": "Meet één keer met manchet en pod om de offline kalibratie te controleren.",
+  "offlineBpCalibratePushTitle": "Offline kalibratie verlopen",
+  "offlineBpCalibratePushBody": "Drie metingen met manchet en pod, of een 24-uursmeting, kalibreren opnieuw."
 }

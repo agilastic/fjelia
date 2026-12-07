@@ -11516,4 +11516,64 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Fotocamera: nastro non visibile';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Calibrazione offline';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Calibrato il $date da $rounds misurazioni con bracciale · valido fino al $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'La calibrazione del $date è scaduta.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Non ancora calibrato.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Misurazioni con bracciale per la prossima calibrazione: $count di 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Controllo, giorno $day: scarto di $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Controllo settimanale da fare: misura una volta con bracciale e pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'L’ultimo controllo si è scostato di oltre 8 mmHg: calibra di nuovo.';
+
+  @override
+  String get offlineBpCalibrate => 'Calibra';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Servono ancora $count misurazioni con bracciale: Misura ora, o una misurazione di 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'La stima resta bloccata per 14 giorni; le misurazioni con bracciale nel frattempo la controllano soltanto. Misura almeno una volta a settimana: tre misurazioni nelle due settimane danno la prossima calibrazione.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Controllo della pressione';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Misura una volta con bracciale e pod per controllare la calibrazione offline.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Calibrazione offline scaduta';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tre misurazioni con bracciale e pod, o una misurazione di 24 h, la calibrano di nuovo.';
 }

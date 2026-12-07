@@ -11537,4 +11537,64 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Câmara: passadeira fora de vista';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Calibração offline';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Calibrado em $date com $rounds medições da braçadeira · válido até $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'A calibração de $date expirou.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Ainda não calibrado.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Medições da braçadeira para a próxima calibração: $count de 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Verificação, dia $day: desvio de $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Verificação semanal pendente: mede uma vez com a braçadeira e o pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'A última verificação desviou-se mais de 8 mmHg: calibra de novo.';
+
+  @override
+  String get offlineBpCalibrate => 'Calibrar';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Faltam $count medições da braçadeira: Medir agora, ou uma medição de 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'A estimativa fica fixa durante 14 dias; as medições da braçadeira entretanto apenas a verificam. Mede pelo menos uma vez por semana: três medições nas duas semanas formam a próxima calibração.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Verificação da pressão arterial';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mede uma vez com a braçadeira e o pod para verificar a calibração offline.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Calibração offline expirada';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Três medições com a braçadeira e o pod, ou uma medição de 24 h, voltam a calibrar.';
 }

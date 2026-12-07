@@ -11462,4 +11462,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Camera: belt not in view';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline calibration';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Calibrated on $date from $rounds cuff measurements · valid until $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'The calibration of $date has expired.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Not calibrated yet.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Cuff measurements for the next calibration: $count of 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Check, day $day: off by $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Weekly check due: measure once with cuff and pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'The last check was more than 8 mmHg off: calibrate again.';
+
+  @override
+  String get offlineBpCalibrate => 'Calibrate';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return '$count more cuff measurements needed: Measure now, or a 24 h measurement.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'The estimate stays frozen for 14 days; cuff measurements in between only check it. Measure at least once a week: three measurements over the two weeks make the next calibration.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Blood pressure check';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Measure once with cuff and pod to check the offline calibration.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline calibration expired';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Three measurements with cuff and pod, or a 24 h measurement, calibrate it again.';
 }

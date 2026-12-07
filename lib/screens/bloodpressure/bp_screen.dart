@@ -23,6 +23,7 @@ import '../../widgets/app_widgets.dart';
 import 'package:intl/intl.dart';
 
 import 'bp_variation_chart.dart';
+import 'offline_bp_calibration_card.dart';
 
 import 'package:fjelia_core/utils/week.dart';
 
@@ -279,6 +280,7 @@ class _BpState extends ConsumerState<BpScreen> {
               ],
             ),
           ),
+          const OfflineBpCalibrationCard(),
           SectionCard(
             title: context.l10n.nightDipping,
             child: Text(

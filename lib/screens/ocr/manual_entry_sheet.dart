@@ -8,6 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/device_actions_provider.dart';
+import '../../providers/hilo_calibration_provider.dart'
+    show hiloCalibrationReadyProvider;
+import '../bloodpressure/offline_bp_calibration_card.dart'
+    show openHiloMeasurement;
+import '../settings/hilo_auto_calibration_page.dart';
+import '../settings/hilo_measure_now_page.dart';
 import '../../providers/polar_h10_provider.dart';
 import '../../providers/strength_provider.dart';
 import '../../providers/user_profile_provider.dart';
@@ -22,6 +28,7 @@ import '../../widgets/ecg_sheet.dart';
 import '../../widgets/sleep_ecg_recording_sheet.dart';
 import '../../widgets/manual_activity_sheet.dart';
 import '../strength/strength_focus_screen.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
 
 class ManualEntrySheet extends ConsumerStatefulWidget {
@@ -404,6 +411,10 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
         showAppSheet(context, const AbsenceSheet());
       case 'BLE blood pressure':
         showAppSheet(context, const BpMeasureSheet());
+      case 'Hilo measure now':
+        openHiloMeasurement(context, const HiloMeasureNowPage());
+      case 'Hilo 24 h':
+        openHiloMeasurement(context, const HiloAutoCalibrationPage());
       case 'Quick strength':
         _quickStrength();
       case 'RENPHO Scale (BLE)':
@@ -417,6 +428,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
   List<Widget> _menu(BuildContext context) {
     final l = context.l10n;
     final h10 = ref.watch(polarH10PairedProvider).valueOrNull != null;
+    final hilo = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
     final groups = <(String, Color, List<_Entry>)>[
       (
         l.plusGroupTraining,
@@ -476,6 +488,23 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
               l.plusHrvHint,
               badge: 'LIVE',
             ),
+          // Pod and cuff together, kept on the phone: only with both paired.
+          if (hilo) ...[
+            _Entry(
+              'Hilo measure now',
+              Icons.monitor_heart_outlined,
+              l.hiloMeasureNowTitle,
+              l.hiloMeasureNowSubtitle,
+              badge: 'BLE',
+            ),
+            _Entry(
+              'Hilo 24 h',
+              Icons.schedule,
+              l.hiloResearchTitle,
+              l.hiloResearchSubtitle,
+              badge: 'BLE',
+            ),
+          ],
           // One entry for every Bluetooth monitor: Hilo, Omron, standard.
           _Entry(
             'BLE blood pressure',

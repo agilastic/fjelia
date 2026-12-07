@@ -5939,5 +5939,20 @@
   "recCameraSpeedHelp": "Experimental: o telemóvel na consola, a câmara virada para a passadeira. Toca para escolher onde mede.",
   "recCameraMeasuring": "A câmara mede",
   "recCameraFinding": "Câmara: à procura da passadeira",
-  "recCameraLost": "Câmara: passadeira fora de vista"
+  "recCameraLost": "Câmara: passadeira fora de vista",
+  "offlineBpCalibrationTitle": "Calibração offline",
+  "offlineBpCalibrated": "Calibrado em {date} com {rounds} medições da braçadeira · válido até {until}",
+  "offlineBpCalibrationExpired": "A calibração de {date} expirou.",
+  "offlineBpNotCalibrated": "Ainda não calibrado.",
+  "offlineBpRoundsReady": "Medições da braçadeira para a próxima calibração: {count} de 3",
+  "offlineBpCheckLine": "Verificação, dia {day}: desvio de {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Verificação semanal pendente: mede uma vez com a braçadeira e o pod.",
+  "offlineBpDrifted": "A última verificação desviou-se mais de 8 mmHg: calibra de novo.",
+  "offlineBpCalibrate": "Calibrar",
+  "offlineBpCalibrateMissing": "Faltam {count} medições da braçadeira: Medir agora, ou uma medição de 24 h.",
+  "offlineBpCalibrationInfo": "A estimativa fica fixa durante 14 dias; as medições da braçadeira entretanto apenas a verificam. Mede pelo menos uma vez por semana: três medições nas duas semanas formam a próxima calibração.",
+  "offlineBpCheckPushTitle": "Verificação da pressão arterial",
+  "offlineBpCheckPushBody": "Mede uma vez com a braçadeira e o pod para verificar a calibração offline.",
+  "offlineBpCalibratePushTitle": "Calibração offline expirada",
+  "offlineBpCalibratePushBody": "Três medições com a braçadeira e o pod, ou uma medição de 24 h, voltam a calibrar."
 }

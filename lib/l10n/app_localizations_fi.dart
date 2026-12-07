@@ -11492,4 +11492,64 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Kamera: matto ei näy';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline-kalibrointi';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Kalibroitu $date $rounds mansettimittauksesta · voimassa $until asti';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return '$date tehty kalibrointi on vanhentunut.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Ei vielä kalibroitu.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Mansettimittauksia seuraavaan kalibrointiin: $count/3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Tarkistus, päivä $day: poikkeama $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Viikkotarkistus: mittaa kerran mansetilla ja podilla.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Edellinen tarkistus poikkesi yli 8 mmHg: kalibroi uudelleen.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibroi';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Tarvitaan vielä $count mansettimittausta: Mittaa nyt tai 24 h mittaus.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Arvio pysyy lukittuna 14 päivää; välillä tehdyt mansettimittaukset vain tarkistavat sen. Mittaa vähintään kerran viikossa: kolme mittausta kahdessa viikossa muodostaa seuraavan kalibroinnin.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Verenpaineen tarkistus';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mittaa kerran mansetilla ja podilla tarkistaaksesi offline-kalibroinnin.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline-kalibrointi vanhentunut';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Kolme mittausta mansetilla ja podilla tai 24 h mittaus kalibroi uudelleen.';
 }

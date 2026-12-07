@@ -11528,4 +11528,64 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Camera: band niet in beeld';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline kalibratie';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Gekalibreerd op $date uit $rounds manchetmetingen · geldig tot $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'De kalibratie van $date is verlopen.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Nog niet gekalibreerd.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Manchetmetingen voor de volgende kalibratie: $count van 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Controle, dag $day: afwijking $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Wekelijkse controle: meet één keer met manchet en pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'De laatste controle week meer dan 8 mmHg af: kalibreer opnieuw.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibreren';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Nog $count manchetmetingen nodig: Nu meten, of een 24-uursmeting.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'De schatting blijft 14 dagen vast; manchetmetingen daartussen controleren haar alleen. Meet minstens één keer per week: drie metingen in de twee weken vormen de volgende kalibratie.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Bloeddrukcontrole';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Meet één keer met manchet en pod om de offline kalibratie te controleren.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline kalibratie verlopen';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Drie metingen met manchet en pod, of een 24-uursmeting, kalibreren opnieuw.';
 }

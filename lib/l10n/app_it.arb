@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Sperimentale: il telefono sulla console, la fotocamera sul nastro. Tocca per scegliere dove misura.",
   "recCameraMeasuring": "La fotocamera misura",
   "recCameraFinding": "Fotocamera: cerca il nastro",
-  "recCameraLost": "Fotocamera: nastro non visibile"
+  "recCameraLost": "Fotocamera: nastro non visibile",
+  "offlineBpCalibrationTitle": "Calibrazione offline",
+  "offlineBpCalibrated": "Calibrato il {date} da {rounds} misurazioni con bracciale · valido fino al {until}",
+  "offlineBpCalibrationExpired": "La calibrazione del {date} è scaduta.",
+  "offlineBpNotCalibrated": "Non ancora calibrato.",
+  "offlineBpRoundsReady": "Misurazioni con bracciale per la prossima calibrazione: {count} di 3",
+  "offlineBpCheckLine": "Controllo, giorno {day}: scarto di {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Controllo settimanale da fare: misura una volta con bracciale e pod.",
+  "offlineBpDrifted": "L’ultimo controllo si è scostato di oltre 8 mmHg: calibra di nuovo.",
+  "offlineBpCalibrate": "Calibra",
+  "offlineBpCalibrateMissing": "Servono ancora {count} misurazioni con bracciale: Misura ora, o una misurazione di 24 h.",
+  "offlineBpCalibrationInfo": "La stima resta bloccata per 14 giorni; le misurazioni con bracciale nel frattempo la controllano soltanto. Misura almeno una volta a settimana: tre misurazioni nelle due settimane danno la prossima calibrazione.",
+  "offlineBpCheckPushTitle": "Controllo della pressione",
+  "offlineBpCheckPushBody": "Misura una volta con bracciale e pod per controllare la calibrazione offline.",
+  "offlineBpCalibratePushTitle": "Calibrazione offline scaduta",
+  "offlineBpCalibratePushBody": "Tre misurazioni con bracciale e pod, o una misurazione di 24 h, la calibrano di nuovo."
 }

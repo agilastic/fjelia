@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,4 +196,32 @@ void main() {
       expect(auto.state.done, 24);
     },
   );
+
+  test('a finished day is the offline calibration; one stopped with too few '
+      'pairs is not', () async {
+    for (final (hours, calibrates) in [(24, true), (2, false)]) {
+      now = start;
+      final service = FakeService(() => now);
+      final finished = <bool>[];
+      late final HiloAutoNotifier notifier;
+      notifier = HiloAutoNotifier(
+        service,
+        auto: HiloAutoMeasurement(
+          service,
+          now: () => now,
+          delay: (d) async {
+            await wait(d);
+            if (now.difference(start) >= Duration(hours: hours)) {
+              await notifier.stop();
+            }
+          },
+          keepAwake: (_) async {},
+        ),
+        onFinished: () async => finished.add(true),
+      );
+      await notifier.auto.start();
+      expect(finished, calibrates ? [true] : isEmpty, reason: '$hours h');
+      notifier.dispose();
+    }
+  });
 }

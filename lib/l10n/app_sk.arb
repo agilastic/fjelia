@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Experimentálne: telefón na konzole, kamera na pás. Ťuknutím vyberte, kde sa meria.",
   "recCameraMeasuring": "Kamera meria",
   "recCameraFinding": "Kamera: hľadá pás",
-  "recCameraLost": "Kamera: pás nie je v zábere"
+  "recCameraLost": "Kamera: pás nie je v zábere",
+  "offlineBpCalibrationTitle": "Offline kalibrácia",
+  "offlineBpCalibrated": "Kalibrované {date} z {rounds} meraní manžetou · platné do {until}",
+  "offlineBpCalibrationExpired": "Kalibrácia z {date} vypršala.",
+  "offlineBpNotCalibrated": "Zatiaľ nekalibrované.",
+  "offlineBpRoundsReady": "Merania manžetou na ďalšiu kalibráciu: {count} z 3",
+  "offlineBpCheckLine": "Kontrola, deň {day}: odchýlka {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Týždenná kontrola: zmeraj raz manžetou a podom.",
+  "offlineBpDrifted": "Posledná kontrola sa odchýlila o viac ako 8 mmHg: kalibruj znova.",
+  "offlineBpCalibrate": "Kalibrovať",
+  "offlineBpCalibrateMissing": "Treba ešte {count} meraní manžetou: Merať teraz alebo 24 h meranie.",
+  "offlineBpCalibrationInfo": "Odhad zostáva 14 dní zmrazený; merania manžetou medzitým ho len kontrolujú. Meraj aspoň raz týždenne: tri merania počas dvoch týždňov tvoria ďalšiu kalibráciu.",
+  "offlineBpCheckPushTitle": "Kontrola tlaku",
+  "offlineBpCheckPushBody": "Zmeraj raz manžetou a podom na kontrolu offline kalibrácie.",
+  "offlineBpCalibratePushTitle": "Offline kalibrácia vypršala",
+  "offlineBpCalibratePushBody": "Tri merania manžetou a podom alebo 24 h meranie kalibrujú znova."
 }

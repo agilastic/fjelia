@@ -11455,4 +11455,64 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Kamera: båndet er ikke i bildet';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline-kalibrering';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Kalibrert $date fra $rounds mansjettmålinger · gyldig til $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'Kalibreringen fra $date har utløpt.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Ikke kalibrert ennå.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Mansjettmålinger til neste kalibrering: $count av 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Kontroll, dag $day: avvik $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Ukentlig kontroll: mål én gang med mansjett og pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Siste kontroll avvek mer enn 8 mmHg: kalibrer på nytt.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibrer';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Det trengs $count mansjettmålinger til: Mål nå, eller en 24-timers måling.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Estimatet er låst i 14 dager; mansjettmålinger i mellomtiden kontrollerer det bare. Mål minst én gang i uken: tre målinger i løpet av de to ukene gir neste kalibrering.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Blodtrykkskontroll';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mål én gang med mansjett og pod for å kontrollere offline-kalibreringen.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline-kalibrering utløpt';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tre målinger med mansjett og pod, eller en 24-timers måling, kalibrerer på nytt.';
 }

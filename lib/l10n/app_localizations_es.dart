@@ -11525,4 +11525,64 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Cámara: la cinta no se ve';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Calibración sin conexión';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Calibrado el $date con $rounds mediciones del manguito · válido hasta el $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'La calibración del $date ha caducado.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Aún sin calibrar.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Mediciones del manguito para la próxima calibración: $count de 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Control, día $day: desviación de $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Control semanal pendiente: mide una vez con el manguito y el pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'El último control se desvió más de 8 mmHg: vuelve a calibrar.';
+
+  @override
+  String get offlineBpCalibrate => 'Calibrar';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Faltan $count mediciones del manguito: Medir ahora, o una medición de 24 h.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'La estimación queda fija durante 14 días; las mediciones del manguito entre medias solo la comprueban. Mide al menos una vez por semana: tres mediciones en las dos semanas forman la próxima calibración.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Control de la presión arterial';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mide una vez con el manguito y el pod para comprobar la calibración sin conexión.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Calibración sin conexión caducada';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tres mediciones con el manguito y el pod, o una medición de 24 h, la vuelven a calibrar.';
 }

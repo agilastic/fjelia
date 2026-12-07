@@ -11514,4 +11514,64 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Kamera: pás nie je v zábere';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline kalibrácia';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Kalibrované $date z $rounds meraní manžetou · platné do $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'Kalibrácia z $date vypršala.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Zatiaľ nekalibrované.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Merania manžetou na ďalšiu kalibráciu: $count z 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Kontrola, deň $day: odchýlka $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Týždenná kontrola: zmeraj raz manžetou a podom.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Posledná kontrola sa odchýlila o viac ako 8 mmHg: kalibruj znova.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibrovať';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Treba ešte $count meraní manžetou: Merať teraz alebo 24 h meranie.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Odhad zostáva 14 dní zmrazený; merania manžetou medzitým ho len kontrolujú. Meraj aspoň raz týždenne: tri merania počas dvoch týždňov tvoria ďalšiu kalibráciu.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Kontrola tlaku';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Zmeraj raz manžetou a podom na kontrolu offline kalibrácie.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline kalibrácia vypršala';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tri merania manžetou a podom alebo 24 h meranie kalibrujú znova.';
 }

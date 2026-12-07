@@ -4776,5 +4776,20 @@
   "recCameraSpeedHelp": "Expérimental : le téléphone sur la console, la caméra vers le tapis. Touchez pour choisir où mesurer.",
   "recCameraMeasuring": "La caméra mesure",
   "recCameraFinding": "Caméra : recherche du tapis",
-  "recCameraLost": "Caméra : tapis hors de vue"
+  "recCameraLost": "Caméra : tapis hors de vue",
+  "offlineBpCalibrationTitle": "Étalonnage hors ligne",
+  "offlineBpCalibrated": "Étalonné le {date} avec {rounds} mesures au brassard · valable jusqu’au {until}",
+  "offlineBpCalibrationExpired": "L’étalonnage du {date} a expiré.",
+  "offlineBpNotCalibrated": "Pas encore étalonné.",
+  "offlineBpRoundsReady": "Mesures au brassard pour le prochain étalonnage : {count} sur 3",
+  "offlineBpCheckLine": "Contrôle, jour {day} : écart de {systolic}/{diastolic} mmHg",
+  "offlineBpCheckDue": "Contrôle hebdomadaire à faire : mesure une fois avec le brassard et le pod.",
+  "offlineBpDrifted": "Le dernier contrôle s’écartait de plus de 8 mmHg : étalonne à nouveau.",
+  "offlineBpCalibrate": "Étalonner",
+  "offlineBpCalibrateMissing": "Encore {count} mesures au brassard : Mesurer maintenant, ou une mesure sur 24 h.",
+  "offlineBpCalibrationInfo": "L’estimation reste figée 14 jours ; les mesures au brassard entre-temps ne font que la contrôler. Mesure au moins une fois par semaine : trois mesures sur les deux semaines font le prochain étalonnage.",
+  "offlineBpCheckPushTitle": "Contrôle de la tension",
+  "offlineBpCheckPushBody": "Mesure une fois avec le brassard et le pod pour contrôler l’étalonnage hors ligne.",
+  "offlineBpCalibratePushTitle": "Étalonnage hors ligne expiré",
+  "offlineBpCalibratePushBody": "Trois mesures avec le brassard et le pod, ou une mesure sur 24 h, l’étalonnent à nouveau."
 }

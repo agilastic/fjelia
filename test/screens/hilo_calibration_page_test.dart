@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/providers/hilo_sync_provider.dart';
+import 'package:fjelia/providers/offline_bp_provider.dart';
+import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:fjelia/screens/settings/hilo_auto_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
@@ -116,6 +118,7 @@ void main() {
     HiloDevices devices = (pod: 'Hilo 1234', cuff: 'Hilo Cuff'),
     Widget home = const HiloCalibrationPage(),
     double scale = 1,
+    OfflineBp bp = OfflineBp.none,
   }) async {
     // Every card on one screen, unless a test chose its own size.
     if (tester.view.physicalSize == const Size(2400, 1800)) {
@@ -129,6 +132,7 @@ void main() {
           hiloCalibrationServiceProvider.overrideWith((ref) => service),
           hiloDevicesProvider.overrideWith((ref) async => devices),
           hiloResearchCountProvider.overrideWith((ref) async => 3),
+          offlineBpProvider.overrideWith((ref) async => bp),
           // The day's waits never end in a test; stop ends the day.
           hiloAutoProvider.overrideWith(
             (ref) => HiloAutoNotifier(
@@ -166,8 +170,9 @@ void main() {
       tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
   testWidgets(
-    'the settings entry opens the 24 h measurement and Measure now, both '
-    'offline; there is no Hilo cloud calibration',
+    'the settings entry shows the offline calibration and the devices; its '
+    'buttons open Measure now and the 24 h measurement; there is no Hilo '
+    'cloud calibration',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
@@ -180,26 +185,23 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('hilo-calibration-settings')));
       await tester.pumpAndSettle();
       expect(find.byType(HiloCalibrationPage), findsOneWidget);
-      expect(find.text('24 h BP measurement (offline)'), findsOneWidget);
-      expect(find.text('Measure now (offline)'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('offline-bp-calibration')),
+        findsOneWidget,
+      );
+      expect(find.text('Not calibrated yet.'), findsOneWidget);
       expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
+      expect(find.byKey(const ValueKey('hilo-hub-now')), findsNothing);
       expect(find.textContaining('Standard calibration'), findsNothing);
       expect(find.textContaining('sent to Hilo'), findsNothing);
-      // The 24 h measurement comes first.
-      expect(
-        tester.getTopLeft(find.text('24 h BP measurement (offline)')).dy,
-        lessThan(tester.getTopLeft(find.text('Measure now (offline)')).dy),
-      );
-      await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
+      await tester.tap(find.byKey(const ValueKey('offline-bp-measure-now')));
       await tester.pumpAndSettle();
       expect(find.byType(HiloMeasureNowPage), findsOneWidget);
-      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('hilo-hub-auto')));
+      await tester.tap(find.byKey(const ValueKey('offline-bp-24h')));
       await tester.pumpAndSettle();
       expect(find.byType(HiloAutoCalibrationPage), findsOneWidget);
-      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
       expect(s.starts + s.researchStarts, 0);
     },
   );
@@ -422,7 +424,7 @@ void main() {
     service.cancellationWait = stopped.future;
     addTearDown(service.events.close);
     await pump(tester, service);
-    await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
+    await tester.tap(find.byKey(const ValueKey('offline-bp-measure-now')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
     await settle(tester);
@@ -512,21 +514,13 @@ void main() {
   );
 
   testWidgets(
-    'the overview shows the countdown, leaving the day does not stop it, and '
-    'Measure now waits while it runs',
+    'leaving the 24 h measurement does not stop it, and Measure now waits '
+    'while it runs',
     (tester) async {
       final s = FakeCalibration();
       addTearDown(s.events.close);
       await pump(tester, s);
-      expect(
-        find.text('Pod and cuff every hour for 24 hours, kept on this phone'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('Two measurements a minute apart, kept on this phone'),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const ValueKey('hilo-hub-auto')));
+      await tester.tap(find.byKey(const ValueKey('offline-bp-24h')));
       await tester.pumpAndSettle();
       await tester.tap(
         find.byKey(const ValueKey('hilo-research-series-start')),
@@ -537,10 +531,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(s.cancels, 0);
       expect(find.byType(HiloCalibrationPage), findsOneWidget);
-      expect(
-        find.textContaining('The cuff inflates while the pod measures'),
-        findsOneWidget,
-      );
       s.emit(
         const HiloCalibrationState(
           phase: HiloCalibrationPhase.complete,
@@ -549,8 +539,7 @@ void main() {
         ),
       );
       await settle(tester);
-      expect(find.textContaining('Next measurement in '), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('hilo-hub-now')));
+      await tester.tap(find.byKey(const ValueKey('offline-bp-measure-now')));
       await tester.pumpAndSettle();
       final now = tester.widget<FilledButton>(
         find.byKey(const ValueKey('hilo-research-start')),

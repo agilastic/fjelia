@@ -11448,4 +11448,64 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get recCameraLost => 'Kamera: båndet er ikke i billedet';
+
+  @override
+  String get offlineBpCalibrationTitle => 'Offline-kalibrering';
+
+  @override
+  String offlineBpCalibrated(String date, int rounds, String until) {
+    return 'Kalibreret $date ud fra $rounds manchetmålinger · gyldig til $until';
+  }
+
+  @override
+  String offlineBpCalibrationExpired(String date) {
+    return 'Kalibreringen fra $date er udløbet.';
+  }
+
+  @override
+  String get offlineBpNotCalibrated => 'Endnu ikke kalibreret.';
+
+  @override
+  String offlineBpRoundsReady(int count) {
+    return 'Manchetmålinger til næste kalibrering: $count af 3';
+  }
+
+  @override
+  String offlineBpCheckLine(int day, String systolic, String diastolic) {
+    return 'Kontrol, dag $day: afvigelse $systolic/$diastolic mmHg';
+  }
+
+  @override
+  String get offlineBpCheckDue =>
+      'Ugentlig kontrol: mål én gang med manchet og pod.';
+
+  @override
+  String get offlineBpDrifted =>
+      'Sidste kontrol afveg mere end 8 mmHg: kalibrér igen.';
+
+  @override
+  String get offlineBpCalibrate => 'Kalibrér';
+
+  @override
+  String offlineBpCalibrateMissing(int count) {
+    return 'Der mangler $count manchetmålinger: Mål nu, eller en 24-timers måling.';
+  }
+
+  @override
+  String get offlineBpCalibrationInfo =>
+      'Estimatet er låst i 14 dage; manchetmålinger ind imellem kontrollerer det kun. Mål mindst én gang om ugen: tre målinger over de to uger giver næste kalibrering.';
+
+  @override
+  String get offlineBpCheckPushTitle => 'Blodtrykskontrol';
+
+  @override
+  String get offlineBpCheckPushBody =>
+      'Mål én gang med manchet og pod for at kontrollere offline-kalibreringen.';
+
+  @override
+  String get offlineBpCalibratePushTitle => 'Offline-kalibrering udløbet';
+
+  @override
+  String get offlineBpCalibratePushBody =>
+      'Tre målinger med manchet og pod, eller en 24-timers måling, kalibrerer igen.';
 }
