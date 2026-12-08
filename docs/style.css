@@ -3666,3 +3666,97 @@ body.previews-paused .capture-halo {
 
 /* Colours: the logo's navy, white and cyan for everything branded or
    clickable; warm only for data (thresholds, elevation); nothing else. */
+
+/* Weather as one card of the training day: a screenshot beside its points. */
+.daily-weather {
+  display: grid;
+  grid-template-columns: 180px minmax(0,1fr);
+  gap: 32px;
+  align-items: center;
+  max-width: 860px;
+  margin: 56px auto 0;
+  padding: 26px 30px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #ffffff04
+}
+.daily-weather .weather-link {
+  max-width: 180px;
+  margin: 0
+}
+.daily-weather h3 {
+  font-size: 22px;
+  margin: 4px 0 8px
+}
+.daily-weather p {
+  margin: 0;
+  color: var(--muted)
+}
+.weather-points {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7
+}
+
+/* The sports, as one line. */
+.sports-line {
+  max-width: 860px;
+  margin: 28px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8
+}
+.sports-line strong {
+  color: var(--text);
+  margin-right: 6px
+}
+
+/* One footer: who, open source, the note, the links. */
+footer.site .footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.3fr 1fr;
+  gap: 32px
+}
+footer.site .footer-col h3 {
+  font-size: 13px;
+  color: var(--text);
+  margin: 0 0 10px
+}
+footer.site .footer-col p {
+  font-size: 12px;
+  line-height: 1.6
+}
+footer.site .footer-col .source-links {
+  gap: 14px
+}
+footer.site .footer-col nav {
+  flex-direction: column;
+  gap: 8px
+}
+@media(max-width:1050px) {
+  footer.site .footer-grid {
+    grid-template-columns: 1fr 1fr
+  }
+}
+@media(max-width:560px) {
+  .daily-weather {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 22px 18px
+  }
+  .weather-points {
+    text-align: left
+  }
+  footer.site .footer-grid {
+    grid-template-columns: 1fr
+  }
+  footer.site .footer-col nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 18px
+  }
+}
