@@ -6,6 +6,7 @@ import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia_core/models/ecg.dart';
+import 'package:fjelia_core/services/activity_decoder.dart';
 import 'package:fjelia_core/models/ftms.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
 import 'package:fjelia/services/ecg_storage_service.dart';
@@ -238,6 +239,38 @@ void main() {
       IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]),
       throwsStateError,
     );
+  });
+
+  test('a phone recording with GPS keeps its climb from the altitude, and an '
+      'older one without a stored climb gets it when read', () async {
+    final c = IndoorCapture(
+      id: 'manual_gps',
+      startedAt: DateTime.utc(2026, 12, 7, 16, 30),
+      device: const TrainingDevice(id: 'phone', name: 'Fjelia'),
+      machine: FtmsMachine.treadmill,
+      dataProtocol: 'manual',
+      activityTypeOverride: 'running',
+      name: 'Running',
+      gpsEnabled: true,
+    );
+    // Up 40 m with ±2 m of GPS jitter, down 20.
+    const altitudes = [106, 108, 106, 120, 118, 146, 144, 126];
+    for (final (second, ele) in altitudes.indexed) {
+      final at = c.startedAt.add(Duration(seconds: second));
+      c.ingest({'ele': ele, 'spd': 2.5}, at, recording: true);
+      c.snapshot(at, second * 1000);
+    }
+    await IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]);
+    final row = await db.select(db.activityRecords).getSingle();
+    expect(row.totalElevation, 40);
+
+    // As an older recording saved it: no climb stored.
+    await (db.update(db.activityRecords)
+          ..where((t) => t.activityId.equals(c.id)))
+        .write(const ActivityRecordsCompanion(totalElevation: Value(null)));
+    final older = await db.select(db.activityRecords).getSingle();
+    expect(older.totalElevation, isNull);
+    expect(decodeActivityRecord(older).elevationGain, 40);
   });
 
   test('portable backup restores ECG originals, device timestamps and indoor checkpoints', () async {

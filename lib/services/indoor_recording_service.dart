@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../db/database.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
+import 'package:fjelia_core/utils/geo.dart';
 import 'activity_blood_pressure.dart';
 import 'package:fjelia_core/services/hr_zone_model.dart' show zonePercentFromActiveSamples;
 
@@ -100,7 +101,13 @@ class IndoorRecordingService {
                 avgHeartRate: Value(capture.average('hr')),
                 maxHeartRate: Value(capture.maximum('hr')),
                 avgWatts: Value(capture.average('w')),
-                totalElevation: Value(capture.totals['ascent']),
+                // The machine's climb, else the one in the GPS altitude.
+                totalElevation: Value(
+                  capture.totals['ascent'] ??
+                      ascentMeters(
+                        capture.samples.map((s) => s['ele']?.toDouble()),
+                      ),
+                ),
                 hrZonesJson: Value(
                   zoneFractions == null ? null : jsonEncode(zoneFractions),
                 ),
