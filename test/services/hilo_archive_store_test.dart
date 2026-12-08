@@ -103,6 +103,15 @@ void main() {
     ],
   };
 
+  test('counts a session\'s written frames per transfer for an offline '
+      'sync, which erases the bracelet only after them', () async {
+    await capture();
+    // Two frames and the end marker; the context frame on its own.
+    expect(await store.archivedFrames('session-A', 'raw'), 3);
+    expect(await store.archivedFrames('session-A', 'context'), 1);
+    expect(await store.archivedFrames('session-B', 'raw'), 0);
+  });
+
   test(
     'preserves ordered repeated frames, markers, context and buffer ownership',
     () async {

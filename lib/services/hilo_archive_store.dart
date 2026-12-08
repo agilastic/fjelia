@@ -619,7 +619,6 @@ class HiloArchiveStore extends ChangeNotifier {
     ];
   }
 
-  /// Finds the recordings in every capture's raw frames and keeps each as a
   /// Cuff measurements taken for research, kept on the phone only.
   Future<int> researchMeasurementCount() async {
     await flush();
@@ -629,6 +628,23 @@ class HiloArchiveStore extends ChangeNotifier {
     return rows.single['n'] as int;
   }
 
+  /// How many received frames with bytes of [transfer] ('raw' or 'context')
+  /// of [session] are written; 0 while anything captured is still unwritten.
+  /// An offline sync erases the bracelet only once this covers every frame
+  /// it read: the archive is then the data's only copy.
+  Future<int> archivedFrames(String session, String transfer) async {
+    await flush();
+    if (_pending.isNotEmpty) return 0;
+    final rows = await db.rows(
+      '''SELECT COUNT(*) AS n FROM events WHERE session_id = ?
+      AND transfer = ? AND direction = 'rx_notification'
+      AND bytes IS NOT NULL AND length(bytes) > 0''',
+      [Variable(session), Variable(transfer)],
+    );
+    return rows.single['n'] as int;
+  }
+
+  /// Finds the recordings in every capture's raw frames and keeps each as a
   /// recording with its frames ([hiloRawDecoderVersion]); ones already kept,
   /// with their links, stay as they are. Returns how many were added.
   Future<int> decodeRecordings() async {

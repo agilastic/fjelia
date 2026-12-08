@@ -18,6 +18,9 @@ final hiloBleServiceProvider = Provider<HiloBleService>((ref) {
     onUploadComplete: () {
       return ref.read(syncProvider.notifier).refreshAktiiaAfterBleUpload();
     },
+    // Without the Hilo account the archive is the only copy.
+    archivedFrames: (session, transfer) =>
+        ref.read(hiloArchiveProvider).archivedFrames(session, transfer),
   );
   activeHiloBleService = service;
   // The bracelet's own nights after every sync, cloud or not.

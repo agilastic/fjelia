@@ -20,6 +20,7 @@ AktiiaClient createAktiiaClient({
 HiloBleService createHiloBleService({
   Future<bool> Function()? onUploadComplete,
   void Function(Map<String, dynamic>)? onCaptureEvent,
+  Future<int> Function(String sessionId, String transfer)? archivedFrames,
 }) => _UnavailableHiloBleService();
 
 SuuntoRequestSigner createSuuntoSigner() => _UnavailableSuuntoSigner();
