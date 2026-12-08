@@ -1,3 +1,4 @@
+import 'package:fjelia_core/models/strength_muscles.dart';
 import 'package:fjelia_ui/fjelia_ui.dart' show ExerciseDemo;
 import 'package:flutter/material.dart';
 
@@ -32,15 +33,25 @@ class StrengthExerciseDemo extends StatelessWidget {
   static String? cueOf(String variantId) => ExerciseDemo.cueOf(variantId);
 
   @override
-  Widget build(BuildContext context) => ExerciseDemo(
-    variantId: variantId,
-    name: name,
-    height: height,
-    showCue: showCue,
-    color: strengthColor,
-    ink: fjInk,
-    background: duo(0xFF181818, 0xFFF7F8FA),
-    label: context.l10n.nameDemonstrationCue,
-    cueStyle: TextStyle(fontSize: 12, color: muted, height: 1.3),
-  );
+  Widget build(BuildContext context) {
+    // The muscle groups the exercise works glow on the figure.
+    final muscles = strengthMusclesOf(variantId);
+    return ExerciseDemo(
+      variantId: variantId,
+      name: name,
+      primary: {
+        for (final m in muscles?.primary ?? const <StrengthMuscle>[]) m.name,
+      },
+      secondary: {
+        for (final m in muscles?.secondary ?? const <StrengthMuscle>[]) m.name,
+      },
+      height: height,
+      showCue: showCue,
+      color: strengthColor,
+      ink: fjInk,
+      background: duo(0xFF181818, 0xFFF7F8FA),
+      label: context.l10n.nameDemonstrationCue,
+      cueStyle: TextStyle(fontSize: 12, color: muted, height: 1.3),
+    );
+  }
 }

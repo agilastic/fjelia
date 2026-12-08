@@ -72,4 +72,40 @@ void main() {
       }
     }
   });
+
+  test(
+    'the muscles an exercise works glow on the figure, and only those',
+    () async {
+      Future<int> glowing(Set<String> primary) async {
+        const size = Size(240, 200);
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder);
+        canvas.drawRect(
+          Offset.zero & size,
+          Paint()..color = const Color(0xFF202020),
+        );
+        paintStrengthDemo(
+          canvas,
+          size,
+          'back_squat',
+          strengthDemoKeyTimes('back_squat')[1],
+          primary: primary,
+        );
+        final image = await recorder.endRecording().toImage(240, 200);
+        final bytes = (await image.toByteData())!.buffer.asUint8List();
+        var n = 0;
+        // Turquoise: far more green and blue than red.
+        for (var i = 0; i < bytes.length; i += 4) {
+          if (bytes[i + 1] > 150 &&
+              bytes[i] < 140 &&
+              bytes[i + 1] > bytes[i] + 60)
+            n++;
+        }
+        return n;
+      }
+
+      expect(await glowing(const {}), 0);
+      expect(await glowing(const {'quads', 'glutes'}), greaterThan(200));
+    },
+  );
 }
