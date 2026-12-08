@@ -11164,7 +11164,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Kaksi mittausta minuutin välein, tallennetaan tähän puhelimeen';
+      'Kolme mittausta minuutin välein, tallennetaan tähän puhelimeen';
 
   @override
   String get hiloMeasureReady => 'Valmis mittaamaan.';
@@ -11176,7 +11176,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Toinen mittaus $seconds s kuluttua. Istu paikallasi, käsivarsi rentona.';
+    return 'Seuraava mittaus $seconds s kuluttua. Istu paikallasi, käsivarsi rentona.';
   }
 
   @override
@@ -11418,39 +11418,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mittausta',
-      one: '$count mittaus',
-    );
-    return 'Offline vs. mansetti $date alkaen: ±$estimate mmHg (pelkkä keskiarvosi ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Mansettimittaukset $date alkaen tarkistavat offline-arvion.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count mansettimittausta jätetty pois: pod ja mansetti laskivat eri pulssin.',
-      one: '1 mansettimittaus jätetty pois: pod ja mansetti laskivat eri pulssin.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Nopeus iPhonen kamerasta';
 
   @override
@@ -11470,47 +11437,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Offline-kalibrointi';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Kalibroitu $date $rounds mansettimittauksesta · voimassa $until asti';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return '$date tehty kalibrointi on vanhentunut.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Ei vielä kalibroitu.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Mansettimittauksia seuraavaan kalibrointiin: $count/3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Tarkistus, päivä $day: poikkeama $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Viikkotarkistus: mittaa kerran mansetilla ja podilla.';
-
-  @override
-  String get offlineBpDrifted =>
-      'Edellinen tarkistus poikkesi yli 8 mmHg: kalibroi uudelleen.';
-
-  @override
   String get offlineBpCalibrate => 'Kalibroi';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Tarvitaan vielä $count mansettimittausta: Mittaa nyt tai 24 h mittaus.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'Arvio pysyy lukittuna 14 päivää; välillä tehdyt mansettimittaukset vain tarkistavat sen. Mittaa vähintään kerran viikossa: kolme mittausta kahdessa viikossa muodostaa seuraavan kalibroinnin.';
 
   @override
   String get offlineBpCheckPushTitle => 'Verenpaineen tarkistus';
@@ -11532,68 +11459,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % matalampi yöllä';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tarkistusta',
-      one: '1 tarkistus',
-    );
-    return '$_temp0 tähän mennessä: offline $estimate mmHg · pelkkä kalibrointiarvo $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Keskivirhe ± SD, systolinen / diastolinen. ISO 81060-2 edellyttää keskiarvoa ±5 sisällä ja enintään 8 mmHg:n SD:tä.';
-
-  @override
-  String get offlineBpChangeTest => 'Muutostesti';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'Seuraako offline-arvio verenpainettasi, kun se nousee? Yksi mittaus levossa, 2 minuuttia seinäistuntaa ja heti perään mittaus.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Jätä väliin, jos sinulla on korkea verenpaine, sydänsairaus tai polviongelmia, ja lopeta, jos huimaa tai olo on huono.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Aloita muutostesti';
-
-  @override
-  String get offlineBpChangeTestRest => 'Mitataan levossa…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Seinäistunta: selkä seinää vasten, polvet koukussa. $seconds s jäljellä.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Istu alas, käsi paikallaan: mitataan heti…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Tallennettu tähän puhelimeen.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Mittaus ei valmistunut; testiä ei tallennettu.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Mansetti $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'Offline-arvion muutos näkyy, kun se on laskettu uudelleen.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Muutostesti $date: mansetti $cuff, offline $estimate mmHg';
   }
 
   @override

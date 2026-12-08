@@ -67,7 +67,8 @@ void main() {
       bool series = false,
     }) => offlineBpAutoCalibrate(s, candidate, afterSeries: series, now: now);
 
-    expect(auto(status(null, soon), soon), isFalse);
+    // The first calibration needs no one to ask for it.
+    expect(auto(status(null, soon), soon), isTrue);
     expect(auto(status(null, soon), soon, series: true), isTrue);
     expect(auto(status(c, soon), soon), isFalse);
     expect(auto(status(c, late), late), isTrue);

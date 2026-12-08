@@ -11127,7 +11127,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'To målinger med ett minutts mellomrom, lagres på denne telefonen';
+      'Tre målinger med ett minutts mellomrom, lagres på denne telefonen';
 
   @override
   String get hiloMeasureReady => 'Klar til å måle.';
@@ -11139,7 +11139,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Andre måling om $seconds s. Sitt stille, armen avslappet.';
+    return 'Neste måling om $seconds s. Sitt stille, armen avslappet.';
   }
 
   @override
@@ -11381,39 +11381,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count målinger',
-      one: '$count måling',
-    );
-    return 'Offline mot mansjett siden $date: ±$estimate mmHg (bare gjennomsnittet ditt ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Mansjettmålinger fra $date sjekker offline-estimatet.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count mansjettmålinger utelatt: pod og mansjett talte ulik puls.',
-      one: '1 mansjettmåling utelatt: pod og mansjett talte ulik puls.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Fart fra iPhone-kameraet';
 
   @override
@@ -11433,47 +11400,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Offline-kalibrering';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Kalibrert $date fra $rounds mansjettmålinger · gyldig til $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'Kalibreringen fra $date har utløpt.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Ikke kalibrert ennå.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Mansjettmålinger til neste kalibrering: $count av 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Kontroll, dag $day: avvik $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Ukentlig kontroll: mål én gang med mansjett og pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'Siste kontroll avvek mer enn 8 mmHg: kalibrer på nytt.';
-
-  @override
   String get offlineBpCalibrate => 'Kalibrer';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Det trengs $count mansjettmålinger til: Mål nå, eller en 24-timers måling.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'Estimatet er låst i 14 dager; mansjettmålinger i mellomtiden kontrollerer det bare. Mål minst én gang i uken: tre målinger i løpet av de to ukene gir neste kalibrering.';
 
   @override
   String get offlineBpCheckPushTitle => 'Blodtrykkskontroll';
@@ -11495,68 +11422,6 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % lavere om natten';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count kontroller',
-      one: '1 kontroll',
-    );
-    return '$_temp0 så langt: offline $estimate mmHg · bare kalibreringsverdien $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Gjennomsnittlig feil ± SD, systolisk / diastolisk. ISO 81060-2 krever et gjennomsnitt innenfor ±5 og en SD på høyst 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Endringstest';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'Følger offline-estimatet blodtrykket ditt når det stiger? Én måling i hvile, 2 minutter veggsitting og straks én måling til.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Hopp over den ved høyt blodtrykk, hjertesykdom eller kneproblemer, og stopp hvis du blir svimmel eller uvel.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Start endringstest';
-
-  @override
-  String get offlineBpChangeTestRest => 'Måler i hvile…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Veggsitting: ryggen mot veggen, knærne bøyd. $seconds s igjen.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Sett deg, armen i ro: måler med en gang…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Lagret på denne telefonen.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'En måling ble ikke ferdig; testen ble ikke lagret.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Mansjett $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'Endringen i offline-estimatet vises når det er beregnet på nytt.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Endringstest $date: mansjett $cuff, offline $estimate mmHg';
   }
 
   @override

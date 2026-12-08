@@ -1386,7 +1386,8 @@ void main() {
     }
     await tester.tap(find.byTooltip('Fullscreen blood-pressure chart'));
     await tester.pumpAndSettle();
-    expect(tester.widget<RotatedBox>(find.byType(RotatedBox)).quarterTurns, 1);
+    // Upright as the phone is held: nothing turned by force.
+    expect(find.byType(RotatedBox), findsNothing);
     await capture(tester, 'blood-pressure-fullscreen');
     await tester.tap(find.byTooltip('Close fullscreen blood-pressure chart'));
     await tester.pumpAndSettle();

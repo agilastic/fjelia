@@ -19,9 +19,10 @@ const hiloBusyWait = Duration(seconds: 20);
 const hiloBusyTries = 9;
 
 /// Measure now takes this many pairs, [hiloMeasurePause] apart: a single
-/// cuff reading scatters by several mmHg, two averaged by less. Within ten
-/// minutes, the offline model counts them as one round ([offlineBpRound]).
-const hiloMeasureRounds = 2;
+/// cuff reading scatters by several mmHg, three averaged by less. Within
+/// ten minutes, the offline model counts them as one round
+/// ([offlineBpRound]).
+const hiloMeasureRounds = 3;
 const hiloMeasurePause = Duration(seconds: 60);
 
 /// Starts a research measurement and, while another Hilo operation holds
@@ -82,7 +83,8 @@ class HiloAutoState {
 
 /// A day of research measurements without anyone pressing a button: every
 /// hour the pod records while the app inflates the cuff, for 24 hours, as
-/// long as Fjelia stays open (the screen is kept on). A pair that fails
+/// long as Fjelia stays open (the screen is kept on). The cuff is kept
+/// connected in between, or it switches itself off after a few minutes. A pair that fails
 /// (movement, signal, a missing device) is tried again after five minutes,
 /// twice at most, then at the next hour; while a sync holds the devices, it
 /// waits for it first. A good pair counts for its block of
@@ -127,6 +129,7 @@ class HiloAutoMeasurement {
     _set(HiloAutoState(until: started.add(length), next: started));
     log('[HiloAuto] start until=${_state.until!.toIso8601String()}');
     await _keepAwake(true);
+    await _keepCuff(true);
     var tries = 0;
     while (run == _run) {
       final wait = _state.next!.difference(_now());
@@ -170,6 +173,15 @@ class HiloAutoMeasurement {
     }
   }
 
+  /// The cuff kept for the day; a service that cannot must not stop it.
+  Future<void> _keepCuff(bool on) async {
+    try {
+      await service.keepCuffAwake(on);
+    } catch (e) {
+      log('[HiloAuto] keep cuff $on failed: ${e.runtimeType}');
+    }
+  }
+
   /// A good pair: the pod's recording and the cuff's reading both arrived.
   Future<bool> _measure(int run) async {
     if (service.calibrationState.running) {
@@ -204,6 +216,7 @@ class HiloAutoMeasurement {
     );
     log('[HiloAuto] stop');
     if (service.calibrationState.running) await service.cancelCalibration();
+    await _keepCuff(false);
     await _keepAwake(false);
   }
 }

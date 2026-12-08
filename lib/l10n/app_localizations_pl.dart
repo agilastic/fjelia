@@ -11229,7 +11229,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Dwa pomiary w odstępie minuty, zapisywane na tym telefonie';
+      'Trzy pomiary w odstępie minuty, zapisywane na tym telefonie';
 
   @override
   String get hiloMeasureReady => 'Gotowe do pomiaru.';
@@ -11241,7 +11241,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Drugi pomiar za $seconds s. Siedź spokojnie, ramię rozluźnione.';
+    return 'Następny pomiar za $seconds s. Siedź spokojnie, ramię rozluźnione.';
   }
 
   @override
@@ -11490,42 +11490,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pomiarów',
-      few: '$count pomiary',
-      one: '$count pomiar',
-    );
-    return 'Offline a mankiet od $date: ±$estimate mmHg (sama twoja średnia ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Pomiary mankietem od $date sprawdzają estymację offline.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Pominięto $count pomiarów mankietem: pod i mankiet zliczyły różne tętno.',
-      few:
-          'Pominięto $count pomiary mankietem: pod i mankiet zliczyły różne tętno.',
-      one: 'Pominięto 1 pomiar mankietem: pod i mankiet zliczyły różne tętno.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Prędkość z aparatu iPhone’a';
 
   @override
@@ -11545,47 +11509,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Kalibracja offline';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Skalibrowano $date z $rounds pomiarów mankietem · ważna do $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'Kalibracja z $date wygasła.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Jeszcze nie skalibrowano.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Pomiary mankietem do następnej kalibracji: $count z 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Kontrola, dzień $day: odchylenie $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Cotygodniowa kontrola: zmierz raz mankietem i podem.';
-
-  @override
-  String get offlineBpDrifted =>
-      'Ostatnia kontrola odbiegała o ponad 8 mmHg: skalibruj ponownie.';
-
-  @override
   String get offlineBpCalibrate => 'Kalibruj';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Potrzeba jeszcze $count pomiarów mankietem: Zmierz teraz lub pomiar 24 h.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'Szacunek pozostaje zamrożony przez 14 dni; pomiary mankietem w tym czasie tylko go sprawdzają. Mierz co najmniej raz w tygodniu: trzy pomiary w ciągu dwóch tygodni tworzą następną kalibrację.';
 
   @override
   String get offlineBpCheckPushTitle => 'Kontrola ciśnienia';
@@ -11607,69 +11531,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % niższe w nocy';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sprawdzeń',
-      few: '$count sprawdzenia',
-      one: '1 sprawdzenie',
-    );
-    return '$_temp0 dotąd: offline $estimate mmHg · sama wartość kalibracji $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Średni błąd ± SD, skurczowe / rozkurczowe. ISO 81060-2 wymaga średniej w granicach ±5 i SD najwyżej 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Test zmiany';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'Czy estymacja offline podąża za ciśnieniem, gdy rośnie? Jeden pomiar w spoczynku, 2 minuty krzesełka przy ścianie, potem od razu pomiar.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Pomiń go przy wysokim ciśnieniu, chorobach serca lub problemach z kolanami i przerwij, jeśli masz zawroty głowy lub źle się czujesz.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Rozpocznij test zmiany';
-
-  @override
-  String get offlineBpChangeTestRest => 'Pomiar w spoczynku…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Krzesełko przy ścianie: plecy przy ścianie, kolana zgięte. Zostało $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Usiądź, ręka nieruchomo: pomiar od razu…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Zapisano na tym telefonie.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Pomiar się nie zakończył; test nie został zapisany.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Mankiet $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'Zmiana estymacji offline pojawi się po ponownym przeliczeniu.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Test zmiany $date: mankiet $cuff, offline $estimate mmHg';
   }
 
   @override

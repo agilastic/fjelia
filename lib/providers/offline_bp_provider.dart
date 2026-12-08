@@ -101,20 +101,3 @@ final archiveCuffReadingsProvider =
         return const [];
       }
     });
-
-/// Makes the calibration the cuff rounds allow now (the history's, or those
-/// since the last one); false when there are too few.
-Future<bool> calibrateOfflineBp(Ref ref) async {
-  final bp = await ref.read(offlineBpProvider.future);
-  final candidate = bp.candidate;
-  if (candidate == null) return false;
-  await ref.read(offlineBpCalibrationStoreProvider).add(candidate);
-  ref.invalidate(offlineBpProvider);
-  return true;
-}
-
-/// For a widget: [calibrateOfflineBp].
-final offlineBpCalibrateProvider = Provider<Future<bool> Function()>(
-  (ref) =>
-      () => calibrateOfflineBp(ref),
-);

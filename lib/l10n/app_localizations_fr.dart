@@ -11221,7 +11221,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Deux mesures à une minute d’intervalle, conservées sur ce téléphone';
+      'Trois mesures à une minute d’intervalle, conservées sur ce téléphone';
 
   @override
   String get hiloMeasureReady => 'Prêt à mesurer.';
@@ -11233,7 +11233,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Deuxième mesure dans $seconds s. Reste immobile, bras détendu.';
+    return 'Prochaine mesure dans $seconds s. Reste immobile, bras détendu.';
   }
 
   @override
@@ -11474,39 +11474,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mesures',
-      one: '$count mesure',
-    );
-    return 'Hors ligne vs. brassard depuis le $date : ±$estimate mmHg (ta moyenne seule ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Les mesures au brassard à partir du $date vérifient l\'estimation hors ligne.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count mesures au brassard écartées : le pod et le brassard ont compté des pouls différents.',
-      one: '1 mesure au brassard écartée : le pod et le brassard ont compté des pouls différents.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Vitesse par la caméra de l’iPhone';
 
   @override
@@ -11526,47 +11493,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Étalonnage hors ligne';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Étalonné le $date avec $rounds mesures au brassard · valable jusqu’au $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'L’étalonnage du $date a expiré.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Pas encore étalonné.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Mesures au brassard pour le prochain étalonnage : $count sur 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Contrôle, jour $day : écart de $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Contrôle hebdomadaire à faire : mesure une fois avec le brassard et le pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'Le dernier contrôle s’écartait de plus de 8 mmHg : étalonne à nouveau.';
-
-  @override
   String get offlineBpCalibrate => 'Étalonner';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Encore $count mesures au brassard : Mesurer maintenant, ou une mesure sur 24 h.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'L’estimation reste figée 14 jours ; les mesures au brassard entre-temps ne font que la contrôler. Mesure au moins une fois par semaine : trois mesures sur les deux semaines font le prochain étalonnage.';
 
   @override
   String get offlineBpCheckPushTitle => 'Contrôle de la tension';
@@ -11588,68 +11515,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % plus basse la nuit';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count contrôles',
-      one: '1 contrôle',
-    );
-    return '$_temp0 jusqu\'ici : hors ligne $estimate mmHg · valeur de calibrage seule $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Erreur moyenne ± ET, systolique / diastolique. L\'ISO 81060-2 demande une moyenne dans ±5 et un ET d\'au plus 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Test de variation';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'L\'estimation hors ligne suit-elle ta tension quand elle monte ? Une mesure au repos, 2 minutes de chaise contre le mur, puis une mesure aussitôt.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Évite-le en cas d\'hypertension, de maladie cardiaque ou de problème de genou, et arrête si tu as des vertiges ou te sens mal.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Lancer le test de variation';
-
-  @override
-  String get offlineBpChangeTestRest => 'Mesure au repos…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Chaise contre le mur : dos au mur, genoux fléchis. Encore $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Assieds-toi, bras immobile : mesure immédiate…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Enregistré sur ce téléphone.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Une mesure n\'a pas abouti ; le test n\'a pas été enregistré.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Brassard $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'La variation de l\'estimation hors ligne apparaît une fois recalculée.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Test de variation $date : brassard $cuff, hors ligne $estimate mmHg';
   }
 
   @override

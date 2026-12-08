@@ -94,9 +94,10 @@ class OfflineBpCalibrationStore {
   }
 }
 
-/// Whether [bp]'s candidate is made a calibration without asking: after a
-/// 24 h measurement ([afterSeries]), or when the last one expired or a
-/// check drifted. The first calibration otherwise waits for the person.
+/// Whether [bp]'s candidate is made a calibration: there is none yet, a
+/// 24 h measurement ended ([afterSeries]), the last one expired or a check
+/// drifted. Calibrating is never asked for; a valid calibration is not
+/// renewed sooner, as a level chased from round to round was worse.
 bool offlineBpAutoCalibrate(
   OfflineBpCalibrationStatus? status,
   OfflineBpCalibration? candidate, {
@@ -106,5 +107,5 @@ bool offlineBpAutoCalibrate(
   if (candidate == null || status == null) return false;
   if (afterSeries) return true;
   final current = status.current;
-  return current != null && (current.expiredAt(now) || status.drifted);
+  return current == null || current.expiredAt(now) || status.drifted;
 }

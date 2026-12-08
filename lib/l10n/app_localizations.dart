@@ -19116,7 +19116,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloMeasureNowSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Two measurements a minute apart, kept on this phone'**
+  /// **'Three measurements a minute apart, kept on this phone'**
   String get hiloMeasureNowSubtitle;
 
   /// No description provided for @hiloMeasureReady.
@@ -19134,7 +19134,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloMeasurePause.
   ///
   /// In en, this message translates to:
-  /// **'Second measurement in {seconds} s. Sit still, arm relaxed.'**
+  /// **'Next measurement in {seconds} s. Sit still, arm relaxed.'**
   String hiloMeasurePause(int seconds);
 
   /// No description provided for @hiloMeasureAverage.
@@ -19467,29 +19467,6 @@ abstract class AppLocalizations {
   /// **'Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}'**
   String bpHiloReferenceAverage(int systolic, int diastolic, int count);
 
-  /// No description provided for @bpOfflineCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline vs. cuff since {date}: ±{estimate} mmHg (your average alone ±{baseline}) · {count, plural, one{{count} reading} other{{count} readings}}'**
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  );
-
-  /// No description provided for @bpOfflineCheckNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Cuff readings from {date} on check the offline estimate.'**
-  String bpOfflineCheckNone(String date);
-
-  /// No description provided for @bpOfflinePulseMismatch.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 cuff reading left out: pod and cuff counted different pulses.} other{{count} cuff readings left out: pod and cuff counted different pulses.}}'**
-  String bpOfflinePulseMismatch(int count);
-
   /// No description provided for @recCameraSpeed.
   ///
   /// In en, this message translates to:
@@ -19526,65 +19503,11 @@ abstract class AppLocalizations {
   /// **'Offline calibration'**
   String get offlineBpCalibrationTitle;
 
-  /// No description provided for @offlineBpCalibrated.
-  ///
-  /// In en, this message translates to:
-  /// **'Calibrated on {date} from {rounds} cuff measurements · valid until {until}'**
-  String offlineBpCalibrated(String date, int rounds, String until);
-
-  /// No description provided for @offlineBpCalibrationExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'The calibration of {date} has expired.'**
-  String offlineBpCalibrationExpired(String date);
-
-  /// No description provided for @offlineBpNotCalibrated.
-  ///
-  /// In en, this message translates to:
-  /// **'Not calibrated yet.'**
-  String get offlineBpNotCalibrated;
-
-  /// No description provided for @offlineBpRoundsReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Cuff measurements for the next calibration: {count} of 3'**
-  String offlineBpRoundsReady(int count);
-
-  /// No description provided for @offlineBpCheckLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Check, day {day}: off by {systolic}/{diastolic} mmHg'**
-  String offlineBpCheckLine(int day, String systolic, String diastolic);
-
-  /// No description provided for @offlineBpCheckDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly check due: measure once with cuff and pod.'**
-  String get offlineBpCheckDue;
-
-  /// No description provided for @offlineBpDrifted.
-  ///
-  /// In en, this message translates to:
-  /// **'The last check was more than 8 mmHg off: calibrate again.'**
-  String get offlineBpDrifted;
-
   /// No description provided for @offlineBpCalibrate.
   ///
   /// In en, this message translates to:
   /// **'Calibrate'**
   String get offlineBpCalibrate;
-
-  /// No description provided for @offlineBpCalibrateMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} more cuff measurements needed: Measure now, or a 24 h measurement.'**
-  String offlineBpCalibrateMissing(int count);
-
-  /// No description provided for @offlineBpCalibrationInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'The estimate stays frozen for 14 days; cuff measurements in between only check it. Measure at least once a week: three measurements over the two weeks make the next calibration.'**
-  String get offlineBpCalibrationInfo;
 
   /// No description provided for @offlineBpCheckPushTitle.
   ///
@@ -19621,90 +19544,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent} % lower at night'**
   String bpNightDippingPercent(String percent);
-
-  /// No description provided for @offlineBpAccuracy.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 check} other{{count} checks}} so far: offline {estimate} mmHg · calibration value alone {baseline} mmHg'**
-  String offlineBpAccuracy(int count, String estimate, String baseline);
-
-  /// No description provided for @offlineBpAccuracyIso.
-  ///
-  /// In en, this message translates to:
-  /// **'Mean error ± SD, systolic / diastolic. ISO 81060-2 asks for a mean within ±5 and an SD of at most 8 mmHg.'**
-  String get offlineBpAccuracyIso;
-
-  /// No description provided for @offlineBpChangeTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Change test'**
-  String get offlineBpChangeTest;
-
-  /// No description provided for @offlineBpChangeTestIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Does the offline estimate follow your blood pressure when it rises? One measurement at rest, 2 minutes of wall sit, then one measurement right away.'**
-  String get offlineBpChangeTestIntro;
-
-  /// No description provided for @offlineBpChangeTestSafety.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip it with high blood pressure, heart disease or knee problems, and stop if you feel dizzy or unwell.'**
-  String get offlineBpChangeTestSafety;
-
-  /// No description provided for @offlineBpChangeTestStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start change test'**
-  String get offlineBpChangeTestStart;
-
-  /// No description provided for @offlineBpChangeTestRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Measuring at rest…'**
-  String get offlineBpChangeTestRest;
-
-  /// No description provided for @offlineBpChangeTestExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Wall sit: back against the wall, knees bent. {seconds} s left.'**
-  String offlineBpChangeTestExercise(int seconds);
-
-  /// No description provided for @offlineBpChangeTestRaised.
-  ///
-  /// In en, this message translates to:
-  /// **'Sit down, arm still: measuring right away…'**
-  String get offlineBpChangeTestRaised;
-
-  /// No description provided for @offlineBpChangeTestSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved on this phone.'**
-  String get offlineBpChangeTestSaved;
-
-  /// No description provided for @offlineBpChangeTestFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'A measurement did not complete; the test was not saved.'**
-  String get offlineBpChangeTestFailed;
-
-  /// No description provided for @offlineBpChangeTestCuff.
-  ///
-  /// In en, this message translates to:
-  /// **'Cuff {change} mmHg'**
-  String offlineBpChangeTestCuff(String change);
-
-  /// No description provided for @offlineBpChangeTestPending.
-  ///
-  /// In en, this message translates to:
-  /// **'The offline estimate\'s change appears once it has been computed again.'**
-  String get offlineBpChangeTestPending;
-
-  /// No description provided for @offlineBpChangeTestLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Change test {date}: cuff {cuff}, offline {estimate} mmHg'**
-  String offlineBpChangeTestLine(String date, String cuff, String estimate);
 
   /// No description provided for @strengthLastTime.
   ///

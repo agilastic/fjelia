@@ -17,6 +17,9 @@ class FakeService implements HiloCalibrationService {
   /// The first so many measurements find the devices held by a sync.
   int busy = 0;
   int cancels = 0;
+
+  /// Each [keepCuffAwake] call.
+  final cuff = <bool>[];
   Completer<void>? hold;
   var _state = const HiloCalibrationState();
 
@@ -58,6 +61,9 @@ class FakeService implements HiloCalibrationService {
     _state = const HiloCalibrationState(phase: HiloCalibrationPhase.cancelled);
     hold?.complete();
   }
+
+  @override
+  Future<void> keepCuffAwake(bool on) async => cuff.add(on);
 }
 
 void main() {
@@ -83,6 +89,8 @@ void main() {
     expect(auto.state.blocks, {0, 1, 2, 3, 4, 5, 6, 7});
     expect(auto.state.active, isFalse);
     expect(awake, [true, false]);
+    // The cuff is kept for the day and released at its end.
+    expect(service.cuff, [true, false]);
   });
 
   test('a failed pair is tried again twice, then at the next hour', () async {
@@ -120,6 +128,8 @@ void main() {
     expect(service.at, hasLength(1));
     expect(auto.state.active, isFalse);
     expect(states.last.active, isFalse);
+    // Stopped early, the cuff is released too.
+    expect(service.cuff, [true, false]);
   });
 
   test('a screen that cannot be kept on does not stop the day', () async {

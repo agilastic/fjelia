@@ -11205,7 +11205,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Dues mesures amb un minut de diferència, es desen en aquest telèfon';
+      'Tres mesures amb un minut de diferència, es desen en aquest telèfon';
 
   @override
   String get hiloMeasureReady => 'A punt per mesurar.';
@@ -11217,7 +11217,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Segona mesura d’aquí a $seconds s. Estigues quiet, braç relaxat.';
+    return 'Propera mesura d’aquí a $seconds s. Estigues quiet, braç relaxat.';
   }
 
   @override
@@ -11459,39 +11459,6 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lectures',
-      one: '$count lectura',
-    );
-    return 'Fora de línia vs. maniguet des del $date: ±$estimate mmHg (només la teva mitjana ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Les lectures del maniguet a partir del $date comproven l\'estimació fora de línia.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count lectures del braçalet descartades: el pod i el braçalet han comptat polsos diferents.',
-      one: '1 lectura del braçalet descartada: el pod i el braçalet han comptat polsos diferents.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Velocitat amb la càmera de l’iPhone';
 
   @override
@@ -11511,47 +11478,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Calibratge fora de línia';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Calibrat el $date amb $rounds mesures del maniguet · vàlid fins al $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'El calibratge del $date ha caducat.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Encara no calibrat.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Mesures del maniguet per al proper calibratge: $count de 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Control, dia $day: desviació de $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Control setmanal pendent: mesura un cop amb el maniguet i el pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'L’últim control es va desviar més de 8 mmHg: torna a calibrar.';
-
-  @override
   String get offlineBpCalibrate => 'Calibra';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Calen $count mesures més del maniguet: Mesura ara, o una mesura de 24 h.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'L’estimació queda fixada durant 14 dies; les mesures del maniguet entremig només la comproven. Mesura almenys un cop per setmana: tres mesures en les dues setmanes fan el proper calibratge.';
 
   @override
   String get offlineBpCheckPushTitle => 'Control de la pressió arterial';
@@ -11573,68 +11500,6 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % més baixa a la nit';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count comprovacions',
-      one: '1 comprovació',
-    );
-    return '$_temp0 fins ara: fora de línia $estimate mmHg · només el valor de calibratge $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Error mitjà ± DE, sistòlica / diastòlica. La ISO 81060-2 demana una mitjana dins de ±5 i una DE de com a màxim 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Prova de canvi';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'L\'estimació fora de línia segueix la teva pressió quan puja? Una mesura en repòs, 2 minuts de cadira a la paret i una mesura tot seguit.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'No la facis amb pressió alta, malalties del cor o problemes de genoll, i atura\'t si et marejes o et trobes malament.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Inicia la prova de canvi';
-
-  @override
-  String get offlineBpChangeTestRest => 'Mesurant en repòs…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Cadira a la paret: esquena a la paret, genolls doblegats. Queden $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Seu, braç quiet: mesurant de seguida…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Desat en aquest telèfon.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Una mesura no s\'ha completat; la prova no s\'ha desat.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Maniguet $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'El canvi de l\'estimació fora de línia apareix quan s\'ha tornat a calcular.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Prova de canvi $date: maniguet $cuff, fora de línia $estimate mmHg';
   }
 
   @override

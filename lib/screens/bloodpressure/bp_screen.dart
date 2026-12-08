@@ -6,12 +6,7 @@ import '../../providers/offline_bp_provider.dart';
 import '../../services/offline_bp_readings.dart';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
-    show
-        BpValue,
-        OfflineBpCheck,
-        OfflineBpEstimate,
-        OfflineBpScore,
-        offlineBpV3FixedAt;
+    show OfflineBpEstimate;
 
 import 'dart:math' as math;
 
@@ -265,11 +260,6 @@ class _BpState extends ConsumerState<BpScreen> {
                     reference: state.valueOrNull?.reference ?? const [],
                     cuff: cuff,
                   ),
-                if (offlineBp != null && offlineBp.estimatesV3.isNotEmpty)
-                  OfflineBpCheckText(
-                    offlineBp.checksV3,
-                    pulseMismatches: offlineBp.pulseMismatches,
-                  ),
               ],
             ),
           ),
@@ -328,51 +318,4 @@ class _BpArc extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BpArc oldDelegate) =>
       oldDelegate.systolic != systolic;
-}
-
-/// How the offline estimate fares against the cuff on readings it never
-/// saw (those since [offlineBpV3FixedAt]), beside knowing only the cuff's
-/// average.
-class OfflineBpCheckText extends StatelessWidget {
-  const OfflineBpCheckText(this.checks, {super.key, this.pulseMismatches = 0});
-  final List<OfflineBpCheck> checks;
-
-  /// Cuff pairs left out because pod and cuff counted different pulses.
-  final int pulseMismatches;
-  @override
-  Widget build(BuildContext context) {
-    String pair(BpValue v) =>
-        '${v.systolic.toStringAsFixed(1)}/${v.diastolic.toStringAsFixed(1)}';
-    final fixed = OfflineBpScore.of(
-      checks.where((c) => !c.at.isBefore(offlineBpV3FixedAt)),
-    );
-    final since = dayText(offlineBpV3FixedAt.toLocal());
-    final style = TextStyle(fontSize: 10, color: muted);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        key: const ValueKey('bp-offline-check'),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            fixed == null
-                ? context.l10n.bpOfflineCheckNone(since)
-                : context.l10n.bpOfflineCheck(
-                    since,
-                    pair(fixed.estimate),
-                    pair(fixed.baseline),
-                    fixed.count,
-                  ),
-            style: style,
-          ),
-          if (pulseMismatches > 0)
-            Text(
-              context.l10n.bpOfflinePulseMismatch(pulseMismatches),
-              key: const ValueKey('bp-offline-pulse-mismatch'),
-              style: style,
-            ),
-        ],
-      ),
-    );
-  }
 }

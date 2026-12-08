@@ -11208,7 +11208,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Duas medições com um minuto de intervalo, guardadas neste telemóvel';
+      'Três medições com um minuto de intervalo, guardadas neste telemóvel';
 
   @override
   String get hiloMeasureReady => 'Pronto para medir.';
@@ -11220,7 +11220,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Segunda medição dentro de $seconds s. Fica quieto, braço relaxado.';
+    return 'Próxima medição dentro de $seconds s. Fica quieto, braço relaxado.';
   }
 
   @override
@@ -11462,39 +11462,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count medições',
-      one: '$count medição',
-    );
-    return 'Offline vs. braçadeira desde $date: ±$estimate mmHg (só a tua média ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'As medições com braçadeira a partir de $date verificam a estimativa offline.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count medições da braçadeira excluídas: o pod e a braçadeira contaram pulsações diferentes.',
-      one: '1 medição da braçadeira excluída: o pod e a braçadeira contaram pulsações diferentes.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Velocidade pela câmara do iPhone';
 
   @override
@@ -11514,47 +11481,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Calibração offline';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Calibrado em $date com $rounds medições da braçadeira · válido até $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'A calibração de $date expirou.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Ainda não calibrado.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Medições da braçadeira para a próxima calibração: $count de 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Verificação, dia $day: desvio de $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Verificação semanal pendente: mede uma vez com a braçadeira e o pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'A última verificação desviou-se mais de 8 mmHg: calibra de novo.';
-
-  @override
   String get offlineBpCalibrate => 'Calibrar';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Faltam $count medições da braçadeira: Medir agora, ou uma medição de 24 h.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'A estimativa fica fixa durante 14 dias; as medições da braçadeira entretanto apenas a verificam. Mede pelo menos uma vez por semana: três medições nas duas semanas formam a próxima calibração.';
 
   @override
   String get offlineBpCheckPushTitle => 'Verificação da pressão arterial';
@@ -11576,68 +11503,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % mais baixa à noite';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count verificações',
-      one: '1 verificação',
-    );
-    return '$_temp0 até agora: offline $estimate mmHg · só o valor de calibração $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Erro médio ± DP, sistólica / diastólica. A ISO 81060-2 exige uma média dentro de ±5 e um DP de no máximo 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Teste de variação';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'A estimativa offline acompanha a tua pressão quando sobe? Uma medição em repouso, 2 minutos de cadeira na parede e logo a seguir uma medição.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Não o faças com pressão alta, doença cardíaca ou problemas nos joelhos, e para se ficares tonto ou mal disposto.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Iniciar teste de variação';
-
-  @override
-  String get offlineBpChangeTestRest => 'A medir em repouso…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Cadeira na parede: costas na parede, joelhos dobrados. Faltam $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Senta-te, braço quieto: a medir de imediato…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Guardado neste telefone.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Uma medição não terminou; o teste não foi guardado.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Braçadeira $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'A variação da estimativa offline aparece depois de recalculada.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Teste de variação $date: braçadeira $cuff, offline $estimate mmHg';
   }
 
   @override

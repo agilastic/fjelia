@@ -11173,7 +11173,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Dve merania s odstupom jednej minúty, uložené v tomto telefóne';
+      'Tri merania s odstupom jednej minúty, uložené v tomto telefóne';
 
   @override
   String get hiloMeasureReady => 'Pripravené na meranie.';
@@ -11185,7 +11185,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Druhé meranie o $seconds s. Seď pokojne, ruka uvoľnená.';
+    return 'Ďalšie meranie o $seconds s. Seď pokojne, ruka uvoľnená.';
   }
 
   @override
@@ -11434,42 +11434,6 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count meraní',
-      few: '$count merania',
-      one: '$count meranie',
-    );
-    return 'Offline vs. manžeta od $date: ±$estimate mmHg (len tvoj priemer ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Merania manžetou od $date kontrolujú offline odhad.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count meraní manžetou vynechaných: pod a manžeta namerali rôzny pulz.',
-      few:
-          '$count merania manžetou vynechané: pod a manžeta namerali rôzny pulz.',
-      one: '1 meranie manžetou vynechané: pod a manžeta namerali rôzny pulz.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Rýchlosť z kamery iPhonu';
 
   @override
@@ -11489,47 +11453,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Offline kalibrácia';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Kalibrované $date z $rounds meraní manžetou · platné do $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'Kalibrácia z $date vypršala.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Zatiaľ nekalibrované.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Merania manžetou na ďalšiu kalibráciu: $count z 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Kontrola, deň $day: odchýlka $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Týždenná kontrola: zmeraj raz manžetou a podom.';
-
-  @override
-  String get offlineBpDrifted =>
-      'Posledná kontrola sa odchýlila o viac ako 8 mmHg: kalibruj znova.';
-
-  @override
   String get offlineBpCalibrate => 'Kalibrovať';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Treba ešte $count meraní manžetou: Merať teraz alebo 24 h meranie.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'Odhad zostáva 14 dní zmrazený; merania manžetou medzitým ho len kontrolujú. Meraj aspoň raz týždenne: tri merania počas dvoch týždňov tvoria ďalšiu kalibráciu.';
 
   @override
   String get offlineBpCheckPushTitle => 'Kontrola tlaku';
@@ -11551,69 +11475,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % nižší v noci';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count kontrol',
-      few: '$count kontroly',
-      one: '1 kontrola',
-    );
-    return '$_temp0 doteraz: offline $estimate mmHg · len kalibračná hodnota $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Priemerná chyba ± SD, systolický / diastolický. ISO 81060-2 vyžaduje priemer v rozsahu ±5 a SD najviac 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Test zmeny';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'Sleduje offline odhad tvoj tlak, keď stúpa? Jedno meranie v pokoji, 2 minúty sedu pri stene a hneď potom meranie.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Vynechaj ho pri vysokom tlaku, srdcovom ochorení alebo problémoch s kolenami a prestaň, ak sa ti točí hlava alebo je ti zle.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Spustiť test zmeny';
-
-  @override
-  String get offlineBpChangeTestRest => 'Meranie v pokoji…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Sed pri stene: chrbát pri stene, kolená pokrčené. Zostáva $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Sadni si, ruka v pokoji: meria sa hneď…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Uložené v tomto telefóne.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Meranie sa nedokončilo; test sa neuložil.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Manžeta $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'Zmena offline odhadu sa zobrazí po prepočítaní.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Test zmeny $date: manžeta $cuff, offline $estimate mmHg';
   }
 
   @override

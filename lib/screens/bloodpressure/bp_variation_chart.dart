@@ -4,9 +4,11 @@ import '../../services/blood_pressure_chart_data.dart';
 export '../../services/blood_pressure_chart_data.dart'
     show BpBucketMark, BpPoint, BpPeriod, BpVariationBucket, bpVariationBuckets;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../widgets/app_widgets.dart';
@@ -416,8 +418,9 @@ class _BpInfoBox extends StatelessWidget {
   );
 }
 
-/// Rotate the chart within its route so landscape works with the app's portrait lock.
-class BpChartFullscreen extends StatelessWidget {
+/// The chart on the whole screen, upright or across as the phone is held:
+/// the app's portrait lock is lifted while it is open.
+class BpChartFullscreen extends StatefulWidget {
   const BpChartFullscreen({
     super.key,
     required this.buckets,
@@ -431,56 +434,80 @@ class BpChartFullscreen extends StatelessWidget {
   final List<BpPoint> offline, reference;
   final List<BpPoint> cuff;
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
-    body: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final horizontal = Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.l10n.bloodPressureTouppercaseMmhg(
-                          period.name.toUpperCase(),
-                        ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: fjInk70,
-                          fontWeight: FontWeight.w600,
-                        ),
+  State<BpChartFullscreen> createState() => _BpChartFullscreenState();
+}
+
+class _BpChartFullscreenState extends State<BpChartFullscreen> {
+  static const _portrait = [
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      SystemChrome.setPreferredOrientations([
+        ..._portrait,
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]),
+    );
+  }
+
+  @override
+  void dispose() {
+    unawaited(SystemChrome.setPreferredOrientations(_portrait));
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final period = widget.period;
+    return Scaffold(
+      backgroundColor: duo(0xFF111111, 0xFFF2F4F7),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      context.l10n.bloodPressureTouppercaseMmhg(
+                        period.name.toUpperCase(),
+                      ),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: fjInk70,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    IconButton(
-                      tooltip: context.l10n.closeFullscreenBloodPressureChart,
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-                Expanded(
-                  child: BpVariationChart(
-                    buckets: buckets,
-                    period: period,
-                    offline: offline,
-                    reference: reference,
-                    cuff: cuff,
-                    fullscreen: true,
                   ),
+                  IconButton(
+                    tooltip: context.l10n.closeFullscreenBloodPressureChart,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: BpVariationChart(
+                  buckets: widget.buckets,
+                  period: period,
+                  offline: widget.offline,
+                  reference: widget.reference,
+                  cuff: widget.cuff,
+                  fullscreen: true,
                 ),
-              ],
-            ),
-          );
-          return constraints.maxHeight > constraints.maxWidth
-              ? RotatedBox(quarterTurns: 1, child: horizontal)
-              : horizontal;
-        },
+              ),
+            ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// The mean systolic or diastolic of [points].
@@ -536,7 +563,8 @@ class _VariationPainter extends CustomPainter {
       p.paint(canvas, offset);
     }
 
-    for (double v = minY; v <= maxY; v += 10) {
+    // Grid lines on the tens within the range.
+    for (double v = (minY / 10).ceil() * 10; v <= maxY; v += 10) {
       canvas.drawLine(
         Offset(plot.left, y(v)),
         Offset(plot.right, y(v)),

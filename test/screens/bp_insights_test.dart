@@ -2,6 +2,7 @@ import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/services/blood_pressure_chart_data.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:fjelia/providers/offline_bp_provider.dart';
@@ -12,7 +13,6 @@ import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/screens/bloodpressure/bp_screen.dart';
 import 'package:fjelia/screens/bloodpressure/bp_variation_chart.dart';
-import 'package:fjelia_core/services/hilo/offline_bp.dart';
 
 BpMeasurement reading(DateTime date, int sys, int dia) => BpMeasurement(
   id: sys,
@@ -25,17 +25,68 @@ BpMeasurement reading(DateTime date, int sys, int dia) => BpMeasurement(
 );
 
 void main() {
-  test('BP axis follows readings with rounded padding and a nonzero span', () {
+  test('BP axis fits the readings closely, on steps of 5, with a nonzero '
+      'span', () {
     final normal = BpAxisRange.fromValues([75, 125]);
     expect(normal.minimum, 70);
     expect(normal.maximum, 130);
     final high = BpAxisRange.fromValues([110, 205]);
-    expect(high.minimum, 100);
-    expect(high.maximum, 220);
+    expect(high.minimum, 105);
+    expect(high.maximum, 210);
+    final today = BpAxisRange.fromValues([59, 76, 113, 135]);
+    expect((today.minimum, today.maximum), (55.0, 140.0));
     final single = BpAxisRange.fromValues([80, 80]);
-    expect(single.minimum, 70);
-    expect(single.maximum, 90);
+    expect(single.minimum, 75);
+    expect(single.maximum, 85);
     expect(BpAxisRange.fromValues([]).maximum, 160);
+  });
+
+  testWidgets('fullscreen lifts the portrait lock while open, so the chart '
+      'turns with the phone, and sets it again on close', (tester) async {
+    final calls = <List<String>>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemChrome.setPreferredOrientations') {
+          calls.add((call.arguments as List).cast<String>());
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    final day = DateTime(2026, 2, 10);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: bpVariationBuckets(
+              [reading(DateTime(2026, 2, 10, 9), 124, 76)],
+              day,
+              day.add(const Duration(days: 1)),
+              BpPeriod.day,
+            ),
+            period: BpPeriod.day,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byIcon(Icons.fullscreen_rounded));
+    await tester.pumpAndSettle();
+    expect(calls.last, contains('DeviceOrientation.landscapeLeft'));
+    expect(find.byType(RotatedBox), findsNothing);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(calls.last, [
+      'DeviceOrientation.portraitUp',
+      'DeviceOrientation.portraitDown',
+    ]);
   });
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
@@ -351,62 +402,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Offline 127/79 mmHg · 1 recording'), findsOneWidget);
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('the offline check counts only the readings it never saw, in '
-      'one line', (tester) async {
-    OfflineBpCheck check(DateTime at, double cuff, double v3, double base) =>
-        OfflineBpCheck(
-          at: at,
-          cuff: BpValue(cuff, 80),
-          estimate: BpValue(v3, 80),
-          baseline: BpValue(base, 80),
-        );
-    Widget text(List<OfflineBpCheck> checks) => MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: OfflineBpCheckText(checks)),
-    );
-    final before = offlineBpV3FixedAt.subtract(const Duration(days: 1));
-    await tester.pumpWidget(text([check(before, 130, 134, 136)]));
-    expect(
-      find.textContaining('on check the offline estimate'),
-      findsOneWidget,
-    );
-
-    final after = offlineBpV3FixedAt.add(const Duration(hours: 3));
-    await tester.pumpWidget(
-      text([check(before, 130, 134, 136), check(after, 140, 138, 133)]),
-    );
-    expect(
-      find.textContaining(
-        ': ±2.0/0.0 mmHg (your average alone ±7.0/0.0) · 1 reading',
-      ),
-      findsOneWidget,
-    );
-    expect(find.textContaining('· 2 readings'), findsNothing);
-    expect(
-      find.byKey(const ValueKey('bp-offline-pulse-mismatch')),
-      findsNothing,
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: OfflineBpCheckText([
-            check(before, 130, 134, 136),
-          ], pulseMismatches: 1),
-        ),
-      ),
-    );
-    expect(
-      find.text(
-        '1 cuff reading left out: pod and cuff counted different pulses.',
-      ),
-      findsOneWidget,
-    );
   });
 
   test('cuff readings are kept apart from the bracelet\'s', () {

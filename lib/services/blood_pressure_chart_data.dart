@@ -20,6 +20,8 @@ class BpAxisRange {
   const BpAxisRange(this.minimum, this.maximum);
   final double minimum, maximum;
 
+  /// As close around [values] as reads well: a little room above and below,
+  /// on steps of 5 mmHg, so the readings fill the chart.
   factory BpAxisRange.fromValues(Iterable<num> values) {
     final finite = values
         .where((v) => v.isFinite)
@@ -28,10 +30,10 @@ class BpAxisRange {
     if (finite.isEmpty) return const BpAxisRange(40, 160);
     final low = finite.reduce((a, b) => a < b ? a : b).toDouble();
     final high = finite.reduce((a, b) => a > b ? a : b).toDouble();
-    final padding = math.max(5.0, (high - low) * .1);
+    final padding = math.max(2.0, (high - low) * .04);
     return BpAxisRange(
-      math.max(0, ((low - padding) / 10).floor() * 10).toDouble(),
-      ((high + padding) / 10).ceil() * 10.0,
+      math.max(0, ((low - padding) / 5).floor() * 5).toDouble(),
+      ((high + padding) / 5).ceil() * 5.0,
     );
   }
 }

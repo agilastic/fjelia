@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/bp_monitor_provider.dart';
 import '../providers/device_actions_provider.dart';
+import '../providers/hilo_calibration_provider.dart';
 import '../providers/omron_ble_provider.dart';
 import '../services/omron_ble_service.dart';
+import '../screens/settings/hilo_measure_now_page.dart';
 import '../theme/fjelia_style.dart';
 import 'app_widgets.dart';
 import 'connection_card.dart';
@@ -374,7 +376,9 @@ class _AddState extends ConsumerState<AddBpMonitorSheet> {
 }
 
 /// "+" → blood pressure via Bluetooth: one monitor goes straight to its
-/// measurement, several are offered first, none leads to adding one.
+/// measurement, several are offered first, none leads to adding one. The
+/// Hilo cuff with the pod paired too measures both together, three times
+/// ([HiloMeasureNowPage]): the pairs the offline estimate learns from.
 class BpMeasureSheet extends ConsumerStatefulWidget {
   const BpMeasureSheet({super.key});
 
@@ -391,9 +395,12 @@ class _MeasureState extends ConsumerState<BpMeasureSheet> {
     final monitors = ref.watch(bpMonitorsProvider);
     final list = monitors.valueOrNull;
     final monitor = chosen ?? (list?.length == 1 ? list!.single : null);
+    final pod = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
     if (monitor != null) {
       return monitor.live
-          ? const HiloCuffMeasurementSheet()
+          ? pod
+                ? const HiloMeasureNowPage()
+                : const HiloCuffMeasurementSheet()
           : OmronBleImportSheet(
               deviceId: monitor.id,
               deviceName: monitor.name,

@@ -11133,7 +11133,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Two measurements a minute apart, kept on this phone';
+      'Three measurements a minute apart, kept on this phone';
 
   @override
   String get hiloMeasureReady => 'Ready to measure.';
@@ -11145,7 +11145,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Second measurement in $seconds s. Sit still, arm relaxed.';
+    return 'Next measurement in $seconds s. Sit still, arm relaxed.';
   }
 
   @override
@@ -11387,39 +11387,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count readings',
-      one: '$count reading',
-    );
-    return 'Offline vs. cuff since $date: ±$estimate mmHg (your average alone ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Cuff readings from $date on check the offline estimate.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count cuff readings left out: pod and cuff counted different pulses.',
-      one: '1 cuff reading left out: pod and cuff counted different pulses.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Speed from the iPhone camera';
 
   @override
@@ -11439,47 +11406,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Offline calibration';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Calibrated on $date from $rounds cuff measurements · valid until $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'The calibration of $date has expired.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Not calibrated yet.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Cuff measurements for the next calibration: $count of 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Check, day $day: off by $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Weekly check due: measure once with cuff and pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'The last check was more than 8 mmHg off: calibrate again.';
-
-  @override
   String get offlineBpCalibrate => 'Calibrate';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return '$count more cuff measurements needed: Measure now, or a 24 h measurement.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'The estimate stays frozen for 14 days; cuff measurements in between only check it. Measure at least once a week: three measurements over the two weeks make the next calibration.';
 
   @override
   String get offlineBpCheckPushTitle => 'Blood pressure check';
@@ -11501,68 +11428,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % lower at night';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count checks',
-      one: '1 check',
-    );
-    return '$_temp0 so far: offline $estimate mmHg · calibration value alone $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Mean error ± SD, systolic / diastolic. ISO 81060-2 asks for a mean within ±5 and an SD of at most 8 mmHg.';
-
-  @override
-  String get offlineBpChangeTest => 'Change test';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      'Does the offline estimate follow your blood pressure when it rises? One measurement at rest, 2 minutes of wall sit, then one measurement right away.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'Skip it with high blood pressure, heart disease or knee problems, and stop if you feel dizzy or unwell.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Start change test';
-
-  @override
-  String get offlineBpChangeTestRest => 'Measuring at rest…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Wall sit: back against the wall, knees bent. $seconds s left.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Sit down, arm still: measuring right away…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Saved on this phone.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'A measurement did not complete; the test was not saved.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Cuff $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'The offline estimate\'s change appears once it has been computed again.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Change test $date: cuff $cuff, offline $estimate mmHg';
   }
 
   @override

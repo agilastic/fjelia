@@ -11196,7 +11196,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Dos mediciones con un minuto de separación, se guardan en este teléfono';
+      'Tres mediciones con un minuto de separación, se guardan en este teléfono';
 
   @override
   String get hiloMeasureReady => 'Listo para medir.';
@@ -11208,7 +11208,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Segunda medición en $seconds s. Quédate quieto, brazo relajado.';
+    return 'Siguiente medición en $seconds s. Quédate quieto, brazo relajado.';
   }
 
   @override
@@ -11450,39 +11450,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String bpOfflineCheck(
-    String date,
-    String estimate,
-    String baseline,
-    int count,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lecturas',
-      one: '$count lectura',
-    );
-    return 'Sin conexión vs. manguito desde el $date: ±$estimate mmHg (solo tu media ±$baseline) · $_temp0';
-  }
-
-  @override
-  String bpOfflineCheckNone(String date) {
-    return 'Las lecturas del manguito desde el $date comprueban la estimación sin conexión.';
-  }
-
-  @override
-  String bpOfflinePulseMismatch(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count lecturas del manguito descartadas: el pod y el manguito contaron pulsos distintos.',
-      one: '1 lectura del manguito descartada: el pod y el manguito contaron pulsos distintos.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get recCameraSpeed => 'Velocidad con la cámara del iPhone';
 
   @override
@@ -11502,47 +11469,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get offlineBpCalibrationTitle => 'Calibración sin conexión';
 
   @override
-  String offlineBpCalibrated(String date, int rounds, String until) {
-    return 'Calibrado el $date con $rounds mediciones del manguito · válido hasta el $until';
-  }
-
-  @override
-  String offlineBpCalibrationExpired(String date) {
-    return 'La calibración del $date ha caducado.';
-  }
-
-  @override
-  String get offlineBpNotCalibrated => 'Aún sin calibrar.';
-
-  @override
-  String offlineBpRoundsReady(int count) {
-    return 'Mediciones del manguito para la próxima calibración: $count de 3';
-  }
-
-  @override
-  String offlineBpCheckLine(int day, String systolic, String diastolic) {
-    return 'Control, día $day: desviación de $systolic/$diastolic mmHg';
-  }
-
-  @override
-  String get offlineBpCheckDue =>
-      'Control semanal pendiente: mide una vez con el manguito y el pod.';
-
-  @override
-  String get offlineBpDrifted =>
-      'El último control se desvió más de 8 mmHg: vuelve a calibrar.';
-
-  @override
   String get offlineBpCalibrate => 'Calibrar';
-
-  @override
-  String offlineBpCalibrateMissing(int count) {
-    return 'Faltan $count mediciones del manguito: Medir ahora, o una medición de 24 h.';
-  }
-
-  @override
-  String get offlineBpCalibrationInfo =>
-      'La estimación queda fija durante 14 días; las mediciones del manguito entre medias solo la comprueban. Mide al menos una vez por semana: tres mediciones en las dos semanas forman la próxima calibración.';
 
   @override
   String get offlineBpCheckPushTitle => 'Control de la presión arterial';
@@ -11564,68 +11491,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String bpNightDippingPercent(String percent) {
     return '$percent % más baja por la noche';
-  }
-
-  @override
-  String offlineBpAccuracy(int count, String estimate, String baseline) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count comprobaciones',
-      one: '1 comprobación',
-    );
-    return '$_temp0 hasta ahora: sin conexión $estimate mmHg · solo el valor de calibración $baseline mmHg';
-  }
-
-  @override
-  String get offlineBpAccuracyIso =>
-      'Error medio ± DE, sistólica / diastólica. La ISO 81060-2 exige una media dentro de ±5 y una DE de 8 mmHg como máximo.';
-
-  @override
-  String get offlineBpChangeTest => 'Prueba de cambio';
-
-  @override
-  String get offlineBpChangeTestIntro =>
-      '¿Sigue la estimación sin conexión a tu presión cuando sube? Una medición en reposo, 2 minutos de sentadilla en la pared y enseguida otra medición.';
-
-  @override
-  String get offlineBpChangeTestSafety =>
-      'No la hagas si tienes la presión alta, problemas de corazón o de rodilla, y para si te mareas o te encuentras mal.';
-
-  @override
-  String get offlineBpChangeTestStart => 'Iniciar prueba de cambio';
-
-  @override
-  String get offlineBpChangeTestRest => 'Midiendo en reposo…';
-
-  @override
-  String offlineBpChangeTestExercise(int seconds) {
-    return 'Sentadilla en la pared: espalda contra la pared, rodillas flexionadas. Quedan $seconds s.';
-  }
-
-  @override
-  String get offlineBpChangeTestRaised =>
-      'Siéntate, brazo quieto: midiendo enseguida…';
-
-  @override
-  String get offlineBpChangeTestSaved => 'Guardado en este teléfono.';
-
-  @override
-  String get offlineBpChangeTestFailed =>
-      'Una medición no terminó; la prueba no se guardó.';
-
-  @override
-  String offlineBpChangeTestCuff(String change) {
-    return 'Manguito $change mmHg';
-  }
-
-  @override
-  String get offlineBpChangeTestPending =>
-      'El cambio de la estimación sin conexión aparece cuando se ha vuelto a calcular.';
-
-  @override
-  String offlineBpChangeTestLine(String date, String cuff, String estimate) {
-    return 'Prueba de cambio $date: manguito $cuff, sin conexión $estimate mmHg';
   }
 
   @override
