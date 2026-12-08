@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fjelia header</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Product page header: 3840 × 1646, art safe area 1646 × 661 at (1097, 493). */
+  .canvas { width: 3840px; height: 1646px; }
+  .safe { left: 1097px; top: 493px; width: 1646px; height: 661px; gap: 70px; justify-content: center; }
+  .icon { width: 270px; height: 270px; }
+  .wordmark { font-size: 46px; margin-bottom: 26px; }
+  .headline { font-size: 136px; }
+  .sub { font-size: 46px; margin-top: 34px; }
+  .card { position: absolute; border-radius: 48px; padding: 44px 50px; }
+  .card .label { font-size: 46px; margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="aurora" style="left:-200px; top:-300px; width:1700px; height:1100px; background:#16b8a0"></div>
+  <div class="aurora" style="left:1300px; top:-500px; width:1500px; height:900px; background:#2a5bd8; opacity:.45"></div>
+  <div class="aurora" style="left:2700px; top:-250px; width:1500px; height:1100px; background:#6f5cff; opacity:.4"></div>
+
+  <svg class="aux" viewBox="0 0 3840 1646" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+        <feGaussianBlur stdDeviation="14" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0a1630"/>
+      </linearGradient>
+      <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1d3c"/><stop offset="1" stop-color="#050b1c"/>
+      </linearGradient>
+      <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2ee6c5" stop-opacity="0"/>
+        <stop offset=".12" stop-color="#2ee6c5"/>
+        <stop offset=".55" stop-color="#5fd0ff"/>
+        <stop offset=".88" stop-color="#8a7dff"/>
+        <stop offset="1" stop-color="#8a7dff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- Far mountains. -->
+    <path d="M0 1330 L260 1210 L470 1290 L760 1120 L1010 1260 L1300 1190 L1600 1290 L1900 1220 L2220 1300 L2520 1180 L2820 1270 L3080 1130 L3360 1250 L3620 1170 L3840 1240 L3840 1646 L0 1646 Z" fill="url(#ridgeFar)"/>
+    <!-- The pulse along the near ridge: the mountains are a heartbeat. -->
+    <path d="M0 1420 L420 1400 L640 1430 L820 1395 L900 1395 L940 1330 L985 1520 L1030 1250 L1075 1430 L1130 1400 L1500 1420 L1900 1405 L2300 1425 L2640 1400 L2720 1400 L2760 1335 L2805 1515 L2850 1255 L2895 1430 L2950 1405 L3360 1420 L3840 1400 L3840 1646 L0 1646 Z" fill="url(#ridgeNear)"/>
+    <path d="M0 1420 L420 1400 L640 1430 L820 1395 L900 1395 L940 1330 L985 1520 L1030 1250 L1075 1430 L1130 1400 L1500 1420 L1900 1405 L2300 1425 L2640 1400 L2720 1400 L2760 1335 L2805 1515 L2850 1255 L2895 1430 L2950 1405 L3360 1420 L3840 1400" fill="none" stroke="url(#pulse)" stroke-width="9" stroke-linejoin="round" filter="url(#glow)"/>
+    <!-- Stars. -->
+    <g fill="#cfe2ff">
+      <circle cx="420" cy="180" r="4" opacity=".7"/><circle cx="980" cy="120" r="3" opacity=".5"/>
+      <circle cx="1500" cy="260" r="3" opacity=".6"/><circle cx="2380" cy="150" r="4" opacity=".6"/>
+      <circle cx="2900" cy="90" r="3" opacity=".5"/><circle cx="3560" cy="200" r="4" opacity=".7"/>
+      <circle cx="3300" cy="420" r="2.5" opacity=".5"/><circle cx="640" cy="470" r="2.5" opacity=".5"/>
+      <circle cx="1880" cy="80" r="2.5" opacity=".6"/><circle cx="2060" cy="380" r="2" opacity=".4"/>
+    </g>
+  </svg>
+
+  <!-- Glass cards, beside the safe area: decoration that may be cropped. -->
+  <div class="card glass" style="left:170px; top:430px; width:760px; transform:rotate(-5deg)">
+    <div class="label">Sleep</div>
+    <svg width="660" height="170" viewBox="0 0 660 170">
+      <rect x="0" y="70" width="100" height="46" rx="10" fill="#6cb8ff"/>
+      <rect x="100" y="116" width="140" height="46" rx="10" fill="#2f7fd6"/>
+      <rect x="240" y="24" width="120" height="46" rx="10" fill="#a9d4ff"/>
+      <rect x="360" y="116" width="110" height="46" rx="10" fill="#2f7fd6"/>
+      <rect x="470" y="70" width="90" height="46" rx="10" fill="#6cb8ff"/>
+      <rect x="560" y="24" width="100" height="46" rx="10" fill="#a9d4ff"/>
+    </svg>
+  </div>
+  <div class="card glass" style="left:2950px; top:250px; width:700px; transform:rotate(4deg)">
+    <div class="label">Recovery</div>
+    <svg width="600" height="190" viewBox="0 0 600 190">
+      <defs><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6c5" stop-opacity=".5"/><stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/></linearGradient></defs>
+      <circle cx="90" cy="95" r="72" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="20"/>
+      <circle cx="90" cy="95" r="72" fill="none" stroke="#2ee6c5" stroke-width="20" stroke-linecap="round" stroke-dasharray="340 453" transform="rotate(-90 90 95)" style="filter:drop-shadow(0 0 14px #2ee6c5)"/>
+      <path d="M210 150 C 270 140, 300 80, 360 100 S 450 160, 500 100 S 570 40, 600 50 L 600 190 L 210 190 Z" fill="url(#rf)"/>
+      <path d="M210 150 C 270 140, 300 80, 360 100 S 450 160, 500 100 S 570 40, 600 50" fill="none" stroke="#2ee6c5" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="card glass" style="left:3080px; top:760px; width:640px; transform:rotate(-3deg)">
+    <div class="label">Training</div>
+    <svg width="540" height="170" viewBox="0 0 540 170">
+      <rect x="0" y="100" width="46" height="70" rx="10" fill="rgba(255,255,255,.28)"/>
+      <rect x="82" y="60" width="46" height="110" rx="10" fill="#2ee6c5"/>
+      <rect x="164" y="84" width="46" height="86" rx="10" fill="rgba(255,255,255,.28)"/>
+      <rect x="246" y="30" width="46" height="140" rx="10" fill="#5fd0ff"/>
+      <rect x="328" y="90" width="46" height="80" rx="10" fill="rgba(255,255,255,.28)"/>
+      <rect x="410" y="48" width="46" height="122" rx="10" fill="#2ee6c5"/>
+      <rect x="492" y="0" width="46" height="170" rx="10" fill="#8a7dff"/>
+    </svg>
+  </div>
+
+  <div class="safe">
+    <img class="icon" src="icon.png" alt="">
+    <div>
+      <div class="wordmark">FJELIA</div>
+      <div class="headline">Know your body.<br><span class="second">Train smarter.</span></div>
+      <div class="sub">All your health devices. One intelligent view.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

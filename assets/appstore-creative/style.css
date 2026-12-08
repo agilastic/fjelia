@@ -1,0 +1,69 @@
+/* Fjelia App Store creative assets: shared look. Rendered at exact pixel
+   size by render.sh; every key element stays inside Apple's art safe area,
+   only background art runs out to the edges. Night navy of the app icon,
+   an aurora of the brand's turquoise and sky blue, mountain ridges. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=block');
+
+:root {
+  --night: #050b1c;
+  --navy: #0b1633;
+  --turquoise: #2ee6c5;
+  --sky: #6cb8ff;
+  --violet: #8a7dff;
+  --white: #f4f8ff;
+  --soft: rgba(226, 236, 255, .72);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--night);
+  font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.canvas {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 50% 120%, #0f2a4a 0%, transparent 70%),
+    linear-gradient(180deg, #040919 0%, #0a1530 55%, #071022 100%);
+}
+
+/* Aurora: large blurred colour fields. */
+.aurora { position: absolute; border-radius: 50%; filter: blur(140px); opacity: .55; }
+.aux { position: absolute; inset: 0; }
+.safe { position: absolute; display: flex; align-items: center; }
+
+.icon {
+  border-radius: 22.4%;
+  display: block;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .08), 0 30px 90px rgba(46, 230, 197, .35),
+    0 0 160px rgba(108, 184, 255, .25);
+}
+.brand { display: flex; align-items: center; }
+.wordmark { font-weight: 600; letter-spacing: .32em; color: var(--soft); }
+.headline { font-weight: 900; letter-spacing: -.04em; line-height: 1.0; color: var(--white); }
+.headline .second {
+  background: linear-gradient(90deg, #2ee6c5 0%, #5fd0ff 55%, #8a7dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 40px rgba(46, 230, 197, .35));
+}
+.sub { font-weight: 500; color: var(--soft); letter-spacing: -.005em; }
+.dot { display: inline-block; border-radius: 50%; vertical-align: middle; box-shadow: 0 0 24px currentColor; }
+
+/* Glass cards. */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+  border: 2px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+.label { color: var(--white); font-weight: 600; letter-spacing: -.01em; }
+
+/* Debug: outline the safe area (render.sh --guides). */
+.guides .safe { outline: 4px dashed #ff4f8b; }

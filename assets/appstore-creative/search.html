@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fjelia search</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Search results: 3840 × 2560, art safe area 2168 × 1030 at (836, 765). */
+  .canvas { width: 3840px; height: 2560px; }
+  .safe { left: 836px; top: 765px; width: 2168px; height: 1030px; gap: 80px; justify-content: space-between; }
+  .text { width: 1170px; }
+  .brand { gap: 36px; margin-bottom: 56px; }
+  .icon { width: 160px; height: 160px; }
+  .wordmark { font-size: 56px; }
+  .headline { font-size: 138px; }
+  .sub { font-size: 60px; margin-top: 56px; color: var(--white); }
+  .dot { width: 26px; height: 26px; margin: 0 28px; }
+  .panel { width: 920px; height: 1030px; flex: none; border-radius: 60px; padding: 34px; display: flex; flex-direction: column; gap: 26px; }
+  /* Three rows that share the panel's height exactly. */
+  .row { height: 303px; min-height: 0; border-radius: 38px; padding: 30px 40px; background: rgba(5, 11, 28, .45); border: 2px solid rgba(255, 255, 255, .08); display: flex; flex-direction: column; }
+  .row .label { font-size: 50px; line-height: 1; }
+  .row svg { display: block; width: 100%; height: 170px; margin-top: 23px; overflow: visible; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="aurora" style="left:-300px; top:-200px; width:2000px; height:1500px; background:#16b8a0"></div>
+  <div class="aurora" style="left:1500px; top:-500px; width:1600px; height:1200px; background:#2a5bd8; opacity:.45"></div>
+  <div class="aurora" style="left:2600px; top:200px; width:1700px; height:1500px; background:#6f5cff; opacity:.4"></div>
+
+  <svg class="aux" viewBox="0 0 3840 2560" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+        <feGaussianBlur stdDeviation="16" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0a1630"/>
+      </linearGradient>
+      <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1d3c"/><stop offset="1" stop-color="#050b1c"/>
+      </linearGradient>
+      <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2ee6c5" stop-opacity="0"/>
+        <stop offset=".12" stop-color="#2ee6c5"/>
+        <stop offset=".55" stop-color="#5fd0ff"/>
+        <stop offset=".88" stop-color="#8a7dff"/>
+        <stop offset="1" stop-color="#8a7dff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 2120 L300 1990 L560 2080 L860 1930 L1150 2060 L1500 1980 L1850 2090 L2200 2000 L2560 2100 L2900 1960 L3220 2070 L3520 1950 L3840 2040 L3840 2560 L0 2560 Z" fill="url(#ridgeFar)"/>
+    <path d="M0 2250 L500 2230 L780 2260 L980 2225 L1060 2225 L1105 2150 L1155 2360 L1205 2060 L1255 2260 L1320 2235 L1800 2255 L2300 2235 L2620 2255 L2800 2230 L2880 2230 L2925 2155 L2975 2355 L3025 2065 L3075 2260 L3140 2235 L3840 2225 L3840 2560 L0 2560 Z" fill="url(#ridgeNear)"/>
+    <path d="M0 2250 L500 2230 L780 2260 L980 2225 L1060 2225 L1105 2150 L1155 2360 L1205 2060 L1255 2260 L1320 2235 L1800 2255 L2300 2235 L2620 2255 L2800 2230 L2880 2230 L2925 2155 L2975 2355 L3025 2065 L3075 2260 L3140 2235 L3840 2225" fill="none" stroke="url(#pulse)" stroke-width="10" stroke-linejoin="round" filter="url(#glow)"/>
+    <g fill="#cfe2ff">
+      <circle cx="420" cy="260" r="5" opacity=".7"/><circle cx="1100" cy="180" r="4" opacity=".5"/>
+      <circle cx="1700" cy="420" r="4" opacity=".6"/><circle cx="2500" cy="230" r="5" opacity=".6"/>
+      <circle cx="3100" cy="140" r="4" opacity=".5"/><circle cx="3560" cy="380" r="5" opacity=".7"/>
+      <circle cx="300" cy="640" r="3" opacity=".5"/><circle cx="3420" cy="620" r="3" opacity=".5"/>
+      <circle cx="2050" cy="110" r="3" opacity=".6"/><circle cx="760" cy="470" r="3" opacity=".4"/>
+    </g>
+  </svg>
+
+  <div class="safe">
+    <div class="text">
+      <div class="brand">
+        <img class="icon" src="icon.png" alt="">
+        <div class="wordmark">FJELIA</div>
+      </div>
+      <div class="headline">Know your body.<br><span class="second">Train smarter.</span></div>
+      <div class="sub">Training<span class="dot" style="background:#2ee6c5;color:#2ee6c5"></span>Sleep<span class="dot" style="background:#6cb8ff;color:#6cb8ff"></span>Recovery</div>
+    </div>
+    <div class="panel glass">
+      <div class="row">
+        <div class="label">Recovery</div>
+        <svg viewBox="0 0 760 200" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2ee6c5" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="22"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#2ee6c5" stroke-width="22" stroke-linecap="round" stroke-dasharray="370 490" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 14px #2ee6c5)"/>
+          <path d="M250 160 C 320 150, 360 90, 430 110 S 540 170, 600 110 S 700 40, 760 60 L 760 200 L 250 200 Z" fill="url(#rf)"/>
+          <path d="M250 160 C 320 150, 360 90, 430 110 S 540 170, 600 110 S 700 40, 760 60" fill="none" stroke="#2ee6c5" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #2ee6c5)"/>
+        </svg>
+      </div>
+      <div class="row">
+        <div class="label">Sleep</div>
+        <svg viewBox="0 0 760 200" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="80" width="110" height="52" rx="10" fill="#6cb8ff"/>
+          <rect x="110" y="132" width="150" height="52" rx="10" fill="#2f7fd6"/>
+          <rect x="260" y="28" width="130" height="52" rx="10" fill="#a9d4ff"/>
+          <rect x="390" y="132" width="120" height="52" rx="10" fill="#2f7fd6"/>
+          <rect x="510" y="80" width="110" height="52" rx="10" fill="#6cb8ff"/>
+          <rect x="620" y="28" width="140" height="52" rx="10" fill="#a9d4ff"/>
+        </svg>
+      </div>
+      <div class="row">
+        <div class="label">Training</div>
+        <svg viewBox="0 0 760 200" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="120" width="56" height="70" rx="10" fill="rgba(255,255,255,.25)"/>
+          <rect x="110" y="70" width="56" height="120" rx="10" fill="#2ee6c5"/>
+          <rect x="210" y="96" width="56" height="94" rx="10" fill="rgba(255,255,255,.25)"/>
+          <rect x="310" y="40" width="56" height="150" rx="10" fill="#5fd0ff"/>
+          <rect x="410" y="104" width="56" height="86" rx="10" fill="rgba(255,255,255,.25)"/>
+          <rect x="510" y="58" width="56" height="132" rx="10" fill="#2ee6c5"/>
+          <rect x="610" y="10" width="56" height="180" rx="10" fill="#8a7dff"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
