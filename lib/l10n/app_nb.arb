@@ -4791,5 +4791,7 @@
   "strengthRecordOneRm": "beste estimerte 1RM",
   "strengthRecordVolume": "beste settvolum",
   "strengthRecordCount": "{count, plural, one{1 personlig rekord} other{{count} personlige rekorder}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Eksporter til Zwift, Incyclist, MyWhoosh (.zwo)",
+  "zwiftExportNote": "En fil til trainer-appen; watt som andel av din FTP."
 }

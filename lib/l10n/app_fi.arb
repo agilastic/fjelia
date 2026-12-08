@@ -4791,5 +4791,7 @@
   "strengthRecordOneRm": "paras arvioitu 1RM",
   "strengthRecordVolume": "paras sarjavolyymi",
   "strengthRecordCount": "{count, plural, one{1 ennätys} other{{count} ennätystä}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Vie Zwiftiin, Incyclistiin, MyWhooshiin (.zwo)",
+  "zwiftExportNote": "Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi."
 }

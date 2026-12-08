@@ -19622,6 +19622,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PR'**
   String get strengthRecordChip;
+
+  /// No description provided for @zwiftExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export for Zwift, Incyclist, MyWhoosh (.zwo)'**
+  String get zwiftExport;
+
+  /// No description provided for @zwiftExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A file the trainer app imports; power as a share of your FTP.'**
+  String get zwiftExportNote;
 }
 
 class _AppLocalizationsDelegate

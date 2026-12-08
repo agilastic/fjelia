@@ -11515,4 +11515,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get strengthRecordChip => 'PR';
+
+  @override
+  String get zwiftExport => 'Vie Zwiftiin, Incyclistiin, MyWhooshiin (.zwo)';
+
+  @override
+  String get zwiftExportNote =>
+      'Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi.';
 }

@@ -6,6 +6,7 @@ import '../../services/absence_service.dart' show absenceOn;
 import '../../l10n/l10n_ext.dart';
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ import 'package:fjelia_views/fjelia_views.dart'
         restInsteadOfReplacement,
         supportsSportChange;
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../db/database.dart';
@@ -35,6 +37,7 @@ import '../../providers/workout_providers_provider.dart';
 import '../../providers/workout_push_provider.dart';
 import '../../providers/day_data_provider.dart';
 import '../../services/plan_session_actions.dart';
+import '../../services/zwift_export.dart';
 import 'package:fjelia_core/services/season/goal_set.dart' show DayLoad;
 import 'package:fjelia_core/utils/target_time.dart';
 import '../../widgets/app_widgets.dart';
@@ -1010,12 +1013,70 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                 );
               }
 
+              // A ride as a file for a smart-trainer app.
+              Future<void> exportZwift() async {
+                final plans = ref.read(trainingPlanServiceProvider);
+                final ftpWatts = ref.read(ftpProvider).valueOrNull?.ftpWatts;
+                final File file;
+                try {
+                  file = await writeZwiftWorkoutFile(
+                    await plans.prepareWorkout(s.id),
+                    await getTemporaryDirectory(),
+                    ftp: ftpWatts,
+                  );
+                } on ZwiftUnsupportedWorkout catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text(e.reason)));
+                  }
+                  return;
+                }
+                if (!buttonContext.mounted) return;
+                final box = buttonContext.findRenderObject() as RenderBox?;
+                await SharePlus.instance.share(
+                  ShareParams(
+                    files: [XFile(file.path)],
+                    subject: s.title,
+                    sharePositionOrigin: box == null
+                        ? null
+                        : box.localToGlobal(Offset.zero) & box.size,
+                  ),
+                );
+              }
+
+              final ride = zwiftSports.contains(s.sport) && s.stepsJson != null;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var i = 0; i < targets.length; i++) ...[
                     if (i > 0) const SizedBox(height: 8),
                     button(targets[i], first: i == 0),
+                  ],
+                  if (ride) ...[
+                    if (targets.isNotEmpty) const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      key: const ValueKey('session-export-zwift'),
+                      style: style(blue),
+                      onPressed: busy
+                          ? null
+                          : () => runUiAction(context, exportZwift),
+                      icon: const Icon(Icons.file_download_outlined, size: 20),
+                      label: Text(
+                        context.l10n.zwiftExport,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        context.l10n.zwiftExportNote,
+                        style: TextStyle(fontSize: 11, color: muted),
+                      ),
+                    ),
                   ],
                 ],
               );

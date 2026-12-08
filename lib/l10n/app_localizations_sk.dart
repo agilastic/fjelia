@@ -11532,4 +11532,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get strengthRecordChip => 'PR';
+
+  @override
+  String get zwiftExport => 'Exportovať pre Zwift, Incyclist, MyWhoosh (.zwo)';
+
+  @override
+  String get zwiftExportNote =>
+      'Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP.';
 }

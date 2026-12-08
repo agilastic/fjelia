@@ -11550,4 +11550,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get strengthRecordChip => 'PR';
+
+  @override
+  String get zwiftExport => 'Exporteren voor Zwift, Incyclist, MyWhoosh (.zwo)';
+
+  @override
+  String get zwiftExportNote =>
+      'Een bestand voor de trainer-app; vermogen als deel van je FTP.';
 }

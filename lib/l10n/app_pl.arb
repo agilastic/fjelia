@@ -5954,5 +5954,7 @@
   "strengthRecordOneRm": "najlepsze szacowane 1RM",
   "strengthRecordVolume": "największa objętość serii",
   "strengthRecordCount": "{count, plural, one{1 rekord życiowy} few{{count} rekordy życiowe} other{{count} rekordów życiowych}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Eksportuj do Zwift, Incyclist, MyWhoosh (.zwo)",
+  "zwiftExportNote": "Plik do aplikacji trenażera; moc jako część twojego FTP."
 }

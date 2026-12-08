@@ -200,6 +200,31 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a ride, not a run, can be exported for a trainer app', (
+    tester,
+  ) async {
+    await show(tester, WorkoutDestination.garmin);
+    expect(
+      find.byKey(const ValueKey('session-export-zwift'), skipOffstage: false),
+      findsNothing,
+    );
+    await close(tester);
+    await (db.update(db.trainingSessions)..where((t) => t.id.equals('s')))
+        .write(const TrainingSessionsCompanion(sport: Value('cycling_road')));
+    session = await (db.select(db.trainingSessions)).getSingle();
+    await show(tester, WorkoutDestination.garmin);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('session-export-zwift')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.text('Export for Zwift, Incyclist, MyWhoosh (.zwo)'),
+      findsOneWidget,
+    );
+    await close(tester);
+  });
+
   for (final d in [WorkoutDestination.suunto]) {
     testWidgets('${d.label}: the workout is shared, and the sheet says why', (
       tester,

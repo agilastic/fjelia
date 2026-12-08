@@ -4824,5 +4824,7 @@
   "strengthRecordOneRm": "bestes geschätztes 1RM",
   "strengthRecordVolume": "bestes Satzvolumen",
   "strengthRecordCount": "{count, plural, one{1 Bestwert} other{{count} Bestwerte}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Für Zwift, Incyclist, MyWhoosh exportieren (.zwo)",
+  "zwiftExportNote": "Eine Datei für die Trainer-App; Leistung als Anteil deiner FTP."
 }

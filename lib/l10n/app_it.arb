@@ -4791,5 +4791,7 @@
   "strengthRecordOneRm": "miglior 1RM stimato",
   "strengthRecordVolume": "miglior volume di serie",
   "strengthRecordCount": "{count, plural, one{1 record personale} other{{count} record personali}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Esporta per Zwift, Incyclist, MyWhoosh (.zwo)",
+  "zwiftExportNote": "Un file da importare nell’app del rullo; potenza come quota della tua FTP."
 }

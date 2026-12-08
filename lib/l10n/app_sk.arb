@@ -4791,5 +4791,7 @@
   "strengthRecordOneRm": "najlepšie odhadované 1RM",
   "strengthRecordVolume": "najväčší objem série",
   "strengthRecordCount": "{count, plural, one{1 osobný rekord} few{{count} osobné rekordy} other{{count} osobných rekordov}}",
-  "strengthRecordChip": "PR"
+  "strengthRecordChip": "PR",
+  "zwiftExport": "Exportovať pre Zwift, Incyclist, MyWhoosh (.zwo)",
+  "zwiftExportNote": "Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP."
 }
