@@ -24,6 +24,7 @@ enum NotificationFeature {
   relay,
   chestStrap,
   bpCalibration,
+  strengthRest,
 }
 
 /// A message or a coach's plan change, told on a phone without the relay's

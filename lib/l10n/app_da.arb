@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "En måling blev ikke færdig; testen blev ikke gemt.",
   "offlineBpChangeTestCuff": "Manchet {change} mmHg",
   "offlineBpChangeTestPending": "Ændringen i offline-estimatet vises, når det er beregnet igen.",
-  "offlineBpChangeTestLine": "Ændringstest {date}: manchet {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Ændringstest {date}: manchet {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Sidste gang ({date}): {result}",
+  "strengthRestOverTitle": "Pausen er slut",
+  "strengthRestOverBody": "Næste: {next}",
+  "strengthRestNotify": "Giv besked, når pausen er slut",
+  "strengthRestTarget": "Mål {time}",
+  "strengthRestLess": "15 s mindre",
+  "strengthRestMore": "15 s mere",
+  "strengthRecordNew": "Ny personlig rekord: {records}",
+  "strengthRecordHeaviest": "tungeste vægt",
+  "strengthRecordOneRm": "bedste estimerede 1RM",
+  "strengthRecordVolume": "bedste sætvolumen",
+  "strengthRecordCount": "{count, plural, one{1 personlig rekord} other{{count} personlige rekorder}}",
+  "strengthRecordChip": "PR"
 }

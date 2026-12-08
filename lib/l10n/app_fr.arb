@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "Une mesure n'a pas abouti ; le test n'a pas été enregistré.",
   "offlineBpChangeTestCuff": "Brassard {change} mmHg",
   "offlineBpChangeTestPending": "La variation de l'estimation hors ligne apparaît une fois recalculée.",
-  "offlineBpChangeTestLine": "Test de variation {date} : brassard {cuff}, hors ligne {estimate} mmHg"
+  "offlineBpChangeTestLine": "Test de variation {date} : brassard {cuff}, hors ligne {estimate} mmHg",
+  "strengthLastTime": "La dernière fois ({date}) : {result}",
+  "strengthRestOverTitle": "Repos terminé",
+  "strengthRestOverBody": "Ensuite : {next}",
+  "strengthRestNotify": "Me prévenir à la fin du repos",
+  "strengthRestTarget": "Objectif {time}",
+  "strengthRestLess": "15 s de moins",
+  "strengthRestMore": "15 s de plus",
+  "strengthRecordNew": "Nouveau record personnel : {records}",
+  "strengthRecordHeaviest": "charge la plus lourde",
+  "strengthRecordOneRm": "meilleur 1RM estimé",
+  "strengthRecordVolume": "meilleur volume de série",
+  "strengthRecordCount": "{count, plural, one{1 record personnel} other{{count} records personnels}}",
+  "strengthRecordChip": "RP"
 }

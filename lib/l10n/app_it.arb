@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "Una misura non è terminata; il test non è stato salvato.",
   "offlineBpChangeTestCuff": "Bracciale {change} mmHg",
   "offlineBpChangeTestPending": "La variazione della stima offline appare quando è stata ricalcolata.",
-  "offlineBpChangeTestLine": "Test di variazione {date}: bracciale {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Test di variazione {date}: bracciale {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "L'ultima volta ({date}): {result}",
+  "strengthRestOverTitle": "Recupero finito",
+  "strengthRestOverBody": "Prossimo: {next}",
+  "strengthRestNotify": "Avvisami quando il recupero è finito",
+  "strengthRestTarget": "Obiettivo {time}",
+  "strengthRestLess": "15 s in meno",
+  "strengthRestMore": "15 s in più",
+  "strengthRecordNew": "Nuovo record personale: {records}",
+  "strengthRecordHeaviest": "carico più pesante",
+  "strengthRecordOneRm": "miglior 1RM stimato",
+  "strengthRecordVolume": "miglior volume di serie",
+  "strengthRecordCount": "{count, plural, one{1 record personale} other{{count} record personali}}",
+  "strengthRecordChip": "PR"
 }

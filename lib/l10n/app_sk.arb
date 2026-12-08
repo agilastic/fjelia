@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "Meranie sa nedokončilo; test sa neuložil.",
   "offlineBpChangeTestCuff": "Manžeta {change} mmHg",
   "offlineBpChangeTestPending": "Zmena offline odhadu sa zobrazí po prepočítaní.",
-  "offlineBpChangeTestLine": "Test zmeny {date}: manžeta {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Test zmeny {date}: manžeta {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Minule ({date}): {result}",
+  "strengthRestOverTitle": "Prestávka skončila",
+  "strengthRestOverBody": "Ďalej: {next}",
+  "strengthRestNotify": "Upozorni ma na koniec prestávky",
+  "strengthRestTarget": "Cieľ {time}",
+  "strengthRestLess": "O 15 s menej",
+  "strengthRestMore": "O 15 s viac",
+  "strengthRecordNew": "Nový osobný rekord: {records}",
+  "strengthRecordHeaviest": "najťažšia váha",
+  "strengthRecordOneRm": "najlepšie odhadované 1RM",
+  "strengthRecordVolume": "najväčší objem série",
+  "strengthRecordCount": "{count, plural, one{1 osobný rekord} few{{count} osobné rekordy} other{{count} osobných rekordov}}",
+  "strengthRecordChip": "PR"
 }

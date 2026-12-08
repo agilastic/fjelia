@@ -11581,4 +11581,59 @@ class AppLocalizationsFi extends AppLocalizations {
   String offlineBpChangeTestLine(String date, String cuff, String estimate) {
     return 'Muutostesti $date: mansetti $cuff, offline $estimate mmHg';
   }
+
+  @override
+  String strengthLastTime(String date, String result) {
+    return 'Viime kerralla ($date): $result';
+  }
+
+  @override
+  String get strengthRestOverTitle => 'Tauko on ohi';
+
+  @override
+  String strengthRestOverBody(String next) {
+    return 'Seuraavaksi: $next';
+  }
+
+  @override
+  String get strengthRestNotify => 'Ilmoita, kun tauko on ohi';
+
+  @override
+  String strengthRestTarget(String time) {
+    return 'Tavoite $time';
+  }
+
+  @override
+  String get strengthRestLess => '15 s vähemmän';
+
+  @override
+  String get strengthRestMore => '15 s enemmän';
+
+  @override
+  String strengthRecordNew(String records) {
+    return 'Uusi ennätys: $records';
+  }
+
+  @override
+  String get strengthRecordHeaviest => 'raskain paino';
+
+  @override
+  String get strengthRecordOneRm => 'paras arvioitu 1RM';
+
+  @override
+  String get strengthRecordVolume => 'paras sarjavolyymi';
+
+  @override
+  String strengthRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ennätystä',
+      one: '1 ennätys',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strengthRecordChip => 'PR';
 }

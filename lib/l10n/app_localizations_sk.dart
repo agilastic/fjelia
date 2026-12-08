@@ -11599,4 +11599,60 @@ class AppLocalizationsSk extends AppLocalizations {
   String offlineBpChangeTestLine(String date, String cuff, String estimate) {
     return 'Test zmeny $date: manžeta $cuff, offline $estimate mmHg';
   }
+
+  @override
+  String strengthLastTime(String date, String result) {
+    return 'Minule ($date): $result';
+  }
+
+  @override
+  String get strengthRestOverTitle => 'Prestávka skončila';
+
+  @override
+  String strengthRestOverBody(String next) {
+    return 'Ďalej: $next';
+  }
+
+  @override
+  String get strengthRestNotify => 'Upozorni ma na koniec prestávky';
+
+  @override
+  String strengthRestTarget(String time) {
+    return 'Cieľ $time';
+  }
+
+  @override
+  String get strengthRestLess => 'O 15 s menej';
+
+  @override
+  String get strengthRestMore => 'O 15 s viac';
+
+  @override
+  String strengthRecordNew(String records) {
+    return 'Nový osobný rekord: $records';
+  }
+
+  @override
+  String get strengthRecordHeaviest => 'najťažšia váha';
+
+  @override
+  String get strengthRecordOneRm => 'najlepšie odhadované 1RM';
+
+  @override
+  String get strengthRecordVolume => 'najväčší objem série';
+
+  @override
+  String strengthRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count osobných rekordov',
+      few: '$count osobné rekordy',
+      one: '1 osobný rekord',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strengthRecordChip => 'PR';
 }

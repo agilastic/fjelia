@@ -5965,5 +5965,18 @@
   "offlineBpChangeTestFailed": "Een meting is niet afgerond; de test is niet opgeslagen.",
   "offlineBpChangeTestCuff": "Manchet {change} mmHg",
   "offlineBpChangeTestPending": "De verandering van de offline schatting verschijnt zodra die opnieuw is berekend.",
-  "offlineBpChangeTestLine": "Veranderingstest {date}: manchet {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Veranderingstest {date}: manchet {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Vorige keer ({date}): {result}",
+  "strengthRestOverTitle": "Rust is voorbij",
+  "strengthRestOverBody": "Volgende: {next}",
+  "strengthRestNotify": "Laat me weten als de rust voorbij is",
+  "strengthRestTarget": "Doel {time}",
+  "strengthRestLess": "15 s minder",
+  "strengthRestMore": "15 s meer",
+  "strengthRecordNew": "Nieuw persoonlijk record: {records}",
+  "strengthRecordHeaviest": "zwaarste gewicht",
+  "strengthRecordOneRm": "beste geschatte 1RM",
+  "strengthRecordVolume": "beste setvolume",
+  "strengthRecordCount": "{count, plural, one{1 persoonlijk record} other{{count} persoonlijke records}}",
+  "strengthRecordChip": "PR"
 }

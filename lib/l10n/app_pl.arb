@@ -5965,5 +5965,18 @@
   "offlineBpChangeTestFailed": "Pomiar się nie zakończył; test nie został zapisany.",
   "offlineBpChangeTestCuff": "Mankiet {change} mmHg",
   "offlineBpChangeTestPending": "Zmiana estymacji offline pojawi się po ponownym przeliczeniu.",
-  "offlineBpChangeTestLine": "Test zmiany {date}: mankiet {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Test zmiany {date}: mankiet {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Ostatnio ({date}): {result}",
+  "strengthRestOverTitle": "Koniec przerwy",
+  "strengthRestOverBody": "Dalej: {next}",
+  "strengthRestNotify": "Powiadom mnie o końcu przerwy",
+  "strengthRestTarget": "Cel {time}",
+  "strengthRestLess": "15 s mniej",
+  "strengthRestMore": "15 s więcej",
+  "strengthRecordNew": "Nowy rekord życiowy: {records}",
+  "strengthRecordHeaviest": "największy ciężar",
+  "strengthRecordOneRm": "najlepsze szacowane 1RM",
+  "strengthRecordVolume": "największa objętość serii",
+  "strengthRecordCount": "{count, plural, one{1 rekord życiowy} few{{count} rekordy życiowe} other{{count} rekordów życiowych}}",
+  "strengthRecordChip": "PR"
 }

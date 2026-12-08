@@ -4835,5 +4835,18 @@
   "offlineBpChangeTestFailed": "Eine Messung wurde nicht fertig; der Test wurde nicht gespeichert.",
   "offlineBpChangeTestCuff": "Manschette {change} mmHg",
   "offlineBpChangeTestPending": "Die Änderung der Offline-Schätzung erscheint, sobald sie neu berechnet ist.",
-  "offlineBpChangeTestLine": "Änderungstest {date}: Manschette {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Änderungstest {date}: Manschette {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Letztes Mal ({date}): {result}",
+  "strengthRestOverTitle": "Pause vorbei",
+  "strengthRestOverBody": "Weiter: {next}",
+  "strengthRestNotify": "Benachrichtigen, wenn die Pause vorbei ist",
+  "strengthRestTarget": "Ziel {time}",
+  "strengthRestLess": "15 s weniger",
+  "strengthRestMore": "15 s mehr",
+  "strengthRecordNew": "Neuer Bestwert: {records}",
+  "strengthRecordHeaviest": "schwerstes Gewicht",
+  "strengthRecordOneRm": "bestes geschätztes 1RM",
+  "strengthRecordVolume": "bestes Satzvolumen",
+  "strengthRecordCount": "{count, plural, one{1 Bestwert} other{{count} Bestwerte}}",
+  "strengthRecordChip": "PR"
 }

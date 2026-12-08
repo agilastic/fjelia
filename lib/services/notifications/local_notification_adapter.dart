@@ -313,6 +313,9 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     if (n.feature == NotificationFeature.bpCalibration) {
       return _scheduleBpCalibration(n);
     }
+    if (n.feature == NotificationFeature.strengthRest) {
+      return _scheduleStrengthRest(n);
+    }
     final nutrition = n.feature == NotificationFeature.nutrition;
     await _plugin.zonedSchedule(
       id: n.id,
@@ -489,6 +492,33 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
         iOS: const fln.DarwinNotificationDetails(
           threadIdentifier: 'bp_calibration',
           presentBadge: false,
+        ),
+      ),
+    );
+  }
+
+  /// Gym mode's rest: due on the second, with sound, never grouped.
+  Future<void> _scheduleStrengthRest(ScheduledNotification n) async {
+    await _plugin.zonedSchedule(
+      id: n.id,
+      title: n.title,
+      body: n.body,
+      payload: n.payload,
+      scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
+      androidScheduleMode: fln.AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: fln.NotificationDetails(
+        android: fln.AndroidNotificationDetails(
+          'strength_rest',
+          tr.strengthRestOverTitle,
+          importance: fln.Importance.high,
+          priority: fln.Priority.high,
+          category: fln.AndroidNotificationCategory.alarm,
+        ),
+        iOS: const fln.DarwinNotificationDetails(
+          threadIdentifier: 'strength_rest',
+          presentBadge: false,
+          presentSound: true,
+          interruptionLevel: fln.InterruptionLevel.active,
         ),
       ),
     );

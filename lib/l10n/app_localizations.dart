@@ -19693,6 +19693,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change test {date}: cuff {cuff}, offline {estimate} mmHg'**
   String offlineBpChangeTestLine(String date, String cuff, String estimate);
+
+  /// No description provided for @strengthLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time ({date}): {result}'**
+  String strengthLastTime(String date, String result);
+
+  /// No description provided for @strengthRestOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is over'**
+  String get strengthRestOverTitle;
+
+  /// No description provided for @strengthRestOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {next}'**
+  String strengthRestOverBody(String next);
+
+  /// No description provided for @strengthRestNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when rest is over'**
+  String get strengthRestNotify;
+
+  /// No description provided for @strengthRestTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {time}'**
+  String strengthRestTarget(String time);
+
+  /// No description provided for @strengthRestLess.
+  ///
+  /// In en, this message translates to:
+  /// **'15 s less'**
+  String get strengthRestLess;
+
+  /// No description provided for @strengthRestMore.
+  ///
+  /// In en, this message translates to:
+  /// **'15 s more'**
+  String get strengthRestMore;
+
+  /// No description provided for @strengthRecordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal record: {records}'**
+  String strengthRecordNew(String records);
+
+  /// No description provided for @strengthRecordHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'heaviest weight'**
+  String get strengthRecordHeaviest;
+
+  /// No description provided for @strengthRecordOneRm.
+  ///
+  /// In en, this message translates to:
+  /// **'best estimated 1RM'**
+  String get strengthRecordOneRm;
+
+  /// No description provided for @strengthRecordVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'best set volume'**
+  String get strengthRecordVolume;
+
+  /// No description provided for @strengthRecordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 personal record} other{{count} personal records}}'**
+  String strengthRecordCount(int count);
+
+  /// No description provided for @strengthRecordChip.
+  ///
+  /// In en, this message translates to:
+  /// **'PR'**
+  String get strengthRecordChip;
 }
 
 class _AppLocalizationsDelegate

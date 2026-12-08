@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../db/database.dart' show StrengthProposalDecisionRow;
 import '../models/strength_workout.dart';
 import '../services/strength/strength_repository.dart';
+import '../services/strength/strength_rest_alert.dart';
 import 'database_provider.dart';
+import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
 import 'user_profile_provider.dart';
 
 final strengthRepositoryProvider = Provider(
@@ -87,6 +89,28 @@ final strengthIncrementProvider = FutureProvider.autoDispose
       (ref, key) => ref.watch(strengthRepositoryProvider).increment(key),
     );
 
+/// Every earlier logged session of one exercise context before a date,
+/// newest first, leaving out one activity (the one in gym mode): the last
+/// time's sets and the marks a personal record has to beat.
+final strengthEarlierSessionsProvider = FutureProvider.autoDispose
+    .family<
+      List<StrengthHistoryEntry>,
+      ({String contextKey, DateTime before, String exclude})
+    >((ref, q) async {
+      final all = await ref
+          .watch(strengthRepositoryProvider)
+          .recentComparableSessions(q.contextKey, before: q.before, limit: 500);
+      return [
+        for (final e in all)
+          if (e.activityId != q.exclude) e,
+      ];
+    });
+
+/// Gym mode's "rest is over" notification.
+final strengthRestAlertProvider = Provider(
+  (ref) => StrengthRestAlert(ref.watch(localNotificationGatewayProvider)),
+);
+
 /// An unfinished Quick Start workout, or null.
 final strengthQuickSessionProvider =
     FutureProvider.autoDispose<StrengthActivityLog?>(
@@ -118,6 +142,7 @@ void invalidateStrength(void Function(ProviderOrFamily) invalidate) {
     strengthLinkedSessionProvider,
     strengthHistoryProvider,
     strengthRecentSessionsProvider,
+    strengthEarlierSessionsProvider,
     strengthProposalDecisionsProvider,
     strengthLiveSessionProvider,
     strengthQuickSessionProvider,

@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "Una mesura no s'ha completat; la prova no s'ha desat.",
   "offlineBpChangeTestCuff": "Maniguet {change} mmHg",
   "offlineBpChangeTestPending": "El canvi de l'estimació fora de línia apareix quan s'ha tornat a calcular.",
-  "offlineBpChangeTestLine": "Prova de canvi {date}: maniguet {cuff}, fora de línia {estimate} mmHg"
+  "offlineBpChangeTestLine": "Prova de canvi {date}: maniguet {cuff}, fora de línia {estimate} mmHg",
+  "strengthLastTime": "L'última vegada ({date}): {result}",
+  "strengthRestOverTitle": "S'ha acabat el descans",
+  "strengthRestOverBody": "Següent: {next}",
+  "strengthRestNotify": "Avisa'm quan s'acabi el descans",
+  "strengthRestTarget": "Objectiu {time}",
+  "strengthRestLess": "15 s menys",
+  "strengthRestMore": "15 s més",
+  "strengthRecordNew": "Nou rècord personal: {records}",
+  "strengthRecordHeaviest": "pes més alt",
+  "strengthRecordOneRm": "millor 1RM estimat",
+  "strengthRecordVolume": "millor volum de sèrie",
+  "strengthRecordCount": "{count, plural, one{1 rècord personal} other{{count} rècords personals}}",
+  "strengthRecordChip": "RP"
 }

@@ -11640,4 +11640,59 @@ class AppLocalizationsDe extends AppLocalizations {
   String offlineBpChangeTestLine(String date, String cuff, String estimate) {
     return 'Änderungstest $date: Manschette $cuff, offline $estimate mmHg';
   }
+
+  @override
+  String strengthLastTime(String date, String result) {
+    return 'Letztes Mal ($date): $result';
+  }
+
+  @override
+  String get strengthRestOverTitle => 'Pause vorbei';
+
+  @override
+  String strengthRestOverBody(String next) {
+    return 'Weiter: $next';
+  }
+
+  @override
+  String get strengthRestNotify => 'Benachrichtigen, wenn die Pause vorbei ist';
+
+  @override
+  String strengthRestTarget(String time) {
+    return 'Ziel $time';
+  }
+
+  @override
+  String get strengthRestLess => '15 s weniger';
+
+  @override
+  String get strengthRestMore => '15 s mehr';
+
+  @override
+  String strengthRecordNew(String records) {
+    return 'Neuer Bestwert: $records';
+  }
+
+  @override
+  String get strengthRecordHeaviest => 'schwerstes Gewicht';
+
+  @override
+  String get strengthRecordOneRm => 'bestes geschätztes 1RM';
+
+  @override
+  String get strengthRecordVolume => 'bestes Satzvolumen';
+
+  @override
+  String strengthRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bestwerte',
+      one: '1 Bestwert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strengthRecordChip => 'PR';
 }

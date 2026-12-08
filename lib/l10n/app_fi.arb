@@ -4802,5 +4802,18 @@
   "offlineBpChangeTestFailed": "Mittaus ei valmistunut; testiä ei tallennettu.",
   "offlineBpChangeTestCuff": "Mansetti {change} mmHg",
   "offlineBpChangeTestPending": "Offline-arvion muutos näkyy, kun se on laskettu uudelleen.",
-  "offlineBpChangeTestLine": "Muutostesti {date}: mansetti {cuff}, offline {estimate} mmHg"
+  "offlineBpChangeTestLine": "Muutostesti {date}: mansetti {cuff}, offline {estimate} mmHg",
+  "strengthLastTime": "Viime kerralla ({date}): {result}",
+  "strengthRestOverTitle": "Tauko on ohi",
+  "strengthRestOverBody": "Seuraavaksi: {next}",
+  "strengthRestNotify": "Ilmoita, kun tauko on ohi",
+  "strengthRestTarget": "Tavoite {time}",
+  "strengthRestLess": "15 s vähemmän",
+  "strengthRestMore": "15 s enemmän",
+  "strengthRecordNew": "Uusi ennätys: {records}",
+  "strengthRecordHeaviest": "raskain paino",
+  "strengthRecordOneRm": "paras arvioitu 1RM",
+  "strengthRecordVolume": "paras sarjavolyymi",
+  "strengthRecordCount": "{count, plural, one{1 ennätys} other{{count} ennätystä}}",
+  "strengthRecordChip": "PR"
 }
