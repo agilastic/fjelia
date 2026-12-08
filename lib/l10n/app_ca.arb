@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 nit} other{{count} nits}}",
   "bpOfflineLegend": "Estimació fora de línia",
   "bpOfflineAverage": "Fora de línia {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrament} other{{count} enregistraments}}",
+  "bpHiloReferenceLegend": "Hilo (referència)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesura} other{{count} mesures}}",
   "bpOfflineCheck": "Fora de línia vs. maniguet des del {date}: ±{estimate} mmHg (només la teva mitjana ±{baseline}) · {count, plural, one{{count} lectura} other{{count} lectures}}",
   "bpOfflineCheckNone": "Les lectures del maniguet a partir del {date} comproven l'estimació fora de línia.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 lectura del braçalet descartada: el pod i el braçalet han comptat polsos diferents.} other{{count} lectures del braçalet descartades: el pod i el braçalet han comptat polsos diferents.}}",

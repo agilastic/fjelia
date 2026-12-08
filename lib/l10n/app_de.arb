@@ -4797,6 +4797,8 @@
   "hrvNightCount": "{count, plural, one{1 Nacht} other{{count} Nächte}}",
   "bpOfflineLegend": "Offline-Schätzung",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} Aufnahme} other{{count} Aufnahmen}}",
+  "bpHiloReferenceLegend": "Hilo (Referenz)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "bpOfflineCheck": "Offline gegen Manschette seit {date}: ±{estimate} mmHg (nur dein Durchschnitt ±{baseline}) · {count, plural, one{{count} Messung} other{{count} Messungen}}",
   "bpOfflineCheckNone": "Manschetten-Messungen ab {date} prüfen die Offline-Schätzung.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 Manschettenwert nicht verwendet: Pod und Manschette zählten verschiedene Pulse.} other{{count} Manschettenwerte nicht verwendet: Pod und Manschette zählten verschiedene Pulse.}}",

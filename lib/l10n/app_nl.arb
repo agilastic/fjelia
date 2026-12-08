@@ -5927,6 +5927,8 @@
   "hrvNightCount": "{count, plural, one{1 nacht} other{{count} nachten}}",
   "bpOfflineLegend": "Offline schatting",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} opname} other{{count} opnames}}",
+  "bpHiloReferenceLegend": "Hilo (referentie)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} meting} other{{count} metingen}}",
   "bpOfflineCheck": "Offline vs. manchet sinds {date}: ±{estimate} mmHg (alleen je gemiddelde ±{baseline}) · {count, plural, one{{count} meting} other{{count} metingen}}",
   "bpOfflineCheckNone": "Manchetmetingen vanaf {date} controleren de offline schatting.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmeting weggelaten: pod en manchet telden een verschillende pols.} other{{count} manchetmetingen weggelaten: pod en manchet telden een verschillende pols.}}",

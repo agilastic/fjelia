@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 
 import '../services/blood_pressure_chart_data.dart';
+import '../services/offline_bp_readings.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 
@@ -10,6 +11,7 @@ final bloodPressureInsightsProvider =
       ({
         DailyBpSummary? summary,
         List<BpVariationBucket> buckets,
+        List<BpPoint> reference,
         List<BpPoint> cuff,
       }),
       ({DateTime start, DateTime end, BpPeriod period})
@@ -22,7 +24,9 @@ final bloodPressureInsightsProvider =
               bpPeriodReadingsProvider((start: request.start, end: request.end))
                   .future,
             );
-      // Cuff readings are their own series; the buckets hold the bracelet's.
+      // Cuff readings are their own series; the buckets hold the main
+      // series (offline where there is any), Hilo's readings then the
+      // reference.
       final split = splitBpCuff(rows);
       final buckets = bpVariationBuckets(
         split.bracelet,
@@ -40,11 +44,18 @@ final bloodPressureInsightsProvider =
               start: a.startDate.toLocal(),
               duration: Duration(seconds: a.durationSeconds),
             ),
-        ], DateTime.now());
+        ], DateTime.now(), reference: split.reference);
       }
       return (
-        summary: buildBpSummaryFromRecords(request.start, rows),
+        summary: buildBpSummaryFromRecords(request.start, [
+          for (final r in rows)
+            if (split.reference.isEmpty ||
+                r.measurementType == bpOfflineType ||
+                bpCuffTypes.contains(r.measurementType))
+              r,
+        ]),
         buckets: buckets,
+        reference: split.reference,
         cuff: split.cuff,
       );
     });

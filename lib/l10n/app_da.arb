@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 nat} other{{count} nætter}}",
   "bpOfflineLegend": "Offline-estimat",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} optagelse} other{{count} optagelser}}",
+  "bpHiloReferenceLegend": "Hilo (reference)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} måling} other{{count} målinger}}",
   "bpOfflineCheck": "Offline mod manchet siden {date}: ±{estimate} mmHg (kun dit gennemsnit ±{baseline}) · {count, plural, one{{count} måling} other{{count} målinger}}",
   "bpOfflineCheckNone": "Manchetmålinger fra {date} tjekker offline-estimatet.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 manchetmåling udeladt: pod og manchet talte forskellig puls.} other{{count} manchetmålinger udeladt: pod og manchet talte forskellig puls.}}",

@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 notte} other{{count} notti}}",
   "bpOfflineLegend": "Stima offline",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
+  "bpHiloReferenceLegend": "Hilo (riferimento)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} misurazione} other{{count} misurazioni}}",
   "bpOfflineCheck": "Offline vs. bracciale dal {date}: ±{estimate} mmHg (solo la tua media ±{baseline}) · {count, plural, one{{count} misura} other{{count} misure}}",
   "bpOfflineCheckNone": "Le misure col bracciale dal {date} verificano la stima offline.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 lettura del bracciale scartata: pod e bracciale hanno contato polsi diversi.} other{{count} letture del bracciale scartate: pod e bracciale hanno contato polsi diversi.}}",

@@ -19455,6 +19455,18 @@ abstract class AppLocalizations {
   /// **'Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} recording} other{{count} recordings}}'**
   String bpOfflineAverage(int systolic, int diastolic, int count);
 
+  /// No description provided for @bpHiloReferenceLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo (reference)'**
+  String get bpHiloReferenceLegend;
+
+  /// No description provided for @bpHiloReferenceAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} reading} other{{count} readings}}'**
+  String bpHiloReferenceAverage(int systolic, int diastolic, int count);
+
   /// No description provided for @bpOfflineCheck.
   ///
   /// In en, this message translates to:

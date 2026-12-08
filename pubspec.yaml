@@ -78,33 +78,33 @@ dependencies:
   fjelia_core:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_core
   fjelia_data:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_data
   fjelia_sync:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_sync
   # Flutter widgets and platform actions shared with the desktop app.
   fjelia_ui:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_ui
   fjelia_views:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_views
   fjelia_service_api:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 5d1c15c5fabf31da174a305a0227ee0441faec9b # v0.22.30
+      ref: 308e93abb980b26060af9d0c7e16abbe1677d69c # v0.22.31
       path: packages/fjelia_service_api
   # Stub without Aktiia / Hilo. Private builds override this with the real
   # package, see pubspec_overrides.yaml (git-ignored) and the README.

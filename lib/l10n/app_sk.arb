@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 noc} few{{count} noci} many{{count} noci} other{{count} nocí}}",
   "bpOfflineLegend": "Offline odhad",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamov}}",
+  "bpHiloReferenceLegend": "Hilo (referencia)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} meranie} few{{count} merania} many{{count} merania} other{{count} meraní}}",
   "bpOfflineCheck": "Offline vs. manžeta od {date}: ±{estimate} mmHg (len tvoj priemer ±{baseline}) · {count, plural, one{{count} meranie} few{{count} merania} other{{count} meraní}}",
   "bpOfflineCheckNone": "Merania manžetou od {date} kontrolujú offline odhad.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 meranie manžetou vynechané: pod a manžeta namerali rôzny pulz.} few{{count} merania manžetou vynechané: pod a manžeta namerali rôzny pulz.} other{{count} meraní manžetou vynechaných: pod a manžeta namerali rôzny pulz.}}",

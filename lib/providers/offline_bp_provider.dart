@@ -4,8 +4,11 @@ import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/offline_bp_calibration_store.dart';
+import '../services/offline_bp_readings.dart';
 import '../services/offline_bp_reminder.dart';
 import '../services/offline_bp_service.dart';
+import 'database_provider.dart';
+import 'day_data_provider.dart' show syncStatusListenerProvider;
 import 'hilo_archive_provider.dart';
 import 'hrv_reminder_provider.dart' show localNotificationGatewayProvider;
 
@@ -51,9 +54,31 @@ final offlineBpProvider = FutureProvider<OfflineBp>((ref) async {
       );
     }
     unawaited(ref.read(offlineBpReminderProvider).reconcile(bp.calibration));
+    // The calibrated estimates become readings, flagged as offline.
+    try {
+      final kept = await calibrations.load();
+      final stored = await storeOfflineBpReadings(
+        ref.read(databaseProvider),
+        bp.estimatesV3,
+        calibratedFrom: kept.isEmpty
+            ? null
+            : kept.map((c) => c.at).reduce((a, b) => a.isBefore(b) ? a : b),
+      );
+      log('[OfflineBp] stored $stored new readings');
+      if (stored > 0) {
+        ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
+      }
+    } catch (e) {
+      log('[OfflineBp] storing readings failed: ${e.runtimeType}');
+    }
+    final newest = bp.estimatesV3.isEmpty
+        ? null
+        : bp.estimatesV3
+              .map((e) => e.recording.start)
+              .reduce((a, b) => a.isAfter(b) ? a : b);
     log(
-      '[OfflineBp] ${bp.estimates.length} estimates '
-      'teacher=${bp.teacherPairs} cuff=${bp.cuffPairs}',
+      '[OfflineBp] ${bp.estimatesV3.length} estimates, newest '
+      '${newest?.toLocal()} teacher=${bp.teacherPairs} cuff=${bp.cuffPairs}',
     );
     return bp;
   } catch (e) {

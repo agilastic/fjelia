@@ -5927,6 +5927,8 @@
   "hrvNightCount": "{count, plural, one{1 noc} few{{count} noce} many{{count} nocy} other{{count} nocy}}",
   "bpOfflineLegend": "Estymacja offline",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} nagranie} few{{count} nagrania} other{{count} nagrań}}",
+  "bpHiloReferenceLegend": "Hilo (odniesienie)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} pomiar} few{{count} pomiary} many{{count} pomiarów} other{{count} pomiaru}}",
   "bpOfflineCheck": "Offline a mankiet od {date}: ±{estimate} mmHg (sama twoja średnia ±{baseline}) · {count, plural, one{{count} pomiar} few{{count} pomiary} other{{count} pomiarów}}",
   "bpOfflineCheckNone": "Pomiary mankietem od {date} sprawdzają estymację offline.",
   "bpOfflinePulseMismatch": "{count, plural, =1{Pominięto 1 pomiar mankietem: pod i mankiet zliczyły różne tętno.} few{Pominięto {count} pomiary mankietem: pod i mankiet zliczyły różne tętno.} other{Pominięto {count} pomiarów mankietem: pod i mankiet zliczyły różne tętno.}}",

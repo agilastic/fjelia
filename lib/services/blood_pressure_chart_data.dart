@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../db/database.dart';
+import 'offline_bp_readings.dart';
 
 enum BpPeriod { day, week, month }
 
@@ -98,24 +99,37 @@ typedef BpPoint = ({DateTime at, double systolic, double diastolic});
 /// in from one): drawn apart from the bracelet's readings.
 const bpCuffTypes = {'CUFF', 'OMRON', 'BLE_STANDARD', 'MANUAL'};
 
-/// [rows] split into the bracelet's readings and the cuff readings.
-({List<BpMeasurement> bracelet, List<BpPoint> cuff}) splitBpCuff(
-  List<BpMeasurement> rows,
-) => (
-  bracelet: [
+/// [rows] split into the main series, the reference and the cuff readings.
+/// With offline estimates among them, those are the main series and the
+/// bracelet's own readings (Hilo's) its reference; without, the bracelet's
+/// readings are the main series.
+({List<BpMeasurement> bracelet, List<BpPoint> reference, List<BpPoint> cuff})
+splitBpCuff(List<BpMeasurement> rows) {
+  BpPoint point(BpMeasurement r) => (
+    at: r.measuredAt,
+    systolic: r.systolic.toDouble(),
+    diastolic: r.diastolic.toDouble(),
+  );
+  final readings = [
     for (final r in rows)
       if (!bpCuffTypes.contains(r.measurementType)) r,
-  ],
-  cuff: [
-    for (final r in rows)
-      if (bpCuffTypes.contains(r.measurementType))
-        (
-          at: r.measuredAt,
-          systolic: r.systolic.toDouble(),
-          diastolic: r.diastolic.toDouble(),
-        ),
-  ],
-);
+  ];
+  final offline = readings.any((r) => r.measurementType == bpOfflineType);
+  return (
+    bracelet: [
+      for (final r in readings)
+        if (!offline || r.measurementType == bpOfflineType) r,
+    ],
+    reference: [
+      for (final r in readings)
+        if (offline && r.measurementType != bpOfflineType) point(r),
+    ],
+    cuff: [
+      for (final r in rows)
+        if (bpCuffTypes.contains(r.measurementType)) point(r),
+    ],
+  );
+}
 
 /// The points in each of [buckets] (hours of a day, or days), by local time.
 List<List<BpPoint>> bpPointBuckets(
@@ -145,9 +159,15 @@ List<List<BpPoint>> bpPointBuckets(
 void markBpDayBuckets(
   List<BpVariationBucket> buckets,
   List<({DateTime start, Duration duration})> trainings,
-  DateTime now,
-) {
-  if (buckets.every((b) => b.readings.isEmpty)) return;
+  DateTime now, {
+  List<BpPoint> reference = const [],
+}) {
+  // A reference reading (Hilo's beside offline ones) shows the pod was worn.
+  bool referenced(DateTime from, DateTime to) => reference.any((p) {
+    final t = p.at.toLocal();
+    return !t.isBefore(from) && t.isBefore(to);
+  });
+  if (buckets.every((b) => b.readings.isEmpty) && reference.isEmpty) return;
   for (final bucket in buckets) {
     final from = bucket.date;
     final to = from.add(const Duration(hours: 1));
@@ -156,7 +176,9 @@ void markBpDayBuckets(
     );
     if (training) {
       bucket.mark = BpBucketMark.training;
-    } else if (bucket.readings.isEmpty && !to.isAfter(now)) {
+    } else if (bucket.readings.isEmpty &&
+        !referenced(from, to) &&
+        !to.isAfter(now)) {
       bucket.mark = BpBucketMark.notWorn;
     }
   }

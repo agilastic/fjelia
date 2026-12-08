@@ -7,6 +7,7 @@ import 'package:fjelia_core/services/hilo/offline_bp.dart';
 import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
+import 'package:fjelia_core/utils/log.dart';
 
 import 'hilo_archive_store.dart';
 
@@ -77,7 +78,7 @@ Future<OfflineBp> offlineBpOf(
   DateTime? now,
 }) async {
   final at = now ?? DateTime.now();
-  await store.decodeRecordings();
+  final decoded = await store.decodeRecordings();
   final db = store.db;
   final raws = <_Raw>[];
   final latest = DateTime.now().add(const Duration(days: 1));
@@ -128,6 +129,10 @@ Future<OfflineBp> offlineBpOf(
             'research-cuff',
       ),
   ];
+  log(
+    '[OfflineBp] ${raws.length} recordings ($decoded new), newest '
+    '${raws.isEmpty ? null : raws.last.start.toLocal()}',
+  );
   if (raws.isEmpty || cuffs.isEmpty) return OfflineBp.none;
   return Isolate.run(
     () => _fit(raws, readings, cuffs, calibrations, changeMarks, at),

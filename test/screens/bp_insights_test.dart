@@ -226,6 +226,79 @@ void main() {
     expect(byDay[2], hasLength(1));
   });
 
+  test('with offline readings they are the main series and Hilo\'s the '
+      'reference; without, Hilo\'s are the main series', () {
+    BpMeasurement typed(int minute, int sys, String type) => BpMeasurement(
+      id: minute,
+      measuredAt: DateTime(2026, 2, 10, 9, minute),
+      timezone: 'UTC',
+      systolic: sys,
+      diastolic: 70,
+      heartRate: 60,
+      measurementType: type,
+    );
+    final hilo = typed(0, 130, 'POD');
+    final split = splitBpCuff([
+      hilo,
+      typed(1, 124, 'OFFLINE'),
+      typed(2, 140, 'CUFF'),
+    ]);
+    expect(split.bracelet.map((r) => r.systolic), [124]);
+    expect(split.reference.map((p) => p.systolic), [130]);
+    expect(split.cuff.map((p) => p.systolic), [140]);
+    final hiloOnly = splitBpCuff([hilo]);
+    expect(hiloOnly.bracelet, [hilo]);
+    expect(hiloOnly.reference, isEmpty);
+  });
+
+  testWidgets('Hilo\'s readings as reference have a legend and a line in the '
+      'tooltip', (tester) async {
+    final day = DateTime(2026, 2, 10);
+    final buckets = bpVariationBuckets(
+      [reading(DateTime(2026, 2, 10, 9, 10), 124, 76)],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: buckets,
+            period: BpPeriod.day,
+            reference: [
+              (at: DateTime(2026, 2, 10, 9, 5), systolic: 131, diastolic: 82),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Hilo (reference)'), findsOneWidget);
+    final rect = tester.getRect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is CustomPaint &&
+            w.painter.runtimeType.toString() == '_VariationPainter',
+      ),
+    );
+    final axis = BpAxisRange.fromValues([124, 76, 131, 82]);
+    await tester.tapAt(
+      Offset(
+        rect.left + 34 + (rect.width - 42) * 9.5 / 24,
+        rect.bottom -
+            28 -
+            (124 - axis.minimum) /
+                (axis.maximum - axis.minimum) *
+                (rect.height - 36),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Hilo 131/82 mmHg · 1 reading'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the offline estimate is the one lime series, with a legend and '
       'a line in the tooltip', (tester) async {
     final day = DateTime(2026, 2, 10);

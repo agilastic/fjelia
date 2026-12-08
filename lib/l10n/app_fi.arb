@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 yö} other{{count} yötä}}",
   "bpOfflineLegend": "Offline-arvio",
   "bpOfflineAverage": "Offline {systolic}/{diastolic} mmHg · {count, plural, one{{count} tallenne} other{{count} tallennetta}}",
+  "bpHiloReferenceLegend": "Hilo (vertailu)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "bpOfflineCheck": "Offline vs. mansetti {date} alkaen: ±{estimate} mmHg (pelkkä keskiarvosi ±{baseline}) · {count, plural, one{{count} mittaus} other{{count} mittausta}}",
   "bpOfflineCheckNone": "Mansettimittaukset {date} alkaen tarkistavat offline-arvion.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 mansettimittaus jätetty pois: pod ja mansetti laskivat eri pulssin.} other{{count} mansettimittausta jätetty pois: pod ja mansetti laskivat eri pulssin.}}",

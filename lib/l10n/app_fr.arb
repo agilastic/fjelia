@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 nuit} other{{count} nuits}}",
   "bpOfflineLegend": "Estimation hors ligne",
   "bpOfflineAverage": "Hors ligne {systolic}/{diastolic} mmHg · {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "bpHiloReferenceLegend": "Hilo (référence)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} mesure} other{{count} mesures}}",
   "bpOfflineCheck": "Hors ligne vs. brassard depuis le {date} : ±{estimate} mmHg (ta moyenne seule ±{baseline}) · {count, plural, one{{count} mesure} other{{count} mesures}}",
   "bpOfflineCheckNone": "Les mesures au brassard à partir du {date} vérifient l'estimation hors ligne.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 mesure au brassard écartée : le pod et le brassard ont compté des pouls différents.} other{{count} mesures au brassard écartées : le pod et le brassard ont compté des pouls différents.}}",

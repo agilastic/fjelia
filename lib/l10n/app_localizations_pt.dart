@@ -11448,6 +11448,20 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get bpHiloReferenceLegend => 'Hilo (referência)';
+
+  @override
+  String bpHiloReferenceAverage(int systolic, int diastolic, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medições',
+      one: '$count medição',
+    );
+    return 'Hilo $systolic/$diastolic mmHg · $_temp0';
+  }
+
+  @override
   String bpOfflineCheck(
     String date,
     String estimate,

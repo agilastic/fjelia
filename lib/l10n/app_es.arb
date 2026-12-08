@@ -4764,6 +4764,8 @@
   "hrvNightCount": "{count, plural, one{1 noche} other{{count} noches}}",
   "bpOfflineLegend": "Estimación sin conexión",
   "bpOfflineAverage": "Sin conexión {systolic}/{diastolic} mmHg · {count, plural, one{{count} registro} other{{count} registros}}",
+  "bpHiloReferenceLegend": "Hilo (referencia)",
+  "bpHiloReferenceAverage": "Hilo {systolic}/{diastolic} mmHg · {count, plural, one{{count} medición} other{{count} mediciones}}",
   "bpOfflineCheck": "Sin conexión vs. manguito desde el {date}: ±{estimate} mmHg (solo tu media ±{baseline}) · {count, plural, one{{count} lectura} other{{count} lecturas}}",
   "bpOfflineCheckNone": "Las lecturas del manguito desde el {date} comprueban la estimación sin conexión.",
   "bpOfflinePulseMismatch": "{count, plural, =1{1 lectura del manguito descartada: el pod y el manguito contaron pulsos distintos.} other{{count} lecturas del manguito descartadas: el pod y el manguito contaron pulsos distintos.}}",

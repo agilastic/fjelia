@@ -67,4 +67,16 @@ void main() {
     ], at(23, 30));
     expect(b.every((x) => x.mark == BpBucketMark.none), isTrue);
   });
+
+  test('an hour with only Hilo\'s reference readings was worn', () {
+    final b = buckets([0, 4]);
+    markBpDayBuckets(
+      b,
+      const [],
+      at(23, 30),
+      reference: [(at: at(9, 10), systolic: 140, diastolic: 85)],
+    );
+    expect(b[9].mark, BpBucketMark.none);
+    expect(b[10].mark, BpBucketMark.notWorn);
+  });
 }

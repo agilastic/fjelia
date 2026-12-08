@@ -163,4 +163,18 @@ void main() {
     final rows = await bpOn(0);
     expect(bpForExport(rows), hasLength(96));
   });
+
+  test('offline estimates are thinned on their own and stay out of Apple '
+      'Health', () async {
+    for (var m = 0; m < 60; m += 5) {
+      await bp(at(0, 9, m), 120);
+      await bp(at(0, 9, m, 30), 118, type: 'OFFLINE');
+    }
+    final rows = await bpOn(0);
+    final kept = rows.where((r) => bpToKeep(rows).contains(r.id));
+    // Four windows, one Hilo and one offline reading in each.
+    expect(kept.where((r) => r.measurementType == 'OFFLINE'), hasLength(4));
+    expect(kept.where((r) => r.measurementType == 'POD'), hasLength(4));
+    expect(bpForExport(rows).map((r) => r.measurementType).toSet(), {'POD'});
+  });
 }

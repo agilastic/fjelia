@@ -3,6 +3,7 @@ import '../../l10n/formats.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/blood_pressure_insights_provider.dart';
 import '../../providers/offline_bp_provider.dart';
+import '../../services/offline_bp_readings.dart';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
     show
@@ -76,7 +77,18 @@ class _BpState extends ConsumerState<BpScreen> {
             diastolic: e.value.diastolic,
           ),
     ];
-    final offline = inPeriod(offlineBp?.estimatesV3 ?? const []);
+    // Stored offline readings are the main series; the lime circles show
+    // only the estimates not stored (before the first calibration).
+    final storedOffline = {
+      for (final b in state.valueOrNull?.buckets ?? const <BpVariationBucket>[])
+        for (final r in b.readings)
+          if (r.measurementType == bpOfflineType)
+            r.measuredAt.millisecondsSinceEpoch ~/ 60000,
+    };
+    final offline = [
+      for (final p in inPeriod(offlineBp?.estimatesV3 ?? const []))
+        if (!storedOffline.contains(p.at.millisecondsSinceEpoch ~/ 60000)) p,
+    ];
     // Cuff readings: the stored ones, and those only the research archive
     // keeps (calibrations), each once.
     final stored = state.valueOrNull?.cuff ?? const <BpPoint>[];
@@ -250,6 +262,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     buckets: buckets,
                     period: period,
                     offline: offline,
+                    reference: state.valueOrNull?.reference ?? const [],
                     cuff: cuff,
                   ),
                 if (offlineBp != null && offlineBp.estimatesV3.isNotEmpty)
