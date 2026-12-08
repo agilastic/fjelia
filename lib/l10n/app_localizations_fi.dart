@@ -11522,4 +11522,10 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi.';
+
+  @override
+  String get ecgZoomIn => 'Lähennä';
+
+  @override
+  String get ecgZoomOut => 'Loitonna';
 }

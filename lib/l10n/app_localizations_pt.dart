@@ -11566,4 +11566,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Um ficheiro para importar na app do rolo; potência como fração da tua FTP.';
+
+  @override
+  String get ecgZoomIn => 'Aproximar';
+
+  @override
+  String get ecgZoomOut => 'Afastar';
 }

@@ -4793,5 +4793,7 @@
   "strengthRecordCount": "{count, plural, one{1 personlig rekord} other{{count} personlige rekorder}}",
   "strengthRecordChip": "PR",
   "zwiftExport": "Eksportér til Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "En fil til trainer-appen; watt som andel af din FTP."
+  "zwiftExportNote": "En fil til trainer-appen; watt som andel af din FTP.",
+  "ecgZoomIn": "Zoom ind",
+  "ecgZoomOut": "Zoom ud"
 }

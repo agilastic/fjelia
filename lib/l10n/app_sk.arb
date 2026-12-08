@@ -4793,5 +4793,7 @@
   "strengthRecordCount": "{count, plural, one{1 osobný rekord} few{{count} osobné rekordy} other{{count} osobných rekordov}}",
   "strengthRecordChip": "PR",
   "zwiftExport": "Exportovať pre Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP."
+  "zwiftExportNote": "Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP.",
+  "ecgZoomIn": "Priblížiť",
+  "ecgZoomOut": "Oddialiť"
 }

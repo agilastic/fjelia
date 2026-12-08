@@ -11563,4 +11563,10 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Un fitxer per importar a l’app del rodet; potència com a part del teu FTP.';
+
+  @override
+  String get ecgZoomIn => 'Apropa';
+
+  @override
+  String get ecgZoomOut => 'Allunya';
 }

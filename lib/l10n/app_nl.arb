@@ -5956,5 +5956,7 @@
   "strengthRecordCount": "{count, plural, one{1 persoonlijk record} other{{count} persoonlijke records}}",
   "strengthRecordChip": "PR",
   "zwiftExport": "Exporteren voor Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "Een bestand voor de trainer-app; vermogen als deel van je FTP."
+  "zwiftExportNote": "Een bestand voor de trainer-app; vermogen als deel van je FTP.",
+  "ecgZoomIn": "Inzoomen",
+  "ecgZoomOut": "Uitzoomen"
 }

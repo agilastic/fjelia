@@ -19634,6 +19634,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A file the trainer app imports; power as a share of your FTP.'**
   String get zwiftExportNote;
+
+  /// No description provided for @ecgZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get ecgZoomIn;
+
+  /// No description provided for @ecgZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get ecgZoomOut;
 }
 
 class _AppLocalizationsDelegate

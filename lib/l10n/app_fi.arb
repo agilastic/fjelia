@@ -4793,5 +4793,7 @@
   "strengthRecordCount": "{count, plural, one{1 ennätys} other{{count} ennätystä}}",
   "strengthRecordChip": "PR",
   "zwiftExport": "Vie Zwiftiin, Incyclistiin, MyWhooshiin (.zwo)",
-  "zwiftExportNote": "Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi."
+  "zwiftExportNote": "Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi.",
+  "ecgZoomIn": "Lähennä",
+  "ecgZoomOut": "Loitonna"
 }

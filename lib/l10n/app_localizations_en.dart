@@ -11491,4 +11491,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'A file the trainer app imports; power as a share of your FTP.';
+
+  @override
+  String get ecgZoomIn => 'Zoom in';
+
+  @override
+  String get ecgZoomOut => 'Zoom out';
 }

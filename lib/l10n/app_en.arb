@@ -6327,5 +6327,7 @@
   "@strengthRecordCount": {"placeholders": {"count": {"type": "int"}}},
   "strengthRecordChip": "PR",
   "zwiftExport": "Export for Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "A file the trainer app imports; power as a share of your FTP."
+  "zwiftExportNote": "A file the trainer app imports; power as a share of your FTP.",
+  "ecgZoomIn": "Zoom in",
+  "ecgZoomOut": "Zoom out"
 }

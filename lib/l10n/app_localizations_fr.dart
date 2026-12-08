@@ -11578,4 +11578,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Un fichier à importer dans l’app du home trainer ; puissance en part de ta FTP.';
+
+  @override
+  String get ecgZoomIn => 'Zoom avant';
+
+  @override
+  String get ecgZoomOut => 'Zoom arrière';
 }

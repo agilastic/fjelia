@@ -4793,5 +4793,7 @@
   "strengthRecordCount": "{count, plural, one{1 récord personal} other{{count} récords personales}}",
   "strengthRecordChip": "RP",
   "zwiftExport": "Exportar para Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "Un archivo para importar en la app del rodillo; potencia como fracción de tu FTP."
+  "zwiftExportNote": "Un archivo para importar en la app del rodillo; potencia como fracción de tu FTP.",
+  "ecgZoomIn": "Acercar",
+  "ecgZoomOut": "Alejar"
 }

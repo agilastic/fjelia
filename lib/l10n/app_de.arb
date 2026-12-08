@@ -4826,5 +4826,7 @@
   "strengthRecordCount": "{count, plural, one{1 Bestwert} other{{count} Bestwerte}}",
   "strengthRecordChip": "PR",
   "zwiftExport": "Für Zwift, Incyclist, MyWhoosh exportieren (.zwo)",
-  "zwiftExportNote": "Eine Datei für die Trainer-App; Leistung als Anteil deiner FTP."
+  "zwiftExportNote": "Eine Datei für die Trainer-App; Leistung als Anteil deiner FTP.",
+  "ecgZoomIn": "Vergrößern",
+  "ecgZoomOut": "Verkleinern"
 }

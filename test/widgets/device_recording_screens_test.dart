@@ -668,14 +668,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Export waveform (CSV)'), findsOneWidget);
       expect(find.text('100% sample coverage'), findsOneWidget);
-      await tester.tap(find.byType(DropdownButton<double>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('2 s').last);
+      await tester.tap(find.byKey(const ValueKey('ecg-zoom-in')));
       await tester.pumpAndSettle();
       final slider = tester.widget<Slider>(find.byType(Slider));
       slider.onChanged!(4);
       await tester.pump();
-      expect(find.text('4.0–6.0 s · µV'), findsOneWidget);
+      expect(find.text('4.0–6.5 s · µV'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await screenshot(tester, 'ecg-review');
       await tester.pumpWidget(const SizedBox());

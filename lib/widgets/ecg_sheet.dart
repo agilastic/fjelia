@@ -920,60 +920,177 @@ class EcgWaveform extends StatefulWidget {
   State<EcgWaveform> createState() => _WaveformState();
 }
 
+/// One millimetre on screen, in logical pixels (a phone shows about 160 a
+/// inch): what paper speed and gain are measured in.
+const ecgPixelsPerMm = 160 / 25.4;
+
+/// Paper speed and gain of a printed ECG: 25 mm a second, 10 mm a millivolt.
+const ecgPaperMmPerSecond = 25.0, ecgPaperMmPerMv = 10.0;
+
 class _WaveformState extends State<EcgWaveform> {
   double window = 5, position = 0;
+
+  /// Paper scale: 25 mm/s and 10 mm/mV, with the fine grid.
+  bool paper = false;
+
+  /// The pointers on the trace, for a pinch: two of them zoom the time axis
+  /// about the point between them. Read from the pointers, not taken from
+  /// the gesture arena, so the page around still scrolls vertically.
+  final _pointers = <int, Offset>{};
+  double? _pinchStartGap, _pinchStartWindow, _pinchAnchor;
+  double _width = 1;
+
+  double get _maxWindow =>
+      math.max(1.0, math.min(60.0, widget.duration > 0 ? widget.duration : 60));
+
+  double _start(double window) =>
+      position.clamp(0.0, math.max(0.0, widget.duration - window));
+
+  void _setWindow(double next, {double anchor = .5}) {
+    final at = _start(window) + window * anchor;
+    final w = next.clamp(1.0, _maxWindow);
+    setState(() {
+      paper = false;
+      window = w;
+      position = at - w * anchor;
+    });
+  }
+
+  void _pointer(PointerEvent e) {
+    if (e is PointerDownEvent) {
+      _pointers[e.pointer] = e.localPosition;
+    } else if (e is PointerMoveEvent) {
+      _pointers[e.pointer] = e.localPosition;
+    } else {
+      _pointers.remove(e.pointer);
+    }
+    if (_pointers.length != 2) {
+      _pinchStartGap = null;
+      return;
+    }
+    final [p, q] = _pointers.values.toList();
+    final gap = (p.dx - q.dx).abs();
+    if (_pinchStartGap == null) {
+      _pinchStartGap = math.max(gap, 1);
+      _pinchStartWindow = window;
+      _pinchAnchor = ((p.dx + q.dx) / 2 / _width).clamp(0.0, 1.0);
+      return;
+    }
+    _setWindow(
+      _pinchStartWindow! * _pinchStartGap! / math.max(gap, 1),
+      anchor: _pinchAnchor!,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final maxPosition = math.max(0.0, widget.duration - window);
-    final start = widget.live ? maxPosition : position.clamp(0.0, maxPosition);
+    final start = widget.live ? maxPosition : _start(window);
+    final interactive = !widget.live && widget.showControls;
     return Column(
       children: [
         if (widget.showControls) const SizedBox(height: 12),
         Semantics(
           label: context.l10n.ecgWaveform,
           child: LayoutBuilder(
-            builder: (context, constraints) => Container(
-              height: widget.height,
-              clipBehavior: Clip.hardEdge,
-              decoration: BoxDecoration(
-                color: duo(0xFF131C1A, 0xFFF7F8FA),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: CustomPaint(
-                size: Size(constraints.maxWidth, widget.height),
-                painter: _EcgPainter(
-                  widget.chunks,
-                  widget.hz,
-                  start,
-                  start + window,
-                  widget.strokeWidth,
+            builder: (context, constraints) {
+              _width = math.max(1, constraints.maxWidth);
+              final trace = Container(
+                height: widget.height,
+                clipBehavior: Clip.hardEdge,
+                decoration: BoxDecoration(
+                  color: duo(0xFF131C1A, 0xFFF7F8FA),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              ),
-            ),
+                child: CustomPaint(
+                  size: Size(constraints.maxWidth, widget.height),
+                  painter: _EcgPainter(
+                    widget.chunks,
+                    widget.hz,
+                    start,
+                    start + window,
+                    widget.strokeWidth,
+                    paper: paper,
+                  ),
+                ),
+              );
+              if (!interactive) return trace;
+              return Listener(
+                onPointerDown: _pointer,
+                onPointerMove: _pointer,
+                onPointerUp: _pointer,
+                onPointerCancel: _pointer,
+                child: GestureDetector(
+                  key: const ValueKey('ecg-trace'),
+                  // One finger across scrolls through the recording.
+                  onHorizontalDragUpdate: (d) {
+                    if (_pointers.length > 1) return;
+                    setState(
+                      () => position =
+                          _start(window) - d.delta.dx / _width * window,
+                    );
+                  },
+                  onDoubleTap: () => _setWindow(5),
+                  child: trace,
+                ),
+              );
+            },
           ),
         ),
         if (widget.showControls)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                '${start.toStringAsFixed(1)}–${(start + window).toStringAsFixed(1)} s · µV',
-                style: TextStyle(fontSize: 11, color: muted),
-              ),
-              if (!widget.live)
-                DropdownButton<double>(
-                  value: window,
-                  items: [
-                    for (final n in [2.0, 5.0, 10.0, 30.0])
-                      DropdownMenuItem(value: n, child: Text('${n.round()} s')),
-                  ],
-                  onChanged: (value) => setState(() => window = value ?? 5),
+              Expanded(
+                child: Text(
+                  '${start.toStringAsFixed(1)}–${(start + window).toStringAsFixed(1)} s'
+                  '${paper ? ' · 25 mm/s · 10 mm/mV' : ' · µV'}',
+                  key: const ValueKey('ecg-window'),
+                  style: TextStyle(fontSize: 11, color: muted),
                 ),
+              ),
+              if (!widget.live) ...[
+                IconButton(
+                  key: const ValueKey('ecg-zoom-out'),
+                  tooltip: context.l10n.ecgZoomOut,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.zoom_out, size: 20),
+                  onPressed: () => _setWindow(window * 2),
+                ),
+                IconButton(
+                  key: const ValueKey('ecg-zoom-in'),
+                  tooltip: context.l10n.ecgZoomIn,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.zoom_in, size: 20),
+                  onPressed: () => _setWindow(window / 2),
+                ),
+                TextButton(
+                  key: const ValueKey('ecg-paper'),
+                  onPressed: () {
+                    final at = _start(window);
+                    setState(() {
+                      paper = !paper;
+                      window = paper
+                          ? (_width / ecgPixelsPerMm / ecgPaperMmPerSecond)
+                                .clamp(1.0, _maxWindow)
+                          : 5;
+                      position = at;
+                    });
+                  },
+                  child: Text(
+                    '25 mm/s',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: paper ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
-        if (!widget.live && widget.showControls)
+        if (interactive)
           Slider(
-            label: position.toStringAsFixed(1),
+            label: start.toStringAsFixed(1),
             value: start,
             max: math.max(.001, maxPosition),
             onChanged: maxPosition > 0
@@ -986,9 +1103,20 @@ class _WaveformState extends State<EcgWaveform> {
 }
 
 class _EcgPainter extends CustomPainter {
-  _EcgPainter(this.chunks, this.hz, this.start, this.end, this.strokeWidth);
+  _EcgPainter(
+    this.chunks,
+    this.hz,
+    this.start,
+    this.end,
+    this.strokeWidth, {
+    this.paper = false,
+  });
   final List<EcgChunk> chunks;
   final double hz, start, end, strokeWidth;
+
+  /// Fixed gain of 10 mm a millivolt and the fine 1 mm grid of ECG paper,
+  /// instead of the trace's own height.
+  final bool paper;
   @override
   void paint(Canvas canvas, Size size) {
     final points = [
@@ -1007,15 +1135,48 @@ class _EcgPainter extends CustomPainter {
         amplitude = math.max(amplitude, p.uv.abs());
       }
     }
+    // Pixels a microvolt.
+    final gain = paper
+        ? ecgPaperMmPerMv * ecgPixelsPerMm / 1000
+        : size.height / (amplitude * 2.2);
+    final pxPerSecond = size.width / (end - start);
     final grid = Paint()
       ..color = duo(0xFF28433B, 0xFFD2E6DD)
       ..strokeWidth = .5;
+    final fine = Paint()
+      ..color = duo(0xFF1E312C, 0xFFE6F0EB)
+      ..strokeWidth = .5;
+    // The fine 0.04 s / 0.1 mV grid where its lines stand 3 px apart.
+    if (pxPerSecond * .04 >= 3) {
+      for (var t = (start / .04).ceil() * .04; t < end; t += .04) {
+        final x = (t - start) * pxPerSecond;
+        canvas.drawLine(Offset(x, 0), Offset(x, size.height), fine);
+      }
+    }
     for (var t = (start / .2).ceil() * .2; t < end; t += .2) {
-      final x = (t - start) / (end - start) * size.width;
+      final x = (t - start) * pxPerSecond;
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
     }
-    for (var y = 0.0; y <= size.height; y += 20) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    if (paper) {
+      // 0.1 mV fine and 0.5 mV coarse lines about the middle.
+      final mid = size.height / 2;
+      for (var uv = 0.0; uv * gain <= mid; uv += 100) {
+        final p = (uv / 500).round() * 500 == uv ? grid : fine;
+        canvas.drawLine(
+          Offset(0, mid - uv * gain),
+          Offset(size.width, mid - uv * gain),
+          p,
+        );
+        canvas.drawLine(
+          Offset(0, mid + uv * gain),
+          Offset(size.width, mid + uv * gain),
+          p,
+        );
+      }
+    } else {
+      for (var y = 0.0; y <= size.height; y += 20) {
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+      }
     }
     final pen = Paint()
       ..color = fjAccent(mint)
@@ -1025,8 +1186,8 @@ class _EcgPainter extends CustomPainter {
       final path = Path();
       for (var i = 0; i < group.length; i++) {
         final p = group[i],
-            x = (p.seconds - start) / (end - start) * size.width,
-            y = size.height / 2 - p.uv / (amplitude * 2.2) * size.height;
+            x = (p.seconds - start) * pxPerSecond,
+            y = size.height / 2 - p.uv * gain;
         if (i == 0) {
           path.moveTo(x, y);
         } else {

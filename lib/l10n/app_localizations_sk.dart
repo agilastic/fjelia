@@ -11539,4 +11539,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP.';
+
+  @override
+  String get ecgZoomIn => 'Priblížiť';
+
+  @override
+  String get ecgZoomOut => 'Oddialiť';
 }

@@ -11595,4 +11595,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Plik do aplikacji trenażera; moc jako część twojego FTP.';
+
+  @override
+  String get ecgZoomIn => 'Powiększ';
+
+  @override
+  String get ecgZoomOut => 'Pomniejsz';
 }

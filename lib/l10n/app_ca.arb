@@ -4793,5 +4793,7 @@
   "strengthRecordCount": "{count, plural, one{1 rècord personal} other{{count} rècords personals}}",
   "strengthRecordChip": "RP",
   "zwiftExport": "Exporta per a Zwift, Incyclist, MyWhoosh (.zwo)",
-  "zwiftExportNote": "Un fitxer per importar a l’app del rodet; potència com a part del teu FTP."
+  "zwiftExportNote": "Un fitxer per importar a l’app del rodet; potència com a part del teu FTP.",
+  "ecgZoomIn": "Apropa",
+  "ecgZoomOut": "Allunya"
 }

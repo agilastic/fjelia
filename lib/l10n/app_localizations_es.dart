@@ -11554,4 +11554,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get zwiftExportNote =>
       'Un archivo para importar en la app del rodillo; potencia como fracción de tu FTP.';
+
+  @override
+  String get ecgZoomIn => 'Acercar';
+
+  @override
+  String get ecgZoomOut => 'Alejar';
 }
