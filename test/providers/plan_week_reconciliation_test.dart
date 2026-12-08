@@ -281,6 +281,24 @@ void main() {
     );
     expect(week.days.expand((d) => d.items), isEmpty);
   });
+  test('a session moved without a schedule id from Garmin shows once, not '
+      'again on the days it left', () {
+    // Garmin answered the scheduling without an id; moved Tuesday to
+    // Wednesday, then to Thursday.
+    final moved = session('s', day(3)).copyWith(
+      garminWorkoutId: const Value('w-Easy run'),
+      priorSessionDate: Value(day(2).toIso8601String()),
+      sessionDateOriginal: Value(day(1).toIso8601String()),
+    );
+    for (final left in [day(1), day(2)]) {
+      final rows = mergeUpcomingPlan(
+        [moved],
+        [garminWorkout(left, 'Easy run', 3600)],
+      );
+      expect(rows.single.session?.id, 's');
+      expect(rows.single.date, day(3));
+    }
+  });
   for (final explicitLink in [true, false]) {
     test(
       'week provider reserves a recording owned outside the week (${explicitLink ? 'ID' : 'start'})',
