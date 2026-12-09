@@ -80,7 +80,9 @@ if len(pairs) < len(names):
 for name, (a, b) in zip(names, pairs[-len(names):]):
     a, b = a + .3, b - .2
     out = f'docs/video/{name}'
-    vf = 'scale=600:-2:flags=lanczos,fps=30'
+    # The recording dot in the Dynamic Island, painted black.
+    dot = 'format=rgb24,drawbox=x=iw*0.294:y=ih*0.0248:w=iw*0.062:h=ih*0.027:color=black:t=fill'
+    vf = f'{dot},scale=600:-2:flags=lanczos,fps=30'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.2f}', '-to', f'{b:.2f}', '-i', rec,
                     '-vf', vf, '-an', '-c:v', 'libx264', '-crf', '28', '-preset', 'slow',
                     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{out}.mp4'], check=True)
