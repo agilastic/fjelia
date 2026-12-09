@@ -83,7 +83,8 @@ void main() {
       expect(
         request.prompt,
         contains(
-          'Additional information from the athlete, use it if useful '
+          'Additional information from the athlete, use it only if it '
+          'matters for the question, otherwise ignore it without comment '
           '(Left knee): Downhill hurts.',
         ),
       );
