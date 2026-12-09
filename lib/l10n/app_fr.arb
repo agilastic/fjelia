@@ -4806,5 +4806,14 @@
   "bpTileRange": "Plage",
   "bpTileNight": "Nuit",
   "bpSourceOffline": "hors ligne",
-  "bpPulse": "pouls {bpm}"
+  "bpPulse": "pouls {bpm}",
+  "garminPushActive": "Notifications d’activité actives",
+  "garminPushLastActivity": "dernière activité reçue {when}",
+  "garminPushSettingUp": "Notifications d’activité : configuration…",
+  "garminPushWaiting": "Notifications d’activité : en attente de la prochaine synchronisation Garmin",
+  "garminPushNeedsPro": "Les notifications d’activité nécessitent FjeliaPro",
+  "garminPushRefused": "Notifications d’activité : refusé par le serveur ({code}), nouvel essai",
+  "garminPushNoLogin": "Notifications d’activité : connexion Garmin manquante, reconnecte-toi à Garmin",
+  "garminPushOtherAccount": "Notifications d’activité : autre compte Garmin, nouvelle configuration",
+  "garminPushUnsupported": "Notifications d’activité : indisponibles dans cette version"
 }

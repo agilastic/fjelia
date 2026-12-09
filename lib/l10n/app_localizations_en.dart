@@ -11539,4 +11539,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String bpPulse(int bpm) {
     return 'pulse $bpm';
   }
+
+  @override
+  String get garminPushActive => 'Activity notifications active';
+
+  @override
+  String garminPushLastActivity(String when) {
+    return 'last activity received $when';
+  }
+
+  @override
+  String get garminPushSettingUp => 'Activity notifications: setting up…';
+
+  @override
+  String get garminPushWaiting =>
+      'Activity notifications: waiting for the next Garmin sync';
+
+  @override
+  String get garminPushNeedsPro => 'Activity notifications need FjeliaPro';
+
+  @override
+  String garminPushRefused(int code) {
+    return 'Activity notifications: the server refused ($code), trying again';
+  }
+
+  @override
+  String get garminPushNoLogin =>
+      'Activity notifications: Garmin login missing, sign in to Garmin again';
+
+  @override
+  String get garminPushOtherAccount =>
+      'Activity notifications: another Garmin account, setting up again';
+
+  @override
+  String get garminPushUnsupported =>
+      'Activity notifications: not available in this build';
 }

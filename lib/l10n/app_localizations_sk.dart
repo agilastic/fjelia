@@ -11587,4 +11587,39 @@ class AppLocalizationsSk extends AppLocalizations {
   String bpPulse(int bpm) {
     return 'pulz $bpm';
   }
+
+  @override
+  String get garminPushActive => 'Upozornenia na aktivity zapnuté';
+
+  @override
+  String garminPushLastActivity(String when) {
+    return 'posledná aktivita prijatá $when';
+  }
+
+  @override
+  String get garminPushSettingUp => 'Upozornenia na aktivity: nastavujú sa…';
+
+  @override
+  String get garminPushWaiting =>
+      'Upozornenia na aktivity: čaká sa na ďalšiu synchronizáciu s Garminom';
+
+  @override
+  String get garminPushNeedsPro => 'Upozornenia na aktivity vyžadujú FjeliaPro';
+
+  @override
+  String garminPushRefused(int code) {
+    return 'Upozornenia na aktivity: server odmietol ($code), skúsi sa znova';
+  }
+
+  @override
+  String get garminPushNoLogin =>
+      'Upozornenia na aktivity: chýba prihlásenie do Garminu, prihlás sa znova';
+
+  @override
+  String get garminPushOtherAccount =>
+      'Upozornenia na aktivity: iný účet Garmin, nastavuje sa znova';
+
+  @override
+  String get garminPushUnsupported =>
+      'Upozornenia na aktivity: v tejto verzii nie sú dostupné';
 }

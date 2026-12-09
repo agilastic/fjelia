@@ -4806,5 +4806,14 @@
   "bpTileRange": "Intervall",
   "bpTileNight": "Natt",
   "bpSourceOffline": "frakoblet",
-  "bpPulse": "puls {bpm}"
+  "bpPulse": "puls {bpm}",
+  "garminPushActive": "Aktivitetsvarsler aktive",
+  "garminPushLastActivity": "siste aktivitet mottatt {when}",
+  "garminPushSettingUp": "Aktivitetsvarsler: settes opp …",
+  "garminPushWaiting": "Aktivitetsvarsler: venter på neste Garmin-synkronisering",
+  "garminPushNeedsPro": "Aktivitetsvarsler krever FjeliaPro",
+  "garminPushRefused": "Aktivitetsvarsler: avvist av serveren ({code}), prøver igjen",
+  "garminPushNoLogin": "Aktivitetsvarsler: Garmin-innlogging mangler, logg inn på Garmin igjen",
+  "garminPushOtherAccount": "Aktivitetsvarsler: en annen Garmin-konto, settes opp på nytt",
+  "garminPushUnsupported": "Aktivitetsvarsler: ikke tilgjengelig i denne versjonen"
 }

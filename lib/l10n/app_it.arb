@@ -4806,5 +4806,14 @@
   "bpTileRange": "Intervallo",
   "bpTileNight": "Notte",
   "bpSourceOffline": "offline",
-  "bpPulse": "polso {bpm}"
+  "bpPulse": "polso {bpm}",
+  "garminPushActive": "Notifiche attività attive",
+  "garminPushLastActivity": "ultima attività ricevuta {when}",
+  "garminPushSettingUp": "Notifiche attività: configurazione…",
+  "garminPushWaiting": "Notifiche attività: in attesa della prossima sincronizzazione Garmin",
+  "garminPushNeedsPro": "Le notifiche attività richiedono FjeliaPro",
+  "garminPushRefused": "Notifiche attività: rifiutato dal server ({code}), nuovo tentativo",
+  "garminPushNoLogin": "Notifiche attività: accesso Garmin mancante, accedi di nuovo a Garmin",
+  "garminPushOtherAccount": "Notifiche attività: altro account Garmin, nuova configurazione",
+  "garminPushUnsupported": "Notifiche attività: non disponibili in questa versione"
 }

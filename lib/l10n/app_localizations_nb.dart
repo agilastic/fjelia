@@ -11533,4 +11533,39 @@ class AppLocalizationsNb extends AppLocalizations {
   String bpPulse(int bpm) {
     return 'puls $bpm';
   }
+
+  @override
+  String get garminPushActive => 'Aktivitetsvarsler aktive';
+
+  @override
+  String garminPushLastActivity(String when) {
+    return 'siste aktivitet mottatt $when';
+  }
+
+  @override
+  String get garminPushSettingUp => 'Aktivitetsvarsler: settes opp …';
+
+  @override
+  String get garminPushWaiting =>
+      'Aktivitetsvarsler: venter på neste Garmin-synkronisering';
+
+  @override
+  String get garminPushNeedsPro => 'Aktivitetsvarsler krever FjeliaPro';
+
+  @override
+  String garminPushRefused(int code) {
+    return 'Aktivitetsvarsler: avvist av serveren ($code), prøver igjen';
+  }
+
+  @override
+  String get garminPushNoLogin =>
+      'Aktivitetsvarsler: Garmin-innlogging mangler, logg inn på Garmin igjen';
+
+  @override
+  String get garminPushOtherAccount =>
+      'Aktivitetsvarsler: en annen Garmin-konto, settes opp på nytt';
+
+  @override
+  String get garminPushUnsupported =>
+      'Aktivitetsvarsler: ikke tilgjengelig i denne versjonen';
 }

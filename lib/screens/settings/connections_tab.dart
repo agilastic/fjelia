@@ -20,6 +20,7 @@ import '../../providers/polar_h10_provider.dart';
 import '../../providers/polar_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/connection_card.dart';
+import '../../widgets/garmin_push_status.dart';
 import '../../widgets/scale_pairing_tile.dart';
 import '../../widgets/bp_monitors.dart' show BpConnectionTiles;
 import '../../widgets/hrv_reminder_tile.dart';
@@ -202,6 +203,8 @@ class ConnectedServicesPage extends ConsumerWidget {
               disconnect: () =>
                   ref.read(connectionActionsProvider).disconnect(e.$1),
             ),
+            if (e.$1 == ConnectionType.garmin && e.$3)
+              const GarminPushStatusLine(),
             if (e.$1 == ConnectionType.bloodPressure && !communityEdition)
               const HiloCalibrationSettingsTile(),
             if (e.$1 == ConnectionType.coros) ...[

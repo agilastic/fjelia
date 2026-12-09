@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fjelia_service/fjelia_service.dart' show garminPushProRefresh;
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -59,6 +60,8 @@ class FjeliaProNotifier extends Notifier<ProState> {
       _purchases?.cancel();
       _restoreWait?.cancel();
     });
+    // push.fjelia.com refused the stored key: ask for the current one.
+    garminPushProRefresh = () => refresh(force: true);
     unawaited(_load());
     return const ProState();
   }

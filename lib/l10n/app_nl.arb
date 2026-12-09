@@ -5969,5 +5969,14 @@
   "bpTileRange": "Bereik",
   "bpTileNight": "Nacht",
   "bpSourceOffline": "offline",
-  "bpPulse": "pols {bpm}"
+  "bpPulse": "pols {bpm}",
+  "garminPushActive": "Activiteitsmeldingen actief",
+  "garminPushLastActivity": "laatste activiteit ontvangen {when}",
+  "garminPushSettingUp": "Activiteitsmeldingen: instellen…",
+  "garminPushWaiting": "Activiteitsmeldingen: wachten op de volgende Garmin-synchronisatie",
+  "garminPushNeedsPro": "Activiteitsmeldingen vereisen FjeliaPro",
+  "garminPushRefused": "Activiteitsmeldingen: geweigerd door de server ({code}), opnieuw proberen",
+  "garminPushNoLogin": "Activiteitsmeldingen: Garmin-aanmelding ontbreekt, meld je opnieuw aan bij Garmin",
+  "garminPushOtherAccount": "Activiteitsmeldingen: ander Garmin-account, opnieuw instellen",
+  "garminPushUnsupported": "Activiteitsmeldingen: niet beschikbaar in deze versie"
 }

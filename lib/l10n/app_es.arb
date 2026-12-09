@@ -4806,5 +4806,14 @@
   "bpTileRange": "Rango",
   "bpTileNight": "Noche",
   "bpSourceOffline": "sin conexión",
-  "bpPulse": "pulso {bpm}"
+  "bpPulse": "pulso {bpm}",
+  "garminPushActive": "Avisos de actividad activos",
+  "garminPushLastActivity": "última actividad recibida {when}",
+  "garminPushSettingUp": "Avisos de actividad: configurando…",
+  "garminPushWaiting": "Avisos de actividad: esperando la próxima sincronización con Garmin",
+  "garminPushNeedsPro": "Los avisos de actividad requieren FjeliaPro",
+  "garminPushRefused": "Avisos de actividad: el servidor lo rechazó ({code}), se reintentará",
+  "garminPushNoLogin": "Avisos de actividad: falta el inicio de sesión en Garmin, vuelve a iniciar sesión",
+  "garminPushOtherAccount": "Avisos de actividad: otra cuenta de Garmin, se vuelve a configurar",
+  "garminPushUnsupported": "Avisos de actividad: no disponibles en esta versión"
 }

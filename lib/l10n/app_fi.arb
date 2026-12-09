@@ -4806,5 +4806,14 @@
   "bpTileRange": "Vaihteluväli",
   "bpTileNight": "Yö",
   "bpSourceOffline": "offline",
-  "bpPulse": "pulssi {bpm}"
+  "bpPulse": "pulssi {bpm}",
+  "garminPushActive": "Suoritusilmoitukset käytössä",
+  "garminPushLastActivity": "viimeisin suoritus vastaanotettu {when}",
+  "garminPushSettingUp": "Suoritusilmoitukset: otetaan käyttöön…",
+  "garminPushWaiting": "Suoritusilmoitukset: odotetaan seuraavaa Garmin-synkronointia",
+  "garminPushNeedsPro": "Suoritusilmoitukset vaativat FjeliaPron",
+  "garminPushRefused": "Suoritusilmoitukset: palvelin hylkäsi ({code}), yritetään uudelleen",
+  "garminPushNoLogin": "Suoritusilmoitukset: Garmin-kirjautuminen puuttuu, kirjaudu Garminiin uudelleen",
+  "garminPushOtherAccount": "Suoritusilmoitukset: eri Garmin-tili, otetaan uudelleen käyttöön",
+  "garminPushUnsupported": "Suoritusilmoitukset: eivät käytettävissä tässä versiossa"
 }

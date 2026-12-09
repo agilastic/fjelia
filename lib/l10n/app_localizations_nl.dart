@@ -11605,4 +11605,39 @@ class AppLocalizationsNl extends AppLocalizations {
   String bpPulse(int bpm) {
     return 'pols $bpm';
   }
+
+  @override
+  String get garminPushActive => 'Activiteitsmeldingen actief';
+
+  @override
+  String garminPushLastActivity(String when) {
+    return 'laatste activiteit ontvangen $when';
+  }
+
+  @override
+  String get garminPushSettingUp => 'Activiteitsmeldingen: instellen…';
+
+  @override
+  String get garminPushWaiting =>
+      'Activiteitsmeldingen: wachten op de volgende Garmin-synchronisatie';
+
+  @override
+  String get garminPushNeedsPro => 'Activiteitsmeldingen vereisen FjeliaPro';
+
+  @override
+  String garminPushRefused(int code) {
+    return 'Activiteitsmeldingen: geweigerd door de server ($code), opnieuw proberen';
+  }
+
+  @override
+  String get garminPushNoLogin =>
+      'Activiteitsmeldingen: Garmin-aanmelding ontbreekt, meld je opnieuw aan bij Garmin';
+
+  @override
+  String get garminPushOtherAccount =>
+      'Activiteitsmeldingen: ander Garmin-account, opnieuw instellen';
+
+  @override
+  String get garminPushUnsupported =>
+      'Activiteitsmeldingen: niet beschikbaar in deze versie';
 }

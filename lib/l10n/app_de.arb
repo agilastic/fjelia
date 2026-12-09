@@ -4839,5 +4839,14 @@
   "bpTileRange": "Bereich",
   "bpTileNight": "Nacht",
   "bpSourceOffline": "offline",
-  "bpPulse": "Puls {bpm}"
+  "bpPulse": "Puls {bpm}",
+  "garminPushActive": "Aktivitäts-Mitteilungen aktiv",
+  "garminPushLastActivity": "letzte Aktivität empfangen {when}",
+  "garminPushSettingUp": "Aktivitäts-Mitteilungen: werden eingerichtet …",
+  "garminPushWaiting": "Aktivitäts-Mitteilungen: warten auf den nächsten Garmin-Abgleich",
+  "garminPushNeedsPro": "Aktivitäts-Mitteilungen brauchen FjeliaPro",
+  "garminPushRefused": "Aktivitäts-Mitteilungen: vom Server abgelehnt ({code}), neuer Versuch folgt",
+  "garminPushNoLogin": "Aktivitäts-Mitteilungen: Garmin-Anmeldung fehlt, bitte erneut bei Garmin anmelden",
+  "garminPushOtherAccount": "Aktivitäts-Mitteilungen: anderes Garmin-Konto, wird neu eingerichtet",
+  "garminPushUnsupported": "Aktivitäts-Mitteilungen: in dieser Version nicht verfügbar"
 }

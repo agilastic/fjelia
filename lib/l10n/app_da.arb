@@ -4806,5 +4806,14 @@
   "bpTileRange": "Interval",
   "bpTileNight": "Nat",
   "bpSourceOffline": "offline",
-  "bpPulse": "puls {bpm}"
+  "bpPulse": "puls {bpm}",
+  "garminPushActive": "Aktivitetsnotifikationer aktive",
+  "garminPushLastActivity": "seneste aktivitet modtaget {when}",
+  "garminPushSettingUp": "Aktivitetsnotifikationer: sættes op …",
+  "garminPushWaiting": "Aktivitetsnotifikationer: venter på næste Garmin-synkronisering",
+  "garminPushNeedsPro": "Aktivitetsnotifikationer kræver FjeliaPro",
+  "garminPushRefused": "Aktivitetsnotifikationer: afvist af serveren ({code}), prøver igen",
+  "garminPushNoLogin": "Aktivitetsnotifikationer: Garmin-login mangler, log ind på Garmin igen",
+  "garminPushOtherAccount": "Aktivitetsnotifikationer: en anden Garmin-konto, sættes op igen",
+  "garminPushUnsupported": "Aktivitetsnotifikationer: ikke tilgængelige i denne version"
 }

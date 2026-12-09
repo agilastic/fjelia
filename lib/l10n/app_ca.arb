@@ -4806,5 +4806,14 @@
   "bpTileRange": "Interval",
   "bpTileNight": "Nit",
   "bpSourceOffline": "fora de línia",
-  "bpPulse": "pols {bpm}"
+  "bpPulse": "pols {bpm}",
+  "garminPushActive": "Avisos d’activitat actius",
+  "garminPushLastActivity": "última activitat rebuda {when}",
+  "garminPushSettingUp": "Avisos d’activitat: configurant…",
+  "garminPushWaiting": "Avisos d’activitat: esperant la propera sincronització amb Garmin",
+  "garminPushNeedsPro": "Els avisos d’activitat necessiten FjeliaPro",
+  "garminPushRefused": "Avisos d’activitat: el servidor ho ha rebutjat ({code}), es tornarà a provar",
+  "garminPushNoLogin": "Avisos d’activitat: falta l’inici de sessió de Garmin, torna a iniciar sessió",
+  "garminPushOtherAccount": "Avisos d’activitat: un altre compte de Garmin, es torna a configurar",
+  "garminPushUnsupported": "Avisos d’activitat: no disponibles en aquesta versió"
 }

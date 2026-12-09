@@ -19712,6 +19712,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'pulse {bpm}'**
   String bpPulse(int bpm);
+
+  /// No description provided for @garminPushActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications active'**
+  String get garminPushActive;
+
+  /// No description provided for @garminPushLastActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'last activity received {when}'**
+  String garminPushLastActivity(String when);
+
+  /// No description provided for @garminPushSettingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: setting up…'**
+  String get garminPushSettingUp;
+
+  /// No description provided for @garminPushWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: waiting for the next Garmin sync'**
+  String get garminPushWaiting;
+
+  /// No description provided for @garminPushNeedsPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications need FjeliaPro'**
+  String get garminPushNeedsPro;
+
+  /// No description provided for @garminPushRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: the server refused ({code}), trying again'**
+  String garminPushRefused(int code);
+
+  /// No description provided for @garminPushNoLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: Garmin login missing, sign in to Garmin again'**
+  String get garminPushNoLogin;
+
+  /// No description provided for @garminPushOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: another Garmin account, setting up again'**
+  String get garminPushOtherAccount;
+
+  /// No description provided for @garminPushUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity notifications: not available in this build'**
+  String get garminPushUnsupported;
 }
 
 class _AppLocalizationsDelegate

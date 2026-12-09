@@ -3,6 +3,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/connection_actions_provider.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'onboarding_widgets.dart';
@@ -47,6 +48,7 @@ class _ConnectRenphoScreenState extends ConsumerState<ConnectRenphoScreen> {
       await ref
           .read(connectionActionsProvider)
           .signIn(ConnectionType.bodyScale, _email.text.trim(), _password.text);
+      TextInput.finishAutofillContext();
       if (mounted) _next();
     } catch (_) {
       setState(
@@ -77,106 +79,114 @@ class _ConnectRenphoScreenState extends ConsumerState<ConnectRenphoScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 8),
-                OnboardingDeviceHeader(
-                  icon: Icons.monitor_weight_rounded,
-                  color: _accent,
-                  title: context.l10n.connectRenpho,
-                  subtitle:
-                      'Sign in with your Renpho account to import body '
-                      'weight and composition data.',
-                ),
-                const SizedBox(height: 36),
-                OnboardingInputLabel(context.l10n.email),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  style: TextStyle(color: fjInk),
-                  decoration: onboardingInputDecoration(
-                    'you@example.com',
-                    accent: _accent,
-                    prefixIcon: const Icon(
-                      Icons.email_outlined,
-                      color: _accent,
-                    ),
+          child: AutofillGroup(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
+                  OnboardingDeviceHeader(
+                    icon: Icons.monitor_weight_rounded,
+                    color: _accent,
+                    title: context.l10n.connectRenpho,
+                    subtitle:
+                        'Sign in with your Renpho account to import body '
+                        'weight and composition data.',
                   ),
-                  validator: (v) => v == null || !v.contains('@')
-                      ? 'Enter a valid email'
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                OnboardingInputLabel(context.l10n.password),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _password,
-                  obscureText: _obscure,
-                  style: TextStyle(color: fjInk),
-                  decoration:
-                      onboardingInputDecoration(
-                        '••••••••',
-                        accent: _accent,
-                        prefixIcon: const Icon(
-                          Icons.lock_outline,
-                          color: _accent,
-                        ),
-                      ).copyWith(
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscure
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            color: duo(0xFF888888, 0xFF6B7280),
+                  const SizedBox(height: 36),
+                  OnboardingInputLabel(context.l10n.email),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [
+                      AutofillHints.username,
+                      AutofillHints.email,
+                    ],
+                    autocorrect: false,
+                    style: TextStyle(color: fjInk),
+                    decoration: onboardingInputDecoration(
+                      'you@example.com',
+                      accent: _accent,
+                      prefixIcon: const Icon(
+                        Icons.email_outlined,
+                        color: _accent,
+                      ),
+                    ),
+                    validator: (v) => v == null || !v.contains('@')
+                        ? 'Enter a valid email'
+                        : null,
+                  ),
+                  const SizedBox(height: 16),
+                  OnboardingInputLabel(context.l10n.password),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _password,
+                    obscureText: _obscure,
+                    autofillHints: const [AutofillHints.password],
+                    style: TextStyle(color: fjInk),
+                    decoration:
+                        onboardingInputDecoration(
+                          '••••••••',
+                          accent: _accent,
+                          prefixIcon: const Icon(
+                            Icons.lock_outline,
+                            color: _accent,
                           ),
-                          onPressed: () => setState(() => _obscure = !_obscure),
+                        ).copyWith(
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              color: duo(0xFF888888, 0xFF6B7280),
+                            ),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
+                          ),
+                        ),
+                    validator: (v) => v == null || v.isEmpty
+                        ? context.l10n.passwordRequired
+                        : null,
+                  ),
+                  const SizedBox(height: 24),
+                  if (_error != null) OnboardingErrorBanner(_error!),
+                  OnboardingInfoBox(
+                    context.l10n.renphoCredentialsAreStoredEncrypted,
+                  ),
+                  const SizedBox(height: 32),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _accent,
+                        foregroundColor: fjInk,
+                        disabledBackgroundColor: duo(0xFF2A2A2A, 0xFFEEF1F5),
+                        textStyle: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                  validator: (v) => v == null || v.isEmpty
-                      ? context.l10n.passwordRequired
-                      : null,
-                ),
-                const SizedBox(height: 24),
-                if (_error != null) OnboardingErrorBanner(_error!),
-                OnboardingInfoBox(
-                  context.l10n.renphoCredentialsAreStoredEncrypted,
-                ),
-                const SizedBox(height: 32),
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _accent,
-                      foregroundColor: fjInk,
-                      disabledBackgroundColor: duo(0xFF2A2A2A, 0xFFEEF1F5),
-                      textStyle: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                      onPressed: _loading ? null : _login,
+                      child: _loading
+                          ? SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                color: fjInk,
+                                strokeWidth: 2.5,
+                              ),
+                            )
+                          : Text(context.l10n.connectRenpho),
                     ),
-                    onPressed: _loading ? null : _login,
-                    child: _loading
-                        ? SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              color: fjInk,
-                              strokeWidth: 2.5,
-                            ),
-                          )
-                        : Text(context.l10n.connectRenpho),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

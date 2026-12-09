@@ -6344,5 +6344,16 @@
   "bpTileNight": "Night",
   "bpSourceOffline": "offline",
   "bpPulse": "pulse {bpm}",
-  "@bpPulse": {"placeholders": {"bpm": {"type": "int"}}}
+  "@bpPulse": {"placeholders": {"bpm": {"type": "int"}}},
+  "garminPushActive": "Activity notifications active",
+  "garminPushLastActivity": "last activity received {when}",
+  "@garminPushLastActivity": {"placeholders": {"when": {"type": "String"}}},
+  "garminPushSettingUp": "Activity notifications: setting up…",
+  "garminPushWaiting": "Activity notifications: waiting for the next Garmin sync",
+  "garminPushNeedsPro": "Activity notifications need FjeliaPro",
+  "garminPushRefused": "Activity notifications: the server refused ({code}), trying again",
+  "@garminPushRefused": {"placeholders": {"code": {"type": "int"}}},
+  "garminPushNoLogin": "Activity notifications: Garmin login missing, sign in to Garmin again",
+  "garminPushOtherAccount": "Activity notifications: another Garmin account, setting up again",
+  "garminPushUnsupported": "Activity notifications: not available in this build"
 }

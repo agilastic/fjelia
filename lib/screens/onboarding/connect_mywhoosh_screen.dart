@@ -3,6 +3,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/connection_actions_provider.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'onboarding_widgets.dart';
@@ -48,6 +49,7 @@ class _ConnectMyWhooshScreenState extends ConsumerState<ConnectMyWhooshScreen> {
         setState(() => _error = context.l10n.loginFailedCheckYourEmail);
         return;
       }
+      TextInput.finishAutofillContext();
       Navigator.of(context).pop();
     } on SignedInElsewhere {
       setState(() => _error = context.l10n.myWhooshSignedInElsewhere);
@@ -68,77 +70,85 @@ class _ConnectMyWhooshScreenState extends ConsumerState<ConnectMyWhooshScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 8),
-                OnboardingDeviceHeader(
-                  icon: Icons.directions_bike_rounded,
-                  color: _accent,
-                  title: context.l10n.connectMyWhoosh,
-                  subtitle: context.l10n.myWhooshSubtitle,
-                ),
-                const SizedBox(height: 36),
-                OnboardingInputLabel(context.l10n.email),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  style: TextStyle(color: fjInk),
-                  validator: (v) =>
-                      (v ?? '').trim().isEmpty ? context.l10n.email : null,
-                  decoration: onboardingInputDecoration(
-                    'you@example.com',
-                    accent: _accent,
-                    prefixIcon: const Icon(
-                      Icons.email_outlined,
-                      color: _accent,
+          child: AutofillGroup(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
+                  OnboardingDeviceHeader(
+                    icon: Icons.directions_bike_rounded,
+                    color: _accent,
+                    title: context.l10n.connectMyWhoosh,
+                    subtitle: context.l10n.myWhooshSubtitle,
+                  ),
+                  const SizedBox(height: 36),
+                  OnboardingInputLabel(context.l10n.email),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [
+                      AutofillHints.username,
+                      AutofillHints.email,
+                    ],
+                    autocorrect: false,
+                    style: TextStyle(color: fjInk),
+                    validator: (v) =>
+                        (v ?? '').trim().isEmpty ? context.l10n.email : null,
+                    decoration: onboardingInputDecoration(
+                      'you@example.com',
+                      accent: _accent,
+                      prefixIcon: const Icon(
+                        Icons.email_outlined,
+                        color: _accent,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                OnboardingInputLabel(context.l10n.password),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _password,
-                  obscureText: _obscure,
-                  style: TextStyle(color: fjInk),
-                  validator: (v) =>
-                      (v ?? '').isEmpty ? context.l10n.password : null,
-                  decoration:
-                      onboardingInputDecoration(
-                        '••••••••',
-                        accent: _accent,
-                        prefixIcon: const Icon(
-                          Icons.lock_outline,
-                          color: _accent,
-                        ),
-                      ).copyWith(
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscure
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            color: duo(0xFF888888, 0xFF6B7280),
+                  const SizedBox(height: 16),
+                  OnboardingInputLabel(context.l10n.password),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _password,
+                    obscureText: _obscure,
+                    autofillHints: const [AutofillHints.password],
+                    style: TextStyle(color: fjInk),
+                    validator: (v) =>
+                        (v ?? '').isEmpty ? context.l10n.password : null,
+                    decoration:
+                        onboardingInputDecoration(
+                          '••••••••',
+                          accent: _accent,
+                          prefixIcon: const Icon(
+                            Icons.lock_outline,
+                            color: _accent,
                           ),
-                          onPressed: () => setState(() => _obscure = !_obscure),
+                        ).copyWith(
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              color: duo(0xFF888888, 0xFF6B7280),
+                            ),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
+                          ),
                         ),
-                      ),
-                ),
-                const SizedBox(height: 24),
-                if (_error != null) OnboardingErrorBanner(_error!),
-                OnboardingInfoBox(context.l10n.myWhooshCredentialsInfo),
-                const SizedBox(height: 32),
-                OnboardingPrimaryButton(
-                  label: context.l10n.connectMyWhoosh,
-                  color: _accent,
-                  loading: _loading,
-                  onPressed: _login,
-                ),
-              ],
+                  ),
+                  const SizedBox(height: 24),
+                  if (_error != null) OnboardingErrorBanner(_error!),
+                  OnboardingInfoBox(context.l10n.myWhooshCredentialsInfo),
+                  const SizedBox(height: 32),
+                  OnboardingPrimaryButton(
+                    label: context.l10n.connectMyWhoosh,
+                    color: _accent,
+                    loading: _loading,
+                    onPressed: _login,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

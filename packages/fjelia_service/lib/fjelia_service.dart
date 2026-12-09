@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:fjelia_service_api/fjelia_service_api.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 
 /// Whether this build contains the real service implementation.
 const hasServicePackage = false;
@@ -11,6 +12,19 @@ const hasServicePackage = false;
 /// Public builds contain no shared Free AI credential.
 /// Official builds obtain their build-time value from the private package.
 const freeAiApiKey = '';
+
+/// Garmin activity notifications need the private package: always
+/// unsupported here. Same API as the real package.
+typedef GarminPushState = ({String reason, int? code, DateTime? lastEventAt});
+
+final garminPushState = ValueNotifier<GarminPushState>((
+  reason: 'unsupported',
+  code: null,
+  lastEventAt: null,
+));
+
+/// Unused in public builds.
+Future<void> Function()? garminPushProRefresh;
 
 AktiiaClient createAktiiaClient({
   void Function(String ownerKey, List<Map<String, dynamic>> results)?

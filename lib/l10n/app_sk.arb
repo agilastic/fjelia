@@ -4806,5 +4806,14 @@
   "bpTileRange": "Rozsah",
   "bpTileNight": "Noc",
   "bpSourceOffline": "offline",
-  "bpPulse": "pulz {bpm}"
+  "bpPulse": "pulz {bpm}",
+  "garminPushActive": "Upozornenia na aktivity zapnuté",
+  "garminPushLastActivity": "posledná aktivita prijatá {when}",
+  "garminPushSettingUp": "Upozornenia na aktivity: nastavujú sa…",
+  "garminPushWaiting": "Upozornenia na aktivity: čaká sa na ďalšiu synchronizáciu s Garminom",
+  "garminPushNeedsPro": "Upozornenia na aktivity vyžadujú FjeliaPro",
+  "garminPushRefused": "Upozornenia na aktivity: server odmietol ({code}), skúsi sa znova",
+  "garminPushNoLogin": "Upozornenia na aktivity: chýba prihlásenie do Garminu, prihlás sa znova",
+  "garminPushOtherAccount": "Upozornenia na aktivity: iný účet Garmin, nastavuje sa znova",
+  "garminPushUnsupported": "Upozornenia na aktivity: v tejto verzii nie sú dostupné"
 }

@@ -11569,4 +11569,39 @@ class AppLocalizationsFi extends AppLocalizations {
   String bpPulse(int bpm) {
     return 'pulssi $bpm';
   }
+
+  @override
+  String get garminPushActive => 'Suoritusilmoitukset käytössä';
+
+  @override
+  String garminPushLastActivity(String when) {
+    return 'viimeisin suoritus vastaanotettu $when';
+  }
+
+  @override
+  String get garminPushSettingUp => 'Suoritusilmoitukset: otetaan käyttöön…';
+
+  @override
+  String get garminPushWaiting =>
+      'Suoritusilmoitukset: odotetaan seuraavaa Garmin-synkronointia';
+
+  @override
+  String get garminPushNeedsPro => 'Suoritusilmoitukset vaativat FjeliaPron';
+
+  @override
+  String garminPushRefused(int code) {
+    return 'Suoritusilmoitukset: palvelin hylkäsi ($code), yritetään uudelleen';
+  }
+
+  @override
+  String get garminPushNoLogin =>
+      'Suoritusilmoitukset: Garmin-kirjautuminen puuttuu, kirjaudu Garminiin uudelleen';
+
+  @override
+  String get garminPushOtherAccount =>
+      'Suoritusilmoitukset: eri Garmin-tili, otetaan uudelleen käyttöön';
+
+  @override
+  String get garminPushUnsupported =>
+      'Suoritusilmoitukset: eivät käytettävissä tässä versiossa';
 }

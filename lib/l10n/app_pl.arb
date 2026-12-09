@@ -5969,5 +5969,14 @@
   "bpTileRange": "Zakres",
   "bpTileNight": "Noc",
   "bpSourceOffline": "offline",
-  "bpPulse": "tętno {bpm}"
+  "bpPulse": "tętno {bpm}",
+  "garminPushActive": "Powiadomienia o aktywności włączone",
+  "garminPushLastActivity": "ostatnia aktywność odebrana {when}",
+  "garminPushSettingUp": "Powiadomienia o aktywności: konfiguracja…",
+  "garminPushWaiting": "Powiadomienia o aktywności: czekam na następną synchronizację z Garmin",
+  "garminPushNeedsPro": "Powiadomienia o aktywności wymagają FjeliaPro",
+  "garminPushRefused": "Powiadomienia o aktywności: serwer odrzucił ({code}), ponowna próba",
+  "garminPushNoLogin": "Powiadomienia o aktywności: brak logowania do Garmin, zaloguj się ponownie",
+  "garminPushOtherAccount": "Powiadomienia o aktywności: inne konto Garmin, ponowna konfiguracja",
+  "garminPushUnsupported": "Powiadomienia o aktywności: niedostępne w tej wersji"
 }
