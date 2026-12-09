@@ -5989,7 +5989,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get aiOnboardingStep => 'Krok 2 z 3';
 
   @override
-  String get aiOnboardingTitle => 'Tvoj tréner.\nTvoja cesta.';
+  String get aiOnboardingTitle => 'FjeliaAI.\nTvoja cesta.';
 
   @override
   String get aiOnboardingSubtitle =>
@@ -6302,11 +6302,11 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get coachThinking => 'Tréner premýšľa…';
+  String get coachThinking => 'FjeliaAI premýšľa…';
 
   @override
   String get coachCouldNotAnswer =>
-      'Tréner nemohol odpovedať. Návrh vyššie stále platí.';
+      'FjeliaAI nemohla odpovedať. Návrh vyššie stále platí.';
 
   @override
   String get whySkip => 'Prečo vynechať?';
@@ -6356,13 +6356,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get nowLabel => 'teraz';
 
   @override
-  String get coachSuggests => 'Tréner navrhuje';
+  String get coachSuggests => 'FjeliaAI navrhuje';
 
   @override
   String get suggestionLabel => 'Návrh';
 
   @override
-  String get askCoachShort => 'Opýtať sa trénera';
+  String get askCoachShort => 'Opýtať sa FjeliaAI';
 
   @override
   String get otherDay => 'Iný deň';
@@ -7554,7 +7554,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ecgPrivacy =>
-      'Uložené v tomto zariadení a zahrnuté do záloh. Surové signály sa neposielajú trénerovi.';
+      'Uložené v tomto zariadení a zahrnuté do záloh. Surové signály sa neposielajú do FjeliaAI.';
 
   @override
   String get ecgLimitations =>
@@ -8346,7 +8346,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ecgTrainingWarningBody =>
-      'Fjelia nevyhodnocuje EKG z medicínskeho hľadiska. Kouč vysvetľuje iba tepovú frekvenciu, HRV a kvalitu signálu pre tvoj tréning. O srdcových ochoreniach ani poruchách rytmu nehovorí nič: na to záznam exportuj a ukáž ho lekárovi.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ramene, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112.\n\nTepová frekvencia, HRV a kvalita signálu idú do modelu AI zvoleného v nastaveniach AI.';
+      'Fjelia nevyhodnocuje EKG z medicínskeho hľadiska. FjeliaAI vysvetľuje iba tepovú frekvenciu, HRV a kvalitu signálu pre tvoj tréning. O srdcových ochoreniach ani poruchách rytmu nehovorí nič: na to záznam exportuj a ukáž ho lekárovi.\n\nBolesť alebo tlak na hrudi, dýchavičnosť, bolesť v ramene, čeľusti alebo chrbte, studený pot alebo mdloba: zavolaj hneď 112.\n\nTepová frekvencia, HRV a kvalita signálu idú do modelu AI zvoleného v nastaveniach AI.';
 
   @override
   String get ecgQuestionTraining => 'Čo hovorí moje EKG o tréningu?';
@@ -8492,7 +8492,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coachMemoriesIntro =>
-      'Povedz svojmu trénerovi, čo má vždy vedieť. Tvoje karty idú s každým chatom.';
+      'Povedz FjeliaAI, čo má vždy vedieť. Tvoje karty idú s každým chatom.';
 
   @override
   String get coachMemoryNew => 'Nová karta';
@@ -8504,7 +8504,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get coachMemoryTitleHint => 'napr. Ľavé koleno';
 
   @override
-  String get coachMemoryBody => 'Čo má tvoj tréner vedieť?';
+  String get coachMemoryBody => 'Čo má FjeliaAI vedieť?';
 
   @override
   String get coachMemoryBodyHint =>
@@ -8521,9 +8521,9 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count kariet v hlave tvojho trénera',
-      few: '$count karty v hlave tvojho trénera',
-      one: '1 karta v hlave tvojho trénera',
+      other: '$count kariet v pamäti FjeliaAI',
+      few: '$count karty v pamäti FjeliaAI',
+      one: '1 karta v pamäti FjeliaAI',
       zero: 'Žiadne karty',
     );
     return '$_temp0';
@@ -8547,15 +8547,14 @@ class AppLocalizationsSk extends AppLocalizations {
   String get weatherDayTotal => 'Spolu za deň';
 
   @override
-  String get proTagline => 'Tvoj tréner. Na úrovni pro.';
+  String get proTagline => 'FjeliaAI. Na úrovni pro.';
 
   @override
   String get proBenefitCoach =>
       'FjeliaAI s modelom Pro: rýchlejší, dôkladnejší, vlastná kvóta';
 
   @override
-  String get proBenefitMemory =>
-      'Pamäťové karty: čo má tvoj tréner vždy vedieť';
+  String get proBenefitMemory => 'Pamäťové karty: čo má FjeliaAI vždy vedieť';
 
   @override
   String get proBenefitEcg => 'Podrobné vyhodnotenie EKG';
@@ -8733,7 +8732,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get proBenefitPlanCheck =>
-      'Ranný návrh a kontrola plánu: kouč upraví dnešný tréning';
+      'Ranný návrh a kontrola plánu: FjeliaAI upraví dnešný tréning';
 
   @override
   String get proBenefitReview => 'Týždenný prehľad a analýza sezóny';
@@ -8803,14 +8802,14 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get proposalProCoach => 'Kouč napíše rannú notifikáciu';
+  String get proposalProCoach => 'FjeliaAI napíše rannú notifikáciu';
 
   @override
   String get proposalProCoachHint =>
       'FjeliaPro: dnešná pripravenosť, plán a zdravotný kontext idú do Fjelia AI Pro, ktoré sformuluje návrh krátko po rannej synchronizácii.';
 
   @override
-  String get proCoachAskTitle => 'Má kouč písať rannú notifikáciu?';
+  String get proCoachAskTitle => 'Má FjeliaAI písať rannú notifikáciu?';
 
   @override
   String get proCoachAskBody =>
@@ -8826,7 +8825,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get heatShort => 'Teplo';
 
   @override
-  String get coachRevisionLabel => 'Návrh kouča';
+  String get coachRevisionLabel => 'Návrh FjeliaAI';
 
   @override
   String get revisionBefore => 'Predtým';
@@ -8868,7 +8867,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get proposalCoachUnavailable =>
-      'Kouč nebol práve dostupný; toto je návrh podľa pravidiel.';
+      'FjeliaAI nebola práve dostupná; toto je návrh podľa pravidiel.';
 
   @override
   String get revisionKeep => 'Zostáva podľa plánu';
@@ -8906,19 +8905,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String get feelingShort => 'Málo času';
 
   @override
-  String get feelingAsking => 'Kouč premýšľa znova…';
+  String get feelingAsking => 'FjeliaAI premýšľa znova…';
 
   @override
   String get proSwitchTitle => 'Prepnúť na ProAI?';
 
   @override
   String proSwitchBody(String provider) {
-    return 'Tvoje predplatné FjeliaPro je aktívne. Má kouč odteraz používať ProAI namiesto $provider?';
+    return 'Tvoje predplatné FjeliaPro je aktívne. Má FjeliaAI odteraz používať ProAI namiesto $provider?';
   }
 
   @override
   String get proAiRouting =>
-      'Kouč a denné návrhy používajú ProAI; plán pretekov a analýza sezóny používajú samy väčší ProAI-deep.';
+      'FjeliaAI a denné návrhy používajú ProAI; plán pretekov a analýza sezóny používajú samy väčší ProAI-deep.';
 
   @override
   String proActiveUntilShort(String date) {
@@ -9909,7 +9908,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get coachMessage => 'Správa od trénera';
+  String get coachMessage => 'Správa od FjeliaAI';
 
   @override
   String coachDayTitle(String date) {
@@ -9917,7 +9916,8 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get coachDayEmpty => 'Tréner pre tento deň nenechal žiadny briefing.';
+  String get coachDayEmpty =>
+      'FjeliaAI pre tento deň nenechala žiadny briefing.';
 
   @override
   String get coachDayKept => 'Briefingy zostávajú v tomto zariadení 400 dní.';
@@ -9928,14 +9928,14 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get coachDayMessages => 'Správy od trénera počas dňa';
+  String get coachDayMessages => 'Správy od FjeliaAI počas dňa';
 
   @override
   String get coachDayMessagesHint =>
       'FjeliaPro: keď tvoj stres výrazne stúpne alebo ti dochádza energia, dnešné hodnoty a súhrn zdravia idú do Fjelia AI Pro, ktoré nechá krátku správu na Domov. Najviac 3 denne, žiadne notifikácie.';
 
   @override
-  String get proBriefing => 'Tréner píše prehľad';
+  String get proBriefing => 'FjeliaAI píše prehľad';
 
   @override
   String get proBriefingHint =>

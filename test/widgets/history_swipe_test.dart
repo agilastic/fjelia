@@ -103,7 +103,7 @@ void main() {
     await pump(tester);
     await tester.drag(find.byType(SwipeActionTile), const Offset(300, 0));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('ASK COACH'), findsOneWidget);
+    expect(find.text('ASK FJELIAAI'), findsOneWidget);
     await tester.pumpAndSettle();
     final request = container.read(coachRequestProvider)!;
     expect(request.activity!.activityId, 'g1');
@@ -285,7 +285,7 @@ void main() {
       await pump(tester);
       await tester.drag(ecgTile(), const Offset(300, 0));
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('ASK COACH'), findsOneWidget);
+      expect(find.text('ASK FJELIAAI'), findsOneWidget);
       await tester.pumpAndSettle();
       // The warning comes first; cancelled, nothing is asked.
       expect(find.byType(AlertDialog), findsOneWidget);

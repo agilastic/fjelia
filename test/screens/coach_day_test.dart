@@ -158,7 +158,7 @@ void main() {
     );
     await frames(tester);
     expect(
-      find.text('The coach left no briefing for this day.'),
+      find.text('FjeliaAI left no briefing for this day.'),
       findsOneWidget,
     );
     expect(find.textContaining('Day overview'), findsNothing);
@@ -201,7 +201,7 @@ void main() {
     await tester.pumpWidget(app(const CoachDayMessageLine()));
     await frames(tester);
     expect(find.byKey(const ValueKey('coach-day-message')), findsOneWidget);
-    expect(find.text('Coach message · 15:20'), findsOneWidget);
+    expect(find.text('FjeliaAI message · 15:20'), findsOneWidget);
     expect(
       find.text('Stress is well above your usual. Keep tonight easy.'),
       findsOneWidget,

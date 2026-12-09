@@ -10520,7 +10520,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiOnboardingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your coach.\nYour way.'**
+  /// **'FjeliaAI.\nYour way.'**
   String get aiOnboardingTitle;
 
   /// No description provided for @aiOnboardingSubtitle.
@@ -11072,13 +11072,13 @@ abstract class AppLocalizations {
   /// No description provided for @coachThinking.
   ///
   /// In en, this message translates to:
-  /// **'The coach is thinking…'**
+  /// **'FjeliaAI is thinking…'**
   String get coachThinking;
 
   /// No description provided for @coachCouldNotAnswer.
   ///
   /// In en, this message translates to:
-  /// **'The coach could not answer. The suggestion above still holds.'**
+  /// **'FjeliaAI could not answer. The suggestion above still holds.'**
   String get coachCouldNotAnswer;
 
   /// No description provided for @whySkip.
@@ -11174,7 +11174,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachSuggests.
   ///
   /// In en, this message translates to:
-  /// **'Coach suggests'**
+  /// **'FjeliaAI suggests'**
   String get coachSuggests;
 
   /// No description provided for @suggestionLabel.
@@ -11186,7 +11186,7 @@ abstract class AppLocalizations {
   /// No description provided for @askCoachShort.
   ///
   /// In en, this message translates to:
-  /// **'Ask coach'**
+  /// **'Ask FjeliaAI'**
   String get askCoachShort;
 
   /// No description provided for @otherDay.
@@ -13052,7 +13052,7 @@ abstract class AppLocalizations {
   /// No description provided for @ecgPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Stored on this device and included in your backups. Raw signals are not sent to the coach.'**
+  /// **'Stored on this device and included in your backups. Raw signals are not sent to FjeliaAI.'**
   String get ecgPrivacy;
 
   /// No description provided for @ecgLimitations.
@@ -14456,7 +14456,7 @@ abstract class AppLocalizations {
   /// No description provided for @ecgTrainingWarningBody.
   ///
   /// In en, this message translates to:
-  /// **'Fjelia does not read ECGs medically. The coach explains heart rate, HRV and signal quality for your training only. It says nothing about heart conditions or rhythm disorders: for that, export the recording and show it to a doctor.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now.\n\nHeart rate, HRV and signal quality go to the AI model chosen in AI settings.'**
+  /// **'Fjelia does not read ECGs medically. FjeliaAI explains heart rate, HRV and signal quality for your training only. It says nothing about heart conditions or rhythm disorders: for that, export the recording and show it to a doctor.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now.\n\nHeart rate, HRV and signal quality go to the AI model chosen in AI settings.'**
   String get ecgTrainingWarningBody;
 
   /// No description provided for @ecgQuestionTraining.
@@ -14678,7 +14678,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachMemoriesIntro.
   ///
   /// In en, this message translates to:
-  /// **'Tell your coach what it should always know. Your cards go along with every chat.'**
+  /// **'Tell FjeliaAI what it should always know. Your cards go along with every chat.'**
   String get coachMemoriesIntro;
 
   /// No description provided for @coachMemoryNew.
@@ -14702,7 +14702,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachMemoryBody.
   ///
   /// In en, this message translates to:
-  /// **'What should your coach know?'**
+  /// **'What should FjeliaAI know?'**
   String get coachMemoryBody;
 
   /// No description provided for @coachMemoryBodyHint.
@@ -14726,7 +14726,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachMemoryCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No cards} one{1 card in your coach\'s head} other{{count} cards in your coach\'s head}}'**
+  /// **'{count, plural, =0{No cards} one{1 card in FjeliaAI\'s memory} other{{count} cards in FjeliaAI\'s memory}}'**
   String coachMemoryCount(int count);
 
   /// Recording sheet sport: a Concept2 SkiErg (PM5), saved as Nordic skiing.
@@ -14762,7 +14762,7 @@ abstract class AppLocalizations {
   /// No description provided for @proTagline.
   ///
   /// In en, this message translates to:
-  /// **'Your coach. On pro level.'**
+  /// **'FjeliaAI. On pro level.'**
   String get proTagline;
 
   /// No description provided for @proBenefitCoach.
@@ -14774,7 +14774,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBenefitMemory.
   ///
   /// In en, this message translates to:
-  /// **'Memory Cards: what your coach should always know'**
+  /// **'Memory Cards: what FjeliaAI should always know'**
   String get proBenefitMemory;
 
   /// No description provided for @proBenefitEcg.
@@ -15068,7 +15068,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBenefitPlanCheck.
   ///
   /// In en, this message translates to:
-  /// **'Morning proposal and plan check: the coach reworks the day\'s training'**
+  /// **'Morning proposal and plan check: FjeliaAI reworks the day\'s training'**
   String get proBenefitPlanCheck;
 
   /// No description provided for @proBenefitReview.
@@ -15194,7 +15194,7 @@ abstract class AppLocalizations {
   /// No description provided for @proposalProCoach.
   ///
   /// In en, this message translates to:
-  /// **'Coach writes the morning push'**
+  /// **'FjeliaAI writes the morning push'**
   String get proposalProCoach;
 
   /// No description provided for @proposalProCoachHint.
@@ -15206,7 +15206,7 @@ abstract class AppLocalizations {
   /// No description provided for @proCoachAskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Coach writes the morning push?'**
+  /// **'FjeliaAI writes the morning push?'**
   String get proCoachAskTitle;
 
   /// No description provided for @proCoachAskBody.
@@ -15236,7 +15236,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachRevisionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Coach proposal'**
+  /// **'FjeliaAI proposal'**
   String get coachRevisionLabel;
 
   /// No description provided for @revisionBefore.
@@ -15308,7 +15308,7 @@ abstract class AppLocalizations {
   /// No description provided for @proposalCoachUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The coach could not be reached just now; this is the proposal by the rules.'**
+  /// **'FjeliaAI could not be reached just now; this is the proposal by the rules.'**
   String get proposalCoachUnavailable;
 
   /// No description provided for @revisionKeep.
@@ -15380,7 +15380,7 @@ abstract class AppLocalizations {
   /// No description provided for @feelingAsking.
   ///
   /// In en, this message translates to:
-  /// **'The coach is thinking again…'**
+  /// **'FjeliaAI is thinking again…'**
   String get feelingAsking;
 
   /// No description provided for @proSwitchTitle.
@@ -15392,13 +15392,13 @@ abstract class AppLocalizations {
   /// No description provided for @proSwitchBody.
   ///
   /// In en, this message translates to:
-  /// **'Your FjeliaPro subscription is active. Should the coach use ProAI from now on instead of {provider}?'**
+  /// **'Your FjeliaPro subscription is active. Should FjeliaAI use ProAI from now on instead of {provider}?'**
   String proSwitchBody(String provider);
 
   /// No description provided for @proAiRouting.
   ///
   /// In en, this message translates to:
-  /// **'FjeliaPro uses a more powerful AI for race and season plans. Your coach and daily training suggestions use the regular Pro model.'**
+  /// **'FjeliaPro uses a more powerful AI for race and season plans. FjeliaAI and the daily training suggestions use the regular Pro model.'**
   String get proAiRouting;
 
   /// No description provided for @proActiveUntilShort.
@@ -17058,7 +17058,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachMessage.
   ///
   /// In en, this message translates to:
-  /// **'Coach message'**
+  /// **'FjeliaAI message'**
   String get coachMessage;
 
   /// No description provided for @coachDayTitle.
@@ -17070,7 +17070,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachDayEmpty.
   ///
   /// In en, this message translates to:
-  /// **'The coach left no briefing for this day.'**
+  /// **'FjeliaAI left no briefing for this day.'**
   String get coachDayEmpty;
 
   /// No description provided for @coachDayKept.
@@ -17088,7 +17088,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachDayMessages.
   ///
   /// In en, this message translates to:
-  /// **'Coach messages during the day'**
+  /// **'FjeliaAI messages during the day'**
   String get coachDayMessages;
 
   /// No description provided for @coachDayMessagesHint.
@@ -17100,7 +17100,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBriefing.
   ///
   /// In en, this message translates to:
-  /// **'Coach writes the briefing'**
+  /// **'FjeliaAI writes the briefing'**
   String get proBriefing;
 
   /// No description provided for @proBriefingHint.

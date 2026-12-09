@@ -6000,7 +6000,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get aiOnboardingStep => 'Stap 2 van 3';
 
   @override
-  String get aiOnboardingTitle => 'Jouw coach.\nOp jouw manier.';
+  String get aiOnboardingTitle => 'FjeliaAI.\nOp jouw manier.';
 
   @override
   String get aiOnboardingSubtitle =>
@@ -6312,11 +6312,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get coachThinking => 'De coach denkt na…';
+  String get coachThinking => 'FjeliaAI denkt na…';
 
   @override
   String get coachCouldNotAnswer =>
-      'De coach kon niet antwoorden. Het voorstel hierboven blijft staan.';
+      'FjeliaAI kon niet antwoorden. Het voorstel hierboven blijft staan.';
 
   @override
   String get whySkip => 'Waarom overslaan?';
@@ -6366,13 +6366,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nowLabel => 'nu';
 
   @override
-  String get coachSuggests => 'Coach stelt voor';
+  String get coachSuggests => 'FjeliaAI stelt voor';
 
   @override
   String get suggestionLabel => 'Voorstel';
 
   @override
-  String get askCoachShort => 'Vraag coach';
+  String get askCoachShort => 'Vraag het FjeliaAI';
 
   @override
   String get otherDay => 'Andere dag';
@@ -7582,7 +7582,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ecgPrivacy =>
-      'Opgeslagen op dit apparaat en opgenomen in je back-ups. Ruwe signalen worden niet naar de coach gestuurd.';
+      'Opgeslagen op dit apparaat en opgenomen in je back-ups. Ruwe signalen worden niet naar FjeliaAI gestuurd.';
 
   @override
   String get ecgLimitations =>
@@ -8379,7 +8379,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ecgTrainingWarningBody =>
-      'Fjelia leest ECG\'s niet medisch. De coach legt hartslag, HRV en signaalkwaliteit alleen uit voor je training. Hij zegt niets over hartaandoeningen of ritmestoornissen: exporteer daarvoor de opname en laat haar aan een arts zien.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112.\n\nHartslag, HRV en signaalkwaliteit gaan naar het AI-model dat in de AI-instellingen is gekozen.';
+      'Fjelia leest ECG\'s niet medisch. FjeliaAI legt hartslag, HRV en signaalkwaliteit alleen uit voor je training. Ze zegt niets over hartaandoeningen of ritmestoornissen: exporteer daarvoor de opname en laat haar aan een arts zien.\n\nPijn of druk op de borst, kortademigheid, pijn in arm, kaak of rug, koud zweet of flauwvallen: bel nu 112.\n\nHartslag, HRV en signaalkwaliteit gaan naar het AI-model dat in de AI-instellingen is gekozen.';
 
   @override
   String get ecgQuestionTraining => 'Wat zegt mijn ECG over mijn training?';
@@ -8522,7 +8522,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get coachMemoriesIntro =>
-      'Vertel je coach wat hij altijd moet weten. Je kaarten gaan bij elke chat mee.';
+      'Vertel FjeliaAI wat ze altijd moet weten. Je kaarten gaan bij elke chat mee.';
 
   @override
   String get coachMemoryNew => 'Nieuwe kaart';
@@ -8534,7 +8534,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get coachMemoryTitleHint => 'bijv. Linkerknie';
 
   @override
-  String get coachMemoryBody => 'Wat moet je coach weten?';
+  String get coachMemoryBody => 'Wat moet FjeliaAI weten?';
 
   @override
   String get coachMemoryBodyHint =>
@@ -8551,8 +8551,8 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count kaarten in het hoofd van je coach',
-      one: '1 kaart in het hoofd van je coach',
+      other: '$count kaarten in het geheugen van FjeliaAI',
+      one: '1 kaart in het geheugen van FjeliaAI',
       zero: 'Geen kaarten',
     );
     return '$_temp0';
@@ -8576,14 +8576,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get weatherDayTotal => 'Totaal voor de dag';
 
   @override
-  String get proTagline => 'Je coach. Op pro-niveau.';
+  String get proTagline => 'FjeliaAI. Op pro-niveau.';
 
   @override
   String get proBenefitCoach =>
       'FjeliaAI met het Pro-model: sneller, grondiger, met een eigen budget';
 
   @override
-  String get proBenefitMemory => 'Memory Cards: wat je coach altijd moet weten';
+  String get proBenefitMemory => 'Memory Cards: wat FjeliaAI altijd moet weten';
 
   @override
   String get proBenefitEcg => 'Gedetailleerde ECG-analyse';
@@ -8758,7 +8758,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get proBenefitPlanCheck =>
-      'Ochtendvoorstel en plancheck: de coach herwerkt de training van de dag';
+      'Ochtendvoorstel en plancheck: FjeliaAI herwerkt de training van de dag';
 
   @override
   String get proBenefitReview => 'Weekoverzicht en seizoensanalyse';
@@ -8828,14 +8828,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get proposalProCoach => 'De coach schrijft de ochtendmelding';
+  String get proposalProCoach => 'FjeliaAI schrijft de ochtendmelding';
 
   @override
   String get proposalProCoachHint =>
       'FjeliaPro: de readiness, het plan en de gezondheidscontext van vandaag gaan naar Fjelia AI Pro, dat het voorstel kort na de ochtendsynchronisatie formuleert.';
 
   @override
-  String get proCoachAskTitle => 'Coach schrijft de ochtendmelding?';
+  String get proCoachAskTitle => 'FjeliaAI schrijft de ochtendmelding?';
 
   @override
   String get proCoachAskBody =>
@@ -8851,7 +8851,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get heatShort => 'Hitte';
 
   @override
-  String get coachRevisionLabel => 'Voorstel van de coach';
+  String get coachRevisionLabel => 'Voorstel van FjeliaAI';
 
   @override
   String get revisionBefore => 'Voor';
@@ -8893,7 +8893,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get proposalCoachUnavailable =>
-      'De coach was nu niet bereikbaar; dit is het voorstel volgens de regels.';
+      'FjeliaAI was nu niet bereikbaar; dit is het voorstel volgens de regels.';
 
   @override
   String get revisionKeep => 'Blijft zoals gepland';
@@ -8931,19 +8931,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feelingShort => 'Weinig tijd';
 
   @override
-  String get feelingAsking => 'De coach denkt opnieuw na…';
+  String get feelingAsking => 'FjeliaAI denkt opnieuw na…';
 
   @override
   String get proSwitchTitle => 'ProAI gebruiken?';
 
   @override
   String proSwitchBody(String provider) {
-    return 'Je FjeliaPro-abonnement is actief. Moet de coach vanaf nu ProAI gebruiken in plaats van $provider?';
+    return 'Je FjeliaPro-abonnement is actief. Moet FjeliaAI vanaf nu ProAI gebruiken in plaats van $provider?';
   }
 
   @override
   String get proAiRouting =>
-      'FjeliaPro gebruikt een krachtigere AI voor wedstrijd- en seizoensplannen. Je coach en de dagelijkse trainingsvoorstellen gebruiken het gewone Pro-model.';
+      'FjeliaPro gebruikt een krachtigere AI voor wedstrijd- en seizoensplannen. FjeliaAI en de dagelijkse trainingsvoorstellen gebruiken het gewone Pro-model.';
 
   @override
   String proActiveUntilShort(String date) {
@@ -9934,7 +9934,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get coachMessage => 'Bericht van de coach';
+  String get coachMessage => 'Bericht van FjeliaAI';
 
   @override
   String coachDayTitle(String date) {
@@ -9943,7 +9943,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get coachDayEmpty =>
-      'De coach liet voor deze dag geen briefing achter.';
+      'FjeliaAI liet voor deze dag geen briefing achter.';
 
   @override
   String get coachDayKept => 'Briefings blijven 400 dagen op dit apparaat.';
@@ -9954,14 +9954,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get coachDayMessages => 'Berichten van de coach overdag';
+  String get coachDayMessages => 'Berichten van FjeliaAI overdag';
 
   @override
   String get coachDayMessagesHint =>
       'FjeliaPro: als je stress duidelijk stijgt of je energie laag wordt, gaan de waarden van vandaag en de gezondheidssamenvatting naar Fjelia AI Pro, dat een kort bericht op Home achterlaat. Maximaal 3 per dag, geen meldingen.';
 
   @override
-  String get proBriefing => 'Coach schrijft de briefing';
+  String get proBriefing => 'FjeliaAI schrijft de briefing';
 
   @override
   String get proBriefingHint =>

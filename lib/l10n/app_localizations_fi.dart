@@ -5995,7 +5995,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get aiOnboardingStep => 'Vaihe 2/3';
 
   @override
-  String get aiOnboardingTitle => 'Valmentajasi.\nSinun tavallasi.';
+  String get aiOnboardingTitle => 'FjeliaAI.\nSinun tavallasi.';
 
   @override
   String get aiOnboardingSubtitle =>
@@ -6308,11 +6308,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get coachThinking => 'Valmentaja miettii…';
+  String get coachThinking => 'FjeliaAI miettii…';
 
   @override
   String get coachCouldNotAnswer =>
-      'Valmentaja ei voinut vastata. Yllä oleva ehdotus on yhä voimassa.';
+      'FjeliaAI ei voinut vastata. Yllä oleva ehdotus on yhä voimassa.';
 
   @override
   String get whySkip => 'Miksi ohitat?';
@@ -6362,13 +6362,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get nowLabel => 'nyt';
 
   @override
-  String get coachSuggests => 'Valmentaja ehdottaa';
+  String get coachSuggests => 'FjeliaAI ehdottaa';
 
   @override
   String get suggestionLabel => 'Ehdotus';
 
   @override
-  String get askCoachShort => 'Kysy valmentajalta';
+  String get askCoachShort => 'Kysy FjeliaAI:lta';
 
   @override
   String get otherDay => 'Toinen päivä';
@@ -7551,7 +7551,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ecgPrivacy =>
-      'Tallennetaan tälle laitteelle ja sisällytetään varmuuskopioihin. Raakasignaaleja ei lähetetä valmentajalle.';
+      'Tallennetaan tälle laitteelle ja sisällytetään varmuuskopioihin. Raakasignaaleja ei lähetetä FjeliaAI:lle.';
 
   @override
   String get ecgLimitations =>
@@ -8345,7 +8345,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ecgTrainingWarningBody =>
-      'Fjelia ei tulkitse EKG:tä lääketieteellisesti. Valmentaja selittää vain sykkeen, HRV:n ja signaalin laadun harjoittelua varten. Sydänsairauksista tai rytmihäiriöistä se ei sano mitään: vie tallenne ja näytä se lääkärille.\n\nRintakipu tai puristus, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112.\n\nSyke, HRV ja signaalin laatu lähetetään tekoälyasetuksissa valitulle mallille.';
+      'Fjelia ei tulkitse EKG:tä lääketieteellisesti. FjeliaAI selittää vain sykkeen, HRV:n ja signaalin laadun harjoittelua varten. Sydänsairauksista tai rytmihäiriöistä se ei sano mitään: vie tallenne ja näytä se lääkärille.\n\nRintakipu tai puristus, hengenahdistus, kipu käsivarressa, leuassa tai selässä, kylmä hiki tai pyörtyminen: soita heti 112.\n\nSyke, HRV ja signaalin laatu lähetetään tekoälyasetuksissa valitulle mallille.';
 
   @override
   String get ecgQuestionTraining => 'Mitä EKG:ni kertoo harjoittelusta?';
@@ -8488,7 +8488,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get coachMemoriesIntro =>
-      'Kerro valmentajallesi, mitä sen pitää aina tietää. Korttisi kulkevat jokaisessa keskustelussa mukana.';
+      'Kerro FjeliaAI:lle, mitä sen pitää aina tietää. Korttisi kulkevat jokaisessa keskustelussa mukana.';
 
   @override
   String get coachMemoryNew => 'Uusi kortti';
@@ -8500,7 +8500,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get coachMemoryTitleHint => 'esim. Vasen polvi';
 
   @override
-  String get coachMemoryBody => 'Mitä valmentajasi pitää tietää?';
+  String get coachMemoryBody => 'Mitä FjeliaAI:n pitää tietää?';
 
   @override
   String get coachMemoryBodyHint =>
@@ -8517,8 +8517,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count korttia valmentajasi muistissa',
-      one: '1 kortti valmentajasi muistissa',
+      other: '$count korttia FjeliaAI:n muistissa',
+      one: '1 kortti FjeliaAI:n muistissa',
       zero: 'Ei kortteja',
     );
     return '$_temp0';
@@ -8542,7 +8542,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get weatherDayTotal => 'Päivän yhteensä';
 
   @override
-  String get proTagline => 'Valmentajasi. Pro-tasolla.';
+  String get proTagline => 'FjeliaAI. Pro-tasolla.';
 
   @override
   String get proBenefitCoach =>
@@ -8550,7 +8550,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get proBenefitMemory =>
-      'Muistikortit: mitä valmentajasi pitää aina tietää';
+      'Muistikortit: mitä FjeliaAI:n pitää aina tietää';
 
   @override
   String get proBenefitEcg => 'Yksityiskohtainen EKG-analyysi';
@@ -8726,7 +8726,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get proBenefitPlanCheck =>
-      'Aamuehdotus ja suunnitelman tarkistus: valmentaja muokkaa päivän harjoituksen';
+      'Aamuehdotus ja suunnitelman tarkistus: FjeliaAI muokkaa päivän harjoituksen';
 
   @override
   String get proBenefitReview => 'Viikkokatsaus ja kausianalyysi';
@@ -8797,14 +8797,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get proposalProCoach => 'Valmentaja kirjoittaa aamuilmoituksen';
+  String get proposalProCoach => 'FjeliaAI kirjoittaa aamuilmoituksen';
 
   @override
   String get proposalProCoachHint =>
       'FjeliaPro: tämän päivän valmius, suunnitelma ja terveystiedot lähetetään Fjelia AI Prolle, joka muotoilee ehdotuksen pian aamun synkronoinnin jälkeen.';
 
   @override
-  String get proCoachAskTitle => 'Kirjoittaako valmentaja aamuilmoituksen?';
+  String get proCoachAskTitle => 'Kirjoittaako FjeliaAI aamuilmoituksen?';
 
   @override
   String get proCoachAskBody =>
@@ -8820,7 +8820,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get heatShort => 'Helle';
 
   @override
-  String get coachRevisionLabel => 'Valmentajan ehdotus';
+  String get coachRevisionLabel => 'FjeliaAI:n ehdotus';
 
   @override
   String get revisionBefore => 'Ennen';
@@ -8862,7 +8862,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get proposalCoachUnavailable =>
-      'Valmentajaa ei juuri nyt tavoitettu; tämä on sääntöjen mukainen ehdotus.';
+      'FjeliaAI:ta ei juuri nyt tavoitettu; tämä on sääntöjen mukainen ehdotus.';
 
   @override
   String get revisionKeep => 'Pysyy suunnitellusti';
@@ -8900,19 +8900,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get feelingShort => 'Vähän aikaa';
 
   @override
-  String get feelingAsking => 'Valmentaja miettii uudelleen…';
+  String get feelingAsking => 'FjeliaAI miettii uudelleen…';
 
   @override
   String get proSwitchTitle => 'Vaihdetaanko ProAI:hin?';
 
   @override
   String proSwitchBody(String provider) {
-    return 'FjeliaPro-tilauksesi on voimassa. Käyttääkö valmentaja tästä lähtien ProAI:ta palvelun $provider sijaan?';
+    return 'FjeliaPro-tilauksesi on voimassa. Käyttääkö FjeliaAI tästä lähtien ProAI:ta palvelun $provider sijaan?';
   }
 
   @override
   String get proAiRouting =>
-      'Valmentaja ja päivittäiset ehdotukset käyttävät ProAI:ta; kisasuunnitelma ja kausianalyysi käyttävät itsestään suurempaa ProAI-deepiä.';
+      'FjeliaAI ja päivittäiset ehdotukset käyttävät ProAI:ta; kisasuunnitelma ja kausianalyysi käyttävät itsestään suurempaa ProAI-deepiä.';
 
   @override
   String proActiveUntilShort(String date) {
@@ -9900,7 +9900,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get coachMessage => 'Valmentajan viesti';
+  String get coachMessage => 'FjeliaAI:n viesti';
 
   @override
   String coachDayTitle(String date) {
@@ -9908,8 +9908,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get coachDayEmpty =>
-      'Valmentaja ei jättänyt tälle päivälle katsausta.';
+  String get coachDayEmpty => 'FjeliaAI ei jättänyt tälle päivälle katsausta.';
 
   @override
   String get coachDayKept => 'Katsaukset säilyvät tällä laitteella 400 päivää.';
@@ -9920,14 +9919,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get coachDayMessages => 'Valmentajan viestit päivän aikana';
+  String get coachDayMessages => 'FjeliaAI:n viestit päivän aikana';
 
   @override
   String get coachDayMessagesHint =>
       'FjeliaPro: kun stressisi nousee selvästi tai energia käy vähiin, päivän arvot ja terveysyhteenveto lähtevät Fjelia AI Prolle, joka jättää lyhyen viestin Koti-näkymään. Enintään 3 päivässä, ei ilmoituksia.';
 
   @override
-  String get proBriefing => 'Valmentaja kirjoittaa katsauksen';
+  String get proBriefing => 'FjeliaAI kirjoittaa katsauksen';
 
   @override
   String get proBriefingHint =>

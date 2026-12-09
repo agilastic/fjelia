@@ -126,7 +126,7 @@ void main() {
     // The minutes are in the title already.
     expect(find.text('missed today'), findsOneWidget);
     // A cloud coach waits for an explicit tap, under the provider's name.
-    expect(find.text('Ask coach'), findsOneWidget);
+    expect(find.text('Ask FjeliaAI'), findsOneWidget);
     expect(find.textContaining('Free AI'), findsOneWidget);
     expect(tester.takeException(), isNull);
 

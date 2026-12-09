@@ -5951,7 +5951,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiOnboardingStep => 'Step 2 of 3';
 
   @override
-  String get aiOnboardingTitle => 'Your coach.\nYour way.';
+  String get aiOnboardingTitle => 'FjeliaAI.\nYour way.';
 
   @override
   String get aiOnboardingSubtitle =>
@@ -6262,11 +6262,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coachThinking => 'The coach is thinking…';
+  String get coachThinking => 'FjeliaAI is thinking…';
 
   @override
   String get coachCouldNotAnswer =>
-      'The coach could not answer. The suggestion above still holds.';
+      'FjeliaAI could not answer. The suggestion above still holds.';
 
   @override
   String get whySkip => 'Why skip it?';
@@ -6316,13 +6316,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nowLabel => 'now';
 
   @override
-  String get coachSuggests => 'Coach suggests';
+  String get coachSuggests => 'FjeliaAI suggests';
 
   @override
   String get suggestionLabel => 'Suggestion';
 
   @override
-  String get askCoachShort => 'Ask coach';
+  String get askCoachShort => 'Ask FjeliaAI';
 
   @override
   String get otherDay => 'Other day';
@@ -7522,7 +7522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ecgPrivacy =>
-      'Stored on this device and included in your backups. Raw signals are not sent to the coach.';
+      'Stored on this device and included in your backups. Raw signals are not sent to FjeliaAI.';
 
   @override
   String get ecgLimitations =>
@@ -8316,7 +8316,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ecgTrainingWarningBody =>
-      'Fjelia does not read ECGs medically. The coach explains heart rate, HRV and signal quality for your training only. It says nothing about heart conditions or rhythm disorders: for that, export the recording and show it to a doctor.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now.\n\nHeart rate, HRV and signal quality go to the AI model chosen in AI settings.';
+      'Fjelia does not read ECGs medically. FjeliaAI explains heart rate, HRV and signal quality for your training only. It says nothing about heart conditions or rhythm disorders: for that, export the recording and show it to a doctor.\n\nChest pain or pressure, shortness of breath, pain in the arm, jaw or back, cold sweat or fainting: call 999 or 112 now.\n\nHeart rate, HRV and signal quality go to the AI model chosen in AI settings.';
 
   @override
   String get ecgQuestionTraining => 'What does my ECG say for training?';
@@ -8459,7 +8459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachMemoriesIntro =>
-      'Tell your coach what it should always know. Your cards go along with every chat.';
+      'Tell FjeliaAI what it should always know. Your cards go along with every chat.';
 
   @override
   String get coachMemoryNew => 'New card';
@@ -8471,7 +8471,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coachMemoryTitleHint => 'e.g. Left knee';
 
   @override
-  String get coachMemoryBody => 'What should your coach know?';
+  String get coachMemoryBody => 'What should FjeliaAI know?';
 
   @override
   String get coachMemoryBodyHint =>
@@ -8488,8 +8488,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cards in your coach\'s head',
-      one: '1 card in your coach\'s head',
+      other: '$count cards in FjeliaAI\'s memory',
+      one: '1 card in FjeliaAI\'s memory',
       zero: 'No cards',
     );
     return '$_temp0';
@@ -8513,7 +8513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherDayTotal => 'Total for the day';
 
   @override
-  String get proTagline => 'Your coach. On pro level.';
+  String get proTagline => 'FjeliaAI. On pro level.';
 
   @override
   String get proBenefitCoach =>
@@ -8521,7 +8521,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBenefitMemory =>
-      'Memory Cards: what your coach should always know';
+      'Memory Cards: what FjeliaAI should always know';
 
   @override
   String get proBenefitEcg => 'Detailed ECG analysis';
@@ -8697,7 +8697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBenefitPlanCheck =>
-      'Morning proposal and plan check: the coach reworks the day\'s training';
+      'Morning proposal and plan check: FjeliaAI reworks the day\'s training';
 
   @override
   String get proBenefitReview => 'Weekly review and season analysis';
@@ -8767,14 +8767,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get proposalProCoach => 'Coach writes the morning push';
+  String get proposalProCoach => 'FjeliaAI writes the morning push';
 
   @override
   String get proposalProCoachHint =>
       'FjeliaPro: today\'s readiness, plan and health context go to Fjelia AI Pro, which words the proposal shortly after the morning sync.';
 
   @override
-  String get proCoachAskTitle => 'Coach writes the morning push?';
+  String get proCoachAskTitle => 'FjeliaAI writes the morning push?';
 
   @override
   String get proCoachAskBody =>
@@ -8790,7 +8790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heatShort => 'Heat';
 
   @override
-  String get coachRevisionLabel => 'Coach proposal';
+  String get coachRevisionLabel => 'FjeliaAI proposal';
 
   @override
   String get revisionBefore => 'Before';
@@ -8832,7 +8832,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proposalCoachUnavailable =>
-      'The coach could not be reached just now; this is the proposal by the rules.';
+      'FjeliaAI could not be reached just now; this is the proposal by the rules.';
 
   @override
   String get revisionKeep => 'Stays as planned';
@@ -8870,19 +8870,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feelingShort => 'Short on time';
 
   @override
-  String get feelingAsking => 'The coach is thinking again…';
+  String get feelingAsking => 'FjeliaAI is thinking again…';
 
   @override
   String get proSwitchTitle => 'Use ProAI?';
 
   @override
   String proSwitchBody(String provider) {
-    return 'Your FjeliaPro subscription is active. Should the coach use ProAI from now on instead of $provider?';
+    return 'Your FjeliaPro subscription is active. Should FjeliaAI use ProAI from now on instead of $provider?';
   }
 
   @override
   String get proAiRouting =>
-      'FjeliaPro uses a more powerful AI for race and season plans. Your coach and daily training suggestions use the regular Pro model.';
+      'FjeliaPro uses a more powerful AI for race and season plans. FjeliaAI and the daily training suggestions use the regular Pro model.';
 
   @override
   String proActiveUntilShort(String date) {
@@ -9866,7 +9866,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coachMessage => 'Coach message';
+  String get coachMessage => 'FjeliaAI message';
 
   @override
   String coachDayTitle(String date) {
@@ -9874,7 +9874,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coachDayEmpty => 'The coach left no briefing for this day.';
+  String get coachDayEmpty => 'FjeliaAI left no briefing for this day.';
 
   @override
   String get coachDayKept => 'Briefings are kept on this device for 400 days.';
@@ -9885,14 +9885,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coachDayMessages => 'Coach messages during the day';
+  String get coachDayMessages => 'FjeliaAI messages during the day';
 
   @override
   String get coachDayMessagesHint =>
       'FjeliaPro: when your stress rises clearly or your energy runs low, today\'s values and the health summary go to Fjelia AI Pro, which leaves a short message on Home. At most 3 a day, no pushes.';
 
   @override
-  String get proBriefing => 'Coach writes the briefing';
+  String get proBriefing => 'FjeliaAI writes the briefing';
 
   @override
   String get proBriefingHint =>

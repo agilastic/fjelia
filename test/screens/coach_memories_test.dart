@@ -197,7 +197,7 @@ void main() {
       await settle();
     }
     expect(find.text('Left knee'), findsOneWidget);
-    expect(find.text("1 card in your coach's head"), findsOneWidget);
+    expect(find.text("1 card in FjeliaAI's memory"), findsOneWidget);
     expect(
       (await tester.runAsync(db.coachMemoryList))!.single.body,
       'Downhill hurts.',
