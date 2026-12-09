@@ -130,6 +130,13 @@ class HiloAutoMeasurement {
     log('[HiloAuto] start until=${_state.until!.toIso8601String()}');
     await _keepAwake(true);
     await _keepCuff(true);
+    // Stopped while the session was still opening (a permission prompt):
+    // what opened after the stop is closed again.
+    if (run != _run) {
+      await _keepCuff(false);
+      await _keepAwake(false);
+      return;
+    }
     var tries = 0;
     while (run == _run) {
       final wait = _state.next!.difference(_now());
@@ -215,7 +222,11 @@ class HiloAutoMeasurement {
       ),
     );
     log('[HiloAuto] stop');
-    if (service.calibrationState.running) await service.cancelCalibration();
+    try {
+      if (service.calibrationState.running) await service.cancelCalibration();
+    } catch (e) {
+      log('[HiloAuto] cancel failed: ${e.runtimeType}');
+    }
     await _keepCuff(false);
     await _keepAwake(false);
   }

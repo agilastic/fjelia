@@ -132,6 +132,48 @@ void main() {
     expect(service.cuff, [true, false]);
   });
 
+  test(
+    'a stop while the background session is still opening, or with a '
+    'cancel that fails, leaves neither the session nor the cuff kept',
+    () async {
+      final service = FakeService(() => now);
+      final opening = Completer<void>();
+      final awake = <bool>[];
+      final auto = HiloAutoMeasurement(
+        service,
+        now: () => now,
+        delay: wait,
+        keepAwake: (on) async {
+          // The first call waits like a location permission prompt.
+          if (on) await opening.future;
+          awake.add(on);
+        },
+      );
+      final day = auto.start();
+      await Future<void>.delayed(Duration.zero);
+      await auto.stop();
+      opening.complete();
+      await day;
+      expect(awake.last, isFalse);
+      expect(service.cuff.last, isFalse);
+      expect(service.at, isEmpty);
+
+      final failing = _FailingCancel(() => now)..hold = Completer<void>();
+      final released = <bool>[];
+      final second = HiloAutoMeasurement(
+        failing,
+        now: () => now,
+        delay: wait,
+        keepAwake: (on) async => released.add(on),
+      );
+      unawaited(second.start());
+      await Future<void>.delayed(Duration.zero);
+      await second.stop();
+      expect(released, [true, false]);
+      expect(failing.cuff, [true, false]);
+    },
+  );
+
   test('a screen that cannot be kept on does not stop the day', () async {
     final service = FakeService(() => now);
     final auto = HiloAutoMeasurement(
@@ -234,4 +276,11 @@ void main() {
       notifier.dispose();
     }
   });
+}
+
+class _FailingCancel extends FakeService {
+  _FailingCancel(super.clock);
+
+  @override
+  Future<void> cancelCalibration() async => throw StateError('gone');
 }
