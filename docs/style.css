@@ -3760,3 +3760,9 @@ footer.site .footer-col nav {
     gap: 10px 18px
   }
 }
+
+/* A smaller title, so the app comes up into view. */
+.hero-copy h1 { font-size: clamp(44px,4.6vw,70px); line-height: 1.02 }
+.hero-copy h1 + .hero-download { margin-top: 28px }
+@media(max-width:1050px) { .hero-copy h1 { font-size: clamp(40px,6vw,58px) } }
+@media(max-width:560px) { .hero-copy h1 { font-size: clamp(34px,9vw,44px) } }
