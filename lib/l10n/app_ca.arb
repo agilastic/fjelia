@@ -4801,5 +4801,10 @@
   "courseWeatherHeadwind": "vent en contra {kmh} km/h",
   "courseWeatherTailwind": "vent a favor {kmh} km/h",
   "courseWeatherCrosswind": "vent lateral {kmh} km/h",
-  "courseWeatherDark": "fosc"
+  "courseWeatherDark": "fosc",
+  "bpNow": "ara",
+  "bpTileRange": "Interval",
+  "bpTileNight": "Nit",
+  "bpSourceOffline": "fora de línia",
+  "bpPulse": "pols {bpm}"
 }

@@ -4801,5 +4801,10 @@
   "courseWeatherHeadwind": "motvind {kmh} km/h",
   "courseWeatherTailwind": "medvind {kmh} km/h",
   "courseWeatherCrosswind": "sidevind {kmh} km/h",
-  "courseWeatherDark": "mørkt"
+  "courseWeatherDark": "mørkt",
+  "bpNow": "nå",
+  "bpTileRange": "Intervall",
+  "bpTileNight": "Natt",
+  "bpSourceOffline": "frakoblet",
+  "bpPulse": "puls {bpm}"
 }

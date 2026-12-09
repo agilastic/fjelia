@@ -4801,5 +4801,10 @@
   "courseWeatherHeadwind": "protivietor {kmh} km/h",
   "courseWeatherTailwind": "zadný vietor {kmh} km/h",
   "courseWeatherCrosswind": "bočný vietor {kmh} km/h",
-  "courseWeatherDark": "tma"
+  "courseWeatherDark": "tma",
+  "bpNow": "teraz",
+  "bpTileRange": "Rozsah",
+  "bpTileNight": "Noc",
+  "bpSourceOffline": "offline",
+  "bpPulse": "pulz {bpm}"
 }

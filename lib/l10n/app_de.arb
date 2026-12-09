@@ -4834,5 +4834,10 @@
   "courseWeatherHeadwind": "Gegenwind {kmh} km/h",
   "courseWeatherTailwind": "Rückenwind {kmh} km/h",
   "courseWeatherCrosswind": "Seitenwind {kmh} km/h",
-  "courseWeatherDark": "dunkel"
+  "courseWeatherDark": "dunkel",
+  "bpNow": "jetzt",
+  "bpTileRange": "Bereich",
+  "bpTileNight": "Nacht",
+  "bpSourceOffline": "offline",
+  "bpPulse": "Puls {bpm}"
 }

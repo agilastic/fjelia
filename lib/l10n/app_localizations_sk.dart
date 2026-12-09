@@ -11570,4 +11570,21 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'tma';
+
+  @override
+  String get bpNow => 'teraz';
+
+  @override
+  String get bpTileRange => 'Rozsah';
+
+  @override
+  String get bpTileNight => 'Noc';
+
+  @override
+  String get bpSourceOffline => 'offline';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'pulz $bpm';
+  }
 }

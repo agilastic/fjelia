@@ -5964,5 +5964,10 @@
   "courseWeatherHeadwind": "tegenwind {kmh} km/h",
   "courseWeatherTailwind": "rugwind {kmh} km/h",
   "courseWeatherCrosswind": "zijwind {kmh} km/h",
-  "courseWeatherDark": "donker"
+  "courseWeatherDark": "donker",
+  "bpNow": "nu",
+  "bpTileRange": "Bereik",
+  "bpTileNight": "Nacht",
+  "bpSourceOffline": "offline",
+  "bpPulse": "pols {bpm}"
 }

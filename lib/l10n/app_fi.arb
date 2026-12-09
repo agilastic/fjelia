@@ -4801,5 +4801,10 @@
   "courseWeatherHeadwind": "vastatuuli {kmh} km/h",
   "courseWeatherTailwind": "myötätuuli {kmh} km/h",
   "courseWeatherCrosswind": "sivutuuli {kmh} km/h",
-  "courseWeatherDark": "pimeää"
+  "courseWeatherDark": "pimeää",
+  "bpNow": "nyt",
+  "bpTileRange": "Vaihteluväli",
+  "bpTileNight": "Yö",
+  "bpSourceOffline": "offline",
+  "bpPulse": "pulssi {bpm}"
 }

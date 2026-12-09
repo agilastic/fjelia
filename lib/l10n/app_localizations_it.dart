@@ -11576,4 +11576,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'buio';
+
+  @override
+  String get bpNow => 'adesso';
+
+  @override
+  String get bpTileRange => 'Intervallo';
+
+  @override
+  String get bpTileNight => 'Notte';
+
+  @override
+  String get bpSourceOffline => 'offline';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'polso $bpm';
+  }
 }

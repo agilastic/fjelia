@@ -11594,4 +11594,21 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'fosc';
+
+  @override
+  String get bpNow => 'ara';
+
+  @override
+  String get bpTileRange => 'Interval';
+
+  @override
+  String get bpTileNight => 'Nit';
+
+  @override
+  String get bpSourceOffline => 'fora de línia';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'pols $bpm';
+  }
 }

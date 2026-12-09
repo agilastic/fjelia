@@ -1372,6 +1372,19 @@ void main() {
             ),
     ]);
     await render(tester, const BpScreen(), 'blood-pressure');
+    // One card for the latest reading, three figures under it: the day's
+    // range, the night (2 h readings) and the last cuff reading.
+    expect(find.byKey(const ValueKey('bp-header')), findsOneWidget);
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('bp-header-caption')))
+          .data,
+      contains('pulse 60'),
+    );
+    expect(find.text('TODAY'), findsOneWidget);
+    expect(find.text('NIGHT'), findsOneWidget);
+    expect(find.text('CUFF READING'), findsOneWidget);
+    expect(find.text('Night Dipping'), findsNothing);
     await tester.scrollUntilVisible(
       find.text('HOURLY VARIATION'),
       150,

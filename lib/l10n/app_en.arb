@@ -6338,5 +6338,11 @@
   "@courseWeatherTailwind": {"placeholders": {"kmh": {"type": "int"}}},
   "courseWeatherCrosswind": "crosswind {kmh} km/h",
   "@courseWeatherCrosswind": {"placeholders": {"kmh": {"type": "int"}}},
-  "courseWeatherDark": "dark"
+  "courseWeatherDark": "dark",
+  "bpNow": "now",
+  "bpTileRange": "Range",
+  "bpTileNight": "Night",
+  "bpSourceOffline": "offline",
+  "bpPulse": "pulse {bpm}",
+  "@bpPulse": {"placeholders": {"bpm": {"type": "int"}}}
 }

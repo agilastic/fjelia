@@ -466,4 +466,70 @@ void main() {
     expect(find.text('Cuff 136/79 mmHg · 1 reading'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a day shows the hours around its data and the present, '
+      'fullscreen the whole day', (tester) async {
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final day = DateTime(2026, 12, 9);
+    final buckets = bpVariationBuckets(
+      [
+        for (var h = 0; h < 8; h++)
+          reading(DateTime(2026, 12, 9, h, 20), 122 + h, 63 + h),
+      ],
+      day,
+      day.add(const Duration(days: 1)),
+      BpPeriod.day,
+    );
+    Future<int> shown({
+      bool fullscreen = false,
+      List<BpVariationBucket>? of,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SizedBox(
+              height: 700,
+              child: BpVariationChart(
+                buckets: of ?? buckets,
+                period: BpPeriod.day,
+                cuff: [
+                  if (of == null)
+                    (
+                      at: DateTime(2026, 12, 9, 6, 10),
+                      systolic: 120,
+                      diastolic: 76,
+                    ),
+                ],
+                fullscreen: fullscreen,
+                now: DateTime(2026, 12, 9, 7, 43),
+              ),
+            ),
+          ),
+        ),
+      );
+      final painter =
+          tester
+                  .widget<CustomPaint>(
+                    find.byWidgetPredicate(
+                      (w) =>
+                          w is CustomPaint &&
+                          w.painter.runtimeType.toString() ==
+                              '_VariationPainter',
+                    ),
+                  )
+                  .painter
+              as dynamic;
+      expect(tester.takeException(), isNull);
+      return (painter.buckets as List).length;
+    }
+
+    // 0 to 7 h of readings at 7:43: up to 8 h, the hour after the last.
+    expect(await shown(), 9);
+    expect(await shown(fullscreen: true), 24);
+  });
 }

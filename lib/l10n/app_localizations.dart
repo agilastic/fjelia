@@ -19682,6 +19682,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'dark'**
   String get courseWeatherDark;
+
+  /// No description provided for @bpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get bpNow;
+
+  /// No description provided for @bpTileRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get bpTileRange;
+
+  /// No description provided for @bpTileNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get bpTileNight;
+
+  /// No description provided for @bpSourceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'offline'**
+  String get bpSourceOffline;
+
+  /// No description provided for @bpPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'pulse {bpm}'**
+  String bpPulse(int bpm);
 }
 
 class _AppLocalizationsDelegate

@@ -4801,5 +4801,10 @@
   "courseWeatherHeadwind": "viento en contra {kmh} km/h",
   "courseWeatherTailwind": "viento a favor {kmh} km/h",
   "courseWeatherCrosswind": "viento lateral {kmh} km/h",
-  "courseWeatherDark": "de noche"
+  "courseWeatherDark": "de noche",
+  "bpNow": "ahora",
+  "bpTileRange": "Rango",
+  "bpTileNight": "Noche",
+  "bpSourceOffline": "sin conexión",
+  "bpPulse": "pulso {bpm}"
 }

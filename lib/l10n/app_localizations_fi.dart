@@ -11552,4 +11552,21 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'pimeää';
+
+  @override
+  String get bpNow => 'nyt';
+
+  @override
+  String get bpTileRange => 'Vaihteluväli';
+
+  @override
+  String get bpTileNight => 'Yö';
+
+  @override
+  String get bpSourceOffline => 'offline';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'pulssi $bpm';
+  }
 }

@@ -17,7 +17,7 @@ import '../../widgets/app_widgets.dart';
 /// readings.
 const bpOfflineColor = Color(0xFFC6FF4D);
 
-/// Cuff readings: blue squares, apart from the bracelet's readings.
+/// Cuff readings: blue diamonds, apart from the bracelet's readings.
 const bpCuffColor = Color(0xFF4FA8FF);
 
 class BpVariationChart extends StatefulWidget {
@@ -29,6 +29,7 @@ class BpVariationChart extends StatefulWidget {
     this.reference = const [],
     this.cuff = const [],
     this.fullscreen = false,
+    this.now,
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
@@ -42,7 +43,12 @@ class BpVariationChart extends StatefulWidget {
 
   /// Cuff readings, drawn as their own series, each one.
   final List<BpPoint> cuff;
+
+  /// A day shows the hours around its data; fullscreen the whole day.
   final bool fullscreen;
+
+  /// The present (the clock when null): on its day, a line there.
+  final DateTime? now;
   @override
   State<BpVariationChart> createState() => _BpVariationChartState();
 }
@@ -79,15 +85,63 @@ class _BpVariationChartState extends State<BpVariationChart> {
     }
   }
 
+  /// The present when it falls on the day shown.
+  DateTime? get _now {
+    final b = widget.buckets;
+    if (widget.period != BpPeriod.day || b.isEmpty) return null;
+    final t = widget.now ?? DateTime.now();
+    final from = b.first.date;
+    return t.isBefore(from) || !t.isBefore(from.add(Duration(hours: b.length)))
+        ? null
+        : t;
+  }
+
+  /// The hours shown, [from, to): on a day, from the hour before the first
+  /// value to the hour after the last one or the present, six at least; a
+  /// week, a month, fullscreen and an empty day show all.
+  (int, int) get _window {
+    final n = widget.buckets.length;
+    if (widget.period != BpPeriod.day || widget.fullscreen) return (0, n);
+    final used = [
+      for (var i = 0; i < n; i++)
+        if (widget.buckets[i].readings.isNotEmpty ||
+            _offline[i].isNotEmpty ||
+            _reference[i].isNotEmpty ||
+            _cuff[i].isNotEmpty)
+          i,
+    ];
+    if (used.isEmpty) return (0, n);
+    var from = math.max(0, used.first - 1);
+    var to = math.min(n, used.last + 2);
+    if (_now case final t?) {
+      final hour = t.difference(widget.buckets.first.date).inHours;
+      to = math.max(to, math.min(n, hour + 2));
+    }
+    while (to - from < 6 && (from > 0 || to < n)) {
+      if (to < n) to++;
+      if (to - from < 6 && from > 0) from--;
+    }
+    return (from, to);
+  }
+
+  List<T> _shown<T>(List<T> all) {
+    final (from, to) = _window;
+    return all.sublist(from, to);
+  }
+
   void inspect(Offset position, Size size) {
     final x = position.dx, width = size.width;
-    final i = ((x - 34) / (width - 42) * widget.buckets.length).floor().clamp(
+    final buckets = _shown(widget.buckets);
+    final offline = _shown(_offline),
+        reference = _shown(_reference),
+        cuff = _shown(_cuff);
+    final i = ((x - 34) / (width - 42) * buckets.length).floor().clamp(
       0,
-      widget.buckets.length - 1,
+      buckets.length - 1,
     );
-    final bucket = widget.buckets[i];
+    final bucket = buckets[i];
     final range = BpAxisRange.fromValues(
-      _chartValues(widget.buckets, [..._offline, ..._reference, ..._cuff]),
+      _chartValues(buckets, [...offline, ...reference, ...cuff]),
     );
     final lo = range.minimum;
     final hi = range.maximum;
@@ -100,7 +154,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                   position.dy >= y(bucket.maximum(sys).toDouble()) - 12 &&
                   position.dy <= y(bucket.minimum(sys).toDouble()) + 12,
             )) ||
-        [..._offline[i], ..._reference[i], ..._cuff[i]].any(
+        [...offline[i], ...reference[i], ...cuff[i]].any(
           (p) => [
             p.systolic,
             p.diastolic,
@@ -112,12 +166,18 @@ class _BpVariationChartState extends State<BpVariationChart> {
 
   Widget plot() => LayoutBuilder(
     builder: (context, constraints) {
-      final bucket = selected == null ? null : widget.buckets[selected!];
+      final buckets = _shown(widget.buckets);
+      final offline = _shown(_offline),
+          reference = _shown(_reference),
+          cuff = _shown(_cuff);
+      final bucket = selected == null || selected! >= buckets.length
+          ? null
+          : buckets[selected!];
       final width = constraints.maxWidth;
       final tooltipWidth = math.min(230.0, width - 12);
       final x = selected == null
           ? 0.0
-          : 34 + (width - 42) * (selected! + .5) / widget.buckets.length;
+          : 34 + (width - 42) * (selected! + .5) / buckets.length;
       return MouseRegion(
         onHover: (event) => inspect(event.localPosition, constraints.biggest),
         onExit: (_) => setState(() => selected = null),
@@ -136,12 +196,14 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       'Blood pressure minimum, maximum and average by ${widget.period == BpPeriod.day ? 'hour' : 'day'}',
                   child: CustomPaint(
                     painter: _VariationPainter(
-                      widget.buckets,
+                      buckets,
                       widget.period,
                       selected,
-                      _offline,
-                      _cuff,
-                      _reference,
+                      offline,
+                      cuff,
+                      reference,
+                      now: _now,
+                      nowLabel: context.l10n.bpNow,
                     ),
                   ),
                 ),
@@ -158,9 +220,9 @@ class _BpVariationChartState extends State<BpVariationChart> {
                     child: _BpInfoBox(
                       bucket: bucket,
                       period: widget.period,
-                      offline: _offline[selected!],
-                      reference: _reference[selected!],
-                      cuff: _cuff[selected!],
+                      offline: offline[selected!],
+                      reference: reference[selected!],
+                      cuff: cuff[selected!],
                     ),
                   ),
                 ),
@@ -246,7 +308,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
               ),
               if (_cuff.any((c) => c.isNotEmpty))
                 _MarkLegend(
-                  Icons.square_rounded,
+                  Icons.diamond,
                   bpCuffColor,
                   context.l10n.bpCuffLegend,
                 ),
@@ -536,12 +598,18 @@ class _VariationPainter extends CustomPainter {
     this.selected,
     this.offline,
     this.cuff,
-    this.reference,
-  );
+    this.reference, {
+    this.now,
+    this.nowLabel = '',
+  });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
   final int? selected;
   final List<List<BpPoint>> offline, cuff, reference;
+
+  /// The present, for a day: a line there, the hours after it hatched.
+  final DateTime? now;
+  final String nowLabel;
   @override
   void paint(Canvas canvas, Size size) {
     final range = BpAxisRange.fromValues(
@@ -572,30 +640,24 @@ class _VariationPainter extends CustomPainter {
       );
       text('${v.round()}', Offset(0, y(v) - 5), muted);
     }
-    for (final v in [80.0, 120.0, 130.0, 140.0]) {
-      if (v < minY || v > maxY) continue;
-      canvas.drawLine(
-        Offset(plot.left, y(v)),
-        Offset(plot.right, y(v)),
-        Paint()
-          ..color =
-              (v == 140
-                      ? Colors.red
-                      : v == 130
-                      ? Colors.amber
-                      : mint)
-                  .withValues(alpha: .7)
-          ..strokeWidth = 1.5,
+    // ESH zones as faint bands: 130–139 high-normal, 140 and over high.
+    for (final (lo, hi, color) in [
+      (130.0, 140.0, Colors.amber),
+      (140.0, maxY, Colors.red),
+    ]) {
+      if (hi <= minY || lo >= maxY) continue;
+      canvas.drawRect(
+        Rect.fromLTRB(
+          plot.left,
+          y(math.min(hi, maxY)),
+          plot.right,
+          y(math.max(lo, minY)),
+        ),
+        Paint()..color = color.withValues(alpha: .07),
       );
-      text(
-        '${v.round()}',
-        Offset(0, y(v) - 5),
-        v == 140
-            ? Colors.red
-            : v == 130
-            ? Colors.amber
-            : mint,
-      );
+      if (lo > minY && lo < maxY) {
+        text('${lo.round()}', Offset(0, y(lo) - 5), color);
+      }
     }
     final step = plot.width / buckets.length;
     // Bands for hours with a workout or without a worn pod, one icon per run.
@@ -639,8 +701,46 @@ class _VariationPainter extends CustomPainter {
       }
       i = j + 1;
     }
+    if (period == BpPeriod.day) {
+      // The night, 22 to 6 h.
+      for (var i = 0; i < buckets.length; i++) {
+        final h = buckets[i].date.hour;
+        if (h >= 6 && h < 22) continue;
+        canvas.drawRect(
+          Rect.fromLTWH(plot.left + step * i, plot.top, step, plot.height),
+          Paint()..color = fjInk.withValues(alpha: .045),
+        );
+      }
+      // The present: a dashed line, the hours after it hatched.
+      if (now case final t? when buckets.isNotEmpty) {
+        final hours = t.difference(buckets.first.date).inMinutes / 60;
+        if (hours >= 0 && hours <= buckets.length) {
+          final x = plot.left + step * hours;
+          canvas.save();
+          canvas.clipRect(Rect.fromLTRB(x, plot.top, plot.right, plot.bottom));
+          final hatch = Paint()
+            ..color = fjInk.withValues(alpha: .05)
+            ..strokeWidth = 3;
+          for (var d = -plot.height; d < plot.right - x; d += 8) {
+            canvas.drawLine(
+              Offset(x + d, plot.bottom),
+              Offset(x + d + plot.height, plot.top),
+              hatch,
+            );
+          }
+          canvas.restore();
+          final dash = Paint()
+            ..color = fjInk.withValues(alpha: .5)
+            ..strokeWidth = 1;
+          for (var py = plot.top; py < plot.bottom; py += 6) {
+            canvas.drawLine(Offset(x, py), Offset(x, py + 3), dash);
+          }
+          text(nowLabel, Offset(x + 3, plot.top), fjInk70);
+        }
+      }
+    }
     final stride = period == BpPeriod.day
-        ? 4
+        ? (buckets.length > 12 ? 4 : 2)
         : period == BpPeriod.month
         ? 5
         : 1;
@@ -651,8 +751,7 @@ class _VariationPainter extends CustomPainter {
       for (var i = 0; i < buckets.length; i++) {
         final bucket = buckets[i];
         if (bucket.readings.isEmpty) continue;
-        final x =
-            plot.left + step * (i + .5) + (systolic ? -1 : 1) * step * .16;
+        final x = plot.left + step * (i + .5);
         final py = y(bucket.average(systolic));
         if (!begun) {
           path.moveTo(x, py);
@@ -664,9 +763,9 @@ class _VariationPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = (systolic ? mint : Colors.orange).withValues(alpha: .75)
+          ..color = (systolic ? mint : Colors.orange).withValues(alpha: .6)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.8,
+          ..strokeWidth = 1.4,
       );
     }
     for (var i = 0; i < buckets.length; i++) {
@@ -687,22 +786,45 @@ class _VariationPainter extends CustomPainter {
         text(label, Offset(x - 6, plot.bottom + 9), muted);
       }
       if (b.readings.isEmpty) continue;
+      // One bar from the lowest diastolic to the highest systolic: its
+      // height is the pulse pressure, its ends the hour's spread.
+      final width = math.max(4.0, math.min(12.0, step * .45));
+      final top = y(b.maximum(true).toDouble());
+      final bottom = y(b.minimum(false).toDouble());
+      final radius = Radius.circular(width / 2);
+      canvas.drawRRect(
+        RRect.fromLTRBR(x - width / 2, top, x + width / 2, bottom, radius),
+        Paint()
+          ..shader =
+              LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  mint.withValues(alpha: .28),
+                  Colors.orange.withValues(alpha: .28),
+                ],
+              ).createShader(
+                Rect.fromLTRB(x - width / 2, top, x + width / 2, bottom),
+              ),
+      );
       for (final systolic in [true, false]) {
-        final bx = x + (systolic ? -1 : 1) * step * .16;
         final color = systolic ? mint : Colors.orange;
-        final paint = Paint()
-          ..color = color.withValues(alpha: .65)
-          ..strokeWidth = math.max(2, math.min(8, step * .22))
-          ..strokeCap = StrokeCap.round;
-        canvas.drawLine(
-          Offset(bx, y(b.minimum(systolic).toDouble())),
-          Offset(bx, y(b.maximum(systolic).toDouble())),
-          paint,
+        final hi = y(b.maximum(systolic).toDouble());
+        final lo = y(b.minimum(systolic).toDouble());
+        canvas.drawRRect(
+          RRect.fromLTRBR(
+            x - width / 2,
+            hi - width / 2,
+            x + width / 2,
+            lo + width / 2,
+            radius,
+          ),
+          Paint()..color = color,
         );
         canvas.drawCircle(
-          Offset(bx, y(b.average(systolic))),
-          4.0,
-          Paint()..color = color,
+          Offset(x, y(b.average(systolic))),
+          math.min(3.6, width / 2 - .5),
+          Paint()..color = Colors.white,
         );
       }
     }
@@ -714,8 +836,7 @@ class _VariationPainter extends CustomPainter {
         var begun = false;
         for (var i = 0; i < buckets.length; i++) {
           if (points[i].isEmpty) continue;
-          final x =
-              plot.left + step * (i + .5) + (systolic ? -1 : 1) * step * .16;
+          final x = plot.left + step * (i + .5);
           final py = y(_mean(points[i], systolic));
           if (!begun) {
             path.moveTo(x, py);
@@ -752,7 +873,7 @@ class _VariationPainter extends CustomPainter {
       for (var i = 0; i < buckets.length; i++) {
         if (reference[i].isEmpty) continue;
         final at = Offset(
-          plot.left + step * (i + .5) + (systolic ? -1 : 1) * step * .16,
+          plot.left + step * (i + .5),
           y(_mean(reference[i], systolic)),
         );
         if (last != null) {
@@ -766,19 +887,34 @@ class _VariationPainter extends CustomPainter {
         last = at;
       }
     }
-    // Cuff readings: a blue square for each, in the readings' columns.
+    // Cuff readings: a blue diamond at systolic and one at diastolic,
+    // joined by a dashed line, at the reading's minute within its hour.
+    final blue = Paint()..color = bpCuffColor;
     for (var i = 0; i < buckets.length; i++) {
       for (final c in cuff[i]) {
-        for (final systolic in [true, false]) {
-          final x =
-              plot.left + step * (i + .5) + (systolic ? -1 : 1) * step * .16;
-          final py = y(systolic ? c.systolic : c.diastolic);
-          final square = Rect.fromCenter(
-            center: Offset(x, py),
-            width: 8,
-            height: 8,
+        final within = period == BpPeriod.day ? c.at.toLocal().minute / 60 : .5;
+        final x = plot.left + step * (i + within);
+        final top = y(c.systolic), bottom = y(c.diastolic);
+        final dash = Paint()
+          ..color = bpCuffColor.withValues(alpha: .8)
+          ..strokeWidth = 1;
+        for (var py = top; py < bottom; py += 5) {
+          canvas.drawLine(
+            Offset(x, py),
+            Offset(x, math.min(bottom, py + 2)),
+            dash,
           );
-          canvas.drawRect(square, Paint()..color = bpCuffColor);
+        }
+        for (final py in [top, bottom]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(x, py - 6)
+              ..lineTo(x + 6, py)
+              ..lineTo(x, py + 6)
+              ..lineTo(x - 6, py)
+              ..close(),
+            blue,
+          );
         }
       }
     }
@@ -791,7 +927,8 @@ class _VariationPainter extends CustomPainter {
       old.period != period ||
       old.offline != offline ||
       old.reference != reference ||
-      old.cuff != cuff;
+      old.cuff != cuff ||
+      old.now != now;
 }
 
 class _MarkLegend extends StatelessWidget {

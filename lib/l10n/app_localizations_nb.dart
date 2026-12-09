@@ -11516,4 +11516,21 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'mørkt';
+
+  @override
+  String get bpNow => 'nå';
+
+  @override
+  String get bpTileRange => 'Intervall';
+
+  @override
+  String get bpTileNight => 'Natt';
+
+  @override
+  String get bpSourceOffline => 'frakoblet';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'puls $bpm';
+  }
 }

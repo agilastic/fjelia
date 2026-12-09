@@ -5964,5 +5964,10 @@
   "courseWeatherHeadwind": "wiatr w twarz {kmh} km/h",
   "courseWeatherTailwind": "wiatr w plecy {kmh} km/h",
   "courseWeatherCrosswind": "boczny wiatr {kmh} km/h",
-  "courseWeatherDark": "ciemno"
+  "courseWeatherDark": "ciemno",
+  "bpNow": "teraz",
+  "bpTileRange": "Zakres",
+  "bpTileNight": "Noc",
+  "bpSourceOffline": "offline",
+  "bpPulse": "tętno {bpm}"
 }

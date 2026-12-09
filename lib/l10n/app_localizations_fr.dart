@@ -11609,4 +11609,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get courseWeatherDark => 'nuit';
+
+  @override
+  String get bpNow => 'maintenant';
+
+  @override
+  String get bpTileRange => 'Plage';
+
+  @override
+  String get bpTileNight => 'Nuit';
+
+  @override
+  String get bpSourceOffline => 'hors ligne';
+
+  @override
+  String bpPulse(int bpm) {
+    return 'pouls $bpm';
+  }
 }
