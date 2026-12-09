@@ -326,51 +326,41 @@
   new MutationObserver(function () { states.forEach(sync); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 
-/* The hero is a short real-app story with seekable chapters. */
+/* The hero walk (live-screens.js): the buttons jump to its chapters, the
+   caption follows what it shows. */
 (function () {
   'use strict';
-  var video = document.querySelector('.hero-preview');
+  var phone = document.querySelector('[data-live-walk]');
   var nav = document.querySelector('.hero-story-nav');
-  if (!video || !nav) return;
-  var buttons = Array.from(nav.querySelectorAll('[data-preview-time]'));
+  if (!phone || !nav) return;
+  var buttons = Array.from(nav.querySelectorAll('[data-walk]'));
   var caption = document.querySelector('#hero-scene-caption');
-  var scenes = [
-    { start: 0, key: 'scene_goals' },
-    { start: 2.333333, key: 'scene_workout' },
-    { start: 5.083333, key: 'scene_graphs' },
-    { start: 7.666667, key: 'scene_hrv' },
-    { start: 10.833333, key: 'scene_coach' }
-  ];
-  function update() {
-    var time = video.currentTime;
+  var CAPTIONS = { load: 'scene_zones', thresholds: 'scene_thresholds', week: 'scene_week', settings: 'scene_setup', hrv: 'scene_night_hrv', sleep: 'scene_sleep_stages', strength: 'scene_deadlift' };
+  phone.addEventListener('walk-progress', function (event) {
+    var d = event.detail;
     buttons.forEach(function (button) {
-      var start = Number(button.dataset.previewTime);
-      var end = Number(button.dataset.previewEnd);
-      var active = time >= start && time < end;
-      if (active) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-      button.style.setProperty('--chapter-progress', active ? String(Math.min(1, (time - start) / (end - start))) : '0');
+      var group = button.dataset.walk.split(' '), at = group.indexOf(d.chapter), done = 0, total = 0;
+      if (at < 0) {
+        button.removeAttribute('aria-current');
+        button.style.setProperty('--chapter-progress', '0');
+        return;
+      }
+      group.forEach(function (name, i) { total += d.durations[name] || 0; if (i < at) done += d.durations[name] || 0; });
+      button.setAttribute('aria-current', 'step');
+      button.style.setProperty('--chapter-progress', String(Math.min(1, (done + d.t) / total)));
     });
-    if (caption && window.FjeliaI18n) {
-      var scene = scenes[0];
-      scenes.forEach(function (item) { if (time >= item.start) scene = item; });
-      var key = video.hidden ? 'scene_graphs' : scene.key;
+    // Load ends on best power.
+    var key = d.chapter === 'load' && d.t >= 13 ? 'scene_power' : CAPTIONS[d.chapter];
+    if (caption && window.FjeliaI18n && caption.dataset.i18n !== key) {
       caption.dataset.i18n = key;
-      var label = window.FjeliaI18n.t(key);
-      if (caption.textContent !== label) caption.textContent = label;
+      caption.textContent = window.FjeliaI18n.t(key);
     }
-  }
-  nav.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-preview-time]');
-    if (!button || video.hidden || video.error) return;
-    video.currentTime = Number(button.dataset.previewTime) + .03;
-    update();
   });
-  ['timeupdate', 'seeked', 'loadedmetadata'].forEach(function (event) { video.addEventListener(event, update); });
-  video.addEventListener('fjelia-preview-fallback', function () { nav.hidden = true; update(); });
-  document.addEventListener('fjelia-language-change', update);
+  nav.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-walk]');
+    if (button) phone.dispatchEvent(new CustomEvent('walk-seek', { detail: button.dataset.walk.split(' ')[0] }));
+  });
   nav.hidden = false;
-  update();
 })();
 
 /* Plan previews keep rotating; manual choices restart the interval. */

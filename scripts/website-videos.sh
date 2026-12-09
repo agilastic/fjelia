@@ -125,6 +125,9 @@ fi
 # flutter test -d does not find the VM service of a debug app on iOS 26;
 # flutter run with DDS off does (as in dev-ios.sh).
 [ -n "${FJELIA_VIDEO_DISCARD_SINCE:-}" ] && DEFINES+=(--dart-define=VIDEO_DISCARD_SINCE="$FJELIA_VIDEO_DISCARD_SINCE")
+# Garmin notifications stay off: the debug build would ask to set them up
+# over the whole walk.
+DEFINES+=(--dart-define=FJELIA_NO_GARMIN_PUSH=true)
 flutter run --debug --no-dds -d "$device" -t integration_test/website_videos_test.dart \
   ${DEFINES[@]+"${DEFINES[@]}"} >> "$log" 2>&1 < /dev/null &
 run=$!

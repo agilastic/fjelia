@@ -1,14 +1,24 @@
+import 'dart:math' as math;
+
 import 'package:fjelia/main.dart' as app;
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/locale_provider.dart';
 import 'package:fjelia/providers/plan_view_provider.dart';
 import 'package:fjelia/providers/strength_provider.dart';
 import 'package:fjelia/providers/user_profile_provider.dart';
+import 'package:fjelia/screens/activities/hr_zone_trends_sheet.dart';
+import 'package:fjelia/screens/activities/load_visuals.dart' show showLoadSheet;
+import 'package:fjelia/screens/activities/power_curve_card.dart';
+import 'package:fjelia/screens/activities/threshold_sheets.dart';
 import 'package:fjelia/screens/home/home_screen.dart';
 import 'package:fjelia/screens/planner/plan_session_sheet.dart';
+import 'package:fjelia/screens/sleep/sleep_screen.dart';
 import 'package:fjelia/screens/strain/activity_detail_sheet.dart';
+import 'package:fjelia/screens/strength/strength_exercise_sheet.dart';
 import 'package:fjelia/widgets/app_widgets.dart';
-import 'package:fjelia_core/models/strength_workout.dart' show isStrengthSport;
+import 'package:fjelia/widgets/metric_detail_sheet.dart';
+import 'package:fjelia_core/models/strength_workout.dart'
+    show builtInStrengthVariant, isStrengthSport, strengthContextKey;
 import 'package:fjelia_views/fjelia_views.dart' show StrengthPlanOwner;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,20 +79,102 @@ void main() {
       await mark(const Color(0xFF00FFFF), 'stop $name');
     }
 
+    // No touches are simulated: the test binding marks each one with a
+    // crosshair on screen. Lists are scrolled and buttons pressed directly.
+
+    /// The vertical list inside [within], the innermost on top when several.
+    ScrollPosition? listIn(Finder within) {
+      for (final e in within.evaluate().toList().reversed) {
+        final lists = find
+            .descendant(
+              of: find.byWidget(e.widget),
+              matching: find.byType(Scrollable),
+            )
+            .hitTestable()
+            .evaluate();
+        for (final l in lists) {
+          final position = (l as StatefulElement).state as ScrollableState;
+          if (position.position.axis == Axis.vertical) return position.position;
+        }
+      }
+      return null;
+    }
+
+    /// The vertical list on top that can scroll: the open sheet's, else the
+    /// tab's.
+    ScrollPosition? topList() {
+      for (final e
+          in find
+              .byType(Scrollable)
+              .hitTestable()
+              .evaluate()
+              .toList()
+              .reversed) {
+        final position =
+            ((e as StatefulElement).state as ScrollableState).position;
+        if (position.axis == Axis.vertical && position.maxScrollExtent > 0) {
+          return position;
+        }
+      }
+      return null;
+    }
+
+    /// Scrolls [position] by [dy] over [seconds], eased like a finger's swipe.
+    Future<void> scrollBy(
+      ScrollPosition position,
+      double dy,
+      double seconds,
+    ) async {
+      final from = position.pixels;
+      final steps = math.max(1, (seconds * 30).round());
+      for (var i = 1; i <= steps; i++) {
+        final t = Curves.easeInOut.transform(i / steps);
+        position.jumpTo(
+          (from + dy * t).clamp(
+            position.minScrollExtent,
+            position.maxScrollExtent,
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 33));
+      }
+    }
+
     /// Scrolls the list inside [within] by [dy] over [seconds], as a finger
     /// would, so the recording shows the movement.
     Future<void> glide(Finder within, double dy, double seconds) async {
-      final list = find
-          .descendant(of: within, matching: find.byType(Scrollable))
-          .first;
-      final gesture = await tester.startGesture(tester.getCenter(list));
-      final steps = (seconds * 30).round();
-      for (var i = 0; i < steps; i++) {
-        await gesture.moveBy(Offset(0, -dy / steps));
-        await tester.pump(const Duration(milliseconds: 33));
-      }
-      await gesture.up();
+      final position = listIn(within);
+      if (position != null) await scrollBy(position, dy, seconds);
       await wait(.4);
+    }
+
+    /// Presses what [finder] shows: its own tap handler, as a finger's tap
+    /// would reach it.
+    Future<void> press(Finder finder) async {
+      final element = finder.evaluate().first;
+      if (element.widget is PopupMenuButton) {
+        ((element as StatefulElement).state as PopupMenuButtonState)
+            .showButtonMenu();
+        return;
+      }
+      VoidCallback? action;
+      bool look(Element e) {
+        final w = e.widget;
+        action = switch (w) {
+          InkWell(:final onTap?) => onTap,
+          GestureDetector(:final onTap?) => onTap,
+          ButtonStyleButton(:final onPressed?) => onPressed,
+          IconButton(:final onPressed?) => onPressed,
+          _ => null,
+        };
+        return action == null;
+      }
+
+      if (look(element)) element.visitAncestorElements(look);
+      if (action != null) {
+        action!();
+      } else {
+        await tester.tap(finder.first);
+      }
     }
 
     Future<void> tap(Finder finder) async {
@@ -93,7 +185,7 @@ void main() {
         duration: const Duration(milliseconds: 400),
       );
       await wait(.6);
-      await tester.tap(finder.first);
+      await press(finder);
       await wait(1.2);
     }
 
@@ -126,38 +218,128 @@ void main() {
     try {
       await container.read(languageProvider.notifier).set('en');
       await wait(2);
-      await tester.tap(find.byIcon(Icons.calendar_month_outlined).last);
+      await press(find.byIcon(Icons.calendar_month_outlined).last);
       await container.read(planViewProvider.notifier).setView('list');
       await wait(2);
 
-      // The plan, a ride and its chart, then a question for the coach.
+      // The hero story, played on a loop on the website: a ride in detail,
+      // the load with its zones, power and thresholds, the week, the night
+      // and a strength workout down to its Deadlift. Each chapter's second
+      // in the video is logged for the website's chapter buttons.
       await scene('hero-training-story', () async {
-        await glide(find.byType(HomeScreen), 900, 3);
-        await glide(find.byType(HomeScreen), -900, 1.5);
+        final clock = Stopwatch()..start();
+        void chapter(String name) => debugPrint(
+          'VIDEO chapter $name ${(clock.elapsedMilliseconds / 1000).toStringAsFixed(2)}',
+        );
+        // Scrolls [finder] into view as a finger would, near the top. A
+        // list builds its cards only near the screen, so it is scrolled on
+        // until the card exists.
+        Future<void> reach(Finder finder, {double seconds = 1.4}) async {
+          for (var i = 0; i < 25 && finder.evaluate().isEmpty; i++) {
+            final position = topList();
+            if (position == null) break;
+            await scrollBy(position, 300, .4);
+          }
+          if (finder.evaluate().isEmpty) {
+            debugPrint('VIDEO missing $finder');
+            return;
+          }
+          await Scrollable.ensureVisible(
+            tester.element(finder.first),
+            alignment: .15,
+            duration: Duration(milliseconds: (seconds * 1000).round()),
+            curve: Curves.easeInOut,
+          );
+          await wait(.6);
+        }
+
+        chapter('activity');
         if (rides.isNotEmpty) {
           showAppSheet(home(), ActivityDetailSheet(activity: rides.first));
           await wait(2);
-          await glide(find.byType(ActivityDetailSheet), 500, 2);
-          final full = find.text('Fullscreen');
-          if (full.evaluate().isNotEmpty) {
-            await tap(full);
-            await wait(2);
-            await close();
-          }
+          await glide(find.byType(ActivityDetailSheet), 700, 3);
+          await wait(1);
+          await glide(find.byType(ActivityDetailSheet), 900, 3.5);
+          await wait(1.2);
           await close();
         }
-        await tester.tap(find.byIcon(Icons.smart_toy_outlined).last);
+
+        chapter('load');
+        await press(find.byIcon(Icons.bar_chart).last);
         await wait(1.5);
-        final field = find.byType(TextField);
-        if (field.evaluate().isNotEmpty) {
-          await tester.enterText(
-            field.last,
-            'How did this session go, and what does it mean for my next days?',
-          );
-          await wait(2.5);
-          await tester.enterText(field.last, '');
+        await reach(find.text('ZONE POLARIZATION'), seconds: 2);
+        await wait(1.5);
+        final trends = find.byType(HrZoneTrendsTile);
+        await reach(trends, seconds: .8);
+        if (trends.evaluate().isNotEmpty) {
+          await tap(trends);
+          await wait(1.5);
+          await glide(find.byType(HrZoneTrendsSheet), 600, 2.5);
+          await wait(1.2);
+          await close();
         }
-        await tester.tap(find.byIcon(Icons.calendar_month_outlined).last);
+        await reach(find.byType(PowerCurveCard));
+        await wait(2.5);
+
+        chapter('thresholds');
+        showLoadSheet(home(), const ThresholdSheets(), height: .92);
+        await wait(2.5);
+        await glide(find.byType(ThresholdSheets), 500, 2);
+        await wait(1.5);
+        await close();
+
+        chapter('week');
+        await press(find.byIcon(Icons.calendar_month_outlined).last);
+        await container.read(planViewProvider.notifier).setView('week');
+        await wait(2);
+        await glide(find.byType(HomeScreen), 700, 3);
+        await wait(1);
+        await glide(find.byType(HomeScreen), -700, 1.5);
+        await container.read(planViewProvider.notifier).setView('list');
+
+        chapter('hrv');
+        await press(find.byIcon(Icons.favorite_border).last);
+        await wait(1.5);
+        MetricDetailSheet.show(home(), HealthMetric.hrv);
+        await wait(2.5);
+        await glide(find.byType(Scaffold).last, 500, 2);
+        await wait(1);
+        await close();
+
+        chapter('sleep');
+        showAppSheet(home(), const SleepScreen());
+        await wait(2);
+        await reach(find.text('SLEEP STAGES'), seconds: 1.8);
+        await wait(3);
+        await close();
+
+        chapter('strength');
+        if (strength.isNotEmpty) {
+          showAppSheet(home(), PlanSessionSheet(session: strength.first));
+          await wait(2);
+          await glide(find.byType(PlanSessionSheet), 450, 2);
+          await wait(1.5);
+        }
+        // Deadlift's own sheet, where its figure lifts large.
+        final lift = builtInStrengthVariant('deadlift')!;
+        showAppSheet(
+          home(),
+          StrengthExerciseSheet(
+            variantId: lift.id,
+            name: lift.name,
+            equipment: lift.equipment,
+            convention: lift.convention,
+            contextKey: strengthContextKey(
+              lift.id,
+              lift.equipment,
+              lift.convention,
+            ),
+          ),
+        );
+        await wait(7);
+        await close();
+        if (strength.isNotEmpty) await close();
+        await press(find.byIcon(Icons.calendar_month_outlined).last);
         await wait(1);
       });
 
@@ -173,8 +355,9 @@ void main() {
             await wait(1);
             await glide(find.byType(Scaffold).last, 700, 3);
             await glide(find.byType(Scaffold).last, -700, 1.5);
-            await Navigator.of(tester.element(find.byType(Scaffold).last))
-                .maybePop();
+            await Navigator.of(
+              tester.element(find.byType(Scaffold).last),
+            ).maybePop();
             await wait(1);
           }
           await close();
