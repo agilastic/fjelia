@@ -4795,5 +4795,11 @@
   "zwiftExport": "Exporta per a Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "Un fitxer per importar a l’app del rodet; potència com a part del teu FTP.",
   "ecgZoomIn": "Apropa",
-  "ecgZoomOut": "Allunya"
+  "ecgZoomOut": "Allunya",
+  "courseWeatherTitle": "Temps al llarg del recorregut",
+  "courseWeatherNone": "Encara no hi ha previsió per al dia de la cursa: arriba unes dues setmanes abans.",
+  "courseWeatherHeadwind": "vent en contra {kmh} km/h",
+  "courseWeatherTailwind": "vent a favor {kmh} km/h",
+  "courseWeatherCrosswind": "vent lateral {kmh} km/h",
+  "courseWeatherDark": "fosc"
 }

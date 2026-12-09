@@ -6329,5 +6329,14 @@
   "zwiftExport": "Export for Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "A file the trainer app imports; power as a share of your FTP.",
   "ecgZoomIn": "Zoom in",
-  "ecgZoomOut": "Zoom out"
+  "ecgZoomOut": "Zoom out",
+  "courseWeatherTitle": "Weather along the course",
+  "courseWeatherNone": "No forecast yet for race day: it comes about two weeks before.",
+  "courseWeatherHeadwind": "headwind {kmh} km/h",
+  "@courseWeatherHeadwind": {"placeholders": {"kmh": {"type": "int"}}},
+  "courseWeatherTailwind": "tailwind {kmh} km/h",
+  "@courseWeatherTailwind": {"placeholders": {"kmh": {"type": "int"}}},
+  "courseWeatherCrosswind": "crosswind {kmh} km/h",
+  "@courseWeatherCrosswind": {"placeholders": {"kmh": {"type": "int"}}},
+  "courseWeatherDark": "dark"
 }

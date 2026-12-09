@@ -9,6 +9,8 @@ import 'package:fjelia/providers/fjelia_edition_provider.dart';
 import 'package:fjelia/screens/races/race_course_sheet.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:fjelia_views/fjelia_views.dart';
+import 'package:fjelia_views/weather/open_meteo.dart';
+import 'package:fjelia/providers/race_course_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -89,7 +91,11 @@ void main() {
     await db.close();
   });
 
-  Future<void> show(WidgetTester tester, {required bool pro}) async {
+  Future<void> show(
+    WidgetTester tester, {
+    required bool pro,
+    List<Override> overrides = const [],
+  }) async {
     await tester.binding.setSurfaceSize(const Size(430, 2600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -97,6 +103,7 @@ void main() {
         overrides: [
           databaseProvider.overrideWithValue(db),
           fjeliaEditionProvider.overrideWithValue(_Edition(pro)),
+          ...overrides,
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -131,5 +138,64 @@ void main() {
     expect(find.textContaining('Grade-adjusted pace'), findsOneWidget);
     expect(find.text('Biggest climb in one go'), findsOneWidget);
     expect(find.text('Crew card'), findsOneWidget);
+  });
+
+  testWidgets('with FjeliaPro: the weather at each place when the athlete '
+      'gets there, with the wind against the direction of travel', (
+    tester,
+  ) async {
+    OpenMeteoPoint hour(DateTime t, double windFrom) => OpenMeteoPoint(
+      time: t,
+      temperatureC: 3.6,
+      humidityPct: 90,
+      pressureHpa: 1005,
+      precipitationMm: .5,
+      precipitationProbability: 70,
+      windSpeedKmh: 24,
+      windDirection: windFrom,
+    );
+    final start = DateTime(2027, 2, 6, 7, 30);
+    final at = start.add(const Duration(hours: 2));
+    final stops = [
+      CourseWeatherStop(
+        km: 0,
+        at: start,
+        lat: 51.8,
+        lng: 10.6,
+        bearing: 0,
+        dark: true,
+        weather: hour(start, 180),
+      ),
+      CourseWeatherStop(
+        km: 15,
+        name: 'Brocken',
+        at: at,
+        lat: 51.8,
+        lng: 10.6,
+        bearing: 0,
+        dark: false,
+        weather: hour(at, 0),
+      ),
+    ];
+    final weather = courseWeatherProvider.overrideWith(
+      (ref, id) async => stops,
+    );
+    await show(tester, pro: true, overrides: [weather]);
+    final section = find.byKey(const ValueKey('course-weather'));
+    await tester.scrollUntilVisible(
+      section,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('WEATHER ALONG THE COURSE'), findsOneWidget);
+    expect(find.text('15 km · Brocken'), findsOneWidget);
+    // From behind at the start, in the face at the Brocken.
+    expect(find.text('tailwind 24 km/h'), findsOneWidget);
+    expect(find.text('headwind 24 km/h'), findsOneWidget);
+    expect(find.text('4° · 70%'), findsNWidgets(2));
+    expect(find.textContaining('· dark'), findsOneWidget);
+
+    await show(tester, pro: false, overrides: [weather]);
+    expect(find.byKey(const ValueKey('course-weather')), findsNothing);
   });
 }

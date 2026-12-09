@@ -11584,4 +11584,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ecgZoomOut => 'Zoom arrière';
+
+  @override
+  String get courseWeatherTitle => 'Météo le long du parcours';
+
+  @override
+  String get courseWeatherNone =>
+      'Pas encore de prévision pour le jour de course : elle arrive environ deux semaines avant.';
+
+  @override
+  String courseWeatherHeadwind(int kmh) {
+    return 'vent de face $kmh km/h';
+  }
+
+  @override
+  String courseWeatherTailwind(int kmh) {
+    return 'vent arrière $kmh km/h';
+  }
+
+  @override
+  String courseWeatherCrosswind(int kmh) {
+    return 'vent de travers $kmh km/h';
+  }
+
+  @override
+  String get courseWeatherDark => 'nuit';
 }

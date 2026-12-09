@@ -4795,5 +4795,11 @@
   "zwiftExport": "Exportovať pre Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "Súbor pre aplikáciu trenažéra; výkon ako podiel tvojho FTP.",
   "ecgZoomIn": "Priblížiť",
-  "ecgZoomOut": "Oddialiť"
+  "ecgZoomOut": "Oddialiť",
+  "courseWeatherTitle": "Počasie na trati",
+  "courseWeatherNone": "Predpoveď na deň pretekov ešte nie je: príde asi dva týždne vopred.",
+  "courseWeatherHeadwind": "protivietor {kmh} km/h",
+  "courseWeatherTailwind": "zadný vietor {kmh} km/h",
+  "courseWeatherCrosswind": "bočný vietor {kmh} km/h",
+  "courseWeatherDark": "tma"
 }

@@ -4828,5 +4828,11 @@
   "zwiftExport": "Für Zwift, Incyclist, MyWhoosh exportieren (.zwo)",
   "zwiftExportNote": "Eine Datei für die Trainer-App; Leistung als Anteil deiner FTP.",
   "ecgZoomIn": "Vergrößern",
-  "ecgZoomOut": "Verkleinern"
+  "ecgZoomOut": "Verkleinern",
+  "courseWeatherTitle": "Wetter entlang der Strecke",
+  "courseWeatherNone": "Noch keine Vorhersage für den Renntag: Sie kommt etwa zwei Wochen vorher.",
+  "courseWeatherHeadwind": "Gegenwind {kmh} km/h",
+  "courseWeatherTailwind": "Rückenwind {kmh} km/h",
+  "courseWeatherCrosswind": "Seitenwind {kmh} km/h",
+  "courseWeatherDark": "dunkel"
 }

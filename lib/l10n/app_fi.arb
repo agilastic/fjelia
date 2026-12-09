@@ -4795,5 +4795,11 @@
   "zwiftExport": "Vie Zwiftiin, Incyclistiin, MyWhooshiin (.zwo)",
   "zwiftExportNote": "Tiedosto trainer-sovellukseen; teho osuutena FTP:stäsi.",
   "ecgZoomIn": "Lähennä",
-  "ecgZoomOut": "Loitonna"
+  "ecgZoomOut": "Loitonna",
+  "courseWeatherTitle": "Sää reitin varrella",
+  "courseWeatherNone": "Kisapäivän ennustetta ei vielä ole: se tulee noin kaksi viikkoa ennen.",
+  "courseWeatherHeadwind": "vastatuuli {kmh} km/h",
+  "courseWeatherTailwind": "myötätuuli {kmh} km/h",
+  "courseWeatherCrosswind": "sivutuuli {kmh} km/h",
+  "courseWeatherDark": "pimeää"
 }

@@ -11569,4 +11569,29 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get ecgZoomOut => 'Allunya';
+
+  @override
+  String get courseWeatherTitle => 'Temps al llarg del recorregut';
+
+  @override
+  String get courseWeatherNone =>
+      'Encara no hi ha previsió per al dia de la cursa: arriba unes dues setmanes abans.';
+
+  @override
+  String courseWeatherHeadwind(int kmh) {
+    return 'vent en contra $kmh km/h';
+  }
+
+  @override
+  String courseWeatherTailwind(int kmh) {
+    return 'vent a favor $kmh km/h';
+  }
+
+  @override
+  String courseWeatherCrosswind(int kmh) {
+    return 'vent lateral $kmh km/h';
+  }
+
+  @override
+  String get courseWeatherDark => 'fosc';
 }

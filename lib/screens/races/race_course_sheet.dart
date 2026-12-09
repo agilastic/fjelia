@@ -154,6 +154,7 @@ class _RaceCourseSheetState extends ConsumerState<RaceCourseSheet> {
                   if (pro) ...[
                     if (v.result case final r?) _Result(result: r),
                     _Plan(view: v),
+                    _CourseWeather(goalId: widget.goal.id),
                     if (v.readiness case final r?) _Readiness(readiness: r),
                     if (v.table case final t?) _PaceTable(table: t),
                   ] else
@@ -538,6 +539,84 @@ class _CourseMap extends StatelessWidget {
               TextSourceAttribution(context.l10n.openstreetmapContributors2),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The weather at the places of the course when the athlete is expected
+/// there: temperature, rain, the wind against the direction of travel, and
+/// whether it is dark. Nothing without a start time or a prediction.
+class _CourseWeather extends ConsumerWidget {
+  const _CourseWeather({required this.goalId});
+  final String goalId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final stops = ref.watch(courseWeatherProvider(goalId)).valueOrNull;
+    if (stops == null || stops.isEmpty) return const SizedBox.shrink();
+    final small = TextStyle(fontSize: 12, color: fjInk70);
+    String wind(CourseWeatherStop s) {
+      final head = s.headwindKmh!, speed = s.weather!.windSpeedKmh.round();
+      // Mostly across when the part along the course is under a third.
+      if (head.abs() < s.weather!.windSpeedKmh / 3) {
+        return l.courseWeatherCrosswind(speed);
+      }
+      return head > 0
+          ? l.courseWeatherHeadwind(head.round())
+          : l.courseWeatherTailwind(-head.round());
+    }
+
+    return SectionCard(
+      key: const ValueKey('course-weather'),
+      title: l.courseWeatherTitle,
+      accent: _accent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (stops.every((s) => s.weather == null))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(l.courseWeatherNone, style: small),
+            ),
+          for (final s in stops)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${s.km.toStringAsFixed(s.km % 1 == 0 ? 0 : 1)} km'
+                          '${s.name == null ? '' : ' · ${s.name}'}',
+                        ),
+                        Text(
+                          DateFormat.E().add_Hm().format(s.at.toLocal()) +
+                              (s.dark ? ' · ${l.courseWeatherDark}' : ''),
+                          style: small,
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (s.weather case final w?)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${w.temperatureC.round()}°'
+                          '${w.precipitationProbability == null ? '' : ' · ${w.precipitationProbability}%'}',
+                        ),
+                        Text(wind(s), style: small),
+                      ],
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );

@@ -11527,4 +11527,29 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ecgZoomOut => 'Loitonna';
+
+  @override
+  String get courseWeatherTitle => 'Sää reitin varrella';
+
+  @override
+  String get courseWeatherNone =>
+      'Kisapäivän ennustetta ei vielä ole: se tulee noin kaksi viikkoa ennen.';
+
+  @override
+  String courseWeatherHeadwind(int kmh) {
+    return 'vastatuuli $kmh km/h';
+  }
+
+  @override
+  String courseWeatherTailwind(int kmh) {
+    return 'myötätuuli $kmh km/h';
+  }
+
+  @override
+  String courseWeatherCrosswind(int kmh) {
+    return 'sivutuuli $kmh km/h';
+  }
+
+  @override
+  String get courseWeatherDark => 'pimeää';
 }

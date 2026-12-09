@@ -13,6 +13,7 @@ import '../models/workout_nutrition.dart' show AppNutritionTexts;
 import '../services/race_library.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart' show syncStatusListenerProvider;
+import 'heat_acclimation_provider.dart' show weatherRouterProvider;
 import 'race_library_provider.dart';
 
 /// The course of a race goal, analysed and predicted by fjelia_views, the
@@ -28,6 +29,25 @@ final raceCourseProvider = FutureProvider.family<RaceCourseView?, String>((
     texts: const AppNutritionTexts(),
   );
 });
+
+/// The weather along [goalId]'s course, each place at the time the
+/// athlete is predicted there (fjelia_views' [loadCourseWeather]); null
+/// without a course, a start time or a prediction.
+final courseWeatherProvider =
+    FutureProvider.family<List<CourseWeatherStop>?, String>((
+      ref,
+      goalId,
+    ) async {
+      final view = await ref.watch(raceCourseProvider(goalId).future);
+      final start = view?.startAt, prediction = view?.prediction;
+      if (view == null || start == null || prediction == null) return null;
+      return loadCourseWeather(
+        view.course,
+        prediction,
+        start,
+        ref.watch(weatherRouterProvider),
+      );
+    });
 
 /// Adding and changing courses.
 final raceCourseActionsProvider = Provider<RaceCourseActions>(

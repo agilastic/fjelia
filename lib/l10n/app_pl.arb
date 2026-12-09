@@ -5958,5 +5958,11 @@
   "zwiftExport": "Eksportuj do Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "Plik do aplikacji trenażera; moc jako część twojego FTP.",
   "ecgZoomIn": "Powiększ",
-  "ecgZoomOut": "Pomniejsz"
+  "ecgZoomOut": "Pomniejsz",
+  "courseWeatherTitle": "Pogoda na trasie",
+  "courseWeatherNone": "Brak jeszcze prognozy na dzień startu: pojawi się około dwóch tygodni wcześniej.",
+  "courseWeatherHeadwind": "wiatr w twarz {kmh} km/h",
+  "courseWeatherTailwind": "wiatr w plecy {kmh} km/h",
+  "courseWeatherCrosswind": "boczny wiatr {kmh} km/h",
+  "courseWeatherDark": "ciemno"
 }

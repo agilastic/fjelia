@@ -4795,5 +4795,11 @@
   "zwiftExport": "Exportar para Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "Un archivo para importar en la app del rodillo; potencia como fracción de tu FTP.",
   "ecgZoomIn": "Acercar",
-  "ecgZoomOut": "Alejar"
+  "ecgZoomOut": "Alejar",
+  "courseWeatherTitle": "Tiempo a lo largo del recorrido",
+  "courseWeatherNone": "Aún no hay previsión para el día de la carrera: llega unas dos semanas antes.",
+  "courseWeatherHeadwind": "viento en contra {kmh} km/h",
+  "courseWeatherTailwind": "viento a favor {kmh} km/h",
+  "courseWeatherCrosswind": "viento lateral {kmh} km/h",
+  "courseWeatherDark": "de noche"
 }

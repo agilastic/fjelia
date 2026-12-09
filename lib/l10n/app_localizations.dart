@@ -19646,6 +19646,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom out'**
   String get ecgZoomOut;
+
+  /// No description provided for @courseWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather along the course'**
+  String get courseWeatherTitle;
+
+  /// No description provided for @courseWeatherNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No forecast yet for race day: it comes about two weeks before.'**
+  String get courseWeatherNone;
+
+  /// No description provided for @courseWeatherHeadwind.
+  ///
+  /// In en, this message translates to:
+  /// **'headwind {kmh} km/h'**
+  String courseWeatherHeadwind(int kmh);
+
+  /// No description provided for @courseWeatherTailwind.
+  ///
+  /// In en, this message translates to:
+  /// **'tailwind {kmh} km/h'**
+  String courseWeatherTailwind(int kmh);
+
+  /// No description provided for @courseWeatherCrosswind.
+  ///
+  /// In en, this message translates to:
+  /// **'crosswind {kmh} km/h'**
+  String courseWeatherCrosswind(int kmh);
+
+  /// No description provided for @courseWeatherDark.
+  ///
+  /// In en, this message translates to:
+  /// **'dark'**
+  String get courseWeatherDark;
 }
 
 class _AppLocalizationsDelegate

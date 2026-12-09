@@ -11545,4 +11545,29 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ecgZoomOut => 'Oddialiť';
+
+  @override
+  String get courseWeatherTitle => 'Počasie na trati';
+
+  @override
+  String get courseWeatherNone =>
+      'Predpoveď na deň pretekov ešte nie je: príde asi dva týždne vopred.';
+
+  @override
+  String courseWeatherHeadwind(int kmh) {
+    return 'protivietor $kmh km/h';
+  }
+
+  @override
+  String courseWeatherTailwind(int kmh) {
+    return 'zadný vietor $kmh km/h';
+  }
+
+  @override
+  String courseWeatherCrosswind(int kmh) {
+    return 'bočný vietor $kmh km/h';
+  }
+
+  @override
+  String get courseWeatherDark => 'tma';
 }

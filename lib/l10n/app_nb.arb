@@ -4795,5 +4795,11 @@
   "zwiftExport": "Eksporter til Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "En fil til trainer-appen; watt som andel av din FTP.",
   "ecgZoomIn": "Zoom inn",
-  "ecgZoomOut": "Zoom ut"
+  "ecgZoomOut": "Zoom ut",
+  "courseWeatherTitle": "Været langs løypa",
+  "courseWeatherNone": "Ingen prognose for løpsdagen ennå: den kommer omtrent to uker før.",
+  "courseWeatherHeadwind": "motvind {kmh} km/h",
+  "courseWeatherTailwind": "medvind {kmh} km/h",
+  "courseWeatherCrosswind": "sidevind {kmh} km/h",
+  "courseWeatherDark": "mørkt"
 }

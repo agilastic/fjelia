@@ -5958,5 +5958,11 @@
   "zwiftExport": "Exporteren voor Zwift, Incyclist, MyWhoosh (.zwo)",
   "zwiftExportNote": "Een bestand voor de trainer-app; vermogen als deel van je FTP.",
   "ecgZoomIn": "Inzoomen",
-  "ecgZoomOut": "Uitzoomen"
+  "ecgZoomOut": "Uitzoomen",
+  "courseWeatherTitle": "Weer langs het parcours",
+  "courseWeatherNone": "Nog geen voorspelling voor de wedstrijddag: die komt zo’n twee weken vooraf.",
+  "courseWeatherHeadwind": "tegenwind {kmh} km/h",
+  "courseWeatherTailwind": "rugwind {kmh} km/h",
+  "courseWeatherCrosswind": "zijwind {kmh} km/h",
+  "courseWeatherDark": "donker"
 }
