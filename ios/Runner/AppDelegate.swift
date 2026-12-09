@@ -243,6 +243,13 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
     manager.distanceFilter = 3
     manager.pausesLocationUpdatesAutomatically = false
     manager.showsBackgroundLocationIndicator = true
+    // A session left open when the app was killed or replaced by an install
+    // during a recording stays with iOS, arrow showing, until the app ends
+    // it; at launch nothing records yet, and a recording opens a new one.
+    CLBackgroundActivitySession().invalidate()
+    manager.stopUpdatingLocation()
+    manager.allowsBackgroundLocationUpdates = false
+    NSLog("[Fjelia] location: leftover background session ended at launch")
     channel.setMethodCallHandler { [weak self] call, result in
       if call.method == "clock" {
         var info = mach_timebase_info_data_t()
@@ -271,11 +278,13 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
         self.recordingGPS = gps
         self.keepingAlive = keepAlive
         self.manager.startUpdatingLocation()
+        NSLog("[Fjelia] location: background session on (gps \(gps), keepAlive \(keepAlive))")
       } else if !gps && !keepAlive {
         self.recordingGPS = false
         self.keepingAlive = false
         self.manager.stopUpdatingLocation()
         self.manager.allowsBackgroundLocationUpdates = false
+        if self.session != nil { NSLog("[Fjelia] location: background session off") }
         self.session?.invalidate()
         self.session = nil
       }
