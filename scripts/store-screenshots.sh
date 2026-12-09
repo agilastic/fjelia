@@ -72,7 +72,7 @@ upload_screenshots() {
 if [ "$upload" = 2 ]; then upload_screenshots; exit; fi
 
 [ -n "$device" ] || { echo "No device: pass --device or set FJELIA_IOS_DEVICE." >&2; exit 2; }
-[ -n "$raw" ] || raw="$(mktemp -d -t fjelia-store-shots)"
+[ -n "$raw" ] || raw="$(mktemp -d "${TMPDIR:-/tmp}/fjelia-store-shots.XXXXXX")"
 mkdir -p "$raw"
 log="$raw/walk.log"
 : > "$log"
@@ -83,7 +83,11 @@ echo "Raw captures and log: $raw"
 # flutter run with DDS off does (as in dev-ios.sh).
 walk=integration_test/store_screens_test.dart
 [ "$website" = 1 ] && walk=integration_test/website_screens_test.dart
-flutter run --debug --no-dds -d "$device" -t "$walk" \
+# Over Wi-Fi or a hotspot a debug app waits on its splash for a debugger
+# that never connects: FJELIA_WALK_MODE=profile starts without one.
+mode=(--debug --no-dds)
+[ "${FJELIA_WALK_MODE:-debug}" = profile ] && mode=(--profile)
+flutter run "${mode[@]}" -d "$device" -t "$walk" \
   ${DEFINES[@]+"${DEFINES[@]}"} >> "$log" 2>&1 < /dev/null &
 run=$!
 trap 'kill $run 2>/dev/null || true' EXIT
