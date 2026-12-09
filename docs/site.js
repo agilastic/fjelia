@@ -537,3 +537,96 @@
   window.addEventListener('hashchange', reveal);
   reveal();
 })();
+
+/* The intro: the stacked logo with its tagline big where the hero copy
+   sits. Scrolling carries it into the header, where the header logo takes
+   over, and brings the copy in; the hero stays still meanwhile, so the copy
+   is seen. With reduced motion nothing moves: the logo fades into the copy.
+   Without script the page is as is. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var brand = document.querySelector('.marketing header.site .brand');
+  var logo = brand && brand.querySelector('img');
+  var copy = document.querySelector('.hero-copy');
+  var hero = document.querySelector('.product-hero');
+  var header = document.querySelector('.marketing header.site');
+  var wrap = header && header.querySelector('.wrap');
+  if (!root.classList.contains('intro-pending') || !logo || !copy || !hero || !wrap) return;
+  var intro = document.createElement('img');
+  intro.className = 'intro-brand';
+  intro.alt = '';
+  intro.setAttribute('aria-hidden', 'true');
+  intro.width = 741;
+  intro.height = 595;
+  intro.src = 'img/fjelia-logo-stacked-tagline-en-for-dark.svg';
+  document.body.appendChild(intro);
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('intro-ready');
+  // A reload would come back scrolled down, past the intro; a link to a
+  // section keeps its place.
+  if (!location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+  }
+  // In the logo's 741 x 595 drawing the mark spans 298 units of height
+  // around (373, 190); in the header's icon it spans 353/512 of the height
+  // around (264, 256.5)/512.
+  var W = 741, H = 595, MARK_X = 373, MARK_Y = 190, MARK_H = 298;
+  function clamp(x) { return Math.min(1, Math.max(0, x)); }
+  function ease(x) { return x * x * (3 - 2 * x); }
+  var pending = null;
+  function place() {
+    pending = null;
+    var span = Math.round(Math.max(240, innerHeight * .4));
+    var p = clamp(scrollY / span);
+    // Held in place for the length of the intro; the margin keeps what
+    // follows from sliding under it.
+    hero.style.marginBottom = span + 'px';
+    hero.style.transform = 'translateY(' + Math.min(scrollY, span) + 'px)';
+    // While the big logo shows, the header holds only its menu, centred and
+    // as wide as the menu; it widens as the logo flies into its place.
+    var grow = reduced.matches ? ease(clamp((p - .35) / .65)) : ease(p);
+    header.style.width = '';
+    brand.style.marginRight = '-' + (brand.offsetWidth + parseFloat(getComputedStyle(wrap).columnGap || 0)) + 'px';
+    var full = header.offsetWidth, wrapLeft = wrap.getBoundingClientRect().left, first = Infinity;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var child = wrap.children[i];
+      if (child !== brand && child.offsetWidth) first = Math.min(first, child.getBoundingClientRect().left);
+    }
+    var compact = full - (first - wrapLeft);
+    brand.style.marginRight = -(1 - grow) * (brand.offsetWidth + parseFloat(getComputedStyle(wrap).columnGap || 0)) + 'px';
+    header.style.width = (compact + (full - compact) * grow) + 'px';
+    var c = copy.getBoundingClientRect(), b = logo.getBoundingClientRect();
+    // As big as the room of the hero copy allows, between header and the
+    // end of the copy.
+    var top = Math.max(header.getBoundingClientRect().bottom + 16, c.top - 24), bottom = c.bottom - 24;
+    var start = Math.min(1, (innerWidth - 32) / W, (bottom - top) / H);
+    var end = b.height * 353 / 512 / MARK_H;
+    var x0 = c.left + c.width / 2 - W * start / 2, y0 = (top + bottom) / 2 - H * start / 2;
+    var x1 = b.left + b.width * 264 / 512 - MARK_X * end;
+    var y1 = b.top + b.height * 256.5 / 512 - MARK_Y * end;
+    var still = reduced.matches;
+    // Left first, then up, so the big logo passes beside the menu.
+    var ex = still ? 0 : ease(clamp(p / .7)), ey = still ? 0 : ease(clamp((p - .3) / .7));
+    var k = still ? start : start + (end - start) * ease(p);
+    intro.style.transform = 'translate(' + (x0 + (x1 - x0) * ex) + 'px,' + (y0 + (y1 - y0) * ey) + 'px) scale(' + k + ')';
+    // The header logo takes over at the end; with reduced motion the logo
+    // fades where it is.
+    var hand = still ? ease(clamp(p / .6)) : ease(clamp((p - .65) / .3));
+    intro.style.opacity = String(1 - hand);
+    intro.style.visibility = p >= 1 ? 'hidden' : '';
+    brand.style.opacity = String(still ? ease(clamp((p - .35) / .65)) : hand);
+    var q = ease(clamp((p - .35) / .65));
+    var lift = still ? 0 : (1 - q) * 48;
+    copy.style.opacity = String(q);
+    copy.style.transform = 'translateY(' + lift + 'px)';
+  }
+  function schedule() { if (pending === null) pending = requestAnimationFrame(place); }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  intro.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  place();
+})();

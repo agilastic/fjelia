@@ -3766,3 +3766,28 @@ footer.site .footer-col nav {
 .hero-copy h1 + .hero-download { margin-top: 28px }
 @media(max-width:1050px) { .hero-copy h1 { font-size: clamp(40px,6vw,58px) } }
 @media(max-width:560px) { .hero-copy h1 { font-size: clamp(34px,9vw,44px) } }
+
+/* Intro: the stacked logo with its tagline big where the hero copy sits;
+   scrolling carries it into the header logo and brings the copy in
+   (site.js). */
+.intro-pending .hero-copy,.intro-pending header.site .brand {
+  opacity: 0;
+  animation: intro-fallback 0s 3s forwards
+}
+.intro-ready .hero-copy,.intro-ready header.site .brand { animation: none }
+@keyframes intro-fallback { to { opacity: 1 } }
+.intro-brand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: block;
+  width: 741px;
+  max-width: none;
+  height: 595px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform,opacity
+}
+/* The header narrows to its menu during the intro; its items keep one line. */
+.intro-ready header.site .wrap > * { white-space: nowrap }
