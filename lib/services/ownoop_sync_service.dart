@@ -415,7 +415,8 @@ class OwnoopSyncService {
   void _fail(Object error) {
     if (_failure != null) return;
     _failure = error;
-    log('[Ownoop] stopped: $error');
+    // A cancel with no session running is not news.
+    if (_operation != null) log('[Ownoop] stopped: $error');
     _active = false;
     _idle?.cancel();
     _emit(phase: OwnoopPhase.failed);
