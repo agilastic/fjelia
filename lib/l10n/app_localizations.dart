@@ -20150,6 +20150,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com.'**
   String get liveProTeaser;
+
+  /// No description provided for @ownoopClearStrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history on the strap'**
+  String get ownoopClearStrap;
+
+  /// No description provided for @ownoopClearStrapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a used strap: Fjelia reads the history stored on the strap once and confirms it without keeping anything, so the strap deletes it. Keep the strap close until it is done.'**
+  String get ownoopClearStrapHint;
+
+  /// No description provided for @ownoopClearStrapConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the history on the strap? It cannot be restored.'**
+  String get ownoopClearStrapConfirm;
+
+  /// No description provided for @ownoopClearOnPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the strap\'s earlier history when pairing'**
+  String get ownoopClearOnPair;
+
+  /// No description provided for @ownoopClearComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'History on the strap cleared; {frames} data packets discarded.'**
+  String ownoopClearComplete(int frames);
 }
 
 class _AppLocalizationsDelegate

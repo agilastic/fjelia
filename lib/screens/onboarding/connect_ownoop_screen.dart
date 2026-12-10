@@ -20,6 +20,9 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
   List<OwnoopDevice> devices = [];
   bool working = false, failed = false, deepData = false, scanned = false;
 
+  /// A second-hand strap: let it forget its history instead of importing it.
+  bool clearOnPair = false, cleared = false;
+
   Future<void> run(Future<void> Function() action) async {
     setState(() {
       working = true;
@@ -44,10 +47,41 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
     }
   });
 
-  Future<void> sync(OwnoopDevice device) => run(
-    () =>
-        ref.read(ownoopActionsProvider).sync(device, enableDeepData: deepData),
-  );
+  Future<void> sync(OwnoopDevice device) {
+    cleared = false;
+    return run(
+      () => ref
+          .read(ownoopActionsProvider)
+          .sync(device, enableDeepData: deepData),
+    );
+  }
+
+  Future<void> clear(OwnoopDevice device) {
+    cleared = true;
+    return run(() => ref.read(ownoopActionsProvider).clearStrap(device));
+  }
+
+  Future<void> confirmClear(OwnoopDevice device) async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.ownoopClearStrapConfirm),
+        content: Text(l10n.ownoopClearStrapHint),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.clear),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && mounted) await clear(device);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +148,11 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
               icon: const Icon(Icons.sync),
               label: Text(l10n.ownoopSyncNow),
             ),
+            TextButton.icon(
+              onPressed: busy ? null : () => confirmClear(paired),
+              icon: const Icon(Icons.delete_sweep_outlined),
+              label: Text(l10n.ownoopClearStrap),
+            ),
           ],
           if (state.busy) ...[
             const SizedBox(height: 16),
@@ -130,10 +169,10 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
                   state.frames,
                   state.samples,
                 ),
-                OwnoopPhase.complete => l10n.ownoopSyncComplete(
-                  state.frames,
-                  state.samples,
-                ),
+                OwnoopPhase.complete =>
+                  cleared
+                      ? l10n.ownoopClearComplete(state.frames)
+                      : l10n.ownoopSyncComplete(state.frames, state.samples),
                 OwnoopPhase.failed => l10n.ownoopSyncError,
                 OwnoopPhase.idle => '',
               }),
@@ -163,13 +202,25 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
             label: Text(l10n.ownoopScan),
           ),
           if (scanned && devices.isEmpty) Text(l10n.ownoopNoDevices),
+          if (devices.isNotEmpty)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: clearOnPair,
+              onChanged: busy
+                  ? null
+                  : (value) => setState(() => clearOnPair = value),
+              title: Text(l10n.ownoopClearOnPair),
+              subtitle: Text(l10n.ownoopClearStrapHint),
+            ),
           for (final device in devices)
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(device.displayName),
               subtitle: Text('${device.rssi} dBm'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: busy ? null : () => sync(device),
+              onTap: busy
+                  ? null
+                  : () => clearOnPair ? clear(device) : sync(device),
             ),
           const SizedBox(height: 20),
           Text(

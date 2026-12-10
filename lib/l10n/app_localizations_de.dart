@@ -11888,4 +11888,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Mit FjeliaPro verfolgen andere dein Rennen oder deine Tour live auf einer Karte bei races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Verlauf auf dem Armband löschen';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Für ein gebrauchtes Armband: Fjelia liest den gespeicherten Verlauf einmal aus und bestätigt ihn, ohne etwas zu behalten, sodass das Armband ihn löscht. Halte das Armband in der Nähe, bis es fertig ist.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Verlauf auf dem Armband löschen? Er lässt sich nicht wiederherstellen.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Bisherigen Verlauf des Armbands beim Koppeln verwerfen';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Verlauf auf dem Armband gelöscht; $frames Datenpakete verworfen.';
+  }
 }

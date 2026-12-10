@@ -42,7 +42,11 @@ class _Service extends OwnoopSyncService {
   _Service() : super(_Transport(), _Sink());
   int syncs = 0;
   @override
-  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) async {
+  Future<void> sync(
+    OwnoopDevice device, {
+    bool enableDeepData = false,
+    bool discard = false,
+  }) async {
     syncs++;
   }
 }
@@ -80,45 +84,51 @@ void main() {
     },
   );
 
-  test('an unpaired phone does not initialize Bluetooth during normal sync or cancel', () async {
-    final container = ProviderContainer(
-      overrides: [ownoopPairedProvider.overrideWith((ref) async => null)],
-    );
-    addTearDown(container.dispose);
-    final actions = container.read(ownoopActionsProvider);
-    await actions.syncSaved();
-    await actions.cancel();
-    expect(container.exists(ownoopServiceProvider), isFalse);
-    expect(container.exists(ownoopTransportProvider), isFalse);
-  });
+  test(
+    'an unpaired phone does not initialize Bluetooth during normal sync or cancel',
+    () async {
+      final container = ProviderContainer(
+        overrides: [ownoopPairedProvider.overrideWith((ref) async => null)],
+      );
+      addTearDown(container.dispose);
+      final actions = container.read(ownoopActionsProvider);
+      await actions.syncSaved();
+      await actions.cancel();
+      expect(container.exists(ownoopServiceProvider), isFalse);
+      expect(container.exists(ownoopTransportProvider), isFalse);
+    },
+  );
 
-  test('forget cancels a sync awaiting service initialization before it can connect', () async {
-    final pending = Completer<OwnoopSyncService>();
-    final initializing = Completer<void>();
-    final service = _Service();
-    final container = ProviderContainer(
-      overrides: [
-        ownoopPairedProvider.overrideWith((ref) async => device),
-        ownoopServiceProvider.overrideWith((ref) {
-          initializing.complete();
-          return pending.future;
-        }),
-      ],
-    );
-    addTearDown(() async {
-      container.dispose();
-      await service.dispose();
-    });
-    final actions = container.read(ownoopActionsProvider);
-    final running = actions.syncSaved();
-    await initializing.future;
-    await actions.forget();
-    pending.complete(service);
-    await running;
-    expect(service.syncs, 0);
-    expect(
-      await const FlutterSecureStorage().read(key: 'whoop_last_sync_v1'),
-      isNull,
-    );
-  });
+  test(
+    'forget cancels a sync awaiting service initialization before it can connect',
+    () async {
+      final pending = Completer<OwnoopSyncService>();
+      final initializing = Completer<void>();
+      final service = _Service();
+      final container = ProviderContainer(
+        overrides: [
+          ownoopPairedProvider.overrideWith((ref) async => device),
+          ownoopServiceProvider.overrideWith((ref) {
+            initializing.complete();
+            return pending.future;
+          }),
+        ],
+      );
+      addTearDown(() async {
+        container.dispose();
+        await service.dispose();
+      });
+      final actions = container.read(ownoopActionsProvider);
+      final running = actions.syncSaved();
+      await initializing.future;
+      await actions.forget();
+      pending.complete(service);
+      await running;
+      expect(service.syncs, 0);
+      expect(
+        await const FlutterSecureStorage().read(key: 'whoop_last_sync_v1'),
+        isNull,
+      );
+    },
+  );
 }

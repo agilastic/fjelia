@@ -11784,4 +11784,24 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Med FjeliaPro følger andre dit løb eller din tur live på et kort på races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Ryd historikken på båndet';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Til et brugt bånd: Fjelia læser den gemte historik én gang og bekræfter den uden at gemme noget, så båndet sletter den. Hold båndet tæt på, til det er færdigt.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Ryd historikken på båndet? Den kan ikke gendannes.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Kassér båndets tidligere historik ved parring';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Historikken på båndet er ryddet; $frames datapakker kasseret.';
+  }
 }

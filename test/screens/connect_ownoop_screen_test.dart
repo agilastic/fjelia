@@ -14,7 +14,10 @@ const _device = OwnoopDevice(
 class _Actions extends OwnoopActions {
   _Actions(super.ref);
   final deepDataRequests = <bool>[];
+  final cleared = <OwnoopDevice>[];
   bool fail = false;
+  @override
+  Future<void> clearStrap(OwnoopDevice device) async => cleared.add(device);
   @override
   Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) async {
     deepDataRequests.add(enableDeepData);
@@ -39,8 +42,9 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: const ConnectOwnoopScreen(),
@@ -49,8 +53,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     return ProviderScope.containerOf(
-      tester.element(find.byType(ConnectOwnoopScreen)),
-    ).read(ownoopActionsProvider) as _Actions;
+          tester.element(find.byType(ConnectOwnoopScreen)),
+        ).read(ownoopActionsProvider)
+        as _Actions;
   }
 
   testWidgets('sync is direct and persistent settings remain opt-in', (
@@ -94,4 +99,26 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('clearing the strap asks first and imports nothing', (
+    tester,
+  ) async {
+    final actions = await open(tester);
+    await tester.scrollUntilVisible(
+      find.text('Clear history on the strap'),
+      160,
+    );
+    await tester.tap(find.text('Clear history on the strap'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(actions.cleared, isEmpty);
+    await tester.tap(find.text('Clear history on the strap'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear'));
+    await tester.pumpAndSettle();
+    expect(actions.cleared, [_device]);
+    expect(actions.deepDataRequests, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
 }

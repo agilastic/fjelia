@@ -116,6 +116,15 @@ class OwnoopActions {
     ref.invalidate(ownoopLastSyncProvider);
   }
 
+  /// Lets the strap forget everything it holds without keeping any of it,
+  /// e.g. a second-hand strap's earlier owner. Pairs it when it is new.
+  Future<void> clearStrap(OwnoopDevice device) async {
+    final generation = _generation;
+    final service = await ref.read(ownoopServiceProvider.future);
+    if (generation != _generation) return;
+    await service.sync(device, discard: true);
+  }
+
   /// Runs locally, including when the cloud sync has no internet connection.
   Future<void> syncSaved() async {
     final generation = _generation;

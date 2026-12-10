@@ -4879,5 +4879,10 @@
   "liveDeleted": "Slettet",
   "liveProfileNote": "Der kræves ingen Fjelia-konto. Profilen på races.fjelia.com oprettes ved din første udgivelse; kun denne telefon kan ændre eller slette den.",
   "proBenefitLive": "Live-tracking: andre følger dit løb på et kort",
-  "liveProTeaser": "Med FjeliaPro følger andre dit løb eller din tur live på et kort på races.fjelia.com."
+  "liveProTeaser": "Med FjeliaPro følger andre dit løb eller din tur live på et kort på races.fjelia.com.",
+  "ownoopClearStrap": "Ryd historikken på båndet",
+  "ownoopClearStrapHint": "Til et brugt bånd: Fjelia læser den gemte historik én gang og bekræfter den uden at gemme noget, så båndet sletter den. Hold båndet tæt på, til det er færdigt.",
+  "ownoopClearStrapConfirm": "Ryd historikken på båndet? Den kan ikke gendannes.",
+  "ownoopClearOnPair": "Kassér båndets tidligere historik ved parring",
+  "ownoopClearComplete": "Historikken på båndet er ryddet; {frames} datapakker kasseret."
 }

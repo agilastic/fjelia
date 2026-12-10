@@ -70,7 +70,7 @@ class OwnoopSyncService {
   int? _deviceClock;
   DateTime? _clockAt;
   Object? _failure;
-  bool _active = false, _disposed = false;
+  bool _active = false, _disposed = false, _discard = false;
 
   void _emit({
     OwnoopPhase? phase,
@@ -109,12 +109,20 @@ class OwnoopSyncService {
     }
   }
 
-  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) {
+  /// [discard]: confirm the strap's history without keeping any of it, so
+  /// the strap forgets it, e.g. a previous owner's. Only the documented
+  /// offload and its acknowledgement; the strap has no erase command anyone
+  /// knows to be safe.
+  Future<void> sync(
+    OwnoopDevice device, {
+    bool enableDeepData = false,
+    bool discard = false,
+  }) {
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
       return Future.error(StateError('Ownoop session unavailable'));
     }
-    final running = _sync(device, enableDeepData);
+    final running = _sync(device, enableDeepData, discard);
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
     return running;
@@ -148,9 +156,10 @@ class OwnoopSyncService {
     }
   }
 
-  Future<void> _sync(OwnoopDevice device, bool deepData) async {
+  Future<void> _sync(OwnoopDevice device, bool deepData, bool discard) async {
     final generation = ++_generation;
     _device = device;
+    _discard = discard;
     _failure = null;
     _seq = 0;
     _deviceClock = null;
@@ -334,7 +343,7 @@ class OwnoopSyncService {
   Future<void> _saveChunk() async {
     _idle?.cancel();
     final packets = List<OwnoopPacket>.unmodifiable(_chunk);
-    final samples = await sink.save(_device!, packets, _clock());
+    final samples = _discard ? 0 : await sink.save(_device!, packets, _clock());
     _chunk.clear();
     _chunkBytes = 0;
     if (!_active || _failure != null || _disposed) return;
@@ -342,7 +351,7 @@ class OwnoopSyncService {
       frames: state.frames + packets.length,
       samples: state.samples + samples,
     );
-    onStored?.call();
+    if (!_discard) onStored?.call();
     _armIdle();
   }
 

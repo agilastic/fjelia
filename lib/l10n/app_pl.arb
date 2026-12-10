@@ -6042,5 +6042,10 @@
   "liveDeleted": "Usunięto",
   "liveProfileNote": "Konto Fjelia nie jest potrzebne. Profil na races.fjelia.com powstaje przy pierwszej publikacji; tylko ten telefon może go zmienić lub usunąć.",
   "proBenefitLive": "Śledzenie na żywo: inni śledzą twój bieg na mapie",
-  "liveProTeaser": "Z FjeliaPro inni śledzą twój bieg lub trasę na żywo na mapie na races.fjelia.com."
+  "liveProTeaser": "Z FjeliaPro inni śledzą twój bieg lub trasę na żywo na mapie na races.fjelia.com.",
+  "ownoopClearStrap": "Wyczyść historię na opasce",
+  "ownoopClearStrapHint": "Dla używanej opaski: Fjelia jednorazowo odczytuje zapisaną historię i potwierdza ją, niczego nie zachowując, więc opaska ją usuwa. Trzymaj opaskę w pobliżu do końca.",
+  "ownoopClearStrapConfirm": "Wyczyścić historię na opasce? Nie można jej przywrócić.",
+  "ownoopClearOnPair": "Odrzuć wcześniejszą historię opaski przy parowaniu",
+  "ownoopClearComplete": "Historia na opasce wyczyszczona; odrzucono {frames} pakietów danych."
 }

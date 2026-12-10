@@ -4879,5 +4879,10 @@
   "liveDeleted": "Esborrat",
   "liveProfileNote": "No cal cap compte de Fjelia. El perfil a races.fjelia.com es crea amb la primera publicació; només aquest telèfon el pot canviar o esborrar.",
   "proBenefitLive": "Seguiment en directe: et segueixen en un mapa durant la cursa",
-  "liveProTeaser": "Amb FjeliaPro, altres segueixen la teva cursa o sortida en directe en un mapa a races.fjelia.com."
+  "liveProTeaser": "Amb FjeliaPro, altres segueixen la teva cursa o sortida en directe en un mapa a races.fjelia.com.",
+  "ownoopClearStrap": "Esborra l’historial de la polsera",
+  "ownoopClearStrapHint": "Per a una polsera de segona mà: Fjelia llegeix un cop l’historial desat i el confirma sense conservar res, així la polsera l’esborra. Mantén la polsera a prop fins que acabi.",
+  "ownoopClearStrapConfirm": "Vols esborrar l’historial de la polsera? No es pot recuperar.",
+  "ownoopClearOnPair": "Descarta l’historial anterior de la polsera en aparellar",
+  "ownoopClearComplete": "Historial de la polsera esborrat; {frames} paquets de dades descartats."
 }

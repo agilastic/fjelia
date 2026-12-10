@@ -4879,5 +4879,10 @@
   "liveDeleted": "Borrado",
   "liveProfileNote": "No hace falta cuenta de Fjelia. El perfil en races.fjelia.com se crea con tu primera publicación; solo este teléfono puede cambiarlo o borrarlo.",
   "proBenefitLive": "Seguimiento en directo: te siguen en un mapa durante la carrera",
-  "liveProTeaser": "Con FjeliaPro, otros siguen tu carrera o tu ruta en directo en un mapa en races.fjelia.com."
+  "liveProTeaser": "Con FjeliaPro, otros siguen tu carrera o tu ruta en directo en un mapa en races.fjelia.com.",
+  "ownoopClearStrap": "Borrar el historial de la pulsera",
+  "ownoopClearStrapHint": "Para una pulsera de segunda mano: Fjelia lee una vez el historial guardado y lo confirma sin conservar nada, así la pulsera lo borra. Mantén la pulsera cerca hasta que termine.",
+  "ownoopClearStrapConfirm": "¿Borrar el historial de la pulsera? No se puede recuperar.",
+  "ownoopClearOnPair": "Descartar el historial anterior de la pulsera al emparejar",
+  "ownoopClearComplete": "Historial de la pulsera borrado; {frames} paquetes de datos descartados."
 }

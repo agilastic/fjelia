@@ -6042,5 +6042,10 @@
   "liveDeleted": "Verwijderd",
   "liveProfileNote": "Een Fjelia-account is niet nodig. Het profiel op races.fjelia.com ontstaat bij je eerste publicatie; alleen deze telefoon kan het wijzigen of verwijderen.",
   "proBenefitLive": "Live-tracking: anderen volgen je wedstrijd op een kaart",
-  "liveProTeaser": "Met FjeliaPro volgen anderen je wedstrijd of rit live op een kaart op races.fjelia.com."
+  "liveProTeaser": "Met FjeliaPro volgen anderen je wedstrijd of rit live op een kaart op races.fjelia.com.",
+  "ownoopClearStrap": "Geschiedenis op de band wissen",
+  "ownoopClearStrapHint": "Voor een tweedehands band: Fjelia leest de opgeslagen geschiedenis één keer uit en bevestigt die zonder iets te bewaren, zodat de band haar wist. Houd de band in de buurt tot het klaar is.",
+  "ownoopClearStrapConfirm": "Geschiedenis op de band wissen? Dit kan niet worden hersteld.",
+  "ownoopClearOnPair": "Eerdere geschiedenis van de band negeren bij het koppelen",
+  "ownoopClearComplete": "Geschiedenis op de band gewist; {frames} datapakketten genegeerd."
 }

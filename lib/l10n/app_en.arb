@@ -6471,5 +6471,17 @@
   "liveDeleted": "Deleted",
   "liveProfileNote": "No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it.",
   "proBenefitLive": "Live tracking: others follow your race on a map",
-  "liveProTeaser": "With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com."
+  "liveProTeaser": "With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com.",
+  "ownoopClearStrap": "Clear history on the strap",
+  "ownoopClearStrapHint": "For a used strap: Fjelia reads the history stored on the strap once and confirms it without keeping anything, so the strap deletes it. Keep the strap close until it is done.",
+  "ownoopClearStrapConfirm": "Clear the history on the strap? It cannot be restored.",
+  "ownoopClearOnPair": "Discard the strap's earlier history when pairing",
+  "ownoopClearComplete": "History on the strap cleared; {frames} data packets discarded.",
+  "@ownoopClearComplete": {
+    "placeholders": {
+      "frames": {
+        "type": "int"
+      }
+    }
+  }
 }

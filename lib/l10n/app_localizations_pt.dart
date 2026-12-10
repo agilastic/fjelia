@@ -11875,4 +11875,24 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Com o FjeliaPro, outros seguem a tua prova ou volta ao vivo num mapa em races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Apagar o histórico da pulseira';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Para uma pulseira usada: a Fjelia lê uma vez o histórico guardado e confirma-o sem guardar nada, e a pulseira apaga-o. Mantém a pulseira perto até terminar.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Apagar o histórico da pulseira? Não pode ser recuperado.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Descartar o histórico anterior da pulseira ao emparelhar';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Histórico da pulseira apagado; $frames pacotes de dados descartados.';
+  }
 }

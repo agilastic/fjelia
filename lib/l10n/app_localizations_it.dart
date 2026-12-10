@@ -11853,4 +11853,24 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Con FjeliaPro, altri seguono la tua gara o il tuo giro dal vivo su una mappa su races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Cancella la cronologia del bracciale';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Per un bracciale usato: Fjelia legge una volta la cronologia salvata e la conferma senza conservare nulla, così il bracciale la cancella. Tieni il bracciale vicino finché non ha finito.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Cancellare la cronologia del bracciale? Non si potrà recuperare.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Scarta la cronologia precedente del bracciale durante l’abbinamento';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Cronologia del bracciale cancellata; $frames pacchetti di dati scartati.';
+  }
 }

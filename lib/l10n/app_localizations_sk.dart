@@ -11847,4 +11847,24 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'S FjeliaPro ostatní sledujú vaše preteky alebo jazdu naživo na mape na races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Vymazať históriu na náramku';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Pre použitý náramok: Fjelia raz načíta uloženú históriu a potvrdí ju bez uloženia, takže ju náramok vymaže. Majte náramok nablízku, kým to neskončí.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Vymazať históriu na náramku? Nedá sa obnoviť.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Pri párovaní zahodiť predchádzajúcu históriu náramku';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'História na náramku vymazaná; zahodených $frames dátových paketov.';
+  }
 }

@@ -11903,4 +11903,24 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Z FjeliaPro inni śledzą twój bieg lub trasę na żywo na mapie na races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Wyczyść historię na opasce';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Dla używanej opaski: Fjelia jednorazowo odczytuje zapisaną historię i potwierdza ją, niczego nie zachowując, więc opaska ją usuwa. Trzymaj opaskę w pobliżu do końca.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Wyczyścić historię na opasce? Nie można jej przywrócić.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Odrzuć wcześniejszą historię opaski przy parowaniu';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Historia na opasce wyczyszczona; odrzucono $frames pakietów danych.';
+  }
 }

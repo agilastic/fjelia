@@ -11889,4 +11889,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Avec FjeliaPro, on suit votre course ou votre sortie en direct sur une carte sur races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Effacer l’historique du bracelet';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Pour un bracelet d’occasion : Fjelia lit une fois l’historique enregistré et le confirme sans rien conserver, le bracelet l’efface alors. Garde le bracelet à proximité jusqu’à la fin.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Effacer l’historique du bracelet ? Il ne pourra pas être restauré.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Ignorer l’historique antérieur du bracelet lors de l’appairage';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Historique du bracelet effacé ; $frames paquets de données ignorés.';
+  }
 }

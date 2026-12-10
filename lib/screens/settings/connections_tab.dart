@@ -207,13 +207,7 @@ class ConnectedServicesPage extends ConsumerWidget {
               const GarminPushStatusLine(),
             if (e.$1 == ConnectionType.bloodPressure && !communityEdition)
               const HiloCalibrationSettingsTile(),
-            if (e.$1 == ConnectionType.coros) ...[
-              ConnectionCard(
-                label: ownoopConnectionLabel,
-                connected: ref.watch(ownoopPairedProvider).valueOrNull != null,
-                screen: const ConnectOwnoopScreen(),
-                disconnect: () => ref.read(ownoopActionsProvider).forget(),
-              ),
+            if (e.$1 == ConnectionType.coros)
               ConnectionCard(
                 label: context.l10n.gymTitle,
                 connected:
@@ -222,7 +216,6 @@ class ConnectedServicesPage extends ConsumerWidget {
                 disconnect: () =>
                     ref.read(gymTreadmillActionsProvider).disconnect(),
               ),
-            ],
           ],
         ],
       ),
@@ -263,6 +256,17 @@ class BluetoothDevicesPage extends ConsumerWidget {
         ),
         const PolarH10BatteryTile(),
         HrvReminderTile(),
+        // Paired with the phone directly, no account: its history over
+        // Bluetooth.
+        const SectionLabel('$ownoopConnectionLabel (BLE)'),
+        ConnectionCard(
+          label:
+              ref.watch(ownoopPairedProvider).valueOrNull?.displayName ??
+              ownoopConnectionLabel,
+          connected: ref.watch(ownoopPairedProvider).valueOrNull != null,
+          screen: const ConnectOwnoopScreen(),
+          disconnect: () => ref.read(ownoopActionsProvider).forget(),
+        ),
         SectionLabel(context.l10n.indoorTitle),
         ConnectionCard(
           label:

@@ -4879,5 +4879,10 @@
   "liveDeleted": "Poistettu",
   "liveProfileNote": "Fjelia-tiliä ei tarvita. Profiili palvelussa races.fjelia.com syntyy ensimmäisestä julkaisusta; vain tämä puhelin voi muuttaa tai poistaa sen.",
   "proBenefitLive": "Live-seuranta: muut seuraavat kisaasi kartalla",
-  "liveProTeaser": "FjeliaProlla muut seuraavat kisaasi tai lenkkiäsi livenä kartalla osoitteessa races.fjelia.com."
+  "liveProTeaser": "FjeliaProlla muut seuraavat kisaasi tai lenkkiäsi livenä kartalla osoitteessa races.fjelia.com.",
+  "ownoopClearStrap": "Tyhjennä rannekkeen historia",
+  "ownoopClearStrapHint": "Käytetylle rannekkeelle: Fjelia lukee tallennetun historian kerran ja kuittaa sen säilyttämättä mitään, jolloin ranneke poistaa sen. Pidä ranneke lähellä, kunnes valmista.",
+  "ownoopClearStrapConfirm": "Tyhjennetäänkö rannekkeen historia? Sitä ei voi palauttaa.",
+  "ownoopClearOnPair": "Hylkää rannekkeen aiempi historia pariliitoksessa",
+  "ownoopClearComplete": "Rannekkeen historia tyhjennetty; {frames} datapakettia hylätty."
 }

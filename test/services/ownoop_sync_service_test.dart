@@ -114,6 +114,30 @@ void main() {
       },
     );
 
+    test(
+      '$family clearing a strap acknowledges its history and keeps none',
+      () async {
+        final strap = _Strap(family);
+        final sink = _Sink();
+        var stored = 0;
+        final service = OwnoopSyncService(
+          strap,
+          sink,
+          clock: () => ownoopTestNow,
+          onStored: () => stored++,
+        );
+        await service.sync(_device(family), discard: true);
+        expect(strap.commands.where((p) => p.code == 23), hasLength(1));
+        expect(sink.saved, isEmpty);
+        expect(stored, 0);
+        expect(service.state.samples, 0);
+        expect(service.state.frames, greaterThan(0));
+        expect(service.state.phase, OwnoopPhase.complete);
+        await service.dispose();
+        await strap.stream.close();
+      },
+    );
+
     test('$family storage failure never ACKs or marks sync complete', () async {
       final strap = _Strap(family);
       final sink = _Sink()..fail = true;

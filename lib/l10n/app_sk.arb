@@ -4879,5 +4879,10 @@
   "liveDeleted": "Vymazané",
   "liveProfileNote": "Účet Fjelia nie je potrebný. Profil na races.fjelia.com vznikne pri prvom zverejnení; zmeniť alebo vymazať ho môže len tento telefón.",
   "proBenefitLive": "Sledovanie naživo: ostatní sledujú vaše preteky na mape",
-  "liveProTeaser": "S FjeliaPro ostatní sledujú vaše preteky alebo jazdu naživo na mape na races.fjelia.com."
+  "liveProTeaser": "S FjeliaPro ostatní sledujú vaše preteky alebo jazdu naživo na mape na races.fjelia.com.",
+  "ownoopClearStrap": "Vymazať históriu na náramku",
+  "ownoopClearStrapHint": "Pre použitý náramok: Fjelia raz načíta uloženú históriu a potvrdí ju bez uloženia, takže ju náramok vymaže. Majte náramok nablízku, kým to neskončí.",
+  "ownoopClearStrapConfirm": "Vymazať históriu na náramku? Nedá sa obnoviť.",
+  "ownoopClearOnPair": "Pri párovaní zahodiť predchádzajúcu históriu náramku",
+  "ownoopClearComplete": "História na náramku vymazaná; zahodených {frames} dátových paketov."
 }

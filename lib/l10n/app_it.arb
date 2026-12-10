@@ -4879,5 +4879,10 @@
   "liveDeleted": "Eliminato",
   "liveProfileNote": "Non serve un account Fjelia. Il profilo su races.fjelia.com nasce con la prima pubblicazione; solo questo telefono può modificarlo o eliminarlo.",
   "proBenefitLive": "Tracciamento dal vivo: ti seguono su una mappa durante la gara",
-  "liveProTeaser": "Con FjeliaPro, altri seguono la tua gara o il tuo giro dal vivo su una mappa su races.fjelia.com."
+  "liveProTeaser": "Con FjeliaPro, altri seguono la tua gara o il tuo giro dal vivo su una mappa su races.fjelia.com.",
+  "ownoopClearStrap": "Cancella la cronologia del bracciale",
+  "ownoopClearStrapHint": "Per un bracciale usato: Fjelia legge una volta la cronologia salvata e la conferma senza conservare nulla, così il bracciale la cancella. Tieni il bracciale vicino finché non ha finito.",
+  "ownoopClearStrapConfirm": "Cancellare la cronologia del bracciale? Non si potrà recuperare.",
+  "ownoopClearOnPair": "Scarta la cronologia precedente del bracciale durante l’abbinamento",
+  "ownoopClearComplete": "Cronologia del bracciale cancellata; {frames} pacchetti di dati scartati."
 }

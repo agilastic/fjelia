@@ -11872,4 +11872,24 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'Amb FjeliaPro, altres segueixen la teva cursa o sortida en directe en un mapa a races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Esborra l’historial de la polsera';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Per a una polsera de segona mà: Fjelia llegeix un cop l’historial desat i el confirma sense conservar res, així la polsera l’esborra. Mantén la polsera a prop fins que acabi.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Vols esborrar l’historial de la polsera? No es pot recuperar.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Descarta l’historial anterior de la polsera en aparellar';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Historial de la polsera esborrat; $frames paquets de dades descartats.';
+  }
 }

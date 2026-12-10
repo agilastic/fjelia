@@ -11798,4 +11798,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Clear history on the strap';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'For a used strap: Fjelia reads the history stored on the strap once and confirms it without keeping anything, so the strap deletes it. Keep the strap close until it is done.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Clear the history on the strap? It cannot be restored.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Discard the strap\'s earlier history when pairing';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'History on the strap cleared; $frames data packets discarded.';
+  }
 }

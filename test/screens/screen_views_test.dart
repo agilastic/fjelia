@@ -287,8 +287,9 @@ void main() {
         final image = await boundary.toImage(pixelRatio: 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await Directory(output).create(recursive: true);
-        await File('$output/$name.png')
-            .writeAsBytes(bytes!.buffer.asUint8List());
+        await File(
+          '$output/$name.png',
+        ).writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
       await tester.pumpAndSettle();
@@ -1376,9 +1377,7 @@ void main() {
     // range, the night (2 h readings) and the last cuff reading.
     expect(find.byKey(const ValueKey('bp-header')), findsOneWidget);
     expect(
-      tester
-          .widget<Text>(find.byKey(const ValueKey('bp-header-caption')))
-          .data,
+      tester.widget<Text>(find.byKey(const ValueKey('bp-header-caption'))).data,
       contains('pulse 60'),
     );
     expect(find.text('TODAY'), findsOneWidget);
@@ -1473,9 +1472,10 @@ void main() {
   testWidgets('Bluetooth and treadmill connections use the service cards', (
     tester,
   ) async {
+    // The Ownoop strap pairs with the phone: a Bluetooth device.
     await render(
       tester,
-      const ConnectedServicesPage(),
+      const BluetoothDevicesPage(),
       'connection-service-cards',
       extra: [ownoopPairedProvider.overrideWith((ref) async => null)],
     );
@@ -1485,32 +1485,41 @@ void main() {
       150,
       scrollable: find.byType(Scrollable).first,
     );
-    final l10n = AppLocalizations.of(tester.element(title));
-    // The list builds lazily: bring each card on screen before looking.
-    for (final label in [title, find.text(l10n.gymTitle)]) {
-      await tester.scrollUntilVisible(
-        label,
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(
-        find.ancestor(of: label, matching: find.byType(SectionCard)),
-        findsOneWidget,
-      );
-    }
-    await tester.scrollUntilVisible(
-      title,
-      -150,
-      scrollable: find.byType(Scrollable).first,
+    expect(
+      find.ancestor(of: title, matching: find.byType(SectionCard)),
+      findsOneWidget,
     );
     await tester.tap(title);
     await tester.pumpAndSettle();
     expect(find.byType(ConnectOwnoopScreen), findsOneWidget);
-    expect(find.text(ownoopConnectionLabel), findsWidgets);
     expect(find.byType(BackButton), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
     await tester.tap(find.byTooltip('Back').last);
     await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+
+    await render(
+      tester,
+      const ConnectedServicesPage(),
+      'connection-service-cards',
+    );
+    expect(find.text(ownoopConnectionLabel), findsNothing);
+    final gym = find.text(
+      AppLocalizations.of(
+        tester.element(find.byType(ConnectedServicesPage)),
+      ).gymTitle,
+    );
+    await tester.scrollUntilVisible(
+      gym,
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.ancestor(of: gym, matching: find.byType(SectionCard)),
+      findsOneWidget,
+    );
+    final l10n = AppLocalizations.of(tester.element(gym));
     await tester.tap(find.text(l10n.gymTitle));
     await tester.pumpAndSettle();
     expect(find.byType(GymTreadmillSheet), findsOneWidget);
@@ -1600,8 +1609,8 @@ void main() {
     expect(polarIndex, 0);
     expect(services[polarIndex + 1], l10n.garminConnect);
     final corosIndex = services.indexOf(l10n.coros);
-    expect(services[corosIndex + 1], ownoopConnectionLabel);
-    expect(services[corosIndex + 2], l10n.gymTitle);
+    expect(services[corosIndex + 1], l10n.gymTitle);
+    expect(services, isNot(contains(ownoopConnectionLabel)));
     await openEach(ConnectedServicesPage, services);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(Duration.zero);
@@ -2584,8 +2593,9 @@ void main() {
       150,
       140,
     );
-    final tomorrow = DateUtils.dateOnly(DateTime.now())
-        .add(const Duration(days: 1));
+    final tomorrow = DateUtils.dateOnly(
+      DateTime.now(),
+    ).add(const Duration(days: 1));
     await (db.update(db.trainingSessions)
           ..where((t) => t.id.equals(session.id)))
         .write(TrainingSessionsCompanion(sessionDate: Value(tomorrow)));
@@ -2667,8 +2677,9 @@ void main() {
       40,
       43,
     );
-    var original = DateUtils.dateOnly(DateTime.now())
-        .add(const Duration(days: 1));
+    var original = DateUtils.dateOnly(
+      DateTime.now(),
+    ).add(const Duration(days: 1));
     while (original.weekday != DateTime.tuesday) {
       original = DateTime(original.year, original.month, original.day + 1);
     }
@@ -2871,11 +2882,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     final fields = tester.widgetList<TextFormField>(find.byType(TextFormField));
-    expect([for (final f in fields.take(3)) f.controller?.text], [
-      'Zugspitz Ultratrail',
-      '42.5',
-      '2300',
-    ]);
+    expect(
+      [for (final f in fields.take(3)) f.controller?.text],
+      ['Zugspitz Ultratrail', '42.5', '2300'],
+    );
     expect(find.textContaining('zut.de'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

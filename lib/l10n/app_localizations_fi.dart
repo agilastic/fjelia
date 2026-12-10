@@ -11826,4 +11826,24 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get liveProTeaser =>
       'FjeliaProlla muut seuraavat kisaasi tai lenkkiäsi livenä kartalla osoitteessa races.fjelia.com.';
+
+  @override
+  String get ownoopClearStrap => 'Tyhjennä rannekkeen historia';
+
+  @override
+  String get ownoopClearStrapHint =>
+      'Käytetylle rannekkeelle: Fjelia lukee tallennetun historian kerran ja kuittaa sen säilyttämättä mitään, jolloin ranneke poistaa sen. Pidä ranneke lähellä, kunnes valmista.';
+
+  @override
+  String get ownoopClearStrapConfirm =>
+      'Tyhjennetäänkö rannekkeen historia? Sitä ei voi palauttaa.';
+
+  @override
+  String get ownoopClearOnPair =>
+      'Hylkää rannekkeen aiempi historia pariliitoksessa';
+
+  @override
+  String ownoopClearComplete(int frames) {
+    return 'Rannekkeen historia tyhjennetty; $frames datapakettia hylätty.';
+  }
 }
