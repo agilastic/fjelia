@@ -304,6 +304,7 @@ class OwnoopSyncService {
     for (final frame in frames) {
       if (_failure != null || _disposed) return;
       final packet = OwnoopPacket.decode(frame, _device!.family);
+      if (packet.isResponse) _logReply(packet);
       if (packet.batteryPercent case final int battery) _emit(battery: battery);
       if (packet.clockSeconds case final int seconds) {
         _deviceClock = seconds;
@@ -359,6 +360,30 @@ class OwnoopSyncService {
         if (!_complete!.isCompleted) _complete!.complete();
       }
     }
+  }
+
+  /// What the strap answered: on an Ownoop 5 the request's sequence and a
+  /// result (0 failure, 1 success, 2 pending, 3 unsupported) come first;
+  /// the hello's final answer carries the firmware version.
+  void _logReply(OwnoopPacket packet) {
+    final p = packet.payload;
+    if (packet.family != DeviceFamily.ownoop5 || p.length < 2) {
+      log('[Ownoop] reply to ${packet.code}');
+      return;
+    }
+    final result = switch (p[1]) {
+      0 => 'failure',
+      1 => 'success',
+      2 => 'pending',
+      3 => 'unsupported',
+      final other => 'result $other',
+    };
+    var detail = '';
+    if (packet.code == 145 && p[1] == 1 && p.length >= 2 + 98) {
+      final v = p.sublist(2 + 91, 2 + 98);
+      detail = ', firmware ${v[0]}.${v[1]}.${v[2]}.${ownoopU32(v, 3)}';
+    }
+    log('[Ownoop] reply to ${packet.code} (request ${p[0]}): $result$detail');
   }
 
   Future<void> _saveChunk() async {
