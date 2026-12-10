@@ -129,7 +129,11 @@ class OwnoopActions {
     await service.sync(
       device,
       enableDeepData: enableDeepData,
-      r22: wanted == null || wanted == written ? null : wanted.codeUnitAt(0),
+      // The additional data write '2' to these switches as well; the
+      // experiment's '1' then goes again, after them.
+      r22: wanted == null || (wanted == written && !enableDeepData)
+          ? null
+          : wanted.codeUnitAt(0),
     );
     if (generation != _generation) return;
     if (wanted != null) await prefs.setString(_r22WrittenKey, wanted);
