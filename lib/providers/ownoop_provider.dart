@@ -114,6 +114,15 @@ final ownoopOpticalExperimentProvider =
       (ref) => BoolToggleNotifier(ownoopOpticalExperimentKey, false),
     );
 
+/// Developer experiment: SEND_OPTICAL_DATA_STREAM (command 108), the live
+/// optical path. Same once-on/once-off handling as 107.
+const ownoopOpticalStreamKey = 'ownoop_optical_stream';
+const _opticalStreamStartedKey = 'ownoop_optical_stream_started';
+final ownoopOpticalStreamProvider =
+    StateNotifierProvider<BoolToggleNotifier, bool>(
+      (ref) => BoolToggleNotifier(ownoopOpticalStreamKey, false),
+    );
+
 class OwnoopActions {
   OwnoopActions(this.ref);
   final Ref ref;
@@ -145,6 +154,13 @@ class OwnoopActions {
         : started
         ? false
         : null;
+    final streamOn = prefs.getBool(ownoopOpticalStreamKey) ?? false;
+    final streamStarted = prefs.getBool(_opticalStreamStartedKey) ?? false;
+    final opticalStream = streamOn
+        ? true
+        : streamStarted
+        ? false
+        : null;
     await service.sync(
       device,
       enableDeepData: enableDeepData,
@@ -154,10 +170,14 @@ class OwnoopActions {
           ? null
           : wanted.codeUnitAt(0),
       optical: optical,
+      opticalStream: opticalStream,
     );
     if (generation != _generation) return;
     if (wanted != null) await prefs.setString(_r22WrittenKey, wanted);
     if (optical != null) await prefs.setBool(_opticalStartedKey, opticalOn);
+    if (opticalStream != null) {
+      await prefs.setBool(_opticalStreamStartedKey, streamOn);
+    }
     await _storage.write(
       key: _lastSyncKey,
       value: DateTime.now().toIso8601String(),

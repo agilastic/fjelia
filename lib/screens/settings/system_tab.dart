@@ -274,6 +274,19 @@ class DeveloperPage extends ConsumerWidget {
             onChanged: (_) =>
                 ref.read(ownoopOpticalExperimentProvider.notifier).toggle(),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.science_outlined),
+            title: const Text('Ownoop · optical live stream (command 108)'),
+            subtitle: const Text(
+              'Experiment: on, the next sync sends SEND_OPTICAL_DATA_STREAM, '
+              'the live optical path (separate from 107); off stops it once. '
+              'Watch the log for the v20 optical sample count per chunk and any '
+              'realtime (type 43) frames.',
+            ),
+            value: ref.watch(ownoopOpticalStreamProvider),
+            onChanged: (_) =>
+                ref.read(ownoopOpticalStreamProvider.notifier).toggle(),
+          ),
           SectionLabel(l10n.support),
           ListTile(
             title: Text(l10n.reportBug),

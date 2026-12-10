@@ -48,6 +48,7 @@ class _Service extends OwnoopSyncService {
     bool discard = false,
     int? r22,
     bool? optical,
+    bool? opticalStream,
   }) async {
     syncs++;
   }

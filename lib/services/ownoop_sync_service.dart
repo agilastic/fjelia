@@ -134,12 +134,20 @@ class OwnoopSyncService {
     bool discard = false,
     int? r22,
     bool? optical,
+    bool? opticalStream,
   }) {
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
       return Future.error(StateError('Ownoop session unavailable'));
     }
-    final running = _sync(device, enableDeepData, discard, r22, optical);
+    final running = _sync(
+      device,
+      enableDeepData,
+      discard,
+      r22,
+      optical,
+      opticalStream,
+    );
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
     return running;
@@ -179,6 +187,7 @@ class OwnoopSyncService {
     bool discard,
     int? r22,
     bool? optical,
+    bool? opticalStream,
   ) async {
     final generation = ++_generation;
     _device = device;
@@ -265,6 +274,15 @@ class OwnoopSyncService {
       if (device.family == DeviceFamily.ownoop5 && optical != null) {
         log('[Ownoop] optical data ${optical ? 'on' : 'off'} (command 107)');
         await _send(107, [1, optical ? 1 : 0]);
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+      }
+      // Developer experiment: SEND_OPTICAL_DATA_STREAM (108), the app's live
+      // optical path, distinct from 107's session storage. Live frames may
+      // arrive as realtime packets (type 43), not history; those are logged
+      // and archived too (see below).
+      if (device.family == DeviceFamily.ownoop5 && opticalStream != null) {
+        log('[Ownoop] optical stream ${opticalStream ? 'on' : 'off'} (108)');
+        await _send(108, [1, opticalStream ? 1 : 0]);
         await Future<void>.delayed(const Duration(milliseconds: 60));
       }
       if (device.family == DeviceFamily.ownoop5 && r22 != null) {
@@ -392,7 +410,9 @@ class OwnoopSyncService {
           );
         }
       }
-      if (!_active || !packet.isOffload) continue;
+      // Realtime raw (43) is the live optical path (command 108). Keep it with
+      // the chunk so it is saved; it carries no history end.
+      if (!_active || !(packet.isOffload || packet.type == 43)) continue;
       _armIdle();
       _chunk.add(packet);
       _chunkBytes += frame.length;
@@ -480,14 +500,23 @@ class OwnoopSyncService {
     if (!_active || _failure != null || _disposed) return;
     // History records (type 47) by version: the extra data shows as v20/v21.
     final types = <String, int>{};
+    var v20samples = 0;
     for (final p in packets) {
       final key = p.type == 47 ? '47v${p.sequence}' : '${p.type}';
       types[key] = (types[key] ?? 0) + 1;
+      // v20: five 422-byte blocks from byte 18 of the payload; each block's
+      // first byte is its sample count. Sum them to count optical samples.
+      if (p.type == 47 && p.sequence == 20 && p.bytes.length >= 2136) {
+        for (var blk = 0; blk < 5; blk++) {
+          v20samples += p.bytes[26 + blk * 422];
+        }
+      }
     }
     log(
       '[Ownoop] chunk ${state.chunks + 1}: ${packets.length} frames '
       '${_discard ? 'discarded' : 'saved, $samples heart-rate samples'} '
-      '(types ${types.entries.map((e) => '${e.key}×${e.value}').join(' ')})',
+      '(types ${types.entries.map((e) => '${e.key}×${e.value}').join(' ')}'
+      '${v20samples > 0 ? ', v20 optical samples $v20samples' : ''})',
     );
     _emit(
       frames: state.frames + packets.length,
