@@ -49,15 +49,7 @@ class OwnoopBleTransport implements OwnoopTransport {
         await Permission.locationWhenInUse.request();
       }
     }
-    if (!await FlutterBluePlus.isSupported) {
-      throw StateError('Bluetooth unavailable');
-    }
-    final adapter = await FlutterBluePlus.adapterState
-        .firstWhere((s) => s != BluetoothAdapterState.unknown)
-        .timeout(const Duration(seconds: 8));
-    if (adapter != BluetoothAdapterState.on) {
-      throw StateError('Bluetooth is off');
-    }
+    await _bluetoothOn();
     if (FlutterBluePlus.isScanningNow) {
       throw StateError('Bluetooth scan already running');
     }
@@ -105,12 +97,27 @@ class OwnoopBleTransport implements OwnoopTransport {
     }
   }
 
+  /// Right after launch CoreBluetooth reports "unknown" for a moment, and a
+  /// connection then fails at once; wait until it knows.
+  Future<void> _bluetoothOn() async {
+    if (!await FlutterBluePlus.isSupported) {
+      throw StateError('Bluetooth unavailable');
+    }
+    final adapter = await FlutterBluePlus.adapterState
+        .firstWhere((s) => s != BluetoothAdapterState.unknown)
+        .timeout(const Duration(seconds: 8));
+    if (adapter != BluetoothAdapterState.on) {
+      throw StateError('Bluetooth is off');
+    }
+  }
+
   @override
   Future<void> connect(OwnoopDevice found) async {
     await close();
     _closing = false;
     final generation = _generation;
     if (Platform.isAndroid) await Permission.bluetoothConnect.request();
+    await _bluetoothOn();
     final device = BluetoothDevice.fromId(found.id);
     _device = device;
     void check() {
