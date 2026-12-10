@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Elimina tutti i dati dal vivo",
   "liveDeleteAllConfirm": "Eliminare da races.fjelia.com il profilo dal vivo, la foto e tutte le attività e tracce pubblicate?",
   "liveDeleted": "Eliminato",
-  "liveProfileNote": "Non serve un account Fjelia. Il profilo su races.fjelia.com nasce con la prima pubblicazione; solo questo telefono può modificarlo o eliminarlo."
+  "liveProfileNote": "Non serve un account Fjelia. Il profilo su races.fjelia.com nasce con la prima pubblicazione; solo questo telefono può modificarlo o eliminarlo.",
+  "proBenefitLive": "Tracciamento dal vivo: ti seguono su una mappa durante la gara",
+  "liveProTeaser": "Con FjeliaPro, altri seguono la tua gara o il tuo giro dal vivo su una mappa su races.fjelia.com."
 }

@@ -77,6 +77,35 @@ class _NoProAnalysisPrompts implements ProAnalysisPrompts {
   String get dayMessage => '';
 }
 
+/// Public builds have no FjeliaPro live tracking.
+LiveTracking createLiveTracking() => const _NoLiveTracking();
+
+class _NoLiveTracking implements LiveTracking {
+  const _NoLiveTracking();
+
+  @override
+  bool get isAvailable => false;
+
+  @override
+  LiveSchedule schedule({
+    required String sport,
+    List<(double, double)> route = const [],
+  }) => throw UnsupportedError('Live tracking needs FjeliaPro');
+
+  @override
+  LiveBatch batch(
+    List<Map<String, num>> route, {
+    int? after,
+    List<PrivacyZone> zones = const [],
+    List<num?>? lastSent,
+    int max = 5000,
+  }) => const LiveBatch([], null);
+
+  @override
+  LiveTrackingClient client(LiveHttp http, {Uri? base}) =>
+      throw UnsupportedError('Live tracking needs FjeliaPro');
+}
+
 /// Public builds have no FjeliaPro heart-rate zone trends.
 HrZoneTrends createHrZoneTrends() => const _NoHrZoneTrends();
 

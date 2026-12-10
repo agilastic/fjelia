@@ -11777,4 +11777,11 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get liveProfileNote =>
       'Der kræves ingen Fjelia-konto. Profilen på races.fjelia.com oprettes ved din første udgivelse; kun denne telefon kan ændre eller slette den.';
+
+  @override
+  String get proBenefitLive => 'Live-tracking: andre følger dit løb på et kort';
+
+  @override
+  String get liveProTeaser =>
+      'Med FjeliaPro følger andre dit løb eller din tur live på et kort på races.fjelia.com.';
 }

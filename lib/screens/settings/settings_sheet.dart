@@ -8,6 +8,7 @@ import '../../config/build_features.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/fjelia_edition_provider.dart';
 import '../../providers/fjelia_pro_provider.dart';
+import '../../providers/live_tracking_provider.dart' show liveTracking;
 import '../../providers/locale_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/settings_widgets.dart';
@@ -83,13 +84,18 @@ class SettingsSheet extends ConsumerWidget {
                 Colors.orange,
                 const TrainingTab(),
               ),
-              _row(
-                context,
-                l10n.liveProfileTitle,
-                Icons.podcasts_rounded,
-                Colors.redAccent,
-                const LiveTrackingPage(),
-              ),
+              // FjeliaPro; without it, while Pro is on offer, the Pro sheet.
+              if (ref.watch(fjeliaEditionProvider) case final e
+                  when liveTracking.isAvailable && (e.isPro || e.proOffered))
+                _row(
+                  context,
+                  e.isPro
+                      ? l10n.liveProfileTitle
+                      : '${l10n.liveProfileTitle} · Pro',
+                  Icons.podcasts_rounded,
+                  Colors.redAccent,
+                  e.isPro ? const LiveTrackingPage() : const FjeliaProSheet(),
+                ),
               _row(
                 context,
                 l10n.weatherLocation,

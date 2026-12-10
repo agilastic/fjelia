@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Slet alle live-data",
   "liveDeleteAllConfirm": "Slet din live-profil, dit billede og alle udgivne aktiviteter og ruter fra races.fjelia.com?",
   "liveDeleted": "Slettet",
-  "liveProfileNote": "Der kræves ingen Fjelia-konto. Profilen på races.fjelia.com oprettes ved din første udgivelse; kun denne telefon kan ændre eller slette den."
+  "liveProfileNote": "Der kræves ingen Fjelia-konto. Profilen på races.fjelia.com oprettes ved din første udgivelse; kun denne telefon kan ændre eller slette den.",
+  "proBenefitLive": "Live-tracking: andre følger dit løb på et kort",
+  "liveProTeaser": "Med FjeliaPro følger andre dit løb eller din tur live på et kort på races.fjelia.com."
 }

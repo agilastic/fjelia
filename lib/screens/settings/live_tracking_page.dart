@@ -294,7 +294,7 @@ class _LiveTrackingPageState extends ConsumerState<LiveTrackingPage> {
                     icon: const Icon(Icons.public),
                     label: Text(l.liveOpenList),
                     onPressed: () => launchUrl(
-                      liveTrackingBase.replace(path: '/live'),
+                      ref.read(liveApiProvider).liveRaces,
                       mode: LaunchMode.externalApplication,
                     ),
                   ),

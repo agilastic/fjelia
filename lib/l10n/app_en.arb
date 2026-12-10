@@ -6469,5 +6469,7 @@
   "liveDeleteAll": "Delete all live data",
   "liveDeleteAllConfirm": "Delete your live profile, picture and every published activity and track from races.fjelia.com?",
   "liveDeleted": "Deleted",
-  "liveProfileNote": "No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it."
+  "liveProfileNote": "No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it.",
+  "proBenefitLive": "Live tracking: others follow your race on a map",
+  "liveProTeaser": "With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com."
 }

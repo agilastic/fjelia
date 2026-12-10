@@ -6040,5 +6040,7 @@
   "liveDeleteAll": "Apagar todos os dados ao vivo",
   "liveDeleteAllConfirm": "Apagar de races.fjelia.com o teu perfil ao vivo, a foto e todas as atividades e percursos publicados?",
   "liveDeleted": "Apagado",
-  "liveProfileNote": "Não é preciso conta Fjelia. O perfil em races.fjelia.com é criado com a tua primeira publicação; só este telemóvel o pode alterar ou apagar."
+  "liveProfileNote": "Não é preciso conta Fjelia. O perfil em races.fjelia.com é criado com a tua primeira publicação; só este telemóvel o pode alterar ou apagar.",
+  "proBenefitLive": "Seguimento ao vivo: seguem a tua prova num mapa",
+  "liveProTeaser": "Com o FjeliaPro, outros seguem a tua prova ou volta ao vivo num mapa em races.fjelia.com."
 }

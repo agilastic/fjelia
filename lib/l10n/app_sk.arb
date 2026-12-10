@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Vymazať všetky údaje naživo",
   "liveDeleteAllConfirm": "Vymazať z races.fjelia.com váš profil naživo, fotku a všetky zverejnené aktivity a trasy?",
   "liveDeleted": "Vymazané",
-  "liveProfileNote": "Účet Fjelia nie je potrebný. Profil na races.fjelia.com vznikne pri prvom zverejnení; zmeniť alebo vymazať ho môže len tento telefón."
+  "liveProfileNote": "Účet Fjelia nie je potrebný. Profil na races.fjelia.com vznikne pri prvom zverejnení; zmeniť alebo vymazať ho môže len tento telefón.",
+  "proBenefitLive": "Sledovanie naživo: ostatní sledujú vaše preteky na mape",
+  "liveProTeaser": "S FjeliaPro ostatní sledujú vaše preteky alebo jazdu naživo na mape na races.fjelia.com."
 }

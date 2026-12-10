@@ -11790,4 +11790,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get liveProfileNote =>
       'No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it.';
+
+  @override
+  String get proBenefitLive =>
+      'Live tracking: others follow your race on a map';
+
+  @override
+  String get liveProTeaser =>
+      'With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com.';
 }

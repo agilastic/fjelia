@@ -4910,5 +4910,7 @@
   "liveDeleteAll": "Alle Live-Daten löschen",
   "liveDeleteAllConfirm": "Live-Profil, Bild und alle veröffentlichten Aktivitäten und Strecken bei races.fjelia.com löschen?",
   "liveDeleted": "Gelöscht",
-  "liveProfileNote": "Ein Fjelia-Konto ist nicht nötig. Das Profil bei races.fjelia.com entsteht mit deiner ersten Veröffentlichung; nur dieses Handy kann es ändern oder löschen."
+  "liveProfileNote": "Ein Fjelia-Konto ist nicht nötig. Das Profil bei races.fjelia.com entsteht mit deiner ersten Veröffentlichung; nur dieses Handy kann es ändern oder löschen.",
+  "proBenefitLive": "Live-Tracking: andere verfolgen dein Rennen auf einer Karte",
+  "liveProTeaser": "Mit FjeliaPro verfolgen andere dein Rennen oder deine Tour live auf einer Karte bei races.fjelia.com."
 }

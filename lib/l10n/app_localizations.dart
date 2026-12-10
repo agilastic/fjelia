@@ -20138,6 +20138,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it.'**
   String get liveProfileNote;
+
+  /// No description provided for @proBenefitLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live tracking: others follow your race on a map'**
+  String get proBenefitLive;
+
+  /// No description provided for @liveProTeaser.
+  ///
+  /// In en, this message translates to:
+  /// **'With FjeliaPro, others follow your race or ride live on a map at races.fjelia.com.'**
+  String get liveProTeaser;
 }
 
 class _AppLocalizationsDelegate

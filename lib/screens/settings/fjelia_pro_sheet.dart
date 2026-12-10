@@ -71,6 +71,7 @@ class _FjeliaProSheetState extends ConsumerState<FjeliaProSheet> {
                   (Icons.insights_outlined, l.proBenefitReview),
                   (Icons.flag_outlined, l.proBenefitRacePlan),
                   (Icons.leaderboard_outlined, l.proBenefitStats),
+                  (Icons.podcasts_outlined, l.proBenefitLive),
                   (Icons.psychology_alt_outlined, l.proBenefitMemory),
                   (Icons.monitor_heart_outlined, l.proBenefitEcg),
                   (Icons.copy_outlined, l.proBenefitCopy),

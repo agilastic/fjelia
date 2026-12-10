@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'package:fjelia_core/models/activity_location.dart';
 import 'package:fjelia_core/services/live/live_tracking.dart';
+import 'package:fjelia_service/fjelia_service.dart' show createLiveTracking;
+import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -15,13 +17,27 @@ import 'database_provider.dart';
 import 'indoor_recording_provider.dart';
 
 export 'package:fjelia_core/services/live/live_tracking.dart';
+export 'package:fjelia_service_api/fjelia_service_api.dart'
+    show
+        LiveActivityDraft,
+        LiveApiException,
+        LiveBatch,
+        LiveStatus,
+        LiveTrackingClient,
+        LiveTrackingSettings,
+        LiveVisibility,
+        PrivacyZone;
+
+/// FjeliaPro live tracking; unavailable in builds without the private
+/// package.
+final liveTracking = createLiveTracking();
 
 /// races.fjelia.com's live API over the app's HTTP client; track batches go
 /// gzip-compressed.
-final liveApiProvider = Provider<LiveTrackingApi>((ref) {
+final liveApiProvider = Provider<LiveTrackingClient>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
-  return LiveTrackingApi((
+  return liveTracking.client((
     method,
     url, {
     headers = const {},
@@ -214,7 +230,12 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     );
     _locations = ref.read(activityBackgroundProvider).locations.listen((fix) {
       _lastFix = fix;
-      _schedule?.observe(fix, DateTime.now());
+      _schedule?.observe(
+        lat: fix.latitude,
+        lng: fix.longitude,
+        at: fix.at,
+        speed: fix.speed,
+      );
     });
     WidgetsBinding.instance.addObserver(this);
     unawaited(_load());
@@ -225,7 +246,7 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
   late final ProviderSubscription<IndoorRecorderState> _recorder;
   StreamSubscription<ActivityLocation>? _locations;
   Timer? _timer;
-  LiveSyncSchedule? _schedule;
+  LiveSchedule? _schedule;
   ActivityLocation? _lastFix;
   bool _sending = false;
 
@@ -334,7 +355,8 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
             sport: request.race?.sport ?? capture.activityType,
             description: request.description,
             visibility: request.visibility,
-            race: request.race,
+            raceId: request.race?.libraryRaceId,
+            raceName: request.race?.name,
             route: request.route,
             plannedM: request.plannedM,
             expectedFinish: request.expectedFinish,
@@ -363,7 +385,7 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
   }
 
   void _startSchedule(String sport, List<(double, double)> route) {
-    _schedule = LiveSyncSchedule(sport: sport, route: route)
+    _schedule = liveTracking.schedule(sport: sport, route: route)
       ..event(LiveEvent.started);
     _timer?.cancel();
     _timer = Timer.periodic(
@@ -397,7 +419,7 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
       final route = ours ? capture.route : const <Map<String, num>>[];
       // Everything new, in batches of at most 5000 points.
       do {
-        final batch = liveBatch(
+        final batch = liveTracking.batch(
           route,
           after: _sentUpTo,
           zones: settings.zones,
@@ -450,7 +472,7 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     }
   }
 
-  void _failed(LiveSyncSchedule schedule, Object e) {
+  void _failed(LiveSchedule schedule, Object e) {
     if (!mounted) return;
     final now = DateTime.now();
     schedule.failed(now);

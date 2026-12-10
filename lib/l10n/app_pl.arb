@@ -6040,5 +6040,7 @@
   "liveDeleteAll": "Usuń wszystkie dane na żywo",
   "liveDeleteAllConfirm": "Usunąć z races.fjelia.com profil na żywo, zdjęcie oraz wszystkie opublikowane aktywności i trasy?",
   "liveDeleted": "Usunięto",
-  "liveProfileNote": "Konto Fjelia nie jest potrzebne. Profil na races.fjelia.com powstaje przy pierwszej publikacji; tylko ten telefon może go zmienić lub usunąć."
+  "liveProfileNote": "Konto Fjelia nie jest potrzebne. Profil na races.fjelia.com powstaje przy pierwszej publikacji; tylko ten telefon może go zmienić lub usunąć.",
+  "proBenefitLive": "Śledzenie na żywo: inni śledzą twój bieg na mapie",
+  "liveProTeaser": "Z FjeliaPro inni śledzą twój bieg lub trasę na żywo na mapie na races.fjelia.com."
 }

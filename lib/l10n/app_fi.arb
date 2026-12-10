@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Poista kaikki live-tiedot",
   "liveDeleteAllConfirm": "Poistetaanko live-profiilisi, kuvasi sekä kaikki julkaistut suoritukset ja reitit palvelusta races.fjelia.com?",
   "liveDeleted": "Poistettu",
-  "liveProfileNote": "Fjelia-tiliä ei tarvita. Profiili palvelussa races.fjelia.com syntyy ensimmäisestä julkaisusta; vain tämä puhelin voi muuttaa tai poistaa sen."
+  "liveProfileNote": "Fjelia-tiliä ei tarvita. Profiili palvelussa races.fjelia.com syntyy ensimmäisestä julkaisusta; vain tämä puhelin voi muuttaa tai poistaa sen.",
+  "proBenefitLive": "Live-seuranta: muut seuraavat kisaasi kartalla",
+  "liveProTeaser": "FjeliaProlla muut seuraavat kisaasi tai lenkkiäsi livenä kartalla osoitteessa races.fjelia.com."
 }

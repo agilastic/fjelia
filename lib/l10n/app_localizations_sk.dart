@@ -11839,4 +11839,12 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get liveProfileNote =>
       'Účet Fjelia nie je potrebný. Profil na races.fjelia.com vznikne pri prvom zverejnení; zmeniť alebo vymazať ho môže len tento telefón.';
+
+  @override
+  String get proBenefitLive =>
+      'Sledovanie naživo: ostatní sledujú vaše preteky na mape';
+
+  @override
+  String get liveProTeaser =>
+      'S FjeliaPro ostatní sledujú vaše preteky alebo jazdu naživo na mape na races.fjelia.com.';
 }

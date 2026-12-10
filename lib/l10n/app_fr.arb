@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Supprimer toutes les données en direct",
   "liveDeleteAllConfirm": "Supprimer de races.fjelia.com votre profil en direct, votre photo et toutes les activités et traces publiées ?",
   "liveDeleted": "Supprimé",
-  "liveProfileNote": "Aucun compte Fjelia n'est nécessaire. Le profil sur races.fjelia.com est créé à votre première publication ; seul ce téléphone peut le modifier ou le supprimer."
+  "liveProfileNote": "Aucun compte Fjelia n'est nécessaire. Le profil sur races.fjelia.com est créé à votre première publication ; seul ce téléphone peut le modifier ou le supprimer.",
+  "proBenefitLive": "Suivi en direct : on suit votre course sur une carte",
+  "liveProTeaser": "Avec FjeliaPro, on suit votre course ou votre sortie en direct sur une carte sur races.fjelia.com."
 }

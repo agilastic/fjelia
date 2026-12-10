@@ -10,11 +10,13 @@ import 'package:latlong2/latlong.dart';
 import '../db/database.dart' show TrainingSession;
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart';
+import '../screens/settings/fjelia_pro_sheet.dart';
 
 import 'package:fjelia_core/models/gym_workout.dart';
 
 import '../providers/ecg_provider.dart';
 import '../providers/belt_speed_provider.dart';
+import '../providers/fjelia_edition_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../providers/live_tracking_provider.dart';
 import '../providers/polar_h10_provider.dart';
@@ -122,7 +124,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     recorder = ref.read(indoorRecorderProvider.notifier);
     // "Publish by default" switches live tracking on for an outdoor start.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && withGps && !ref.read(indoorRecorderProvider).active) {
+      if (mounted &&
+          withGps &&
+          ref.read(fjeliaEditionProvider).isPro &&
+          liveTracking.isAvailable &&
+          !ref.read(indoorRecorderProvider).active) {
         unawaited(publishByDefault(ref, label(context, type)));
       }
     });
@@ -479,7 +485,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                   : (v) => setState(() => withGps = v),
             ),
             // Live tracking reads the recording's GPS: outdoors only.
-            if (withGps && !indoor) _liveRow(context, waiting),
+            if (withGps && !indoor) ?_liveRow(context, waiting),
             _OptionRow(
               key: const ValueKey('record-ecg'),
               icon: Icons.monitor_heart_rounded,
@@ -563,8 +569,23 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     );
   }
 
-  Widget _liveRow(BuildContext context, bool waiting) {
+  /// FjeliaPro: live tracking. Without Pro, while Pro is on offer, the row
+  /// leads to the Pro sheet; otherwise there is none.
+  Widget? _liveRow(BuildContext context, bool waiting) {
     final l = context.l10n;
+    final edition = ref.watch(fjeliaEditionProvider);
+    // Builds without the private package have no live tracking at all.
+    if (!liveTracking.isAvailable) return null;
+    if (!edition.isPro) {
+      if (!edition.proOffered) return null;
+      return _OptionRow(
+        key: const ValueKey('record-live-pro'),
+        icon: Icons.podcasts_rounded,
+        title: '${l.livePublish} · Pro',
+        subtitle: l.liveProTeaser,
+        onTap: () => showAppSheet(context, const FjeliaProSheet()),
+      );
+    }
     final live = ref.watch(liveTrackerProvider);
     final request = live.request;
     return _OptionRow(
@@ -802,7 +823,12 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                     _LiveRouteMap(route: route),
                   ],
                   const SizedBox(height: 8),
-                  LiveTrackingStrip(defaultName: capture.name),
+                  // A publication already running goes on even if Pro
+                  // lapsed meanwhile; the athlete can still stop it.
+                  if (liveTracking.isAvailable &&
+                      (ref.watch(fjeliaEditionProvider).isPro ||
+                          ref.watch(liveTrackerProvider).on))
+                    LiveTrackingStrip(defaultName: capture.name),
                 ],
                 if (capture.heartRateDevice != null &&
                     capture.ecgDevice == null &&

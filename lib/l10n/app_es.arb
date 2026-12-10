@@ -4877,5 +4877,7 @@
   "liveDeleteAll": "Borrar todos los datos en directo",
   "liveDeleteAllConfirm": "¿Borrar de races.fjelia.com tu perfil en directo, tu foto y todas las actividades y recorridos publicados?",
   "liveDeleted": "Borrado",
-  "liveProfileNote": "No hace falta cuenta de Fjelia. El perfil en races.fjelia.com se crea con tu primera publicación; solo este teléfono puede cambiarlo o borrarlo."
+  "liveProfileNote": "No hace falta cuenta de Fjelia. El perfil en races.fjelia.com se crea con tu primera publicación; solo este teléfono puede cambiarlo o borrarlo.",
+  "proBenefitLive": "Seguimiento en directo: te siguen en un mapa durante la carrera",
+  "liveProTeaser": "Con FjeliaPro, otros siguen tu carrera o tu ruta en directo en un mapa en races.fjelia.com."
 }

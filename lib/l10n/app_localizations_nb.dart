@@ -11784,4 +11784,12 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get liveProfileNote =>
       'Ingen Fjelia-konto trengs. Profilen på races.fjelia.com opprettes ved første publisering; bare denne telefonen kan endre eller slette den.';
+
+  @override
+  String get proBenefitLive =>
+      'Live-sporing: andre følger løpet ditt på et kart';
+
+  @override
+  String get liveProTeaser =>
+      'Med FjeliaPro følger andre løpet eller turen din live på et kart på races.fjelia.com.';
 }

@@ -11819,4 +11819,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get liveProfileNote =>
       'Fjelia-tiliä ei tarvita. Profiili palvelussa races.fjelia.com syntyy ensimmäisestä julkaisusta; vain tämä puhelin voi muuttaa tai poistaa sen.';
+
+  @override
+  String get proBenefitLive => 'Live-seuranta: muut seuraavat kisaasi kartalla';
+
+  @override
+  String get liveProTeaser =>
+      'FjeliaProlla muut seuraavat kisaasi tai lenkkiäsi livenä kartalla osoitteessa races.fjelia.com.';
 }
