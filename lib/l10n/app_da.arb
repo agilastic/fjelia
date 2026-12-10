@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Ryd historikken på båndet? Den kan ikke gendannes.",
   "ownoopClearOnPair": "Kassér båndets tidligere historik ved parring",
   "ownoopClearComplete": "Historikken på båndet er ryddet; {frames} datapakker kasseret.",
-  "ownoopClearProgress": "Historikken på båndet ryddes; intet gemmes. Kasserede datapakker: {frames}."
+  "ownoopClearProgress": "Historikken på båndet ryddes; intet gemmes. Kasserede datapakker: {frames}.",
+  "ownoopDeleteOlder": "Slet tidligere bånddata på denne telefon…",
+  "ownoopDeleteOlderHint": "Til data, som et brugt bånd havde med: fjerner dets puls fra før dette tidspunkt fra dine grafer og dets rå historik på denne telefon. Data fra andre enheder bliver.",
+  "ownoopDeleteOlderConfirm": "Slet båndets data fra før {time}?",
+  "ownoopDeletedOlder": "Slettet: {count} pulsværdier."
 }

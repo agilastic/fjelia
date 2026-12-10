@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Effacer l’historique du bracelet ? Il ne pourra pas être restauré.",
   "ownoopClearOnPair": "Ignorer l’historique antérieur du bracelet lors de l’appairage",
   "ownoopClearComplete": "Historique du bracelet effacé ; {frames} paquets de données ignorés.",
-  "ownoopClearProgress": "Effacement de l’historique du bracelet ; rien n’est enregistré. Paquets de données ignorés : {frames}."
+  "ownoopClearProgress": "Effacement de l’historique du bracelet ; rien n’est enregistré. Paquets de données ignorés : {frames}.",
+  "ownoopDeleteOlder": "Supprimer les anciennes données du bracelet sur ce téléphone…",
+  "ownoopDeleteOlderHint": "Pour les données apportées par un bracelet d’occasion : supprime sa fréquence cardiaque antérieure à ce moment de tes graphiques, ainsi que son historique brut sur ce téléphone. Les données des autres appareils restent.",
+  "ownoopDeleteOlderConfirm": "Supprimer les données du bracelet antérieures au {time} ?",
+  "ownoopDeletedOlder": "Supprimées : {count} valeurs de fréquence cardiaque."
 }

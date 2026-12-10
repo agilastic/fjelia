@@ -6048,5 +6048,9 @@
   "ownoopClearStrapConfirm": "Wyczyścić historię na opasce? Nie można jej przywrócić.",
   "ownoopClearOnPair": "Odrzuć wcześniejszą historię opaski przy parowaniu",
   "ownoopClearComplete": "Historia na opasce wyczyszczona; odrzucono {frames} pakietów danych.",
-  "ownoopClearProgress": "Czyszczenie historii na opasce; nic nie jest zapisywane. Odrzucone pakiety danych: {frames}."
+  "ownoopClearProgress": "Czyszczenie historii na opasce; nic nie jest zapisywane. Odrzucone pakiety danych: {frames}.",
+  "ownoopDeleteOlder": "Usuń wcześniejsze dane opaski z tego telefonu…",
+  "ownoopDeleteOlderHint": "Dla danych, które przyniosła używana opaska: usuwa jej tętno sprzed tego momentu z twoich wykresów oraz jej surową historię z tego telefonu. Dane innych urządzeń pozostają.",
+  "ownoopDeleteOlderConfirm": "Usunąć dane opaski sprzed {time}?",
+  "ownoopDeletedOlder": "Usunięto: {count} wartości tętna."
 }

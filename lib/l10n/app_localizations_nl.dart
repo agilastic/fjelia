@@ -11889,4 +11889,22 @@ class AppLocalizationsNl extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Geschiedenis op de band wordt gewist; er wordt niets bewaard. Genegeerde datapakketten: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Eerdere banddata op deze telefoon verwijderen…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Voor data die een tweedehands band meebracht: verwijdert de hartslag van vóór dit moment uit je grafieken en de ruwe geschiedenis op deze telefoon. Data van andere apparaten blijven.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Data van de band van vóór $time verwijderen?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Verwijderd: $count hartslagwaarden.';
+  }
 }

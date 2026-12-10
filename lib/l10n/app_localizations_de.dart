@@ -11913,4 +11913,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Verlauf auf dem Armband wird gelöscht; nichts wird gespeichert. Verworfene Datenpakete: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Frühere Armbanddaten auf diesem Telefon löschen…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Für Daten, die ein gebrauchtes Armband mitgebracht hat: entfernt seine Pulswerte vor diesem Zeitpunkt aus deinen Diagrammen und seinen Rohverlauf auf diesem Telefon. Daten anderer Geräte bleiben.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Daten des Armbands vor $time löschen?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Gelöscht: $count Pulswerte.';
+  }
 }

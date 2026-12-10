@@ -83,6 +83,63 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
     if (ok == true && mounted) await clear(device);
   }
 
+  /// Up to which date and time the data on this phone came from someone
+  /// else; then deletes it after asking.
+  Future<void> deleteOlder() async {
+    final l10n = context.l10n;
+    final now = DateTime.now();
+    final day = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(2020),
+      lastDate: now,
+    );
+    if (day == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: const TimeOfDay(hour: 12, minute: 0),
+    );
+    if (time == null || !mounted) return;
+    final cutoff = DateTime(
+      day.year,
+      day.month,
+      day.day,
+      time.hour,
+      time.minute,
+    );
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          l10n.ownoopDeleteOlderConfirm(
+            DateFormat.yMMMd().add_jm().format(cutoff),
+          ),
+        ),
+        content: Text(l10n.ownoopDeleteOlderHint),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    var removed = 0;
+    await run(() async {
+      removed = await ref.read(ownoopActionsProvider).deleteBefore(cutoff);
+    });
+    if (mounted && !failed) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.ownoopDeletedOlder(removed))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -152,6 +209,11 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
               onPressed: busy ? null : () => confirmClear(paired),
               icon: const Icon(Icons.delete_sweep_outlined),
               label: Text(l10n.ownoopClearStrap),
+            ),
+            TextButton.icon(
+              onPressed: busy ? null : deleteOlder,
+              icon: const Icon(Icons.history_toggle_off),
+              label: Text(l10n.ownoopDeleteOlder),
             ),
           ],
           if (state.busy) ...[

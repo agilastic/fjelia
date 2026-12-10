@@ -11851,4 +11851,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Rannekkeen historiaa tyhjennetään; mitään ei tallenneta. Hylättyjä datapaketteja: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Poista rannekkeen aiemmat tiedot tästä puhelimesta…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Käytetyn rannekkeen mukana tulleille tiedoille: poistaa sen sykkeen ennen tätä hetkeä kaavioistasi ja sen raakahistorian tästä puhelimesta. Muiden laitteiden tiedot säilyvät.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Poistetaanko rannekkeen tiedot ennen $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Poistettu: $count sykearvoa.';
+  }
 }

@@ -11897,4 +11897,22 @@ class AppLocalizationsCa extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'S’està esborrant l’historial de la polsera; no es desa res. Paquets de dades descartats: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Elimina dades anteriors de la polsera en aquest telèfon…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Per a dades que va portar una polsera de segona mà: treu la seva freqüència cardíaca anterior a aquest moment dels teus gràfics i el seu historial en brut d’aquest telèfon. Les dades d’altres dispositius es mantenen.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Vols eliminar les dades de la polsera anteriors al $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Eliminats: $count valors de freqüència cardíaca.';
+  }
 }

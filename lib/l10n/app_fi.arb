@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Tyhjennetäänkö rannekkeen historia? Sitä ei voi palauttaa.",
   "ownoopClearOnPair": "Hylkää rannekkeen aiempi historia pariliitoksessa",
   "ownoopClearComplete": "Rannekkeen historia tyhjennetty; {frames} datapakettia hylätty.",
-  "ownoopClearProgress": "Rannekkeen historiaa tyhjennetään; mitään ei tallenneta. Hylättyjä datapaketteja: {frames}."
+  "ownoopClearProgress": "Rannekkeen historiaa tyhjennetään; mitään ei tallenneta. Hylättyjä datapaketteja: {frames}.",
+  "ownoopDeleteOlder": "Poista rannekkeen aiemmat tiedot tästä puhelimesta…",
+  "ownoopDeleteOlderHint": "Käytetyn rannekkeen mukana tulleille tiedoille: poistaa sen sykkeen ennen tätä hetkeä kaavioistasi ja sen raakahistorian tästä puhelimesta. Muiden laitteiden tiedot säilyvät.",
+  "ownoopDeleteOlderConfirm": "Poistetaanko rannekkeen tiedot ennen {time}?",
+  "ownoopDeletedOlder": "Poistettu: {count} sykearvoa."
 }

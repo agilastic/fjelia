@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Vymazať históriu na náramku? Nedá sa obnoviť.",
   "ownoopClearOnPair": "Pri párovaní zahodiť predchádzajúcu históriu náramku",
   "ownoopClearComplete": "História na náramku vymazaná; zahodených {frames} dátových paketov.",
-  "ownoopClearProgress": "História na náramku sa maže; nič sa neukladá. Zahodené dátové pakety: {frames}."
+  "ownoopClearProgress": "História na náramku sa maže; nič sa neukladá. Zahodené dátové pakety: {frames}.",
+  "ownoopDeleteOlder": "Vymazať staršie údaje náramku v tomto telefóne…",
+  "ownoopDeleteOlderHint": "Pre údaje, ktoré priniesol použitý náramok: odstráni jeho tep pred týmto časom z vašich grafov a jeho surovú históriu v tomto telefóne. Údaje iných zariadení zostanú.",
+  "ownoopDeleteOlderConfirm": "Vymazať údaje náramku pred {time}?",
+  "ownoopDeletedOlder": "Vymazané: {count} hodnôt tepu."
 }

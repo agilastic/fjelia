@@ -11809,4 +11809,21 @@ class AppLocalizationsDa extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Historikken på båndet ryddes; intet gemmes. Kasserede datapakker: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder => 'Slet tidligere bånddata på denne telefon…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Til data, som et brugt bånd havde med: fjerner dets puls fra før dette tidspunkt fra dine grafer og dets rå historik på denne telefon. Data fra andre enheder bliver.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Slet båndets data fra før $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Slettet: $count pulsværdier.';
+  }
 }

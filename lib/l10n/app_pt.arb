@@ -6048,5 +6048,9 @@
   "ownoopClearStrapConfirm": "Apagar o histórico da pulseira? Não pode ser recuperado.",
   "ownoopClearOnPair": "Descartar o histórico anterior da pulseira ao emparelhar",
   "ownoopClearComplete": "Histórico da pulseira apagado; {frames} pacotes de dados descartados.",
-  "ownoopClearProgress": "A apagar o histórico da pulseira; nada é guardado. Pacotes de dados descartados: {frames}."
+  "ownoopClearProgress": "A apagar o histórico da pulseira; nada é guardado. Pacotes de dados descartados: {frames}.",
+  "ownoopDeleteOlder": "Apagar dados anteriores da pulseira neste telemóvel…",
+  "ownoopDeleteOlderHint": "Para dados que uma pulseira usada trouxe: remove a frequência cardíaca anterior a este momento dos teus gráficos e o histórico em bruto neste telemóvel. Os dados de outros dispositivos ficam.",
+  "ownoopDeleteOlderConfirm": "Apagar os dados da pulseira anteriores a {time}?",
+  "ownoopDeletedOlder": "Apagados: {count} valores de frequência cardíaca."
 }

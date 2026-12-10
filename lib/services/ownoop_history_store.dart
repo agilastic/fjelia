@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart';
 import 'package:fjelia_core/models/heart_rate.dart';
+import 'package:fjelia_core/services/ownoop_device_family.dart';
+import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -68,4 +71,60 @@ class OwnoopHistoryStore implements OwnoopHistorySink {
     await db.saveHeartRateSamples(samples);
     return samples.length;
   }
+}
+
+/// Removes what a strap recorded before [cutoff]: its heart rate and the
+/// raw records on this phone, e.g. a second-hand strap's earlier owner's
+/// that a first sync brought along. A chunk with later records keeps those;
+/// one with none left goes. Returns the heart-rate values removed.
+Future<int> deleteOwnoopDataBefore(
+  AppDatabase db,
+  Directory directory,
+  DateTime cutoff,
+) async {
+  final removed =
+      await (db.delete(db.heartRateSamples)..where(
+            (t) =>
+                t.source.equals('whoop') &
+                t.measuredAt.isSmallerThanValue(cutoff),
+          ))
+          .go();
+  if (!await directory.exists()) return removed;
+  final before = cutoff.millisecondsSinceEpoch ~/ 1000;
+  await for (final entry in directory.list(recursive: true)) {
+    if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
+    final json =
+        jsonDecode(utf8.decode(gzip.decode(await entry.readAsBytes())))
+            as Map<String, dynamic>;
+    final family = DeviceFamily.fromStorageName(json['family'] as String);
+    final frames = [
+      for (final f in json['frames'] as List) base64Decode(f as String),
+    ];
+    // A history record's own time: Ownoop 5 at byte 15, Ownoop 4 at 11.
+    int? recorded(List<int> b) {
+      final at = family == DeviceFamily.ownoop5 ? 15 : 11;
+      return b.length > at + 4 && b[ownoopHeaderSize(family)] == 47
+          ? ownoopU32(b, at)
+          : null;
+    }
+
+    final keep = [
+      for (final f in frames)
+        if ((recorded(f) ?? before) >= before) f,
+    ];
+    if (keep.length == frames.length) continue;
+    if (keep.any((f) => recorded(f) != null)) {
+      final encoded = utf8.encode(
+        jsonEncode({...json, 'frames': keep.map(base64Encode).toList()}),
+      );
+      final target = File(
+        p.join(entry.parent.path, '${sha256.convert(encoded)}.json.gz'),
+      );
+      final pending = File('${target.path}.pending');
+      await pending.writeAsBytes(gzip.encode(encoded), flush: true);
+      await pending.rename(target.path);
+    }
+    await entry.delete();
+  }
+  return removed;
 }

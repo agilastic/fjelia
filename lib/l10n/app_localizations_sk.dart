@@ -11872,4 +11872,22 @@ class AppLocalizationsSk extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'História na náramku sa maže; nič sa neukladá. Zahodené dátové pakety: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Vymazať staršie údaje náramku v tomto telefóne…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Pre údaje, ktoré priniesol použitý náramok: odstráni jeho tep pred týmto časom z vašich grafov a jeho surovú históriu v tomto telefóne. Údaje iných zariadení zostanú.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Vymazať údaje náramku pred $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Vymazané: $count hodnôt tepu.';
+  }
 }

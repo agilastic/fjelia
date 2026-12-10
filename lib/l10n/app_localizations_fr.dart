@@ -11914,4 +11914,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Effacement de l’historique du bracelet ; rien n’est enregistré. Paquets de données ignorés : $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Supprimer les anciennes données du bracelet sur ce téléphone…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Pour les données apportées par un bracelet d’occasion : supprime sa fréquence cardiaque antérieure à ce moment de tes graphiques, ainsi que son historique brut sur ce téléphone. Les données des autres appareils restent.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Supprimer les données du bracelet antérieures au $time ?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Supprimées : $count valeurs de fréquence cardiaque.';
+  }
 }

@@ -6491,5 +6491,23 @@
         "type": "int"
       }
     }
+  },
+  "ownoopDeleteOlder": "Delete earlier strap data on this phone…",
+  "ownoopDeleteOlderHint": "For data a used strap brought along: removes its heart rate before this time from your charts, and its raw history on this phone. Data from other devices stays.",
+  "ownoopDeleteOlderConfirm": "Delete the strap's data from before {time}?",
+  "ownoopDeletedOlder": "Deleted: {count} heart-rate values.",
+  "@ownoopDeleteOlderConfirm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ownoopDeletedOlder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

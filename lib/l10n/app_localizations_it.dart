@@ -11878,4 +11878,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Cancellazione della cronologia del bracciale; non viene salvato nulla. Pacchetti di dati scartati: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Elimina i dati precedenti del bracciale su questo telefono…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Per i dati portati da un bracciale usato: rimuove la sua frequenza cardiaca precedente a questo momento dai tuoi grafici e la sua cronologia grezza su questo telefono. I dati degli altri dispositivi restano.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Eliminare i dati del bracciale precedenti al $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Eliminati: $count valori di frequenza cardiaca.';
+  }
 }

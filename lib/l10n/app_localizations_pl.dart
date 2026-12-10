@@ -11928,4 +11928,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Czyszczenie historii na opasce; nic nie jest zapisywane. Odrzucone pakiety danych: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Usuń wcześniejsze dane opaski z tego telefonu…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Dla danych, które przyniosła używana opaska: usuwa jej tętno sprzed tego momentu z twoich wykresów oraz jej surową historię z tego telefonu. Dane innych urządzeń pozostają.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Usunąć dane opaski sprzed $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Usunięto: $count wartości tętna.';
+  }
 }

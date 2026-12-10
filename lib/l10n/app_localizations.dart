@@ -20186,6 +20186,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clearing the strap\'s history; nothing is saved. Data packets discarded: {frames}.'**
   String ownoopClearProgress(int frames);
+
+  /// No description provided for @ownoopDeleteOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete earlier strap data on this phone…'**
+  String get ownoopDeleteOlder;
+
+  /// No description provided for @ownoopDeleteOlderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For data a used strap brought along: removes its heart rate before this time from your charts, and its raw history on this phone. Data from other devices stays.'**
+  String get ownoopDeleteOlderHint;
+
+  /// No description provided for @ownoopDeleteOlderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the strap\'s data from before {time}?'**
+  String ownoopDeleteOlderConfirm(String time);
+
+  /// No description provided for @ownoopDeletedOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted: {count} heart-rate values.'**
+  String ownoopDeletedOlder(int count);
 }
 
 class _AppLocalizationsDelegate

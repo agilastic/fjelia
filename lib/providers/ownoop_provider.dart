@@ -125,6 +125,20 @@ class OwnoopActions {
     await service.sync(device, discard: true);
   }
 
+  /// Removes the strap's heart rate and raw history on this phone from
+  /// before [cutoff], e.g. a second-hand strap's earlier owner's. Returns
+  /// the heart-rate values removed.
+  Future<int> deleteBefore(DateTime cutoff) async {
+    await cancel();
+    final removed = await deleteOwnoopDataBefore(
+      ref.read(databaseProvider),
+      await ownoopHistoryDirectory(),
+      cutoff,
+    );
+    if (removed > 0) ref.read(syncStatusListenerProvider.notifier).state++;
+    return removed;
+  }
+
   /// Runs locally, including when the cloud sync has no internet connection.
   Future<void> syncSaved() async {
     final generation = _generation;

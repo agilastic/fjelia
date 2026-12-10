@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "¿Borrar el historial de la pulsera? No se puede recuperar.",
   "ownoopClearOnPair": "Descartar el historial anterior de la pulsera al emparejar",
   "ownoopClearComplete": "Historial de la pulsera borrado; {frames} paquetes de datos descartados.",
-  "ownoopClearProgress": "Borrando el historial de la pulsera; no se guarda nada. Paquetes de datos descartados: {frames}."
+  "ownoopClearProgress": "Borrando el historial de la pulsera; no se guarda nada. Paquetes de datos descartados: {frames}.",
+  "ownoopDeleteOlder": "Eliminar datos anteriores de la pulsera en este teléfono…",
+  "ownoopDeleteOlderHint": "Para datos que trajo una pulsera de segunda mano: quita su frecuencia cardiaca anterior a este momento de tus gráficos y su historial en bruto de este teléfono. Los datos de otros dispositivos se mantienen.",
+  "ownoopDeleteOlderConfirm": "¿Eliminar los datos de la pulsera anteriores al {time}?",
+  "ownoopDeletedOlder": "Eliminados: {count} valores de frecuencia cardiaca."
 }

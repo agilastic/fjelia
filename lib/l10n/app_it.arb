@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Cancellare la cronologia del bracciale? Non si potrà recuperare.",
   "ownoopClearOnPair": "Scarta la cronologia precedente del bracciale durante l’abbinamento",
   "ownoopClearComplete": "Cronologia del bracciale cancellata; {frames} pacchetti di dati scartati.",
-  "ownoopClearProgress": "Cancellazione della cronologia del bracciale; non viene salvato nulla. Pacchetti di dati scartati: {frames}."
+  "ownoopClearProgress": "Cancellazione della cronologia del bracciale; non viene salvato nulla. Pacchetti di dati scartati: {frames}.",
+  "ownoopDeleteOlder": "Elimina i dati precedenti del bracciale su questo telefono…",
+  "ownoopDeleteOlderHint": "Per i dati portati da un bracciale usato: rimuove la sua frequenza cardiaca precedente a questo momento dai tuoi grafici e la sua cronologia grezza su questo telefono. I dati degli altri dispositivi restano.",
+  "ownoopDeleteOlderConfirm": "Eliminare i dati del bracciale precedenti al {time}?",
+  "ownoopDeletedOlder": "Eliminati: {count} valori di frequenza cardiaca."
 }

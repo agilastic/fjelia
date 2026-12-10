@@ -4885,5 +4885,9 @@
   "ownoopClearStrapConfirm": "Vols esborrar l’historial de la polsera? No es pot recuperar.",
   "ownoopClearOnPair": "Descarta l’historial anterior de la polsera en aparellar",
   "ownoopClearComplete": "Historial de la polsera esborrat; {frames} paquets de dades descartats.",
-  "ownoopClearProgress": "S’està esborrant l’historial de la polsera; no es desa res. Paquets de dades descartats: {frames}."
+  "ownoopClearProgress": "S’està esborrant l’historial de la polsera; no es desa res. Paquets de dades descartats: {frames}.",
+  "ownoopDeleteOlder": "Elimina dades anteriors de la polsera en aquest telèfon…",
+  "ownoopDeleteOlderHint": "Per a dades que va portar una polsera de segona mà: treu la seva freqüència cardíaca anterior a aquest moment dels teus gràfics i el seu historial en brut d’aquest telèfon. Les dades d’altres dispositius es mantenen.",
+  "ownoopDeleteOlderConfirm": "Vols eliminar les dades de la polsera anteriors al {time}?",
+  "ownoopDeletedOlder": "Eliminats: {count} valors de freqüència cardíaca."
 }

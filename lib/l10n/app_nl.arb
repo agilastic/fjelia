@@ -6048,5 +6048,9 @@
   "ownoopClearStrapConfirm": "Geschiedenis op de band wissen? Dit kan niet worden hersteld.",
   "ownoopClearOnPair": "Eerdere geschiedenis van de band negeren bij het koppelen",
   "ownoopClearComplete": "Geschiedenis op de band gewist; {frames} datapakketten genegeerd.",
-  "ownoopClearProgress": "Geschiedenis op de band wordt gewist; er wordt niets bewaard. Genegeerde datapakketten: {frames}."
+  "ownoopClearProgress": "Geschiedenis op de band wordt gewist; er wordt niets bewaard. Genegeerde datapakketten: {frames}.",
+  "ownoopDeleteOlder": "Eerdere banddata op deze telefoon verwijderen…",
+  "ownoopDeleteOlderHint": "Voor data die een tweedehands band meebracht: verwijdert de hartslag van vóór dit moment uit je grafieken en de ruwe geschiedenis op deze telefoon. Data van andere apparaten blijven.",
+  "ownoopDeleteOlderConfirm": "Data van de band van vóór {time} verwijderen?",
+  "ownoopDeletedOlder": "Verwijderd: {count} hartslagwaarden."
 }

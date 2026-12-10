@@ -11823,4 +11823,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Clearing the strap\'s history; nothing is saved. Data packets discarded: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder => 'Delete earlier strap data on this phone…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'For data a used strap brought along: removes its heart rate before this time from your charts, and its raw history on this phone. Data from other devices stays.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return 'Delete the strap\'s data from before $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Deleted: $count heart-rate values.';
+  }
 }

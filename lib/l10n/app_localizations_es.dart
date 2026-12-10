@@ -11887,4 +11887,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String ownoopClearProgress(int frames) {
     return 'Borrando el historial de la pulsera; no se guarda nada. Paquetes de datos descartados: $frames.';
   }
+
+  @override
+  String get ownoopDeleteOlder =>
+      'Eliminar datos anteriores de la pulsera en este teléfono…';
+
+  @override
+  String get ownoopDeleteOlderHint =>
+      'Para datos que trajo una pulsera de segunda mano: quita su frecuencia cardiaca anterior a este momento de tus gráficos y su historial en bruto de este teléfono. Los datos de otros dispositivos se mantienen.';
+
+  @override
+  String ownoopDeleteOlderConfirm(String time) {
+    return '¿Eliminar los datos de la pulsera anteriores al $time?';
+  }
+
+  @override
+  String ownoopDeletedOlder(int count) {
+    return 'Eliminados: $count valores de frecuencia cardiaca.';
+  }
 }

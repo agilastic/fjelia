@@ -13,6 +13,7 @@ List<int> ownoopTestHistory(
   DeviceFamily family, {
   int? version,
   int heartRate = 65,
+  DateTime? at,
 }) {
   final header = ownoopHeaderSize(family);
   final bytes = Uint8List(116);
@@ -22,7 +23,7 @@ List<int> ownoopTestHistory(
   bytes[1] = version ?? (five ? 18 : 24);
   data.setUint32(
     (five ? 15 : 11) - header,
-    ownoopTestNow.millisecondsSinceEpoch ~/ 1000,
+    (at ?? ownoopTestNow).millisecondsSinceEpoch ~/ 1000,
     Endian.little,
   );
   bytes[(five ? 22 : 21) - header] = heartRate;
