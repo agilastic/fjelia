@@ -11622,4 +11622,221 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Upozornenia na aktivity: v tejto verzii nie sú dostupné';
+
+  @override
+  String get livePublish => 'Zverejniť aktivitu naživo';
+
+  @override
+  String get livePublishHelp =>
+      'Vypnuté: nič sa neodosiela. Zapnuté: ostatní vás sledujú na mape na races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Vaša poloha a trasa sa odosielajú každých 10 až 30 minút a hneď pri štarte, prestávke a v cieli. Bez pripojenia čakajú v telefóne. Tep a iné zdravotné údaje sa nikdy neodosielajú.';
+
+  @override
+  String get liveTitle => 'Aktivita naživo';
+
+  @override
+  String get liveRaceToday => 'Dnešné preteky';
+
+  @override
+  String get liveWithRoute => 's trasou';
+
+  @override
+  String get liveOwnActivity => 'Vlastná aktivita';
+
+  @override
+  String get liveName => 'Názov aktivity';
+
+  @override
+  String get liveDescription => 'Popis (voliteľné)';
+
+  @override
+  String get livePlannedKm => 'Plánovaná vzdialenosť v km (voliteľné)';
+
+  @override
+  String get liveExpectedFinish => 'Očakávaný cieľ (voliteľné)';
+
+  @override
+  String get liveAddGpx => 'Pridať trasu GPX (voliteľné)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Trasa: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Tento súbor neobsahuje trasu.';
+
+  @override
+  String get liveVisibility => 'Kto ju vidí';
+
+  @override
+  String get liveVisibilityPublic => 'Verejná';
+
+  @override
+  String get liveVisibilityUnlisted => 'Len s odkazom';
+
+  @override
+  String get liveVisibilityPrivate => 'Súkromná';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Cez odkaz, na stránkach pretekov a v zozname pretekov naživo';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Len tí, ktorí majú odkaz';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Len vy; odkaz nič neukáže';
+
+  @override
+  String get liveStart => 'Zverejniť';
+
+  @override
+  String get liveConsentTitle => 'Zverejniť vašu polohu?';
+
+  @override
+  String get liveConsentBody =>
+      'Počas záznamu Fjelia odosiela vašu polohu a trasu na races.fjelia.com spolu so zobrazovaným menom a fotkou. Tep a iné zdravotné údaje sa nikdy neodosielajú. Vy rozhodujete, kto ju vidí, a kedykoľvek ju môžete zastaviť, skryť alebo vymazať. Účet nie je potrebný.';
+
+  @override
+  String get liveConsentAgree => 'Súhlasím';
+
+  @override
+  String get liveDisplayName => 'Zobrazované meno';
+
+  @override
+  String get liveStatusWaiting => 'Začne so záznamom';
+
+  @override
+  String get liveStatusSending => 'Odosiela sa…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Odoslané $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'ďalšie okolo $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Bez pripojenia. Uložené v telefóne a odošle sa neskôr.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Neodoslané: $error';
+  }
+
+  @override
+  String get liveShare => 'Zdieľať odkaz';
+
+  @override
+  String get liveStop => 'Ukončiť zverejňovanie';
+
+  @override
+  String get liveStopConfirm =>
+      'Stránka okamžite zmizne pre všetkých. Váš záznam pokračuje.';
+
+  @override
+  String get liveProfileTitle => 'Profil sledovania naživo';
+
+  @override
+  String get liveAvatarChoose => 'Vybrať fotku';
+
+  @override
+  String get liveAvatarRemove => 'Odstrániť fotku';
+
+  @override
+  String get liveAvatarHelp =>
+      'Bez fotky sa zobrazia vaše iniciály. Fotky sa zmenšia a stratia údaje o polohe a fotoaparáte.';
+
+  @override
+  String get liveTrackColor => 'Farba trasy';
+
+  @override
+  String get liveColorAuto => 'Automaticky';
+
+  @override
+  String get liveDefaults => 'Predvolené';
+
+  @override
+  String get liveDefaultOn => 'Predvolene zverejňovať';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'Prepínač je zapnutý, keď začnete záznam vonku.';
+
+  @override
+  String get liveDefaultVisibility => 'Viditeľnosť';
+
+  @override
+  String get livePrivacy => 'Súkromie';
+
+  @override
+  String get liveHideEnds => 'Skryť štart a cieľ';
+
+  @override
+  String get liveHideEndsOff => 'Zobrazené';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Uchovávať aktivity';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dní',
+      few: '$days dni',
+      one: '1 deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Kým ich nevymažem';
+
+  @override
+  String get liveZones => 'Zóny súkromia';
+
+  @override
+  String get liveZonesHelp => 'Nič vo vnútri zóny sa nikdy neodošle.';
+
+  @override
+  String get liveZoneAddHere => 'Pridať zónu okolo mojej polohy';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m okolo $place';
+  }
+
+  @override
+  String get liveNoLocation => 'Vaša poloha nie je k dispozícii.';
+
+  @override
+  String get liveOpenList => 'Otvoriť preteky naživo';
+
+  @override
+  String get liveDeleteAll => 'Vymazať všetky údaje naživo';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Vymazať z races.fjelia.com váš profil naživo, fotku a všetky zverejnené aktivity a trasy?';
+
+  @override
+  String get liveDeleted => 'Vymazané';
+
+  @override
+  String get liveProfileNote =>
+      'Účet Fjelia nie je potrebný. Profil na races.fjelia.com vznikne pri prvom zverejnení; zmeniť alebo vymazať ho môže len tento telefón.';
 }

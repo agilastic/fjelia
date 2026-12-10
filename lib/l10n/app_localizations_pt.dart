@@ -11650,4 +11650,221 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Notificações de atividade: indisponíveis nesta versão';
+
+  @override
+  String get livePublish => 'Publicar atividade ao vivo';
+
+  @override
+  String get livePublishHelp =>
+      'Desligado: nada é enviado. Ligado: seguem-te num mapa em races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'A tua posição e o percurso são enviados a cada 10 a 30 minutos, e de imediato no início, na pausa e na chegada. Sem ligação ficam no telemóvel. A frequência cardíaca e outros dados de saúde nunca são enviados.';
+
+  @override
+  String get liveTitle => 'Atividade ao vivo';
+
+  @override
+  String get liveRaceToday => 'Prova de hoje';
+
+  @override
+  String get liveWithRoute => 'com percurso';
+
+  @override
+  String get liveOwnActivity => 'Atividade própria';
+
+  @override
+  String get liveName => 'Nome da atividade';
+
+  @override
+  String get liveDescription => 'Descrição (opcional)';
+
+  @override
+  String get livePlannedKm => 'Distância prevista em km (opcional)';
+
+  @override
+  String get liveExpectedFinish => 'Chegada prevista (opcional)';
+
+  @override
+  String get liveAddGpx => 'Adicionar um percurso GPX (opcional)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Percurso: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Este ficheiro não contém nenhum percurso.';
+
+  @override
+  String get liveVisibility => 'Quem pode ver';
+
+  @override
+  String get liveVisibilityPublic => 'Pública';
+
+  @override
+  String get liveVisibilityUnlisted => 'Só com link';
+
+  @override
+  String get liveVisibilityPrivate => 'Privada';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Pelo seu link, nas páginas de prova e na lista de provas ao vivo';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Só quem tiver o link';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Só tu; o link não mostra nada';
+
+  @override
+  String get liveStart => 'Publicar';
+
+  @override
+  String get liveConsentTitle => 'Publicar a tua localização?';
+
+  @override
+  String get liveConsentBody =>
+      'Enquanto gravas, a Fjelia envia a tua posição e o percurso para races.fjelia.com, com o teu nome visível e a tua foto. A frequência cardíaca e outros dados de saúde nunca são enviados. Tu decides quem vê, e podes parar, ocultar ou apagar a qualquer momento. Não é preciso conta.';
+
+  @override
+  String get liveConsentAgree => 'Aceito';
+
+  @override
+  String get liveDisplayName => 'Nome visível';
+
+  @override
+  String get liveStatusWaiting => 'Começa com a gravação';
+
+  @override
+  String get liveStatusSending => 'A enviar…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Enviado às $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'próximo por volta das $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Sem ligação. Guardado no telemóvel e enviado mais tarde.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Não enviado: $error';
+  }
+
+  @override
+  String get liveShare => 'Partilhar link';
+
+  @override
+  String get liveStop => 'Parar de publicar';
+
+  @override
+  String get liveStopConfirm =>
+      'A página desaparece de imediato para todos. A tua gravação continua.';
+
+  @override
+  String get liveProfileTitle => 'Perfil de seguimento ao vivo';
+
+  @override
+  String get liveAvatarChoose => 'Escolher foto';
+
+  @override
+  String get liveAvatarRemove => 'Remover foto';
+
+  @override
+  String get liveAvatarHelp =>
+      'Sem foto são mostradas as tuas iniciais. As fotos são reduzidas e perdem os dados de localização e da câmara.';
+
+  @override
+  String get liveTrackColor => 'Cor do percurso';
+
+  @override
+  String get liveColorAuto => 'Automática';
+
+  @override
+  String get liveDefaults => 'Predefinições';
+
+  @override
+  String get liveDefaultOn => 'Publicar por predefinição';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'O interruptor fica ligado quando inicias uma gravação ao ar livre.';
+
+  @override
+  String get liveDefaultVisibility => 'Visibilidade';
+
+  @override
+  String get livePrivacy => 'Privacidade';
+
+  @override
+  String get liveHideEnds => 'Ocultar partida e chegada';
+
+  @override
+  String get liveHideEndsOff => 'Visíveis';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Guardar atividades';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Até eu as apagar';
+
+  @override
+  String get liveZones => 'Zonas de privacidade';
+
+  @override
+  String get liveZonesHelp => 'Nada dentro de uma zona é alguma vez enviado.';
+
+  @override
+  String get liveZoneAddHere =>
+      'Adicionar uma zona à volta da minha localização';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m à volta de $place';
+  }
+
+  @override
+  String get liveNoLocation => 'A tua localização não está disponível.';
+
+  @override
+  String get liveOpenList => 'Abrir provas ao vivo';
+
+  @override
+  String get liveDeleteAll => 'Apagar todos os dados ao vivo';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Apagar de races.fjelia.com o teu perfil ao vivo, a foto e todas as atividades e percursos publicados?';
+
+  @override
+  String get liveDeleted => 'Apagado';
+
+  @override
+  String get liveProfileNote =>
+      'Não é preciso conta Fjelia. O perfil em races.fjelia.com é criado com a tua primeira publicação; só este telemóvel o pode alterar ou apagar.';
 }

@@ -11604,4 +11604,219 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Suoritusilmoitukset: eivät käytettävissä tässä versiossa';
+
+  @override
+  String get livePublish => 'Julkaise live-suoritus';
+
+  @override
+  String get livePublishHelp =>
+      'Pois: mitään ei lähetetä. Päällä: muut seuraavat sinua kartalla osoitteessa races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Sijaintisi ja reittisi lähetetään 10–30 minuutin välein ja heti alussa, tauolla ja maalissa. Ilman yhteyttä ne odottavat puhelimessa. Sykettä ja muita terveystietoja ei koskaan lähetetä.';
+
+  @override
+  String get liveTitle => 'Live-suoritus';
+
+  @override
+  String get liveRaceToday => 'Tämän päivän kisa';
+
+  @override
+  String get liveWithRoute => 'reitin kanssa';
+
+  @override
+  String get liveOwnActivity => 'Oma suoritus';
+
+  @override
+  String get liveName => 'Suorituksen nimi';
+
+  @override
+  String get liveDescription => 'Kuvaus (valinnainen)';
+
+  @override
+  String get livePlannedKm => 'Suunniteltu matka km (valinnainen)';
+
+  @override
+  String get liveExpectedFinish => 'Arvioitu maaliintulo (valinnainen)';
+
+  @override
+  String get liveAddGpx => 'Lisää GPX-reitti (valinnainen)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Reitti: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Tiedostossa ei ole reittiä.';
+
+  @override
+  String get liveVisibility => 'Kuka voi nähdä';
+
+  @override
+  String get liveVisibilityPublic => 'Julkinen';
+
+  @override
+  String get liveVisibilityUnlisted => 'Vain linkillä';
+
+  @override
+  String get liveVisibilityPrivate => 'Yksityinen';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Linkillä, kisasivuilla ja live-kisojen listassa';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Vain linkin saaneet';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Vain sinä; linkki ei näytä mitään';
+
+  @override
+  String get liveStart => 'Julkaise';
+
+  @override
+  String get liveConsentTitle => 'Julkaistaanko sijaintisi?';
+
+  @override
+  String get liveConsentBody =>
+      'Tallennuksen aikana Fjelia lähettää sijaintisi ja reittisi osoitteeseen races.fjelia.com näyttönimesi ja kuvasi kanssa. Sykettä ja muita terveystietoja ei koskaan lähetetä. Sinä päätät, kuka sen näkee, ja voit lopettaa, piilottaa tai poistaa sen milloin tahansa. Tiliä ei tarvita.';
+
+  @override
+  String get liveConsentAgree => 'Hyväksy';
+
+  @override
+  String get liveDisplayName => 'Näyttönimi';
+
+  @override
+  String get liveStatusWaiting => 'Alkaa tallennuksen kanssa';
+
+  @override
+  String get liveStatusSending => 'Lähetetään…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Lähetetty $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'seuraava noin $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Ei yhteyttä. Tallessa puhelimessa ja lähetetään myöhemmin.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Ei lähetetty: $error';
+  }
+
+  @override
+  String get liveShare => 'Jaa linkki';
+
+  @override
+  String get liveStop => 'Lopeta julkaisu';
+
+  @override
+  String get liveStopConfirm => 'Sivu katoaa heti kaikilta. Tallennus jatkuu.';
+
+  @override
+  String get liveProfileTitle => 'Live-seurannan profiili';
+
+  @override
+  String get liveAvatarChoose => 'Valitse kuva';
+
+  @override
+  String get liveAvatarRemove => 'Poista kuva';
+
+  @override
+  String get liveAvatarHelp =>
+      'Ilman kuvaa näytetään nimikirjaimesi. Kuvat pienennetään ja niistä poistetaan sijainti- ja kameratiedot.';
+
+  @override
+  String get liveTrackColor => 'Reitin väri';
+
+  @override
+  String get liveColorAuto => 'Automaattinen';
+
+  @override
+  String get liveDefaults => 'Oletukset';
+
+  @override
+  String get liveDefaultOn => 'Julkaise oletuksena';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'Kytkin on päällä, kun aloitat ulkotallennuksen.';
+
+  @override
+  String get liveDefaultVisibility => 'Näkyvyys';
+
+  @override
+  String get livePrivacy => 'Yksityisyys';
+
+  @override
+  String get liveHideEnds => 'Piilota lähtö ja maali';
+
+  @override
+  String get liveHideEndsOff => 'Näkyvissä';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Säilytä suoritukset';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days päivää',
+      one: '1 päivä',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Kunnes poistan ne';
+
+  @override
+  String get liveZones => 'Yksityisyysalueet';
+
+  @override
+  String get liveZonesHelp => 'Mitään alueen sisältä ei koskaan lähetetä.';
+
+  @override
+  String get liveZoneAddHere => 'Lisää alue sijaintini ympärille';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m paikan $place ympärillä';
+  }
+
+  @override
+  String get liveNoLocation => 'Sijaintisi ei ole saatavilla.';
+
+  @override
+  String get liveOpenList => 'Avaa live-kisat';
+
+  @override
+  String get liveDeleteAll => 'Poista kaikki live-tiedot';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Poistetaanko live-profiilisi, kuvasi sekä kaikki julkaistut suoritukset ja reitit palvelusta races.fjelia.com?';
+
+  @override
+  String get liveDeleted => 'Poistettu';
+
+  @override
+  String get liveProfileNote =>
+      'Fjelia-tiliä ei tarvita. Profiili palvelussa races.fjelia.com syntyy ensimmäisestä julkaisusta; vain tämä puhelin voi muuttaa tai poistaa sen.';
 }

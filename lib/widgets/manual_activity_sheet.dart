@@ -16,6 +16,7 @@ import 'package:fjelia_core/models/gym_workout.dart';
 import '../providers/ecg_provider.dart';
 import '../providers/belt_speed_provider.dart';
 import '../providers/indoor_recording_provider.dart';
+import '../providers/live_tracking_provider.dart';
 import '../providers/polar_h10_provider.dart';
 import '../theme/activity_colors.dart';
 
@@ -25,6 +26,7 @@ import 'app_widgets.dart';
 import 'ecg_sheet.dart';
 import 'activity_blood_pressure_card.dart';
 import 'indoor_recording_widgets.dart';
+import 'live_publish.dart';
 import 'rowing_recording_dashboard.dart';
 
 /// The sports, outdoor first. Indoor sports record a Bluetooth (FTMS)
@@ -118,6 +120,12 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   void initState() {
     super.initState();
     recorder = ref.read(indoorRecorderProvider.notifier);
+    // "Publish by default" switches live tracking on for an outdoor start.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && withGps && !ref.read(indoorRecorderProvider).active) {
+        unawaited(publishByDefault(ref, label(context, type)));
+      }
+    });
   }
 
   @override
@@ -470,6 +478,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                   ? null
                   : (v) => setState(() => withGps = v),
             ),
+            // Live tracking reads the recording's GPS: outdoors only.
+            if (withGps && !indoor) _liveRow(context, waiting),
             _OptionRow(
               key: const ValueKey('record-ecg'),
               icon: Icons.monitor_heart_rounded,
@@ -550,6 +560,33 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           style: TextStyle(color: muted, fontSize: 12, height: 1.4),
         ),
       ],
+    );
+  }
+
+  Widget _liveRow(BuildContext context, bool waiting) {
+    final l = context.l10n;
+    final live = ref.watch(liveTrackerProvider);
+    final request = live.request;
+    return _OptionRow(
+      key: const ValueKey('record-live'),
+      icon: Icons.podcasts_rounded,
+      title: l.livePublish,
+      subtitle: request == null
+          ? l.livePublishHelp
+          : '${liveVisibilityLabel(context, request.visibility)} · ${request.name}',
+      value: live.on,
+      onChanged: waiting
+          ? null
+          : (on) => runUiAction(
+              context,
+              () => on
+                  ? openLivePublish(
+                      context,
+                      ref,
+                      defaultName: label(context, type),
+                    )
+                  : ref.read(liveTrackerProvider.notifier).forget(),
+            ),
     );
   }
 
@@ -764,6 +801,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                     const SizedBox(height: 10),
                     _LiveRouteMap(route: route),
                   ],
+                  const SizedBox(height: 8),
+                  LiveTrackingStrip(defaultName: capture.name),
                 ],
                 if (capture.heartRateDevice != null &&
                     capture.ecgDevice == null &&
@@ -1555,8 +1594,10 @@ class _PillButton extends StatelessWidget {
         foregroundColor: foreground,
         disabledBackgroundColor: background.withValues(alpha: .35),
         shape: const StadiumBorder(),
-        textStyle: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
+        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+        ),
       ),
       onPressed: onTap,
       icon: Icon(icon, size: 28),

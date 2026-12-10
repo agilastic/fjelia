@@ -11662,4 +11662,223 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Notifications d’activité : indisponibles dans cette version';
+
+  @override
+  String get livePublish => 'Publier l\'activité en direct';
+
+  @override
+  String get livePublishHelp =>
+      'Désactivé : rien n\'est envoyé. Activé : on vous suit sur une carte sur races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Votre position et votre trace partent toutes les 10 à 30 minutes, immédiatement au départ, à la pause et à l\'arrivée. Sans connexion, elles attendent sur le téléphone. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées.';
+
+  @override
+  String get liveTitle => 'Activité en direct';
+
+  @override
+  String get liveRaceToday => 'Course du jour';
+
+  @override
+  String get liveWithRoute => 'avec parcours';
+
+  @override
+  String get liveOwnActivity => 'Activité personnelle';
+
+  @override
+  String get liveName => 'Nom de l\'activité';
+
+  @override
+  String get liveDescription => 'Description (facultatif)';
+
+  @override
+  String get livePlannedKm => 'Distance prévue en km (facultatif)';
+
+  @override
+  String get liveExpectedFinish => 'Arrivée prévue (facultatif)';
+
+  @override
+  String get liveAddGpx => 'Ajouter un parcours GPX (facultatif)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Parcours : $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Ce fichier ne contient pas de parcours.';
+
+  @override
+  String get liveVisibility => 'Qui peut la voir';
+
+  @override
+  String get liveVisibilityPublic => 'Public';
+
+  @override
+  String get liveVisibilityUnlisted => 'Lien seulement';
+
+  @override
+  String get liveVisibilityPrivate => 'Privé';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Par son lien, sur les pages de course et dans la liste des courses en direct';
+
+  @override
+  String get liveVisibilityUnlistedHelp =>
+      'Seulement les personnes qui ont le lien';
+
+  @override
+  String get liveVisibilityPrivateHelp =>
+      'Seulement vous ; le lien n\'affiche rien';
+
+  @override
+  String get liveStart => 'Publier';
+
+  @override
+  String get liveConsentTitle => 'Publier votre position ?';
+
+  @override
+  String get liveConsentBody =>
+      'Pendant l\'enregistrement, Fjelia envoie votre position et votre trace à races.fjelia.com, avec votre nom affiché et votre photo. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées. Vous décidez qui peut la voir et vous pouvez l\'arrêter, la masquer ou la supprimer à tout moment. Aucun compte n\'est nécessaire.';
+
+  @override
+  String get liveConsentAgree => 'J\'accepte';
+
+  @override
+  String get liveDisplayName => 'Nom affiché';
+
+  @override
+  String get liveStatusWaiting => 'Démarre avec l\'enregistrement';
+
+  @override
+  String get liveStatusSending => 'Envoi…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Envoyé à $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'prochain vers $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Pas de connexion. Conservé sur le téléphone et envoyé plus tard.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Non envoyé : $error';
+  }
+
+  @override
+  String get liveShare => 'Partager le lien';
+
+  @override
+  String get liveStop => 'Arrêter la publication';
+
+  @override
+  String get liveStopConfirm =>
+      'La page disparaît immédiatement pour tout le monde. Votre enregistrement continue.';
+
+  @override
+  String get liveProfileTitle => 'Profil de suivi en direct';
+
+  @override
+  String get liveAvatarChoose => 'Choisir une photo';
+
+  @override
+  String get liveAvatarRemove => 'Supprimer la photo';
+
+  @override
+  String get liveAvatarHelp =>
+      'Sans photo, vos initiales sont affichées. Les photos sont réduites et perdent leurs données de position et d\'appareil.';
+
+  @override
+  String get liveTrackColor => 'Couleur de la trace';
+
+  @override
+  String get liveColorAuto => 'Automatique';
+
+  @override
+  String get liveDefaults => 'Par défaut';
+
+  @override
+  String get liveDefaultOn => 'Publier par défaut';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'L\'interrupteur est activé quand vous démarrez un enregistrement en extérieur.';
+
+  @override
+  String get liveDefaultVisibility => 'Visibilité';
+
+  @override
+  String get livePrivacy => 'Confidentialité';
+
+  @override
+  String get liveHideEnds => 'Masquer le départ et l\'arrivée';
+
+  @override
+  String get liveHideEndsOff => 'Affichés';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Conserver les activités';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Jusqu\'à ce que je les supprime';
+
+  @override
+  String get liveZones => 'Zones de confidentialité';
+
+  @override
+  String get liveZonesHelp =>
+      'Rien à l\'intérieur d\'une zone n\'est jamais envoyé.';
+
+  @override
+  String get liveZoneAddHere => 'Ajouter une zone autour de ma position';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m autour de $place';
+  }
+
+  @override
+  String get liveNoLocation => 'Votre position n\'est pas disponible.';
+
+  @override
+  String get liveOpenList => 'Ouvrir les courses en direct';
+
+  @override
+  String get liveDeleteAll => 'Supprimer toutes les données en direct';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Supprimer de races.fjelia.com votre profil en direct, votre photo et toutes les activités et traces publiées ?';
+
+  @override
+  String get liveDeleted => 'Supprimé';
+
+  @override
+  String get liveProfileNote =>
+      'Aucun compte Fjelia n\'est nécessaire. Le profil sur races.fjelia.com est créé à votre première publication ; seul ce téléphone peut le modifier ou le supprimer.';
 }

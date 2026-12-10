@@ -11,6 +11,7 @@ import '../../providers/fjelia_pro_provider.dart';
 import '../../providers/locale_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/settings_widgets.dart';
+import 'live_tracking_page.dart';
 import 'profile_tab.dart';
 import 'training_tab.dart';
 import 'display_tab.dart';
@@ -81,6 +82,13 @@ class SettingsSheet extends ConsumerWidget {
                 Icons.fitness_center,
                 Colors.orange,
                 const TrainingTab(),
+              ),
+              _row(
+                context,
+                l10n.liveProfileTitle,
+                Icons.podcasts_rounded,
+                Colors.redAccent,
+                const LiveTrackingPage(),
               ),
               _row(
                 context,

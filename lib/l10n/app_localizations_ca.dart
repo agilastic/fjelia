@@ -11647,4 +11647,221 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Avisos d’activitat: no disponibles en aquesta versió';
+
+  @override
+  String get livePublish => 'Publica l\'activitat en directe';
+
+  @override
+  String get livePublishHelp =>
+      'Desactivat: no s\'envia res. Activat: et segueixen en un mapa a races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'La teva posició i el recorregut s\'envien cada 10 a 30 minuts, i a l\'instant en començar, fer pausa i acabar. Sense connexió esperen al telèfon. La freqüència cardíaca i altres dades de salut no s\'envien mai.';
+
+  @override
+  String get liveTitle => 'Activitat en directe';
+
+  @override
+  String get liveRaceToday => 'Cursa d\'avui';
+
+  @override
+  String get liveWithRoute => 'amb recorregut';
+
+  @override
+  String get liveOwnActivity => 'Activitat pròpia';
+
+  @override
+  String get liveName => 'Nom de l\'activitat';
+
+  @override
+  String get liveDescription => 'Descripció (opcional)';
+
+  @override
+  String get livePlannedKm => 'Distància prevista en km (opcional)';
+
+  @override
+  String get liveExpectedFinish => 'Arribada prevista (opcional)';
+
+  @override
+  String get liveAddGpx => 'Afegeix una ruta GPX (opcional)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Ruta: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Aquest fitxer no conté cap ruta.';
+
+  @override
+  String get liveVisibility => 'Qui la pot veure';
+
+  @override
+  String get liveVisibilityPublic => 'Pública';
+
+  @override
+  String get liveVisibilityUnlisted => 'Només amb enllaç';
+
+  @override
+  String get liveVisibilityPrivate => 'Privada';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Amb el seu enllaç, a les pàgines de cursa i a la llista de curses en directe';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Només qui tingui l\'enllaç';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Només tu; l\'enllaç no mostra res';
+
+  @override
+  String get liveStart => 'Publica';
+
+  @override
+  String get liveConsentTitle => 'Vols publicar la teva ubicació?';
+
+  @override
+  String get liveConsentBody =>
+      'Mentre enregistres, Fjelia envia la teva posició i el recorregut a races.fjelia.com, amb el nom visible i la teva foto. La freqüència cardíaca i altres dades de salut no s\'envien mai. Tu decideixes qui la veu i la pots aturar, amagar o esborrar en qualsevol moment. No cal cap compte.';
+
+  @override
+  String get liveConsentAgree => 'Hi estic d\'acord';
+
+  @override
+  String get liveDisplayName => 'Nom visible';
+
+  @override
+  String get liveStatusWaiting => 'Comença amb l\'enregistrament';
+
+  @override
+  String get liveStatusSending => 'S\'està enviant…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Enviat a les $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'el següent cap a les $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Sense connexió. Es desa al telèfon i s\'envia més tard.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'No enviat: $error';
+  }
+
+  @override
+  String get liveShare => 'Comparteix l\'enllaç';
+
+  @override
+  String get liveStop => 'Deixa de publicar';
+
+  @override
+  String get liveStopConfirm =>
+      'La pàgina desapareix a l\'instant per a tothom. L\'enregistrament continua.';
+
+  @override
+  String get liveProfileTitle => 'Perfil de seguiment en directe';
+
+  @override
+  String get liveAvatarChoose => 'Tria una foto';
+
+  @override
+  String get liveAvatarRemove => 'Treu la foto';
+
+  @override
+  String get liveAvatarHelp =>
+      'Sense foto es mostren les teves inicials. Les fotos es redueixen i perden les dades d\'ubicació i de càmera.';
+
+  @override
+  String get liveTrackColor => 'Color del recorregut';
+
+  @override
+  String get liveColorAuto => 'Automàtic';
+
+  @override
+  String get liveDefaults => 'Per defecte';
+
+  @override
+  String get liveDefaultOn => 'Publica per defecte';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'L\'interruptor està activat quan comences un enregistrament a l\'aire lliure.';
+
+  @override
+  String get liveDefaultVisibility => 'Visibilitat';
+
+  @override
+  String get livePrivacy => 'Privadesa';
+
+  @override
+  String get liveHideEnds => 'Amaga la sortida i l\'arribada';
+
+  @override
+  String get liveHideEndsOff => 'Visibles';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Conserva les activitats';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dies',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Fins que les esborri';
+
+  @override
+  String get liveZones => 'Zones de privadesa';
+
+  @override
+  String get liveZonesHelp => 'No s\'envia mai res de dins d\'una zona.';
+
+  @override
+  String get liveZoneAddHere =>
+      'Afegeix una zona al voltant de la meva ubicació';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m al voltant de $place';
+  }
+
+  @override
+  String get liveNoLocation => 'La teva ubicació no està disponible.';
+
+  @override
+  String get liveOpenList => 'Obre les curses en directe';
+
+  @override
+  String get liveDeleteAll => 'Esborra totes les dades en directe';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Vols esborrar de races.fjelia.com el teu perfil en directe, la foto i totes les activitats i recorreguts publicats?';
+
+  @override
+  String get liveDeleted => 'Esborrat';
+
+  @override
+  String get liveProfileNote =>
+      'No cal cap compte de Fjelia. El perfil a races.fjelia.com es crea amb la primera publicació; només aquest telèfon el pot canviar o esborrar.';
 }

@@ -19766,6 +19766,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Activity notifications: not available in this build'**
   String get garminPushUnsupported;
+
+  /// No description provided for @livePublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish live activity'**
+  String get livePublish;
+
+  /// No description provided for @livePublishHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: nothing is sent. On: people follow you on a map at races.fjelia.com.'**
+  String get livePublishHelp;
+
+  /// No description provided for @livePublishNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position and track go out every 10 to 30 minutes, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.'**
+  String get livePublishNote;
+
+  /// No description provided for @liveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live activity'**
+  String get liveTitle;
+
+  /// No description provided for @liveRaceToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Race today'**
+  String get liveRaceToday;
+
+  /// No description provided for @liveWithRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'with course'**
+  String get liveWithRoute;
+
+  /// No description provided for @liveOwnActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Own activity'**
+  String get liveOwnActivity;
+
+  /// No description provided for @liveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity name'**
+  String get liveName;
+
+  /// No description provided for @liveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get liveDescription;
+
+  /// No description provided for @livePlannedKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned distance in km (optional)'**
+  String get livePlannedKm;
+
+  /// No description provided for @liveExpectedFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected finish (optional)'**
+  String get liveExpectedFinish;
+
+  /// No description provided for @liveAddGpx.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a GPX route (optional)'**
+  String get liveAddGpx;
+
+  /// No description provided for @liveGpxAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Route: {km} km'**
+  String liveGpxAdded(String km);
+
+  /// No description provided for @liveGpxUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no route.'**
+  String get liveGpxUnreadable;
+
+  /// No description provided for @liveVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see it'**
+  String get liveVisibility;
+
+  /// No description provided for @liveVisibilityPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get liveVisibilityPublic;
+
+  /// No description provided for @liveVisibilityUnlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Link only'**
+  String get liveVisibilityUnlisted;
+
+  /// No description provided for @liveVisibilityPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get liveVisibilityPrivate;
+
+  /// No description provided for @liveVisibilityPublicHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On its link, on race pages and in the list of live races'**
+  String get liveVisibilityPublicHelp;
+
+  /// No description provided for @liveVisibilityUnlistedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people who have the link'**
+  String get liveVisibilityUnlistedHelp;
+
+  /// No description provided for @liveVisibilityPrivateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you; the link shows nothing'**
+  String get liveVisibilityPrivateHelp;
+
+  /// No description provided for @liveStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get liveStart;
+
+  /// No description provided for @liveConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish your location?'**
+  String get liveConsentTitle;
+
+  /// No description provided for @liveConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'While you record, Fjelia sends your position and track to races.fjelia.com, with your display name and picture. Heart rate and other health data are never sent. You decide who can see it, and you can stop, hide or delete it at any time. No account is needed.'**
+  String get liveConsentBody;
+
+  /// No description provided for @liveConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get liveConsentAgree;
+
+  /// No description provided for @liveDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get liveDisplayName;
+
+  /// No description provided for @liveStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts with the recording'**
+  String get liveStatusWaiting;
+
+  /// No description provided for @liveStatusSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get liveStatusSending;
+
+  /// No description provided for @liveStatusSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {time}'**
+  String liveStatusSynced(String time);
+
+  /// No description provided for @liveNextSync.
+  ///
+  /// In en, this message translates to:
+  /// **'next about {time}'**
+  String liveNextSync(String time);
+
+  /// No description provided for @liveStatusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Kept on the phone and sent later.'**
+  String get liveStatusOffline;
+
+  /// No description provided for @liveStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent: {error}'**
+  String liveStatusFailed(String error);
+
+  /// No description provided for @liveShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get liveShare;
+
+  /// No description provided for @liveStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop publishing'**
+  String get liveStop;
+
+  /// No description provided for @liveStopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The page disappears for everyone at once. Your recording goes on.'**
+  String get liveStopConfirm;
+
+  /// No description provided for @liveProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Tracking Profile'**
+  String get liveProfileTitle;
+
+  /// No description provided for @liveAvatarChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose picture'**
+  String get liveAvatarChoose;
+
+  /// No description provided for @liveAvatarRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove picture'**
+  String get liveAvatarRemove;
+
+  /// No description provided for @liveAvatarHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a picture your initials are shown. Pictures are made small and lose their location and camera data.'**
+  String get liveAvatarHelp;
+
+  /// No description provided for @liveTrackColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Track colour'**
+  String get liveTrackColor;
+
+  /// No description provided for @liveColorAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get liveColorAuto;
+
+  /// No description provided for @liveDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults'**
+  String get liveDefaults;
+
+  /// No description provided for @liveDefaultOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish by default'**
+  String get liveDefaultOn;
+
+  /// No description provided for @liveDefaultOnHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The switch is on when you start an outdoor recording.'**
+  String get liveDefaultOnHelp;
+
+  /// No description provided for @liveDefaultVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility'**
+  String get liveDefaultVisibility;
+
+  /// No description provided for @livePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get livePrivacy;
+
+  /// No description provided for @liveHideEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide start and finish'**
+  String get liveHideEnds;
+
+  /// No description provided for @liveHideEndsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown'**
+  String get liveHideEndsOff;
+
+  /// No description provided for @liveMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} m'**
+  String liveMetres(int m);
+
+  /// No description provided for @liveRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep activities'**
+  String get liveRetention;
+
+  /// No description provided for @liveRetainDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String liveRetainDays(int days);
+
+  /// No description provided for @liveRetainForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Until I delete them'**
+  String get liveRetainForever;
+
+  /// No description provided for @liveZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy zones'**
+  String get liveZones;
+
+  /// No description provided for @liveZonesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing inside a zone is ever sent.'**
+  String get liveZonesHelp;
+
+  /// No description provided for @liveZoneAddHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a zone around my location'**
+  String get liveZoneAddHere;
+
+  /// No description provided for @liveZoneRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} m around {place}'**
+  String liveZoneRadius(int m, String place);
+
+  /// No description provided for @liveNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is not available.'**
+  String get liveNoLocation;
+
+  /// No description provided for @liveOpenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open live races'**
+  String get liveOpenList;
+
+  /// No description provided for @liveDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all live data'**
+  String get liveDeleteAll;
+
+  /// No description provided for @liveDeleteAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your live profile, picture and every published activity and track from races.fjelia.com?'**
+  String get liveDeleteAllConfirm;
+
+  /// No description provided for @liveDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get liveDeleted;
+
+  /// No description provided for @liveProfileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it.'**
+  String get liveProfileNote;
 }
 
 class _AppLocalizationsDelegate

@@ -11664,4 +11664,220 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Aktivitäts-Mitteilungen: in dieser Version nicht verfügbar';
+
+  @override
+  String get livePublish => 'Live-Aktivität veröffentlichen';
+
+  @override
+  String get livePublishHelp =>
+      'Aus: Es wird nichts gesendet. An: Andere verfolgen dich auf einer Karte bei races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Position und Strecke gehen alle 10 bis 30 Minuten raus, beim Start, bei Pause und Ziel sofort. Ohne Verbindung warten sie auf dem Handy. Puls und andere Gesundheitsdaten werden nie gesendet.';
+
+  @override
+  String get liveTitle => 'Live-Aktivität';
+
+  @override
+  String get liveRaceToday => 'Rennen heute';
+
+  @override
+  String get liveWithRoute => 'mit Strecke';
+
+  @override
+  String get liveOwnActivity => 'Eigene Aktivität';
+
+  @override
+  String get liveName => 'Name der Aktivität';
+
+  @override
+  String get liveDescription => 'Beschreibung (optional)';
+
+  @override
+  String get livePlannedKm => 'Geplante Distanz in km (optional)';
+
+  @override
+  String get liveExpectedFinish => 'Erwartete Ankunft (optional)';
+
+  @override
+  String get liveAddGpx => 'GPX-Strecke hinzufügen (optional)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Strecke: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Diese Datei enthält keine Strecke.';
+
+  @override
+  String get liveVisibility => 'Wer es sehen kann';
+
+  @override
+  String get liveVisibilityPublic => 'Öffentlich';
+
+  @override
+  String get liveVisibilityUnlisted => 'Nur mit Link';
+
+  @override
+  String get liveVisibilityPrivate => 'Privat';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Über den Link, auf Rennseiten und in der Liste der Live-Rennen';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Nur wer den Link hat';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Nur du; der Link zeigt nichts';
+
+  @override
+  String get liveStart => 'Veröffentlichen';
+
+  @override
+  String get liveConsentTitle => 'Standort veröffentlichen?';
+
+  @override
+  String get liveConsentBody =>
+      'Während du aufzeichnest, sendet Fjelia deine Position und Strecke mit Anzeigename und Bild an races.fjelia.com. Puls und andere Gesundheitsdaten werden nie gesendet. Du bestimmst, wer es sieht, und kannst es jederzeit beenden, verbergen oder löschen. Ein Konto ist nicht nötig.';
+
+  @override
+  String get liveConsentAgree => 'Zustimmen';
+
+  @override
+  String get liveDisplayName => 'Anzeigename';
+
+  @override
+  String get liveStatusWaiting => 'Startet mit der Aufzeichnung';
+
+  @override
+  String get liveStatusSending => 'Wird gesendet…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Gesendet $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'nächste etwa $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Keine Verbindung. Auf dem Handy gespeichert und später gesendet.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Nicht gesendet: $error';
+  }
+
+  @override
+  String get liveShare => 'Link teilen';
+
+  @override
+  String get liveStop => 'Veröffentlichen beenden';
+
+  @override
+  String get liveStopConfirm =>
+      'Die Seite verschwindet sofort für alle. Deine Aufzeichnung läuft weiter.';
+
+  @override
+  String get liveProfileTitle => 'Live-Tracking-Profil';
+
+  @override
+  String get liveAvatarChoose => 'Bild wählen';
+
+  @override
+  String get liveAvatarRemove => 'Bild entfernen';
+
+  @override
+  String get liveAvatarHelp =>
+      'Ohne Bild werden deine Initialen gezeigt. Bilder werden verkleinert und verlieren Standort- und Kameradaten.';
+
+  @override
+  String get liveTrackColor => 'Streckenfarbe';
+
+  @override
+  String get liveColorAuto => 'Automatisch';
+
+  @override
+  String get liveDefaults => 'Voreinstellungen';
+
+  @override
+  String get liveDefaultOn => 'Standardmäßig veröffentlichen';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'Der Schalter ist an, wenn du eine Outdoor-Aufzeichnung startest.';
+
+  @override
+  String get liveDefaultVisibility => 'Sichtbarkeit';
+
+  @override
+  String get livePrivacy => 'Privatsphäre';
+
+  @override
+  String get liveHideEnds => 'Start und Ziel verbergen';
+
+  @override
+  String get liveHideEndsOff => 'Sichtbar';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Aktivitäten behalten';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Bis ich sie lösche';
+
+  @override
+  String get liveZones => 'Privatsphäre-Zonen';
+
+  @override
+  String get liveZonesHelp => 'Nichts innerhalb einer Zone wird je gesendet.';
+
+  @override
+  String get liveZoneAddHere => 'Zone um meinen Standort hinzufügen';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m um $place';
+  }
+
+  @override
+  String get liveNoLocation => 'Dein Standort ist nicht verfügbar.';
+
+  @override
+  String get liveOpenList => 'Live-Rennen öffnen';
+
+  @override
+  String get liveDeleteAll => 'Alle Live-Daten löschen';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Live-Profil, Bild und alle veröffentlichten Aktivitäten und Strecken bei races.fjelia.com löschen?';
+
+  @override
+  String get liveDeleted => 'Gelöscht';
+
+  @override
+  String get liveProfileNote =>
+      'Ein Fjelia-Konto ist nicht nötig. Das Profil bei races.fjelia.com entsteht mit deiner ersten Veröffentlichung; nur dieses Handy kann es ändern oder löschen.';
 }

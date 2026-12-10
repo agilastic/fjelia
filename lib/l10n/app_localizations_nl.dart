@@ -11640,4 +11640,220 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Activiteitsmeldingen: niet beschikbaar in deze versie';
+
+  @override
+  String get livePublish => 'Live-activiteit publiceren';
+
+  @override
+  String get livePublishHelp =>
+      'Uit: er wordt niets verstuurd. Aan: anderen volgen je op een kaart op races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Je positie en route gaan elke 10 tot 30 minuten mee, direct bij start, pauze en finish. Zonder verbinding wachten ze op de telefoon. Hartslag en andere gezondheidsgegevens worden nooit verstuurd.';
+
+  @override
+  String get liveTitle => 'Live-activiteit';
+
+  @override
+  String get liveRaceToday => 'Wedstrijd vandaag';
+
+  @override
+  String get liveWithRoute => 'met parcours';
+
+  @override
+  String get liveOwnActivity => 'Eigen activiteit';
+
+  @override
+  String get liveName => 'Naam van de activiteit';
+
+  @override
+  String get liveDescription => 'Beschrijving (optioneel)';
+
+  @override
+  String get livePlannedKm => 'Geplande afstand in km (optioneel)';
+
+  @override
+  String get liveExpectedFinish => 'Verwachte finish (optioneel)';
+
+  @override
+  String get liveAddGpx => 'GPX-route toevoegen (optioneel)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Route: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Dit bestand bevat geen route.';
+
+  @override
+  String get liveVisibility => 'Wie het kan zien';
+
+  @override
+  String get liveVisibilityPublic => 'Openbaar';
+
+  @override
+  String get liveVisibilityUnlisted => 'Alleen via link';
+
+  @override
+  String get liveVisibilityPrivate => 'Privé';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Via de link, op wedstrijdpagina\'s en in de lijst met live-wedstrijden';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Alleen wie de link heeft';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Alleen jij; de link toont niets';
+
+  @override
+  String get liveStart => 'Publiceren';
+
+  @override
+  String get liveConsentTitle => 'Je locatie publiceren?';
+
+  @override
+  String get liveConsentBody =>
+      'Tijdens het opnemen stuurt Fjelia je positie en route naar races.fjelia.com, met je weergavenaam en foto. Hartslag en andere gezondheidsgegevens worden nooit verstuurd. Jij bepaalt wie het ziet, en je kunt het op elk moment stoppen, verbergen of verwijderen. Een account is niet nodig.';
+
+  @override
+  String get liveConsentAgree => 'Akkoord';
+
+  @override
+  String get liveDisplayName => 'Weergavenaam';
+
+  @override
+  String get liveStatusWaiting => 'Start met de opname';
+
+  @override
+  String get liveStatusSending => 'Versturen…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Verstuurd om $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'volgende rond $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Geen verbinding. Bewaard op de telefoon en later verstuurd.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Niet verstuurd: $error';
+  }
+
+  @override
+  String get liveShare => 'Link delen';
+
+  @override
+  String get liveStop => 'Publiceren stoppen';
+
+  @override
+  String get liveStopConfirm =>
+      'De pagina verdwijnt meteen voor iedereen. Je opname gaat door.';
+
+  @override
+  String get liveProfileTitle => 'Live-trackingprofiel';
+
+  @override
+  String get liveAvatarChoose => 'Foto kiezen';
+
+  @override
+  String get liveAvatarRemove => 'Foto verwijderen';
+
+  @override
+  String get liveAvatarHelp =>
+      'Zonder foto worden je initialen getoond. Foto\'s worden verkleind en verliezen hun locatie- en cameragegevens.';
+
+  @override
+  String get liveTrackColor => 'Routekleur';
+
+  @override
+  String get liveColorAuto => 'Automatisch';
+
+  @override
+  String get liveDefaults => 'Standaard';
+
+  @override
+  String get liveDefaultOn => 'Standaard publiceren';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'De schakelaar staat aan als je een buitenopname start.';
+
+  @override
+  String get liveDefaultVisibility => 'Zichtbaarheid';
+
+  @override
+  String get livePrivacy => 'Privacy';
+
+  @override
+  String get liveHideEnds => 'Start en finish verbergen';
+
+  @override
+  String get liveHideEndsOff => 'Zichtbaar';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Activiteiten bewaren';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagen',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Tot ik ze verwijder';
+
+  @override
+  String get liveZones => 'Privacyzones';
+
+  @override
+  String get liveZonesHelp => 'Niets binnen een zone wordt ooit verstuurd.';
+
+  @override
+  String get liveZoneAddHere => 'Zone rond mijn locatie toevoegen';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m rond $place';
+  }
+
+  @override
+  String get liveNoLocation => 'Je locatie is niet beschikbaar.';
+
+  @override
+  String get liveOpenList => 'Live-wedstrijden openen';
+
+  @override
+  String get liveDeleteAll => 'Alle live-gegevens verwijderen';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Je live-profiel, foto en alle gepubliceerde activiteiten en routes van races.fjelia.com verwijderen?';
+
+  @override
+  String get liveDeleted => 'Verwijderd';
+
+  @override
+  String get liveProfileNote =>
+      'Een Fjelia-account is niet nodig. Het profiel op races.fjelia.com ontstaat bij je eerste publicatie; alleen deze telefoon kan het wijzigen of verwijderen.';
 }

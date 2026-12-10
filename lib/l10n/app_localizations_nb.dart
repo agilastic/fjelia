@@ -11568,4 +11568,220 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get garminPushUnsupported =>
       'Aktivitetsvarsler: ikke tilgjengelig i denne versjonen';
+
+  @override
+  String get livePublish => 'Publiser live-aktivitet';
+
+  @override
+  String get livePublishHelp =>
+      'Av: ingenting sendes. På: andre følger deg på et kart på races.fjelia.com.';
+
+  @override
+  String get livePublishNote =>
+      'Posisjonen og ruten din sendes hvert 10. til 30. minutt og straks ved start, pause og mål. Uten forbindelse venter de på telefonen. Puls og andre helsedata sendes aldri.';
+
+  @override
+  String get liveTitle => 'Live-aktivitet';
+
+  @override
+  String get liveRaceToday => 'Løp i dag';
+
+  @override
+  String get liveWithRoute => 'med løype';
+
+  @override
+  String get liveOwnActivity => 'Egen aktivitet';
+
+  @override
+  String get liveName => 'Navn på aktiviteten';
+
+  @override
+  String get liveDescription => 'Beskrivelse (valgfritt)';
+
+  @override
+  String get livePlannedKm => 'Planlagt distanse i km (valgfritt)';
+
+  @override
+  String get liveExpectedFinish => 'Forventet målgang (valgfritt)';
+
+  @override
+  String get liveAddGpx => 'Legg til en GPX-rute (valgfritt)';
+
+  @override
+  String liveGpxAdded(String km) {
+    return 'Rute: $km km';
+  }
+
+  @override
+  String get liveGpxUnreadable => 'Denne filen inneholder ingen rute.';
+
+  @override
+  String get liveVisibility => 'Hvem kan se den';
+
+  @override
+  String get liveVisibilityPublic => 'Offentlig';
+
+  @override
+  String get liveVisibilityUnlisted => 'Bare med lenke';
+
+  @override
+  String get liveVisibilityPrivate => 'Privat';
+
+  @override
+  String get liveVisibilityPublicHelp =>
+      'Via lenken, på løpssider og i listen over live-løp';
+
+  @override
+  String get liveVisibilityUnlistedHelp => 'Bare de som har lenken';
+
+  @override
+  String get liveVisibilityPrivateHelp => 'Bare deg; lenken viser ingenting';
+
+  @override
+  String get liveStart => 'Publiser';
+
+  @override
+  String get liveConsentTitle => 'Publisere posisjonen din?';
+
+  @override
+  String get liveConsentBody =>
+      'Mens du tar opp, sender Fjelia posisjonen og ruten din til races.fjelia.com, med visningsnavn og bilde. Puls og andre helsedata sendes aldri. Du bestemmer hvem som ser den, og du kan stoppe, skjule eller slette den når som helst. Ingen konto trengs.';
+
+  @override
+  String get liveConsentAgree => 'Godta';
+
+  @override
+  String get liveDisplayName => 'Visningsnavn';
+
+  @override
+  String get liveStatusWaiting => 'Starter med opptaket';
+
+  @override
+  String get liveStatusSending => 'Sender…';
+
+  @override
+  String liveStatusSynced(String time) {
+    return 'Sendt $time';
+  }
+
+  @override
+  String liveNextSync(String time) {
+    return 'neste rundt $time';
+  }
+
+  @override
+  String get liveStatusOffline =>
+      'Ingen forbindelse. Lagret på telefonen og sendt senere.';
+
+  @override
+  String liveStatusFailed(String error) {
+    return 'Ikke sendt: $error';
+  }
+
+  @override
+  String get liveShare => 'Del lenke';
+
+  @override
+  String get liveStop => 'Stopp publisering';
+
+  @override
+  String get liveStopConfirm =>
+      'Siden forsvinner straks for alle. Opptaket fortsetter.';
+
+  @override
+  String get liveProfileTitle => 'Live-sporingsprofil';
+
+  @override
+  String get liveAvatarChoose => 'Velg bilde';
+
+  @override
+  String get liveAvatarRemove => 'Fjern bilde';
+
+  @override
+  String get liveAvatarHelp =>
+      'Uten bilde vises initialene dine. Bilder gjøres små og mister posisjons- og kameradata.';
+
+  @override
+  String get liveTrackColor => 'Rutefarge';
+
+  @override
+  String get liveColorAuto => 'Automatisk';
+
+  @override
+  String get liveDefaults => 'Standard';
+
+  @override
+  String get liveDefaultOn => 'Publiser som standard';
+
+  @override
+  String get liveDefaultOnHelp =>
+      'Bryteren er på når du starter et utendørsopptak.';
+
+  @override
+  String get liveDefaultVisibility => 'Synlighet';
+
+  @override
+  String get livePrivacy => 'Personvern';
+
+  @override
+  String get liveHideEnds => 'Skjul start og mål';
+
+  @override
+  String get liveHideEndsOff => 'Vises';
+
+  @override
+  String liveMetres(int m) {
+    return '$m m';
+  }
+
+  @override
+  String get liveRetention => 'Behold aktiviteter';
+
+  @override
+  String liveRetainDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get liveRetainForever => 'Til jeg sletter dem';
+
+  @override
+  String get liveZones => 'Personvernsoner';
+
+  @override
+  String get liveZonesHelp => 'Ingenting innenfor en sone sendes noen gang.';
+
+  @override
+  String get liveZoneAddHere => 'Legg til en sone rundt posisjonen min';
+
+  @override
+  String liveZoneRadius(int m, String place) {
+    return '$m m rundt $place';
+  }
+
+  @override
+  String get liveNoLocation => 'Posisjonen din er ikke tilgjengelig.';
+
+  @override
+  String get liveOpenList => 'Åpne live-løp';
+
+  @override
+  String get liveDeleteAll => 'Slett alle live-data';
+
+  @override
+  String get liveDeleteAllConfirm =>
+      'Slette live-profilen, bildet og alle publiserte aktiviteter og ruter fra races.fjelia.com?';
+
+  @override
+  String get liveDeleted => 'Slettet';
+
+  @override
+  String get liveProfileNote =>
+      'Ingen Fjelia-konto trengs. Profilen på races.fjelia.com opprettes ved første publisering; bare denne telefonen kan endre eller slette den.';
 }

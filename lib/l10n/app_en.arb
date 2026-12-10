@@ -6355,5 +6355,119 @@
   "@garminPushRefused": {"placeholders": {"code": {"type": "int"}}},
   "garminPushNoLogin": "Activity notifications: Garmin login missing, sign in to Garmin again",
   "garminPushOtherAccount": "Activity notifications: another Garmin account, setting up again",
-  "garminPushUnsupported": "Activity notifications: not available in this build"
+  "garminPushUnsupported": "Activity notifications: not available in this build",
+  "livePublish": "Publish live activity",
+  "livePublishHelp": "Off: nothing is sent. On: people follow you on a map at races.fjelia.com.",
+  "livePublishNote": "Your position and track go out every 10 to 30 minutes, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.",
+  "liveTitle": "Live activity",
+  "liveRaceToday": "Race today",
+  "liveWithRoute": "with course",
+  "liveOwnActivity": "Own activity",
+  "liveName": "Activity name",
+  "liveDescription": "Description (optional)",
+  "livePlannedKm": "Planned distance in km (optional)",
+  "liveExpectedFinish": "Expected finish (optional)",
+  "liveAddGpx": "Add a GPX route (optional)",
+  "liveGpxAdded": "Route: {km} km",
+  "@liveGpxAdded": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "liveGpxUnreadable": "This file has no route.",
+  "liveVisibility": "Who can see it",
+  "liveVisibilityPublic": "Public",
+  "liveVisibilityUnlisted": "Link only",
+  "liveVisibilityPrivate": "Private",
+  "liveVisibilityPublicHelp": "On its link, on race pages and in the list of live races",
+  "liveVisibilityUnlistedHelp": "Only people who have the link",
+  "liveVisibilityPrivateHelp": "Only you; the link shows nothing",
+  "liveStart": "Publish",
+  "liveConsentTitle": "Publish your location?",
+  "liveConsentBody": "While you record, Fjelia sends your position and track to races.fjelia.com, with your display name and picture. Heart rate and other health data are never sent. You decide who can see it, and you can stop, hide or delete it at any time. No account is needed.",
+  "liveConsentAgree": "Agree",
+  "liveDisplayName": "Display name",
+  "liveStatusWaiting": "Starts with the recording",
+  "liveStatusSending": "Sending…",
+  "liveStatusSynced": "Sent {time}",
+  "@liveStatusSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNextSync": "next about {time}",
+  "@liveNextSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveStatusOffline": "No connection. Kept on the phone and sent later.",
+  "liveStatusFailed": "Not sent: {error}",
+  "@liveStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "liveShare": "Share link",
+  "liveStop": "Stop publishing",
+  "liveStopConfirm": "The page disappears for everyone at once. Your recording goes on.",
+  "liveProfileTitle": "Live Tracking Profile",
+  "liveAvatarChoose": "Choose picture",
+  "liveAvatarRemove": "Remove picture",
+  "liveAvatarHelp": "Without a picture your initials are shown. Pictures are made small and lose their location and camera data.",
+  "liveTrackColor": "Track colour",
+  "liveColorAuto": "Automatic",
+  "liveDefaults": "Defaults",
+  "liveDefaultOn": "Publish by default",
+  "liveDefaultOnHelp": "The switch is on when you start an outdoor recording.",
+  "liveDefaultVisibility": "Visibility",
+  "livePrivacy": "Privacy",
+  "liveHideEnds": "Hide start and finish",
+  "liveHideEndsOff": "Shown",
+  "liveMetres": "{m} m",
+  "@liveMetres": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "liveRetention": "Keep activities",
+  "liveRetainDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@liveRetainDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "liveRetainForever": "Until I delete them",
+  "liveZones": "Privacy zones",
+  "liveZonesHelp": "Nothing inside a zone is ever sent.",
+  "liveZoneAddHere": "Add a zone around my location",
+  "liveZoneRadius": "{m} m around {place}",
+  "@liveZoneRadius": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNoLocation": "Your location is not available.",
+  "liveOpenList": "Open live races",
+  "liveDeleteAll": "Delete all live data",
+  "liveDeleteAllConfirm": "Delete your live profile, picture and every published activity and track from races.fjelia.com?",
+  "liveDeleted": "Deleted",
+  "liveProfileNote": "No Fjelia account is needed. The profile on races.fjelia.com is made with your first publication; only this phone can change or delete it."
 }

@@ -1707,6 +1707,9 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    // Wholly on screen, not just its top edge.
+    await tester.ensureVisible(find.text('Credits & licenses'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Credits & licenses'));
     await tester.pumpAndSettle();
     expect(find.byType(CreditsPage), findsOneWidget);
