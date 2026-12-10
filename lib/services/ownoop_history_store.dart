@@ -132,11 +132,14 @@ Future<int> deleteOwnoopDataBefore(
   return removed;
 }
 
-/// Saves each finished night's HRV from the strap's beat-to-beat intervals
-/// ([ownoopNights]) as the strap's own night HRV beside the other devices'
-/// ([AppDatabase.saveHrvNight]). Nights already saved are not computed
-/// again, except the last two days'. Returns how many nights were saved.
-Future<int> importOwnoopHrv(
+/// Saves each finished night the strap saw ([ownoopNights]): its HRV as the
+/// strap's own night HRV beside the other devices'
+/// ([AppDatabase.saveHrvNight]), its resting heart rate and skin
+/// temperature against the nights before. Where another device's night
+/// ranks higher, that one's values stay. Nights already saved are not
+/// computed again, except the last two days'. Returns how many nights were
+/// saved.
+Future<int> importOwnoopNights(
   AppDatabase db,
   Directory directory, {
   DateTime? now,
@@ -176,18 +179,30 @@ Future<int> importOwnoopHrv(
   var saved = 0;
   for (final n in nights) {
     final hrv = n.hrv;
-    if (hrv == null) continue;
+    if (hrv == null && n.restingHr == null && n.skinTempDelta == null) {
+      continue;
+    }
     if (done.contains(n.day) && n.day.isBefore(recent)) continue;
     await db.upsertHrv(
       HrvRecordsCompanion(
         date: Value(n.day),
-        hrvLastNight: Value(hrv.rmssd),
+        hrvLastNight: Value.absentIfNull(hrv?.rmssd),
+        restingHeartRate: Value.absentIfNull(n.restingHr?.round()),
+        skinTempDelta: Value.absentIfNull(n.skinTempDelta),
         source: const Value('whoop'),
       ),
     );
-    await db.saveHrvNight(n.day, 'whoop', hrv.rmssd, coverage: hrv.coverage);
+    if (hrv != null) {
+      await db.saveHrvNight(n.day, 'whoop', hrv.rmssd, coverage: hrv.coverage);
+    }
+    log(
+      '[Ownoop] night ${n.day.toIso8601String().substring(0, 10)}: '
+      'HRV ${hrv?.rmssd.toStringAsFixed(0) ?? '–'} ms, resting '
+      '${n.restingHr?.toStringAsFixed(0) ?? '–'} bpm, skin '
+      '${n.skinTempC?.toStringAsFixed(2) ?? '–'} °C'
+      '${n.skinTempDelta == null ? '' : ' (${n.skinTempDelta! >= 0 ? '+' : ''}${n.skinTempDelta!.toStringAsFixed(2)})'}',
+    );
     saved++;
   }
-  if (saved > 0) log('[Ownoop] HRV of $saved nights');
   return saved;
 }

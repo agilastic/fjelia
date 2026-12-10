@@ -204,10 +204,10 @@ void main() {
     const family = DeviceFamily.ownoop5;
     const device = OwnoopDevice(id: 'mine', name: 'Ownoop', family: family);
     final bed = DateTime.utc(2026, 12, 10, 23);
-    // Two minutes asleep, beats alternating 1024 / 1065 ticks of 1/1024 s:
+    // Six minutes asleep, beats alternating 1024 / 1065 ticks of 1/1024 s:
     // 1000 / 1040 ms, RMSSD 40 ms; then awake in the morning.
     await store.save(device, [
-      for (var i = 0; i < 120; i++)
+      for (var i = 0; i < 360; i++)
         OwnoopPacket.decode(
           ownoopTestHistory(
             family,
@@ -224,11 +224,14 @@ void main() {
     ], bed.add(const Duration(hours: 7)));
 
     final morning = bed.add(const Duration(hours: 8));
-    expect(await importOwnoopHrv(db, folder, now: morning), 1);
+    expect(await importOwnoopNights(db, folder, now: morning), 1);
     final nights = await db.select(db.hrvNightSources).get();
     expect(nights.single.source, 'whoop');
     expect(nights.single.rmssd, closeTo(40, 1));
     final day = bed.toLocal();
     expect(nights.single.date, DateTime(day.year, day.month, day.day));
+    final merged = await db.select(db.hrvRecords).get();
+    expect(merged.single.restingHeartRate, 65);
+    expect(merged.single.skinTempDelta, isNull, reason: 'no nights before');
   });
 }

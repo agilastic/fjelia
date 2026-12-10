@@ -143,7 +143,7 @@ class OwnoopActions {
     );
     ref.invalidate(ownoopLastSyncProvider);
     // The morning's sync ends the night.
-    final nights = await importOwnoopHrv(
+    final nights = await importOwnoopNights(
       ref.read(databaseProvider),
       await ownoopHistoryDirectory(),
     );
