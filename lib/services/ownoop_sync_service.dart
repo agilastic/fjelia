@@ -72,6 +72,7 @@ class OwnoopSyncService {
   DateTime? _clockAt;
   Object? _failure;
   bool _active = false, _disposed = false, _discard = false;
+  bool _memFaultLogged = false;
 
   /// The strap's own log text not yet ended by a newline.
   String _console = '';
@@ -183,6 +184,7 @@ class OwnoopSyncService {
     _device = device;
     _discard = discard;
     _console = '';
+    _memFaultLogged = false;
     _failure = null;
     _seq = 0;
     _deviceClock = null;
@@ -327,6 +329,24 @@ class OwnoopSyncService {
       }
       return;
     }
+    // The strap's memory-fault channel is the strap's own diagnostics, not
+    // sensor history and not an Ownoop protocol stream. Keep it out of the
+    // history reassembler and its end-of-chunk completeness check; log a
+    // little, once, so it is not lost silently.
+    if (notification.channel ==
+        _device!.family.memFaultCharacteristicUuidString) {
+      if (!_memFaultLogged) {
+        _memFaultLogged = true;
+        final head = notification.bytes
+            .take(16)
+            .map((x) => x.toRadixString(16).padLeft(2, '0'));
+        log(
+          '[Ownoop] memory-fault channel: ${notification.bytes.length} bytes, '
+          '${head.join(' ')} (ignored)',
+        );
+      }
+      return;
+    }
     final assembler = _assemblers.putIfAbsent(
       notification.channel,
       () => OwnoopReassembler(_device!.family),
@@ -334,6 +354,14 @@ class OwnoopSyncService {
     final rejected = assembler.rejectedFrames;
     final frames = assembler.feed(notification.bytes);
     if (assembler.rejectedFrames != rejected) {
+      // The fragment that tripped the reassembler: its first bytes name the
+      // record type and version, so a repeated failure is identifiable.
+      final b = notification.bytes;
+      final head = b.take(12).map((x) => x.toRadixString(16).padLeft(2, '0'));
+      log(
+        '[Ownoop] rejected frame on ${notification.channel}: ${b.length} bytes, '
+        '${head.join(' ')}${b.length > 12 ? ' …' : ''}',
+      );
       throw const FormatException(
         'Corrupt Ownoop stream; history not acknowledged',
       );

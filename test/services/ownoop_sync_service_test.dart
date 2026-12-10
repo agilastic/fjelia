@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fjelia/services/ownoop_ble_transport.dart';
 import 'package:fjelia/services/ownoop_history_store.dart';
 import 'package:fjelia/services/ownoop_sync_service.dart';
+import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -222,6 +223,26 @@ void main() {
       await strap.stream.close();
     },
   );
+
+  test('the memory-fault channel never fails a sync', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final sink = _Sink();
+    final service = OwnoopSyncService(strap, sink, clock: () => ownoopTestNow);
+    final running = service.sync(_device(strap.family));
+    await Future<void>.delayed(Duration.zero);
+    // Bytes that are not an Ownoop frame, on the memory-fault characteristic.
+    strap.stream.add(
+      OwnoopNotification(
+        DeviceFamily.ownoop5.memFaultCharacteristicUuidString!,
+        [0x48, 0xad, 0x02, 0x42, 0x71, 0x59, 0x51, 0x58],
+      ),
+    );
+    await running;
+    expect(service.state.phase, OwnoopPhase.complete);
+    expect(strap.commands.where((p) => p.code == 23), isNotEmpty);
+    await service.dispose();
+    await strap.stream.close();
+  });
 
   test('live HR traffic does not keep a stalled history sync alive', () async {
     final strap = _Strap(DeviceFamily.ownoop5)..sendData = false;
