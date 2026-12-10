@@ -135,6 +135,7 @@ class OwnoopSyncService {
     int? r22,
     bool? optical,
     bool? opticalStream,
+    bool readAfe = false,
   }) {
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
@@ -147,6 +148,7 @@ class OwnoopSyncService {
       r22,
       optical,
       opticalStream,
+      readAfe,
     );
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
@@ -188,6 +190,7 @@ class OwnoopSyncService {
     int? r22,
     bool? optical,
     bool? opticalStream,
+    bool readAfe,
   ) async {
     final generation = ++_generation;
     _device = device;
@@ -284,6 +287,25 @@ class OwnoopSyncService {
         log('[Ownoop] optical stream ${opticalStream ? 'on' : 'off'} (108)');
         await _send(108, [1, opticalStream ? 1 : 0]);
         await Future<void>.delayed(const Duration(milliseconds: 60));
+      }
+      // Developer experiment, read-only: GET_AFE_CONFIG (62), setting 1 of
+      // channels 1–6. Body is three u32 LE: channel, setting, 0. It reads,
+      // never writes; the strap's answer is logged raw by _logReply. No
+      // frequency meaning is assumed for any returned value.
+      if (device.family == DeviceFamily.ownoop5 && readAfe) {
+        log('[Ownoop] reading AFE config, channels 1-6 (command 62)');
+        for (var channel = 1; channel <= 6; channel++) {
+          _check(generation);
+          await _send(62, [
+            ...ownoopLe32(channel),
+            ...ownoopLe32(1),
+            0,
+            0,
+            0,
+            0,
+          ]);
+          await Future<void>.delayed(const Duration(milliseconds: 120));
+        }
       }
       if (device.family == DeviceFamily.ownoop5 && r22 != null) {
         log('[Ownoop] raw-data switches to ${String.fromCharCode(r22)}');
@@ -468,6 +490,10 @@ class OwnoopSyncService {
     if (packet.code == 145 && p[1] == 1 && p.length >= 2 + 98) {
       final v = p.sublist(2 + 91, 2 + 98);
       detail = ', firmware ${v[0]}.${v[1]}.${v[2]}.${ownoopU32(v, 3)}';
+    }
+    if (packet.code == 62) {
+      final body = p.take(40).map((x) => x.toRadixString(16).padLeft(2, '0'));
+      detail = ', body ${body.join(' ')}';
     }
     log('[Ownoop] reply to ${packet.code} (request ${p[0]}): $result$detail');
   }

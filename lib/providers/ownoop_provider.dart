@@ -123,6 +123,14 @@ final ownoopOpticalStreamProvider =
       (ref) => BoolToggleNotifier(ownoopOpticalStreamKey, false),
     );
 
+/// Developer experiment, read-only: read the strap's AFE config (command 62,
+/// channels 1-6) once at the next sync, then switch off by itself. Never
+/// writes a setting.
+const ownoopReadAfeKey = 'ownoop_read_afe';
+final ownoopReadAfeProvider = StateNotifierProvider<BoolToggleNotifier, bool>(
+  (ref) => BoolToggleNotifier(ownoopReadAfeKey, false),
+);
+
 class OwnoopActions {
   OwnoopActions(this.ref);
   final Ref ref;
@@ -161,9 +169,11 @@ class OwnoopActions {
         : streamStarted
         ? false
         : null;
+    final readAfe = prefs.getBool(ownoopReadAfeKey) ?? false;
     await service.sync(
       device,
       enableDeepData: enableDeepData,
+      readAfe: readAfe,
       // The additional data write '2' to these switches as well; the
       // experiment's '1' then goes again, after them.
       r22: wanted == null || (wanted == written && !enableDeepData)
@@ -177,6 +187,11 @@ class OwnoopActions {
     if (optical != null) await prefs.setBool(_opticalStartedKey, opticalOn);
     if (opticalStream != null) {
       await prefs.setBool(_opticalStreamStartedKey, streamOn);
+    }
+    // A single read: clear the request so it does not repeat.
+    if (readAfe) {
+      await prefs.setBool(ownoopReadAfeKey, false);
+      ref.invalidate(ownoopReadAfeProvider);
     }
     await _storage.write(
       key: _lastSyncKey,

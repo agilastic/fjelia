@@ -287,6 +287,18 @@ class DeveloperPage extends ConsumerWidget {
             onChanged: (_) =>
                 ref.read(ownoopOpticalStreamProvider.notifier).toggle(),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.science_outlined),
+            title: const Text('Ownoop · read AFE config (command 62)'),
+            subtitle: const Text(
+              'Read-only experiment: the next sync reads the strap\'s AFE '
+              'config for channels 1-6 once, then this switch turns itself '
+              'off. No setting is written. Watch the log for "reply to 62 … '
+              'body …".',
+            ),
+            value: ref.watch(ownoopReadAfeProvider),
+            onChanged: (_) => ref.read(ownoopReadAfeProvider.notifier).toggle(),
+          ),
           SectionLabel(l10n.support),
           ListTile(
             title: Text(l10n.reportBug),
