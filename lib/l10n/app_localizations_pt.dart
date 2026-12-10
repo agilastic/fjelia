@@ -11895,4 +11895,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Histórico da pulseira apagado; $frames pacotes de dados descartados.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'A apagar o histórico da pulseira; nada é guardado. Pacotes de dados descartados: $frames.';
+  }
 }

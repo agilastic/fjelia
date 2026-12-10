@@ -6047,5 +6047,6 @@
   "ownoopClearStrapHint": "Para uma pulseira usada: a Fjelia lê uma vez o histórico guardado e confirma-o sem guardar nada, e a pulseira apaga-o. Mantém a pulseira perto até terminar.",
   "ownoopClearStrapConfirm": "Apagar o histórico da pulseira? Não pode ser recuperado.",
   "ownoopClearOnPair": "Descartar o histórico anterior da pulseira ao emparelhar",
-  "ownoopClearComplete": "Histórico da pulseira apagado; {frames} pacotes de dados descartados."
+  "ownoopClearComplete": "Histórico da pulseira apagado; {frames} pacotes de dados descartados.",
+  "ownoopClearProgress": "A apagar o histórico da pulseira; nada é guardado. Pacotes de dados descartados: {frames}."
 }

@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Para una pulsera de segunda mano: Fjelia lee una vez el historial guardado y lo confirma sin conservar nada, así la pulsera lo borra. Mantén la pulsera cerca hasta que termine.",
   "ownoopClearStrapConfirm": "¿Borrar el historial de la pulsera? No se puede recuperar.",
   "ownoopClearOnPair": "Descartar el historial anterior de la pulsera al emparejar",
-  "ownoopClearComplete": "Historial de la pulsera borrado; {frames} paquetes de datos descartados."
+  "ownoopClearComplete": "Historial de la pulsera borrado; {frames} paquetes de datos descartados.",
+  "ownoopClearProgress": "Borrando el historial de la pulsera; no se guarda nada. Paquetes de datos descartados: {frames}."
 }

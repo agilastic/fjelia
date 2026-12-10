@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Per un bracciale usato: Fjelia legge una volta la cronologia salvata e la conferma senza conservare nulla, così il bracciale la cancella. Tieni il bracciale vicino finché non ha finito.",
   "ownoopClearStrapConfirm": "Cancellare la cronologia del bracciale? Non si potrà recuperare.",
   "ownoopClearOnPair": "Scarta la cronologia precedente del bracciale durante l’abbinamento",
-  "ownoopClearComplete": "Cronologia del bracciale cancellata; {frames} pacchetti di dati scartati."
+  "ownoopClearComplete": "Cronologia del bracciale cancellata; {frames} pacchetti di dati scartati.",
+  "ownoopClearProgress": "Cancellazione della cronologia del bracciale; non viene salvato nulla. Pacchetti di dati scartati: {frames}."
 }

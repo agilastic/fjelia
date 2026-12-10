@@ -11892,4 +11892,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Historial de la polsera esborrat; $frames paquets de dades descartats.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'S’està esborrant l’historial de la polsera; no es desa res. Paquets de dades descartats: $frames.';
+  }
 }

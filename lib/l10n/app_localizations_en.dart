@@ -11818,4 +11818,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'History on the strap cleared; $frames data packets discarded.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Clearing the strap\'s history; nothing is saved. Data packets discarded: $frames.';
+  }
 }

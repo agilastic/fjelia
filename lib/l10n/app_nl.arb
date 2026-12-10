@@ -6047,5 +6047,6 @@
   "ownoopClearStrapHint": "Voor een tweedehands band: Fjelia leest de opgeslagen geschiedenis één keer uit en bevestigt die zonder iets te bewaren, zodat de band haar wist. Houd de band in de buurt tot het klaar is.",
   "ownoopClearStrapConfirm": "Geschiedenis op de band wissen? Dit kan niet worden hersteld.",
   "ownoopClearOnPair": "Eerdere geschiedenis van de band negeren bij het koppelen",
-  "ownoopClearComplete": "Geschiedenis op de band gewist; {frames} datapakketten genegeerd."
+  "ownoopClearComplete": "Geschiedenis op de band gewist; {frames} datapakketten genegeerd.",
+  "ownoopClearProgress": "Geschiedenis op de band wordt gewist; er wordt niets bewaard. Genegeerde datapakketten: {frames}."
 }

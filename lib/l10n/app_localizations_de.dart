@@ -11908,4 +11908,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Verlauf auf dem Armband gelöscht; $frames Datenpakete verworfen.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Verlauf auf dem Armband wird gelöscht; nichts wird gespeichert. Verworfene Datenpakete: $frames.';
+  }
 }

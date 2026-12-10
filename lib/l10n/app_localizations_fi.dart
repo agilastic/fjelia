@@ -11846,4 +11846,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Rannekkeen historia tyhjennetty; $frames datapakettia hylätty.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Rannekkeen historiaa tyhjennetään; mitään ei tallenneta. Hylättyjä datapaketteja: $frames.';
+  }
 }

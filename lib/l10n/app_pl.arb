@@ -6047,5 +6047,6 @@
   "ownoopClearStrapHint": "Dla używanej opaski: Fjelia jednorazowo odczytuje zapisaną historię i potwierdza ją, niczego nie zachowując, więc opaska ją usuwa. Trzymaj opaskę w pobliżu do końca.",
   "ownoopClearStrapConfirm": "Wyczyścić historię na opasce? Nie można jej przywrócić.",
   "ownoopClearOnPair": "Odrzuć wcześniejszą historię opaski przy parowaniu",
-  "ownoopClearComplete": "Historia na opasce wyczyszczona; odrzucono {frames} pakietów danych."
+  "ownoopClearComplete": "Historia na opasce wyczyszczona; odrzucono {frames} pakietów danych.",
+  "ownoopClearProgress": "Czyszczenie historii na opasce; nic nie jest zapisywane. Odrzucone pakiety danych: {frames}."
 }

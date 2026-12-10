@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Pre použitý náramok: Fjelia raz načíta uloženú históriu a potvrdí ju bez uloženia, takže ju náramok vymaže. Majte náramok nablízku, kým to neskončí.",
   "ownoopClearStrapConfirm": "Vymazať históriu na náramku? Nedá sa obnoviť.",
   "ownoopClearOnPair": "Pri párovaní zahodiť predchádzajúcu históriu náramku",
-  "ownoopClearComplete": "História na náramku vymazaná; zahodených {frames} dátových paketov."
+  "ownoopClearComplete": "História na náramku vymazaná; zahodených {frames} dátových paketov.",
+  "ownoopClearProgress": "História na náramku sa maže; nič sa neukladá. Zahodené dátové pakety: {frames}."
 }

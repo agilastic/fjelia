@@ -6483,5 +6483,13 @@
         "type": "int"
       }
     }
+  },
+  "ownoopClearProgress": "Clearing the strap's history; nothing is saved. Data packets discarded: {frames}.",
+  "@ownoopClearProgress": {
+    "placeholders": {
+      "frames": {
+        "type": "int"
+      }
+    }
   }
 }

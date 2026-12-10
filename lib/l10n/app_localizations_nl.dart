@@ -11884,4 +11884,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Geschiedenis op de band gewist; $frames datapakketten genegeerd.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Geschiedenis op de band wordt gewist; er wordt niets bewaard. Genegeerde datapakketten: $frames.';
+  }
 }

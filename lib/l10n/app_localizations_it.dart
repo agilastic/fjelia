@@ -11873,4 +11873,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Cronologia del bracciale cancellata; $frames pacchetti di dati scartati.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Cancellazione della cronologia del bracciale; non viene salvato nulla. Pacchetti di dati scartati: $frames.';
+  }
 }

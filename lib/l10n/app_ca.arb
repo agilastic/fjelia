@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Per a una polsera de segona mà: Fjelia llegeix un cop l’historial desat i el confirma sense conservar res, així la polsera l’esborra. Mantén la polsera a prop fins que acabi.",
   "ownoopClearStrapConfirm": "Vols esborrar l’historial de la polsera? No es pot recuperar.",
   "ownoopClearOnPair": "Descarta l’historial anterior de la polsera en aparellar",
-  "ownoopClearComplete": "Historial de la polsera esborrat; {frames} paquets de dades descartats."
+  "ownoopClearComplete": "Historial de la polsera esborrat; {frames} paquets de dades descartats.",
+  "ownoopClearProgress": "S’està esborrant l’historial de la polsera; no es desa res. Paquets de dades descartats: {frames}."
 }

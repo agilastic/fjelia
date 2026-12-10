@@ -11923,4 +11923,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Historia na opasce wyczyszczona; odrzucono $frames pakietów danych.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Czyszczenie historii na opasce; nic nie jest zapisywane. Odrzucone pakiety danych: $frames.';
+  }
 }

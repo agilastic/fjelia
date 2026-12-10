@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "For et brukt bånd: Fjelia leser den lagrede historikken én gang og bekrefter den uten å beholde noe, slik at båndet sletter den. Hold båndet i nærheten til det er ferdig.",
   "ownoopClearStrapConfirm": "Tømme historikken på båndet? Den kan ikke gjenopprettes.",
   "ownoopClearOnPair": "Forkast båndets tidligere historikk ved paring",
-  "ownoopClearComplete": "Historikken på båndet er tømt; {frames} datapakker forkastet."
+  "ownoopClearComplete": "Historikken på båndet er tømt; {frames} datapakker forkastet.",
+  "ownoopClearProgress": "Historikken på båndet tømmes; ingenting lagres. Forkastede datapakker: {frames}."
 }

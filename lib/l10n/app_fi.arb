@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Käytetylle rannekkeelle: Fjelia lukee tallennetun historian kerran ja kuittaa sen säilyttämättä mitään, jolloin ranneke poistaa sen. Pidä ranneke lähellä, kunnes valmista.",
   "ownoopClearStrapConfirm": "Tyhjennetäänkö rannekkeen historia? Sitä ei voi palauttaa.",
   "ownoopClearOnPair": "Hylkää rannekkeen aiempi historia pariliitoksessa",
-  "ownoopClearComplete": "Rannekkeen historia tyhjennetty; {frames} datapakettia hylätty."
+  "ownoopClearComplete": "Rannekkeen historia tyhjennetty; {frames} datapakettia hylätty.",
+  "ownoopClearProgress": "Rannekkeen historiaa tyhjennetään; mitään ei tallenneta. Hylättyjä datapaketteja: {frames}."
 }

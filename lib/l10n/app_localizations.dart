@@ -20180,6 +20180,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History on the strap cleared; {frames} data packets discarded.'**
   String ownoopClearComplete(int frames);
+
+  /// No description provided for @ownoopClearProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearing the strap\'s history; nothing is saved. Data packets discarded: {frames}.'**
+  String ownoopClearProgress(int frames);
 }
 
 class _AppLocalizationsDelegate

@@ -4917,5 +4917,6 @@
   "ownoopClearStrapHint": "Für ein gebrauchtes Armband: Fjelia liest den gespeicherten Verlauf einmal aus und bestätigt ihn, ohne etwas zu behalten, sodass das Armband ihn löscht. Halte das Armband in der Nähe, bis es fertig ist.",
   "ownoopClearStrapConfirm": "Verlauf auf dem Armband löschen? Er lässt sich nicht wiederherstellen.",
   "ownoopClearOnPair": "Bisherigen Verlauf des Armbands beim Koppeln verwerfen",
-  "ownoopClearComplete": "Verlauf auf dem Armband gelöscht; {frames} Datenpakete verworfen."
+  "ownoopClearComplete": "Verlauf auf dem Armband gelöscht; {frames} Datenpakete verworfen.",
+  "ownoopClearProgress": "Verlauf auf dem Armband wird gelöscht; nichts wird gespeichert. Verworfene Datenpakete: {frames}."
 }

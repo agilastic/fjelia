@@ -11812,4 +11812,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Historikken på båndet er tømt; $frames datapakker forkastet.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Historikken på båndet tømmes; ingenting lagres. Forkastede datapakker: $frames.';
+  }
 }

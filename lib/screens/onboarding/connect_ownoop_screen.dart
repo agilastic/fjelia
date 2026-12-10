@@ -165,10 +165,10 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
               child: Text(switch (state.phase) {
                 OwnoopPhase.scanning => l10n.ownoopScanning,
                 OwnoopPhase.connecting => l10n.ownoopConnecting,
-                OwnoopPhase.syncing => l10n.ownoopSyncProgress(
-                  state.frames,
-                  state.samples,
-                ),
+                OwnoopPhase.syncing =>
+                  cleared
+                      ? l10n.ownoopClearProgress(state.frames)
+                      : l10n.ownoopSyncProgress(state.frames, state.samples),
                 OwnoopPhase.complete =>
                   cleared
                       ? l10n.ownoopClearComplete(state.frames)

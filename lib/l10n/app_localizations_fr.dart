@@ -11909,4 +11909,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Historique du bracelet effacé ; $frames paquets de données ignorés.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Effacement de l’historique du bracelet ; rien n’est enregistré. Paquets de données ignorés : $frames.';
+  }
 }

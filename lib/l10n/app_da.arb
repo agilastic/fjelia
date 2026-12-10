@@ -4884,5 +4884,6 @@
   "ownoopClearStrapHint": "Til et brugt bånd: Fjelia læser den gemte historik én gang og bekræfter den uden at gemme noget, så båndet sletter den. Hold båndet tæt på, til det er færdigt.",
   "ownoopClearStrapConfirm": "Ryd historikken på båndet? Den kan ikke gendannes.",
   "ownoopClearOnPair": "Kassér båndets tidligere historik ved parring",
-  "ownoopClearComplete": "Historikken på båndet er ryddet; {frames} datapakker kasseret."
+  "ownoopClearComplete": "Historikken på båndet er ryddet; {frames} datapakker kasseret.",
+  "ownoopClearProgress": "Historikken på båndet ryddes; intet gemmes. Kasserede datapakker: {frames}."
 }

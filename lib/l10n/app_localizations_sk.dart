@@ -11867,4 +11867,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'História na náramku vymazaná; zahodených $frames dátových paketov.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'História na náramku sa maže; nič sa neukladá. Zahodené dátové pakety: $frames.';
+  }
 }

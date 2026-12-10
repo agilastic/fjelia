@@ -11804,4 +11804,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String ownoopClearComplete(int frames) {
     return 'Historikken på båndet er ryddet; $frames datapakker kasseret.';
   }
+
+  @override
+  String ownoopClearProgress(int frames) {
+    return 'Historikken på båndet ryddes; intet gemmes. Kasserede datapakker: $frames.';
+  }
 }
