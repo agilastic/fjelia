@@ -258,6 +258,25 @@ void main() {
     await strap.stream.close();
   });
 
+  test(
+    'the optical experiment sends command 107 with [rev 1, on/off]',
+    () async {
+      for (final on in [true, false]) {
+        final strap = _Strap(DeviceFamily.ownoop5);
+        final service = OwnoopSyncService(
+          strap,
+          _Sink(),
+          clock: () => ownoopTestNow,
+        );
+        await service.sync(_device(strap.family), optical: on);
+        final cmd = strap.commands.singleWhere((p) => p.code == 107);
+        expect(cmd.payload.take(2), [1, on ? 1 : 0]);
+        await service.dispose();
+        await strap.stream.close();
+      }
+    },
+  );
+
   test('the raw-data experiment writes only the R22 switches', () async {
     final strap = _Strap(DeviceFamily.ownoop5);
     final service = OwnoopSyncService(

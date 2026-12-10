@@ -261,6 +261,19 @@ class DeveloperPage extends ConsumerWidget {
             onChanged: (_) =>
                 ref.read(ownoopR22ExperimentProvider.notifier).toggle(),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.science_outlined),
+            title: const Text('Ownoop · start optical PPG (command 107)'),
+            subtitle: const Text(
+              'Experiment: on, the next sync sends ENABLE_OPTICAL_DATA to '
+              'start the strap\'s optical collection and keeps it on; off, the '
+              'next sync stops it once. Watch the log for "optical data on", '
+              '"[Ownoop] strap: SENSORS: … optical …" and new record types.',
+            ),
+            value: ref.watch(ownoopOpticalExperimentProvider),
+            onChanged: (_) =>
+                ref.read(ownoopOpticalExperimentProvider.notifier).toggle(),
+          ),
           SectionLabel(l10n.support),
           ListTile(
             title: Text(l10n.reportBug),

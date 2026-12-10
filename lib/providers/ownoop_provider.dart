@@ -103,6 +103,17 @@ final ownoopR22ExperimentProvider =
       (ref) => BoolToggleNotifier(ownoopR22ExperimentKey, false),
     );
 
+/// Developer experiment: ENABLE_OPTICAL_DATA (command 107). On, the next
+/// sync sends it to start the strap's PPG collection and keeps sending it so
+/// the strap stays collecting; off, the next sync sends the stop once. Only
+/// the two documented payload bytes [rev 1, on/off] go out.
+const ownoopOpticalExperimentKey = 'ownoop_optical_experiment';
+const _opticalStartedKey = 'ownoop_optical_started';
+final ownoopOpticalExperimentProvider =
+    StateNotifierProvider<BoolToggleNotifier, bool>(
+      (ref) => BoolToggleNotifier(ownoopOpticalExperimentKey, false),
+    );
+
 class OwnoopActions {
   OwnoopActions(this.ref);
   final Ref ref;
@@ -126,6 +137,14 @@ class OwnoopActions {
         : written == '1'
         ? '2'
         : null;
+    // Optical: on → start and keep collecting; off → stop once, then nothing.
+    final opticalOn = prefs.getBool(ownoopOpticalExperimentKey) ?? false;
+    final started = prefs.getBool(_opticalStartedKey) ?? false;
+    final optical = opticalOn
+        ? true
+        : started
+        ? false
+        : null;
     await service.sync(
       device,
       enableDeepData: enableDeepData,
@@ -134,9 +153,11 @@ class OwnoopActions {
       r22: wanted == null || (wanted == written && !enableDeepData)
           ? null
           : wanted.codeUnitAt(0),
+      optical: optical,
     );
     if (generation != _generation) return;
     if (wanted != null) await prefs.setString(_r22WrittenKey, wanted);
+    if (optical != null) await prefs.setBool(_opticalStartedKey, opticalOn);
     await _storage.write(
       key: _lastSyncKey,
       value: DateTime.now().toIso8601String(),

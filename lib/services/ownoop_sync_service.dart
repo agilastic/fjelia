@@ -132,12 +132,13 @@ class OwnoopSyncService {
     bool enableDeepData = false,
     bool discard = false,
     int? r22,
+    bool? optical,
   }) {
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
       return Future.error(StateError('Ownoop session unavailable'));
     }
-    final running = _sync(device, enableDeepData, discard, r22);
+    final running = _sync(device, enableDeepData, discard, r22, optical);
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
     return running;
@@ -176,6 +177,7 @@ class OwnoopSyncService {
     bool deepData,
     bool discard,
     int? r22,
+    bool? optical,
   ) async {
     final generation = ++_generation;
     _device = device;
@@ -253,6 +255,15 @@ class OwnoopSyncService {
           await transport.write(Ownoop5Config.frame(flag, ++_seq & 255));
           await Future<void>.delayed(const Duration(milliseconds: 60));
         }
+      }
+      // Developer experiment: ENABLE_OPTICAL_DATA (107) with [rev 1, on/off],
+      // the official app's documented start of PPG collection. On its own, no
+      // reboot. Sent before the history request so this session already
+      // carries any new optical records.
+      if (device.family == DeviceFamily.ownoop5 && optical != null) {
+        log('[Ownoop] optical data ${optical ? 'on' : 'off'} (command 107)');
+        await _send(107, [1, optical ? 1 : 0]);
+        await Future<void>.delayed(const Duration(milliseconds: 60));
       }
       if (device.family == DeviceFamily.ownoop5 && r22 != null) {
         log('[Ownoop] raw-data switches to ${String.fromCharCode(r22)}');
