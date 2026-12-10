@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
+import 'package:fjelia_core/services/ownoop_night_hrv.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:fjelia_core/utils/log.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -127,4 +130,64 @@ Future<int> deleteOwnoopDataBefore(
     await entry.delete();
   }
   return removed;
+}
+
+/// Saves each finished night's HRV from the strap's beat-to-beat intervals
+/// ([ownoopNights]) as the strap's own night HRV beside the other devices'
+/// ([AppDatabase.saveHrvNight]). Nights already saved are not computed
+/// again, except the last two days'. Returns how many nights were saved.
+Future<int> importOwnoopHrv(
+  AppDatabase db,
+  Directory directory, {
+  DateTime? now,
+}) async {
+  final clock = now ?? DateTime.now();
+  final done = {
+    for (final n in await (db.select(
+      db.hrvNightSources,
+    )..where((t) => t.source.equals('whoop'))).get())
+      n.date,
+  };
+  final recent = DateTime(clock.year, clock.month, clock.day - 1);
+  final path = directory.path;
+  final nights = await Isolate.run(() {
+    final records = <OwnoopSensorRecord>[];
+    final dir = Directory(path);
+    if (!dir.existsSync()) return const <OwnoopNight>[];
+    for (final entry in dir.listSync(recursive: true)) {
+      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
+      final json =
+          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
+              as Map<String, dynamic>;
+      final family = DeviceFamily.fromStorageName(json['family'] as String);
+      for (final f in json['frames'] as List) {
+        final bytes = base64Decode(f as String);
+        // Only the per-second records carry beats.
+        if (bytes.length <= ownoopHeaderSize(family) ||
+            bytes[ownoopHeaderSize(family)] != 47) {
+          continue;
+        }
+        final packet = OwnoopPacket.decode(bytes, family);
+        if (packet.sensor(now: clock) case final r?) records.add(r);
+      }
+    }
+    return ownoopNights(records, now: clock);
+  });
+  var saved = 0;
+  for (final n in nights) {
+    final hrv = n.hrv;
+    if (hrv == null) continue;
+    if (done.contains(n.day) && n.day.isBefore(recent)) continue;
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(n.day),
+        hrvLastNight: Value(hrv.rmssd),
+        source: const Value('whoop'),
+      ),
+    );
+    await db.saveHrvNight(n.day, 'whoop', hrv.rmssd, coverage: hrv.coverage);
+    saved++;
+  }
+  if (saved > 0) log('[Ownoop] HRV of $saved nights');
+  return saved;
 }

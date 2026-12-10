@@ -14,6 +14,8 @@ List<int> ownoopTestHistory(
   int? version,
   int heartRate = 65,
   DateTime? at,
+  List<int> rr = const [920, 925],
+  int sleepState = 0,
 }) {
   final header = ownoopHeaderSize(family);
   final bytes = Uint8List(116);
@@ -27,10 +29,12 @@ List<int> ownoopTestHistory(
     Endian.little,
   );
   bytes[(five ? 22 : 21) - header] = heartRate;
-  bytes[(five ? 23 : 22) - header] = 2;
-  final rr = (five ? 24 : 23) - header;
-  data.setUint16(rr, 920, Endian.little);
-  data.setUint16(rr + 2, 925, Endian.little);
+  bytes[(five ? 23 : 22) - header] = rr.length;
+  final rrAt = (five ? 24 : 23) - header;
+  for (var i = 0; i < rr.length; i++) {
+    data.setUint16(rrAt + 2 * i, rr[i], Endian.little);
+  }
+  if (five) bytes[81 - header] = sleepState << 4;
   final gravity = (five ? 45 : 40) - header;
   data.setFloat32(gravity, 0, Endian.little);
   data.setFloat32(gravity + 4, 0, Endian.little);
@@ -138,7 +142,11 @@ void main() {
         final record = packet.sensor(now: ownoopTestNow)!;
         expect(record.timestamp, ownoopTestNow);
         expect(record.heartRate, 65);
-        expect(record.rrMs, [920, 925]);
+        // An Ownoop 5 counts in 1/1024 s.
+        expect(
+          record.rrMs,
+          family == DeviceFamily.ownoop5 ? [898, 903] : [920, 925],
+        );
         expect(record.gravity, [0, 0, 1]);
         expect(record.skinTemperatureRaw, 3100);
       },

@@ -142,6 +142,12 @@ class OwnoopActions {
       value: DateTime.now().toIso8601String(),
     );
     ref.invalidate(ownoopLastSyncProvider);
+    // The morning's sync ends the night.
+    final nights = await importOwnoopHrv(
+      ref.read(databaseProvider),
+      await ownoopHistoryDirectory(),
+    );
+    if (nights > 0) ref.read(syncStatusListenerProvider.notifier).state++;
   }
 
   /// Lets the strap forget everything it holds without keeping any of it,
