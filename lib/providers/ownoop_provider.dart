@@ -3,12 +3,14 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/ownoop_ble_transport.dart';
 import '../services/ownoop_history_store.dart';
 import '../services/ownoop_sync_service.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
+import 'health_connect_provider.dart' show BoolToggleNotifier;
 
 export '../services/ownoop_sync_service.dart'
     show OwnoopPhase, OwnoopSyncState, OwnoopDevice, DeviceFamily;
@@ -91,6 +93,16 @@ final ownoopLastSyncProvider = FutureProvider<DateTime?>(
 
 final ownoopActionsProvider = Provider<OwnoopActions>(OwnoopActions.new);
 
+/// Developer experiment: the strap's raw-data switches at '1' instead of
+/// the official app's '2'. Written once at the next sync; off writes '2'
+/// back.
+const ownoopR22ExperimentKey = 'ownoop_r22_experiment';
+const _r22WrittenKey = 'ownoop_r22_written';
+final ownoopR22ExperimentProvider =
+    StateNotifierProvider<BoolToggleNotifier, bool>(
+      (ref) => BoolToggleNotifier(ownoopR22ExperimentKey, false),
+    );
+
 class OwnoopActions {
   OwnoopActions(this.ref);
   final Ref ref;
@@ -107,8 +119,20 @@ class OwnoopActions {
     final generation = _generation;
     final service = await ref.read(ownoopServiceProvider.future);
     if (generation != _generation) return;
-    await service.sync(device, enableDeepData: enableDeepData);
+    final prefs = await SharedPreferences.getInstance();
+    final written = prefs.getString(_r22WrittenKey);
+    final wanted = prefs.getBool(ownoopR22ExperimentKey) ?? false
+        ? '1'
+        : written == '1'
+        ? '2'
+        : null;
+    await service.sync(
+      device,
+      enableDeepData: enableDeepData,
+      r22: wanted == null || wanted == written ? null : wanted.codeUnitAt(0),
+    );
     if (generation != _generation) return;
+    if (wanted != null) await prefs.setString(_r22WrittenKey, wanted);
     await _storage.write(
       key: _lastSyncKey,
       value: DateTime.now().toIso8601String(),

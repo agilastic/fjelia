@@ -73,6 +73,9 @@ class OwnoopSyncService {
   Object? _failure;
   bool _active = false, _disposed = false, _discard = false;
 
+  /// The strap's own log text not yet ended by a newline.
+  String _console = '';
+
   void _emit({
     OwnoopPhase? phase,
     int? frames,
@@ -115,6 +118,11 @@ class OwnoopSyncService {
     }
   }
 
+  /// [r22]: an experiment, the raw-data switches (`enable_r22…`) only,
+  /// with this ASCII value: '1' may let the strap collect raw optical data
+  /// where the official app's '2' leaves it without ("No active optical
+  /// data collection sources" in its log).
+  ///
   /// [discard]: confirm the strap's history without keeping any of it, so
   /// the strap forgets it, e.g. a previous owner's. Only the documented
   /// offload and its acknowledgement; the strap has no erase command anyone
@@ -123,12 +131,13 @@ class OwnoopSyncService {
     OwnoopDevice device, {
     bool enableDeepData = false,
     bool discard = false,
+    int? r22,
   }) {
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
       return Future.error(StateError('Ownoop session unavailable'));
     }
-    final running = _sync(device, enableDeepData, discard);
+    final running = _sync(device, enableDeepData, discard, r22);
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
     return running;
@@ -162,10 +171,16 @@ class OwnoopSyncService {
     }
   }
 
-  Future<void> _sync(OwnoopDevice device, bool deepData, bool discard) async {
+  Future<void> _sync(
+    OwnoopDevice device,
+    bool deepData,
+    bool discard,
+    int? r22,
+  ) async {
     final generation = ++_generation;
     _device = device;
     _discard = discard;
+    _console = '';
     _failure = null;
     _seq = 0;
     _deviceClock = null;
@@ -239,6 +254,17 @@ class OwnoopSyncService {
           await Future<void>.delayed(const Duration(milliseconds: 60));
         }
       }
+      if (device.family == DeviceFamily.ownoop5 && r22 != null) {
+        log('[Ownoop] raw-data switches to ${String.fromCharCode(r22)}');
+        for (final flag in Ownoop5Config.enableR22Sequence) {
+          if (!flag.name.startsWith('enable_r22')) continue;
+          _check(generation);
+          await transport.write(
+            Ownoop5Config.frame(Ownoop5Flag(flag.name, r22), ++_seq & 255),
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+        }
+      }
       _check(generation);
       _active = true;
       _emit(phase: OwnoopPhase.syncing);
@@ -305,6 +331,7 @@ class OwnoopSyncService {
       if (_failure != null || _disposed) return;
       final packet = OwnoopPacket.decode(frame, _device!.family);
       if (packet.isResponse) _logReply(packet);
+      if (packet.type == 50) _logConsole(packet);
       if (packet.batteryPercent case final int battery) _emit(battery: battery);
       if (packet.clockSeconds case final int seconds) {
         _deviceClock = seconds;
@@ -384,6 +411,25 @@ class OwnoopSyncService {
       detail = ', firmware ${v[0]}.${v[1]}.${v[2]}.${ownoopU32(v, 3)}';
     }
     log('[Ownoop] reply to ${packet.code} (request ${p[0]}): $result$detail');
+  }
+
+  /// The strap's log, in pieces of a line each; its sensor and command
+  /// lines go to the app's log. Text starts after a 13-byte header.
+  void _logConsole(OwnoopPacket packet) {
+    if (packet.family != DeviceFamily.ownoop5) return;
+    final b = packet.bytes;
+    const start = 21;
+    if (b.length <= start + 4) return;
+    var text = b.sublist(start, b.length - 4);
+    final nul = text.indexOf(0);
+    if (nul >= 0) text = text.sublist(0, nul);
+    final lines = (_console + String.fromCharCodes(text)).split('\n');
+    _console = lines.removeLast();
+    if (_console.length > 2000) _console = '';
+    for (final line in lines) {
+      final at = line.indexOf(RegExp(r'(SENSORS|BLE_CMD):'));
+      if (at >= 0) log('[Ownoop] strap: ${line.substring(at).trim()}');
+    }
   }
 
   Future<void> _saveChunk() async {

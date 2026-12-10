@@ -46,6 +46,7 @@ class _Service extends OwnoopSyncService {
     OwnoopDevice device, {
     bool enableDeepData = false,
     bool discard = false,
+    int? r22,
   }) async {
     syncs++;
   }

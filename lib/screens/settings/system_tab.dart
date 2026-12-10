@@ -1,6 +1,7 @@
 import '../../widgets/strava_import_sheet.dart';
 import '../../config/build_features.dart';
 import '../../providers/plan_proposal_provider.dart';
+import '../../providers/ownoop_provider.dart';
 import '../../providers/activity_history_provider.dart';
 import '../../widgets/recently_deleted_sheet.dart';
 import '../../l10n/formats.dart';
@@ -172,8 +173,9 @@ class _WipeTile extends ConsumerWidget {
     );
     if (!context.mounted || sure != true) return;
     if (ref.read(deviceRecordingOwnerProvider) != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
       return;
     }
     showDialog<void>(
@@ -235,8 +237,9 @@ class DeveloperPage extends ConsumerWidget {
                   .read(planProposalLifecycleProvider)
                   .testMorning();
               if (!context.mounted) return;
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(result)));
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(result)));
             }),
           ),
           ListTile(
@@ -246,6 +249,18 @@ class DeveloperPage extends ConsumerWidget {
             onTap: () => showAppSheet(context, const HiloArchivePage()),
           ),
           const BeltSpeedPrototypeTile(),
+          SwitchListTile(
+            secondary: const Icon(Icons.science_outlined),
+            title: const Text('Ownoop · raw optical data (R22 = 1)'),
+            subtitle: const Text(
+              'Experiment: writes the strap\'s raw-data switches as 1 at the '
+              'next sync; off writes 2 back. The strap\'s answer appears in '
+              'the log as "[Ownoop] strap: SENSORS: …".',
+            ),
+            value: ref.watch(ownoopR22ExperimentProvider),
+            onChanged: (_) =>
+                ref.read(ownoopR22ExperimentProvider.notifier).toggle(),
+          ),
           SectionLabel(l10n.support),
           ListTile(
             title: Text(l10n.reportBug),

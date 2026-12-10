@@ -17,6 +17,9 @@ class _Strap implements OwnoopTransport {
   final stream = StreamController<OwnoopNotification>.broadcast();
   final commands = <OwnoopPacket>[];
   bool corrupt = false, finish = true, sendData = true;
+
+  /// Sent with the history, before it.
+  List<List<int>> console = [];
   int connections = 0;
   @override
   Stream<OwnoopNotification> get notifications => stream.stream;
@@ -45,6 +48,7 @@ class _Strap implements OwnoopTransport {
       );
     }
     if (packet.code == 22 && sendData) {
+      console.forEach(emit);
       emit(ownoopTestMetadata(family, 1));
       final history = ownoopTestHistory(family);
       if (corrupt) history[history.length - 1] ^= 1;
@@ -251,6 +255,72 @@ void main() {
     await service.sync(_device(strap.family), enableDeepData: true);
     expect(strap.commands.where((p) => p.code == 120), hasLength(15));
     await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('the raw-data experiment writes only the R22 switches', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final service = OwnoopSyncService(
+      strap,
+      _Sink(),
+      clock: () => ownoopTestNow,
+    );
+    await service.sync(_device(strap.family), r22: 0x31);
+    final writes = strap.commands.where((p) => p.code == 120).toList();
+    expect(writes, hasLength(7));
+    for (final w in writes) {
+      // Revision, a 32-byte name, then the value.
+      final name = String.fromCharCodes(
+        w.payload.sublist(1, 33).takeWhile((c) => c != 0),
+      );
+      expect(name, startsWith('enable_r22'));
+      expect(w.payload[33], 0x31);
+    }
+    await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('the strap\'s sensor and command log lines reach the app log', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final lines = <String>[];
+    await runZoned(
+      () async {
+        final service = OwnoopSyncService(
+          strap,
+          _Sink(),
+          clock: () => ownoopTestNow,
+        );
+        List<int> console(String text) => ownoopFrame([
+          50,
+          2,
+          2,
+          0,
+          0x8c,
+          0xce,
+          0x1a,
+          0x6b,
+          0x99,
+          0x79,
+          0x34,
+          0,
+          1,
+          ...text.codeUnits,
+          0,
+        ], family: strap.family);
+        strap.console = [
+          console('  6, 3213159: SENSORS: No active opt'),
+          console('ical data collection sources.\n  6, 1: BLE Conn: x\n'),
+        ];
+        await service.sync(_device(strap.family));
+        await service.dispose();
+      },
+      zoneSpecification: ZoneSpecification(
+        print: (self, parent, zone, line) => lines.add(line),
+      ),
+    );
+    expect(lines.where((l) => l.contains('[Ownoop] strap:')), [
+      contains('SENSORS: No active optical data collection sources.'),
+    ]);
     await strap.stream.close();
   });
 }
