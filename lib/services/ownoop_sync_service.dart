@@ -293,18 +293,23 @@ class OwnoopSyncService {
       // never writes; the strap's answer is logged raw by _logReply. No
       // frequency meaning is assumed for any returned value.
       if (device.family == DeviceFamily.ownoop5 && readAfe) {
-        log('[Ownoop] reading AFE config, channels 1-6 (command 62)');
+        // Setting 1 is the per-channel LED drive / gain. Read settings 1–4 of
+        // each channel, read-only, to see whether another setting is the
+        // sample rate; no value is assumed to be a frequency.
+        log('[Ownoop] reading AFE config, channels 1-6, settings 1-4 (62)');
         for (var channel = 1; channel <= 6; channel++) {
-          _check(generation);
-          await _send(62, [
-            ...ownoopLe32(channel),
-            ...ownoopLe32(1),
-            0,
-            0,
-            0,
-            0,
-          ]);
-          await Future<void>.delayed(const Duration(milliseconds: 120));
+          for (var setting = 1; setting <= 4; setting++) {
+            _check(generation);
+            await _send(62, [
+              ...ownoopLe32(channel),
+              ...ownoopLe32(setting),
+              0,
+              0,
+              0,
+              0,
+            ]);
+            await Future<void>.delayed(const Duration(milliseconds: 100));
+          }
         }
       }
       if (device.family == DeviceFamily.ownoop5 && r22 != null) {

@@ -298,6 +298,56 @@ void main() {
     },
   );
 
+  test(
+    'the optical experiments send 107 and 108 with [rev 1, on/off]',
+    () async {
+      for (final on in [true, false]) {
+        final strap = _Strap(DeviceFamily.ownoop5);
+        final service = OwnoopSyncService(
+          strap,
+          _Sink(),
+          clock: () => ownoopTestNow,
+        );
+        await service.sync(
+          _device(strap.family),
+          optical: on,
+          opticalStream: on,
+        );
+        expect(
+          strap.commands.singleWhere((p) => p.code == 107).payload.take(2),
+          [1, on ? 1 : 0],
+        );
+        expect(
+          strap.commands.singleWhere((p) => p.code == 108).payload.take(2),
+          [1, on ? 1 : 0],
+        );
+        await service.dispose();
+        await strap.stream.close();
+      }
+    },
+  );
+
+  test(
+    'the AFE read sends 62 for channels 1-6, settings 1-4, read-only',
+    () async {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      final service = OwnoopSyncService(
+        strap,
+        _Sink(),
+        clock: () => ownoopTestNow,
+      );
+      await service.sync(_device(strap.family), readAfe: true);
+      final afe = strap.commands.where((p) => p.code == 62).toList();
+      expect(afe, hasLength(24));
+      for (var i = 0; i < 24; i++) {
+        final channel = i ~/ 4 + 1, setting = i % 4 + 1;
+        expect(afe[i].payload.take(9), [channel, 0, 0, 0, setting, 0, 0, 0, 0]);
+      }
+      await service.dispose();
+      await strap.stream.close();
+    },
+  );
+
   test('the raw-data experiment writes only the R22 switches', () async {
     final strap = _Strap(DeviceFamily.ownoop5);
     final service = OwnoopSyncService(
