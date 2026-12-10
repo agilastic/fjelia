@@ -5,6 +5,7 @@ import 'package:fjelia_core/services/ownoop5_config.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:fjelia_core/utils/log.dart';
 
 import 'ownoop_ble_transport.dart';
 import 'ownoop_history_store.dart';
@@ -101,9 +102,14 @@ class OwnoopSyncService {
     _emit(phase: OwnoopPhase.scanning);
     try {
       final found = await transport.scan();
+      log(
+        '[Ownoop] scan: ${found.length} found'
+        '${found.isEmpty ? '' : ' (${found.map((d) => '${d.displayName} ${d.rssi} dBm').join(', ')})'}',
+      );
       _emit(phase: OwnoopPhase.idle);
       return found;
-    } catch (_) {
+    } catch (e) {
+      log('[Ownoop] scan failed: $e');
       _emit(phase: OwnoopPhase.failed);
       rethrow;
     }
@@ -171,6 +177,10 @@ class OwnoopSyncService {
     _complete!.future.ignore();
     state = const OwnoopSyncState();
     _emit(phase: OwnoopPhase.connecting);
+    log(
+      '[Ownoop] ${discard ? 'clearing' : 'syncing'} ${device.displayName} '
+      '(${device.family.storageName}${deepData ? ', additional data on' : ''})',
+    );
     _subscription = transport.notifications.listen((notification) {
       if (generation != _generation || _disposed || _failure != null) return;
       _queue = _queue
@@ -183,6 +193,7 @@ class OwnoopSyncService {
     }, onError: (Object error, StackTrace stack) => _fail(error));
     try {
       await transport.connect(device);
+      log('[Ownoop] connected');
       _check(generation);
       await onConnected?.call(device);
       _check(generation);
@@ -201,6 +212,10 @@ class OwnoopSyncService {
       final now = _clock().toUtc();
       final seconds = now.millisecondsSinceEpoch ~/ 1000;
       if (clock == null || (clock - seconds).abs() > 5) {
+        log(
+          '[Ownoop] setting clock (strap '
+          '${clock == null ? 'unknown' : '${clock - seconds} s off'})',
+        );
         await _send(10, [...ownoopLe32(seconds), 0, 0, 0, 0]);
         // Ownoop 4 firmware 41.17 requires the legacy ninth byte; other firmware
         // accepts the eight-byte form. Both specify exactly the same UTC second.
@@ -227,11 +242,17 @@ class OwnoopSyncService {
       _check(generation);
       _active = true;
       _emit(phase: OwnoopPhase.syncing);
+      log('[Ownoop] requesting history');
       _armIdle();
       await _send(22);
       await _complete!.future;
       _check(generation);
       _emit(phase: OwnoopPhase.complete, lastSync: _clock());
+      log(
+        '[Ownoop] done: ${state.chunks} chunks, ${state.frames} frames '
+        '${discard ? 'discarded' : 'saved, ${state.samples} heart-rate samples'}'
+        '${state.battery == null ? '' : ', battery ${state.battery}%'}',
+      );
     } catch (error) {
       _fail(error);
       rethrow;
@@ -347,6 +368,17 @@ class OwnoopSyncService {
     _chunk.clear();
     _chunkBytes = 0;
     if (!_active || _failure != null || _disposed) return;
+    // History records (type 47) by version: the extra data shows as v20/v21.
+    final types = <String, int>{};
+    for (final p in packets) {
+      final key = p.type == 47 ? '47v${p.sequence}' : '${p.type}';
+      types[key] = (types[key] ?? 0) + 1;
+    }
+    log(
+      '[Ownoop] chunk ${state.chunks + 1}: ${packets.length} frames '
+      '${_discard ? 'discarded' : 'saved, $samples heart-rate samples'} '
+      '(types ${types.entries.map((e) => '${e.key}×${e.value}').join(' ')})',
+    );
     _emit(
       frames: state.frames + packets.length,
       samples: state.samples + samples,
@@ -358,6 +390,7 @@ class OwnoopSyncService {
   void _fail(Object error) {
     if (_failure != null) return;
     _failure = error;
+    log('[Ownoop] stopped: $error');
     _active = false;
     _idle?.cancel();
     _emit(phase: OwnoopPhase.failed);
