@@ -8,6 +8,8 @@ import 'package:drift/drift.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../widgets/data_source_label.dart';
 import 'package:health/health.dart';
 
 import '../api/garmin_client.dart';
@@ -353,6 +355,35 @@ final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
   final sources = await ref.watch(databaseProvider).hrvSourcesOfNights([row!]);
   return sources.values.firstOrNull;
 });
+
+/// The source behind each health-monitor metric of [date], as a display name
+/// (e.g. 'Apple Health', 'Garmin', 'Ownoop'). Keys are the grid's metric keys.
+/// The leading source only: no second device's value is shown.
+final healthMonitorSourcesProvider =
+    FutureProvider.family<Map<String, String>, DateTime>((ref, date) async {
+      ref.watch(syncStatusListenerProvider);
+      final db = ref.watch(databaseProvider);
+      final hrv = await ref.watch(hrvForDateProvider(date).future);
+      final wellness = await ref.watch(wellnessForDateProvider(date).future);
+      final origins = await db.getMetricOrigins('hrv_records', date);
+      String? clean(String? s) =>
+          s == null || s == 'unknown' || s == 'mixed' ? null : s;
+      String? metric(String column) =>
+          clean(origins[column]?.source) ?? clean(hrv?.source);
+      final out = <String, String>{};
+      void put(String key, String? source) {
+        if (source != null) out[key] = dataSourceName(source);
+      }
+
+      put('rhr', metric('resting_heart_rate'));
+      put('hrv', metric('hrv_last_night'));
+      put('spo2', metric('spo2'));
+      put('resp', metric('respiration_rate'));
+      put('stress', metric('stress_level'));
+      put('skin_temp', metric('skin_temp_delta'));
+      put('steps', clean(wellness?.source));
+      return out;
+    });
 
 /// A separate Ownoop comparison for the selected night, without changing the
 /// preferred summary value or starting imports from other device archives.

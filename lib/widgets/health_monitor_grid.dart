@@ -5,11 +5,8 @@ import 'dart:math' as math;
 
 import '../providers/health_monitor_alerts_provider.dart';
 import '../providers/health_monitor_trends_provider.dart';
-import '../providers/ownoop_night_provider.dart';
 
 import 'package:flutter/material.dart';
-
-import 'data_source_label.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fjelia_core/models/scores.dart';
@@ -33,31 +30,10 @@ class HealthMonitorGrid extends ConsumerWidget {
         ref.watch(healthMonitorAlertsProvider(date)).valueOrNull ??
         <HealthMetric>{};
     final trends = ref.watch(healthMonitorTrendsProvider(date));
-    final hrvSource = ref.watch(hrvNightSourceProvider(date)).valueOrNull;
-    final ownoopNight = ref
-        .watch(ownoopNightMetricsProvider)
-        .valueOrNull
-        ?.where((n) => DateUtils.isSameDay(n.day, date))
-        .firstOrNull;
-    final ownoopHrv = ref.watch(ownoopHrvForDateProvider(date)).valueOrNull;
-    final hrvHelper = [
-      if (hrvSource != null) dataSourceName(hrvSource),
-      if (ownoopHrv != null &&
-          (hrvSource == null || dataSourceName(hrvSource) != 'Ownoop'))
-        'Ownoop ${valueText(ownoopHrv, 0)} ms',
-    ].join(' · ');
-    String? ownoopHelper(String metric) {
-      final value = switch (metric) {
-        'rhr' => ownoopNight?.restingHr,
-        'skin_temp' => ownoopNight?.skinTempDelta,
-        _ => null,
-      };
-      if (value == null) return null;
-      final temp = metric == 'skin_temp';
-      final sign = temp && value >= .05 ? '+' : '';
-      return 'Ownoop $sign${valueText(value, temp ? 1 : 0)} ${temp ? '°C' : 'bpm'}';
-    }
-
+    // The leading source per metric, shown small under the value. Only the
+    // device name, never a second device's value.
+    final sources =
+        ref.watch(healthMonitorSourcesProvider(date)).valueOrNull ?? const {};
     final sleepScore = ref.watch(dayScoresProvider(date)).valueOrNull?.sleep;
     final need = sleepScore?.need;
     final values = <String, (HealthMetric, num?, String)>{
@@ -86,8 +62,7 @@ class HealthMonitorGrid extends ConsumerWidget {
           final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
           final height = math.max(
             columns == 2 ? width / 2.05 : 0.0,
-            (ownoopHrv == null && ownoopNight == null ? 90.0 : 104.0) *
-                math.max(1.0, textScale),
+            90.0 * math.max(1.0, textScale),
           );
           return Wrap(
             spacing: 8,
@@ -133,19 +108,18 @@ class HealthMonitorGrid extends ConsumerWidget {
                       },
                       higherIsBetter: const {'hrv', 'spo2'}.contains(e.key),
                       deviationIsBad: e.key == 'skin_temp',
+                      // Small line under the value: the source device only, no
+                      // second value. Sleep and steps keep their own note.
                       helper: e.value.$2 == null
-                          ? ownoopHelper(e.key) ?? context.l10n.metricNoReading
+                          ? context.l10n.metricNoReading
                           : e.key == 'sleep'
                           ? sleepScore?.needSource ==
                                     SleepNeedSource.deviceEstimate
                                 ? context.l10n.sleepDeviceEstimate
                                 : context.l10n.sleepReference
                           : e.key == 'steps'
-                          ? context.l10n.metricStepGoal
-                          // Devices measure HRV differently: say which one.
-                          : e.key == 'hrv' && hrvHelper.isNotEmpty
-                          ? hrvHelper
-                          : ownoopHelper(e.key),
+                          ? sources['steps'] ?? context.l10n.metricStepGoal
+                          : sources[e.key] ?? context.l10n.metricNoReading,
                       value: e.key == 'sleep' && need != null
                           ? '${need.inHours}h ${(need.inMinutes % 60).toString().padLeft(2, '0')}min'
                           // Skin temperature is a shift from the baseline:
