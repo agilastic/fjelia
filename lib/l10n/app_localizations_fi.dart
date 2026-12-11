@@ -11882,4 +11882,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get noRhrReadingsInThis => 'Ei leposykettä tällä jaksolla';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'WHOOP-käyttäjät: älä yhdistä takaisin WHOOP-sovellukseen';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Jos käytät OpenStrapia tai muuta avoimen lähdekoodin sovellusta, tai saatat vaihtaa sellaiseen myöhemmin, älä yhdistä ranneketta takaisin viralliseen WHOOP-sovellukseen. Se voi asentaa laiteohjelmistopäivityksiä automaattisesti. Poista WHOOP-sovellus tai poista se käytöstä, jottei se päivitä rannekettasi.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Raportit WHOOP 5.0 / MG -laiteohjelmistoista 50.43.1.0 ja 50.43.2.0 kuvaavat estettyä datan käyttöä. Bluetooth voi yhä yhdistää. OpenStrap ei voi myöntää WHOOPin allekirjoittamaa jäsenyystunnusta, joka avaa koskettavat rannekkeet. Ratkaisua kehitetään, mutta sitä ei vielä ole.';
 }

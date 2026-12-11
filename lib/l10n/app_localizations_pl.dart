@@ -11959,4 +11959,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get noRhrReadingsInThis => 'Brak tętna spoczynkowego w tym okresie';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'Użytkownicy WHOOP: nie łącz się ponownie z aplikacją WHOOP';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Jeśli używasz OpenStrap lub innej aplikacji open source, albo możesz się na nią przełączyć później, nie łącz opaski ponownie z oficjalną aplikacją WHOOP. Może ona automatycznie instalować aktualizacje oprogramowania. Odinstaluj lub wyłącz aplikację WHOOP, aby nie aktualizowała opaski.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Raporty o oprogramowaniu WHOOP 5.0 / MG 50.43.1.0 i 50.43.2.0 opisują zablokowany dostęp do danych. Bluetooth nadal może się łączyć. OpenStrap nie może wydać podpisanego przez WHOOP tokenu członkostwa, który odblokowuje objęte opaski. Trwają prace nad rozwiązaniem, ale na razie go nie ma.';
 }

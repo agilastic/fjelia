@@ -6056,5 +6056,8 @@
   "bpOwnoopLegend": "Ownoop (onderzoek)",
   "rhrByDeviceTitle": "Rusthartslag in de slaap per apparaat",
   "rhrByDeviceNote": "Elk apparaat meet de rusthartslag op zijn eigen manier, dus elke lijn wordt alleen met zichzelf vergeleken.",
-  "noRhrReadingsInThis": "Geen rusthartslag in deze periode"
+  "noRhrReadingsInThis": "Geen rusthartslag in deze periode",
+  "ownoopWhoopWarnTitle": "WHOOP-gebruikers: verbind niet opnieuw met de WHOOP-app",
+  "ownoopWhoopWarnBody": "Als je OpenStrap of een andere open-source-app gebruikt, of later wilt overstappen, verbind je band dan niet opnieuw met de officiële WHOOP-app. Die kan firmware-updates automatisch installeren. Verwijder of schakel de WHOOP-app uit zodat die je band niet bijwerkt.",
+  "ownoopWhoopWarnFirmware": "Berichten over WHOOP 5.0 / MG-firmware 50.43.1.0 en 50.43.2.0 beschrijven geblokkeerde datatoegang. Bluetooth kan nog verbinden. OpenStrap kan het door WHOOP ondertekende lidmaatschapstoken dat getroffen banden ontgrendelt niet uitgeven. Er wordt aan een oplossing gewerkt, maar die is er nog niet."
 }

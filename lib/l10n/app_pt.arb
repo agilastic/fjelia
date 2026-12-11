@@ -6056,5 +6056,8 @@
   "bpOwnoopLegend": "Ownoop (investigação)",
   "rhrByDeviceTitle": "Frequência cardíaca em repouso do sono por dispositivo",
   "rhrByDeviceNote": "Cada dispositivo mede a frequência cardíaca em repouso à sua maneira, por isso cada linha só é comparada consigo mesma.",
-  "noRhrReadingsInThis": "Sem frequência cardíaca em repouso neste período"
+  "noRhrReadingsInThis": "Sem frequência cardíaca em repouso neste período",
+  "ownoopWhoopWarnTitle": "Utilizadores WHOOP: não te voltes a ligar à app WHOOP",
+  "ownoopWhoopWarnBody": "Se usas o OpenStrap ou outra app de código aberto, ou se poderás mudar para uma mais tarde, não voltes a ligar a tua pulseira à app oficial WHOOP. Ela pode instalar atualizações de firmware automaticamente. Desinstala ou desativa a app WHOOP para que não atualize a tua pulseira.",
+  "ownoopWhoopWarnFirmware": "Relatos sobre o firmware WHOOP 5.0 / MG 50.43.1.0 e 50.43.2.0 descrevem um acesso a dados bloqueado. O Bluetooth ainda consegue ligar-se. O OpenStrap não consegue emitir o token de adesão assinado pela WHOOP que desbloqueia as pulseiras afetadas. Está a ser trabalhada uma solução, mas ainda não há nenhuma."
 }

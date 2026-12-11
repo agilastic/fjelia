@@ -11920,4 +11920,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noRhrReadingsInThis => 'Geen rusthartslag in deze periode';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'WHOOP-gebruikers: verbind niet opnieuw met de WHOOP-app';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Als je OpenStrap of een andere open-source-app gebruikt, of later wilt overstappen, verbind je band dan niet opnieuw met de officiële WHOOP-app. Die kan firmware-updates automatisch installeren. Verwijder of schakel de WHOOP-app uit zodat die je band niet bijwerkt.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Berichten over WHOOP 5.0 / MG-firmware 50.43.1.0 en 50.43.2.0 beschrijven geblokkeerde datatoegang. Bluetooth kan nog verbinden. OpenStrap kan het door WHOOP ondertekende lidmaatschapstoken dat getroffen banden ontgrendelt niet uitgeven. Er wordt aan een oplossing gewerkt, maar die is er nog niet.';
 }

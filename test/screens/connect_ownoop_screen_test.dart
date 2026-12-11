@@ -63,6 +63,12 @@ void main() {
   ) async {
     final actions = await open(tester);
     expect(actions.deepDataRequests, isEmpty);
+    // The WHOOP-app caution is shown while pairing (near the top).
+    expect(
+      find.textContaining("don't reconnect to the WHOOP app"),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(find.text('My Ownoop'), 160);
     expect(find.text('My Ownoop'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Sync now'), 160);
     await tester.tap(find.text('Sync now'));

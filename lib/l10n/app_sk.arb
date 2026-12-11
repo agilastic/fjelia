@@ -4893,5 +4893,8 @@
   "bpOwnoopLegend": "Ownoop (výskum)",
   "rhrByDeviceTitle": "Pokojová tepová frekvencia spánku podľa zariadenia",
   "rhrByDeviceNote": "Každé zariadenie meria pokojovú tepovú frekvenciu po svojom, takže každá čiara sa porovnáva len sama so sebou.",
-  "noRhrReadingsInThis": "Žiadna pokojová tepová frekvencia v tomto období"
+  "noRhrReadingsInThis": "Žiadna pokojová tepová frekvencia v tomto období",
+  "ownoopWhoopWarnTitle": "Používatelia WHOOP: nepripájajte sa znova k aplikácii WHOOP",
+  "ownoopWhoopWarnBody": "Ak používate OpenStrap alebo inú open-source aplikáciu, alebo by ste na ňu mohli neskôr prejsť, nepripájajte náramok znova k oficiálnej aplikácii WHOOP. Môže automaticky inštalovať aktualizácie firmvéru. Odinštalujte alebo vypnite aplikáciu WHOOP, aby váš náramok neaktualizovala.",
+  "ownoopWhoopWarnFirmware": "Správy o firmvéri WHOOP 5.0 / MG 50.43.1.0 a 50.43.2.0 opisujú zablokovaný prístup k údajom. Bluetooth sa stále dokáže pripojiť. OpenStrap nedokáže vydať token členstva podpísaný WHOOP, ktorý odomyká dotknuté náramky. Na riešení sa pracuje, ale zatiaľ žiadne nie je."
 }

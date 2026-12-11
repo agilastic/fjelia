@@ -11839,4 +11839,16 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get noRhrReadingsInThis => 'Ingen hvilepuls i denne periode';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'WHOOP-brugere: tilslut ikke WHOOP-appen igen';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Hvis du bruger OpenStrap eller en anden open source-app, eller måske skifter til en senere, så tilslut ikke dit bånd til den officielle WHOOP-app igen. Den kan installere firmwareopdateringer automatisk. Afinstallér eller deaktivér WHOOP-appen, så den ikke opdaterer dit bånd.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Rapporter om WHOOP 5.0 / MG-firmware 50.43.1.0 og 50.43.2.0 beskriver blokeret dataadgang. Bluetooth kan stadig forbinde. OpenStrap kan ikke udstede det WHOOP-signerede medlemskabstoken, der låser berørte bånd op. Der arbejdes på en løsning, men der er ingen endnu.';
 }

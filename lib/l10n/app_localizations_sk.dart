@@ -11905,4 +11905,16 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get noRhrReadingsInThis =>
       'Žiadna pokojová tepová frekvencia v tomto období';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'Používatelia WHOOP: nepripájajte sa znova k aplikácii WHOOP';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Ak používate OpenStrap alebo inú open-source aplikáciu, alebo by ste na ňu mohli neskôr prejsť, nepripájajte náramok znova k oficiálnej aplikácii WHOOP. Môže automaticky inštalovať aktualizácie firmvéru. Odinštalujte alebo vypnite aplikáciu WHOOP, aby váš náramok neaktualizovala.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Správy o firmvéri WHOOP 5.0 / MG 50.43.1.0 a 50.43.2.0 opisujú zablokovaný prístup k údajom. Bluetooth sa stále dokáže pripojiť. OpenStrap nedokáže vydať token členstva podpísaný WHOOP, ktorý odomyká dotknuté náramky. Na riešení sa pracuje, ale zatiaľ žiadne nie je.';
 }

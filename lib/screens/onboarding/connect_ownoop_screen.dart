@@ -165,6 +165,12 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
           ),
           const SizedBox(height: 12),
           Text(l10n.ownoopPairingHint, style: TextStyle(color: muted)),
+          const SizedBox(height: 16),
+          _WhoopWarning(
+            title: l10n.ownoopWhoopWarnTitle,
+            body: l10n.ownoopWhoopWarnBody,
+            firmware: l10n.ownoopWhoopWarnFirmware,
+          ),
           const SizedBox(height: 20),
           if (paired != null) ...[
             ListTile(
@@ -288,6 +294,59 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
           Text(
             l10n.ownoopDataLimits,
             style: TextStyle(color: muted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A bordered caution card shown while pairing: do not reconnect the strap to
+/// the official WHOOP app, which can push firmware that blocks offline access.
+class _WhoopWarning extends StatelessWidget {
+  const _WhoopWarning({
+    required this.title,
+    required this.body,
+    required this.firmware,
+  });
+  final String title, body, firmware;
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = Color(0xFFB5651D);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        border: Border.all(color: accent, width: 1.5),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.warning_amber_rounded, color: accent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    height: 1.3,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(body, style: const TextStyle(height: 1.4)),
+          const SizedBox(height: 12),
+          Text(
+            firmware,
+            style: TextStyle(color: muted, height: 1.4, fontSize: 13),
           ),
         ],
       ),

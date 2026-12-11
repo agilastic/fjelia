@@ -11930,4 +11930,16 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get noRhrReadingsInThis =>
       'Sense freqüència cardíaca en repòs en aquest període';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'Usuaris de WHOOP: no et tornis a connectar a l\'app de WHOOP';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Si uses OpenStrap o una altra app de codi obert, o podries canviar-hi més endavant, no tornis a connectar la polsera a l\'app oficial de WHOOP. Pot instaŀlar actualitzacions de microprogramari automàticament. Desinstaŀla o desactiva l\'app de WHOOP perquè no actualitzi la polsera.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Informes sobre el microprogramari de WHOOP 5.0 / MG 50.43.1.0 i 50.43.2.0 descriuen un accés a dades bloquejat. El Bluetooth encara es pot connectar. OpenStrap no pot emetre el testimoni de subscripció signat per WHOOP que desbloqueja les polseres afectades. S\'hi està treballant, però encara no hi ha solució.';
 }

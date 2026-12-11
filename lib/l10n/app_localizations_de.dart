@@ -11944,4 +11944,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noRhrReadingsInThis => 'Kein Ruhepuls in diesem Zeitraum';
+
+  @override
+  String get ownoopWhoopWarnTitle =>
+      'WHOOP-Nutzer: Verbinde dich nicht wieder mit der WHOOP-App';
+
+  @override
+  String get ownoopWhoopWarnBody =>
+      'Wenn du OpenStrap oder eine andere Open-Source-App nutzt oder später zu einer wechseln möchtest, verbinde dein Band nicht wieder mit der offiziellen WHOOP-App. Sie kann Firmware-Updates automatisch installieren. Deinstalliere oder deaktiviere die WHOOP-App, damit sie dein Band nicht aktualisiert.';
+
+  @override
+  String get ownoopWhoopWarnFirmware =>
+      'Berichte zur WHOOP 5.0 / MG Firmware 50.43.1.0 und 50.43.2.0 beschreiben einen blockierten Datenzugriff. Bluetooth kann sich weiterhin verbinden. OpenStrap kann das von WHOOP signierte Mitgliedschafts-Token nicht ausstellen, das betroffene Bänder entsperrt. Wir arbeiten an einer Lösung, aber es gibt noch keine Abhilfe.';
 }
