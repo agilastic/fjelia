@@ -8,6 +8,7 @@ import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_night_hrv.dart';
+import 'package:fjelia_core/services/ownoop_sleep.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:path/path.dart' as p;
@@ -96,9 +97,9 @@ Future<int> deleteOwnoopDataBefore(
   final before = cutoff.millisecondsSinceEpoch ~/ 1000;
   await for (final entry in directory.list(recursive: true)) {
     if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-    final json = jsonDecode(
-      utf8.decode(gzip.decode(await entry.readAsBytes())),
-    ) as Map<String, dynamic>;
+    final json =
+        jsonDecode(utf8.decode(gzip.decode(await entry.readAsBytes())))
+            as Map<String, dynamic>;
     final family = DeviceFamily.fromStorageName(json['family'] as String);
     final frames = [
       for (final f in json['frames'] as List) base64Decode(f as String),
@@ -181,6 +182,42 @@ Future<int> importOwnoopNights(
     );
     saved++;
   }
+
+  // Sleep phases (wake/NREM/REM), saved as the strap's own night under the
+  // data-source priority. No deep/light split: the open method gives three
+  // classes only.
+  for (final s in await readOwnoopSleep(directory, now: clock)) {
+    final d = s.data;
+    if (d.sleepStart == null || d.sleepEnd == null) continue;
+    await db.upsertSleep(
+      SleepRecordsCompanion(
+        date: Value(d.date),
+        totalSleepSeconds: Value(d.totalSleep.inSeconds),
+        deepSleepSeconds: Value(d.deepSleep.inSeconds),
+        remSleepSeconds: Value(d.remSleep.inSeconds),
+        lightSleepSeconds: Value(d.lightSleep.inSeconds),
+        awakeSleepSeconds: Value(d.awakeSleep.inSeconds),
+        sleepStart: Value(d.sleepStart),
+        sleepEnd: Value(d.sleepEnd),
+        phasesJson: Value(
+          jsonEncode([
+            for (final p in d.phases)
+              {
+                's': p.start.toUtc().toIso8601String(),
+                'e': p.end.toUtc().toIso8601String(),
+                'p': p.phase,
+              },
+          ]),
+        ),
+        source: const Value('whoop'),
+      ),
+    );
+    log(
+      '[Ownoop] sleep ${d.date.toIso8601String().substring(0, 10)}: '
+      '${d.totalSleep.inMinutes} min (REM ${d.remSleep.inMinutes}, '
+      'NREM ${d.lightSleep.inMinutes}, awake ${d.awakeSleep.inMinutes})',
+    );
+  }
   return saved;
 }
 
@@ -197,9 +234,9 @@ Future<List<OwnoopNight>> readOwnoopNights(
     if (!dir.existsSync()) return const <OwnoopNight>[];
     for (final entry in dir.listSync(recursive: true)) {
       if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-      final json = jsonDecode(
-        utf8.decode(gzip.decode(entry.readAsBytesSync())),
-      ) as Map<String, dynamic>;
+      final json =
+          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
+              as Map<String, dynamic>;
       final family = DeviceFamily.fromStorageName(json['family'] as String);
       for (final f in json['frames'] as List) {
         final bytes = base64Decode(f as String);
@@ -213,5 +250,36 @@ Future<List<OwnoopNight>> readOwnoopNights(
       }
     }
     return ownoopNights(records, now: clock);
+  });
+}
+
+/// The strap's staged nights (wake/NREM/REM), decoded off the main isolate.
+Future<List<OwnoopSleep>> readOwnoopSleep(
+  Directory directory, {
+  DateTime? now,
+}) async {
+  final clock = now ?? DateTime.now();
+  final path = directory.path;
+  return Isolate.run(() {
+    final records = <OwnoopSensorRecord>[];
+    final dir = Directory(path);
+    if (!dir.existsSync()) return const <OwnoopSleep>[];
+    for (final entry in dir.listSync(recursive: true)) {
+      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
+      final json =
+          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
+              as Map<String, dynamic>;
+      final family = DeviceFamily.fromStorageName(json['family'] as String);
+      for (final f in json['frames'] as List) {
+        final bytes = base64Decode(f as String);
+        if (bytes.length <= ownoopHeaderSize(family) ||
+            bytes[ownoopHeaderSize(family)] != 47) {
+          continue;
+        }
+        final packet = OwnoopPacket.decode(bytes, family);
+        if (packet.sensor(now: clock) case final r?) records.add(r);
+      }
+    }
+    return ownoopSleep(records, now: clock);
   });
 }

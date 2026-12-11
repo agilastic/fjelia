@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/services/backup_service.dart';
@@ -233,5 +234,54 @@ void main() {
     final merged = await db.select(db.hrvRecords).get();
     expect(merged.single.restingHeartRate, 65);
     expect(merged.single.skinTempDelta, isNull, reason: 'no nights before');
+  });
+
+  test('a still night is saved as a whoop sleep record', () async {
+    final folder = Directory('${root.path}/history');
+    const family = DeviceFamily.ownoop5;
+    const device = OwnoopDevice(id: 'mine', name: 'Ownoop', family: family);
+    final bed = DateTime.utc(2026, 12, 10, 23);
+    // 10 min awake, ~6 h still asleep, 10 min awake. ownoopTestHistory sets
+    // gravity (0,0,1) — still — and the sleep-state byte.
+    final frames = <List<int>>[];
+    void add(int sec, int hr, int sleep) => frames.add(
+      ownoopTestHistory(
+        family,
+        at: bed.add(Duration(seconds: sec)),
+        heartRate: hr,
+        sleepState: sleep,
+      ),
+    );
+    for (var s = 0; s < 600; s++) {
+      add(s, 70, 0);
+    }
+    for (var s = 600; s < 600 + 6 * 3600; s++) {
+      add(s, (s ~/ 1800) % 3 == 2 ? 62 : 52, 2);
+    }
+    for (var s = 600 + 6 * 3600; s < 1200 + 6 * 3600; s++) {
+      add(s, 72, 0);
+    }
+    final key = sha256.convert(utf8.encode(device.id)).toString();
+    final dir = Directory('${folder.path}/$key');
+    await dir.create(recursive: true);
+    await File('${dir.path}/night.json.gz').writeAsBytes(
+      gzip.encode(
+        utf8.encode(
+          jsonEncode({
+            'family': 'whoop5',
+            'frames': [for (final f in frames) base64Encode(f)],
+          }),
+        ),
+      ),
+    );
+
+    final morning = bed.add(const Duration(hours: 9));
+    await importOwnoopNights(db, folder, now: morning);
+    final sleep = await db.getSleepForDate(DateTime.utc(2026, 12, 11));
+    expect(sleep, isNotNull);
+    expect(sleep!.source, 'whoop');
+    expect(sleep.totalSleepSeconds, greaterThan(3 * 3600));
+    expect(sleep.deepSleepSeconds, 0); // three-class only
+    expect(sleep.phasesJson, isNotNull);
   });
 }
