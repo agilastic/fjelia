@@ -20216,6 +20216,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ownoop (research)'**
   String get bpOwnoopLegend;
+
+  /// No description provided for @rhrByDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep resting heart rate by device'**
+  String get rhrByDeviceTitle;
+
+  /// No description provided for @rhrByDeviceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each device measures resting heart rate its own way, so each line is compared only with itself.'**
+  String get rhrByDeviceNote;
+
+  /// No description provided for @noRhrReadingsInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'No resting heart rate in this period'**
+  String get noRhrReadingsInThis;
 }
 
 class _AppLocalizationsDelegate

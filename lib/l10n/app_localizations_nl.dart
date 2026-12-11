@@ -11910,4 +11910,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (onderzoek)';
+
+  @override
+  String get rhrByDeviceTitle => 'Rusthartslag in de slaap per apparaat';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Elk apparaat meet de rusthartslag op zijn eigen manier, dus elke lijn wordt alleen met zichzelf vergeleken.';
+
+  @override
+  String get noRhrReadingsInThis => 'Geen rusthartslag in deze periode';
 }

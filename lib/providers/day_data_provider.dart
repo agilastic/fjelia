@@ -345,6 +345,16 @@ final hrvNightsBySourceProvider = FutureProvider<List<HrvNightSource>>((ref) {
   return ref.watch(databaseProvider).getHrvNightsBySource(400);
 });
 
+/// Each device's night resting heart rate (bpm), for the per-device chart.
+final restingHrNightsBySourceProvider = FutureProvider<List<HrvNightSource>>((
+  ref,
+) {
+  ref.watch(syncStatusListenerProvider);
+  ref.watch(savedEcgSleepSummaryBackfillProvider);
+  ref.watch(hiloPrvImportProvider);
+  return ref.watch(databaseProvider).getRestingHrNightsBySource(400);
+});
+
 /// The device the night HRV of [date] came from; null without one.
 final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
   ref,

@@ -11934,4 +11934,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (Forschung)';
+
+  @override
+  String get rhrByDeviceTitle => 'Ruhepuls im Schlaf nach Gerät';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Jedes Gerät misst den Ruhepuls auf seine Weise, deshalb wird jede Linie nur mit sich selbst verglichen.';
+
+  @override
+  String get noRhrReadingsInThis => 'Kein Ruhepuls in diesem Zeitraum';
 }

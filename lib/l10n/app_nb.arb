@@ -4890,5 +4890,8 @@
   "ownoopDeleteOlderHint": "For data et brukt bånd hadde med seg: fjerner pulsen fra før dette tidspunktet fra grafene dine og den rå historikken på denne telefonen. Data fra andre enheter blir værende.",
   "ownoopDeleteOlderConfirm": "Slette båndets data fra før {time}?",
   "ownoopDeletedOlder": "Slettet: {count} pulsverdier.",
-  "bpOwnoopLegend": "Ownoop (forskning)"
+  "bpOwnoopLegend": "Ownoop (forskning)",
+  "rhrByDeviceTitle": "Hvilepuls i søvn per enhet",
+  "rhrByDeviceNote": "Hver enhet måler hvilepuls på sin egen måte, så hver linje sammenlignes bare med seg selv.",
+  "noRhrReadingsInThis": "Ingen hvilepuls i denne perioden"
 }

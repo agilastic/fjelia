@@ -11893,4 +11893,16 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (výskum)';
+
+  @override
+  String get rhrByDeviceTitle =>
+      'Pokojová tepová frekvencia spánku podľa zariadenia';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Každé zariadenie meria pokojovú tepovú frekvenciu po svojom, takže každá čiara sa porovnáva len sama so sebou.';
+
+  @override
+  String get noRhrReadingsInThis =>
+      'Žiadna pokojová tepová frekvencia v tomto období';
 }

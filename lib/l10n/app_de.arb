@@ -4923,5 +4923,8 @@
   "ownoopDeleteOlderHint": "Für Daten, die ein gebrauchtes Armband mitgebracht hat: entfernt seine Pulswerte vor diesem Zeitpunkt aus deinen Diagrammen und seinen Rohverlauf auf diesem Telefon. Daten anderer Geräte bleiben.",
   "ownoopDeleteOlderConfirm": "Daten des Armbands vor {time} löschen?",
   "ownoopDeletedOlder": "Gelöscht: {count} Pulswerte.",
-  "bpOwnoopLegend": "Ownoop (Forschung)"
+  "bpOwnoopLegend": "Ownoop (Forschung)",
+  "rhrByDeviceTitle": "Ruhepuls im Schlaf nach Gerät",
+  "rhrByDeviceNote": "Jedes Gerät misst den Ruhepuls auf seine Weise, deshalb wird jede Linie nur mit sich selbst verglichen.",
+  "noRhrReadingsInThis": "Kein Ruhepuls in diesem Zeitraum"
 }

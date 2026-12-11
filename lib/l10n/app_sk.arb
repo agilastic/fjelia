@@ -4890,5 +4890,8 @@
   "ownoopDeleteOlderHint": "Pre údaje, ktoré priniesol použitý náramok: odstráni jeho tep pred týmto časom z vašich grafov a jeho surovú históriu v tomto telefóne. Údaje iných zariadení zostanú.",
   "ownoopDeleteOlderConfirm": "Vymazať údaje náramku pred {time}?",
   "ownoopDeletedOlder": "Vymazané: {count} hodnôt tepu.",
-  "bpOwnoopLegend": "Ownoop (výskum)"
+  "bpOwnoopLegend": "Ownoop (výskum)",
+  "rhrByDeviceTitle": "Pokojová tepová frekvencia spánku podľa zariadenia",
+  "rhrByDeviceNote": "Každé zariadenie meria pokojovú tepovú frekvenciu po svojom, takže každá čiara sa porovnáva len sama so sebou.",
+  "noRhrReadingsInThis": "Žiadna pokojová tepová frekvencia v tomto období"
 }

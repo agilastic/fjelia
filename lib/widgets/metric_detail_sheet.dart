@@ -14,7 +14,7 @@ import '../services/hilo_sleep_import.dart' show hiloSleepSource;
 import 'app_widgets.dart';
 import 'data_gap_card.dart';
 import 'data_source_label.dart';
-import 'hrv_device_nights_card.dart';
+import 'device_nights_card.dart';
 import 'hrv_finish_prompt.dart';
 import '../screens/activities/load_visuals.dart';
 import '../l10n/metric_text.dart';
@@ -227,10 +227,25 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
                   ),
                 ],
               ),
-              // Night HRV: one chart, a line per device.
+              // Night HRV and resting heart rate: one chart, a line per
+              // device, each compared only with itself.
               if (widget.metric == HealthMetric.hrv) ...[
-                HrvDeviceNightsCard(start: start, end: end),
+                DeviceNightsCard.hrv(
+                  start: start,
+                  end: end,
+                  title: context.l10n.hrvByDeviceTitle,
+                  note: context.l10n.hrvByDeviceNote,
+                  emptyText: context.l10n.noHrvReadingsInThis,
+                ),
                 const HrvFinishPrompt(),
+              ] else if (widget.metric == HealthMetric.rhr) ...[
+                DeviceNightsCard.restingHr(
+                  start: start,
+                  end: end,
+                  title: context.l10n.rhrByDeviceTitle,
+                  note: context.l10n.rhrByDeviceNote,
+                  emptyText: context.l10n.noRhrReadingsInThis,
+                ),
               ] else ...[
                 HistoryChart(
                   points: points,

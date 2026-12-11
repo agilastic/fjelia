@@ -1181,9 +1181,11 @@ void main() {
         const SingleChildScrollView(child: HealthMonitorGrid()),
         'health-monitor-detail',
       );
+      // SpO2 keeps the plain history chart (resting HR and HRV show the
+      // per-device chart instead).
       final value = find.descendant(
         of: find.byWidgetPredicate(
-          (w) => w is MetricCard && w.label == HealthMetric.rhr.label,
+          (w) => w is MetricCard && w.label == HealthMetric.spo2.label,
         ),
         matching: find.byWidgetPredicate(
           (w) => w is Text && w.textSpan != null,
@@ -1192,7 +1194,6 @@ void main() {
       await tester.tap(value);
       await tester.pumpAndSettle();
       expect(find.byType(MetricDetailSheet), findsOneWidget);
-      expect(find.text('Lower is better'), findsOneWidget);
       expect(find.text('14 Days'), findsOneWidget);
       await tester.tap(find.text('30 Days'));
       await tester.pumpAndSettle();

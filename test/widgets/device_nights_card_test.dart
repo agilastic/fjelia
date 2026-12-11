@@ -6,7 +6,7 @@ import 'package:fjelia/providers/day_data_provider.dart';
 import 'package:fjelia/providers/metric_history_provider.dart';
 import 'package:fjelia_core/models/chart_point.dart';
 import 'package:fjelia/widgets/metric_detail_sheet.dart';
-import 'package:fjelia/widgets/hrv_device_nights_card.dart';
+import 'package:fjelia/widgets/device_nights_card.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,7 +34,15 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
-                child: HrvDeviceNightsCard(start: start, end: end),
+                child: Builder(
+                  builder: (context) => DeviceNightsCard.hrv(
+                    start: start,
+                    end: end,
+                    title: AppLocalizations.of(context).hrvByDeviceTitle,
+                    note: AppLocalizations.of(context).hrvByDeviceNote,
+                    emptyText: AppLocalizations.of(context).noHrvReadingsInThis,
+                  ),
+                ),
               ),
             ),
           ),
@@ -121,7 +129,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(LineChart), findsOneWidget);
-    expect(find.byType(HrvDeviceNightsCard), findsOneWidget);
+    expect(find.byType(DeviceNightsCard), findsOneWidget);
     // No spot-reading tiles, no posture switch.
     expect(find.byType(SegmentedButton<String>), findsNothing);
     expect(find.text('Before training'), findsNothing);
@@ -132,11 +140,63 @@ void main() {
     await tester.pump(Duration.zero);
   });
 
+  HrvNightSource rhrNight(int day, String source, double bpm) => HrvNightSource(
+    date: DateTime(2026, 11, 22 + day),
+    source: source,
+    restingHr: bpm,
+    updatedAt: end,
+  );
+
+  testWidgets('resting heart rate shows a line per device in bpm', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          restingHrNightsBySourceProvider.overrideWith(
+            (ref) async => [
+              for (var d = 0; d < 14; d++) rhrNight(d, 'garmin_api', 48),
+              rhrNight(13, 'whoop', 45),
+            ],
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Builder(
+                builder: (context) => DeviceNightsCard.restingHr(
+                  start: start,
+                  end: end,
+                  title: AppLocalizations.of(context).rhrByDeviceTitle,
+                  note: AppLocalizations.of(context).rhrByDeviceNote,
+                  emptyText: AppLocalizations.of(context).noRhrReadingsInThis,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('SLEEP RESTING HEART RATE BY DEVICE'), findsOneWidget);
+    expect(find.text('Garmin'), findsOneWidget);
+    expect(find.text('Ownoop'), findsOneWidget);
+    expect(find.text('Ø 48 bpm · 14 nights'), findsOneWidget);
+    expect(find.text('Ø 45 bpm · 1 night'), findsOneWidget);
+    expect(
+      tester.widget<LineChart>(find.byType(LineChart)).data.lineBarsData,
+      hasLength(2),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   test('every device keeps its color', () {
-    expect(hrvDeviceColor('garmin_api'), hrvDeviceColor('garmin_api'));
+    expect(deviceNightColor('garmin_api'), deviceNightColor('garmin_api'));
     expect({
       for (final s in ['garmin_api', 'fjelia_ecg', 'hilo_ble', 'coros'])
-        hrvDeviceColor(s),
+        deviceNightColor(s),
     }, hasLength(4));
   });
 }

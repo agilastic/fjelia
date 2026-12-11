@@ -11829,4 +11829,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (forskning)';
+
+  @override
+  String get rhrByDeviceTitle => 'Hvilepuls under søvn pr. enhed';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Hver enhed måler hvilepuls på sin egen måde, så hver linje sammenlignes kun med sig selv.';
+
+  @override
+  String get noRhrReadingsInThis => 'Ingen hvilepuls i denne periode';
 }

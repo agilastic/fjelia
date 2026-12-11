@@ -11843,4 +11843,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (research)';
+
+  @override
+  String get rhrByDeviceTitle => 'Sleep resting heart rate by device';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Each device measures resting heart rate its own way, so each line is compared only with itself.';
+
+  @override
+  String get noRhrReadingsInThis => 'No resting heart rate in this period';
 }

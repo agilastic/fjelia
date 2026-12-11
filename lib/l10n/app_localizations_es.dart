@@ -11908,4 +11908,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (investigación)';
+
+  @override
+  String get rhrByDeviceTitle =>
+      'Frecuencia cardíaca en reposo del sueño por dispositivo';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Cada dispositivo mide la frecuencia cardíaca en reposo a su manera, por lo que cada línea solo se compara consigo misma.';
+
+  @override
+  String get noRhrReadingsInThis =>
+      'Sin frecuencia cardíaca en reposo en este periodo';
 }

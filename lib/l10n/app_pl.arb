@@ -6053,5 +6053,8 @@
   "ownoopDeleteOlderHint": "Dla danych, które przyniosła używana opaska: usuwa jej tętno sprzed tego momentu z twoich wykresów oraz jej surową historię z tego telefonu. Dane innych urządzeń pozostają.",
   "ownoopDeleteOlderConfirm": "Usunąć dane opaski sprzed {time}?",
   "ownoopDeletedOlder": "Usunięto: {count} wartości tętna.",
-  "bpOwnoopLegend": "Ownoop (badania)"
+  "bpOwnoopLegend": "Ownoop (badania)",
+  "rhrByDeviceTitle": "Tętno spoczynkowe snu według urządzenia",
+  "rhrByDeviceNote": "Każde urządzenie mierzy tętno spoczynkowe po swojemu, więc każda linia porównywana jest tylko ze sobą.",
+  "noRhrReadingsInThis": "Brak tętna spoczynkowego w tym okresie"
 }

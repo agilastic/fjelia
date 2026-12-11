@@ -11872,4 +11872,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (tutkimus)';
+
+  @override
+  String get rhrByDeviceTitle => 'Unen leposyke laitteittain';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Jokainen laite mittaa leposykkeen omalla tavallaan, joten jokaista viivaa verrataan vain itseensä.';
+
+  @override
+  String get noRhrReadingsInThis => 'Ei leposykettä tällä jaksolla';
 }

@@ -11949,4 +11949,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (badania)';
+
+  @override
+  String get rhrByDeviceTitle => 'Tętno spoczynkowe snu według urządzenia';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Każde urządzenie mierzy tętno spoczynkowe po swojemu, więc każda linia porównywana jest tylko ze sobą.';
+
+  @override
+  String get noRhrReadingsInThis => 'Brak tętna spoczynkowego w tym okresie';
 }

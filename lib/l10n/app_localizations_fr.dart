@@ -11935,4 +11935,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bpOwnoopLegend => 'Ownoop (recherche)';
+
+  @override
+  String get rhrByDeviceTitle =>
+      'Fréquence cardiaque de repos du sommeil par appareil';
+
+  @override
+  String get rhrByDeviceNote =>
+      'Chaque appareil mesure la fréquence cardiaque de repos à sa manière, chaque courbe n’est donc comparée qu’à elle-même.';
+
+  @override
+  String get noRhrReadingsInThis =>
+      'Aucune fréquence cardiaque de repos sur cette période';
 }

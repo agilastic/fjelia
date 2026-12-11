@@ -6511,5 +6511,8 @@
     }
   },
   "bpOwnoopLegend": "Ownoop (research)",
-  "@bpOwnoopLegend": {"description": "Chart legend for experimental blood pressure estimated from Ownoop optical data"}
+  "@bpOwnoopLegend": {"description": "Chart legend for experimental blood pressure estimated from Ownoop optical data"},
+  "rhrByDeviceTitle": "Sleep resting heart rate by device",
+  "rhrByDeviceNote": "Each device measures resting heart rate its own way, so each line is compared only with itself.",
+  "noRhrReadingsInThis": "No resting heart rate in this period"
 }

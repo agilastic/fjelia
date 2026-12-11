@@ -6053,5 +6053,8 @@
   "ownoopDeleteOlderHint": "Para dados que uma pulseira usada trouxe: remove a frequência cardíaca anterior a este momento dos teus gráficos e o histórico em bruto neste telemóvel. Os dados de outros dispositivos ficam.",
   "ownoopDeleteOlderConfirm": "Apagar os dados da pulseira anteriores a {time}?",
   "ownoopDeletedOlder": "Apagados: {count} valores de frequência cardíaca.",
-  "bpOwnoopLegend": "Ownoop (investigação)"
+  "bpOwnoopLegend": "Ownoop (investigação)",
+  "rhrByDeviceTitle": "Frequência cardíaca em repouso do sono por dispositivo",
+  "rhrByDeviceNote": "Cada dispositivo mede a frequência cardíaca em repouso à sua maneira, por isso cada linha só é comparada consigo mesma.",
+  "noRhrReadingsInThis": "Sem frequência cardíaca em repouso neste período"
 }

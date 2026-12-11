@@ -4890,5 +4890,8 @@
   "ownoopDeleteOlderHint": "Pour les données apportées par un bracelet d’occasion : supprime sa fréquence cardiaque antérieure à ce moment de tes graphiques, ainsi que son historique brut sur ce téléphone. Les données des autres appareils restent.",
   "ownoopDeleteOlderConfirm": "Supprimer les données du bracelet antérieures au {time} ?",
   "ownoopDeletedOlder": "Supprimées : {count} valeurs de fréquence cardiaque.",
-  "bpOwnoopLegend": "Ownoop (recherche)"
+  "bpOwnoopLegend": "Ownoop (recherche)",
+  "rhrByDeviceTitle": "Fréquence cardiaque de repos du sommeil par appareil",
+  "rhrByDeviceNote": "Chaque appareil mesure la fréquence cardiaque de repos à sa manière, chaque courbe n’est donc comparée qu’à elle-même.",
+  "noRhrReadingsInThis": "Aucune fréquence cardiaque de repos sur cette période"
 }

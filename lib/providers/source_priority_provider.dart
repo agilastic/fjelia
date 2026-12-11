@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../config/build_features.dart';
 import '../services/source_priority_service.dart';
+import 'day_data_provider.dart' show syncStatusListenerProvider;
 export '../services/source_priority_service.dart';
 
 const _storage = FlutterSecureStorage();
@@ -46,12 +47,19 @@ class SourcePriorityNotifier extends AsyncNotifier<Map<String, List<String>>> {
     list.insert(newIndex > oldIndex ? newIndex - 1 : newIndex, item);
     await _storage.write(key: _key, value: jsonEncode(current));
     state = AsyncData(current);
+    _redrawViews();
   }
 
   Future<void> reset() async {
     await _storage.delete(key: _key);
     state = AsyncData(_deepCopy(defaultSourcePriorities));
+    _redrawViews();
   }
+
+  /// A priority change decides which device wins a metric, so the views that
+  /// read merged data (Health Monitor, charts) must re-read. Bumping the
+  /// shared sync listener rebuilds every provider that watches it.
+  void _redrawViews() => ref.read(syncStatusListenerProvider.notifier).state++;
 }
 
 final sourcePriorityProvider =

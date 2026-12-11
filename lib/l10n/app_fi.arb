@@ -4890,5 +4890,8 @@
   "ownoopDeleteOlderHint": "Käytetyn rannekkeen mukana tulleille tiedoille: poistaa sen sykkeen ennen tätä hetkeä kaavioistasi ja sen raakahistorian tästä puhelimesta. Muiden laitteiden tiedot säilyvät.",
   "ownoopDeleteOlderConfirm": "Poistetaanko rannekkeen tiedot ennen {time}?",
   "ownoopDeletedOlder": "Poistettu: {count} sykearvoa.",
-  "bpOwnoopLegend": "Ownoop (tutkimus)"
+  "bpOwnoopLegend": "Ownoop (tutkimus)",
+  "rhrByDeviceTitle": "Unen leposyke laitteittain",
+  "rhrByDeviceNote": "Jokainen laite mittaa leposykkeen omalla tavallaan, joten jokaista viivaa verrataan vain itseensä.",
+  "noRhrReadingsInThis": "Ei leposykettä tällä jaksolla"
 }
