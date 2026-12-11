@@ -23,72 +23,171 @@ void main() {
   });
   tearDown(() => db.close());
 
-  test(
-    'changing a data priority redraws views by bumping the sync listener',
-    () async {
-      final container = ProviderContainer(
-        overrides: [databaseProvider.overrideWithValue(db)],
-      );
-      addTearDown(container.dispose);
-      await container.read(sourcePriorityProvider.future);
-      final before = container.read(syncStatusListenerProvider);
+  ProviderContainer makeContainer() {
+    final c = ProviderContainer(
+      overrides: [databaseProvider.overrideWithValue(db)],
+    );
+    addTearDown(c.dispose);
+    return c;
+  }
 
-      await container
+  test('reorder persists the new order and survives a reload', () async {
+    final c = makeContainer();
+    final before = (await c.read(sourcePriorityProvider.future))['activity']!;
+    await c
+        .read(sourcePriorityProvider.notifier)
+        .reorder(SourceGroup.activity, 0, 2);
+    final after = c.read(sourcePriorityProvider).requireValue['activity']!;
+    expect(after, isNot(before));
+
+    // A fresh provider reads the saved order back.
+    final c2 = ProviderContainer(
+      overrides: [databaseProvider.overrideWithValue(db)],
+    );
+    addTearDown(c2.dispose);
+    expect((await c2.read(sourcePriorityProvider.future))['activity'], after);
+  });
+
+  test(
+    'reorder and reset both redraw views by bumping the sync listener',
+    () async {
+      final c = makeContainer();
+      await c.read(sourcePriorityProvider.future);
+      final before = c.read(syncStatusListenerProvider);
+
+      await c
           .read(sourcePriorityProvider.notifier)
           .reorder(SourceGroup.body, 0, 2);
-      expect(container.read(syncStatusListenerProvider), greaterThan(before));
+      expect(c.read(syncStatusListenerProvider), greaterThan(before));
 
-      final afterReorder = container.read(syncStatusListenerProvider);
-      await container.read(sourcePriorityProvider.notifier).reset();
-      expect(
-        container.read(syncStatusListenerProvider),
-        greaterThan(afterReorder),
-      );
+      final afterReorder = c.read(syncStatusListenerProvider);
+      await c.read(sourcePriorityProvider.notifier).reset();
+      expect(c.read(syncStatusListenerProvider), greaterThan(afterReorder));
     },
   );
 
+  Future<void> seedTwoDevices(DateTime day) async {
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        hrvLastNight: const Value(50),
+        restingHeartRate: const Value(52),
+        source: const Value('garmin_api'),
+      ),
+    );
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        hrvLastNight: const Value(60),
+        restingHeartRate: const Value(45),
+        source: const Value('whoop'),
+      ),
+    );
+  }
+
   test(
-    'reordering the sleep group re-picks the winning device for the Health Monitor',
+    'reordering the sleep group re-picks the HRV and resting-HR winner',
     () async {
       final day = DateTime(2026, 12, 10);
-      // Two devices recorded the same night's resting heart rate.
-      await db.upsertHrv(
-        HrvRecordsCompanion(
-          date: Value(day),
-          restingHeartRate: const Value(52),
-          source: const Value('garmin_api'),
-        ),
-      );
-      await db.upsertHrv(
-        HrvRecordsCompanion(
-          date: Value(day),
-          restingHeartRate: const Value(45),
-          source: const Value('whoop'),
-        ),
-      );
-      // Whichever currently wins, the other device can be promoted.
+      await seedTwoDevices(day);
       final winner0 = (await db.getMetricOrigins(
         'hrv_records',
         day,
       ))['resting_heart_rate']?.source;
       final other = winner0 == 'whoop' ? 'garmin_api' : 'whoop';
-      final expectedBpm = other == 'whoop' ? 45 : 52;
+      final expectedRhr = other == 'whoop' ? 45 : 52;
+      final expectedHrv = other == 'whoop' ? 60 : 50;
 
-      final container = ProviderContainer(
-        overrides: [databaseProvider.overrideWithValue(db)],
-      );
-      addTearDown(container.dispose);
-      await container.read(sourcePriorityProvider.future);
-      // Move the other device to the top of the sleep group.
-      final order = container.read(sourcePriorityProvider).requireValue;
-      await container
+      final c = makeContainer();
+      await c.read(sourcePriorityProvider.future);
+      final order = c.read(sourcePriorityProvider).requireValue;
+      await c
           .read(sourcePriorityProvider.notifier)
           .reorder(SourceGroup.sleep, order['sleep']!.indexOf(other), 0);
 
-      // The re-pick must now prefer the promoted device.
-      final origins1 = await db.getMetricOrigins('hrv_records', day);
-      expect(origins1['resting_heart_rate']?.source, other);
-      expect((await db.getHrvForDate(day))!.restingHeartRate, expectedBpm);
+      final origins = await db.getMetricOrigins('hrv_records', day);
+      expect(origins['resting_heart_rate']?.source, other);
+      expect(origins['hrv_last_night']?.source, other);
+      final row = await db.getHrvForDate(day);
+      expect(row!.restingHeartRate, expectedRhr);
+      expect(row.hrvLastNight, expectedHrv);
+    },
+  );
+
+  test('reset re-picks the winner from the default order', () async {
+    final day = DateTime(2026, 12, 10);
+    await seedTwoDevices(day);
+    final c = makeContainer();
+    await c.read(sourcePriorityProvider.future);
+    // Put Ownoop first, then reset back to defaults.
+    final sleep = c.read(sourcePriorityProvider).requireValue['sleep']!;
+    await c
+        .read(sourcePriorityProvider.notifier)
+        .reorder(SourceGroup.sleep, sleep.indexOf('whoop'), 0);
+    expect(
+      (await db.getMetricOrigins(
+        'hrv_records',
+        day,
+      ))['resting_heart_rate']?.source,
+      'whoop',
+    );
+    await c.read(sourcePriorityProvider.notifier).reset();
+    // Defaults rank garmin above whoop, so garmin wins again.
+    expect(
+      (await db.getMetricOrigins(
+        'hrv_records',
+        day,
+      ))['resting_heart_rate']?.source,
+      'garmin_api',
+    );
+  });
+
+  test(
+    'a non-sleep reorder redraws but does not change HRV/RHR winners',
+    () async {
+      final day = DateTime(2026, 12, 10);
+      await seedTwoDevices(day);
+      final before = (await db.getMetricOrigins(
+        'hrv_records',
+        day,
+      ))['resting_heart_rate']?.source;
+      final c = makeContainer();
+      await c.read(sourcePriorityProvider.future);
+      final tick = c.read(syncStatusListenerProvider);
+      await c
+          .read(sourcePriorityProvider.notifier)
+          .reorder(SourceGroup.activity, 0, 2);
+      // Views still redraw.
+      expect(c.read(syncStatusListenerProvider), greaterThan(tick));
+      // But the sleep-group metrics are untouched.
+      expect(
+        (await db.getMetricOrigins(
+          'hrv_records',
+          day,
+        ))['resting_heart_rate']?.source,
+        before,
+      );
+    },
+  );
+
+  test(
+    'a priority change still redraws when the database re-pick fails',
+    () async {
+      // A closed database makes reapplyHrvNightPriority throw; the error must
+      // be swallowed and the view still redrawn.
+      final broken = AppDatabase(
+        NativeDatabase.memory(),
+        metricPriorityReader: priorityForGroup,
+      );
+      await broken.close();
+      final c = ProviderContainer(
+        overrides: [databaseProvider.overrideWithValue(broken)],
+      );
+      addTearDown(c.dispose);
+      await c.read(sourcePriorityProvider.future);
+      final before = c.read(syncStatusListenerProvider);
+      await c.read(sourcePriorityProvider.notifier).reset();
+      expect(c.read(syncStatusListenerProvider), greaterThan(before));
     },
   );
 }
