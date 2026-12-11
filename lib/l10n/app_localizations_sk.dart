@@ -11890,4 +11890,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Vymazané: $count hodnôt tepu.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (výskum)';
 }

@@ -96,9 +96,9 @@ Future<int> deleteOwnoopDataBefore(
   final before = cutoff.millisecondsSinceEpoch ~/ 1000;
   await for (final entry in directory.list(recursive: true)) {
     if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-    final json =
-        jsonDecode(utf8.decode(gzip.decode(await entry.readAsBytes())))
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      utf8.decode(gzip.decode(await entry.readAsBytes())),
+    ) as Map<String, dynamic>;
     final family = DeviceFamily.fromStorageName(json['family'] as String);
     final frames = [
       for (final f in json['frames'] as List) base64Decode(f as String),
@@ -152,30 +152,7 @@ Future<int> importOwnoopNights(
       n.date,
   };
   final recent = DateTime(clock.year, clock.month, clock.day - 1);
-  final path = directory.path;
-  final nights = await Isolate.run(() {
-    final records = <OwnoopSensorRecord>[];
-    final dir = Directory(path);
-    if (!dir.existsSync()) return const <OwnoopNight>[];
-    for (final entry in dir.listSync(recursive: true)) {
-      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-      final json =
-          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
-              as Map<String, dynamic>;
-      final family = DeviceFamily.fromStorageName(json['family'] as String);
-      for (final f in json['frames'] as List) {
-        final bytes = base64Decode(f as String);
-        // Only the per-second records carry beats.
-        if (bytes.length <= ownoopHeaderSize(family) ||
-            bytes[ownoopHeaderSize(family)] != 47) {
-          continue;
-        }
-        final packet = OwnoopPacket.decode(bytes, family);
-        if (packet.sensor(now: clock) case final r?) records.add(r);
-      }
-    }
-    return ownoopNights(records, now: clock);
-  });
+  final nights = await readOwnoopNights(directory, now: clock);
   var saved = 0;
   for (final n in nights) {
     final hrv = n.hrv;
@@ -205,4 +182,36 @@ Future<int> importOwnoopNights(
     saved++;
   }
   return saved;
+}
+
+/// Source-specific night metrics for comparisons, independent of priority.
+Future<List<OwnoopNight>> readOwnoopNights(
+  Directory directory, {
+  DateTime? now,
+}) async {
+  final clock = now ?? DateTime.now();
+  final path = directory.path;
+  return Isolate.run(() {
+    final records = <OwnoopSensorRecord>[];
+    final dir = Directory(path);
+    if (!dir.existsSync()) return const <OwnoopNight>[];
+    for (final entry in dir.listSync(recursive: true)) {
+      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
+      final json = jsonDecode(
+        utf8.decode(gzip.decode(entry.readAsBytesSync())),
+      ) as Map<String, dynamic>;
+      final family = DeviceFamily.fromStorageName(json['family'] as String);
+      for (final f in json['frames'] as List) {
+        final bytes = base64Decode(f as String);
+        // Only the per-second records carry beats.
+        if (bytes.length <= ownoopHeaderSize(family) ||
+            bytes[ownoopHeaderSize(family)] != 47) {
+          continue;
+        }
+        final packet = OwnoopPacket.decode(bytes, family);
+        if (packet.sensor(now: clock) case final r?) records.add(r);
+      }
+    }
+    return ownoopNights(records, now: clock);
+  });
 }

@@ -4889,5 +4889,6 @@
   "ownoopDeleteOlder": "Elimina dades anteriors de la polsera en aquest telèfon…",
   "ownoopDeleteOlderHint": "Per a dades que va portar una polsera de segona mà: treu la seva freqüència cardíaca anterior a aquest moment dels teus gràfics i el seu historial en brut d’aquest telèfon. Les dades d’altres dispositius es mantenen.",
   "ownoopDeleteOlderConfirm": "Vols eliminar les dades de la polsera anteriors al {time}?",
-  "ownoopDeletedOlder": "Eliminats: {count} valors de freqüència cardíaca."
+  "ownoopDeletedOlder": "Eliminats: {count} valors de freqüència cardíaca.",
+  "bpOwnoopLegend": "Ownoop (recerca)"
 }

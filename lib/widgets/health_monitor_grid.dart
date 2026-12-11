@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import '../providers/health_monitor_alerts_provider.dart';
 import '../providers/health_monitor_trends_provider.dart';
+import '../providers/ownoop_night_provider.dart';
 
 import 'package:flutter/material.dart';
 
@@ -33,6 +34,30 @@ class HealthMonitorGrid extends ConsumerWidget {
         <HealthMetric>{};
     final trends = ref.watch(healthMonitorTrendsProvider(date));
     final hrvSource = ref.watch(hrvNightSourceProvider(date)).valueOrNull;
+    final ownoopNight = ref
+        .watch(ownoopNightMetricsProvider)
+        .valueOrNull
+        ?.where((n) => DateUtils.isSameDay(n.day, date))
+        .firstOrNull;
+    final ownoopHrv = ref.watch(ownoopHrvForDateProvider(date)).valueOrNull;
+    final hrvHelper = [
+      if (hrvSource != null) dataSourceName(hrvSource),
+      if (ownoopHrv != null &&
+          (hrvSource == null || dataSourceName(hrvSource) != 'Ownoop'))
+        'Ownoop ${valueText(ownoopHrv, 0)} ms',
+    ].join(' · ');
+    String? ownoopHelper(String metric) {
+      final value = switch (metric) {
+        'rhr' => ownoopNight?.restingHr,
+        'skin_temp' => ownoopNight?.skinTempDelta,
+        _ => null,
+      };
+      if (value == null) return null;
+      final temp = metric == 'skin_temp';
+      final sign = temp && value >= .05 ? '+' : '';
+      return 'Ownoop $sign${valueText(value, temp ? 1 : 0)} ${temp ? '°C' : 'bpm'}';
+    }
+
     final sleepScore = ref.watch(dayScoresProvider(date)).valueOrNull?.sleep;
     final need = sleepScore?.need;
     final values = <String, (HealthMetric, num?, String)>{
@@ -61,7 +86,8 @@ class HealthMonitorGrid extends ConsumerWidget {
           final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
           final height = math.max(
             columns == 2 ? width / 2.05 : 0.0,
-            90.0 * math.max(1.0, textScale),
+            (ownoopHrv == null && ownoopNight == null ? 90.0 : 104.0) *
+                math.max(1.0, textScale),
           );
           return Wrap(
             spacing: 8,
@@ -108,7 +134,7 @@ class HealthMonitorGrid extends ConsumerWidget {
                       higherIsBetter: const {'hrv', 'spo2'}.contains(e.key),
                       deviationIsBad: e.key == 'skin_temp',
                       helper: e.value.$2 == null
-                          ? context.l10n.metricNoReading
+                          ? ownoopHelper(e.key) ?? context.l10n.metricNoReading
                           : e.key == 'sleep'
                           ? sleepScore?.needSource ==
                                     SleepNeedSource.deviceEstimate
@@ -117,9 +143,9 @@ class HealthMonitorGrid extends ConsumerWidget {
                           : e.key == 'steps'
                           ? context.l10n.metricStepGoal
                           // Devices measure HRV differently: say which one.
-                          : e.key == 'hrv' && hrvSource != null
-                          ? dataSourceName(hrvSource)
-                          : null,
+                          : e.key == 'hrv' && hrvHelper.isNotEmpty
+                          ? hrvHelper
+                          : ownoopHelper(e.key),
                       value: e.key == 'sleep' && need != null
                           ? '${need.inHours}h ${(need.inMinutes % 60).toString().padLeft(2, '0')}min'
                           // Skin temperature is a shift from the baseline:

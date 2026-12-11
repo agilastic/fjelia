@@ -11946,4 +11946,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Usunięto: $count wartości tętna.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (badania)';
 }

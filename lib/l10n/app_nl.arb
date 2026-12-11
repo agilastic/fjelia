@@ -6052,5 +6052,6 @@
   "ownoopDeleteOlder": "Eerdere banddata op deze telefoon verwijderen…",
   "ownoopDeleteOlderHint": "Voor data die een tweedehands band meebracht: verwijdert de hartslag van vóór dit moment uit je grafieken en de ruwe geschiedenis op deze telefoon. Data van andere apparaten blijven.",
   "ownoopDeleteOlderConfirm": "Data van de band van vóór {time} verwijderen?",
-  "ownoopDeletedOlder": "Verwijderd: {count} hartslagwaarden."
+  "ownoopDeletedOlder": "Verwijderd: {count} hartslagwaarden.",
+  "bpOwnoopLegend": "Ownoop (onderzoek)"
 }

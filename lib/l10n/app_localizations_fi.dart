@@ -11869,4 +11869,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Poistettu: $count sykearvoa.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (tutkimus)';
 }

@@ -4889,5 +4889,6 @@
   "ownoopDeleteOlder": "Elimina i dati precedenti del bracciale su questo telefono…",
   "ownoopDeleteOlderHint": "Per i dati portati da un bracciale usato: rimuove la sua frequenza cardiaca precedente a questo momento dai tuoi grafici e la sua cronologia grezza su questo telefono. I dati degli altri dispositivi restano.",
   "ownoopDeleteOlderConfirm": "Eliminare i dati del bracciale precedenti al {time}?",
-  "ownoopDeletedOlder": "Eliminati: {count} valori di frequenza cardiaca."
+  "ownoopDeletedOlder": "Eliminati: {count} valori di frequenza cardiaca.",
+  "bpOwnoopLegend": "Ownoop (ricerca)"
 }

@@ -4889,5 +4889,6 @@
   "ownoopDeleteOlder": "Vymazať staršie údaje náramku v tomto telefóne…",
   "ownoopDeleteOlderHint": "Pre údaje, ktoré priniesol použitý náramok: odstráni jeho tep pred týmto časom z vašich grafov a jeho surovú históriu v tomto telefóne. Údaje iných zariadení zostanú.",
   "ownoopDeleteOlderConfirm": "Vymazať údaje náramku pred {time}?",
-  "ownoopDeletedOlder": "Vymazané: {count} hodnôt tepu."
+  "ownoopDeletedOlder": "Vymazané: {count} hodnôt tepu.",
+  "bpOwnoopLegend": "Ownoop (výskum)"
 }

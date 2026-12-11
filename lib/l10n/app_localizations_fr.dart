@@ -11932,4 +11932,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Supprimées : $count valeurs de fréquence cardiaque.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (recherche)';
 }

@@ -4922,5 +4922,6 @@
   "ownoopDeleteOlder": "Frühere Armbanddaten auf diesem Telefon löschen…",
   "ownoopDeleteOlderHint": "Für Daten, die ein gebrauchtes Armband mitgebracht hat: entfernt seine Pulswerte vor diesem Zeitpunkt aus deinen Diagrammen und seinen Rohverlauf auf diesem Telefon. Daten anderer Geräte bleiben.",
   "ownoopDeleteOlderConfirm": "Daten des Armbands vor {time} löschen?",
-  "ownoopDeletedOlder": "Gelöscht: {count} Pulswerte."
+  "ownoopDeletedOlder": "Gelöscht: {count} Pulswerte.",
+  "bpOwnoopLegend": "Ownoop (Forschung)"
 }

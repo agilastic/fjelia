@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:fjelia/providers/blood_pressure_insights_provider.dart';
+import 'package:fjelia/providers/ownoop_bp_provider.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/services/blood_pressure_chart_data.dart';
 import 'package:drift/native.dart';
@@ -25,6 +29,133 @@ BpMeasurement reading(DateTime date, int sys, int dia) => BpMeasurement(
 );
 
 void main() {
+  testWidgets('Ownoop research series remains in the fullscreen chart', (
+    tester,
+  ) async {
+    final day = DateTime(2026, 12, 10);
+    final points = <BpPoint>[
+      (at: day.add(const Duration(hours: 23)), systolic: 129, diastolic: 77),
+    ];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: bpVariationBuckets(
+              [],
+              day,
+              day.add(const Duration(days: 1)),
+              BpPeriod.day,
+            ),
+            period: BpPeriod.day,
+            ownoop: points,
+            now: day,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Ownoop (research)'), findsOneWidget);
+    expect(find.text('No measurements in this period'), findsNothing);
+    await tester.tap(find.byIcon(Icons.fullscreen_rounded));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<BpVariationChart>(find.byType(BpVariationChart).last)
+          .ownoop,
+      points,
+    );
+    expect(find.text('Ownoop (research)'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('BP chart stays mounted during repeated sync refreshes', (
+    tester,
+  ) async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 2, 10);
+    final refresh = StateProvider<int>((ref) => 0);
+    final data = (
+      summary: null,
+      buckets: bpVariationBuckets(
+        [reading(day.add(const Duration(hours: 9)), 125, 75)],
+        day,
+        day.add(const Duration(days: 1)),
+        BpPeriod.day,
+      ),
+      reference: <BpPoint>[],
+      cuff: <BpPoint>[],
+    );
+    final pending =
+        Completer<
+          ({
+            Null summary,
+            List<BpVariationBucket> buckets,
+            List<BpPoint> reference,
+            List<BpPoint> cuff,
+          })
+        >();
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        offlineBpProvider.overrideWith((ref) async => OfflineBp.none),
+        ownoopBpProvider.overrideWith((ref) async => []),
+        archiveCuffReadingsProvider.overrideWith((ref) async => []),
+        bloodPressureInsightsProvider.overrideWith(
+          (ref, request) =>
+              ref.watch(refresh) == 0 ? Future.value(data) : pending.future,
+        ),
+      ],
+    );
+    container.read(selectedDateProvider.notifier).state = day;
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: BpScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byType(BpVariationChart),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final element = tester.element(find.byType(BpVariationChart));
+    for (var i = 0; i < 5; i++) {
+      container.read(refresh.notifier).state++;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(find.byType(BpVariationChart), findsOneWidget);
+      expect(
+        identical(tester.element(find.byType(BpVariationChart)), element),
+        isTrue,
+      );
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+    }
+    pending.complete(data);
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+    container.dispose();
+    await db.close();
+  });
+
   test('BP axis fits the readings closely, on steps of 5, with a nonzero '
       'span', () {
     final normal = BpAxisRange.fromValues([75, 125]);
@@ -196,6 +327,11 @@ void main() {
           .length,
       7,
     );
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Month')),
+      alignment: .5,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(

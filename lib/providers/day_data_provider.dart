@@ -354,6 +354,27 @@ final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
   return sources.values.firstOrNull;
 });
 
+/// A separate Ownoop comparison for the selected night, without changing the
+/// preferred summary value or starting imports from other device archives.
+final ownoopHrvForDateProvider = FutureProvider.family<double?, DateTime>((
+  ref,
+  date,
+) async {
+  ref.watch(syncStatusListenerProvider);
+  final db = ref.watch(databaseProvider);
+  final day = DateTime(date.year, date.month, date.day);
+  final next = DateTime(date.year, date.month, date.day + 1);
+  final row =
+      await (db.select(db.hrvNightSources)..where(
+            (t) =>
+                t.source.equals('whoop') &
+                t.date.isBiggerOrEqualValue(day) &
+                t.date.isSmallerThanValue(next),
+          ))
+          .getSingleOrNull();
+  return row?.rmssd;
+});
+
 final hrvRangeProvider = FutureProvider.family<List<HrvRecord>, int>((
   ref,
   days,

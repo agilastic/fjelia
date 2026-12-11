@@ -11931,4 +11931,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Gelöscht: $count Pulswerte.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (Forschung)';
 }

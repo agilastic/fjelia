@@ -4889,5 +4889,6 @@
   "ownoopDeleteOlder": "Poista rannekkeen aiemmat tiedot tästä puhelimesta…",
   "ownoopDeleteOlderHint": "Käytetyn rannekkeen mukana tulleille tiedoille: poistaa sen sykkeen ennen tätä hetkeä kaavioistasi ja sen raakahistorian tästä puhelimesta. Muiden laitteiden tiedot säilyvät.",
   "ownoopDeleteOlderConfirm": "Poistetaanko rannekkeen tiedot ennen {time}?",
-  "ownoopDeletedOlder": "Poistettu: {count} sykearvoa."
+  "ownoopDeletedOlder": "Poistettu: {count} sykearvoa.",
+  "bpOwnoopLegend": "Ownoop (tutkimus)"
 }

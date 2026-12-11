@@ -3,6 +3,7 @@ import '../../l10n/formats.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/blood_pressure_insights_provider.dart';
 import '../../providers/offline_bp_provider.dart';
+import '../../providers/ownoop_bp_provider.dart';
 import '../../services/offline_bp_readings.dart';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
@@ -63,6 +64,7 @@ class _BpState extends ConsumerState<BpScreen> {
       bloodPressureInsightsProvider((start: start, end: end, period: period)),
     );
     final offlineBp = ref.watch(offlineBpProvider).valueOrNull;
+    final ownoopBp = ref.watch(ownoopBpProvider).valueOrNull;
     List<BpPoint> inPeriod(List<OfflineBpEstimate> estimates) => [
       for (final e in estimates)
         if (!e.recording.start.toLocal().isBefore(start) &&
@@ -304,9 +306,12 @@ class _BpState extends ConsumerState<BpScreen> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                if (state.isLoading)
-                  const LinearProgressIndicator()
-                else if (state.hasError)
+                if (state.isLoading && !state.hasValue)
+                  const SizedBox(
+                    height: 366,
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (state.hasError && !state.hasValue)
                   DataError(state.error!)
                 else
                   BpVariationChart(
@@ -315,6 +320,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     offline: offline,
                     reference: state.valueOrNull?.reference ?? const [],
                     cuff: cuff,
+                    ownoop: inPeriod(ownoopBp ?? const []),
                   ),
               ],
             ),

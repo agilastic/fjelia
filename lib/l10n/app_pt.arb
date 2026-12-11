@@ -6052,5 +6052,6 @@
   "ownoopDeleteOlder": "Apagar dados anteriores da pulseira neste telemóvel…",
   "ownoopDeleteOlderHint": "Para dados que uma pulseira usada trouxe: remove a frequência cardíaca anterior a este momento dos teus gráficos e o histórico em bruto neste telemóvel. Os dados de outros dispositivos ficam.",
   "ownoopDeleteOlderConfirm": "Apagar os dados da pulseira anteriores a {time}?",
-  "ownoopDeletedOlder": "Apagados: {count} valores de frequência cardíaca."
+  "ownoopDeletedOlder": "Apagados: {count} valores de frequência cardíaca.",
+  "bpOwnoopLegend": "Ownoop (investigação)"
 }

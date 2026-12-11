@@ -11826,4 +11826,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Slettet: $count pulsværdier.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (forskning)';
 }

@@ -6509,5 +6509,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "bpOwnoopLegend": "Ownoop (research)",
+  "@bpOwnoopLegend": {"description": "Chart legend for experimental blood pressure estimated from Ownoop optical data"}
 }

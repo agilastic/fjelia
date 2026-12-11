@@ -9,6 +9,7 @@ import 'package:fjelia/services/pro_analysis.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:fjelia/providers/health_monitor_alerts_provider.dart';
+import 'package:fjelia/providers/ownoop_night_provider.dart';
 import 'package:fjelia/widgets/app_widgets.dart' show HistoryChart, SectionCard;
 import 'package:fjelia/widgets/health_monitor_grid.dart';
 import 'package:fjelia/widgets/metric_card.dart';
@@ -287,9 +288,8 @@ void main() {
         final image = await boundary.toImage(pixelRatio: 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await Directory(output).create(recursive: true);
-        await File(
-          '$output/$name.png',
-        ).writeAsBytes(bytes!.buffer.asUint8List());
+        await File('$output/$name.png')
+            .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
       await tester.pumpAndSettle();
@@ -1127,6 +1127,80 @@ void main() {
     },
   );
   testWidgets(
+    'Health Monitor shows Ownoop night metrics beside preferred values for that day',
+    (tester) async {
+      final day = DateTime(2026, 12, 11);
+      await db.upsertHrv(
+        HrvRecordsCompanion(
+          date: Value(day),
+          hrvLastNight: const Value(55),
+          restingHeartRate: const Value(49),
+          skinTempDelta: const Value(.1),
+          source: const Value('garmin'),
+        ),
+      );
+      await db.saveHrvNight(day, 'whoop', 42);
+      await db.saveHrvNight(day.subtract(const Duration(days: 1)), 'whoop', 99);
+      await render(
+        tester,
+        const SingleChildScrollView(child: HealthMonitorGrid()),
+        'health-monitor-ownoop',
+        extra: [
+          ownoopNightMetricsProvider.overrideWith(
+            (ref) async => [
+              (
+                start: day.subtract(const Duration(hours: 8)),
+                end: day,
+                day: day,
+                hrv: null,
+                restingHr: 48.0,
+                skinTempC: 33.0,
+                skinTempDelta: .2,
+              ),
+              (
+                start: day.subtract(const Duration(hours: 32)),
+                end: day.subtract(const Duration(days: 1)),
+                day: day.subtract(const Duration(days: 1)),
+                hrv: null,
+                restingHr: 46.0,
+                skinTempC: 32.6,
+                skinTempDelta: -.2,
+              ),
+            ],
+          ),
+        ],
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(HealthMonitorGrid)),
+      );
+      container.read(selectedDateProvider.notifier).state = day;
+      await tester.pumpAndSettle();
+      final tile = tester.widget<MetricCard>(
+        find.byWidgetPredicate(
+          (w) => w is MetricCard && w.label == HealthMetric.hrv.label,
+        ),
+      );
+      expect(tile.value, '55');
+      expect(tile.helper, 'Garmin · Ownoop 42 ms');
+      MetricCard card(HealthMetric metric) => tester.widget<MetricCard>(
+        find.byWidgetPredicate(
+          (w) => w is MetricCard && w.label == metric.label,
+        ),
+      );
+      expect(card(HealthMetric.rhr).value, '49');
+      expect(card(HealthMetric.rhr).helper, 'Ownoop 48 bpm');
+      expect(card(HealthMetric.skinTemperature).value, '+0.1');
+      expect(card(HealthMetric.skinTemperature).helper, 'Ownoop +0.2 °C');
+      container.read(selectedDateProvider.notifier).state = day.subtract(
+        const Duration(days: 1),
+      );
+      await tester.pumpAndSettle();
+      expect(card(HealthMetric.skinTemperature).helper, 'Ownoop -0.2 °C');
+      expect(card(HealthMetric.rhr).helper, 'Ownoop 46 bpm');
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
     'Health Monitor values open details with 14 and 30 day autoscaled charts',
     (tester) async {
       await render(
@@ -1506,9 +1580,8 @@ void main() {
     );
     expect(find.text(ownoopConnectionLabel), findsNothing);
     final gym = find.text(
-      AppLocalizations.of(
-        tester.element(find.byType(ConnectedServicesPage)),
-      ).gymTitle,
+      AppLocalizations.of(tester.element(find.byType(ConnectedServicesPage)))
+          .gymTitle,
     );
     await tester.scrollUntilVisible(
       gym,
@@ -2593,9 +2666,8 @@ void main() {
       150,
       140,
     );
-    final tomorrow = DateUtils.dateOnly(
-      DateTime.now(),
-    ).add(const Duration(days: 1));
+    final tomorrow = DateUtils.dateOnly(DateTime.now())
+        .add(const Duration(days: 1));
     await (db.update(db.trainingSessions)
           ..where((t) => t.id.equals(session.id)))
         .write(TrainingSessionsCompanion(sessionDate: Value(tomorrow)));
@@ -2677,9 +2749,8 @@ void main() {
       40,
       43,
     );
-    var original = DateUtils.dateOnly(
-      DateTime.now(),
-    ).add(const Duration(days: 1));
+    var original = DateUtils.dateOnly(DateTime.now())
+        .add(const Duration(days: 1));
     while (original.weekday != DateTime.tuesday) {
       original = DateTime(original.year, original.month, original.day + 1);
     }

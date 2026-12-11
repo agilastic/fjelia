@@ -52,6 +52,9 @@ class OwnoopSyncService {
   final OwnoopTransport transport;
   final OwnoopHistorySink sink;
   final Future<void> Function(OwnoopDevice)? onConnected;
+
+  /// Notify once after transfer cleanup if any chunk was persisted, including
+  /// partial progress before failure or cancellation. Never for discard mode.
   final void Function()? onStored;
   final DateTime Function() _clock;
   final Duration idleTimeout, clockTimeout;
@@ -72,7 +75,7 @@ class OwnoopSyncService {
   DateTime? _clockAt;
   Object? _failure;
   bool _active = false, _disposed = false, _discard = false;
-  bool _memFaultLogged = false;
+  bool _memFaultLogged = false, _stored = false;
 
   /// The strap's own log text not yet ended by a newline.
   String _console = '';
@@ -204,6 +207,7 @@ class OwnoopSyncService {
     _assemblers.clear();
     _chunk.clear();
     _chunkBytes = 0;
+    _stored = false;
     _complete = Completer<void>();
     _complete!.future.ignore();
     state = const OwnoopSyncState();
@@ -345,10 +349,14 @@ class OwnoopSyncService {
       _idle?.cancel();
       await _subscription?.cancel();
       _subscription = null;
-      await transport.close();
-      await _queue;
-      _chunk.clear();
-      _chunkBytes = 0;
+      try {
+        await transport.close();
+        await _queue;
+      } finally {
+        _chunk.clear();
+        _chunkBytes = 0;
+        if (_stored) onStored?.call();
+      }
     }
   }
 
@@ -526,20 +534,38 @@ class OwnoopSyncService {
     _idle?.cancel();
     final packets = List<OwnoopPacket>.unmodifiable(_chunk);
     final samples = _discard ? 0 : await sink.save(_device!, packets, _clock());
+    if (!_discard && packets.isNotEmpty) _stored = true;
     _chunk.clear();
     _chunkBytes = 0;
     if (!_active || _failure != null || _disposed) return;
     // History records (type 47) by version: the extra data shows as v20/v21.
     final types = <String, int>{};
-    var v20samples = 0;
+    var v20values = 0;
+    final opticalCounts = <String, int>{};
+    int? firstOpticalSecond, lastOpticalSecond;
     for (final p in packets) {
       final key = p.type == 47 ? '47v${p.sequence}' : '${p.type}';
       types[key] = (types[key] ?? 0) + 1;
-      // v20: five 422-byte blocks from byte 18 of the payload; each block's
-      // first byte is its sample count. Sum them to count optical samples.
-      if (p.type == 47 && p.sequence == 20 && p.bytes.length >= 2136) {
-        for (var blk = 0; blk < 5; blk++) {
-          v20samples += p.bytes[26 + blk * 422];
+      // Each R20 block's count applies to EACH of its two physical slots.
+      // Counts and strap time distinguish populated block 0 from old history;
+      // total scalar values across frames do not establish a sampling rate.
+      if (_device!.family == DeviceFamily.ownoop5 &&
+          (p.type == 47 || p.type == 43) &&
+          p.sequence == 20 &&
+          p.bytes.length == 2140) {
+        final counts = [
+          for (var blk = 0; blk < 5; blk++) p.bytes[26 + blk * 422],
+        ];
+        final pattern =
+            '${p.type == 47 ? 'history' : 'live'}[${counts.join(',')}]';
+        opticalCounts[pattern] = (opticalCounts[pattern] ?? 0) + 1;
+        v20values += 2 * counts.reduce((a, b) => a + b);
+        final second = ownoopU32(p.bytes, 15);
+        if (firstOpticalSecond == null || second < firstOpticalSecond) {
+          firstOpticalSecond = second;
+        }
+        if (lastOpticalSecond == null || second > lastOpticalSecond) {
+          lastOpticalSecond = second;
         }
       }
     }
@@ -547,13 +573,24 @@ class OwnoopSyncService {
       '[Ownoop] chunk ${state.chunks + 1}: ${packets.length} frames '
       '${_discard ? 'discarded' : 'saved, $samples heart-rate samples'} '
       '(types ${types.entries.map((e) => '${e.key}×${e.value}').join(' ')}'
-      '${v20samples > 0 ? ', v20 optical samples $v20samples' : ''})',
+      '${opticalCounts.isNotEmpty ? ', R20 scalar values $v20values' : ''})',
     );
+    if (opticalCounts.isNotEmpty) {
+      String utc(int seconds) => DateTime.fromMillisecondsSinceEpoch(
+        seconds * 1000,
+        isUtc: true,
+      ).toIso8601String();
+      log(
+        '[Ownoop] R20 per-slot counts: '
+        '${opticalCounts.entries.take(4).map((e) => '${e.key}×${e.value}').join(' ')}'
+        '${opticalCounts.length > 4 ? ' (${opticalCounts.length} patterns total)' : ''}'
+        ' · strap UTC ${utc(firstOpticalSecond!)} to ${utc(lastOpticalSecond!)}',
+      );
+    }
     _emit(
       frames: state.frames + packets.length,
       samples: state.samples + samples,
     );
-    if (!_discard) onStored?.call();
     _armIdle();
   }
 

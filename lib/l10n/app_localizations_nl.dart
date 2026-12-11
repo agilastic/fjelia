@@ -11907,4 +11907,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Verwijderd: $count hartslagwaarden.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (onderzoek)';
 }

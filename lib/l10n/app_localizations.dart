@@ -20210,6 +20210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted: {count} heart-rate values.'**
   String ownoopDeletedOlder(int count);
+
+  /// Chart legend for experimental blood pressure estimated from Ownoop optical data
+  ///
+  /// In en, this message translates to:
+  /// **'Ownoop (research)'**
+  String get bpOwnoopLegend;
 }
 
 class _AppLocalizationsDelegate

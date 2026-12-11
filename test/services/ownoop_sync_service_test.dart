@@ -201,14 +201,53 @@ void main() {
   );
 
   test(
-    'cancellation during storage suppresses ACK after storage completes',
+    'multiple saved chunks refresh once after transfer completion',
     () async {
-      final strap = _Strap(DeviceFamily.ownoop5);
-      final sink = _Sink()..release = Completer<void>();
+      final strap = _Strap(DeviceFamily.ownoop5)..finish = false;
+      final sink = _Sink();
+      var refreshed = 0;
       final service = OwnoopSyncService(
         strap,
         sink,
         clock: () => ownoopTestNow,
+        onStored: () => refreshed++,
+      );
+      final running = service.sync(_device(strap.family));
+      Future<void> waitForAcks(int count) async {
+        for (var i = 0; i < 100; i++) {
+          if (strap.commands.where((p) => p.code == 23).length >= count) return;
+          await Future<void>.delayed(const Duration(milliseconds: 1));
+        }
+        fail('history block was not acknowledged');
+      }
+
+      await waitForAcks(1);
+      expect(refreshed, 0);
+      strap.emit(ownoopTestMetadata(strap.family, 1));
+      strap.emit(ownoopTestHistory(strap.family));
+      strap.emit(ownoopTestMetadata(strap.family, 2));
+      await waitForAcks(2);
+      expect(sink.saved, hasLength(2));
+      expect(refreshed, 0);
+      strap.emit(ownoopTestMetadata(strap.family, 3));
+      await running;
+      expect(refreshed, 1);
+      await service.dispose();
+      await strap.stream.close();
+    },
+  );
+
+  test(
+    'cancellation during storage suppresses ACK after storage completes',
+    () async {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      final sink = _Sink()..release = Completer<void>();
+      var refreshed = 0;
+      final service = OwnoopSyncService(
+        strap,
+        sink,
+        clock: () => ownoopTestNow,
+        onStored: () => refreshed++,
       );
       final running = service.sync(_device(strap.family));
       final failed = expectLater(running, throwsStateError);
@@ -219,6 +258,8 @@ void main() {
       await failed;
       expect(strap.commands.where((p) => p.code == 23), isEmpty);
       expect(service.state.lastSync, isNull);
+      expect(sink.saved, hasLength(1));
+      expect(refreshed, 1);
       await service.dispose();
       await strap.stream.close();
     },

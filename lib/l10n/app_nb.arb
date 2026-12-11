@@ -4889,5 +4889,6 @@
   "ownoopDeleteOlder": "Slett tidligere bånddata på denne telefonen…",
   "ownoopDeleteOlderHint": "For data et brukt bånd hadde med seg: fjerner pulsen fra før dette tidspunktet fra grafene dine og den rå historikken på denne telefonen. Data fra andre enheter blir værende.",
   "ownoopDeleteOlderConfirm": "Slette båndets data fra før {time}?",
-  "ownoopDeletedOlder": "Slettet: {count} pulsverdier."
+  "ownoopDeletedOlder": "Slettet: {count} pulsverdier.",
+  "bpOwnoopLegend": "Ownoop (forskning)"
 }

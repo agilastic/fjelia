@@ -6052,5 +6052,6 @@
   "ownoopDeleteOlder": "Usuń wcześniejsze dane opaski z tego telefonu…",
   "ownoopDeleteOlderHint": "Dla danych, które przyniosła używana opaska: usuwa jej tętno sprzed tego momentu z twoich wykresów oraz jej surową historię z tego telefonu. Dane innych urządzeń pozostają.",
   "ownoopDeleteOlderConfirm": "Usunąć dane opaski sprzed {time}?",
-  "ownoopDeletedOlder": "Usunięto: {count} wartości tętna."
+  "ownoopDeletedOlder": "Usunięto: {count} wartości tętna.",
+  "bpOwnoopLegend": "Ownoop (badania)"
 }

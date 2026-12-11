@@ -11918,4 +11918,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String ownoopDeletedOlder(int count) {
     return 'Apagados: $count valores de frequência cardíaca.';
   }
+
+  @override
+  String get bpOwnoopLegend => 'Ownoop (investigação)';
 }
