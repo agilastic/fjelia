@@ -86,7 +86,9 @@ while pgrep -f "xcodebuild .*-scheme Runner .*archive" >/dev/null; do
   sleep 20
 done
 # An archive needs a few GB; a full disk shows up as odd Xcode errors.
-free_gb="$(df -g . | awk 'NR == 2 {print $4}')"
+# -Pk is POSIX (available in KiB, one line per filesystem): works with both
+# BSD df and a GNU df (coreutils) on PATH, unlike the BSD-only -g.
+free_gb="$(df -Pk . | awk 'NR == 2 {print int($4 / 1048576)}')"
 if [ "${free_gb:-0}" -lt 4 ]; then
   echo "Only ${free_gb} GB free; an archive needs several. Free space first, e.g. ~/Library/Developer/Xcode/DerivedData." >&2
   exit 1
