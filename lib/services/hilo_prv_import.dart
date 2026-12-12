@@ -17,6 +17,9 @@ import 'hilo_sleep_import.dart';
 const hiloPrvAlgoVersion = 1;
 const _derivation = 'prv';
 
+/// How long after a night's end its saved pulse variability may still change.
+const hiloNightFinalAfter = Duration(hours: 12);
+
 /// Saves each night's pulse rate variability (PRV) from the bracelet's
 /// recordings while it saw you asleep, as the bracelet's own night HRV
 /// beside the other devices' ([AppDatabase.saveHrvNight]). It is the
@@ -57,14 +60,22 @@ Future<int> importHiloPrv(
     )..where((t) => t.source.equals(hiloSleepSource))).get())
       n.date,
   };
-  final recent = DateTime(clock.year, clock.month, clock.day - 1);
   final windows = hiloActivityWindows(records);
   open = hiloSleepNights(windows).any((n) => !hiloNightOver(n, windows, clock));
-  final nights = [
-    for (final n in hiloSleepNights(windows))
-      if (hiloNightOver(n, windows, clock))
-        (night: n, day: _day(n.end.toLocal())),
-  ].where((n) => !done.contains(n.day) || !n.day.isBefore(recent)).toList();
+  final nights =
+      [
+            for (final n in hiloSleepNights(windows))
+              if (hiloNightOver(n, windows, clock))
+                (night: n, day: _day(n.end.toLocal())),
+          ]
+          // A saved night is final once the bracelet has had time to send all of
+          // it: its recordings come with the next transfers, not days later.
+          .where(
+            (n) =>
+                !done.contains(n.day) ||
+                clock.difference(n.night.end) < hiloNightFinalAfter,
+          )
+          .toList();
   if (nights.isEmpty) {
     await marked();
     return 0;

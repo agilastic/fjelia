@@ -169,6 +169,18 @@ void main() {
     },
   );
 
+  test('a saved night is final 12 hours after it ended', () async {
+    final day = DateTime(2026, 12, 2);
+    night(day);
+    for (final h in [1, 2, 3]) {
+      record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+    }
+    expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 2, 9)), 1);
+    // New data comes in that evening: the night is not worked out again.
+    record('evening', DateTime(2026, 12, 2, 21), 900, 1100);
+    expect(await importHiloPrv(store, db, now: DateTime(2026, 12, 2, 22)), 0);
+  });
+
   test('the night pulse variability is the bracelet\'s own night HRV, '
       'beside the watch\'s and never merged into it', () async {
     final day = DateTime(2026, 12, 2);
