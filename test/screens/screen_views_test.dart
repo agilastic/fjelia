@@ -1131,8 +1131,8 @@ void main() {
     'Health Monitor shows one value per metric with the source device below it',
     (tester) async {
       final day = DateTime(2026, 12, 11);
-      // Both devices have a whole night: the cards show one of them whole,
-      // never Garmin's HRV beside the strap's resting heart rate.
+      // Both devices have every value: each card shows the leading device's
+      // value and names it; no second device's value beside it.
       await db.upsertHrv(
         HrvRecordsCompanion(
           date: Value(day),

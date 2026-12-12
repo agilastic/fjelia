@@ -346,9 +346,10 @@ void main() {
           expect(shown.helper, name, reason: '$metric with $first leading');
         }
       }
-      // The night is one device's: with the strap leading, what it does not
-      // measure is empty, not Garmin's.
-      expect(card(labels[HealthMetric.spo2]!).helper, en.metricNoReading);
+      // What the strap does not measure comes from the next device that has
+      // it: Garmin's SpO2, named as Garmin's.
+      expect(card(labels[HealthMetric.spo2]!).value, '97');
+      expect(card(labels[HealthMetric.spo2]!).helper, 'Garmin');
     },
   );
 }
