@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/polar_h10_provider.dart';
+import '../../widgets/h10_battery.dart';
+import '../../widgets/hrv_reminder_tile.dart';
 import 'onboarding_widgets.dart';
 
 const _accent = Color(0xFFFF5A5F);
@@ -175,6 +177,13 @@ class _State extends ConsumerState<ConnectPolarH10Screen> {
               ),
               const SizedBox(height: 24),
               OnboardingInfoBox(context.l10n.wearTheStrapWithMoist2),
+              // The strap's own settings live here, not on the Bluetooth list:
+              // its battery and the reminder to measure HRV after training.
+              if (paired != null && !widget.fromOnboarding) ...[
+                const SizedBox(height: 24),
+                const PolarH10BatteryTile(),
+                const HrvReminderTile(),
+              ],
               if (paired != null) ...[
                 const SizedBox(height: 32),
                 SizedBox(

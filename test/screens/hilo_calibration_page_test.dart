@@ -152,8 +152,9 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: home,
@@ -172,42 +173,32 @@ void main() {
   String text(WidgetTester tester, String key) =>
       tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
-  testWidgets(
-    'the settings entry shows the offline calibration and the devices; its '
-    'buttons open Measure now and the 24 h measurement; there is no Hilo '
-    'cloud calibration',
-    (tester) async {
-      final s = FakeCalibration();
-      addTearDown(s.events.close);
-      await pump(
-        tester,
-        s,
-        home: const Scaffold(body: HiloCalibrationSettingsTile()),
-      );
-      expect(find.text('BP measurement (offline)'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('hilo-calibration-settings')));
-      await tester.pumpAndSettle();
-      expect(find.byType(HiloCalibrationPage), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('offline-bp-calibration')),
-        findsOneWidget,
-      );
-      expect(find.byKey(const ValueKey('offline-bp-calibrate')), findsNothing);
-      expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
-      expect(find.byKey(const ValueKey('hilo-hub-now')), findsNothing);
-      expect(find.textContaining('Standard calibration'), findsNothing);
-      expect(find.textContaining('sent to Hilo'), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('offline-bp-measure-now')));
-      await tester.pumpAndSettle();
-      expect(find.byType(HiloMeasureNowPage), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('offline-bp-24h')));
-      await tester.pumpAndSettle();
-      expect(find.byType(HiloAutoCalibrationPage), findsOneWidget);
-      expect(s.starts + s.researchStarts, 0);
-    },
-  );
+  testWidgets('the page shows the offline calibration and the devices; its '
+      'buttons open Measure now and the 24 h measurement; there is no Hilo '
+      'cloud calibration', (tester) async {
+    final s = FakeCalibration();
+    addTearDown(s.events.close);
+    await pump(tester, s);
+    expect(find.byType(HiloCalibrationPage), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('offline-bp-calibration')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('offline-bp-calibrate')), findsNothing);
+    expect(find.byKey(const ValueKey('hilo-devices')), findsOneWidget);
+    expect(find.byKey(const ValueKey('hilo-hub-now')), findsNothing);
+    expect(find.textContaining('Standard calibration'), findsNothing);
+    expect(find.textContaining('sent to Hilo'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('offline-bp-measure-now')));
+    await tester.pumpAndSettle();
+    expect(find.byType(HiloMeasureNowPage), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('offline-bp-24h')));
+    await tester.pumpAndSettle();
+    expect(find.byType(HiloAutoCalibrationPage), findsOneWidget);
+    expect(s.starts + s.researchStarts, 0);
+  });
 
   testWidgets('each page shows which pod and cuff a measurement pairs', (
     tester,

@@ -1,6 +1,7 @@
 import '../../theme/fjelia_style.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/connection_actions_provider.dart';
+import '../../providers/health_connect_provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -88,6 +89,25 @@ class _ConnectHealthScreenState extends ConsumerState<ConnectHealthScreen> {
               const _DataPointsBox(),
               const SizedBox(height: 20),
               OnboardingInfoBox(context.l10n.appleHealthDataAccess),
+              // What Fjelia writes back to Apple Health, once it is connected.
+              if (ref.watch(healthConnectPermissionProvider).valueOrNull ??
+                  false) ...[
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(context.l10n.writeHeartDataToApple),
+                  value: ref.watch(hiloWriteHealthProvider),
+                  onChanged: (_) =>
+                      ref.read(hiloWriteHealthProvider.notifier).toggle(),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(context.l10n.writeWeightDataToApple),
+                  value: ref.watch(renphoWriteHealthProvider),
+                  onChanged: (_) =>
+                      ref.read(renphoWriteHealthProvider.notifier).toggle(),
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 16),
                 OnboardingErrorBanner(_error!),
@@ -175,18 +195,23 @@ class _DataPointsBox extends StatelessWidget {
                 children: [
                   Icon(icon, size: 18, color: duo(0xFF888888, 0xFF6B7280)),
                   const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: TextStyle(color: fjInk, fontSize: 13)),
-                      Text(
-                        sub,
-                        style: TextStyle(
-                          color: duo(0xFFCCCCCC, 0xFF374151),
-                          fontSize: 11,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(color: fjInk, fontSize: 13),
                         ),
-                      ),
-                    ],
+                        Text(
+                          sub,
+                          style: TextStyle(
+                            color: duo(0xFFCCCCCC, 0xFF374151),
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

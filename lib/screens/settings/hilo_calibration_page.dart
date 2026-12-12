@@ -25,21 +25,3 @@ class HiloCalibrationPage extends ConsumerWidget {
     ),
   );
 }
-
-class HiloCalibrationSettingsTile extends StatelessWidget {
-  const HiloCalibrationSettingsTile({super.key});
-  @override
-  Widget build(BuildContext context) => SectionCard(
-    child: ListTile(
-      key: const ValueKey('hilo-calibration-settings'),
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.tune, color: mint),
-      title: Text(context.l10n.hiloCalibrationTitle),
-      subtitle: Text(context.l10n.hiloCalibrationSubtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const HiloCalibrationPage()),
-      ),
-    ),
-  );
-}

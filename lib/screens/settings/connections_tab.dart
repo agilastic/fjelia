@@ -23,7 +23,6 @@ import '../../widgets/connection_card.dart';
 import '../../widgets/garmin_push_status.dart';
 import '../../widgets/scale_pairing_tile.dart';
 import '../../widgets/bp_monitors.dart' show BpConnectionTiles;
-import '../../widgets/hrv_reminder_tile.dart';
 import '../onboarding/connect_aktiia_screen.dart';
 import '../onboarding/connect_garmin_screen.dart';
 import '../onboarding/connect_health_screen.dart';
@@ -34,7 +33,6 @@ import '../onboarding/connect_suunto_screen.dart';
 import '../onboarding/connect_mywhoosh_screen.dart';
 import '../onboarding/connect_polar_h10_screen.dart';
 import '../onboarding/connect_polar_screen.dart';
-import '../../widgets/h10_battery.dart';
 import '../../providers/indoor_recording_provider.dart';
 import '../../widgets/manual_activity_sheet.dart';
 import '../../widgets/gym_treadmill_sheet.dart';
@@ -42,7 +40,6 @@ import '../../providers/gym_treadmill_provider.dart';
 import '../../providers/ownoop_provider.dart';
 import '../onboarding/connect_ownoop_screen.dart';
 import 'computers_page.dart';
-import 'hilo_calibration_page.dart';
 import '../../providers/nearby_sync_provider.dart';
 
 /// The connections in groups: other devices and Apple Health here, the
@@ -91,18 +88,6 @@ class ConnectionsTab extends ConsumerWidget {
                   ref.watch(healthConnectPermissionProvider).valueOrNull ??
                   false,
               screen: const ConnectHealthScreen(fromOnboarding: true),
-            ),
-            SwitchListTile(
-              title: Text(context.l10n.writeHeartDataToApple),
-              value: ref.watch(hiloWriteHealthProvider),
-              onChanged: (_) =>
-                  ref.read(hiloWriteHealthProvider.notifier).toggle(),
-            ),
-            SwitchListTile(
-              title: Text(context.l10n.writeWeightDataToApple),
-              value: ref.watch(renphoWriteHealthProvider),
-              onChanged: (_) =>
-                  ref.read(renphoWriteHealthProvider.notifier).toggle(),
             ),
           ],
         ],
@@ -205,8 +190,9 @@ class ConnectedServicesPage extends ConsumerWidget {
             ),
             if (e.$1 == ConnectionType.garmin && e.$3)
               const GarminPushStatusLine(),
-            if (e.$1 == ConnectionType.bloodPressure && !communityEdition)
-              const HiloCalibrationSettingsTile(),
+            // The offline blood-pressure calibration lives where the readings
+            // are taken (the + menu's manual entry and the blood-pressure
+            // screen), not here.
             if (e.$1 == ConnectionType.coros)
               ConnectionCard(
                 label: context.l10n.gymTitle,
@@ -254,8 +240,6 @@ class BluetoothDevicesPage extends ConsumerWidget {
           screen: const ConnectPolarH10Screen(fromOnboarding: true),
           disconnect: () => ref.read(polarH10ActionsProvider).unpair(),
         ),
-        const PolarH10BatteryTile(),
-        HrvReminderTile(),
         // Paired with the phone directly, no account: its history over
         // Bluetooth.
         const SectionLabel('$ownoopConnectionLabel (BLE)'),
