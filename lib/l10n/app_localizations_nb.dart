@@ -11865,15 +11865,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get otherCuffTitle => 'Mål med en annen mansjett';
 
   @override
-  String get otherCuffRow => 'En annen mansjett, poden måler samtidig';
+  String get otherCuffRow => 'En annen mansjett, dine wearables måler samtidig';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, en standardmåler eller hvilken som helst mansjett: verdiene kalibrerer offline-estimatet som Hilo-mansjetten.';
+      'Omron, en standardmåler eller hvilken som helst mansjett: verdiene kalibrerer offline-estimatene for Hilo-poden og Ownoop-båndet.';
 
   @override
   String get otherCuffIntro =>
-      'Sitt stille, mansjett på overarmen, pod på håndleddet. Start en runde; når du blir bedt om det, mål med mansjetten din og skriv inn verdien. Tre runder med ett minutts mellomrom.';
+      'Sitt stille, mansjett på overarmen, pod og bånd på håndleddet. Start en runde; når du blir bedt om det, mål med mansjetten din og skriv inn verdien. Tre runder med ett minutts mellomrom.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11908,4 +11908,12 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Verdier fra en Omron kommer med sitt eget tidspunkt når du importerer dem; de pares også med poden.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Måler samtidig: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: optiske data (bruker batteri)';
 }

@@ -11947,15 +11947,16 @@ class AppLocalizationsCa extends AppLocalizations {
   String get otherCuffTitle => 'Mesura amb un altre maniguet';
 
   @override
-  String get otherCuffRow => 'Un altre maniguet, el pod mesura alhora';
+  String get otherCuffRow =>
+      'Un altre maniguet, els teus wearables mesuren alhora';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, un tensiòmetre estàndard o qualsevol maniguet: els seus valors calibren l\'estimació fora de línia com el maniguet Hilo.';
+      'Omron, un tensiòmetre estàndard o qualsevol maniguet: els seus valors calibren les estimacions fora de línia del pod Hilo i la polsera Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Seu quiet, maniguet al braç, pod al canell. Comença una ronda; quan t\'ho digui, mesura amb el teu maniguet i introdueix el valor. Tres rondes amb un minut d\'interval.';
+      'Seu quiet, maniguet al braç, pod i polsera al canell. Comença una ronda; quan t\'ho digui, mesura amb el teu maniguet i introdueix el valor. Tres rondes amb un minut d\'interval.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11991,4 +11992,12 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Els valors d\'un Omron arriben amb la seva pròpia hora quan els importes; també s\'emparellen amb el pod.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Mesuren alhora: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: dades òptiques (gasta bateria)';
 }

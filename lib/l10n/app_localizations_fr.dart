@@ -11964,15 +11964,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherCuffTitle => 'Mesurer avec un autre brassard';
 
   @override
-  String get otherCuffRow => 'Un autre brassard, le pod mesure en même temps';
+  String get otherCuffRow =>
+      'Un autre brassard, tes wearables mesurent en même temps';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, un tensiomètre standard ou tout brassard : ses valeurs calibrent l\'estimation hors ligne comme le brassard Hilo.';
+      'Omron, un tensiomètre standard ou tout brassard : ses valeurs calibrent les estimations hors ligne du pod Hilo et du bracelet Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Reste assis, brassard au bras, pod au poignet. Lance une manche ; quand c\'est indiqué, mesure avec ton brassard puis saisis la valeur. Trois manches à une minute d\'intervalle.';
+      'Reste assis, brassard au bras, pod et bracelet au poignet. Lance une manche ; quand c\'est indiqué, mesure avec ton brassard puis saisis la valeur. Trois manches à une minute d\'intervalle.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -12008,4 +12009,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Les valeurs d\'un Omron arrivent avec leur propre heure à l\'import ; elles sont aussi associées au pod.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Mesurent en même temps : $devices';
+  }
+
+  @override
+  String get otherCuffOptical =>
+      'Ownoop : données optiques (consomme la batterie)';
 }

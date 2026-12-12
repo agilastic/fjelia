@@ -11922,15 +11922,15 @@ class AppLocalizationsSk extends AppLocalizations {
   String get otherCuffTitle => 'Merať inou manžetou';
 
   @override
-  String get otherCuffRow => 'Iná manžeta, pod meria súčasne';
+  String get otherCuffRow => 'Iná manžeta, tvoje wearables merajú súčasne';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, štandardný tlakomer alebo akákoľvek manžeta: jej hodnoty kalibrujú offline odhad ako manžeta Hilo.';
+      'Omron, štandardný tlakomer alebo akákoľvek manžeta: jej hodnoty kalibrujú offline odhady podu Hilo a náramku Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Seď pokojne, manžeta na ramene, pod na zápästí. Spusti kolo; keď ťa vyzve, zmeraj svojou manžetou a zadaj hodnotu. Tri kolá s minútovým odstupom.';
+      'Seď pokojne, manžeta na ramene, pod a náramok na zápästí. Spusti kolo; keď ťa vyzve, zmeraj svojou manžetou a zadaj hodnotu. Tri kolá s minútovým odstupom.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11965,4 +11965,12 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Hodnoty z Omronu prichádzajú pri importe s vlastným časom; aj tie sa spárujú s podom.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Merajú súčasne: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: optické dáta (spotrebúva batériu)';
 }

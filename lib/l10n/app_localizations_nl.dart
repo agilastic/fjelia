@@ -11937,15 +11937,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get otherCuffTitle => 'Meten met een andere manchet';
 
   @override
-  String get otherCuffRow => 'Een andere manchet, de pod meet mee';
+  String get otherCuffRow => 'Een andere manchet, je wearables meten mee';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, een standaardmeter of elke manchet: de waarden kalibreren de offline schatting zoals de Hilo-manchet.';
+      'Omron, een standaardmeter of elke manchet: de waarden kalibreren de offline schattingen van de Hilo-pod en de Ownoop-band.';
 
   @override
   String get otherCuffIntro =>
-      'Zit stil, manchet om de bovenarm, pod om de pols. Start een ronde; meet wanneer daarom gevraagd wordt met je manchet en voer de waarde in. Drie rondes met een minuut ertussen.';
+      'Zit stil, manchet om de bovenarm, pod en band om de pols. Start een ronde; meet wanneer daarom gevraagd wordt met je manchet en voer de waarde in. Drie rondes met een minuut ertussen.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11981,4 +11981,12 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Waarden van een Omron komen bij het importeren met hun eigen tijd binnen; ook die worden aan de pod gekoppeld.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Meten mee: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: optische gegevens (kost batterij)';
 }

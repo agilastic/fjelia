@@ -11961,15 +11961,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get otherCuffTitle => 'Mit anderer Manschette messen';
 
   @override
-  String get otherCuffRow => 'Andere Manschette, der Pod misst mit';
+  String get otherCuffRow => 'Andere Manschette, deine Wearables messen mit';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, Standard-Messgerät oder jede Manschette: ihre Werte kalibrieren die Offline-Schätzung wie die Hilo-Manschette.';
+      'Omron, Standard-Messgerät oder jede Manschette: ihre Werte kalibrieren die Offline-Schätzungen von Hilo-Pod und Ownoop-Band.';
 
   @override
   String get otherCuffIntro =>
-      'Ruhig sitzen, Manschette am Oberarm, Pod am Handgelenk. Runde starten; wenn es so weit ist, mit deiner Manschette messen und den Wert eintragen. Drei Runden im Abstand von einer Minute.';
+      'Ruhig sitzen, Manschette am Oberarm, Pod und Band am Handgelenk. Runde starten; wenn es so weit ist, mit deiner Manschette messen und den Wert eintragen. Drei Runden im Abstand von einer Minute.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -12005,4 +12005,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Omron-Werte kommen beim Import mit ihrer eigenen Uhrzeit; auch sie werden der Pod-Aufnahme zugeordnet.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Messen mit: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: optische Daten (braucht Akku)';
 }

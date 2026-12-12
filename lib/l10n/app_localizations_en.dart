@@ -11870,15 +11870,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherCuffTitle => 'Measure with another cuff';
 
   @override
-  String get otherCuffRow => 'Another cuff, the pod measures along';
+  String get otherCuffRow => 'Another cuff, your wearables measure along';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, a standard monitor or any cuff: its readings calibrate the offline estimate like the Hilo cuff.';
+      'Omron, a standard monitor or any cuff: its readings calibrate the offline estimates of the Hilo pod and the Ownoop strap.';
 
   @override
   String get otherCuffIntro =>
-      'Sit still, cuff on the upper arm, pod on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.';
+      'Sit still, cuff on the upper arm, pod and strap on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11913,4 +11913,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'An Omron\'s readings come in with their own time when you import them; they pair with the pod too.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Measuring along: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop optical data (uses battery)';
 }

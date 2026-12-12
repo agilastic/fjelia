@@ -20262,19 +20262,19 @@ abstract class AppLocalizations {
   /// No description provided for @otherCuffRow.
   ///
   /// In en, this message translates to:
-  /// **'Another cuff, the pod measures along'**
+  /// **'Another cuff, your wearables measure along'**
   String get otherCuffRow;
 
   /// No description provided for @otherCuffRowHint.
   ///
   /// In en, this message translates to:
-  /// **'Omron, a standard monitor or any cuff: its readings calibrate the offline estimate like the Hilo cuff.'**
+  /// **'Omron, a standard monitor or any cuff: its readings calibrate the offline estimates of the Hilo pod and the Ownoop strap.'**
   String get otherCuffRowHint;
 
   /// No description provided for @otherCuffIntro.
   ///
   /// In en, this message translates to:
-  /// **'Sit still, cuff on the upper arm, pod on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.'**
+  /// **'Sit still, cuff on the upper arm, pod and strap on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.'**
   String get otherCuffIntro;
 
   /// No description provided for @otherCuffStart.
@@ -20330,6 +20330,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An Omron\'s readings come in with their own time when you import them; they pair with the pod too.'**
   String get otherCuffOmronHint;
+
+  /// No description provided for @otherCuffAlong.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring along: {devices}'**
+  String otherCuffAlong(String devices);
+
+  /// No description provided for @otherCuffOptical.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownoop optical data (uses battery)'**
+  String get otherCuffOptical;
 }
 
 class _AppLocalizationsDelegate

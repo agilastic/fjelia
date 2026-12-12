@@ -11976,15 +11976,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get otherCuffTitle => 'Pomiar innym mankietem';
 
   @override
-  String get otherCuffRow => 'Inny mankiet, pod mierzy równocześnie';
+  String get otherCuffRow =>
+      'Inny mankiet, twoje wearables mierzą równocześnie';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, standardowy ciśnieniomierz lub dowolny mankiet: jego wartości kalibrują szacunek offline jak mankiet Hilo.';
+      'Omron, standardowy ciśnieniomierz lub dowolny mankiet: jego wartości kalibrują szacunki offline poda Hilo i opaski Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Siedź spokojnie, mankiet na ramieniu, pod na nadgarstku. Rozpocznij rundę; gdy pojawi się polecenie, zmierz swoim mankietem i wpisz wynik. Trzy rundy co minutę.';
+      'Siedź spokojnie, mankiet na ramieniu, pod i opaska na nadgarstku. Rozpocznij rundę; gdy pojawi się polecenie, zmierz swoim mankietem i wpisz wynik. Trzy rundy co minutę.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -12020,4 +12021,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Wyniki z Omrona przychodzą przy imporcie z własną godziną; one też są łączone z podem.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Mierzą równocześnie: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: dane optyczne (zużywa baterię)';
 }

@@ -4898,9 +4898,9 @@
   "ownoopWhoopWarnBody": "Ak používate OpenStrap alebo inú open-source aplikáciu, alebo by ste na ňu mohli neskôr prejsť, nepripájajte náramok znova k oficiálnej aplikácii WHOOP. Môže automaticky inštalovať aktualizácie firmvéru. Odinštalujte alebo vypnite aplikáciu WHOOP, aby váš náramok neaktualizovala.",
   "ownoopWhoopWarnFirmware": "Správy o firmvéri WHOOP 5.0 / MG 50.43.1.0 a 50.43.2.0 opisujú zablokovaný prístup k údajom. Bluetooth sa stále dokáže pripojiť. OpenStrap nedokáže vydať token členstva podpísaný WHOOP, ktorý odomyká dotknuté náramky. Na riešení sa pracuje, ale zatiaľ žiadne nie je.",
   "otherCuffTitle": "Merať inou manžetou",
-  "otherCuffRow": "Iná manžeta, pod meria súčasne",
-  "otherCuffRowHint": "Omron, štandardný tlakomer alebo akákoľvek manžeta: jej hodnoty kalibrujú offline odhad ako manžeta Hilo.",
-  "otherCuffIntro": "Seď pokojne, manžeta na ramene, pod na zápästí. Spusti kolo; keď ťa vyzve, zmeraj svojou manžetou a zadaj hodnotu. Tri kolá s minútovým odstupom.",
+  "otherCuffRow": "Iná manžeta, tvoje wearables merajú súčasne",
+  "otherCuffRowHint": "Omron, štandardný tlakomer alebo akákoľvek manžeta: jej hodnoty kalibrujú offline odhady podu Hilo a náramku Ownoop.",
+  "otherCuffIntro": "Seď pokojne, manžeta na ramene, pod a náramok na zápästí. Spusti kolo; keď ťa vyzve, zmeraj svojou manžetou a zadaj hodnotu. Tri kolá s minútovým odstupom.",
   "otherCuffStart": "Spustiť kolo {round} z {rounds}",
   "otherCuffGetReady": "Pod sa pripravuje…",
   "otherCuffMeasureNow": "Teraz meraj svojou manžetou",
@@ -4909,5 +4909,7 @@
   "otherCuffPause": "Ďalšie kolo o {seconds} s",
   "otherCuffDone": "{count} meraní vykonaných s podom.",
   "otherCuffFailed": "Záznam podu sa nedokončil. Skús to znova.",
-  "otherCuffOmronHint": "Hodnoty z Omronu prichádzajú pri importe s vlastným časom; aj tie sa spárujú s podom."
+  "otherCuffOmronHint": "Hodnoty z Omronu prichádzajú pri importe s vlastným časom; aj tie sa spárujú s podom.",
+  "otherCuffAlong": "Merajú súčasne: {devices}",
+  "otherCuffOptical": "Ownoop: optické dáta (spotrebúva batériu)"
 }

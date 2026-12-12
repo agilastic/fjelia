@@ -4,33 +4,47 @@ import 'dart:isolate';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
 import 'package:fjelia_core/services/ownoop_bp.dart';
+import 'package:fjelia_core/services/ownoop_bp_fit.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import '../db/database.dart';
 import 'blood_pressure_chart_data.dart' show bpCuffTypes;
+import 'offline_bp_readings.dart' show bpOfflineType;
 
-// The decode and estimate logic lives in fjelia_core (ownoopBpFromFrames,
-// ownoopBpModelFile); fjelia_core must not touch the file system, so this
-// file reads the archive here and runs the pure computation in an isolate.
-export 'package:fjelia_core/services/ownoop_bp.dart'
-    show ownoopBpFromFrames, ownoopBpModelFile, ownoopBpShowable;
+// The decode and fit live in fjelia_core (ownoopBpRecordings, ownoopBpFit);
+// fjelia_core must not touch the file system, so this file reads the archive
+// and the readings here and runs the pure computation in an isolate.
 
-/// The frozen research model's estimates for a device's archive, computed in a
-/// background isolate. Empty when no model is stored. See [ownoopBpFromFrames].
-Future<List<OfflineBpEstimate>> loadOwnoopBp(
+/// The strap's 30-second pulse-wave windows of the last [days] days, per
+/// optical slot (A, B), read off the main isolate from the archive files
+/// whose records reach into that time ([indexed] by the night import; all
+/// files without an index).
+Future<Map<String, List<BpRecording>>> loadOwnoopBpWindows(
   Directory archive,
-  String deviceKey,
-) async {
-  final file = File('${archive.parent.path}/$ownoopBpModelFile');
-  if (!await file.exists()) return const [];
-  final model = await file.readAsString();
+  String deviceKey, {
+  required DateTime now,
+  List<RawArchiveFile> indexed = const [],
+  int days = 21,
+}) {
+  final since = now.subtract(Duration(days: days));
   final path = '${archive.path}/$deviceKey';
+  final known = {
+    for (final f in indexed)
+      if (f.name.startsWith('$deviceKey/'))
+        f.name.substring(deviceKey.length + 1): f.lastAt,
+  };
   return Isolate.run(() {
     final directory = Directory(path);
-    if (!directory.existsSync()) return const <OfflineBpEstimate>[];
+    if (!directory.existsSync()) return const <String, List<BpRecording>>{};
     final frames = <List<int>>[];
     for (final f in directory.listSync().whereType<File>()) {
-      if (!f.path.endsWith('.json.gz')) continue;
+      final name = f.uri.pathSegments.last;
+      if (!name.endsWith('.json.gz')) continue;
+      // A file whose records all ended before the window is not read.
+      if (known.containsKey(name)) {
+        final last = known[name];
+        if (last == null || last.isBefore(since)) continue;
+      }
       final doc =
           jsonDecode(utf8.decode(gzip.decode(f.readAsBytesSync())))
               as Map<String, dynamic>;
@@ -39,27 +53,74 @@ Future<List<OfflineBpEstimate>> loadOwnoopBp(
         frames.add(base64Decode(encoded as String));
       }
     }
-    return ownoopBpFromFrames(frames, model, deviceKey);
+    return {
+      for (final slot in const ['A', 'B'])
+        slot: [
+          for (final w in ownoopBpRecordings(frames, slot: slot))
+            if (!w.start.isBefore(since)) w,
+        ],
+    };
   });
 }
 
-/// [values] when they may be drawn, else none: they must vary like blood
-/// pressure and three cuff readings after the model was frozen must check
-/// them ([ownoopBpShowable]). The estimates are never stored as readings.
-Future<List<OfflineBpEstimate>> drawableOwnoopBp(
-  AppDatabase db,
-  List<OfflineBpEstimate> values,
-) async {
-  if (values.isEmpty) return values;
-  final starts = values.map((e) => e.recording.start).toList()..sort();
-  final cuff = [
-    for (final r in await db.getBpInRange(
-      starts.first.subtract(const Duration(minutes: 10)),
-      starts.last.add(const Duration(minutes: 10)),
-    ))
-      if (bpCuffTypes.contains(r.measurementType)) r.measuredAt,
-  ];
-  if (ownoopBpShowable(values, cuff)) return values;
-  log('[OwnoopBP] not drawn: flat or not checked by a cuff');
-  return const [];
+/// The bracelet's readings (the pod's own and the offline estimate) and the
+/// cuff readings (any cuff in the readings, and the Hilo cuff's rounds the
+/// bracelet's archive keeps) since [since]: what the strap's fit learns from.
+Future<({List<BpReading> teacher, List<BpReading> cuff})> ownoopBpReferences(
+  AppDatabase db, {
+  required DateTime since,
+  required DateTime now,
+  List<({DateTime at, int systolic, int diastolic})> archiveCuffs = const [],
+}) async {
+  final teacher = <BpReading>[];
+  final cuff = <BpReading>[];
+  for (final r in await db.getBpInRange(
+    since,
+    now.add(const Duration(minutes: 1)),
+  )) {
+    final v = BpValue(
+      r.systolic.toDouble(),
+      r.diastolic.toDouble(),
+      heartRate: r.heartRate > 0 ? r.heartRate.toDouble() : null,
+    );
+    if (r.measurementType == bpOfflineType || r.measurementType == 'POD') {
+      teacher.add(BpReading(r.measuredAt, v));
+    } else if (bpCuffTypes.contains(r.measurementType)) {
+      cuff.add(BpReading(r.measuredAt, v));
+    }
+  }
+  for (final c in archiveCuffs) {
+    if (c.at.isBefore(since)) continue;
+    // The same round may be in the readings too: counted once.
+    final twin = cuff.any(
+      (x) =>
+          x.at.difference(c.at).abs() < const Duration(minutes: 3) &&
+          x.value.systolic == c.systolic &&
+          x.value.diastolic == c.diastolic,
+    );
+    if (!twin) {
+      cuff.add(
+        BpReading(c.at, BpValue(c.systolic.toDouble(), c.diastolic.toDouble())),
+      );
+    }
+  }
+  cuff.sort((a, b) => a.at.compareTo(b.at));
+  return (teacher: teacher, cuff: cuff);
+}
+
+/// The strap's research blood pressure, fitted on the phone ([ownoopBpFit]);
+/// none while it may not be drawn. Logs where the fit stands.
+List<OfflineBpEstimate> drawableOwnoopFit(OwnoopBpFit? fit) {
+  if (fit == null) {
+    log(
+      '[OwnoopBP] no fit yet: too few bracelet or cuff readings with the strap',
+    );
+    return const [];
+  }
+  log(
+    '[OwnoopBP] slot ${fit.slot}: ${fit.teacherPairs} bracelet pairs, '
+    '${fit.cuffPairs} cuff pairs, ${fit.checks.length} checks, '
+    '${fit.estimates.length} estimates${fit.showable ? '' : ' (not drawn)'}',
+  );
+  return fit.showable ? fit.estimates : const [];
 }

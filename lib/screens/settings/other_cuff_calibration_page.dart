@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,15 +8,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/hilo_calibration_provider.dart';
 import '../../providers/manual_measurement_provider.dart';
+import '../../providers/ownoop_provider.dart';
 import '../../services/hilo_research_series.dart';
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart';
 
-/// Any cuff calibrates the offline estimate, the Hilo way: the pod records
-/// while you measure with your own cuff (an Omron, a standard monitor, any
-/// cuff), then you enter its reading. It is saved as a typed-in reading at
-/// the time the pod recorded and paired with that recording by time.
-/// Three rounds, [hiloMeasurePause] apart.
+/// Any cuff calibrates the wearables' offline estimates, the Hilo way: the
+/// pod records (when paired) and the strap keeps recording its pulse wave
+/// (with its optical data on) while you measure with your own cuff (an Omron,
+/// a standard monitor, any cuff); then you enter its reading. It is saved as
+/// a typed-in reading at the time of the measurement and paired by time with
+/// the pod's recording and the strap's window. Three rounds,
+/// [hiloMeasurePause] apart.
 class OtherCuffCalibrationPage extends ConsumerStatefulWidget {
   const OtherCuffCalibrationPage({super.key, this.delay});
 
@@ -52,7 +57,18 @@ class _OtherCuffCalibrationPageState
     super.dispose();
   }
 
-  Future<void> _round(HiloCalibrationService service) async {
+  Future<void> _round(
+    HiloCalibrationService service, {
+    required bool pod,
+  }) async {
+    // Without the pod only the strap measures along: now is the time.
+    if (!pod) {
+      setState(() {
+        _failed = false;
+        _awaiting = DateTime.now();
+      });
+      return;
+    }
     setState(() {
       _running = true;
       _failed = false;
@@ -101,6 +117,9 @@ class _OtherCuffCalibrationPageState
       _saved++;
       _awaiting = null;
     });
+    // The strap's pulse wave of the reading comes with its next sync.
+    final strap = ref.read(ownoopPairedProvider).valueOrNull;
+    if (strap != null) unawaited(ref.read(ownoopActionsProvider).sync(strap));
     if (_saved < hiloMeasureRounds) {
       setState(() => _pauseUntil = DateTime.now().add(hiloMeasurePause));
       await (widget.delay ?? Future<void>.delayed)(hiloMeasurePause);
@@ -115,6 +134,10 @@ class _OtherCuffCalibrationPageState
     final state = service.calibrationState;
     final theme = Theme.of(context).textTheme;
     final measuring = _running && state.phase == HiloCalibrationPhase.measuring;
+    final pod = ref.watch(hiloPodReadyProvider).valueOrNull ?? false;
+    final strap = ref.watch(ownoopPairedProvider).valueOrNull != null;
+    final optical = ref.watch(ownoopOpticalExperimentProvider);
+    final along = [if (pod) 'Hilo Pod', if (strap && optical) 'Ownoop'];
     Widget field(TextEditingController c, String label, Key key) => Expanded(
       child: TextField(
         key: key,
@@ -134,7 +157,23 @@ class _OtherCuffCalibrationPageState
         padding: const EdgeInsets.all(20),
         children: [
           Text(l.otherCuffIntro, style: TextStyle(color: fjInk70)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          Text(
+            l.otherCuffAlong(along.isEmpty ? '–' : along.join(' · ')),
+            key: const ValueKey('other-cuff-along'),
+            style: theme.titleSmall,
+          ),
+          // The strap measures along only with its optical data on.
+          if (strap)
+            SwitchListTile(
+              key: const ValueKey('other-cuff-optical'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.otherCuffOptical),
+              value: optical,
+              onChanged: (_) =>
+                  ref.read(ownoopOpticalExperimentProvider.notifier).toggle(),
+            ),
+          const SizedBox(height: 8),
           SectionCard(
             key: const ValueKey('other-cuff-status'),
             child: Column(
@@ -147,6 +186,14 @@ class _OtherCuffCalibrationPageState
                     style: theme.titleMedium,
                   )
                 else if (_awaiting != null) ...[
+                  if (!pod) ...[
+                    Text(
+                      l.otherCuffMeasureNow,
+                      key: const ValueKey('other-cuff-step'),
+                      style: theme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                  ],
                   Text(l.otherCuffEnter, style: theme.titleMedium),
                   const SizedBox(height: 8),
                   Row(
@@ -195,8 +242,10 @@ class _OtherCuffCalibrationPageState
                     ),
                   FilledButton(
                     key: const ValueKey('other-cuff-start'),
-                    onPressed: service.calibrationAvailable
-                        ? () => _round(service)
+                    onPressed:
+                        (pod && service.calibrationAvailable) ||
+                            (!pod && strap && optical)
+                        ? () => _round(service, pod: pod)
                         : null,
                     child: Text(
                       l.otherCuffStart(_saved + 1, hiloMeasureRounds),

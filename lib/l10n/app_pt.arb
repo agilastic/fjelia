@@ -6061,9 +6061,9 @@
   "ownoopWhoopWarnBody": "Se usas o OpenStrap ou outra app de código aberto, ou se poderás mudar para uma mais tarde, não voltes a ligar a tua pulseira à app oficial WHOOP. Ela pode instalar atualizações de firmware automaticamente. Desinstala ou desativa a app WHOOP para que não atualize a tua pulseira.",
   "ownoopWhoopWarnFirmware": "Relatos sobre o firmware WHOOP 5.0 / MG 50.43.1.0 e 50.43.2.0 descrevem um acesso a dados bloqueado. O Bluetooth ainda consegue ligar-se. O OpenStrap não consegue emitir o token de adesão assinado pela WHOOP que desbloqueia as pulseiras afetadas. Está a ser trabalhada uma solução, mas ainda não há nenhuma.",
   "otherCuffTitle": "Medir com outra braçadeira",
-  "otherCuffRow": "Outra braçadeira, o pod mede junto",
-  "otherCuffRowHint": "Omron, um medidor padrão ou qualquer braçadeira: os seus valores calibram a estimativa offline como a braçadeira Hilo.",
-  "otherCuffIntro": "Fica sentado e quieto, braçadeira no braço, pod no pulso. Inicia uma ronda; quando pedido, mede com a tua braçadeira e introduz o valor. Três rondas com um minuto de intervalo.",
+  "otherCuffRow": "Outra braçadeira, os teus wearables medem junto",
+  "otherCuffRowHint": "Omron, um medidor padrão ou qualquer braçadeira: os seus valores calibram as estimativas offline do pod Hilo e da pulseira Ownoop.",
+  "otherCuffIntro": "Fica sentado e quieto, braçadeira no braço, pod e pulseira no pulso. Inicia uma ronda; quando pedido, mede com a tua braçadeira e introduz o valor. Três rondas com um minuto de intervalo.",
   "otherCuffStart": "Iniciar ronda {round} de {rounds}",
   "otherCuffGetReady": "O pod está a preparar-se…",
   "otherCuffMeasureNow": "Mede agora com a tua braçadeira",
@@ -6072,5 +6072,7 @@
   "otherCuffPause": "Próxima ronda em {seconds} s",
   "otherCuffDone": "{count} medições feitas com o pod.",
   "otherCuffFailed": "A gravação do pod não terminou. Tenta de novo.",
-  "otherCuffOmronHint": "Os valores de um Omron chegam com a sua própria hora ao importar; também são associados ao pod."
+  "otherCuffOmronHint": "Os valores de um Omron chegam com a sua própria hora ao importar; também são associados ao pod.",
+  "otherCuffAlong": "Medem junto: {devices}",
+  "otherCuffOptical": "Ownoop: dados óticos (gasta bateria)"
 }

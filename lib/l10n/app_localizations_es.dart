@@ -11937,15 +11937,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherCuffTitle => 'Medir con otro manguito';
 
   @override
-  String get otherCuffRow => 'Otro manguito, el pod mide a la vez';
+  String get otherCuffRow => 'Otro manguito, tus wearables miden a la vez';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, un tensiómetro estándar o cualquier manguito: sus valores calibran la estimación sin conexión como el manguito Hilo.';
+      'Omron, un tensiómetro estándar o cualquier manguito: sus valores calibran las estimaciones sin conexión del pod Hilo y la pulsera Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Siéntate quieto, manguito en el brazo, pod en la muñeca. Empieza una ronda; cuando se te indique, mide con tu manguito e introduce el valor. Tres rondas con un minuto de separación.';
+      'Siéntate quieto, manguito en el brazo, pod y pulsera en la muñeca. Empieza una ronda; cuando se te indique, mide con tu manguito e introduce el valor. Tres rondas con un minuto de separación.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11981,4 +11981,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Los valores de un Omron llegan con su propia hora al importarlos; también se emparejan con el pod.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Miden a la vez: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: datos ópticos (gasta batería)';
 }

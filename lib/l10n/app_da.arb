@@ -4898,9 +4898,9 @@
   "ownoopWhoopWarnBody": "Hvis du bruger OpenStrap eller en anden open source-app, eller måske skifter til en senere, så tilslut ikke dit bånd til den officielle WHOOP-app igen. Den kan installere firmwareopdateringer automatisk. Afinstallér eller deaktivér WHOOP-appen, så den ikke opdaterer dit bånd.",
   "ownoopWhoopWarnFirmware": "Rapporter om WHOOP 5.0 / MG-firmware 50.43.1.0 og 50.43.2.0 beskriver blokeret dataadgang. Bluetooth kan stadig forbinde. OpenStrap kan ikke udstede det WHOOP-signerede medlemskabstoken, der låser berørte bånd op. Der arbejdes på en løsning, men der er ingen endnu.",
   "otherCuffTitle": "Mål med en anden manchet",
-  "otherCuffRow": "En anden manchet, poden måler med",
-  "otherCuffRowHint": "Omron, en standardmåler eller enhver manchet: dens værdier kalibrerer offline-estimatet ligesom Hilo-manchetten.",
-  "otherCuffIntro": "Sid stille, manchet på overarmen, pod på håndleddet. Start en runde; når du bliver bedt om det, så mål med din manchet og indtast værdien. Tre runder med et minuts mellemrum.",
+  "otherCuffRow": "En anden manchet, dine wearables måler med",
+  "otherCuffRowHint": "Omron, en standardmåler eller enhver manchet: dens værdier kalibrerer offline-estimaterne for Hilo-poden og Ownoop-båndet.",
+  "otherCuffIntro": "Sid stille, manchet på overarmen, pod og bånd på håndleddet. Start en runde; når du bliver bedt om det, så mål med din manchet og indtast værdien. Tre runder med et minuts mellemrum.",
   "otherCuffStart": "Start runde {round} af {rounds}",
   "otherCuffGetReady": "Poden gør klar…",
   "otherCuffMeasureNow": "Mål nu med din manchet",
@@ -4909,5 +4909,7 @@
   "otherCuffPause": "Næste runde om {seconds} s",
   "otherCuffDone": "{count} målinger taget med poden.",
   "otherCuffFailed": "Podens optagelse blev ikke færdig. Prøv igen.",
-  "otherCuffOmronHint": "Værdier fra en Omron kommer med deres eget tidspunkt, når du importerer dem; de parres også med poden."
+  "otherCuffOmronHint": "Værdier fra en Omron kommer med deres eget tidspunkt, når du importerer dem; de parres også med poden.",
+  "otherCuffAlong": "Måler med: {devices}",
+  "otherCuffOptical": "Ownoop: optiske data (bruger batteri)"
 }

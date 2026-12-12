@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/device_actions_provider.dart';
+import '../../providers/ownoop_provider.dart' show ownoopPairedProvider;
 import '../../providers/hilo_calibration_provider.dart'
     show hiloCalibrationReadyProvider, hiloPodReadyProvider;
 import '../bloodpressure/offline_bp_calibration_card.dart'
@@ -433,6 +434,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
     final h10 = ref.watch(polarH10PairedProvider).valueOrNull != null;
     final hilo = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
     final pod = ref.watch(hiloPodReadyProvider).valueOrNull ?? false;
+    final strap = ref.watch(ownoopPairedProvider).valueOrNull != null;
     final groups = <(String, Color, List<_Entry>)>[
       (
         l.plusGroupTraining,
@@ -509,8 +511,9 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
               badge: 'BLE',
             ),
           ],
-          // Any cuff, the pod recording along: calibrates like the Hilo cuff.
-          if (pod)
+          // Any cuff, the pod and the strap recording along: calibrates like
+          // the Hilo cuff.
+          if (pod || strap)
             _Entry(
               'Other cuff with pod',
               Icons.compare_arrows_rounded,

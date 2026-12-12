@@ -11899,15 +11899,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get otherCuffTitle => 'Mittaa toisella mansetilla';
 
   @override
-  String get otherCuffRow => 'Toinen mansetti, pod mittaa samalla';
+  String get otherCuffRow =>
+      'Toinen mansetti, puettavat laitteesi mittaavat samalla';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, tavallinen mittari tai mikä tahansa mansetti: sen arvot kalibroivat offline-arvion kuten Hilo-mansetti.';
+      'Omron, tavallinen mittari tai mikä tahansa mansetti: sen arvot kalibroivat Hilo-podin ja Ownoop-rannekkeen offline-arviot.';
 
   @override
   String get otherCuffIntro =>
-      'Istu paikallaan, mansetti olkavarressa, pod ranteessa. Aloita kierros; kun pyydetään, mittaa omalla mansetillasi ja syötä arvo. Kolme kierrosta minuutin välein.';
+      'Istu paikallaan, mansetti olkavarressa, pod ja ranneke ranteessa. Aloita kierros; kun pyydetään, mittaa omalla mansetillasi ja syötä arvo. Kolme kierrosta minuutin välein.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11943,4 +11944,12 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Omronin arvot tulevat tuotaessa omalla ajallaan; nekin yhdistetään podiin.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Mittaavat samalla: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: optinen data (kuluttaa akkua)';
 }

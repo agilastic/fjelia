@@ -11950,15 +11950,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get otherCuffTitle => 'Medir com outra braçadeira';
 
   @override
-  String get otherCuffRow => 'Outra braçadeira, o pod mede junto';
+  String get otherCuffRow => 'Outra braçadeira, os teus wearables medem junto';
 
   @override
   String get otherCuffRowHint =>
-      'Omron, um medidor padrão ou qualquer braçadeira: os seus valores calibram a estimativa offline como a braçadeira Hilo.';
+      'Omron, um medidor padrão ou qualquer braçadeira: os seus valores calibram as estimativas offline do pod Hilo e da pulseira Ownoop.';
 
   @override
   String get otherCuffIntro =>
-      'Fica sentado e quieto, braçadeira no braço, pod no pulso. Inicia uma ronda; quando pedido, mede com a tua braçadeira e introduz o valor. Três rondas com um minuto de intervalo.';
+      'Fica sentado e quieto, braçadeira no braço, pod e pulseira no pulso. Inicia uma ronda; quando pedido, mede com a tua braçadeira e introduz o valor. Três rondas com um minuto de intervalo.';
 
   @override
   String otherCuffStart(int round, int rounds) {
@@ -11994,4 +11994,12 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get otherCuffOmronHint =>
       'Os valores de um Omron chegam com a sua própria hora ao importar; também são associados ao pod.';
+
+  @override
+  String otherCuffAlong(String devices) {
+    return 'Medem junto: $devices';
+  }
+
+  @override
+  String get otherCuffOptical => 'Ownoop: dados óticos (gasta bateria)';
 }

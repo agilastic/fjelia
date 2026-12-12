@@ -2,30 +2,61 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
+import 'package:fjelia_core/services/ownoop_bp_fit.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+// Unrestricted for the archive index (AppDatabase extension).
+import '../db/database.dart';
 import '../services/ownoop_bp_service.dart';
 import 'database_provider.dart';
-import '../services/ownoop_history_store.dart';
+import 'day_data_provider.dart' show syncStatusListenerProvider;
+import 'offline_bp_provider.dart' show archiveCuffReadingsProvider;
+import 'ownoop_directory_provider.dart';
 import 'ownoop_provider.dart';
 
-/// Recompute after a completed sync, not after every incoming BLE chunk.
-/// Keep experimental estimates separate from measured BP and source priority.
-final ownoopBpProvider = FutureProvider<List<OfflineBpEstimate>>((ref) async {
+/// How far back the strap's fit reads.
+const ownoopBpDays = 21;
+
+/// The strap's research blood pressure, fitted on the phone the Hilo way
+/// ([ownoopBpFit]): the bracelet's readings at the same time teach, any cuff
+/// sets the level and checks it. Fitted again after a strap sync or a new
+/// reading. Null without a strap, or before the first fit.
+final ownoopBpFitProvider = FutureProvider<OwnoopBpFit?>((ref) async {
+  ref.watch(syncStatusListenerProvider);
   final synced = ref.watch(ownoopLastSyncProvider).valueOrNull;
-  if (synced == null) return const [];
+  if (synced == null) return null;
   final device = await ref.read(ownoopPairedProvider.future);
-  if (device == null) return const [];
+  if (device == null) return null;
   try {
-    final values = await loadOwnoopBp(
-      await ownoopHistoryDirectory(),
+    final now = DateTime.now();
+    final db = ref.read(databaseProvider);
+    final windows = await loadOwnoopBpWindows(
+      await ref.read(ownoopDirectoryProvider)(),
       sha256.convert(utf8.encode(device.id)).toString(),
+      now: now,
+      indexed: await db.archiveFilesOf('whoop'),
+      days: ownoopBpDays,
     );
-    log('[OwnoopBP] ${values.length} research estimates from frozen model');
-    return await drawableOwnoopBp(ref.read(databaseProvider), values);
+    final refs = await ownoopBpReferences(
+      db,
+      since: now.subtract(const Duration(days: ownoopBpDays)),
+      now: now,
+      archiveCuffs: await ref.watch(archiveCuffReadingsProvider.future),
+    );
+    return ownoopBpFit(
+      windowsBySlot: windows,
+      teacher: refs.teacher,
+      cuff: refs.cuff,
+    );
   } catch (e) {
     log('[OwnoopBP] unavailable: ${e.runtimeType}');
-    return const [];
+    return null;
   }
 });
+
+/// The strap's estimates the blood pressure chart draws: none while the fit
+/// may not be drawn. Never stored as readings.
+final ownoopBpProvider = FutureProvider<List<OfflineBpEstimate>>(
+  (ref) async => drawableOwnoopFit(await ref.watch(ownoopBpFitProvider.future)),
+);
