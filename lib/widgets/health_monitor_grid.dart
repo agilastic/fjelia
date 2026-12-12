@@ -14,6 +14,7 @@ import 'package:fjelia_core/models/scores.dart';
 import '../providers/day_data_provider.dart';
 import '../providers/visibility_provider.dart';
 import 'app_widgets.dart';
+import 'data_source_label.dart';
 import 'metric_card.dart';
 import 'metric_detail_sheet.dart';
 import '../l10n/metric_text.dart';
@@ -118,8 +119,10 @@ class HealthMonitorGrid extends ConsumerWidget {
                                 ? context.l10n.sleepDeviceEstimate
                                 : context.l10n.sleepReference
                           : e.key == 'steps'
-                          ? sources['steps'] ?? context.l10n.metricStepGoal
-                          : sources[e.key] ?? context.l10n.metricNoReading,
+                          ? _sourceName(sources['steps']) ??
+                                context.l10n.metricStepGoal
+                          : _sourceName(sources[e.key]) ??
+                                context.l10n.metricNoReading,
                       value: e.key == 'sleep' && need != null
                           ? '${need.inHours}h ${(need.inMinutes % 60).toString().padLeft(2, '0')}min'
                           // Skin temperature is a shift from the baseline:
@@ -140,3 +143,7 @@ class HealthMonitorGrid extends ConsumerWidget {
     );
   }
 }
+
+/// The device name for a stored source, or null when there is none.
+String? _sourceName(String? source) =>
+    source == null ? null : dataSourceName(source);

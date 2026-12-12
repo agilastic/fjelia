@@ -9,7 +9,6 @@ import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../widgets/data_source_label.dart';
 import 'package:health/health.dart';
 
 import '../api/garmin_client.dart';
@@ -366,9 +365,9 @@ final hrvNightSourceProvider = FutureProvider.family<String?, DateTime>((
   return sources.values.firstOrNull;
 });
 
-/// The source behind each health-monitor metric of [date], as a display name
-/// (e.g. 'Apple Health', 'Garmin', 'Ownoop'). Keys are the grid's metric keys.
-/// The leading source only: no second device's value is shown.
+/// The source behind each health-monitor metric of [date], as stored (e.g.
+/// 'garmin_api', 'whoop'); the view turns it into a device name. Keys are the
+/// grid's metric keys. The leading source only: no second device's value.
 final healthMonitorSourcesProvider =
     FutureProvider.family<Map<String, String>, DateTime>((ref, date) async {
       ref.watch(syncStatusListenerProvider);
@@ -382,7 +381,7 @@ final healthMonitorSourcesProvider =
           clean(origins[column]?.source) ?? clean(hrv?.source);
       final out = <String, String>{};
       void put(String key, String? source) {
-        if (source != null) out[key] = dataSourceName(source);
+        if (source != null) out[key] = source;
       }
 
       put('rhr', metric('resting_heart_rate'));
