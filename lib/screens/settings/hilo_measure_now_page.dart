@@ -6,7 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n_ext.dart';
+import '../../providers/bp_monitor_provider.dart';
 import '../../providers/device_actions_provider.dart';
+import '../../providers/omron_ble_provider.dart';
 import '../../providers/hilo_calibration_provider.dart';
 import '../../providers/manual_measurement_provider.dart';
 import '../../providers/ownoop_provider.dart';
@@ -53,14 +55,25 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   /// Counts runs, so that a stopped run's late steps change nothing.
   int _run = 0;
 
-  /// The chosen cuff, `hilo` or `other` (typed in), and which wearables
-  /// measure along; null until chosen (the defaults then hold).
+  /// The chosen cuff: `none`, `hilo`, `other` (typed in) or a Bluetooth
+  /// monitor's id; and which wearables measure along. Null until chosen
+  /// (the defaults then hold).
   String? _cuff;
+
+  /// While a monitor's reading is awaited: fetching it, and what went wrong.
+  bool _fetching = false;
+  String? _fetchError;
   bool? _usePod, _useStrap;
 
   /// The round's time while its typed-in reading is awaited, and the wait.
   DateTime? _awaiting;
   Completer<(int, int)?>? _entry;
+
+  /// The monitor of the round awaiting its reading; null when typed in.
+  BpMonitor? _monitor;
+
+  /// How many rounds the run has: three to calibrate, one alone.
+  int _rounds = hiloMeasureRounds;
   final _sys = TextEditingController();
   final _dia = TextEditingController();
   final _pulse = TextEditingController();
@@ -68,9 +81,14 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   Future<void> _measure(
     HiloCalibrationService service, {
     required String cuff,
+    BpMonitor? monitor,
     required bool pod,
     required bool strap,
   }) async {
+    // A cuff with a wearable along calibrates it: three rounds. One device
+    // alone measures once.
+    final rounds = cuff != 'none' && (pod || strap) ? hiloMeasureRounds : 1;
+    _rounds = rounds;
     final run = ++_run;
     _stopped = false;
     bool gone() => _stopped || !mounted || run != _run;
@@ -82,7 +100,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _results = [];
       _round = 1;
     });
-    for (var round = 1; round <= hiloMeasureRounds; round++) {
+    for (var round = 1; round <= rounds; round++) {
       if (round > 1) {
         setState(() => _pauseUntil = DateTime.now().add(hiloMeasurePause));
         await (widget.delay ?? Future<void>.delayed)(hiloMeasurePause);
@@ -121,9 +139,24 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
           break;
         }
         if (gone()) return;
+      } else if (cuff == 'none') {
+        // No cuff: the pod records once; the strap records all the time.
+        if (pod) {
+          await startResearchWhenFree(
+            service,
+            podOnly: true,
+            delay: widget.delay,
+            onWait: (next) {
+              if (mounted) setState(() => _retryAt = next);
+            },
+            stopped: gone,
+          );
+          if (gone()) return;
+        }
       } else {
         // Any other cuff: the pod records along (when chosen), then its
-        // reading is typed in, at the time of the measurement.
+        // reading is typed in or fetched from the monitor, at the time of
+        // the measurement.
         var at = DateTime.now();
         if (pod) {
           DateTime? measuredAt;
@@ -151,11 +184,15 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
           at = measuredAt ?? DateTime.now();
         }
         final entry = _entry = Completer<(int, int)?>();
-        setState(() => _awaiting = at);
+        setState(() {
+          _awaiting = at;
+          _monitor = monitor;
+          _fetchError = null;
+        });
         result = await entry.future;
         if (gone() || result == null) return;
       }
-      setState(() => _results = [..._results, result!]);
+      if (result != null) setState(() => _results = [..._results, result!]);
       // The strap's pulse wave of the round comes with its next sync.
       if (strap) {
         final device = ref.read(ownoopPairedProvider).valueOrNull;
@@ -192,6 +229,50 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     entry?.complete((sys, dia));
   }
 
+  /// The monitor's newest reading since the round began, saved with its own
+  /// time, as the round's reading.
+  Future<void> _fetch() async {
+    final monitor = _monitor, at = _awaiting;
+    if (monitor == null || at == null) return;
+    setState(() {
+      _fetching = true;
+      _fetchError = null;
+    });
+    try {
+      final records = await ref
+          .read(omronBleServiceProvider)
+          .readRecords(
+            deviceId: monitor.id,
+            model: monitor.model,
+            authorizeFirstPairing: false,
+          );
+      final since = at.subtract(const Duration(minutes: 2));
+      final fresh = [
+        for (final r in records)
+          if (!r.measuredAt.isBefore(since)) r,
+      ]..sort((a, b) => a.measuredAt.compareTo(b.measuredAt));
+      if (!mounted) return;
+      if (fresh.isEmpty) {
+        setState(() => _fetchError = context.l10n.bpMeasureFetchNone);
+        return;
+      }
+      final r = fresh.last;
+      await ref.read(omronReadingStoreProvider).save([r], model: monitor.model);
+      final entry = _entry;
+      setState(() {
+        _awaiting = null;
+        _entry = null;
+      });
+      entry?.complete((r.systolic, r.diastolic));
+    } catch (e) {
+      if (mounted) {
+        setState(() => _fetchError = '$e'.replaceFirst('Exception: ', ''));
+      }
+    } finally {
+      if (mounted) setState(() => _fetching = false);
+    }
+  }
+
   Future<void> _cancel(HiloCalibrationService service) async {
     _stopped = true;
     final measuring = service.calibrationState.running;
@@ -226,14 +307,32 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     final podPaired = devices?.pod != null;
     final cuffPaired = devices?.cuff != null;
     final strapPaired = ref.watch(ownoopPairedProvider).valueOrNull != null;
-    final cuff = _cuff ?? (cuffPaired ? 'hilo' : 'other');
+    // Omron and standard monitors (the Hilo cuff is its own choice).
+    final monitors = [
+      for (final m
+          in ref.watch(bpMonitorsProvider).valueOrNull ?? const <BpMonitor>[])
+        if (!m.live) m,
+    ];
     final pod = (_usePod ?? true) && podPaired;
     final strap = (_useStrap ?? true) && strapPaired;
-    // The Hilo cuff needs to be paired, with the pod the calibration
-    // service too; any other cuff is typed in and always ready.
-    final ready = cuff == 'other'
-        ? true
-        : cuffPaired && (!pod || service.calibrationAvailable);
+    final cuff =
+        _cuff ??
+        (cuffPaired
+            ? 'hilo'
+            : monitors.isNotEmpty
+            ? monitors.first.id
+            : 'other');
+    BpMonitor? monitor;
+    for (final m in monitors) {
+      if (m.id == cuff) monitor = m;
+    }
+    // Something must measure; the Hilo cuff needs to be paired, with the pod
+    // the calibration service too; the pod needs the service.
+    final ready = switch (cuff) {
+      'none' => (pod && service.calibrationAvailable) || strap,
+      'hilo' => cuffPaired && (!pod || service.calibrationAvailable),
+      _ => !pod || service.calibrationAvailable,
+    };
     final choosing = _round == null && !state.running;
     final auto = ref.watch(hiloAutoProvider);
     final count = ref.watch(hiloResearchCountProvider).valueOrNull;
@@ -280,24 +379,29 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(l10n.bpMeasureCuff, style: theme.titleSmall),
-                  const SizedBox(height: 8),
-                  SegmentedButton<String>(
-                    key: const ValueKey('bp-measure-cuff'),
-                    segments: [
-                      if (cuffPaired)
-                        ButtonSegment(
-                          value: 'hilo',
-                          label: Text(l10n.bpMeasureCuffHilo),
-                        ),
-                      ButtonSegment(
-                        value: 'other',
-                        label: Text(l10n.bpMeasureCuffOther),
-                      ),
-                    ],
-                    selected: {cuff},
-                    onSelectionChanged: choosing
-                        ? (v) => setState(() => _cuff = v.single)
-                        : null,
+                  RadioGroup<String>(
+                    groupValue: cuff,
+                    onChanged: (v) {
+                      if (choosing && v != null) setState(() => _cuff = v);
+                    },
+                    child: Column(
+                      children: [
+                        for (final (value, label) in [
+                          ('none', l10n.bpMeasureCuffNone),
+                          if (cuffPaired) ('hilo', l10n.bpMeasureCuffHilo),
+                          for (final m in monitors) (m.id, m.name),
+                          ('other', l10n.bpMeasureCuffOther),
+                        ])
+                          RadioListTile<String>(
+                            key: ValueKey('bp-measure-cuff-$value'),
+                            contentPadding: EdgeInsets.zero,
+                            dense: true,
+                            title: Text(label),
+                            value: value,
+                            enabled: choosing,
+                          ),
+                      ],
+                    ),
                   ),
                   if (podPaired || strapPaired) ...[
                     const SizedBox(height: 12),
@@ -340,14 +444,35 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                 builder: (context, elapsed) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_round != null && (measuring || waiting)) ...[
+                    if (_round != null &&
+                        (measuring || waiting || _awaiting != null)) ...[
                       Text(
-                        l10n.hiloMeasureRound(_round!, hiloMeasureRounds),
+                        l10n.hiloMeasureRound(_round!, _rounds),
                         key: const ValueKey('hilo-now-round'),
                       ),
                       const SizedBox(height: 4),
                     ],
-                    if (_awaiting != null) ...[
+                    if (_awaiting != null && _monitor != null) ...[
+                      Text(
+                        l10n.bpMeasureWith(_monitor!.name),
+                        key: const ValueKey('bp-measure-now'),
+                        style: theme.titleMedium,
+                      ),
+                      if (_fetchError != null) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          _fetchError!,
+                          key: const ValueKey('bp-measure-fetch-error'),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        key: const ValueKey('bp-measure-fetch'),
+                        onPressed: _fetching ? null : _fetch,
+                        child: Text(l10n.bpMeasureFetch(_monitor!.name)),
+                      ),
+                      if (_fetching) const LinearProgressIndicator(),
+                    ] else if (_awaiting != null) ...[
                       Text(
                         l10n.otherCuffMeasureNow,
                         key: const ValueKey('bp-measure-now'),
@@ -469,7 +594,8 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                               _round == null
                           ? () => _measure(
                               service,
-                              cuff: cuff,
+                              cuff: monitor == null ? cuff : 'monitor',
+                              monitor: monitor,
                               pod: pod,
                               strap: strap,
                             )

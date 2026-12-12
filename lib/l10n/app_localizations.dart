@@ -20300,6 +20300,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Measuring along'**
   String get bpMeasureAlong;
+
+  /// No description provided for @bpMeasureCuffNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get bpMeasureCuffNone;
+
+  /// No description provided for @bpMeasureWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure with {device} now'**
+  String bpMeasureWith(String device);
+
+  /// No description provided for @bpMeasureFetch.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the reading from {device}'**
+  String bpMeasureFetch(String device);
+
+  /// No description provided for @bpMeasureFetchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No new reading on the monitor yet. Measure, then try again.'**
+  String get bpMeasureFetchNone;
 }
 
 class _AppLocalizationsDelegate

@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Manžeta",
   "bpMeasureCuffHilo": "Manžeta Hilo",
   "bpMeasureCuffOther": "Iná (zadaj hodnotu)",
-  "bpMeasureAlong": "Merajú súčasne"
+  "bpMeasureAlong": "Merajú súčasne",
+  "bpMeasureCuffNone": "Žiadna",
+  "bpMeasureWith": "Teraz meraj zariadením {device}",
+  "bpMeasureFetch": "Získať hodnotu z {device}",
+  "bpMeasureFetchNone": "Na zariadení ešte nie je nová hodnota. Zmeraj a skús znova."
 }

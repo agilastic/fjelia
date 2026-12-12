@@ -3,11 +3,15 @@ import 'dart:async';
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
+import 'package:fjelia/providers/bp_monitor_provider.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/health_connect_provider.dart'
     show BoolToggleNotifier;
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/providers/offline_bp_provider.dart';
+import 'package:fjelia/providers/omron_ble_provider.dart';
+import 'package:fjelia/services/bp_monitor_registry.dart';
+import 'package:fjelia/services/omron_ble_service.dart';
 import 'package:fjelia/providers/ownoop_provider.dart';
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
@@ -36,6 +40,8 @@ void main() {
     required HiloDevices devices,
     OwnoopDevice? paired,
     List<String>? syncs,
+    List<BpMonitor> monitors = const [],
+    OmronBleService? omron,
   }) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1200, 3000);
@@ -44,6 +50,8 @@ void main() {
     addTearDown(db.close);
     await tester.pumpWidget(
       ProviderScope(
+        // A fresh page each time.
+        key: UniqueKey(),
         overrides: [
           databaseProvider.overrideWithValue(db),
           hiloCalibrationServiceProvider.overrideWith((ref) => service),
@@ -60,6 +68,8 @@ void main() {
             ),
           ),
           ownoopPairedProvider.overrideWith((ref) async => paired),
+          bpMonitorsProvider.overrideWith((ref) async => monitors),
+          if (omron != null) omronBleServiceProvider.overrideWithValue(omron),
           ownoopOpticalExperimentProvider.overrideWith(
             (_) => BoolToggleNotifier(ownoopOpticalExperimentKey, true),
           ),
@@ -155,6 +165,107 @@ void main() {
     );
     expect(rows!.single.systolic, 131);
   });
+
+  testWidgets('an Omron with the pod along: the reading is fetched, three '
+      'rounds', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final monitor = _Monitor();
+    final db = await pump(
+      tester,
+      service,
+      devices: (pod: 'Hilo 1234', cuff: null),
+      monitors: const [
+        BpMonitor(
+          kind: 'memory',
+          id: '11:22',
+          name: 'BLESmart_0000',
+          model: 'HEM-7600T',
+        ),
+      ],
+      omron: monitor,
+    );
+    // The monitor is the cuff chosen by default without the Hilo cuff.
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    for (var round = 1; round <= 3; round++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      expect(find.text('Measurement $round of 3'), findsOneWidget);
+      expect(find.text('Measure with BLESmart_0000 now'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('bp-measure-fetch')));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+    expect(monitor.reads, 3);
+    expect(service.podStarts, 3);
+    final rows = await tester.runAsync(
+      () => db.select(db.bpMeasurements).get(),
+    );
+    expect(rows!.map((r) => r.systolic), [125, 126, 127]);
+    expect(rows.map((r) => r.measurementType).toSet(), {'OMRON'});
+  });
+
+  testWidgets('one device alone measures once: the pod, or a cuff', (
+    tester,
+  ) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(tester, service, devices: (pod: 'Hilo 1234', cuff: null));
+    await tester.tap(find.byKey(const ValueKey('bp-measure-cuff-none')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pumpAndSettle();
+    expect(service.podStarts, 1, reason: 'one recording, nothing to calibrate');
+    expect(find.byKey(const ValueKey('bp-measure-now')), findsNothing);
+
+    // A cuff alone (typed in, no wearable): one reading.
+    final s2 = FakeCalibration();
+    addTearDown(s2.events.close);
+    final db = await pump(tester, s2, devices: (pod: null, cuff: null));
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.pump();
+    expect(find.text('Measurement 1 of 1'), findsOneWidget);
+    await enter(tester, 128, 80);
+    final rows = await tester.runAsync(
+      () => db.select(db.bpMeasurements).get(),
+    );
+    expect(rows!.single.systolic, 128);
+  });
+}
+
+class _Monitor extends OmronBleService {
+  int reads = 0;
+  @override
+  Future<List<OmronBpRecord>> readRecords({
+    required String deviceId,
+    String? model,
+    required bool authorizeFirstPairing,
+    void Function(String status)? onStatus,
+  }) async {
+    reads++;
+    return [
+      // An old reading, and the one just taken.
+      OmronBpRecord(
+        measuredAt: DateTime(2026, 1, 1),
+        systolic: 150,
+        diastolic: 90,
+        heartRate: 70,
+      ),
+      OmronBpRecord(
+        measuredAt: DateTime.now(),
+        systolic: 124 + reads,
+        diastolic: 79,
+        heartRate: 61,
+      ),
+    ];
+  }
 }
 
 class _Actions extends OwnoopActions {

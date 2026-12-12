@@ -4937,5 +4937,9 @@
   "bpMeasureCuff": "Manschette",
   "bpMeasureCuffHilo": "Hilo-Manschette",
   "bpMeasureCuffOther": "Andere (Wert eintragen)",
-  "bpMeasureAlong": "Messen mit"
+  "bpMeasureAlong": "Messen mit",
+  "bpMeasureCuffNone": "Keine",
+  "bpMeasureWith": "Jetzt mit {device} messen",
+  "bpMeasureFetch": "Wert von {device} holen",
+  "bpMeasureFetchNone": "Noch kein neuer Wert auf dem Gerät. Messen, dann erneut versuchen."
 }

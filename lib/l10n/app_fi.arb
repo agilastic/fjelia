@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Mansetti",
   "bpMeasureCuffHilo": "Hilo-mansetti",
   "bpMeasureCuffOther": "Muu (syötä arvo)",
-  "bpMeasureAlong": "Mittaavat samalla"
+  "bpMeasureAlong": "Mittaavat samalla",
+  "bpMeasureCuffNone": "Ei mitään",
+  "bpMeasureWith": "Mittaa nyt laitteella {device}",
+  "bpMeasureFetch": "Hae arvo laitteelta {device}",
+  "bpMeasureFetchNone": "Laitteessa ei ole vielä uutta arvoa. Mittaa ja yritä uudelleen."
 }

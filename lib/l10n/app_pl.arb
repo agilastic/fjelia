@@ -6067,5 +6067,9 @@
   "bpMeasureCuff": "Mankiet",
   "bpMeasureCuffHilo": "Mankiet Hilo",
   "bpMeasureCuffOther": "Inny (wpisz wynik)",
-  "bpMeasureAlong": "Mierzą równocześnie"
+  "bpMeasureAlong": "Mierzą równocześnie",
+  "bpMeasureCuffNone": "Brak",
+  "bpMeasureWith": "Zmierz teraz urządzeniem {device}",
+  "bpMeasureFetch": "Pobierz wynik z {device}",
+  "bpMeasureFetchNone": "Brak nowego wyniku na urządzeniu. Zmierz i spróbuj ponownie."
 }

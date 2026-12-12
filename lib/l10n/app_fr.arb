@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Brassard",
   "bpMeasureCuffHilo": "Brassard Hilo",
   "bpMeasureCuffOther": "Autre (saisir la valeur)",
-  "bpMeasureAlong": "Mesurent en même temps"
+  "bpMeasureAlong": "Mesurent en même temps",
+  "bpMeasureCuffNone": "Aucun",
+  "bpMeasureWith": "Mesure maintenant avec {device}",
+  "bpMeasureFetch": "Récupérer la valeur de {device}",
+  "bpMeasureFetchNone": "Pas encore de nouvelle valeur sur l'appareil. Mesure, puis réessaie."
 }

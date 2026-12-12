@@ -6525,5 +6525,11 @@
   "bpMeasureCuff": "Cuff",
   "bpMeasureCuffHilo": "Hilo cuff",
   "bpMeasureCuffOther": "Other cuff (type in)",
-  "bpMeasureAlong": "Measuring along"
+  "bpMeasureAlong": "Measuring along",
+  "bpMeasureCuffNone": "None",
+  "bpMeasureWith": "Measure with {device} now",
+  "@bpMeasureWith": {"placeholders": {"device": {"type": "String"}}},
+  "bpMeasureFetch": "Get the reading from {device}",
+  "@bpMeasureFetch": {"placeholders": {"device": {"type": "String"}}},
+  "bpMeasureFetchNone": "No new reading on the monitor yet. Measure, then try again."
 }

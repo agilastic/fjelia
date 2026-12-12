@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Maniguet",
   "bpMeasureCuffHilo": "Maniguet Hilo",
   "bpMeasureCuffOther": "Un altre (introdueix el valor)",
-  "bpMeasureAlong": "Mesuren alhora"
+  "bpMeasureAlong": "Mesuren alhora",
+  "bpMeasureCuffNone": "Cap",
+  "bpMeasureWith": "Mesura ara amb {device}",
+  "bpMeasureFetch": "Obtén el valor de {device}",
+  "bpMeasureFetchNone": "Encara no hi ha cap valor nou a l'aparell. Mesura i torna-ho a provar."
 }

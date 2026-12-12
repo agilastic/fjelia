@@ -11956,4 +11956,21 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Meten mee';
+
+  @override
+  String get bpMeasureCuffNone => 'Geen';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Meet nu met $device';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Waarde ophalen van $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Nog geen nieuwe waarde op het apparaat. Meet en probeer het opnieuw.';
 }

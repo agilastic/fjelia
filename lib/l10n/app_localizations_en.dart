@@ -7051,7 +7051,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions you moved sit on an event day or the rest day before it. The plan keeps them where you put them.',
-      one: '1 session you moved sits on an event day or the rest day before it. The plan keeps it where you put it.',
+      one:
+          '1 session you moved sits on an event day or the rest day before it. The plan keeps it where you put it.',
     );
     return '$_temp0';
   }
@@ -7063,7 +7064,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions were left out because the workouts chosen for them ran longer than the time left in the week.',
-      one: '1 session was left out because the workouts chosen for it ran longer than the time left in the week.',
+      one:
+          '1 session was left out because the workouts chosen for it ran longer than the time left in the week.',
     );
     return '$_temp0';
   }
@@ -7075,7 +7077,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n hard sessions you moved sit in the easy days after an event. The plan keeps them where you put them.',
-      one: '1 hard session you moved sits in the easy days after an event. The plan keeps it where you put it.',
+      one:
+          '1 hard session you moved sits in the easy days after an event. The plan keeps it where you put it.',
     );
     return '$_temp0';
   }
@@ -11889,4 +11892,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Measuring along';
+
+  @override
+  String get bpMeasureCuffNone => 'None';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Measure with $device now';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Get the reading from $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'No new reading on the monitor yet. Measure, then try again.';
 }

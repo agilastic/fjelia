@@ -7122,7 +7122,8 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions que has mogut cauen en un dia d’esdeveniment o en el descans previ. El pla les deixa on les vas posar.',
-      one: '1 sessió que has mogut cau en un dia d’esdeveniment o en el descans previ. El pla la deixa on la vas posar.',
+      one:
+          '1 sessió que has mogut cau en un dia d’esdeveniment o en el descans previ. El pla la deixa on la vas posar.',
     );
     return '$_temp0';
   }
@@ -7134,7 +7135,8 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           'S’han tret $n sessions perquè els entrenaments triats duraven més que el temps que quedava a la setmana.',
-      one: 'S’ha tret 1 sessió perquè l’entrenament triat durava més que el temps que quedava a la setmana.',
+      one:
+          'S’ha tret 1 sessió perquè l’entrenament triat durava més que el temps que quedava a la setmana.',
     );
     return '$_temp0';
   }
@@ -7146,7 +7148,8 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions dures que has mogut cauen en els dies suaus després d’un esdeveniment. El pla les deixa on les vas posar.',
-      one: '1 sessió dura que has mogut cau en els dies suaus després d’un esdeveniment. El pla la deixa on la vas posar.',
+      one:
+          '1 sessió dura que has mogut cau en els dies suaus després d’un esdeveniment. El pla la deixa on la vas posar.',
     );
     return '$_temp0';
   }
@@ -11966,4 +11969,21 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Mesuren alhora';
+
+  @override
+  String get bpMeasureCuffNone => 'Cap';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Mesura ara amb $device';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Obtén el valor de $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Encara no hi ha cap valor nou a l\'aparell. Mesura i torna-ho a provar.';
 }

@@ -6067,5 +6067,9 @@
   "bpMeasureCuff": "Manchet",
   "bpMeasureCuffHilo": "Hilo-manchet",
   "bpMeasureCuffOther": "Andere (waarde invoeren)",
-  "bpMeasureAlong": "Meten mee"
+  "bpMeasureAlong": "Meten mee",
+  "bpMeasureCuffNone": "Geen",
+  "bpMeasureWith": "Meet nu met {device}",
+  "bpMeasureFetch": "Waarde ophalen van {device}",
+  "bpMeasureFetchNone": "Nog geen nieuwe waarde op het apparaat. Meet en probeer het opnieuw."
 }

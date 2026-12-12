@@ -7116,7 +7116,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n von dir verschobene Einheiten liegen auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
-      one: '1 von dir verschobene Einheit liegt auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
+      one:
+          '1 von dir verschobene Einheit liegt auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
     );
     return '$_temp0';
   }
@@ -7128,7 +7129,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n Einheiten fielen weg, weil die gewählten Trainings länger dauerten als die restliche Zeit der Woche.',
-      one: '1 Einheit fiel weg, weil das gewählte Training länger dauerte als die restliche Zeit der Woche.',
+      one:
+          '1 Einheit fiel weg, weil das gewählte Training länger dauerte als die restliche Zeit der Woche.',
     );
     return '$_temp0';
   }
@@ -7140,7 +7142,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n von dir verschobene harte Einheiten liegen in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
-      one: '1 von dir verschobene harte Einheit liegt in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
+      one:
+          '1 von dir verschobene harte Einheit liegt in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
     );
     return '$_temp0';
   }
@@ -11980,4 +11983,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Messen mit';
+
+  @override
+  String get bpMeasureCuffNone => 'Keine';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Jetzt mit $device messen';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Wert von $device holen';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Noch kein neuer Wert auf dem Gerät. Messen, dann erneut versuchen.';
 }

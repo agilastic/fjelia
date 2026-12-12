@@ -11969,4 +11969,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Medem junto';
+
+  @override
+  String get bpMeasureCuffNone => 'Nenhuma';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Mede agora com $device';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Obter o valor de $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Ainda não há um valor novo no aparelho. Mede e tenta de novo.';
 }

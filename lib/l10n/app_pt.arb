@@ -6067,5 +6067,9 @@
   "bpMeasureCuff": "Braçadeira",
   "bpMeasureCuffHilo": "Braçadeira Hilo",
   "bpMeasureCuffOther": "Outra (introduz o valor)",
-  "bpMeasureAlong": "Medem junto"
+  "bpMeasureAlong": "Medem junto",
+  "bpMeasureCuffNone": "Nenhuma",
+  "bpMeasureWith": "Mede agora com {device}",
+  "bpMeasureFetch": "Obter o valor de {device}",
+  "bpMeasureFetchNone": "Ainda não há um valor novo no aparelho. Mede e tenta de novo."
 }

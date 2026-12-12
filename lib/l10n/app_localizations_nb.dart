@@ -7070,7 +7070,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           '$n økter du flyttet ligger på en arrangementsdag eller hviledagen før. Planen lar dem ligge der du satte dem.',
-      one: '1 økt du flyttet ligger på en arrangementsdag eller hviledagen før. Planen lar den ligge der du satte den.',
+      one:
+          '1 økt du flyttet ligger på en arrangementsdag eller hviledagen før. Planen lar den ligge der du satte den.',
     );
     return '$_temp0';
   }
@@ -7082,7 +7083,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           '$n økter ble utelatt fordi de valgte øktene var lengre enn tiden som var igjen i uka.',
-      one: '1 økt ble utelatt fordi den valgte økta var lengre enn tiden som var igjen i uka.',
+      one:
+          '1 økt ble utelatt fordi den valgte økta var lengre enn tiden som var igjen i uka.',
     );
     return '$_temp0';
   }
@@ -7094,7 +7096,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           '$n harde økter du flyttet ligger i de rolige dagene etter et arrangement. Planen lar dem ligge der du satte dem.',
-      one: '1 hard økt du flyttet ligger i de rolige dagene etter et arrangement. Planen lar den ligge der du satte den.',
+      one:
+          '1 hard økt du flyttet ligger i de rolige dagene etter et arrangement. Planen lar den ligge der du satte den.',
     );
     return '$_temp0';
   }
@@ -11884,4 +11887,21 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Måler samtidig';
+
+  @override
+  String get bpMeasureCuffNone => 'Ingen';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Mål nå med $device';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Hent verdien fra $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Ingen ny verdi på apparatet ennå. Mål, og prøv igjen.';
 }

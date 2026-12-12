@@ -2242,8 +2242,6 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 200));
     await tester.pumpAndSettle();
     await capture(tester, 'bp-monitors-settings');
-    await render(tester, const BpMeasureSheet(), 'bp-monitors-choose');
-    expect(find.text('BP Monitor'), findsOneWidget);
     await render(tester, const AddBpMonitorSheet(), 'bp-monitors-add');
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

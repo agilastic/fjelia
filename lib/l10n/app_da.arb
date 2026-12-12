@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Manchet",
   "bpMeasureCuffHilo": "Hilo-manchet",
   "bpMeasureCuffOther": "Anden (indtast værdi)",
-  "bpMeasureAlong": "Måler med"
+  "bpMeasureAlong": "Måler med",
+  "bpMeasureCuffNone": "Ingen",
+  "bpMeasureWith": "Mål nu med {device}",
+  "bpMeasureFetch": "Hent værdien fra {device}",
+  "bpMeasureFetchNone": "Ingen ny værdi på apparatet endnu. Mål, og prøv igen."
 }

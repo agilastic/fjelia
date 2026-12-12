@@ -4,14 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/bp_monitor_provider.dart';
 import '../providers/device_actions_provider.dart';
-import '../providers/hilo_calibration_provider.dart';
 import '../providers/omron_ble_provider.dart';
 import '../services/omron_ble_service.dart';
-import '../screens/settings/hilo_measure_now_page.dart';
 import '../theme/fjelia_style.dart';
 import 'app_widgets.dart';
 import 'connection_card.dart';
-import 'hilo_cuff_measurement_sheet.dart';
 import 'omron_ble_import_sheet.dart';
 
 /// The blood-pressure pair of Fjelia Aurora: pink to orange.
@@ -61,9 +58,12 @@ class BpConnectionTiles extends ConsumerWidget {
             label: m.name,
             detail: _modelLabel(context, m),
             connected: true,
-            screen: const AddBpMonitorSheet(
-              initialKind: 'memory',
-              asPage: true,
+            // Its saved readings are imported here; a new measurement is
+            // made under + → Measure blood pressure.
+            screen: OmronBleImportSheet(
+              deviceId: m.id,
+              deviceName: m.name,
+              model: m.model,
             ),
             disconnect: () => ref.read(bpMonitorActionsProvider).remove(m),
           ),
@@ -77,69 +77,6 @@ class BpConnectionTiles extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// A monitor as the tile head of a metric card: a tinted circle, the name
-/// and how it measures.
-class _MonitorRow extends StatelessWidget {
-  const _MonitorRow({
-    super.key,
-    required this.monitor,
-    this.trailing,
-    this.onTap,
-  });
-  final BpMonitor monitor;
-  final Widget? trailing;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    borderRadius: BorderRadius.circular(12),
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _bpAccent.first.withValues(alpha: .16),
-            ),
-            child: Icon(
-              monitor.live
-                  ? Icons.bluetooth_rounded
-                  : Icons.monitor_heart_outlined,
-              size: 14,
-              color: fjAccent(_bpAccent.first),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  monitor.name,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: fjInk,
-                  ),
-                ),
-                Text(
-                  _modelLabel(context, monitor),
-                  style: TextStyle(fontSize: 12, color: muted),
-                ),
-              ],
-            ),
-          ),
-          ?trailing,
-        ],
-      ),
-    ),
-  );
 }
 
 /// Adds a monitor: its kind, a search, the device and, for Omron, the exact
@@ -369,80 +306,6 @@ class _AddState extends ConsumerState<AddBpMonitorSheet> {
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// "+" → blood pressure via Bluetooth: one monitor goes straight to its
-/// measurement, several are offered first, none leads to adding one. The
-/// Hilo cuff with the pod paired too measures both together, three times
-/// ([HiloMeasureNowPage]): the pairs the offline estimate learns from.
-class BpMeasureSheet extends ConsumerStatefulWidget {
-  const BpMeasureSheet({super.key});
-
-  @override
-  ConsumerState<BpMeasureSheet> createState() => _MeasureState();
-}
-
-class _MeasureState extends ConsumerState<BpMeasureSheet> {
-  BpMonitor? chosen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final monitors = ref.watch(bpMonitorsProvider);
-    final list = monitors.valueOrNull;
-    final monitor = chosen ?? (list?.length == 1 ? list!.single : null);
-    final pod = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
-    if (monitor != null) {
-      return monitor.live
-          ? pod
-                ? const HiloMeasureNowPage()
-                : const HiloCuffMeasurementSheet()
-          : OmronBleImportSheet(
-              deviceId: monitor.id,
-              deviceName: monitor.name,
-              model: monitor.model,
-            );
-    }
-    return SheetPage(
-      title: l.plusBpBle,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-        children: [
-          if (list == null)
-            const Center(child: CircularProgressIndicator())
-          else
-            SectionCard(
-              title: list.isEmpty ? l.bpMonitorsTitle : l.bpMonitorChoose,
-              accent: _bpAccent,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (list.isEmpty) ...[
-                    Text(
-                      l.bpMonitorsNone,
-                      style: TextStyle(fontSize: 13, color: fjInk70),
-                    ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: () =>
-                          showAppSheet(context, const AddBpMonitorSheet()),
-                      child: Text(l.bpMonitorAdd),
-                    ),
-                  ],
-                  for (final m in list)
-                    _MonitorRow(
-                      key: ValueKey('bp-monitor-${m.id}'),
-                      monitor: m,
-                      onTap: () => setState(() => chosen = m),
-                      trailing: Icon(Icons.chevron_right, color: muted),
-                    ),
-                ],
-              ),
-            ),
         ],
       ),
     );

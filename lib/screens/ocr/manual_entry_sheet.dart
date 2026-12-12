@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/device_actions_provider.dart';
+import '../../providers/bp_monitor_provider.dart';
 import '../../providers/ownoop_provider.dart' show ownoopPairedProvider;
 import '../../providers/hilo_calibration_provider.dart'
     show hiloCalibrationReadyProvider, hiloPodReadyProvider;
@@ -21,7 +22,6 @@ import '../../providers/user_profile_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/grip_strength_sheet.dart';
 import '../../widgets/hilo_report_import_sheet.dart';
-import '../../widgets/bp_monitors.dart' show BpMeasureSheet;
 import '../../widgets/polar_h10_hrv_sheet.dart';
 import '../../widgets/waist_sheet.dart';
 import '../../widgets/absence_sheet.dart';
@@ -410,8 +410,6 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
         showAppSheet(context, const ImportSheet());
       case 'Absence':
         showAppSheet(context, const AbsenceSheet());
-      case 'BLE blood pressure':
-        showAppSheet(context, const BpMeasureSheet());
       case 'Hilo measure now':
         openHiloMeasurement(context, const HiloMeasureNowPage());
       case 'Hilo 24 h':
@@ -432,6 +430,8 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
     final hilo = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
     final pod = ref.watch(hiloPodReadyProvider).valueOrNull ?? false;
     final strap = ref.watch(ownoopPairedProvider).valueOrNull != null;
+    final monitor =
+        (ref.watch(bpMonitorsProvider).valueOrNull ?? const []).isNotEmpty;
     final groups = <(String, Color, List<_Entry>)>[
       (
         l.plusGroupTraining,
@@ -493,7 +493,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
             ),
           // Pod and cuff together, kept on the phone: only with both paired.
           // Measure with the cuff and wearables chosen on the page.
-          if (pod || strap || hilo)
+          if (pod || strap || hilo || monitor)
             _Entry(
               'Hilo measure now',
               Icons.monitor_heart_outlined,
@@ -510,14 +510,6 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
               badge: 'BLE',
             ),
           ],
-          // One entry for every Bluetooth monitor: Hilo, Omron, standard.
-          _Entry(
-            'BLE blood pressure',
-            Icons.bluetooth_rounded,
-            l.plusBpBle,
-            l.plusBpBleHint,
-            badge: 'BLE',
-          ),
           _Entry(
             'Blood Pressure',
             Icons.speed_rounded,

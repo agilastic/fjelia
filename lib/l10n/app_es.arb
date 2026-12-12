@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Manguito",
   "bpMeasureCuffHilo": "Manguito Hilo",
   "bpMeasureCuffOther": "Otro (introduce el valor)",
-  "bpMeasureAlong": "Miden a la vez"
+  "bpMeasureAlong": "Miden a la vez",
+  "bpMeasureCuffNone": "Ninguno",
+  "bpMeasureWith": "Mide ahora con {device}",
+  "bpMeasureFetch": "Obtener el valor de {device}",
+  "bpMeasureFetchNone": "Aún no hay un valor nuevo en el aparato. Mide y vuelve a intentarlo."
 }

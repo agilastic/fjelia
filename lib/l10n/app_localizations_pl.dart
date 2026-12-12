@@ -11995,4 +11995,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get bpMeasureAlong => 'Mierzą równocześnie';
+
+  @override
+  String get bpMeasureCuffNone => 'Brak';
+
+  @override
+  String bpMeasureWith(String device) {
+    return 'Zmierz teraz urządzeniem $device';
+  }
+
+  @override
+  String bpMeasureFetch(String device) {
+    return 'Pobierz wynik z $device';
+  }
+
+  @override
+  String get bpMeasureFetchNone =>
+      'Brak nowego wyniku na urządzeniu. Zmierz i spróbuj ponownie.';
 }

@@ -4904,5 +4904,9 @@
   "bpMeasureCuff": "Bracciale",
   "bpMeasureCuffHilo": "Bracciale Hilo",
   "bpMeasureCuffOther": "Altro (inserisci il valore)",
-  "bpMeasureAlong": "Misurano insieme"
+  "bpMeasureAlong": "Misurano insieme",
+  "bpMeasureCuffNone": "Nessuno",
+  "bpMeasureWith": "Misura ora con {device}",
+  "bpMeasureFetch": "Prendi il valore da {device}",
+  "bpMeasureFetchNone": "Nessun nuovo valore sul dispositivo. Misura, poi riprova."
 }
