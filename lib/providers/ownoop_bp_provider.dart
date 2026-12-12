@@ -44,6 +44,16 @@ final ownoopBpFitProvider = FutureProvider<OwnoopBpFit?>((ref) async {
       now: now,
       archiveCuffs: await ref.watch(archiveCuffReadingsProvider.future),
     );
+    // Where the fit stands, before it: what each slot can pair.
+    for (final e in windows.entries) {
+      log(
+        '[OwnoopBP] slot ${e.key}: ${e.value.length} windows, '
+        '${offlineBpTeacherPairs(e.value, refs.teacher, calibrations: [for (final c in refs.cuff) c.at]).length}'
+        ' of ${refs.teacher.length} bracelet readings and '
+        '${ownoopCuffPairs(e.value, refs.cuff).length} of ${refs.cuff.length}'
+        ' cuff readings pair',
+      );
+    }
     return ownoopBpFit(
       windowsBySlot: windows,
       teacher: refs.teacher,
