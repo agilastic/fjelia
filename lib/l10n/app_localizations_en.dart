@@ -11129,11 +11129,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiloCalibrationTitle => 'BP measurement (offline)';
 
   @override
-  String get hiloMeasureNowTitle => 'Measure now (offline)';
+  String get hiloMeasureNowTitle => 'Measure blood pressure';
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Three measurements a minute apart, kept on this phone';
+      'Choose the cuff and the wearables; three rounds a minute apart, kept on this phone';
 
   @override
   String get hiloMeasureReady => 'Ready to measure.';
@@ -11867,28 +11867,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth can still connect. OpenStrap cannot issue the WHOOP-signed membership token that unlocks affected straps. A fix is being worked on, but there is none yet.';
 
   @override
-  String get otherCuffTitle => 'Measure with another cuff';
-
-  @override
-  String get otherCuffRow => 'Another cuff, your wearables measure along';
-
-  @override
-  String get otherCuffRowHint =>
-      'Omron, a standard monitor or any cuff: its readings calibrate the offline estimates of the Hilo pod and the Ownoop strap.';
-
-  @override
-  String get otherCuffIntro =>
-      'Sit still, cuff on the upper arm, pod and strap on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.';
-
-  @override
-  String otherCuffStart(int round, int rounds) {
-    return 'Start round $round of $rounds';
-  }
-
-  @override
-  String get otherCuffGetReady => 'The pod is getting ready…';
-
-  @override
   String get otherCuffMeasureNow => 'Measure with your cuff now';
 
   @override
@@ -11898,27 +11876,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherCuffSave => 'Save reading';
 
   @override
-  String otherCuffPause(int seconds) {
-    return 'Next round in $seconds s';
-  }
-
-  @override
-  String otherCuffDone(int count) {
-    return '$count readings taken with the pod.';
-  }
-
-  @override
-  String get otherCuffFailed => 'The pod recording did not finish. Try again.';
-
-  @override
-  String get otherCuffOmronHint =>
-      'An Omron\'s readings come in with their own time when you import them; they pair with the pod too.';
-
-  @override
-  String otherCuffAlong(String devices) {
-    return 'Measuring along: $devices';
-  }
-
-  @override
   String get otherCuffOptical => 'Ownoop optical data (uses battery)';
+
+  @override
+  String get bpMeasureCuff => 'Cuff';
+
+  @override
+  String get bpMeasureCuffHilo => 'Hilo cuff';
+
+  @override
+  String get bpMeasureCuffOther => 'Other cuff (type in)';
+
+  @override
+  String get bpMeasureAlong => 'Measuring along';
 }

@@ -19110,13 +19110,13 @@ abstract class AppLocalizations {
   /// No description provided for @hiloMeasureNowTitle.
   ///
   /// In en, this message translates to:
-  /// **'Measure now (offline)'**
+  /// **'Measure blood pressure'**
   String get hiloMeasureNowTitle;
 
   /// No description provided for @hiloMeasureNowSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Three measurements a minute apart, kept on this phone'**
+  /// **'Choose the cuff and the wearables; three rounds a minute apart, kept on this phone'**
   String get hiloMeasureNowSubtitle;
 
   /// No description provided for @hiloMeasureReady.
@@ -20253,42 +20253,6 @@ abstract class AppLocalizations {
   /// **'Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth can still connect. OpenStrap cannot issue the WHOOP-signed membership token that unlocks affected straps. A fix is being worked on, but there is none yet.'**
   String get ownoopWhoopWarnFirmware;
 
-  /// No description provided for @otherCuffTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Measure with another cuff'**
-  String get otherCuffTitle;
-
-  /// No description provided for @otherCuffRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Another cuff, your wearables measure along'**
-  String get otherCuffRow;
-
-  /// No description provided for @otherCuffRowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Omron, a standard monitor or any cuff: its readings calibrate the offline estimates of the Hilo pod and the Ownoop strap.'**
-  String get otherCuffRowHint;
-
-  /// No description provided for @otherCuffIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Sit still, cuff on the upper arm, pod and strap on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.'**
-  String get otherCuffIntro;
-
-  /// No description provided for @otherCuffStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start round {round} of {rounds}'**
-  String otherCuffStart(int round, int rounds);
-
-  /// No description provided for @otherCuffGetReady.
-  ///
-  /// In en, this message translates to:
-  /// **'The pod is getting ready…'**
-  String get otherCuffGetReady;
-
   /// No description provided for @otherCuffMeasureNow.
   ///
   /// In en, this message translates to:
@@ -20307,41 +20271,35 @@ abstract class AppLocalizations {
   /// **'Save reading'**
   String get otherCuffSave;
 
-  /// No description provided for @otherCuffPause.
-  ///
-  /// In en, this message translates to:
-  /// **'Next round in {seconds} s'**
-  String otherCuffPause(int seconds);
-
-  /// No description provided for @otherCuffDone.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} readings taken with the pod.'**
-  String otherCuffDone(int count);
-
-  /// No description provided for @otherCuffFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The pod recording did not finish. Try again.'**
-  String get otherCuffFailed;
-
-  /// No description provided for @otherCuffOmronHint.
-  ///
-  /// In en, this message translates to:
-  /// **'An Omron\'s readings come in with their own time when you import them; they pair with the pod too.'**
-  String get otherCuffOmronHint;
-
-  /// No description provided for @otherCuffAlong.
-  ///
-  /// In en, this message translates to:
-  /// **'Measuring along: {devices}'**
-  String otherCuffAlong(String devices);
-
   /// No description provided for @otherCuffOptical.
   ///
   /// In en, this message translates to:
   /// **'Ownoop optical data (uses battery)'**
   String get otherCuffOptical;
+
+  /// No description provided for @bpMeasureCuff.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff'**
+  String get bpMeasureCuff;
+
+  /// No description provided for @bpMeasureCuffHilo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo cuff'**
+  String get bpMeasureCuffHilo;
+
+  /// No description provided for @bpMeasureCuffOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other cuff (type in)'**
+  String get bpMeasureCuffOther;
+
+  /// No description provided for @bpMeasureAlong.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring along'**
+  String get bpMeasureAlong;
 }
 
 class _AppLocalizationsDelegate

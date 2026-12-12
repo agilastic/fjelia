@@ -11117,11 +11117,11 @@ class AppLocalizationsDa extends AppLocalizations {
   String get hiloCalibrationTitle => 'Blodtryksmåling (offline)';
 
   @override
-  String get hiloMeasureNowTitle => 'Mål nu (offline)';
+  String get hiloMeasureNowTitle => 'Mål blodtryk';
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Tre målinger med et minuts mellemrum, gemmes på denne telefon';
+      'Vælg manchet og wearables; tre runder med et minuts mellemrum, bliver på denne telefon';
 
   @override
   String get hiloMeasureReady => 'Klar til at måle.';
@@ -11853,28 +11853,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Rapporter om WHOOP 5.0 / MG-firmware 50.43.1.0 og 50.43.2.0 beskriver blokeret dataadgang. Bluetooth kan stadig forbinde. OpenStrap kan ikke udstede det WHOOP-signerede medlemskabstoken, der låser berørte bånd op. Der arbejdes på en løsning, men der er ingen endnu.';
 
   @override
-  String get otherCuffTitle => 'Mål med en anden manchet';
-
-  @override
-  String get otherCuffRow => 'En anden manchet, dine wearables måler med';
-
-  @override
-  String get otherCuffRowHint =>
-      'Omron, en standardmåler eller enhver manchet: dens værdier kalibrerer offline-estimaterne for Hilo-poden og Ownoop-båndet.';
-
-  @override
-  String get otherCuffIntro =>
-      'Sid stille, manchet på overarmen, pod og bånd på håndleddet. Start en runde; når du bliver bedt om det, så mål med din manchet og indtast værdien. Tre runder med et minuts mellemrum.';
-
-  @override
-  String otherCuffStart(int round, int rounds) {
-    return 'Start runde $round af $rounds';
-  }
-
-  @override
-  String get otherCuffGetReady => 'Poden gør klar…';
-
-  @override
   String get otherCuffMeasureNow => 'Mål nu med din manchet';
 
   @override
@@ -11884,27 +11862,17 @@ class AppLocalizationsDa extends AppLocalizations {
   String get otherCuffSave => 'Gem værdi';
 
   @override
-  String otherCuffPause(int seconds) {
-    return 'Næste runde om $seconds s';
-  }
-
-  @override
-  String otherCuffDone(int count) {
-    return '$count målinger taget med poden.';
-  }
-
-  @override
-  String get otherCuffFailed => 'Podens optagelse blev ikke færdig. Prøv igen.';
-
-  @override
-  String get otherCuffOmronHint =>
-      'Værdier fra en Omron kommer med deres eget tidspunkt, når du importerer dem; de parres også med poden.';
-
-  @override
-  String otherCuffAlong(String devices) {
-    return 'Måler med: $devices';
-  }
-
-  @override
   String get otherCuffOptical => 'Ownoop: optiske data (bruger batteri)';
+
+  @override
+  String get bpMeasureCuff => 'Manchet';
+
+  @override
+  String get bpMeasureCuffHilo => 'Hilo-manchet';
+
+  @override
+  String get bpMeasureCuffOther => 'Anden (indtast værdi)';
+
+  @override
+  String get bpMeasureAlong => 'Måler med';
 }

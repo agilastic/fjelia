@@ -7,6 +7,9 @@ import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
 import 'package:fjelia/services/offline_bp_calibration_store.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
+import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia_core/services/ownoop_device_family.dart';
+import 'package:fjelia_core/services/ownoop_protocol.dart' show OwnoopDevice;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,14 +70,25 @@ void main() {
     );
   });
 
-  testWidgets('"+" offers both measurements with pod and cuff only when both '
-      'are paired', (tester) async {
-    for (final ready in [false, true]) {
+  testWidgets('"+" offers "Measure blood pressure" with any wearable or '
+      'cuff, the 24 h day only with pod and cuff', (tester) async {
+    const strap = OwnoopDevice(
+      id: 'strap',
+      name: 'Ownoop',
+      family: DeviceFamily.ownoop5,
+    );
+    for (final (hilo, paired, measure, day) in [
+      (false, null, false, false),
+      (true, null, true, true),
+      (false, strap, true, false),
+    ]) {
       await tester.pumpWidget(
         ProviderScope(
           key: UniqueKey(),
           overrides: [
-            hiloCalibrationReadyProvider.overrideWith((ref) async => ready),
+            hiloCalibrationReadyProvider.overrideWith((ref) async => hilo),
+            hiloPodReadyProvider.overrideWith((ref) async => hilo),
+            ownoopPairedProvider.overrideWith((ref) async => paired),
             polarH10PairedProvider.overrideWith((ref) async => null),
           ],
           child: const MaterialApp(
@@ -87,12 +101,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text('Measure now (offline)', skipOffstage: false),
-        ready ? findsOneWidget : findsNothing,
+        find.text('Measure blood pressure', skipOffstage: false),
+        measure ? findsOneWidget : findsNothing,
       );
       expect(
         find.text('24 h BP measurement (offline)', skipOffstage: false),
-        ready ? findsOneWidget : findsNothing,
+        day ? findsOneWidget : findsNothing,
       );
     }
   });

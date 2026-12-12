@@ -11201,11 +11201,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hiloCalibrationTitle => 'Mesura de pressió (sense connexió)';
 
   @override
-  String get hiloMeasureNowTitle => 'Mesura ara (sense connexió)';
+  String get hiloMeasureNowTitle => 'Mesura la pressió arterial';
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Tres mesures amb un minut de diferència, es desen en aquest telèfon';
+      'Tria el maniguet i els wearables; tres rondes amb un minut d\'interval, es queda en aquest telèfon';
 
   @override
   String get hiloMeasureReady => 'A punt per mesurar.';
@@ -11944,29 +11944,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'Informes sobre el microprogramari de WHOOP 5.0 / MG 50.43.1.0 i 50.43.2.0 descriuen un accés a dades bloquejat. El Bluetooth encara es pot connectar. OpenStrap no pot emetre el testimoni de subscripció signat per WHOOP que desbloqueja les polseres afectades. S\'hi està treballant, però encara no hi ha solució.';
 
   @override
-  String get otherCuffTitle => 'Mesura amb un altre maniguet';
-
-  @override
-  String get otherCuffRow =>
-      'Un altre maniguet, els teus wearables mesuren alhora';
-
-  @override
-  String get otherCuffRowHint =>
-      'Omron, un tensiòmetre estàndard o qualsevol maniguet: els seus valors calibren les estimacions fora de línia del pod Hilo i la polsera Ownoop.';
-
-  @override
-  String get otherCuffIntro =>
-      'Seu quiet, maniguet al braç, pod i polsera al canell. Comença una ronda; quan t\'ho digui, mesura amb el teu maniguet i introdueix el valor. Tres rondes amb un minut d\'interval.';
-
-  @override
-  String otherCuffStart(int round, int rounds) {
-    return 'Comença la ronda $round de $rounds';
-  }
-
-  @override
-  String get otherCuffGetReady => 'El pod s\'està preparant…';
-
-  @override
   String get otherCuffMeasureNow => 'Mesura ara amb el teu maniguet';
 
   @override
@@ -11976,28 +11953,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get otherCuffSave => 'Desa el valor';
 
   @override
-  String otherCuffPause(int seconds) {
-    return 'Següent ronda en $seconds s';
-  }
-
-  @override
-  String otherCuffDone(int count) {
-    return '$count mesures preses amb el pod.';
-  }
-
-  @override
-  String get otherCuffFailed =>
-      'L\'enregistrament del pod no ha acabat. Torna-ho a provar.';
-
-  @override
-  String get otherCuffOmronHint =>
-      'Els valors d\'un Omron arriben amb la seva pròpia hora quan els importes; també s\'emparellen amb el pod.';
-
-  @override
-  String otherCuffAlong(String devices) {
-    return 'Mesuren alhora: $devices';
-  }
-
-  @override
   String get otherCuffOptical => 'Ownoop: dades òptiques (gasta bateria)';
+
+  @override
+  String get bpMeasureCuff => 'Maniguet';
+
+  @override
+  String get bpMeasureCuffHilo => 'Maniguet Hilo';
+
+  @override
+  String get bpMeasureCuffOther => 'Un altre (introdueix el valor)';
+
+  @override
+  String get bpMeasureAlong => 'Mesuren alhora';
 }

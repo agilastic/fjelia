@@ -11192,11 +11192,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hiloCalibrationTitle => 'Medición de presión (sin conexión)';
 
   @override
-  String get hiloMeasureNowTitle => 'Medir ahora (sin conexión)';
+  String get hiloMeasureNowTitle => 'Medir la presión arterial';
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Tres mediciones con un minuto de separación, se guardan en este teléfono';
+      'Elige el manguito y los wearables; tres rondas con un minuto de separación, se queda en este teléfono';
 
   @override
   String get hiloMeasureReady => 'Listo para medir.';
@@ -11934,28 +11934,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Informes sobre el firmware de WHOOP 5.0 / MG 50.43.1.0 y 50.43.2.0 describen un acceso a datos bloqueado. El Bluetooth aún puede conectarse. OpenStrap no puede emitir el token de membresía firmado por WHOOP que desbloquea las pulseras afectadas. Se está trabajando en una solución, pero aún no hay ninguna.';
 
   @override
-  String get otherCuffTitle => 'Medir con otro manguito';
-
-  @override
-  String get otherCuffRow => 'Otro manguito, tus wearables miden a la vez';
-
-  @override
-  String get otherCuffRowHint =>
-      'Omron, un tensiómetro estándar o cualquier manguito: sus valores calibran las estimaciones sin conexión del pod Hilo y la pulsera Ownoop.';
-
-  @override
-  String get otherCuffIntro =>
-      'Siéntate quieto, manguito en el brazo, pod y pulsera en la muñeca. Empieza una ronda; cuando se te indique, mide con tu manguito e introduce el valor. Tres rondas con un minuto de separación.';
-
-  @override
-  String otherCuffStart(int round, int rounds) {
-    return 'Empezar ronda $round de $rounds';
-  }
-
-  @override
-  String get otherCuffGetReady => 'El pod se está preparando…';
-
-  @override
   String get otherCuffMeasureNow => 'Mide ahora con tu manguito';
 
   @override
@@ -11965,28 +11943,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherCuffSave => 'Guardar valor';
 
   @override
-  String otherCuffPause(int seconds) {
-    return 'Siguiente ronda en $seconds s';
-  }
-
-  @override
-  String otherCuffDone(int count) {
-    return '$count mediciones tomadas con el pod.';
-  }
-
-  @override
-  String get otherCuffFailed =>
-      'La grabación del pod no terminó. Inténtalo de nuevo.';
-
-  @override
-  String get otherCuffOmronHint =>
-      'Los valores de un Omron llegan con su propia hora al importarlos; también se emparejan con el pod.';
-
-  @override
-  String otherCuffAlong(String devices) {
-    return 'Miden a la vez: $devices';
-  }
-
-  @override
   String get otherCuffOptical => 'Ownoop: datos ópticos (gasta batería)';
+
+  @override
+  String get bpMeasureCuff => 'Manguito';
+
+  @override
+  String get bpMeasureCuffHilo => 'Manguito Hilo';
+
+  @override
+  String get bpMeasureCuffOther => 'Otro (introduce el valor)';
+
+  @override
+  String get bpMeasureAlong => 'Miden a la vez';
 }

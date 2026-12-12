@@ -4,6 +4,7 @@ import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
 import 'package:fjelia/providers/hilo_sync_provider.dart';
 import 'package:fjelia/providers/offline_bp_provider.dart';
+import 'package:fjelia/providers/ownoop_provider.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:fjelia/screens/settings/hilo_auto_calibration_page.dart';
 import 'package:fjelia/screens/settings/hilo_calibration_page.dart';
@@ -157,6 +158,7 @@ void main() {
         overrides: [
           hiloCalibrationServiceProvider.overrideWith((ref) => service),
           hiloDevicesProvider.overrideWith((ref) async => devices),
+          ownoopPairedProvider.overrideWith((ref) async => null),
           hiloResearchCountProvider.overrideWith((ref) async => 3),
           offlineBpProvider.overrideWith((ref) async => bp),
           // The day's waits never end in a test; stop ends the day.
@@ -254,9 +256,8 @@ void main() {
     }
   });
 
-  testWidgets('without a cuff nothing can start, and the cuff says so', (
-    tester,
-  ) async {
+  testWidgets('without the Hilo cuff its reading is typed in; the day needs '
+      'the cuff', (tester) async {
     final s = FakeCalibration();
     addTearDown(s.events.close);
     const devices = (pod: 'Hilo 1234', cuff: null);
@@ -268,14 +269,14 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(
-      text(tester, 'hilo-now-idle'),
-      'Pair the pod and the cuff in Connections first.',
-    );
+    // Only the other cuff is offered, and measuring can start.
+    expect(find.text('Hilo cuff'), findsNothing);
+    expect(find.text('Other cuff (type in)'), findsOneWidget);
+    expect(text(tester, 'hilo-now-idle'), 'Ready to measure.');
     final now = tester.widget<FilledButton>(
       find.byKey(const ValueKey('hilo-research-start')),
     );
-    expect(now.onPressed, isNull);
+    expect(now.onPressed, isNotNull);
     await pump(
       tester,
       s,

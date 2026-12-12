@@ -11159,11 +11159,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hiloCalibrationTitle => 'Verenpaineen mittaus (offline)';
 
   @override
-  String get hiloMeasureNowTitle => 'Mittaa nyt (offline)';
+  String get hiloMeasureNowTitle => 'Mittaa verenpaine';
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Kolme mittausta minuutin välein, tallennetaan tähän puhelimeen';
+      'Valitse mansetti ja puettavat laitteet; kolme kierrosta minuutin välein, jää tähän puhelimeen';
 
   @override
   String get hiloMeasureReady => 'Valmis mittaamaan.';
@@ -11896,29 +11896,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Raportit WHOOP 5.0 / MG -laiteohjelmistoista 50.43.1.0 ja 50.43.2.0 kuvaavat estettyä datan käyttöä. Bluetooth voi yhä yhdistää. OpenStrap ei voi myöntää WHOOPin allekirjoittamaa jäsenyystunnusta, joka avaa koskettavat rannekkeet. Ratkaisua kehitetään, mutta sitä ei vielä ole.';
 
   @override
-  String get otherCuffTitle => 'Mittaa toisella mansetilla';
-
-  @override
-  String get otherCuffRow =>
-      'Toinen mansetti, puettavat laitteesi mittaavat samalla';
-
-  @override
-  String get otherCuffRowHint =>
-      'Omron, tavallinen mittari tai mikä tahansa mansetti: sen arvot kalibroivat Hilo-podin ja Ownoop-rannekkeen offline-arviot.';
-
-  @override
-  String get otherCuffIntro =>
-      'Istu paikallaan, mansetti olkavarressa, pod ja ranneke ranteessa. Aloita kierros; kun pyydetään, mittaa omalla mansetillasi ja syötä arvo. Kolme kierrosta minuutin välein.';
-
-  @override
-  String otherCuffStart(int round, int rounds) {
-    return 'Aloita kierros $round/$rounds';
-  }
-
-  @override
-  String get otherCuffGetReady => 'Pod valmistautuu…';
-
-  @override
   String get otherCuffMeasureNow => 'Mittaa nyt mansetillasi';
 
   @override
@@ -11928,28 +11905,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get otherCuffSave => 'Tallenna arvo';
 
   @override
-  String otherCuffPause(int seconds) {
-    return 'Seuraava kierros $seconds s kuluttua';
-  }
-
-  @override
-  String otherCuffDone(int count) {
-    return '$count mittausta tehty podin kanssa.';
-  }
-
-  @override
-  String get otherCuffFailed =>
-      'Podin tallennus ei valmistunut. Yritä uudelleen.';
-
-  @override
-  String get otherCuffOmronHint =>
-      'Omronin arvot tulevat tuotaessa omalla ajallaan; nekin yhdistetään podiin.';
-
-  @override
-  String otherCuffAlong(String devices) {
-    return 'Mittaavat samalla: $devices';
-  }
-
-  @override
   String get otherCuffOptical => 'Ownoop: optinen data (kuluttaa akkua)';
+
+  @override
+  String get bpMeasureCuff => 'Mansetti';
+
+  @override
+  String get bpMeasureCuffHilo => 'Hilo-mansetti';
+
+  @override
+  String get bpMeasureCuffOther => 'Muu (syötä arvo)';
+
+  @override
+  String get bpMeasureAlong => 'Mittaavat samalla';
 }
