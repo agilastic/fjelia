@@ -7,6 +7,7 @@ import 'package:fjelia/providers/metric_history_provider.dart';
 import 'package:fjelia_core/models/chart_point.dart';
 import 'package:fjelia/widgets/metric_detail_sheet.dart';
 import 'package:fjelia/widgets/device_nights_card.dart';
+import 'package:fjelia/theme/fjelia_style.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -194,11 +195,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('every device keeps its color', () {
-    expect(deviceNightColor('garmin_api'), deviceNightColor('garmin_api'));
-    expect({
-      for (final s in ['garmin_api', 'fjelia_ecg', 'hilo_ble', 'coros'])
-        deviceNightColor(s),
-    }, hasLength(4));
+  test('every device keeps its color, its own in light and dark', () {
+    addTearDown(() => Fjelia.style = FjeliaStyle.dark);
+    for (final style in [FjeliaStyle.dark, FjeliaStyle.light]) {
+      Fjelia.style = style;
+      expect(deviceNightColor('garmin_api'), deviceNightColor('garmin'));
+      expect(deviceNightColor('whoop'), deviceNightColor('ownoop'));
+      // The strap and the H10 were two greens; now four clear hues.
+      expect({
+        for (final s in ['garmin_api', 'fjelia_ecg', 'hilo_ble', 'whoop'])
+          deviceNightColor(s),
+      }, hasLength(4));
+    }
+    Fjelia.style = FjeliaStyle.dark;
+    final dark = deviceNightColor('garmin_api');
+    Fjelia.style = FjeliaStyle.light;
+    expect(deviceNightColor('garmin_api'), isNot(dark));
   });
 }

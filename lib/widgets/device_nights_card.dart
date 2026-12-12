@@ -14,7 +14,8 @@ import 'data_source_label.dart';
 import '../services/hilo_sleep_import.dart' show hiloSleepSource;
 
 /// A device's line color; the same device always gets the same one.
-Color deviceNightColor(String source) => Color(providerColor(source));
+Color deviceNightColor(String source) =>
+    Color(providerColor(source, dark: !Fjelia.light));
 
 /// One device's nights of a metric in view.
 class DeviceNights {
