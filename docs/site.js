@@ -587,11 +587,23 @@
     hero.style.marginBottom = span + 'px';
     hero.style.transform = 'none';
     copy.style.transform = 'none';
+    menuItems.forEach(function (item) { item.style.transform = ''; });
     var c = copy.getBoundingClientRect();
     var b = logo.getBoundingClientRect();
     var h = header.getBoundingClientRect();
-    var gap = parseFloat(getComputedStyle(wrap).columnGap) || 0;
-    var space = desktop.matches ? brand.offsetWidth + gap : 0;
+    var w = wrap.getBoundingClientRect();
+    var first = Infinity, last = -Infinity;
+    if (desktop.matches) menuItems.forEach(function (item) {
+      if (!item.offsetWidth) return;
+      var r = item.getBoundingClientRect();
+      first = Math.min(first, r.left);
+      last = Math.max(last, r.right);
+    });
+    // The nav has margin-left:auto: the empty space can be much wider than
+    // the hidden brand. Centre the actual visible menu, not the brand's box.
+    var hasMenu = isFinite(first) && isFinite(last);
+    var compactWidth = hasMenu ? Math.min(h.width, last - first + h.width - w.width) : h.width;
+    var menuShift = hasMenu ? h.left + h.width / 2 - (first + last) / 2 : 0;
     // Convert the untransformed copy back to its document position. While the
     // intro plays, the hero's translation cancels native scroll by that amount.
     var top = Math.max(h.bottom + 16, c.top + scrollY - 24);
@@ -599,7 +611,8 @@
     var start = Math.max(.05, Math.min(1, (innerWidth - 32) / W, (bottom - top) / H));
     var end = b.height * 353 / 512 / MARK_H;
     geometry = {
-      span: span, start: start, end: end, space: space, width: h.width,
+      span: span, start: start, end: end,
+      compactScale: compactWidth / h.width, menuShift: menuShift,
       x0: c.left + c.width / 2 - W * start / 2,
       y0: (top + bottom) / 2 - H * start / 2,
       x1: b.left + b.width * 264 / 512 - MARK_X * end,
@@ -618,9 +631,9 @@
     lastProgress = p;
     var still = reduced.matches;
     var grow = still ? ease(clamp((p - .35) / .65)) : ease(p);
-    var shift = -(1 - grow) * g.space / 2;
+    var shift = (1 - grow) * g.menuShift;
     hero.style.transform = 'translate3d(0,' + (p * g.span) + 'px,0)';
-    surface.style.transform = 'scaleX(' + (1 - (1 - grow) * g.space / g.width) + ')';
+    surface.style.transform = 'scaleX(' + (g.compactScale + (1 - g.compactScale) * grow) + ')';
     menuItems.forEach(function (item) { item.style.transform = shift ? 'translate3d(' + shift + 'px,0,0)' : ''; });
     var ex = still ? 0 : ease(clamp(p / .7));
     var ey = still ? 0 : ease(clamp((p - .3) / .7));
