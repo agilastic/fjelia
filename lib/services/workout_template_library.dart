@@ -228,7 +228,10 @@ class WorkoutTemplateLibrary {
       'zoneNumber': zone,
       if ((hi - lo).abs() < 0.005)
         'ftpFraction': lo
-      else ...{'ftpLow': lo, 'ftpHigh': hi},
+      else ...{
+        'ftpLow': lo,
+        'ftpHigh': hi,
+      },
     };
   }
 
@@ -946,8 +949,7 @@ class WorkoutTemplateLibrary {
       description:
           'Steady aerobic riding that builds the base for everything else. Warm- '
           'up 15 min. 50 min at 68% FTP. Cool-down 10 min.',
-      coachingCues:
-          'Keep it conversational and fuel early and regularly.',
+      coachingCues: 'Keep it conversational and fuel early and regularly.',
       parameterizedFor: 'power',
       durationMin: 75,
       tss: 50,
@@ -967,8 +969,7 @@ class WorkoutTemplateLibrary {
       description:
           'Steady aerobic riding that builds the base for everything else. Warm- '
           'up 15 min. 1 h at 62% FTP. Cool-down 10 min.',
-      coachingCues:
-          'Keep it conversational and fuel early and regularly.',
+      coachingCues: 'Keep it conversational and fuel early and regularly.',
       parameterizedFor: 'power',
       durationMin: 85,
       tss: 50,
@@ -988,8 +989,7 @@ class WorkoutTemplateLibrary {
       description:
           'Steady aerobic riding that builds the base for everything else. Warm- '
           'up 15 min. 1 h 15 min at 62% FTP. Cool-down 10 min.',
-      coachingCues:
-          'Keep it conversational and fuel early and regularly.',
+      coachingCues: 'Keep it conversational and fuel early and regularly.',
       parameterizedFor: 'power',
       durationMin: 100,
       tss: 60,
@@ -1009,8 +1009,7 @@ class WorkoutTemplateLibrary {
       description:
           'Steady aerobic riding that builds the base for everything else. Warm- '
           'up 15 min. 2 h 5 min at 62% FTP. Cool-down 10 min.',
-      coachingCues:
-          'Keep it conversational and fuel early and regularly.',
+      coachingCues: 'Keep it conversational and fuel early and regularly.',
       parameterizedFor: 'power',
       durationMin: 150,
       tss: 92,
@@ -1056,8 +1055,7 @@ class WorkoutTemplateLibrary {
       description:
           'Steady aerobic riding that builds the base for everything else. Warm- '
           'up 15 min. 3 h 20 min at 62% FTP. Cool-down 10 min.',
-      coachingCues:
-          'Keep it conversational and fuel early and regularly.',
+      coachingCues: 'Keep it conversational and fuel early and regularly.',
       parameterizedFor: 'power',
       durationMin: 225,
       tss: 140,
@@ -1152,15 +1150,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z5', 'interval'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(5, [
-          _step('interval', 60, 5),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 60, 5), _step('recovery', 120, 1)]),
         _step('interval', 180, 2),
-        _repeatBlock(5, [
-          _step('interval', 60, 5),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 60, 5), _step('recovery', 120, 1)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1182,15 +1174,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z5', 'interval'],
       steps: [
         _step('warmup', 600, 2),
-        _repeatBlock(6, [
-          _step('interval', 60, 5),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(6, [_step('interval', 60, 5), _step('recovery', 60, 1)]),
         _step('interval', 300, 2),
-        _repeatBlock(6, [
-          _step('interval', 60, 5),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(6, [_step('interval', 60, 5), _step('recovery', 60, 1)]),
         _step('cooldown', 600, 2),
       ],
     ),
@@ -1211,10 +1197,7 @@ class WorkoutTemplateLibrary {
       tags: ['z5', 'interval'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(6, [
-          _step('interval', 260, 5),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(6, [_step('interval', 260, 5), _step('recovery', 60, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1228,23 +1211,16 @@ class WorkoutTemplateLibrary {
           'Unstructured speed play within a continuous run. Warm-up 15 min. 6 × '
           '1.5 min at Z5 with 1.5 min easy between; 5 min at Z4; 4 × 60 s at Z5 '
           'with 60 s easy between. Cool-down 10 min.',
-      coachingCues:
-          'Alternate effort by feel; keep the easy sections easy.',
+      coachingCues: 'Alternate effort by feel; keep the easy sections easy.',
       parameterizedFor: 'hr',
       durationMin: 56,
       tss: 51,
       tags: ['z4', 'z5', 'mixed'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(6, [
-          _step('interval', 90, 5),
-          _step('recovery', 90, 1),
-        ]),
+        _repeatBlock(6, [_step('interval', 90, 5), _step('recovery', 90, 1)]),
         _step('interval', 300, 4),
-        _repeatBlock(4, [
-          _step('interval', 60, 5),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(4, [_step('interval', 60, 5), _step('recovery', 60, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1266,10 +1242,7 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z4', 'interval'],
       steps: [
         _step('warmup', 600, 2),
-        _repeatBlock(3, [
-          _step('interval', 360, 4),
-          _step('recovery', 180, 1),
-        ]),
+        _repeatBlock(3, [_step('interval', 360, 4), _step('recovery', 180, 1)]),
         _step('interval', 900, 2),
         _step('cooldown', 300, 2),
       ],
@@ -1291,10 +1264,7 @@ class WorkoutTemplateLibrary {
       tags: ['z4', 'interval'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(8, [
-          _step('interval', 240, 4),
-          _step('recovery', 120, 2),
-        ]),
+        _repeatBlock(8, [_step('interval', 240, 4), _step('recovery', 120, 2)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1316,15 +1286,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z5', 'interval'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(8, [
-          _step('interval', 60, 5),
-          _step('recovery', 90, 1),
-        ]),
+        _repeatBlock(8, [_step('interval', 60, 5), _step('recovery', 90, 1)]),
         _step('interval', 300, 2),
-        _repeatBlock(8, [
-          _step('interval', 60, 5),
-          _step('recovery', 90, 1),
-        ]),
+        _repeatBlock(8, [_step('interval', 60, 5), _step('recovery', 90, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1345,10 +1309,7 @@ class WorkoutTemplateLibrary {
       tags: ['z5', 'interval'],
       steps: [
         _step('warmup', 300, 2),
-        _repeatBlock(10, [
-          _step('interval', 240, 5),
-          _step('recovery', 90, 1),
-        ]),
+        _repeatBlock(10, [_step('interval', 240, 5), _step('recovery', 90, 1)]),
         _step('cooldown', 300, 2),
       ],
     ),
@@ -1371,10 +1332,7 @@ class WorkoutTemplateLibrary {
       tags: ['z4', 'z5', 'mixed'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(3, [
-          _step('interval', 600, 4),
-          _step('recovery', 90, 1),
-        ]),
+        _repeatBlock(3, [_step('interval', 600, 4), _step('recovery', 90, 1)]),
         _step('interval', 300, 5),
         _step('cooldown', 900, 1),
       ],
@@ -1396,10 +1354,7 @@ class WorkoutTemplateLibrary {
       tags: ['z5', 'interval'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(6, [
-          _step('interval', 300, 5),
-          _step('recovery', 200, 2),
-        ]),
+        _repeatBlock(6, [_step('interval', 300, 5), _step('recovery', 200, 2)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1420,10 +1375,7 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z3', 'tempo'],
       steps: [
         _step('warmup', 300, 2),
-        _repeatBlock(3, [
-          _step('interval', 300, 3),
-          _step('recovery', 150, 1),
-        ]),
+        _repeatBlock(3, [_step('interval', 300, 3), _step('recovery', 150, 1)]),
         _step('interval', 600, 2),
         _step('cooldown', 300, 2),
       ],
@@ -1445,10 +1397,7 @@ class WorkoutTemplateLibrary {
       tags: ['z3', 'tempo'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(4, [
-          _step('interval', 240, 3),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(4, [_step('interval', 240, 3), _step('recovery', 120, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1469,10 +1418,7 @@ class WorkoutTemplateLibrary {
       tags: ['z3', 'tempo'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(5, [
-          _step('interval', 300, 3),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 300, 3), _step('recovery', 60, 1)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1494,10 +1440,7 @@ class WorkoutTemplateLibrary {
       steps: [
         _step('warmup', 600, 1),
         _step('interval', 60, 1),
-        _repeatBlock(4, [
-          _step('interval', 480, 3),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(4, [_step('interval', 480, 3), _step('recovery', 120, 1)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1519,15 +1462,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z3', 'tempo'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(4, [
-          _step('interval', 300, 3),
-          _step('recovery', 60, 1),
-        ]),
+        _repeatBlock(4, [_step('interval', 300, 3), _step('recovery', 60, 1)]),
         _step('interval', 180, 2),
-        _repeatBlock(4, [
-          _step('interval', 240, 3),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(4, [_step('interval', 240, 3), _step('recovery', 120, 1)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1550,18 +1487,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z3', 'long_finish'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(5, [
-          _step('interval', 240, 2),
-          _step('recovery', 120, 1),
-        ]),
-        _repeatBlock(4, [
-          _step('interval', 180, 2),
-          _step('recovery', 90, 1),
-        ]),
-        _repeatBlock(3, [
-          _step('interval', 120, 3),
-          _step('recovery', 60, 2),
-        ]),
+        _repeatBlock(5, [_step('interval', 240, 2), _step('recovery', 120, 1)]),
+        _repeatBlock(4, [_step('interval', 180, 2), _step('recovery', 90, 1)]),
+        _repeatBlock(3, [_step('interval', 120, 3), _step('recovery', 60, 2)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1583,10 +1511,7 @@ class WorkoutTemplateLibrary {
       tags: ['z4', 'long_finish'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(5, [
-          _step('interval', 240, 4),
-          _step('recovery', 360, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 240, 4), _step('recovery', 360, 1)]),
         _step('cooldown', 900, 1),
       ],
     ),
@@ -1609,18 +1534,9 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z3', 'long_finish'],
       steps: [
         _step('warmup', 600, 1),
-        _repeatBlock(5, [
-          _step('interval', 200, 3),
-          _step('recovery', 100, 1),
-        ]),
-        _repeatBlock(5, [
-          _step('interval', 300, 2),
-          _step('recovery', 100, 1),
-        ]),
-        _repeatBlock(5, [
-          _step('interval', 200, 3),
-          _step('recovery', 100, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 200, 3), _step('recovery', 100, 1)]),
+        _repeatBlock(5, [_step('interval', 300, 2), _step('recovery', 100, 1)]),
+        _repeatBlock(5, [_step('interval', 200, 3), _step('recovery', 100, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -1642,14 +1558,8 @@ class WorkoutTemplateLibrary {
       tags: ['z2', 'z3', 'long_finish'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(2, [
-          _step('interval', 900, 2),
-          _step('recovery', 300, 2),
-        ]),
-        _repeatBlock(2, [
-          _step('interval', 900, 3),
-          _step('recovery', 300, 2),
-        ]),
+        _repeatBlock(2, [_step('interval', 900, 2), _step('recovery', 300, 2)]),
+        _repeatBlock(2, [_step('interval', 900, 3), _step('recovery', 300, 2)]),
         _step('cooldown', 900, 1),
       ],
     ),
@@ -1672,10 +1582,7 @@ class WorkoutTemplateLibrary {
       steps: [
         _step('warmup', 600, 1),
         _step('interval', 600, 2),
-        _repeatBlock(5, [
-          _step('interval', 600, 4),
-          _step('recovery', 300, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 600, 4), _step('recovery', 300, 1)]),
         _step('interval', 600, 2),
         _step('cooldown', 300, 1),
       ],
@@ -1717,10 +1624,7 @@ class WorkoutTemplateLibrary {
       tags: ['z1', 'easy'],
       steps: [
         _step('warmup', 300, 1),
-        _repeatBlock(5, [
-          _step('interval', 180, 1),
-          _step('recovery', 120, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 180, 1), _step('recovery', 120, 1)]),
         _step('cooldown', 300, 1),
       ],
     ),
@@ -1742,10 +1646,7 @@ class WorkoutTemplateLibrary {
       tags: ['z5', 'easy_strides'],
       steps: [
         _step('warmup', 900, 1),
-        _repeatBlock(5, [
-          _step('interval', 10, 5),
-          _step('recovery', 180, 1),
-        ]),
+        _repeatBlock(5, [_step('interval', 10, 5), _step('recovery', 180, 1)]),
         _step('cooldown', 600, 1),
       ],
     ),
@@ -3470,37 +3371,43 @@ class WorkoutTemplateLibrary {
       durationMin: 45,
       tss: 8,
       tags: ['css', 'threshold', 'pool', 'structured'],
-      steps: _zoned([
-        _step('warmup', 600, 2),
-        _repeatBlock(10, [
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-            'endCondition': {
-              'conditionTypeId': 3,
-              'conditionTypeKey': 'distance',
+      steps: _zoned(
+        [
+          _step('warmup', 600, 2),
+          _repeatBlock(10, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 100,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
             },
-            'endConditionValue': 100,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 15,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
             },
-          },
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 15,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
-            },
-          },
-        ]),
-        _step('cooldown', 300, 1),
-      ], intervals: [4]),
+          ]),
+          _step('cooldown', 300, 1),
+        ],
+        intervals: [4],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3516,37 +3423,43 @@ class WorkoutTemplateLibrary {
       durationMin: 45,
       tss: 6,
       tags: ['css', 'threshold', 'pool'],
-      steps: _zoned([
-        _step('warmup', 600, 2),
-        _repeatBlock(6, [
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-            'endCondition': {
-              'conditionTypeId': 3,
-              'conditionTypeKey': 'distance',
+      steps: _zoned(
+        [
+          _step('warmup', 600, 2),
+          _repeatBlock(6, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 200,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
             },
-            'endConditionValue': 200,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 20,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
             },
-          },
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 20,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
-            },
-          },
-        ]),
-        _step('cooldown', 300, 1),
-      ], intervals: [4]),
+          ]),
+          _step('cooldown', 300, 1),
+        ],
+        intervals: [4],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3560,63 +3473,69 @@ class WorkoutTemplateLibrary {
       durationMin: 40,
       tss: 8,
       tags: ['z2', 'aerobic_base', 'distance', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(4, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 500,
+            'endConditionValue': 250,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
+          _repeatBlock(4, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 500,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 60,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 60,
+            'stepOrder': 6,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 250,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 6,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [2]),
+        ],
+        intervals: [2],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3632,63 +3551,69 @@ class WorkoutTemplateLibrary {
       durationMin: 45,
       tss: 8,
       tags: ['z2', 'long', 'aerobic_base', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(4, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 500,
+            'endConditionValue': 200,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
+          _repeatBlock(4, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 500,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 30,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 30,
+            'stepOrder': 6,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 200,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 6,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [2]),
+        ],
+        intervals: [2],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3703,63 +3628,69 @@ class WorkoutTemplateLibrary {
       durationMin: 65,
       tss: 8,
       tags: ['z2', 'long', 'aerobic_base', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(6, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 500,
+            'endConditionValue': 200,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
+          _repeatBlock(6, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 500,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 30,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 30,
+            'stepOrder': 8,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 200,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 8,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [2]),
+        ],
+        intervals: [2],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3774,63 +3705,69 @@ class WorkoutTemplateLibrary {
       durationMin: 35,
       tss: 8,
       tags: ['z2', 'long', 'pool', 'taper'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(3, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 500,
+            'endConditionValue': 200,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
+          _repeatBlock(3, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 500,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 60,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 60,
+            'stepOrder': 5,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 100,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 5,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 100,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [2]),
+        ],
+        intervals: [2],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3846,64 +3783,67 @@ class WorkoutTemplateLibrary {
       durationMin: 40,
       tss: 8,
       tags: ['z3', 'tempo', 'pool', 'race_specific'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
+      steps: _zoned(
+        [
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 1,
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 250,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 2,
+            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 500,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 2,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 3,
+            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 1000,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-          'endConditionValue': 500,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 4,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 250,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 3,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 1000,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 4,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [3, 2]),
+        ],
+        intervals: [3, 2],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3919,63 +3859,69 @@ class WorkoutTemplateLibrary {
       durationMin: 35,
       tss: 10,
       tags: ['z4', 'strides', 'speed', 'neuromuscular', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 500,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(8, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 50,
+            'endConditionValue': 500,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
+          _repeatBlock(8, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 50,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 20,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 20,
+            'stepOrder': 3,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 500,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 3,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 500,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [4]),
+        ],
+        intervals: [4],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -3991,45 +3937,17 @@ class WorkoutTemplateLibrary {
       durationMin: 40,
       tss: 8,
       tags: ['z5', 'intervals', 'vo2max', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 2,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 500,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(8, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 50,
+            'endConditionValue': 250,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
@@ -4038,30 +3956,64 @@ class WorkoutTemplateLibrary {
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 10,
+            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 500,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 4,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
+          _repeatBlock(8, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 50,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 10,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 4,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 250,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [2, 5]),
+        ],
+        intervals: [2, 5],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -4077,104 +4029,113 @@ class WorkoutTemplateLibrary {
       durationMin: 45,
       tss: 8,
       tags: ['z3', 'z4', 'mixed', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 500,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(5, [
+      steps: _zoned(
+        [
           {
             'type': 'ExecutableStepDTO',
             'stepOrder': 1,
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 500,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
+          },
+          _repeatBlock(5, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 100,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 15,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 3,
             'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 100,
+            'endConditionValue': 250,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 15,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
+          _repeatBlock(5, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 1,
+              'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+              'endCondition': {
+                'conditionTypeId': 3,
+                'conditionTypeKey': 'distance',
+              },
+              'endConditionValue': 50,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
             },
-          },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 3,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        _repeatBlock(5, [
+            {
+              'type': 'ExecutableStepDTO',
+              'stepOrder': 2,
+              'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+              'endCondition': {
+                'conditionTypeId': 2,
+                'conditionTypeKey': 'time',
+              },
+              'endConditionValue': 20,
+              'targetType': {
+                'workoutTargetTypeId': 1,
+                'workoutTargetTypeKey': 'no.target',
+              },
+            },
+          ]),
           {
             'type': 'ExecutableStepDTO',
-            'stepOrder': 1,
-            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'stepOrder': 5,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
             'endCondition': {
               'conditionTypeId': 3,
               'conditionTypeKey': 'distance',
             },
-            'endConditionValue': 50,
+            'endConditionValue': 250,
             'targetType': {
               'workoutTargetTypeId': 1,
               'workoutTargetTypeKey': 'no.target',
             },
           },
-          {
-            'type': 'ExecutableStepDTO',
-            'stepOrder': 2,
-            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-            'endConditionValue': 20,
-            'targetType': {
-              'workoutTargetTypeId': 1,
-              'workoutTargetTypeKey': 'no.target',
-            },
-          },
-        ]),
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 5,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 250,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [3, 2, 4]),
+        ],
+        intervals: [3, 2, 4],
+      ),
     ),
     _t(
       sport: 'swimming',
@@ -4190,75 +4151,78 @@ class WorkoutTemplateLibrary {
       durationMin: 30,
       tss: 8,
       tags: ['css', 'assessment', 'threshold_test', 'pool'],
-      steps: _zoned([
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 1,
-          'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
+      steps: _zoned(
+        [
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 1,
+            'stepType': {'stepTypeId': 1, 'stepTypeKey': 'warmup'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 400,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-          'endConditionValue': 400,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 2,
+            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 400,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 2,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 3,
+            'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
+            'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
+            'endConditionValue': 300,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-          'endConditionValue': 400,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 4,
+            'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 200,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 3,
-          'stepType': {'stepTypeId': 4, 'stepTypeKey': 'recovery'},
-          'endCondition': {'conditionTypeId': 2, 'conditionTypeKey': 'time'},
-          'endConditionValue': 300,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
+          {
+            'type': 'ExecutableStepDTO',
+            'stepOrder': 5,
+            'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
+            'endCondition': {
+              'conditionTypeId': 3,
+              'conditionTypeKey': 'distance',
+            },
+            'endConditionValue': 200,
+            'targetType': {
+              'workoutTargetTypeId': 1,
+              'workoutTargetTypeKey': 'no.target',
+            },
           },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 4,
-          'stepType': {'stepTypeId': 3, 'stepTypeKey': 'interval'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-        {
-          'type': 'ExecutableStepDTO',
-          'stepOrder': 5,
-          'stepType': {'stepTypeId': 2, 'stepTypeKey': 'cooldown'},
-          'endCondition': {
-            'conditionTypeId': 3,
-            'conditionTypeKey': 'distance',
-          },
-          'endConditionValue': 200,
-          'targetType': {
-            'workoutTargetTypeId': 1,
-            'workoutTargetTypeKey': 'no.target',
-          },
-        },
-      ], intervals: [5, 5]),
+        ],
+        intervals: [5, 5],
+      ),
     ),
     _t(
       sport: 'swimming',

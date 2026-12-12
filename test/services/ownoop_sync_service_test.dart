@@ -21,6 +21,9 @@ class _Strap implements OwnoopTransport {
 
   /// Sent with the history, before it.
   List<List<int>> console = [];
+
+  /// More history records, after the first.
+  List<List<int>> more = [];
   int connections = 0;
   @override
   Stream<OwnoopNotification> get notifications => stream.stream;
@@ -54,6 +57,7 @@ class _Strap implements OwnoopTransport {
       final history = ownoopTestHistory(family);
       if (corrupt) history[history.length - 1] ^= 1;
       emit(history);
+      more.forEach(emit);
       emit(ownoopTestMetadata(family, 2));
     }
     if (packet.code == 23 && finish) emit(ownoopTestMetadata(family, 3));
@@ -454,4 +458,40 @@ void main() {
     ]);
     await strap.stream.close();
   });
+
+  test(
+    'the log says what time a sync covers and where the strap sent none',
+    () async {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      final first = ownoopTestNow.subtract(const Duration(hours: 9));
+      strap.more = [
+        ownoopTestHistory(
+          strap.family,
+          at: first.add(const Duration(seconds: 1)),
+        ),
+        // Nine hours of nothing, then the morning.
+        ownoopTestHistory(strap.family, at: ownoopTestNow),
+      ];
+      final lines = <String>[];
+      await runZoned(
+        () async {
+          final service = OwnoopSyncService(
+            strap,
+            _Sink(),
+            clock: () => ownoopTestNow.add(const Duration(minutes: 1)),
+          );
+          await service.sync(_device(strap.family));
+          await service.dispose();
+        },
+        zoneSpecification: ZoneSpecification(
+          print: (self, parent, zone, line) => lines.add(line),
+        ),
+      );
+      expect(lines.where((l) => l.contains('[Ownoop] covers')), hasLength(1));
+      final gaps = lines.where((l) => l.contains('the strap sent none'));
+      expect(gaps, hasLength(1));
+      expect(gaps.single, contains('(539 min)'));
+      await strap.stream.close();
+    },
+  );
 }

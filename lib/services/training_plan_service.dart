@@ -717,8 +717,9 @@ class TrainingPlanService {
           in mainSport == 'triathlon'
               ? const ['running', 'cycling']
               : [?rampFamilyOf(mainSport)]) {
-        final state = await DfaAlpha1Service(_db)
-            .rampState(cycling: family == 'cycling', now: _now());
+        final state = await DfaAlpha1Service(
+          _db,
+        ).rampState(cycling: family == 'cycling', now: _now());
         if (!state.strap) continue;
         var last = state.lastProgression == null
             ? null
@@ -1087,8 +1088,9 @@ class TrainingPlanService {
     );
 
     // The whole season: every goal that is still on, not only the next A.
-    final goalSet = await RaceGoalService(_db)
-        .resolveGoalSet(athleteId: plan.athleteId, today: today);
+    final goalSet = await RaceGoalService(
+      _db,
+    ).resolveGoalSet(athleteId: plan.athleteId, today: today);
     final goal = goalSet.display;
     final rotation = planGadSportRotation(preferredSports);
     // No race to prepare for: the athlete's own aim, four weeks at a time.

@@ -25,8 +25,9 @@ class CorosDay {
 /// "6h 27min", "10 min", "3h 0min", "45min" → minutes.
 int? corosMinutes(String? text) {
   if (text == null) return null;
-  final m = RegExp(r'(?:(\d+)\s*h)?\s*(?:(\d+)\s*min)?')
-      .firstMatch(text.trim());
+  final m = RegExp(
+    r'(?:(\d+)\s*h)?\s*(?:(\d+)\s*min)?',
+  ).firstMatch(text.trim());
   if (m == null || (m[1] == null && m[2] == null)) return null;
   return int.parse(m[1] ?? '0') * 60 + int.parse(m[2] ?? '0');
 }
@@ -79,12 +80,13 @@ Map<DateTime, CorosNight> parseCorosSleepOverview(String text) {
     );
     night.awakeMin = corosMinutes(_field(lines, 'Awake Time'));
     final window = _field(lines, 'Main Sleep Window');
-    final times = RegExp(r'(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})')
-        .allMatches(window ?? '')
-        .toList();
+    final times = RegExp(
+      r'(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})',
+    ).allMatches(window ?? '').toList();
     if (times.length == 2) {
-      DateTime at(RegExpMatch m) => _date(m[1]!)!
-          .add(Duration(hours: int.parse(m[2]!), minutes: int.parse(m[3]!)));
+      DateTime at(RegExpMatch m) => _date(
+        m[1]!,
+      )!.add(Duration(hours: int.parse(m[2]!), minutes: int.parse(m[3]!)));
       night.start = at(times[0]);
       night.end = at(times[1]);
     }

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/services/backup_service.dart';
@@ -205,10 +206,10 @@ void main() {
     const family = DeviceFamily.ownoop5;
     const device = OwnoopDevice(id: 'mine', name: 'Ownoop', family: family);
     final bed = DateTime.utc(2026, 12, 10, 23);
-    // Six minutes asleep, beats alternating 1024 / 1065 ticks of 1/1024 s:
+    // Three hours asleep (the least a night is), beats alternating 1024 / 1065 ticks of 1/1024 s:
     // 1000 / 1040 ms, RMSSD 40 ms; then awake in the morning.
     await store.save(device, [
-      for (var i = 0; i < 360; i++)
+      for (var i = 0; i < 3 * 3600 + 60; i++)
         OwnoopPacket.decode(
           ownoopTestHistory(
             family,
@@ -277,11 +278,141 @@ void main() {
 
     final morning = bed.add(const Duration(hours: 9));
     await importOwnoopNights(db, folder, now: morning);
-    final sleep = await db.getSleepForDate(DateTime.utc(2026, 12, 11));
+    final end = bed.add(const Duration(hours: 6, minutes: 10)).toLocal();
+    final sleep = await db.getSleepForDate(
+      DateTime(end.year, end.month, end.day),
+    );
     expect(sleep, isNotNull);
     expect(sleep!.source, 'whoop');
     expect(sleep.totalSleepSeconds, greaterThan(3 * 3600));
     expect(sleep.deepSleepSeconds, 0); // three-class only
     expect(sleep.phasesJson, isNotNull);
+  });
+
+  group('what the record no longer shows is taken back', () {
+    const family = DeviceFamily.ownoop5;
+    const device = OwnoopDevice(id: 'mine', name: 'Ownoop', family: family);
+    final bed = DateTime.utc(2026, 12, 10, 23);
+
+    Future<Directory> archive(Directory folder, List<List<int>> frames) async {
+      final key = sha256.convert(utf8.encode(device.id)).toString();
+      final dir = Directory('${folder.path}/$key');
+      await dir.create(recursive: true);
+      for (final f in dir.listSync()) {
+        f.deleteSync();
+      }
+      await File('${dir.path}/night.json.gz').writeAsBytes(
+        gzip.encode(
+          utf8.encode(
+            jsonEncode({
+              'family': 'whoop5',
+              'frames': [for (final f in frames) base64Encode(f)],
+            }),
+          ),
+        ),
+      );
+      return folder;
+    }
+
+    List<List<int>> still(DateTime from, Duration length, int hr) => [
+      for (var s = 0; s < length.inSeconds; s++)
+        ownoopTestHistory(
+          family,
+          at: from.add(Duration(seconds: s)),
+          heartRate: hr,
+          sleepState: 2,
+        ),
+    ];
+
+    test(
+      'a night that was a short still spell goes, Garmin\'s stands',
+      () async {
+        final folder = Directory('${root.path}/history');
+        final noon = DateTime.utc(2026, 12, 11, 11);
+        final local = noon.toLocal();
+        final day = DateTime(local.year, local.month, local.day);
+        // The earlier import took a 40-minute spell for a night.
+        await db.upsertHrv(
+          HrvRecordsCompanion(
+            date: Value(day),
+            restingHeartRate: const Value(57),
+            source: const Value('whoop'),
+          ),
+        );
+        await db.saveHrvNight(day, 'whoop', 34, coverage: .5);
+        await db.upsertHrv(
+          HrvRecordsCompanion(
+            date: Value(day),
+            restingHeartRate: const Value(49),
+            source: const Value('garmin_api'),
+          ),
+        );
+        await archive(folder, still(noon, const Duration(minutes: 40), 57));
+
+        await importOwnoopNights(
+          db,
+          folder,
+          now: noon.add(const Duration(hours: 5)),
+        );
+
+        expect(
+          (await db.select(db.hrvNightSources).get()).map((n) => n.source),
+          ['garmin_api'],
+        );
+        expect((await db.getHrvForDate(day))!.restingHeartRate, 49);
+      },
+    );
+
+    test(
+      'a night filed under its start day moves to the day it ended',
+      () async {
+        final folder = Directory('${root.path}/history');
+        final startLocal = bed.toLocal();
+        final startDay = DateTime(
+          startLocal.year,
+          startLocal.month,
+          startLocal.day,
+        );
+        final endLocal = bed.add(const Duration(hours: 7)).toLocal();
+        final endDay = DateTime(endLocal.year, endLocal.month, endLocal.day);
+        // Filed by the old code under the day the night began.
+        await db.upsertSleep(
+          SleepRecordsCompanion(
+            date: Value(startDay),
+            totalSleepSeconds: const Value(7 * 3600),
+            deepSleepSeconds: const Value(0),
+            remSleepSeconds: const Value(3600),
+            lightSleepSeconds: const Value(6 * 3600),
+            awakeSleepSeconds: const Value(0),
+            sleepStart: Value(bed),
+            sleepEnd: Value(bed.add(const Duration(hours: 7))),
+            phasesJson: const Value('[]'),
+            source: const Value('whoop'),
+          ),
+        );
+        final frames = [
+          ...still(
+            bed.subtract(const Duration(minutes: 10)),
+            const Duration(minutes: 10),
+            75,
+          ).map((f) => f), // wake-up movement is not modelled: still is fine
+          ...still(bed, const Duration(hours: 7), 52),
+        ];
+        await archive(folder, frames);
+
+        await importOwnoopNights(
+          db,
+          folder,
+          now: bed.add(const Duration(hours: 10)),
+        );
+
+        if (startDay != endDay) {
+          expect(await db.getSleepForDate(startDay), isNull);
+        }
+        final sleep = await db.getSleepForDate(endDay);
+        expect(sleep, isNotNull);
+        expect(sleep!.source, 'whoop');
+      },
+    );
   });
 }

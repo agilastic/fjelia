@@ -14,8 +14,7 @@ class DeliveryLedger {
   Future<WorkoutDelivery?> get(String sessionId) =>
       (_db.select(_db.workoutDeliveries)..where(
             (t) =>
-                t.sessionId.equals(sessionId) &
-                t.providerId.equals(providerId),
+                t.sessionId.equals(sessionId) & t.providerId.equals(providerId),
           ))
           .getSingleOrNull();
 

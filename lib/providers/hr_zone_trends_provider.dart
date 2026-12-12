@@ -56,4 +56,3 @@ final hrZonePlannedProvider =
       final today = DateTime(now.year, now.month, now.day);
       return [for (final s in rows) plannedZoneSession(s, today: today)];
     });
-

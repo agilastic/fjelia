@@ -746,12 +746,12 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // Heart rate and blood pressure older than two days keep one value per
     // 15 minutes. Never blocks the sync.
     unawaited(
-      VitalsRetentionService(_ref.read(databaseProvider))
-          .run()
-          .catchError((Object e) {
-            log('[Retention] $e');
-            return (bpRemoved: 0, hrRemoved: 0);
-          }),
+      VitalsRetentionService(_ref.read(databaseProvider)).run().catchError((
+        Object e,
+      ) {
+        log('[Retention] $e');
+        return (bpRemoved: 0, hrRemoved: 0);
+      }),
     );
     // The week's training is in: last week's review, if a new week began.
     unawaited(_ref.read(weeklyReviewSchedulerProvider).runIfDue());

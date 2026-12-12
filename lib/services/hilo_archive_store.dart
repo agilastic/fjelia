@@ -324,111 +324,110 @@ class HiloArchiveStore extends ChangeNotifier {
 
   /// Explicitly reconstructed groups; no inferred frame/BP boundaries. Ranges
   /// use [start, end) byte offsets and must refer to RX raw/context frames.
-  Future<void> saveRecording(Map<String, dynamic> recording) => db.transaction(
-    () async {
-      final id = _text(recording, 'id');
-      final session = _text(recording, 'sessionId');
-      final sessions = await db.rows(
-        'SELECT owner_key FROM sessions WHERE id = ?',
+  Future<void> saveRecording(
+    Map<String, dynamic> recording,
+  ) => db.transaction(() async {
+    final id = _text(recording, 'id');
+    final session = _text(recording, 'sessionId');
+    final sessions = await db.rows(
+      'SELECT owner_key FROM sessions WHERE id = ?',
+      [Variable(session)],
+    );
+    if (sessions.isEmpty) throw const FormatException('Unknown session');
+    final owner = sessions.single['owner_key'];
+    final parts = (recording['parts'] as List).cast<Map<String, dynamic>>();
+    if (parts.isEmpty) throw const FormatException('Recording needs frames');
+    final frames = {
+      for (final frame in await db.rows(
+        'SELECT sequence, bytes, direction, transfer FROM events WHERE session_id = ?',
         [Variable(session)],
+      ))
+        frame['sequence']: frame,
+    };
+    for (final part in parts) {
+      final frame = frames[part['sequence']];
+      if (frame == null) throw const FormatException('Unknown frame');
+      final bytes = frame['bytes'] as Uint8List?;
+      final start = part['start'] as int;
+      final end = part['end'] as int;
+      if (frame['direction'] != 'rx_notification' ||
+          !['raw', 'context'].contains(frame['transfer']) ||
+          bytes == null ||
+          start < 0 ||
+          end <= start ||
+          end > bytes.length) {
+        throw const FormatException('Invalid recording byte range');
+      }
+    }
+    final calibration = recording['calibrationId'] as String?;
+    if (calibration != null) {
+      final rows = await db.rows(
+        'SELECT owner_key FROM calibrations WHERE id = ?',
+        [Variable(calibration)],
       );
-      if (sessions.isEmpty) throw const FormatException('Unknown session');
-      final owner = sessions.single['owner_key'];
-      final parts = (recording['parts'] as List).cast<Map<String, dynamic>>();
-      if (parts.isEmpty) throw const FormatException('Recording needs frames');
-      final frames = {
-        for (final frame in await db.rows(
-          'SELECT sequence, bytes, direction, transfer FROM events WHERE session_id = ?',
-          [Variable(session)],
-        ))
-          frame['sequence']: frame,
-      };
-      for (final part in parts) {
-        final frame = frames[part['sequence']];
-        if (frame == null) throw const FormatException('Unknown frame');
-        final bytes = frame['bytes'] as Uint8List?;
-        final start = part['start'] as int;
-        final end = part['end'] as int;
-        if (frame['direction'] != 'rx_notification' ||
-            !['raw', 'context'].contains(frame['transfer']) ||
-            bytes == null ||
-            start < 0 ||
-            end <= start ||
-            end > bytes.length) {
-          throw const FormatException('Invalid recording byte range');
-        }
+      if (rows.isEmpty || rows.single['owner_key'] != owner) {
+        throw const FormatException('Calibration owner mismatch');
       }
-      final calibration = recording['calibrationId'] as String?;
-      if (calibration != null) {
-        final rows = await db.rows(
-          'SELECT owner_key FROM calibrations WHERE id = ?',
-          [Variable(calibration)],
-        );
-        if (rows.isEmpty || rows.single['owner_key'] != owner) {
-          throw const FormatException('Calibration owner mismatch');
-        }
-      }
-      final existing = await db.rows(
-        'SELECT session_id FROM recordings WHERE id = ?',
-        [Variable(id)],
-      );
-      if (existing.isNotEmpty && existing.single['session_id'] != session) {
-        throw const FormatException('Recording session cannot change');
-      }
-      await db.customStatement(
-        '''INSERT INTO recordings VALUES (?, ?, ?, ?, ?, ?)
+    }
+    final existing = await db.rows(
+      'SELECT session_id FROM recordings WHERE id = ?',
+      [Variable(id)],
+    );
+    if (existing.isNotEmpty && existing.single['session_id'] != session) {
+      throw const FormatException('Recording session cannot change');
+    }
+    await db.customStatement(
+      '''INSERT INTO recordings VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET measured_at=excluded.measured_at,
       decoder_version=excluded.decoder_version, completeness=excluded.completeness,
       calibration_id=excluded.calibration_id''',
+      [
+        id,
+        session,
+        recording['measuredAt'] == null
+            ? null
+            : _time(recording['measuredAt'] as String),
+        _text(recording, 'decoderVersion'),
+        _text(recording, 'completeness'),
+        calibration,
+      ],
+    );
+    await db.customStatement(
+      'DELETE FROM recording_frames WHERE recording_id = ?',
+      [id],
+    );
+    for (var i = 0; i < parts.length; i++) {
+      final part = parts[i];
+      await db.customStatement(
+        'INSERT INTO recording_frames VALUES (?, ?, ?, ?, ?, ?)',
+        [id, i, session, part['sequence'], part['start'], part['end']],
+      );
+    }
+    await db.customStatement(
+      'DELETE FROM measurement_links WHERE recording_id = ?',
+      [id],
+    );
+    for (final link
+        in (recording['links'] as List? ?? []).cast<Map<String, dynamic>>()) {
+      final result = _text(link, 'resultId');
+      final rows = await db.rows('SELECT owner_key FROM results WHERE id = ?', [
+        Variable(result),
+      ]);
+      if (rows.isEmpty || rows.single['owner_key'] != owner) {
+        throw const FormatException('BP result owner mismatch');
+      }
+      await db.customStatement(
+        'INSERT INTO measurement_links VALUES (?, ?, ?, ?, ?)',
         [
           id,
-          session,
-          recording['measuredAt'] == null
-              ? null
-              : _time(recording['measuredAt'] as String),
-          _text(recording, 'decoderVersion'),
-          _text(recording, 'completeness'),
-          calibration,
+          result,
+          _text(link, 'method'),
+          _text(link, 'status'),
+          link['notes'] as String? ?? '',
         ],
       );
-      await db.customStatement(
-        'DELETE FROM recording_frames WHERE recording_id = ?',
-        [id],
-      );
-      for (var i = 0; i < parts.length; i++) {
-        final part = parts[i];
-        await db.customStatement(
-          'INSERT INTO recording_frames VALUES (?, ?, ?, ?, ?, ?)',
-          [id, i, session, part['sequence'], part['start'], part['end']],
-        );
-      }
-      await db.customStatement(
-        'DELETE FROM measurement_links WHERE recording_id = ?',
-        [id],
-      );
-      for (final link
-          in (recording['links'] as List? ?? []).cast<Map<String, dynamic>>()) {
-        final result = _text(link, 'resultId');
-        final rows = await db.rows(
-          'SELECT owner_key FROM results WHERE id = ?',
-          [Variable(result)],
-        );
-        if (rows.isEmpty || rows.single['owner_key'] != owner) {
-          throw const FormatException('BP result owner mismatch');
-        }
-        await db.customStatement(
-          'INSERT INTO measurement_links VALUES (?, ?, ?, ?, ?)',
-          [
-            id,
-            result,
-            _text(link, 'method'),
-            _text(link, 'status'),
-            link['notes'] as String? ?? '',
-          ],
-        );
-      }
-    },
-  );
+    }
+  });
 
   Future<void> saveCalibration(Map<String, dynamic> c) async {
     final old = await db.rows('SELECT * FROM calibrations WHERE id = ?', [
@@ -707,8 +706,9 @@ class HiloArchiveStore extends ChangeNotifier {
       Map<String, dynamic>? nearest;
       var gap = within;
       for (final x in results) {
-        final d = DateTime.parse(x['measured_at'] as String)
-            .difference(r.start);
+        final d = DateTime.parse(
+          x['measured_at'] as String,
+        ).difference(r.start);
         if (d.abs() <= gap) {
           gap = d.abs();
           nearest = x;

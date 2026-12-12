@@ -67,7 +67,6 @@ class AiContextToonBuilder extends AiContextBuilder {
     return out;
   }
 
-
   static String? buildWeatherSummary(
     OpenMeteoResult? weather, {
     DateTime? now,

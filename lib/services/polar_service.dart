@@ -643,8 +643,9 @@ class PolarService {
   Future<void> _syncExercises(PolarSyncResult result) async {
     try {
       // samples/zones: HR samples and the user's Polar HR zones per exercise.
-      final uri = Uri.parse('$_api/exercises')
-          .replace(queryParameters: {'samples': 'true', 'zones': 'true'});
+      final uri = Uri.parse(
+        '$_api/exercises',
+      ).replace(queryParameters: {'samples': 'true', 'zones': 'true'});
       log('[Polar] GET $uri');
       final response = await _http
           .get(uri, headers: await _headers())
@@ -1000,8 +1001,9 @@ class PolarService {
     if (hrSamples is Map && start != null) {
       final timed = <TimedHeartRate>[];
       for (final e in hrSamples.entries) {
-        final clock = RegExp(r'^(\d{2}):(\d{2})(?::(\d{2}))?$')
-            .firstMatch('${e.key}');
+        final clock = RegExp(
+          r'^(\d{2}):(\d{2})(?::(\d{2}))?$',
+        ).firstMatch('${e.key}');
         var timestamp = heartRateTimestamp(e.key);
         if (timestamp == null && clock != null) {
           timestamp = DateTime(
@@ -1145,8 +1147,9 @@ class PolarService {
     DateTime to,
   ) async {
     try {
-      final uri = Uri.parse('$_api/users/activities')
-          .replace(queryParameters: {'from': dayKey(from), 'to': dayKey(to)});
+      final uri = Uri.parse(
+        '$_api/users/activities',
+      ).replace(queryParameters: {'from': dayKey(from), 'to': dayKey(to)});
       log('[Polar] GET $uri');
       final response = await _http
           .get(uri, headers: await _headers())

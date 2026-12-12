@@ -65,11 +65,9 @@ class DailyReadinessService {
   Future<List<ReadinessSleepNight>> _sleepBefore(
     DateTime day,
     int days,
-  ) async =>
-      (await _db.getSleepRange(days))
-          .where((r) => r.date.isBefore(day))
-          .map(_sleep)
-          .toList();
+  ) async => (await _db.getSleepRange(
+    days,
+  )).where((r) => r.date.isBefore(day)).map(_sleep).toList();
 
   Future<ReadinessResult> compute(DateTime date) async {
     final day = _day(date);

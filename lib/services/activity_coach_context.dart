@@ -166,15 +166,12 @@ class ActivityCoachContextBuilder {
     final episode = snapshot.episode(episodeId);
     final assessment = snapshot.assessments[episodeId];
     if (episode == null || assessment == null) return null;
-    final cohort = const HrvComparisonService().cohortFor(
-      AssessedEpisode(episode, assessment),
-      [
-        for (final e in snapshot.episodes)
-          if (snapshot.assessments[e.id] != null)
-            AssessedEpisode(e, snapshot.assessments[e.id]!),
-      ],
-      asOf: episode.start,
-    );
+    final cohort = const HrvComparisonService()
+        .cohortFor(AssessedEpisode(episode, assessment), [
+          for (final e in snapshot.episodes)
+            if (snapshot.assessments[e.id] != null)
+              AssessedEpisode(e, snapshot.assessments[e.id]!),
+        ], asOf: episode.start);
     final feedback = await service.latestFeedback(episodeId);
     int? rpe = feedback?.rpe;
     if (rpe == null) {

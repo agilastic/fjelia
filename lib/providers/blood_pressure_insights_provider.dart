@@ -21,8 +21,10 @@ final bloodPressureInsightsProvider =
       final rows = request.period == BpPeriod.day
           ? await ref.watch(bpForDateProvider(request.start).future)
           : await ref.watch(
-              bpPeriodReadingsProvider((start: request.start, end: request.end))
-                  .future,
+              bpPeriodReadingsProvider((
+                start: request.start,
+                end: request.end,
+              )).future,
             );
       // Cuff readings are their own series; the buckets hold the main
       // series (offline where there is any), Hilo's readings then the
@@ -38,13 +40,18 @@ final bloodPressureInsightsProvider =
         final workouts = await ref
             .watch(databaseProvider)
             .getActivitiesForDate(request.start);
-        markBpDayBuckets(buckets, [
-          for (final a in workouts)
-            (
-              start: a.startDate.toLocal(),
-              duration: Duration(seconds: a.durationSeconds),
-            ),
-        ], DateTime.now(), reference: split.reference);
+        markBpDayBuckets(
+          buckets,
+          [
+            for (final a in workouts)
+              (
+                start: a.startDate.toLocal(),
+                duration: Duration(seconds: a.durationSeconds),
+              ),
+          ],
+          DateTime.now(),
+          reference: split.reference,
+        );
       }
       return (
         summary: buildBpSummaryFromRecords(request.start, [

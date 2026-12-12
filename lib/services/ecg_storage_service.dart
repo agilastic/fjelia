@@ -62,9 +62,9 @@ EcgImport decodeEcgImport(Uint8List bytes) {
           lines[headerIndex].trim().isEmpty)) {
     final line = lines[headerIndex++];
     if (line.startsWith('# fjelia-ecg-v1 ')) {
-      meta = jsonDecode(
-        line.substring('# fjelia-ecg-v1 '.length),
-      ) as Map<String, dynamic>;
+      meta =
+          jsonDecode(line.substring('# fjelia-ecg-v1 '.length))
+              as Map<String, dynamic>;
     }
   }
   if (headerIndex >= lines.length) {
@@ -719,8 +719,9 @@ class EcgStorageService {
       }
     }
     final dir = directory ?? await getTemporaryDirectory();
-    return File('${dir.path}/fjelia_ecg_${_fileId(row.recordingId)}.csv')
-        .writeAsString(output.toString(), flush: true);
+    return File(
+      '${dir.path}/fjelia_ecg_${_fileId(row.recordingId)}.csv',
+    ).writeAsString(output.toString(), flush: true);
   }
 
   /// Exports overnight raw signals as a pair of CSV files. Timestamps use the
@@ -748,7 +749,8 @@ class EcgStorageService {
       'recorded_at': row.recordedAt.toUtc().toIso8601String(),
       'source': row.source,
       'device_name': row.deviceName,
-      'time_basis': 'Polar device clock, nanoseconds since 2000-01-01; not UTC synchronized',
+      'time_basis':
+          'Polar device clock, nanoseconds since 2000-01-01; not UTC synchronized',
     });
     ecgSink
       ..writeln('# fjelia-sleep-ecg-v1 $common')
@@ -863,8 +865,9 @@ class EcgStorageService {
         ],
     ];
     final dir = directory ?? await getTemporaryDirectory();
-    return File('${dir.path}/fjelia_ecg_metadata.csv')
-        .writeAsString(lines.map((r) => r.map(cell).join(',')).join('\n'));
+    return File(
+      '${dir.path}/fjelia_ecg_metadata.csv',
+    ).writeAsString(lines.map((r) => r.map(cell).join(',')).join('\n'));
   }
 
   /// Extracts selectable text from an imported ECG PDF for an explicitly

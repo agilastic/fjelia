@@ -23,24 +23,53 @@ class ActivityExportService {
 
     final rows = <List<String>>[
       const [
-        'activity_id', 'name', 'type', 'start_date_iso', 'duration_seconds',
-        'distance_meters', 'avg_heart_rate', 'max_heart_rate', 'training_load',
-        'avg_watts', 'total_elevation_m', 'hr_zones_json', 'gpx_json',
-        'metrics_json', 'source', 'planned_workout_name',
-        'planned_duration_seconds', 'planned_distance_meters',
-        'planned_steps_json', 'heat_is_outdoor', 'heat_qualifies',
-        'heat_duration_minutes', 'heat_temperature_c', 'heat_humidity_pct',
-        'heat_pressure_hpa', 'heat_wet_bulb_c', 'heat_score_before',
-        'heat_score_after', 'heat_weather_cache_key', 'heat_raw_json',
-        'weather_source', 'weather_observed_at_iso', 'weather_latitude',
-        'weather_longitude', 'weather_temperature_c', 'weather_humidity_pct',
-        'weather_pressure_hpa', 'weather_wet_bulb_c', 'weather_raw_json',
+        'activity_id',
+        'name',
+        'type',
+        'start_date_iso',
+        'duration_seconds',
+        'distance_meters',
+        'avg_heart_rate',
+        'max_heart_rate',
+        'training_load',
+        'avg_watts',
+        'total_elevation_m',
+        'hr_zones_json',
+        'gpx_json',
+        'metrics_json',
+        'source',
+        'planned_workout_name',
+        'planned_duration_seconds',
+        'planned_distance_meters',
+        'planned_steps_json',
+        'heat_is_outdoor',
+        'heat_qualifies',
+        'heat_duration_minutes',
+        'heat_temperature_c',
+        'heat_humidity_pct',
+        'heat_pressure_hpa',
+        'heat_wet_bulb_c',
+        'heat_score_before',
+        'heat_score_after',
+        'heat_weather_cache_key',
+        'heat_raw_json',
+        'weather_source',
+        'weather_observed_at_iso',
+        'weather_latitude',
+        'weather_longitude',
+        'weather_temperature_c',
+        'weather_humidity_pct',
+        'weather_pressure_hpa',
+        'weather_wet_bulb_c',
+        'weather_raw_json',
       ],
     ];
 
     for (final a in activities) {
       final h = heatById[a.activityId];
-      final w = h?.weatherCacheKey != null ? weatherByKey[h!.weatherCacheKey] : null;
+      final w = h?.weatherCacheKey != null
+          ? weatherByKey[h!.weatherCacheKey]
+          : null;
       rows.add([
         a.activityId,
         a.name,
@@ -91,6 +120,5 @@ class ActivityExportService {
     return file.writeAsBytes(utf8.encode(csv));
   }
 
-  String _escapeCsv(String value) =>
-      '"${value.replaceAll('"', '""')}"';
+  String _escapeCsv(String value) => '"${value.replaceAll('"', '""')}"';
 }

@@ -1185,9 +1185,9 @@ class SyncService {
 
   Future<void> _backfillGps(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(days))
-          .where((a) => a.gpxJson == null && _isGpsActivity(a.type))
-          .toList();
+      final todo = (await _db.getActivitiesInRange(
+        days,
+      )).where((a) => a.gpxJson == null && _isGpsActivity(a.type)).toList();
       log('[Garmin] GPS backfill: ${todo.length} activities need GPS');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       var patched = 0;
@@ -1218,9 +1218,9 @@ class SyncService {
 
   Future<void> _backfillTrainingLoad(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(days))
-          .where((a) => a.trainingLoad == null)
-          .toList();
+      final todo = (await _db.getActivitiesInRange(
+        days,
+      )).where((a) => a.trainingLoad == null).toList();
       log('[Garmin] backfill: ${todo.length} activities need trainingLoad');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       final garmin = {

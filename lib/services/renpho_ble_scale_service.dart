@@ -129,8 +129,17 @@ class _Session {
   late final int qnSessionStart;
 
   DateTime? at;
-  double? weight, bmi, bodyFat, muscle, bmr, visceral, fatFree, water, bone,
-      protein, impedance;
+  double? weight,
+      bmi,
+      bodyFat,
+      muscle,
+      bmr,
+      visceral,
+      fatFree,
+      water,
+      bone,
+      protein,
+      impedance;
   int qnProtocol = 0;
   double weightDivisor = 100;
   int storedAttempts = 0;
@@ -184,8 +193,9 @@ class RenphoBleScaleService {
 
   static bool _looksLikeScale(ScanResult r) =>
       _looksLikeScaleName(_displayName(r.device, r.advertisementData)) ||
-      r.advertisementData.serviceUuids
-          .any((g) => _scaleServices.contains(g.str128.toLowerCase()));
+      r.advertisementData.serviceUuids.any(
+        (g) => _scaleServices.contains(g.str128.toLowerCase()),
+      );
 
   static String _displayName(BluetoothDevice d, [AdvertisementData? adv]) {
     final platform = d.platformName.trim();
@@ -231,7 +241,9 @@ class RenphoBleScaleService {
   /// The paired scale by MAC (no scan needed), else the first scale seen
   /// within [timeout].
   Future<BluetoothDevice?> _findScale(
-      String? pairedMac, Duration timeout) async {
+    String? pairedMac,
+    Duration timeout,
+  ) async {
     if (pairedMac != null) {
       log('[RENPHO] direct connect by MAC: $pairedMac');
       return BluetoothDevice.fromId(pairedMac);
@@ -247,8 +259,10 @@ class RenphoBleScaleService {
     });
     try {
       await FlutterBluePlus.startScan(timeout: timeout);
-      return await completer.future
-          .timeout(timeout + const Duration(seconds: 2), onTimeout: () => null);
+      return await completer.future.timeout(
+        timeout + const Duration(seconds: 2),
+        onTimeout: () => null,
+      );
     } finally {
       await sub.cancel();
       await FlutterBluePlus.stopScan();
@@ -268,14 +282,21 @@ class RenphoBleScaleService {
   }) async {
     onStatus?.call('Scanning… step on the scale when ready.');
     final adapter = await FlutterBluePlus.adapterState
-        .firstWhere((s) => s == BluetoothAdapterState.on,
-            orElse: () => BluetoothAdapterState.off)
-        .timeout(const Duration(seconds: 3),
-            onTimeout: () => BluetoothAdapterState.unknown);
-    if (adapter != BluetoothAdapterState.on) throw Exception('Bluetooth is off.');
+        .firstWhere(
+          (s) => s == BluetoothAdapterState.on,
+          orElse: () => BluetoothAdapterState.off,
+        )
+        .timeout(
+          const Duration(seconds: 3),
+          onTimeout: () => BluetoothAdapterState.unknown,
+        );
+    if (adapter != BluetoothAdapterState.on)
+      throw Exception('Bluetooth is off.');
 
     final mac = macOverride ?? await getPairedMac(second: second);
-    log('[RENPHO] measure: second=$second paired=$mac profile=${profile != null}');
+    log(
+      '[RENPHO] measure: second=$second paired=$mac profile=${profile != null}',
+    );
     final device = await _findScale(mac, const Duration(seconds: 35));
     if (device == null) throw Exception('No RENPHO scale found nearby.');
     final name = _displayName(device);
@@ -288,13 +309,19 @@ class RenphoBleScaleService {
     try {
       await device
           .connect(autoConnect: false)
-          .timeout(const Duration(seconds: 15), onTimeout: () {
-        log('[RENPHO] connect timeout');
-        throw Exception(
-            'Scale connection timed out. Make sure the scale is on and nearby.');
-      });
+          .timeout(
+            const Duration(seconds: 15),
+            onTimeout: () {
+              log('[RENPHO] connect timeout');
+              throw Exception(
+                'Scale connection timed out. Make sure the scale is on and nearby.',
+              );
+            },
+          );
       log('[RENPHO] connected, discovering services...');
-      onStatus?.call('Connected — stay on the scale until the reading appears.');
+      onStatus?.call(
+        'Connected — stay on the scale until the reading appears.',
+      );
       final services = await device.discoverServices();
       log('[RENPHO] services: ${services.map((s) => s.uuid.str).toList()}');
       final chars = _indexCharacteristics(services);
@@ -309,7 +336,9 @@ class RenphoBleScaleService {
       });
 
       Future<void> subscribe(
-          String uuid, void Function(List<int>) handler) async {
+        String uuid,
+        void Function(List<int>) handler,
+      ) async {
         final c = chars[uuid];
         if (c == null) return;
         subs.add(c.onValueReceived.listen(handler));
@@ -320,8 +349,7 @@ class RenphoBleScaleService {
       // R-MSB.
       final rmsbWrite = chars[_rmsbWrite];
       final carrier = <int, _RenphoFrameCarrier>{};
-      void rmsb(List<int> bytes) =>
-          _handleRmsb(s, bytes, carrier, rmsbWrite);
+      void rmsb(List<int> bytes) => _handleRmsb(s, bytes, carrier, rmsbWrite);
       await subscribe(_rmsbNotifyA, rmsb);
       await subscribe(_rmsbNotifyB, rmsb);
 
@@ -333,7 +361,9 @@ class RenphoBleScaleService {
         s.setProtocol('renpho_lf');
         _handleQn(s, b, lfWrite);
       });
-      log('[RENPHO] subscribed=${notifying.length} lfWrite=${lfWrite?.uuid.str}');
+      log(
+        '[RENPHO] subscribed=${notifying.length} lfWrite=${lfWrite?.uuid.str}',
+      );
       if (lfWrite != null && profile != null) {
         await _syncLfUserInfo(lfWrite, profile);
         await Future<void>.delayed(const Duration(seconds: 2));
@@ -407,9 +437,12 @@ class RenphoBleScaleService {
         if (s.weight != null) {
           _completeIfReady(s, force: true);
         } else if (!s.done.isCompleted) {
-          s.done.completeError(Exception(
+          s.done.completeError(
+            Exception(
               'No measurement received. Step on the RENPHO scale and wait '
-              'until it stabilizes.'));
+              'until it stabilizes.',
+            ),
+          );
         }
       });
       try {
@@ -432,7 +465,8 @@ class RenphoBleScaleService {
   }
 
   static Map<String, BluetoothCharacteristic> _indexCharacteristics(
-      List<BluetoothService> services) {
+    List<BluetoothService> services,
+  ) {
     final map = <String, BluetoothCharacteristic>{};
     for (final svc in services) {
       for (final c in svc.characteristics) {
@@ -481,7 +515,10 @@ class RenphoBleScaleService {
       case 0x12:
         if (cmd == 0x12) {
           if (b.length > 10) s.weightDivisor = b[10] == 2 ? 100 : 10;
-          _write(write, _withChecksum([0x13, 0x09, s.qnProtocol, 0x01, 0x10, 0, 0, 0, 0]));
+          _write(
+            write,
+            _withChecksum([0x13, 0x09, s.qnProtocol, 0x01, 0x10, 0, 0, 0, 0]),
+          );
         }
       case 0x13:
       case 0x14:
@@ -570,30 +607,55 @@ class RenphoBleScaleService {
 
   void _sendQnTimeSync(_Session s, BluetoothCharacteristic? write) {
     final t = DateTime.now().millisecondsSinceEpoch ~/ 1000 - _qnEpochOffset;
-    _write(write, _withChecksum([
-      0x20, 0x08, s.qnProtocol,
-      t & 0xff, (t >> 8) & 0xff, (t >> 16) & 0xff, (t >> 24) & 0xff,
-    ]));
+    _write(
+      write,
+      _withChecksum([
+        0x20,
+        0x08,
+        s.qnProtocol,
+        t & 0xff,
+        (t >> 8) & 0xff,
+        (t >> 16) & 0xff,
+        (t >> 24) & 0xff,
+      ]),
+    );
   }
 
   Future<void> _sendStoredDataQuery(
-      _Session s, BluetoothCharacteristic? write) async {
+    _Session s,
+    BluetoothCharacteristic? write,
+  ) async {
     if (s.done.isCompleted || s.storedAttempts >= 10) return;
     s.storedAttempts++;
-    await _write(write, _withChecksum([0x22, 0x06, s.qnProtocol, 0x00, 0x03, 0x00]));
+    await _write(
+      write,
+      _withChecksum([0x22, 0x06, s.qnProtocol, 0x00, 0x03, 0x00]),
+    );
   }
 
   /// 0x21: extended scales (proto 0xFF) get the user profile, basic ones
   /// are asked for their stored measurement.
   void _qnProfileOrQuery(
-      _Session s, List<int> b, BluetoothCharacteristic? write) {
+    _Session s,
+    List<int> b,
+    BluetoothCharacteristic? write,
+  ) {
     final p = s.profile;
     if (b.length >= 2 && b[1] == 5 && s.qnProtocol == 0xFF && p != null) {
       final h = p.heightCm * 10;
       final frame = [
-        0xA0, 0x0D, 0x02, 0xFE, 0xFF, 0xEE,
-        p.isMale ? 1 : 0, p.age & 0xff, (h >> 8) & 0xff, h & 0xff,
-        0x04, 0x02,
+        0xA0,
+        0x0D,
+        0x02,
+        0xFE,
+        0xFF,
+        0xEE,
+        p.isMale ? 1 : 0,
+        p.age & 0xff,
+        (h >> 8) & 0xff,
+        h & 0xff,
+        0x04,
+        0x02,
       ];
       final out = _withChecksum(frame);
       log('[RENPHO 0x21] extended → sending profile: ${_hex(out)}');
@@ -606,7 +668,11 @@ class RenphoBleScaleService {
 
   /// 0x23: a stored measurement, rejected when empty or older than this
   /// session (records the scale kept from earlier weigh-ins).
-  void _qnStoredRecord(_Session s, List<int> b, BluetoothCharacteristic? write) {
+  void _qnStoredRecord(
+    _Session s,
+    List<int> b,
+    BluetoothCharacteristic? write,
+  ) {
     if (b.length < 17) {
       _sendStoredDataQuery(s, write);
       return;
@@ -614,13 +680,19 @@ class RenphoBleScaleService {
     final weight = _u16be(b, 10) / 100;
     final recTs = b[6] | (b[7] << 8) | (b[8] << 16) | (b[9] << 24);
     final stale = recTs + 90 < s.qnSessionStart;
-    log('[RENPHO 0x23] wKg=$weight recTs=$recTs '
-        'sessionStart=${s.qnSessionStart} stale=$stale');
+    log(
+      '[RENPHO 0x23] wKg=$weight recTs=$recTs '
+      'sessionStart=${s.qnSessionStart} stale=$stale',
+    );
     if (weight <= 10 || weight > 300 || stale) {
-      log('[RENPHO 0x23] rejected (${weight <= 10 || weight > 300 ? 'empty' : 'stale'}'
-          ') — retry in 5s attempt=${s.storedAttempts}');
-      Future<void>.delayed(const Duration(seconds: 5),
-          () => _sendStoredDataQuery(s, write));
+      log(
+        '[RENPHO 0x23] rejected (${weight <= 10 || weight > 300 ? 'empty' : 'stale'}'
+        ') — retry in 5s attempt=${s.storedAttempts}',
+      );
+      Future<void>.delayed(
+        const Duration(seconds: 5),
+        () => _sendStoredDataQuery(s, write),
+      );
       return;
     }
     final r1 = _u16le(b, 13);
@@ -639,8 +711,11 @@ class RenphoBleScaleService {
 
   static List<int> _buildRenphoCommand(int cmd, List<int> payload) {
     final frame = [
-      0x55, 0xAA, cmd & 0xff,
-      (payload.length >> 8) & 0xff, payload.length & 0xff,
+      0x55,
+      0xAA,
+      cmd & 0xff,
+      (payload.length >> 8) & 0xff,
+      payload.length & 0xff,
       ...payload.map((v) => v & 0xff),
     ];
     return _withChecksum(frame);
@@ -649,7 +724,12 @@ class RenphoBleScaleService {
   static List<int> _buildRenphoDataCommand(List<int> payload) {
     final len = payload.length + 1;
     return _withChecksum([
-      0x55, 0xAA, 0xC2, (len >> 8) & 0xff, len & 0xff, 0x01,
+      0x55,
+      0xAA,
+      0xC2,
+      (len >> 8) & 0xff,
+      len & 0xff,
+      0x01,
       ...payload.map((v) => v & 0xff),
     ]);
   }
@@ -660,7 +740,9 @@ class RenphoBleScaleService {
 
   /// Multi-part frames (`55 AD/AE/AF`) are buffered until complete.
   static List<int>? _normalizeFrame(
-      List<int> bytes, Map<int, _RenphoFrameCarrier> carrier) {
+    List<int> bytes,
+    Map<int, _RenphoFrameCarrier> carrier,
+  ) {
     if (bytes.isEmpty) return null;
     if (bytes[0] == 0x55 &&
         bytes.length >= 4 &&
@@ -674,8 +756,12 @@ class RenphoBleScaleService {
     return bytes;
   }
 
-  void _handleRmsb(_Session s, List<int> bytes,
-      Map<int, _RenphoFrameCarrier> carrier, BluetoothCharacteristic? write) {
+  void _handleRmsb(
+    _Session s,
+    List<int> bytes,
+    Map<int, _RenphoFrameCarrier> carrier,
+    BluetoothCharacteristic? write,
+  ) {
     final frame = _normalizeFrame(bytes, carrier);
     if (frame == null || frame.length <= 6) return;
     if (frame[0] != 0x55 || frame[1] != 0xAA) return;
@@ -683,8 +769,10 @@ class RenphoBleScaleService {
 
     if (cmd == 0x30 || cmd == 0x37) {
       // Handshake: answer and send the user profile once.
-      _write(write,
-          _buildRenphoCommand(cmd == 0x30 ? 0xC0 : 0xC7, [frame[5], 1]));
+      _write(
+        write,
+        _buildRenphoCommand(cmd == 0x30 ? 0xC0 : 0xC7, [frame[5], 1]),
+      );
       if (!s.userInfoSent && s.profile != null) {
         s.userInfoSent = true;
         _syncUserInfo(write, s.profile!);
@@ -729,7 +817,9 @@ class RenphoBleScaleService {
   }
 
   Future<void> _ackAssembledFrame(
-      List<int> f, BluetoothCharacteristic? write) async {
+    List<int> f,
+    BluetoothCharacteristic? write,
+  ) async {
     if (write == null || f.length < 7) return;
     final reply = switch (f[2]) {
       0x35 => 0xC5,
@@ -741,31 +831,64 @@ class RenphoBleScaleService {
   }
 
   Future<void> _syncUserInfo(
-      BluetoothCharacteristic? write, RenphoUserProfile p) async {
+    BluetoothCharacteristic? write,
+    RenphoUserProfile p,
+  ) async {
     if (write == null) return;
     final sexCode = p.isMale ? 1 : 2;
     final flag = ((sexCode << 4) & 0x30) | 0x09;
     final birthYear = DateTime.now().year - p.age;
     final h = p.heightCm.clamp(40, 240) * 10;
-    await _write(write, _buildRenphoDataCommand([
-      flag, (birthYear >> 8) & 0xff, birthYear & 0xff, 1, 1,
-      (h >> 8) & 0xff, h & 0xff, 0, 0, 0, 0, 0, 0xFF, 0,
-    ]));
+    await _write(
+      write,
+      _buildRenphoDataCommand([
+        flag,
+        (birthYear >> 8) & 0xff,
+        birthYear & 0xff,
+        1,
+        1,
+        (h >> 8) & 0xff,
+        h & 0xff,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0xFF,
+        0,
+      ]),
+    );
   }
 
   /// LF variant of the profile (command 0x96).
   Future<void> _syncLfUserInfo(
-      BluetoothCharacteristic write, RenphoUserProfile p) async {
+    BluetoothCharacteristic write,
+    RenphoUserProfile p,
+  ) async {
     final sexBits = p.isMale ? '01' : '10';
     final user = _intTo8Bit(1).substring(4);
     final first = _bitToByte('00$sexBits$user');
     final birthYear = DateTime.now().year - p.age;
     final h = p.heightCm.clamp(30, 300) * 10;
-    await _write(write, _buildRenphoCommand(0x96, [
-      first, (birthYear >> 8) & 0xff, birthYear & 0xff, 1, 1,
-      (h >> 8) & 0xff, h & 0xff, 0, 0, 0, 0,
-      _bitToByte('00000000'), 0xFF, _bitToByte('00000000'),
-    ]));
+    await _write(
+      write,
+      _buildRenphoCommand(0x96, [
+        first,
+        (birthYear >> 8) & 0xff,
+        birthYear & 0xff,
+        1,
+        1,
+        (h >> 8) & 0xff,
+        h & 0xff,
+        0,
+        0,
+        0,
+        0,
+        _bitToByte('00000000'),
+        0xFF,
+        _bitToByte('00000000'),
+      ]),
+    );
   }
 
   static String _intTo8Bit(int v) => v.toRadixString(2).padLeft(8, '0');
@@ -777,8 +900,7 @@ class RenphoBleScaleService {
 
   /// A weight counts once two readings agree within 50 g; body data may
   /// still follow, so completion waits up to 3 s.
-  void _onStableWeight(
-      _Session s, double weight, BluetoothCharacteristic? _) {
+  void _onStableWeight(_Session s, double weight, BluetoothCharacteristic? _) {
     if (s.done.isCompleted) return;
     s.weight = weight;
     s.at ??= DateTime.now();
@@ -799,13 +921,16 @@ class RenphoBleScaleService {
   void _scheduleWeightFallback(_Session s) {
     if (s.weight == null || s.done.isCompleted) return;
     s.fallback?.cancel();
-    s.fallback = Timer(const Duration(seconds: 3),
-        () => _completeIfReady(s, force: true));
+    s.fallback = Timer(
+      const Duration(seconds: 3),
+      () => _completeIfReady(s, force: true),
+    );
   }
 
   void _completeIfReady(_Session s, {bool force = false}) {
     if (s.done.isCompleted || s.weight == null) return;
-    final complete = force ||
+    final complete =
+        force ||
         s.bodyFat != null ||
         s.protocol == 'renpho_rmsb' ||
         s.protocol == 'renpho_lf';
@@ -815,14 +940,15 @@ class RenphoBleScaleService {
 
   RenphoBleMeasurement _current(_Session s) {
     final w = s.weight!;
-    final fatFree = s.fatFree ??
-        (s.bodyFat == null ? null : w * (1 - s.bodyFat! / 100));
+    final fatFree =
+        s.fatFree ?? (s.bodyFat == null ? null : w * (1 - s.bodyFat! / 100));
     final heightM = s.profile == null ? null : s.profile!.heightCm / 100;
     return RenphoBleMeasurement(
       timestamp: s.at ?? DateTime.now(),
       scaleName: s.scaleName,
       weightKg: w,
-      bmi: s.bmi ??
+      bmi:
+          s.bmi ??
           (heightM == null || heightM <= 0 ? null : w / (heightM * heightM)),
       heightM: heightM,
       bodyFatPct: s.bodyFat,
@@ -854,8 +980,10 @@ class RenphoBleScaleService {
     s.bmi = bmi;
     final imp = r1 < 410 ? 3.0 : 0.3 * (r1 - 400);
     s.impedance = imp;
-    log('[RENPHO BODYCOMP] r1=$r1 → imp=$imp wKg=$weight age=$age '
-        'male=$male hrs=${p.hoursPerWeek}');
+    log(
+      '[RENPHO BODYCOMP] r1=$r1 → imp=$imp wKg=$weight age=$age '
+      'male=$male hrs=${p.hoursPerWeek}',
+    );
 
     final waterPct = male
         ? bmi * -1.162 - imp * 0.00813 + age * 0.07594 + 87.51
@@ -867,20 +995,26 @@ class RenphoBleScaleService {
     if (p.hoursPerWeek >= 5) {
       // Athletes: MATIAS fat-free mass from the impedance index.
       final impedanceIndex = p.heightCm * p.heightCm / r1;
-      final ffm = impedanceIndex * 0.327 - 2.261 + weight * 0.525 +
+      final ffm =
+          impedanceIndex * 0.327 -
+          2.261 +
+          weight * 0.525 +
           (male ? 1 : 0) * 5.462;
       final fat = ((weight - ffm) / weight * 100).clamp(1.0, 60.0);
-      log('[RENPHO MATIAS] h=${p.heightCm}cm r1=$r1 '
-          'impedanceIndex=$impedanceIndex wKg=$weight sex=${male ? 1 : 0} '
-          '→ ffm=$ffm fat=$fat%');
+      log(
+        '[RENPHO MATIAS] h=${p.heightCm}cm r1=$r1 '
+        'impedanceIndex=$impedanceIndex wKg=$weight sex=${male ? 1 : 0} '
+        '→ ffm=$ffm fat=$fat%',
+      );
       s.bodyFat = fat;
       s.fatFree = ffm.clamp(10.0, weight * 0.99);
       s.muscle = (s.fatFree! * 0.75).clamp(1.0, weight * 0.95);
     } else {
-      final fat = (male
-              ? bmi * (0.00044 * imp + 1.479) + age * 0.1 - 21.764
-              : bmi * (0.000391 * imp + 1.506) + age * 0.1 - 12.834)
-          .clamp(1.0, 60.0);
+      final fat =
+          (male
+                  ? bmi * (0.00044 * imp + 1.479) + age * 0.1 - 21.764
+                  : bmi * (0.000391 * imp + 1.506) + age * 0.1 - 12.834)
+              .clamp(1.0, 60.0);
       s.bodyFat = fat;
       s.fatFree = weight * (1 - fat / 100);
       final musclePct = male
@@ -895,8 +1029,10 @@ class RenphoBleScaleService {
       final ci = (waist / 100) / (0.109 * math.sqrt(weight / h));
       final ciFrac = ((ci - 1.15) / 0.3).clamp(0.0, 1.0);
       s.visceral = (ciFrac * 29 + 1).roundToDouble();
-      log('[RENPHO VF] waist=${waist}cm ci=$ci ciFrac=$ciFrac '
-          '→ vfLevel=${s.visceral} (waist-based)');
+      log(
+        '[RENPHO VF] waist=${waist}cm ci=$ci ciFrac=$ciFrac '
+        '→ vfLevel=${s.visceral} (waist-based)',
+      );
     } else {
       var v = bmi * 0.6 + age * 0.08 + (s.bodyFat ?? 20) * 0.25;
       if (!male) v *= 0.9;
@@ -908,8 +1044,10 @@ class RenphoBleScaleService {
     s.bone = boneKg.clamp(0.5, 8.0);
     if (s.fatFree != null) s.bmr = s.fatFree! * 21.6 + 370;
     final fat = s.bodyFat ?? 20;
-    s.protein = (male ? 22.787 - fat * 0.22735 : 25.34 - fat * 0.30245)
-        .clamp(5.0, 24.0);
+    s.protein = (male ? 22.787 - fat * 0.22735 : 25.34 - fat * 0.30245).clamp(
+      5.0,
+      24.0,
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -1017,10 +1155,7 @@ class RenphoBleScaleService {
   /// Whether the QN frames finish a measurement (true) or the scale is still
   /// measuring (false).
   @visibleForTesting
-  bool debugCompletes(
-    List<List<int>> frames, {
-    RenphoUserProfile? profile,
-  }) {
+  bool debugCompletes(List<List<int>> frames, {RenphoUserProfile? profile}) {
     final s = _Session(profile, 'test', 'test');
     for (final f in frames) {
       _handleQn(s, f, null);

@@ -7,7 +7,9 @@ class VisibilitySettingsStore {
   static String _key(String page, String item) => 'visible_${page}_$item';
 
   Future<Map<String, bool>> loadPage(
-      String page, Map<String, bool> defaults) async {
+    String page,
+    Map<String, bool> defaults,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     return {
       for (final key in defaults.keys)

@@ -30,7 +30,8 @@ class OAuthTokenStore {
       accessToken: access,
       refreshToken: refresh,
       expiresAt: DateTime.fromMillisecondsSinceEpoch(
-          expiry != null ? int.parse(expiry) : 0),
+        expiry != null ? int.parse(expiry) : 0,
+      ),
     );
   }
 
@@ -39,10 +40,13 @@ class OAuthTokenStore {
       _storage.write(key: _key(provider, 'access'), value: token.accessToken),
       if (token.refreshToken != null)
         _storage.write(
-            key: _key(provider, 'refresh'), value: token.refreshToken),
+          key: _key(provider, 'refresh'),
+          value: token.refreshToken,
+        ),
       _storage.write(
-          key: _key(provider, 'expiry'),
-          value: '${token.expiresAt.millisecondsSinceEpoch}'),
+        key: _key(provider, 'expiry'),
+        value: '${token.expiresAt.millisecondsSinceEpoch}',
+      ),
     ]);
   }
 
@@ -53,8 +57,9 @@ class OAuthTokenStore {
   Future<bool> isExpired(String provider) async {
     final token = await load(provider);
     if (token == null) return true;
-    return DateTime.now()
-        .isAfter(token.expiresAt.subtract(const Duration(minutes: 5)));
+    return DateTime.now().isAfter(
+      token.expiresAt.subtract(const Duration(minutes: 5)),
+    );
   }
 
   Future<void> clear(String provider) async {

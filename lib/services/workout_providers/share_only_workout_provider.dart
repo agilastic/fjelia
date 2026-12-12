@@ -20,6 +20,7 @@ class ShareOnlyWorkoutProvider extends WorkoutProvider {
   final String label;
   @override
   final String sourceKey;
+
   /// Whether the platform is connected.
   final Future<bool> Function() connected;
 

@@ -114,8 +114,9 @@ class IndoorActions {
     final bp = await ref.read(indoorStorageProvider).bloodPressure(capture);
     final bytes = indoorFit(capture, bloodPressure: bp);
     final dir = await getTemporaryDirectory();
-    final file = await File('${dir.path}/fjelia_$id.fit')
-        .writeAsBytes(bytes, flush: true);
+    final file = await File(
+      '${dir.path}/fjelia_$id.fit',
+    ).writeAsBytes(bytes, flush: true);
     return file.path;
   }
 }
@@ -868,7 +869,9 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         }
       }
       _publish(
-        error: _writeError == null ? state.error : 'Could not save a recording checkpoint. Pause and try saving again.',
+        error: _writeError == null
+            ? state.error
+            : 'Could not save a recording checkpoint. Pause and try saving again.',
       );
     } finally {
       _tickBusy = false;

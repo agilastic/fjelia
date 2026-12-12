@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fjelia_core/models/spot_hrv.dart';
 import 'package:fjelia_core/services/ownoop5_config.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
+import 'package:fjelia_core/services/ownoop_gaps.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:fjelia_core/utils/log.dart';
@@ -72,7 +73,7 @@ class OwnoopSyncService {
   OwnoopDevice? _device;
   int _seq = 0, _generation = 0, _chunkBytes = 0;
   int? _deviceClock;
-  DateTime? _clockAt;
+  DateTime? _clockAt, _lastRecordAt;
   Object? _failure;
   bool _active = false, _disposed = false, _discard = false;
   bool _memFaultLogged = false, _stored = false;
@@ -204,6 +205,7 @@ class OwnoopSyncService {
     _seq = 0;
     _deviceClock = null;
     _clockAt = null;
+    _lastRecordAt = null;
     _assemblers.clear();
     _chunk.clear();
     _chunkBytes = 0;
@@ -569,6 +571,7 @@ class OwnoopSyncService {
         }
       }
     }
+    _logCoverage(packets);
     log(
       '[Ownoop] chunk ${state.chunks + 1}: ${packets.length} frames '
       '${_discard ? 'discarded' : 'saved, $samples heart-rate samples'} '
@@ -592,6 +595,43 @@ class OwnoopSyncService {
       samples: state.samples + samples,
     );
     _armIdle();
+  }
+
+  /// The strap time this chunk covers, and every stretch in it (or since the
+  /// chunk before) in which the strap delivered nothing: tells a strap that
+  /// did not record, e.g. off the wrist, from records lost on the way.
+  void _logCoverage(List<OwnoopPacket> packets) {
+    final now = _clock();
+    final records = [
+      for (final p in packets)
+        if (p.type == 47 || p.type == 40)
+          ?p.sensor(now: now, clockSeconds: _deviceClock, clockAt: _clockAt),
+    ];
+    if (records.isEmpty) return;
+    records.sort((a, b) => a.timestamp.compareTo(b.timestamp));
+    String t(DateTime d) {
+      final l = d.toLocal();
+      String two(int v) => v.toString().padLeft(2, '0');
+      return '${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
+    }
+
+    log(
+      '[Ownoop] covers ${t(records.first.timestamp)} to '
+      '${t(records.last.timestamp)} (${records.length} records)',
+    );
+    final before = _lastRecordAt;
+    final all = [
+      if (before != null)
+        OwnoopSensorRecord(timestamp: before, heartRate: null, rrMs: const []),
+      ...records,
+    ];
+    for (final gap in ownoopGaps(all)) {
+      log(
+        '[Ownoop] no records from ${t(gap.from)} to ${t(gap.to)} '
+        '(${gap.to.difference(gap.from).inMinutes} min): the strap sent none',
+      );
+    }
+    _lastRecordAt = records.last.timestamp;
   }
 
   void _fail(Object error) {

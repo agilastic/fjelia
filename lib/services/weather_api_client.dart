@@ -33,10 +33,15 @@ class WeatherApiClient extends GlobalWeatherClient {
     );
     final point = _closest(result.points, at);
     if (point == null) throw Exception('WeatherAPI: no data');
-    final hour =
-        DateTime(point.time.year, point.time.month, point.time.day, point.time.hour);
+    final hour = DateTime(
+      point.time.year,
+      point.time.month,
+      point.time.day,
+      point.time.hour,
+    );
     return WeatherSnapshotData(
-      cacheKey: 'weatherapi:${latitude.toStringAsFixed(2)}:'
+      cacheKey:
+          'weatherapi:${latitude.toStringAsFixed(2)}:'
           '${longitude.toStringAsFixed(2)}:${hour.toIso8601String()}',
       source: serviceName,
       observedAt: point.time,
@@ -76,22 +81,29 @@ class WeatherApiClient extends GlobalWeatherClient {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final historic = start.isBefore(today);
-    final uri = Uri.parse('$_baseUrl/${historic ? 'history.json' : 'forecast.json'}')
-        .replace(queryParameters: {
-      'key': _apiKey,
-      'q': '$latitude,$longitude',
-      'dt': dayKey(start),
-      if (!historic)
-        'days': '${(end.difference(start).inDays + 1).clamp(1, 3)}',
-      'aqi': 'no',
-      'alerts': 'no',
-    });
+    final uri =
+        Uri.parse(
+          '$_baseUrl/${historic ? 'history.json' : 'forecast.json'}',
+        ).replace(
+          queryParameters: {
+            'key': _apiKey,
+            'q': '$latitude,$longitude',
+            'dt': dayKey(start),
+            if (!historic)
+              'days': '${(end.difference(start).inDays + 1).clamp(1, 3)}',
+            'aqi': 'no',
+            'alerts': 'no',
+          },
+        );
     final response = await _http.get(uri);
     if (response.statusCode != 200) {
-      throw Exception('WeatherAPI HTTP ${response.statusCode}: ${response.body}');
+      throw Exception(
+        'WeatherAPI HTTP ${response.statusCode}: ${response.body}',
+      );
     }
     final json = jsonDecode(response.body) as Map<String, dynamic>;
-    final forecastDays = ((json['forecast'] as Map?)?['forecastday'] as List?)
+    final forecastDays =
+        ((json['forecast'] as Map?)?['forecastday'] as List?)
             ?.cast<Map<String, dynamic>>() ??
         const [];
 
@@ -108,30 +120,33 @@ class WeatherApiClient extends GlobalWeatherClient {
         if (rise != null) sunrise[key] = rise;
         if (set != null) sunset[key] = set;
       }
-      for (final h in (day['hour'] as List? ?? const [])
-          .cast<Map<String, dynamic>>()) {
+      for (final h
+          in (day['hour'] as List? ?? const []).cast<Map<String, dynamic>>()) {
         double d(String k, double fallback) =>
             (h[k] as num?)?.toDouble() ?? fallback;
         final cloud = d('cloud', 0.0);
         final isDay = (h['is_day'] as num?) == 1;
-        points.add(OpenMeteoPoint(
-          time: DateTime.fromMillisecondsSinceEpoch(
-                  (h['time_epoch'] as num).toInt() * 1000,
-                  isUtc: true)
-              .toLocal(),
-          temperatureC: d('temp_c', 0.0),
-          humidityPct: d('humidity', 0.0),
-          pressureHpa: d('pressure_mb', 1013.0),
-          precipitationMm: d('precip_mm', 0.0),
-          precipitationProbability: (h['chance_of_rain'] as num?)?.round(),
-          windSpeedKmh: d('wind_kph', 0.0),
-          windDirection: d('wind_degree', 0.0),
-          cloudCover: cloud.round(),
-          uvIndex: (h['uv'] as num?)?.round(),
-          // Rough sunshine estimate from cloud cover during daylight.
-          sunshineSeconds:
-              isDay ? (3600 * (100 - cloud) / 100 * 1.0).round() : 0,
-        ));
+        points.add(
+          OpenMeteoPoint(
+            time: DateTime.fromMillisecondsSinceEpoch(
+              (h['time_epoch'] as num).toInt() * 1000,
+              isUtc: true,
+            ).toLocal(),
+            temperatureC: d('temp_c', 0.0),
+            humidityPct: d('humidity', 0.0),
+            pressureHpa: d('pressure_mb', 1013.0),
+            precipitationMm: d('precip_mm', 0.0),
+            precipitationProbability: (h['chance_of_rain'] as num?)?.round(),
+            windSpeedKmh: d('wind_kph', 0.0),
+            windDirection: d('wind_degree', 0.0),
+            cloudCover: cloud.round(),
+            uvIndex: (h['uv'] as num?)?.round(),
+            // Rough sunshine estimate from cloud cover during daylight.
+            sunshineSeconds: isDay
+                ? (3600 * (100 - cloud) / 100 * 1.0).round()
+                : 0,
+          ),
+        );
       }
     }
 

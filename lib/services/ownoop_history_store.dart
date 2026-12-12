@@ -154,6 +154,15 @@ Future<int> importOwnoopNights(
   };
   final recent = DateTime(clock.year, clock.month, clock.day - 1);
   final nights = await readOwnoopNights(directory, now: clock);
+  final sleeps = await readOwnoopSleep(directory, now: clock);
+  // What the strap's record says now is the truth: a night saved earlier that
+  // it no longer shows (found to be a short still spell, or filed under the
+  // wrong day) is taken back, so the next device's night can stand.
+  // Only against an archive that holds something: a missing or emptied
+  // folder says nothing about the nights saved from it.
+  if (_hasArchive(directory)) {
+    await _forgetStaleOwnoop(db, nights, sleeps);
+  }
   var saved = 0;
   for (final n in nights) {
     final hrv = n.hrv;
@@ -186,7 +195,7 @@ Future<int> importOwnoopNights(
   // Sleep phases (wake/NREM/REM), saved as the strap's own night under the
   // data-source priority. No deep/light split: the open method gives three
   // classes only.
-  for (final s in await readOwnoopSleep(directory, now: clock)) {
+  for (final s in sleeps) {
     final d = s.data;
     if (d.sleepStart == null || d.sleepEnd == null) continue;
     await db.upsertSleep(
@@ -221,6 +230,48 @@ Future<int> importOwnoopNights(
   return saved;
 }
 
+bool _hasArchive(Directory directory) =>
+    directory.existsSync() &&
+    directory
+        .listSync(recursive: true)
+        .any((e) => e is File && e.path.endsWith('.json.gz'));
+
+/// Takes back the strap's saved nights that [nights] and [sleeps] (what the
+/// record shows now) no longer contain, then re-picks the winners.
+Future<void> _forgetStaleOwnoop(
+  AppDatabase db,
+  List<OwnoopNight> nights,
+  List<OwnoopSleep> sleeps,
+) async {
+  final nightDays = {
+    for (final n in nights)
+      if (n.hrv != null || n.restingHr != null) n.day,
+  };
+  final saved = await (db.select(
+    db.hrvNightSources,
+  )..where((t) => t.source.equals('whoop'))).get();
+  var changed = false;
+  for (final row in saved) {
+    if (nightDays.contains(row.date)) continue;
+    await db.deleteHrvNightSource(row.date, 'whoop');
+    changed = true;
+  }
+  final sleepDays = {for (final s in sleeps) s.data.date};
+  final origins =
+      await (db.select(db.summaryMetricOrigins)..where(
+            (t) =>
+                t.summaryTable.equals('sleep_records') &
+                t.metric.equals('total_sleep_seconds') &
+                t.source.equals('whoop'),
+          ))
+          .get();
+  for (final o in origins) {
+    if (sleepDays.contains(o.date)) continue;
+    await db.clearSleepNightFrom(o.date, 'whoop');
+  }
+  if (changed) await db.reapplyHrvNightPriority();
+}
+
 /// Source-specific night metrics for comparisons, independent of priority.
 Future<List<OwnoopNight>> readOwnoopNights(
   Directory directory, {
@@ -249,7 +300,12 @@ Future<List<OwnoopNight>> readOwnoopNights(
         if (packet.sensor(now: clock) case final r?) records.add(r);
       }
     }
-    return ownoopNights(records, now: clock);
+    // A strap with no sleep state (the 4.0) has nights where its movement
+    // says it slept.
+    final windows = records.any((r) => r.sleepState != null)
+        ? const <(DateTime, DateTime)>[]
+        : [for (final s in ownoopSleep(records, now: clock)) (s.start, s.end)];
+    return ownoopNights(records, now: clock, windows: windows);
   });
 }
 

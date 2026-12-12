@@ -58,9 +58,7 @@ class BpMonitorStore {
     try {
       final raw = (await SharedPreferences.getInstance()).getString(_key);
       if (raw == null) return const [];
-      return [
-        for (final j in jsonDecode(raw) as List) ?BpMonitor.fromJson(j),
-      ];
+      return [for (final j in jsonDecode(raw) as List) ?BpMonitor.fromJson(j)];
     } catch (_) {
       return const [];
     }
@@ -76,8 +74,10 @@ class BpMonitorStore {
     await _write(all);
   }
 
-  Future<void> remove(String id) async =>
-      _write([for (final m in await list()) if (m.id != id) m]);
+  Future<void> remove(String id) async => _write([
+    for (final m in await list())
+      if (m.id != id) m,
+  ]);
 
   Future<void> _write(List<BpMonitor> all) async =>
       (await SharedPreferences.getInstance()).setString(

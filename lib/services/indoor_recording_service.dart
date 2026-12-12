@@ -6,7 +6,8 @@ import '../db/database.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
 import 'package:fjelia_core/utils/geo.dart';
 import 'activity_blood_pressure.dart';
-import 'package:fjelia_core/services/hr_zone_model.dart' show zonePercentFromActiveSamples;
+import 'package:fjelia_core/services/hr_zone_model.dart'
+    show zonePercentFromActiveSamples;
 
 class IndoorRecordingService {
   IndoorRecordingService(this.db);

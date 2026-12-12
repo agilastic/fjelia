@@ -11,9 +11,7 @@ class BugReportException implements Exception {
 class BugReportService {
   BugReportService({this.client});
   final http.Client? client;
-  static final endpoint = Uri.parse(
-    'https://www.fjelia.com/report/',
-  );
+  static final endpoint = Uri.parse('https://www.fjelia.com/report/');
 
   Future<void> send({
     required String email,

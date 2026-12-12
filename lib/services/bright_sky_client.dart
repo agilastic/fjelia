@@ -33,7 +33,8 @@ class BrightSkyClient extends GlobalWeatherClient {
     final point = _closest(result.points, at);
     if (point == null) throw Exception('BrightSky: no data');
     return WeatherSnapshotData(
-      cacheKey: 'brightsky:${latitude.toStringAsFixed(2)}:'
+      cacheKey:
+          'brightsky:${latitude.toStringAsFixed(2)}:'
           '${longitude.toStringAsFixed(2)}:'
           '${DateTime(point.time.year, point.time.month, point.time.day, point.time.hour).toIso8601String()}',
       source: serviceName,
@@ -82,11 +83,13 @@ class BrightSkyClient extends GlobalWeatherClient {
     );
     final response = await _http.get(uri);
     if (response.statusCode != 200) {
-      throw Exception('BrightSky HTTP ${response.statusCode}: ${response.body}');
+      throw Exception(
+        'BrightSky HTTP ${response.statusCode}: ${response.body}',
+      );
     }
     final json = jsonDecode(response.body) as Map<String, dynamic>;
-    final rows = (json['weather'] as List?)?.cast<Map<String, dynamic>>() ??
-        const [];
+    final rows =
+        (json['weather'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
 
     final days = <String>{};
     final points = <OpenMeteoPoint>[];
@@ -99,27 +102,30 @@ class BrightSkyClient extends GlobalWeatherClient {
           (row[k] as num?)?.toDouble() ?? fallback;
       // DWD reports sunshine in minutes per hour; fall back to solar
       // irradiance (kWh/m²) when sunshine is missing.
-      final sunshineMin = (row['sunshine'] as num?)?.toDouble() ??
+      final sunshineMin =
+          (row['sunshine'] as num?)?.toDouble() ??
           ((row['solar'] as num?)?.toDouble() ?? 0.0) * 1000 * 0.008;
-      points.add(OpenMeteoPoint(
-        time: local,
-        temperatureC: d('temperature', 0.0),
-        humidityPct: _humidity(row),
-        pressureHpa: d('pressure_msl', 1013.0),
-        precipitationMm: d('precipitation', 0.0),
-        precipitationProbability:
-            (row['precipitation_probability'] as num?)?.round(),
-        windSpeedKmh: d('wind_speed', 0.0),
-        windDirection: d('wind_direction', 0.0),
-        cloudCover: (row['cloud_cover'] as num?)?.round(),
-        weatherCode: wmoCode(
-          condition: row['condition'] as String?,
-          icon: row['icon'] as String?,
-          precipitationMm: (row['precipitation'] as num?)?.toDouble() ?? 0,
-          cloudCover: (row['cloud_cover'] as num?)?.toDouble(),
+      points.add(
+        OpenMeteoPoint(
+          time: local,
+          temperatureC: d('temperature', 0.0),
+          humidityPct: _humidity(row),
+          pressureHpa: d('pressure_msl', 1013.0),
+          precipitationMm: d('precipitation', 0.0),
+          precipitationProbability: (row['precipitation_probability'] as num?)
+              ?.round(),
+          windSpeedKmh: d('wind_speed', 0.0),
+          windDirection: d('wind_direction', 0.0),
+          cloudCover: (row['cloud_cover'] as num?)?.round(),
+          weatherCode: wmoCode(
+            condition: row['condition'] as String?,
+            icon: row['icon'] as String?,
+            precipitationMm: (row['precipitation'] as num?)?.toDouble() ?? 0,
+            cloudCover: (row['cloud_cover'] as num?)?.toDouble(),
+          ),
+          sunshineSeconds: (sunshineMin * 60).round(),
         ),
-        sunshineSeconds: (sunshineMin * 60).round(),
-      ));
+      );
     }
 
     final sunrise = <String, DateTime>{};
@@ -127,7 +133,10 @@ class BrightSkyClient extends GlobalWeatherClient {
     for (final key in days) {
       final parts = key.split('-');
       final date = DateTime(
-          int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
+        int.parse(parts[0]),
+        int.parse(parts[1]),
+        int.parse(parts[2]),
+      );
       final rise = _calcSunrise(date, true, latitude, longitude);
       final set = _calcSunrise(date, false, latitude, longitude);
       if (rise != null) sunrise[key] = rise;
@@ -182,7 +191,11 @@ class BrightSkyClient extends GlobalWeatherClient {
 
   /// NOAA solar position algorithm; null during polar day/night.
   static DateTime? _calcSunrise(
-      DateTime date, bool rise, double lat, double lng) {
+    DateTime date,
+    bool rise,
+    double lat,
+    double lng,
+  ) {
     double rad(double deg) => deg * math.pi / 180;
     double deg(double rad) => rad * 180 / math.pi;
 
@@ -191,32 +204,40 @@ class BrightSkyClient extends GlobalWeatherClient {
     final l0 = (280.46646 + t * (36000.76983 + t * 0.0003032)) % 360;
     final m = 357.52911 + t * (35999.05029 - 0.0001537 * t);
     final e = 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
-    final c = math.sin(rad(m)) * (1.914602 - t * (0.004817 + 0.000014 * t)) +
+    final c =
+        math.sin(rad(m)) * (1.914602 - t * (0.004817 + 0.000014 * t)) +
         math.sin(rad(2 * m)) * (0.019993 - 0.000101 * t) +
         math.sin(rad(3 * m)) * 0.000289;
     final omega = 125.04 - 1934.136 * t;
     final lambda = l0 + c - 0.00569 - 0.00478 * math.sin(rad(omega));
     final eps0 =
-        23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60;
+        23 +
+        (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60;
     final eps = eps0 + 0.00256 * math.cos(rad(omega));
     final decl = math.asin(math.sin(rad(eps)) * math.sin(rad(lambda)));
 
     final y = math.pow(math.tan(rad(eps) / 2), 2).toDouble();
-    final eqTime = 4 *
-        deg(y * math.sin(2 * rad(l0)) -
-            2 * e * math.sin(rad(m)) +
-            4 * e * y * math.sin(rad(m)) * math.cos(2 * rad(l0)) -
-            0.5 * y * y * math.sin(4 * rad(l0)) -
-            1.25 * e * e * math.sin(2 * rad(m)));
+    final eqTime =
+        4 *
+        deg(
+          y * math.sin(2 * rad(l0)) -
+              2 * e * math.sin(rad(m)) +
+              4 * e * y * math.sin(rad(m)) * math.cos(2 * rad(l0)) -
+              0.5 * y * y * math.sin(4 * rad(l0)) -
+              1.25 * e * e * math.sin(2 * rad(m)),
+        );
 
-    final cosHa = math.cos(1.585335) / (math.cos(rad(lat)) * math.cos(decl)) -
+    final cosHa =
+        math.cos(1.585335) / (math.cos(rad(lat)) * math.cos(decl)) -
         math.tan(rad(lat)) * math.tan(decl);
     if (cosHa < -1.0 || cosHa > 1.0) return null;
     final ha = deg(math.acos(cosHa));
     final minutesUtc = 720 - 4 * (lng + (rise ? ha : -ha)) - eqTime;
-    return DateTime.utc(date.year, date.month, date.day)
-        .add(Duration(seconds: (minutesUtc * 60).round()))
-        .toLocal();
+    return DateTime.utc(
+      date.year,
+      date.month,
+      date.day,
+    ).add(Duration(seconds: (minutesUtc * 60).round())).toLocal();
   }
 
   static double _julianDay(DateTime date) {

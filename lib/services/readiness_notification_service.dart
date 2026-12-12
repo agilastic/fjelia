@@ -25,8 +25,9 @@ class ReadinessNotificationService {
             : 'Your body is well recovered. Good day to push.';
         return ReadinessNotification(level: level, body: '$body$suffix');
       case ReadinessLevel.yellow:
-        final minutes =
-            adaptedDurationMin != null ? ' ($adaptedDurationMin min)' : '';
+        final minutes = adaptedDurationMin != null
+            ? ' ($adaptedDurationMin min)'
+            : '';
         final body = sessionTitle != null
             ? 'Today\'s $sessionTitle$minutes has been adjusted to match your current state.'
             : 'Today\'s session has been adjusted slightly — same intention, a touch easier.';

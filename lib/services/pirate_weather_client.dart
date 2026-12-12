@@ -31,10 +31,15 @@ class PirateWeatherClient extends GlobalWeatherClient {
     );
     final point = _closest(result.points, at);
     if (point == null) throw Exception('PirateWeather: no data');
-    final hour =
-        DateTime(point.time.year, point.time.month, point.time.day, point.time.hour);
+    final hour = DateTime(
+      point.time.year,
+      point.time.month,
+      point.time.day,
+      point.time.hour,
+    );
     return WeatherSnapshotData(
-      cacheKey: '${serviceName.toLowerCase().replaceAll(' ', '_')}:'
+      cacheKey:
+          '${serviceName.toLowerCase().replaceAll(' ', '_')}:'
           '${latitude.toStringAsFixed(2)}:${longitude.toStringAsFixed(2)}:'
           '${hour.toIso8601String()}',
       source: serviceName,
@@ -76,25 +81,30 @@ class PirateWeatherClient extends GlobalWeatherClient {
     final now = DateTime.now();
     final historic = start.isBefore(DateTime(now.year, now.month, now.day));
     final time = historic ? ',${start.millisecondsSinceEpoch ~/ 1000}' : '';
-    final uri = Uri.parse('https://api.pirateweather.net/forecast/$_apiKey/'
-        '$latitude,$longitude$time?units=si&exclude=minutely,alerts');
+    final uri = Uri.parse(
+      'https://api.pirateweather.net/forecast/$_apiKey/'
+      '$latitude,$longitude$time?units=si&exclude=minutely,alerts',
+    );
     final response = await _http.get(uri);
     if (response.statusCode != 200) {
       throw Exception(
-          'PirateWeather HTTP ${response.statusCode}: ${response.body}');
+        'PirateWeather HTTP ${response.statusCode}: ${response.body}',
+      );
     }
     final json = jsonDecode(response.body) as Map<String, dynamic>;
     final hourly =
-        ((json['hourly'] as Map?)?['data'] as List?)?.cast<Map<String, dynamic>>() ??
-            const [];
+        ((json['hourly'] as Map?)?['data'] as List?)
+            ?.cast<Map<String, dynamic>>() ??
+        const [];
     final daily =
-        ((json['daily'] as Map?)?['data'] as List?)?.cast<Map<String, dynamic>>() ??
-            const [];
+        ((json['daily'] as Map?)?['data'] as List?)
+            ?.cast<Map<String, dynamic>>() ??
+        const [];
 
     DateTime fromEpoch(Object? v) => DateTime.fromMillisecondsSinceEpoch(
-            (v as num).toInt() * 1000,
-            isUtc: true)
-        .toLocal();
+      (v as num).toInt() * 1000,
+      isUtc: true,
+    ).toLocal();
     double d(Map<String, dynamic> m, String k, double fallback) =>
         (m[k] as num?)?.toDouble() ?? fallback;
 
@@ -106,8 +116,8 @@ class PirateWeatherClient extends GlobalWeatherClient {
           humidityPct: (d(h, 'humidity', 0.0) * 100).clamp(0.0, 100.0),
           pressureHpa: d(h, 'pressure', 1013.0),
           precipitationMm: d(h, 'precipIntensity', 0.0),
-          precipitationProbability:
-              (d(h, 'precipProbability', 0.0) * 100).round(),
+          precipitationProbability: (d(h, 'precipProbability', 0.0) * 100)
+              .round(),
           windSpeedKmh: d(h, 'windSpeed', 0.0) * 3.6,
           windDirection: d(h, 'windBearing', 0.0),
           cloudCover: (d(h, 'cloudCover', 0.0) * 100).round(),
@@ -119,7 +129,8 @@ class PirateWeatherClient extends GlobalWeatherClient {
     final sunset = <String, DateTime>{};
     for (final day in daily) {
       final key = dayKey(fromEpoch(day['time']));
-      if (day['sunriseTime'] != null) sunrise[key] = fromEpoch(day['sunriseTime']);
+      if (day['sunriseTime'] != null)
+        sunrise[key] = fromEpoch(day['sunriseTime']);
       if (day['sunsetTime'] != null) sunset[key] = fromEpoch(day['sunsetTime']);
     }
 

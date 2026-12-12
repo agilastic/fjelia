@@ -308,8 +308,9 @@ class OmronBleService {
       await FlutterBluePlus.startScan(timeout: const Duration(seconds: 10));
       await FlutterBluePlus.isScanning.firstWhere((scanning) => !scanning);
       return found.values.toList()..sort((a, b) {
-        final byCompatibility = _compatibilityRank(a)
-            .compareTo(_compatibilityRank(b));
+        final byCompatibility = _compatibilityRank(
+          a,
+        ).compareTo(_compatibilityRank(b));
         return byCompatibility != 0
             ? byCompatibility
             : b.rssi.compareTo(a.rssi);
@@ -942,9 +943,9 @@ class OmronPacketAssembler {
       if (List.generate(needed, (i) => _buffers[i]).any((v) => v == null)) {
         return null;
       }
-      packet = [for (var i = 0; i < needed; i++) ..._buffers[i]!]
-          .take(expectedBytes)
-          .toList();
+      packet = [
+        for (var i = 0; i < needed; i++) ..._buffers[i]!,
+      ].take(expectedBytes).toList();
       _buffers.clear();
     }
     if (packet.fold<int>(0, (sum, b) => sum ^ b) != 0 || packet.length < 8) {

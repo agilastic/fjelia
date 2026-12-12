@@ -1261,11 +1261,7 @@ class AiCoachClient {
         // One system message: chat templates of open models (Mistral, Qwen
         // behind Free AI) reject a second one with "System message must be
         // at the beginning".
-        {
-          'role': 'system',
-          'content':
-              _cloudSystem(systemPrompt, toonContext),
-        },
+        {'role': 'system', 'content': _cloudSystem(systemPrompt, toonContext)},
         for (final m in messages)
           {'role': m.isUser ? 'user' : 'assistant', 'content': m.text},
       ],
@@ -1354,8 +1350,7 @@ class AiCoachClient {
       'model': model,
       'max_tokens': 16000,
       'output_config': {'effort': 'low'},
-      'system':
-          _cloudSystem(systemPrompt, toonContext),
+      'system': _cloudSystem(systemPrompt, toonContext),
       'messages': [
         for (final m in messages)
           {'role': m.isUser ? 'user' : 'assistant', 'content': m.text},
@@ -1401,10 +1396,7 @@ class AiCoachClient {
     final body = jsonEncode(<String, Object>{
       'systemInstruction': {
         'parts': [
-          {
-            'text':
-                _cloudSystem(systemPrompt, toonContext),
-          },
+          {'text': _cloudSystem(systemPrompt, toonContext)},
         ],
       },
       'contents': [
