@@ -6,6 +6,7 @@ import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/ownoop_bp_service.dart';
+import 'database_provider.dart';
 import '../services/ownoop_history_store.dart';
 import 'ownoop_provider.dart';
 
@@ -22,7 +23,7 @@ final ownoopBpProvider = FutureProvider<List<OfflineBpEstimate>>((ref) async {
       sha256.convert(utf8.encode(device.id)).toString(),
     );
     log('[OwnoopBP] ${values.length} research estimates from frozen model');
-    return values;
+    return await drawableOwnoopBp(ref.read(databaseProvider), values);
   } catch (e) {
     log('[OwnoopBP] unavailable: ${e.runtimeType}');
     return const [];
