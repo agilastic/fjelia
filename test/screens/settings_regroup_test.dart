@@ -62,14 +62,17 @@ void main() {
       expect(find.byType(HrvReminderTile), findsOneWidget);
     });
 
-    testWidgets('during onboarding they are left out', (tester) async {
+    testWidgets('opened the way the Bluetooth list opens it, they are there', (
+      tester,
+    ) async {
+      // The settings list passes fromOnboarding: true to this screen.
       await show(
         tester,
         const ConnectPolarH10Screen(fromOnboarding: true),
         overrides: [h10],
       );
-      expect(find.byType(PolarH10BatteryTile), findsNothing);
-      expect(find.byType(HrvReminderTile), findsNothing);
+      expect(find.byType(PolarH10BatteryTile), findsOneWidget);
+      expect(find.byType(HrvReminderTile), findsOneWidget);
     });
 
     testWidgets('not paired: nothing to show', (tester) async {
@@ -160,6 +163,21 @@ void main() {
       );
       expect(find.byType(PolarH10BatteryTile), findsNothing);
       expect(find.byType(HrvReminderTile), findsNothing);
+    });
+
+    testWidgets('tapping the H10 on the Bluetooth list lands on its own page', (
+      tester,
+    ) async {
+      await show(
+        tester,
+        const BluetoothDevicesPage(),
+        overrides: [h10, noOwnoop],
+      );
+      await tester.tap(find.text('Polar H10 9F3A1B2C'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ConnectPolarH10Screen), findsOneWidget);
+      expect(find.byType(PolarH10BatteryTile), findsOneWidget);
+      expect(find.byType(HrvReminderTile), findsOneWidget);
     });
 
     testWidgets('Connections carries no Apple Health write-back switches', (

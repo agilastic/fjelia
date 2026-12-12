@@ -179,7 +179,7 @@ class _State extends ConsumerState<ConnectPolarH10Screen> {
               OnboardingInfoBox(context.l10n.wearTheStrapWithMoist2),
               // The strap's own settings live here, not on the Bluetooth list:
               // its battery and the reminder to measure HRV after training.
-              if (paired != null && !widget.fromOnboarding) ...[
+              if (paired != null) ...[
                 const SizedBox(height: 24),
                 const PolarH10BatteryTile(),
                 const HrvReminderTile(),
