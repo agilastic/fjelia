@@ -2302,11 +2302,13 @@ function apply(lang, remember) {
   document.querySelectorAll('.video-index').forEach(function (el,i) { el.textContent = '0' + (i+1) + ' / ' + text('walkthrough'); });
   document.querySelectorAll('.screen-link,.weather-link,.plan-capture-link,.feature-capture').forEach(function (link) {
     var figure = link.closest('figure');
-    var heading = figure.querySelector('h3');
-    var description = figure.querySelector('figcaption p');
-    link.dataset.caption = heading.textContent;
-    link.setAttribute('aria-label',text('enlarge')+' '+heading.textContent);
-    link.querySelector('img').alt = description.textContent;
+    var heading = figure && figure.querySelector('h3');
+    var description = figure && figure.querySelector('figcaption p');
+    var image = link.querySelector('img');
+    var caption = heading ? heading.textContent : link.dataset.caption || (image ? image.alt : '');
+    link.dataset.caption = caption;
+    link.setAttribute('aria-label',text('enlarge')+' '+caption);
+    if (image && description) image.alt = description.textContent;
   });
   document.querySelectorAll('.sport img').forEach(function (img) { var label=img.closest('figure').querySelector('figcaption'); if(label) img.alt=label.textContent; });
   document.querySelectorAll('.app-preview').forEach(function (video) { var article = video.closest('article'); video.setAttribute('aria-label', article ? article.querySelector('h3').textContent : text('demo_0_title')); });

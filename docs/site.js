@@ -62,6 +62,14 @@
   if (!story || !stage || !chapters.length || !('IntersectionObserver' in window)) return;
   var capture = stage.querySelector('.story-capture');
   var screen = capture.querySelector('img');
+  var pageProgress = document.createElement('span');
+  pageProgress.className = 'page-progress';
+  pageProgress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(pageProgress);
+  document.body.classList.add('scroll-progress-ready');
+  var hero = document.querySelector('.product-hero');
+  var frontPhone = hero && hero.querySelector('.phone-front');
+  var thresholdPhone = hero && hero.querySelector('.phone-threshold');
   var links = Array.from(stage.querySelectorAll('[data-story-nav]'));
   var index = stage.querySelector('.story-stage-index');
   var thresholdPicker = document.querySelector('.threshold-view-picker');
@@ -117,16 +125,21 @@
     pending = null;
     var root = document.documentElement;
     var distance = root.scrollHeight - innerHeight;
-    root.style.setProperty('--page-progress', distance > 0 ? Math.min(1, scrollY / distance) : 0);
-    var hero = document.querySelector('.product-hero');
-    if (hero && !reduced.matches) hero.style.setProperty('--hero-progress', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)));
-    if (!wide.matches) return;
+    var progress = distance > 0 ? Math.min(1, scrollY / distance) : 0;
+    var heroProgress = hero && !reduced.matches ? Math.min(1, Math.max(0, scrollY / hero.offsetHeight)) : 0;
     var next = chapters[0].dataset.storyChapter;
-    var line = innerHeight * .48;
-    chapters.forEach(function (chapter) {
-      if (chapter.getBoundingClientRect().top <= line) next = chapter.dataset.storyChapter;
-    });
-    choose(next);
+    if (wide.matches) {
+      var line = innerHeight * .48;
+      chapters.forEach(function (chapter) {
+        if (chapter.getBoundingClientRect().top <= line) next = chapter.dataset.storyChapter;
+      });
+    }
+    // Read geometry first, then write compositor properties. Root/hero custom
+    // properties used to invalidate the entire live-preview subtree on scroll.
+    pageProgress.style.transform = 'scaleX(' + progress + ')';
+    if (frontPhone) frontPhone.style.translate = '0 ' + (-24 * heroProgress) + 'px';
+    if (thresholdPhone) thresholdPhone.style.translate = '0 ' + (-38 * heroProgress) + 'px';
+    if (wide.matches) choose(next);
   }
   function schedule() {
     if (pending === null) pending = requestAnimationFrame(measure);
@@ -528,11 +541,9 @@
   reveal();
 })();
 
-/* The intro: the stacked logo with its tagline big where the hero copy
-   sits. Scrolling carries it into the header, where the header logo takes
-   over, and brings the copy in; the hero stays still meanwhile, so the copy
-   is seen. With reduced motion nothing moves: the logo fades into the copy.
-   Without script the page is as is. */
+/* The intro keeps its measured geometry for the whole scroll. Only transform
+   and opacity change in a scroll frame; layout is read on resize/font/language
+   changes. In particular, never measure the copy after its animated lift. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -551,72 +562,92 @@
   intro.height = 595;
   intro.src = 'img/fjelia-logo-stacked-tagline-en-for-dark.svg';
   document.body.appendChild(intro);
+  // The navigation keeps its full layout width. Its background shrinks on its
+  // own layer, and the menu translates, instead of reflowing text every frame.
+  var surface = document.createElement('span');
+  surface.className = 'intro-header-surface';
+  surface.setAttribute('aria-hidden', 'true');
+  header.insertBefore(surface, header.firstChild);
+  var menuItems = Array.from(wrap.children).filter(function (child) { return child !== brand; });
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var desktop = matchMedia('(min-width:1051px)');
   root.classList.add('intro-ready');
-  // A reload would come back scrolled down, past the intro; a link to a
-  // section keeps its place.
   if (!location.hash) {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     scrollTo(0, 0);
   }
-  // In the logo's 741 x 595 drawing the mark spans 298 units of height
-  // around (373, 190); in the header's icon it spans 353/512 of the height
-  // around (264, 256.5)/512.
   var W = 741, H = 595, MARK_X = 373, MARK_Y = 190, MARK_H = 298;
   function clamp(x) { return Math.min(1, Math.max(0, x)); }
   function ease(x) { return x * x * (3 - 2 * x); }
-  var pending = null;
+  var pending = null, geometry = null, dirty = true, lastProgress = null;
+
+  function measure() {
+    var span = Math.round(Math.max(240, innerHeight * .4));
+    // These layout writes happen only when dimensions change, never on scroll.
+    hero.style.marginBottom = span + 'px';
+    hero.style.transform = 'none';
+    copy.style.transform = 'none';
+    var c = copy.getBoundingClientRect();
+    var b = logo.getBoundingClientRect();
+    var h = header.getBoundingClientRect();
+    var gap = parseFloat(getComputedStyle(wrap).columnGap) || 0;
+    var space = desktop.matches ? brand.offsetWidth + gap : 0;
+    // Convert the untransformed copy back to its document position. While the
+    // intro plays, the hero's translation cancels native scroll by that amount.
+    var top = Math.max(h.bottom + 16, c.top + scrollY - 24);
+    var bottom = c.bottom + scrollY - 24;
+    var start = Math.max(.05, Math.min(1, (innerWidth - 32) / W, (bottom - top) / H));
+    var end = b.height * 353 / 512 / MARK_H;
+    geometry = {
+      span: span, start: start, end: end, space: space, width: h.width,
+      x0: c.left + c.width / 2 - W * start / 2,
+      y0: (top + bottom) / 2 - H * start / 2,
+      x1: b.left + b.width * 264 / 512 - MARK_X * end,
+      y1: b.top + b.height * 256.5 / 512 - MARK_Y * end
+    };
+    dirty = false;
+    lastProgress = null;
+  }
+
   function place() {
     pending = null;
-    var span = Math.round(Math.max(240, innerHeight * .4));
-    var p = clamp(scrollY / span);
-    // Held in place for the length of the intro; the margin keeps what
-    // follows from sliding under it.
-    hero.style.marginBottom = span + 'px';
-    hero.style.transform = 'translateY(' + Math.min(scrollY, span) + 'px)';
-    // While the big logo shows, the header holds only its menu, centred and
-    // as wide as the menu; it widens as the logo flies into its place.
-    var grow = reduced.matches ? ease(clamp((p - .35) / .65)) : ease(p);
-    header.style.width = '';
-    brand.style.marginRight = '-' + (brand.offsetWidth + parseFloat(getComputedStyle(wrap).columnGap || 0)) + 'px';
-    var full = header.offsetWidth, wrapLeft = wrap.getBoundingClientRect().left, first = Infinity;
-    for (var i = 0; i < wrap.children.length; i++) {
-      var child = wrap.children[i];
-      if (child !== brand && child.offsetWidth) first = Math.min(first, child.getBoundingClientRect().left);
-    }
-    var compact = full - (first - wrapLeft);
-    brand.style.marginRight = -(1 - grow) * (brand.offsetWidth + parseFloat(getComputedStyle(wrap).columnGap || 0)) + 'px';
-    header.style.width = (compact + (full - compact) * grow) + 'px';
-    var c = copy.getBoundingClientRect(), b = logo.getBoundingClientRect();
-    // As big as the room of the hero copy allows, between header and the
-    // end of the copy.
-    var top = Math.max(header.getBoundingClientRect().bottom + 16, c.top - 24), bottom = c.bottom - 24;
-    var start = Math.min(1, (innerWidth - 32) / W, (bottom - top) / H);
-    var end = b.height * 353 / 512 / MARK_H;
-    var x0 = c.left + c.width / 2 - W * start / 2, y0 = (top + bottom) / 2 - H * start / 2;
-    var x1 = b.left + b.width * 264 / 512 - MARK_X * end;
-    var y1 = b.top + b.height * 256.5 / 512 - MARK_Y * end;
+    if (dirty) measure();
+    var g = geometry, p = clamp(scrollY / g.span);
+    // Once the intro has finished, scrolling elsewhere does no intro DOM work.
+    if (p === lastProgress) return;
+    lastProgress = p;
     var still = reduced.matches;
-    // Left first, then up, so the big logo passes beside the menu.
-    var ex = still ? 0 : ease(clamp(p / .7)), ey = still ? 0 : ease(clamp((p - .3) / .7));
-    var k = still ? start : start + (end - start) * ease(p);
-    intro.style.transform = 'translate(' + (x0 + (x1 - x0) * ex) + 'px,' + (y0 + (y1 - y0) * ey) + 'px) scale(' + k + ')';
-    // The header logo takes over at the end; with reduced motion the logo
-    // fades where it is.
+    var grow = still ? ease(clamp((p - .35) / .65)) : ease(p);
+    var shift = -(1 - grow) * g.space / 2;
+    hero.style.transform = 'translate3d(0,' + (p * g.span) + 'px,0)';
+    surface.style.transform = 'scaleX(' + (1 - (1 - grow) * g.space / g.width) + ')';
+    menuItems.forEach(function (item) { item.style.transform = shift ? 'translate3d(' + shift + 'px,0,0)' : ''; });
+    var ex = still ? 0 : ease(clamp(p / .7));
+    var ey = still ? 0 : ease(clamp((p - .3) / .7));
+    var k = still ? g.start : g.start + (g.end - g.start) * ease(p);
+    intro.style.transform = 'translate3d(' + (g.x0 + (g.x1 - g.x0) * ex) + 'px,' + (g.y0 + (g.y1 - g.y0) * ey) + 'px,0) scale(' + k + ')';
     var hand = still ? ease(clamp(p / .6)) : ease(clamp((p - .65) / .3));
     intro.style.opacity = String(1 - hand);
     intro.style.visibility = p >= 1 ? 'hidden' : '';
     brand.style.opacity = String(still ? ease(clamp((p - .35) / .65)) : hand);
     var q = ease(clamp((p - .35) / .65));
-    var lift = still ? 0 : (1 - q) * 48;
     copy.style.opacity = String(q);
-    copy.style.transform = 'translateY(' + lift + 'px)';
+    copy.style.transform = 'translate3d(0,' + (still ? 0 : (1 - q) * 48) + 'px,0)';
   }
   function schedule() { if (pending === null) pending = requestAnimationFrame(place); }
+  function invalidate() { dirty = true; schedule(); }
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  reduced.addEventListener('change', schedule);
-  intro.addEventListener('load', schedule);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  addEventListener('resize', invalidate);
+  reduced.addEventListener('change', invalidate);
+  desktop.addEventListener('change', invalidate);
+  document.addEventListener('fjelia-language-change', invalidate);
+  intro.addEventListener('load', invalidate);
+  logo.addEventListener('load', invalidate);
+  if ('ResizeObserver' in window) {
+    var resize = new ResizeObserver(invalidate);
+    resize.observe(copy);
+    resize.observe(wrap);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(invalidate);
   place();
 })();
