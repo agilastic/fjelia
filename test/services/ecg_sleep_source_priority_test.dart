@@ -120,6 +120,56 @@ void main() {
     expect((await db.getSleepForDate(day))!.totalSleepSeconds, 6 * 3600);
   });
 
+  test('a night an older version kept in the recording goes back to its '
+      'device', () async {
+    // As an older version left it: the day shows the H10 night, Garmin's
+    // night only in the recording's metadata, not under Garmin.
+    order = ['fjelia_ecg', 'garmin_api'];
+    await ecg.reprocessSavedSleepStageSummaries();
+    await db.delete(db.deviceSleepNights).go();
+    final row = await (db.select(
+      db.ecgRecordings,
+    )..where((t) => t.recordingId.equals('h10'))).getSingle();
+    final metadata = jsonDecode(row.metadataJson) as Map<String, dynamic>
+      ..['displaced_night'] = {
+        'source': 'garmin_api',
+        'values': {
+          'total_sleep_seconds': 7 * 3600,
+          'deep_sleep_seconds': 3600,
+          'rem_sleep_seconds': 5400,
+          'light_sleep_seconds': 5 * 3600 - 1800,
+          'awake_sleep_seconds': 600,
+          'phases_json': '[{"p":"garmin"}]',
+        },
+        'origins': {},
+      }
+      ..remove('sleep_stage_summary_priority');
+    await (db.update(
+      db.ecgRecordings,
+    )..where((t) => t.recordingId.equals('h10'))).write(
+      EcgRecordingsCompanion(metadataJson: Value(jsonEncode(metadata))),
+    );
+
+    order = ['garmin_api', 'fjelia_ecg'];
+    await ecg.reprocessSavedSleepStageSummaries();
+    final nights = {
+      for (final n in await db.select(db.deviceSleepNights).get()) n.source: n,
+    };
+    expect(nights['garmin_api']!.totalSleepSeconds, 7 * 3600);
+    expect(nights['fjelia_ecg']!.totalSleepSeconds, 2 * 3600);
+    final stored = (await db.getSleepForDate(day))!;
+    expect(stored.phasesJson, '[{"p":"garmin"}]');
+    final kept =
+        jsonDecode(
+              (await (db.select(
+                    db.ecgRecordings,
+                  )..where((t) => t.recordingId.equals('h10'))).getSingle())
+                  .metadataJson,
+            )
+            as Map<String, dynamic>;
+    expect(kept.containsKey('displaced_night'), isFalse);
+  });
+
   /// Ten minutes of synthetic ECG from the start of the night (no real
   /// data): R waves with intervals of 950 and 1050 ms in turn, so an RMSSD
   /// of 100 ms.

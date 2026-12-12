@@ -16,8 +16,7 @@ import 'package:fjelia_core/models/ecg_sleep_staging.dart';
 import 'package:fjelia_core/services/ecg_analysis.dart' show analyzeEcg;
 
 import 'pdf_text_extractor.dart';
-import 'source_priority_service.dart'
-    show SourceGroup, priorityForGroup, shouldOverwrite;
+import 'source_priority_service.dart' show SourceGroup, priorityForGroup;
 
 class EcgImport {
   const EcgImport({
@@ -448,9 +447,6 @@ class EcgStorageService {
     final night = await _sleepHeart(row, sleepStart, sleepEnd);
     final hrv = night?.rmssd;
     await db.transaction(() async {
-      // The night this summary may replace: kept so it comes back when the
-      // athlete ranks its source above the H10 again.
-      final before = await _night(date);
       await db.upsertSleep(
         SleepRecordsCompanion(
           date: Value(date),
@@ -485,11 +481,6 @@ class EcgStorageService {
             source: const Value(_source),
           ),
         );
-      }
-      if (before != null &&
-          before.source != _source &&
-          (await _night(date))?.source == _source) {
-        metadata['displaced_night'] = before.toJson();
       }
       await _writeMetadata(id, metadata);
     });
@@ -531,102 +522,43 @@ class EcgStorageService {
         EcgRecordingsCompanion(metadataJson: Value(jsonEncode(metadata))),
       );
 
-  /// The stored night for [date] with the source of its stages, or null when
-  /// there is no real night (nothing stored, or 0 s asleep).
-  Future<_StoredNight?> _night(DateTime date) async {
+  /// A night an older version took out of the day for the H10's and kept in
+  /// the recording: stored as that device's own night, as every night is now.
+  Future<void> _keepDisplaced(DateTime date, _StoredNight night) async {
+    final values = {
+      for (final e in night.values.entries)
+        if (_nightColumns.contains(e.key)) e.key: e.value,
+    };
+    final total = values['total_sleep_seconds'];
+    if (total is! int || total <= 0) return;
+    for (final c in const [
+      'deep_sleep_seconds',
+      'rem_sleep_seconds',
+      'light_sleep_seconds',
+      'awake_sleep_seconds',
+    ]) {
+      values[c] ??= 0;
+    }
     final day = DateTime(date.year, date.month, date.day);
-    final end = DateTime(day.year, day.month, day.day + 1);
-    final row = await db
-        .customSelect(
-          'SELECT * FROM sleep_records WHERE date >= ? AND date < ? LIMIT 1',
-          variables: [
-            Variable.withInt(day.millisecondsSinceEpoch ~/ 1000),
-            Variable.withInt(end.millisecondsSinceEpoch ~/ 1000),
-          ],
-        )
-        .getSingleOrNull();
-    final total = row?.data['total_sleep_seconds'];
-    if (row == null || total is! int || total <= 0) return null;
-    final origins = await db.getMetricOrigins('sleep_records', day);
-    final source = origins['total_sleep_seconds']?.source;
-    if (source == null) return null;
-    return _StoredNight(
-      source: source,
-      values: {for (final c in _nightColumns) c: row.data[c]},
-      origins: {
-        for (final c in _nightColumns)
-          if (origins[c] != null)
-            c: {'source': origins[c]!.source, 'quality': origins[c]!.quality},
-      },
+    final columns = values.keys.toList();
+    await db.customStatement(
+      'INSERT OR IGNORE INTO device_sleep_nights '
+      '(date, source, kind, updated_at, ${columns.join(', ')}) '
+      "VALUES (?, ?, 'measured', ?, ${columns.map((_) => '?').join(', ')})",
+      [
+        day.millisecondsSinceEpoch ~/ 1000,
+        night.source,
+        DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        for (final c in columns) values[c],
+      ],
     );
-  }
-
-  /// Puts a night the H10 summary replaced back in place, with its origins.
-  Future<void> _restoreNight(DateTime date, _StoredNight night) async {
-    final day = DateTime(date.year, date.month, date.day);
-    final end = DateTime(day.year, day.month, day.day + 1);
-    await db.transaction(() async {
-      final columns = night.values.keys.toList();
-      await db.customUpdate(
-        'UPDATE sleep_records SET '
-        '${columns.map((c) => '"$c" = ?').join(', ')} '
-        'WHERE date >= ? AND date < ?',
-        variables: [
-          for (final c in columns) Variable<Object>(night.values[c]),
-          Variable.withInt(day.millisecondsSinceEpoch ~/ 1000),
-          Variable.withInt(end.millisecondsSinceEpoch ~/ 1000),
-        ],
-        updates: {db.sleepRecords},
-      );
-      for (final c in columns) {
-        final origin = night.origins[c];
-        if (origin == null) {
-          await (db.delete(db.summaryMetricOrigins)..where(
-                (t) =>
-                    t.summaryTable.equals('sleep_records') &
-                    t.date.equals(day) &
-                    t.metric.equals(c),
-              ))
-              .go();
-        } else {
-          await db
-              .into(db.summaryMetricOrigins)
-              .insertOnConflictUpdate(
-                SummaryMetricOriginsCompanion.insert(
-                  summaryTable: 'sleep_records',
-                  date: day,
-                  metric: c,
-                  source: origin['source']!,
-                  quality: origin['quality']!,
-                  updatedAt: DateTime.now(),
-                ),
-              );
-        }
-      }
-      final sources = {
-        for (final o in (await db.getMetricOrigins(
-          'sleep_records',
-          day,
-        )).values)
-          o.source,
-      };
-      await db.customUpdate(
-        'UPDATE sleep_records SET source = ? WHERE date >= ? AND date < ?',
-        variables: [
-          Variable<String>(sources.length == 1 ? sources.single : 'mixed'),
-          Variable.withInt(day.millisecondsSinceEpoch ~/ 1000),
-          Variable.withInt(end.millisecondsSinceEpoch ~/ 1000),
-        ],
-        updates: {db.sleepRecords},
-      );
-    });
   }
 
   /// Brings saved sleep recordings in line with the current sleep-source
   /// order, without rerunning model inference: older recordings get their
-  /// five-minute summary, an H10 night the athlete now ranks above another
-  /// source replaces it, and a night the H10 replaced comes back when its
-  /// source is ranked above the H10 again.
+  /// five-minute summary, stored as the H10's own night; which device's
+  /// night the day shows follows from the order. A night an older version
+  /// kept in the recording goes back to its own device.
   Future<int> reprocessSavedSleepStageSummaries() async {
     final rows = await history();
     final currentPriority = await _priority(SourceGroup.sleep);
@@ -658,22 +590,10 @@ class EcgStorageService {
       if (estimate == null || estimate.epochs.isEmpty) continue;
       final displaced = _StoredNight.fromJson(metadata['displaced_night']);
       final phases = estimate.fiveMinutePhases(row.recordedAt.toLocal());
-      if (displaced != null &&
-          phases.isNotEmpty &&
-          shouldOverwrite(_source, displaced.source, currentPriority)) {
-        final end = phases.last.end;
-        final date = DateTime(end.year, end.month, end.day);
-        if ((await _night(date))?.source == _source) {
-          await _restoreNight(date, displaced);
-          metadata
-            ..remove('displaced_night')
-            ..['sleep_stage_summary_version'] = _summaryVersion
-            ..['sleep_stage_summary_step_seconds'] = 300
-            ..['sleep_stage_summary_priority'] = currentPriority;
-          await _writeMetadata(row.recordingId, metadata);
-          changed++;
-          continue;
-        }
+      if (displaced != null && phases.isNotEmpty) {
+        await _keepDisplaced(phases.last.end, displaced);
+        metadata.remove('displaced_night');
+        await _writeMetadata(row.recordingId, metadata);
       }
       await saveSleepStageEstimate(row.recordingId, estimate);
       changed++;

@@ -1415,6 +1415,9 @@ void main() {
     tester,
   ) async {
     final now = DateTime.now();
+    // Only this test's readings: the shared reading "now" would be the
+    // latest after 20:35 and fail the test in the evening.
+    await db.delete(db.bpMeasurements).go();
     await db.insertBpMeasurements([
       for (var day = 0; day < 7; day++)
         for (final hour in [2, 8, 14, 20])
