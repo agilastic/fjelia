@@ -11956,4 +11956,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Berichte zur WHOOP 5.0 / MG Firmware 50.43.1.0 und 50.43.2.0 beschreiben einen blockierten Datenzugriff. Bluetooth kann sich weiterhin verbinden. OpenStrap kann das von WHOOP signierte Mitgliedschafts-Token nicht ausstellen, das betroffene Bänder entsperrt. Wir arbeiten an einer Lösung, aber es gibt noch keine Abhilfe.';
+
+  @override
+  String get otherCuffTitle => 'Mit anderer Manschette messen';
+
+  @override
+  String get otherCuffRow => 'Andere Manschette, der Pod misst mit';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, Standard-Messgerät oder jede Manschette: ihre Werte kalibrieren die Offline-Schätzung wie die Hilo-Manschette.';
+
+  @override
+  String get otherCuffIntro =>
+      'Ruhig sitzen, Manschette am Oberarm, Pod am Handgelenk. Runde starten; wenn es so weit ist, mit deiner Manschette messen und den Wert eintragen. Drei Runden im Abstand von einer Minute.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Runde $round von $rounds starten';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Der Pod macht sich bereit …';
+
+  @override
+  String get otherCuffMeasureNow => 'Jetzt mit deiner Manschette messen';
+
+  @override
+  String get otherCuffEnter => 'Wert der Manschette eintragen';
+
+  @override
+  String get otherCuffSave => 'Wert speichern';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Nächste Runde in $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count Messungen mit dem Pod aufgenommen.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'Die Pod-Aufnahme ist nicht fertig geworden. Bitte noch einmal.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Omron-Werte kommen beim Import mit ihrer eigenen Uhrzeit; auch sie werden der Pod-Aufnahme zugeordnet.';
 }

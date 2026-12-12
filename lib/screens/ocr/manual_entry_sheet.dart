@@ -9,9 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/device_actions_provider.dart';
 import '../../providers/hilo_calibration_provider.dart'
-    show hiloCalibrationReadyProvider;
+    show hiloCalibrationReadyProvider, hiloPodReadyProvider;
 import '../bloodpressure/offline_bp_calibration_card.dart'
     show openHiloMeasurement;
+import '../settings/other_cuff_calibration_page.dart';
 import '../settings/hilo_auto_calibration_page.dart';
 import '../settings/hilo_measure_now_page.dart';
 import '../../providers/polar_h10_provider.dart';
@@ -413,6 +414,8 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
         showAppSheet(context, const BpMeasureSheet());
       case 'Hilo measure now':
         openHiloMeasurement(context, const HiloMeasureNowPage());
+      case 'Other cuff with pod':
+        openHiloMeasurement(context, const OtherCuffCalibrationPage());
       case 'Hilo 24 h':
         openHiloMeasurement(context, const HiloAutoCalibrationPage());
       case 'Quick strength':
@@ -429,6 +432,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
     final l = context.l10n;
     final h10 = ref.watch(polarH10PairedProvider).valueOrNull != null;
     final hilo = ref.watch(hiloCalibrationReadyProvider).valueOrNull ?? false;
+    final pod = ref.watch(hiloPodReadyProvider).valueOrNull ?? false;
     final groups = <(String, Color, List<_Entry>)>[
       (
         l.plusGroupTraining,
@@ -505,6 +509,15 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
               badge: 'BLE',
             ),
           ],
+          // Any cuff, the pod recording along: calibrates like the Hilo cuff.
+          if (pod)
+            _Entry(
+              'Other cuff with pod',
+              Icons.compare_arrows_rounded,
+              l.otherCuffRow,
+              l.otherCuffRowHint,
+              badge: 'BLE',
+            ),
           // One entry for every Bluetooth monitor: Hilo, Omron, standard.
           _Entry(
             'BLE blood pressure',

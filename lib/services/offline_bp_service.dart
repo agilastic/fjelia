@@ -9,6 +9,7 @@ import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 import 'package:fjelia_core/utils/log.dart';
 
+import '../db/database.dart';
 import 'hilo_archive_store.dart';
 
 /// The offline blood pressure of every recording in the research archive
@@ -75,6 +76,7 @@ Future<OfflineBp> offlineBpOf(
   HiloArchiveStore store, {
   List<OfflineBpCalibration> calibrations = const [],
   List<OfflineBpChangeMark> changeMarks = const [],
+  List<OtherCuffReading> otherCuffs = const [],
   DateTime? now,
 }) async {
   final at = now ?? DateTime.now();
@@ -113,7 +115,7 @@ Future<OfflineBp> offlineBpOf(
   ];
   // A cuff reading belongs to its capture session: both recordings of a
   // calibration round were taken with it.
-  final cuffs = [
+  final cuffs = <_Cuff>[
     for (final x in await db.rows(
       '''SELECT r.session_id, c.systolic, c.diastolic, c.heart_rate,
       c.metadata_json
@@ -133,25 +135,82 @@ Future<OfflineBp> offlineBpOf(
     '[OfflineBp] ${raws.length} recordings ($decoded new), newest '
     '${raws.isEmpty ? null : raws.last.start.toLocal()}',
   );
-  if (raws.isEmpty || cuffs.isEmpty) return OfflineBp.none;
+  // Readings of other cuffs: a research pair with the recording taken with
+  // them, as a Hilo cuff round is (sets a calibration's level, checks one).
+  final sessionOf = {for (final r in raws) r.id: r.session};
+  final timed = {
+    for (final e in pairOtherCuffs(
+      [for (final r in raws) (id: r.id, session: r.session, start: r.start)],
+      {for (final c in cuffs) c.session},
+      otherCuffs,
+    ).entries)
+      e.key: (
+        session: sessionOf[e.key]!,
+        systolic: e.value.systolic,
+        diastolic: e.value.diastolic,
+        heartRate: e.value.heartRate,
+        calibration: false,
+      ),
+  };
+  if (raws.isEmpty || (cuffs.isEmpty && timed.isEmpty)) return OfflineBp.none;
   return Isolate.run(
-    () => _fit(raws, readings, cuffs, calibrations, changeMarks, at),
+    () => _fit(raws, readings, cuffs, timed, calibrations, changeMarks, at),
   );
 }
+
+/// A cuff reading from outside the bracelet's archive: an Omron, a standard
+/// Bluetooth monitor, a reading typed in, or the Hilo cuff measured alone.
+typedef OtherCuffReading = ({
+  DateTime at,
+  int systolic,
+  int diastolic,
+  int? heartRate,
+});
+
+/// How far a reading may be from a pod recording's start to be its pair.
+const otherCuffPairWindow = Duration(minutes: 3);
+
+/// Pairs [other] cuff readings with the pod [recordings] they were taken
+/// with: each reading with the nearest recording within
+/// [otherCuffPairWindow] whose session has no cuff of its own
+/// ([sessionsWithCuff]), each recording once. Keyed by recording id.
+Map<String, OtherCuffReading> pairOtherCuffs(
+  List<({String id, String session, DateTime start})> recordings,
+  Set<String> sessionsWithCuff,
+  List<OtherCuffReading> other,
+) {
+  final free = [
+    for (final r in recordings)
+      if (!sessionsWithCuff.contains(r.session)) r,
+  ];
+  final out = <String, OtherCuffReading>{};
+  for (final c in other) {
+    ({String id, String session, DateTime start})? best;
+    for (final r in free) {
+      if (out.containsKey(r.id)) continue;
+      final d = r.start.difference(c.at).abs();
+      if (d > otherCuffPairWindow) continue;
+      if (best == null || d < best.start.difference(c.at).abs()) best = r;
+    }
+    if (best != null) out[best.id] = c;
+  }
+  return out;
+}
+
+/// A cuff reading with the session of the recording it pairs with.
+typedef _Cuff = ({
+  String session,
+  int systolic,
+  int diastolic,
+  int? heartRate,
+  bool calibration,
+});
 
 OfflineBp _fit(
   List<_Raw> raws,
   List<({DateTime at, int systolic, int diastolic})> readings,
-  List<
-    ({
-      String session,
-      int systolic,
-      int diastolic,
-      int? heartRate,
-      bool calibration,
-    })
-  >
-  cuffs,
+  List<_Cuff> cuffs,
+  Map<String, _Cuff> timed,
   List<OfflineBpCalibration> frozen,
   List<OfflineBpChangeMark> changeMarks,
   DateTime now,
@@ -168,10 +227,12 @@ OfflineBp _fit(
       ),
   ];
   final session = {for (final r in raws) r.id: r.session};
-  final cuffOf = {for (final c in cuffs) c.session: c};
+  final bySession = {for (final c in cuffs) c.session: c};
+  // A recording's cuff: its session's, or the one taken with it by time.
+  _Cuff? cuffOfRecording(String id) => timed[id] ?? bySession[session[id]];
   final measured = [
     for (final r in recordings)
-      if (cuffOf[session[r.id]] case final c?)
+      if (cuffOfRecording(r.id) case final c?)
         (
           r,
           BpValue(
@@ -188,7 +249,7 @@ OfflineBp _fit(
   ];
   final calibrations = [
     for (final r in recordings)
-      if (cuffOf[session[r.id]]?.calibration ?? false) r.start,
+      if (cuffOfRecording(r.id)?.calibration ?? false) r.start,
   ];
   final teacher = offlineBpTeacherPairs(recordings, [
     for (final x in readings)
@@ -204,7 +265,7 @@ OfflineBp _fit(
   // Calibration rounds set the bracelet's level, so they test nothing.
   final research = {
     for (final r in recordings)
-      if (cuffOf[session[r.id]] case final c? when !c.calibration) r.id,
+      if (cuffOfRecording(r.id) case final c? when !c.calibration) r.id,
   };
   List<OfflineBpEstimate> of(OfflineBpModel? m) => [
     if (m != null)
@@ -247,3 +308,24 @@ OfflineBp _fit(
     pulseMismatches: cuff.where((p) => !offlineBpPulseAgrees(p)).length,
   );
 }
+
+/// The cuff readings of the last [days] days not from the Hilo cuff (whose
+/// rounds the archive keeps with their session): Omron, a standard
+/// Bluetooth monitor, a reading typed in.
+Future<List<OtherCuffReading>> otherCuffReadings(
+  AppDatabase db,
+  DateTime now, {
+  int days = 60,
+}) async => [
+  for (final r in await db.getBpInRange(
+    now.subtract(Duration(days: days)),
+    now.add(const Duration(minutes: 1)),
+  ))
+    if (const {'OMRON', 'BLE_STANDARD', 'MANUAL'}.contains(r.measurementType))
+      (
+        at: r.measuredAt,
+        systolic: r.systolic,
+        diastolic: r.diastolic,
+        heartRate: r.heartRate > 0 ? r.heartRate : null,
+      ),
+];

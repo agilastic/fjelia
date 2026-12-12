@@ -11932,4 +11932,53 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Berichten over WHOOP 5.0 / MG-firmware 50.43.1.0 en 50.43.2.0 beschrijven geblokkeerde datatoegang. Bluetooth kan nog verbinden. OpenStrap kan het door WHOOP ondertekende lidmaatschapstoken dat getroffen banden ontgrendelt niet uitgeven. Er wordt aan een oplossing gewerkt, maar die is er nog niet.';
+
+  @override
+  String get otherCuffTitle => 'Meten met een andere manchet';
+
+  @override
+  String get otherCuffRow => 'Een andere manchet, de pod meet mee';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, een standaardmeter of elke manchet: de waarden kalibreren de offline schatting zoals de Hilo-manchet.';
+
+  @override
+  String get otherCuffIntro =>
+      'Zit stil, manchet om de bovenarm, pod om de pols. Start een ronde; meet wanneer daarom gevraagd wordt met je manchet en voer de waarde in. Drie rondes met een minuut ertussen.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Start ronde $round van $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'De pod maakt zich klaar…';
+
+  @override
+  String get otherCuffMeasureNow => 'Meet nu met je manchet';
+
+  @override
+  String get otherCuffEnter => 'Voer de waarde van de manchet in';
+
+  @override
+  String get otherCuffSave => 'Waarde opslaan';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Volgende ronde over $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count metingen met de pod gedaan.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'De opname van de pod is niet afgerond. Probeer het opnieuw.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Waarden van een Omron komen bij het importeren met hun eigen tijd binnen; ook die worden aan de pod gekoppeld.';
 }

@@ -11851,4 +11851,52 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Rapporter om WHOOP 5.0 / MG-firmware 50.43.1.0 og 50.43.2.0 beskriver blokeret dataadgang. Bluetooth kan stadig forbinde. OpenStrap kan ikke udstede det WHOOP-signerede medlemskabstoken, der låser berørte bånd op. Der arbejdes på en løsning, men der er ingen endnu.';
+
+  @override
+  String get otherCuffTitle => 'Mål med en anden manchet';
+
+  @override
+  String get otherCuffRow => 'En anden manchet, poden måler med';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, en standardmåler eller enhver manchet: dens værdier kalibrerer offline-estimatet ligesom Hilo-manchetten.';
+
+  @override
+  String get otherCuffIntro =>
+      'Sid stille, manchet på overarmen, pod på håndleddet. Start en runde; når du bliver bedt om det, så mål med din manchet og indtast værdien. Tre runder med et minuts mellemrum.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Start runde $round af $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Poden gør klar…';
+
+  @override
+  String get otherCuffMeasureNow => 'Mål nu med din manchet';
+
+  @override
+  String get otherCuffEnter => 'Indtast manchettens værdi';
+
+  @override
+  String get otherCuffSave => 'Gem værdi';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Næste runde om $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count målinger taget med poden.';
+  }
+
+  @override
+  String get otherCuffFailed => 'Podens optagelse blev ikke færdig. Prøv igen.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Værdier fra en Omron kommer med deres eget tidspunkt, når du importerer dem; de parres også med poden.';
 }

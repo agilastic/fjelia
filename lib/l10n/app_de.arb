@@ -4929,5 +4929,18 @@
   "noRhrReadingsInThis": "Kein Ruhepuls in diesem Zeitraum",
   "ownoopWhoopWarnTitle": "WHOOP-Nutzer: Verbinde dich nicht wieder mit der WHOOP-App",
   "ownoopWhoopWarnBody": "Wenn du OpenStrap oder eine andere Open-Source-App nutzt oder später zu einer wechseln möchtest, verbinde dein Band nicht wieder mit der offiziellen WHOOP-App. Sie kann Firmware-Updates automatisch installieren. Deinstalliere oder deaktiviere die WHOOP-App, damit sie dein Band nicht aktualisiert.",
-  "ownoopWhoopWarnFirmware": "Berichte zur WHOOP 5.0 / MG Firmware 50.43.1.0 und 50.43.2.0 beschreiben einen blockierten Datenzugriff. Bluetooth kann sich weiterhin verbinden. OpenStrap kann das von WHOOP signierte Mitgliedschafts-Token nicht ausstellen, das betroffene Bänder entsperrt. Wir arbeiten an einer Lösung, aber es gibt noch keine Abhilfe."
+  "ownoopWhoopWarnFirmware": "Berichte zur WHOOP 5.0 / MG Firmware 50.43.1.0 und 50.43.2.0 beschreiben einen blockierten Datenzugriff. Bluetooth kann sich weiterhin verbinden. OpenStrap kann das von WHOOP signierte Mitgliedschafts-Token nicht ausstellen, das betroffene Bänder entsperrt. Wir arbeiten an einer Lösung, aber es gibt noch keine Abhilfe.",
+  "otherCuffTitle": "Mit anderer Manschette messen",
+  "otherCuffRow": "Andere Manschette, der Pod misst mit",
+  "otherCuffRowHint": "Omron, Standard-Messgerät oder jede Manschette: ihre Werte kalibrieren die Offline-Schätzung wie die Hilo-Manschette.",
+  "otherCuffIntro": "Ruhig sitzen, Manschette am Oberarm, Pod am Handgelenk. Runde starten; wenn es so weit ist, mit deiner Manschette messen und den Wert eintragen. Drei Runden im Abstand von einer Minute.",
+  "otherCuffStart": "Runde {round} von {rounds} starten",
+  "otherCuffGetReady": "Der Pod macht sich bereit …",
+  "otherCuffMeasureNow": "Jetzt mit deiner Manschette messen",
+  "otherCuffEnter": "Wert der Manschette eintragen",
+  "otherCuffSave": "Wert speichern",
+  "otherCuffPause": "Nächste Runde in {seconds} s",
+  "otherCuffDone": "{count} Messungen mit dem Pod aufgenommen.",
+  "otherCuffFailed": "Die Pod-Aufnahme ist nicht fertig geworden. Bitte noch einmal.",
+  "otherCuffOmronHint": "Omron-Werte kommen beim Import mit ihrer eigenen Uhrzeit; auch sie werden der Pod-Aufnahme zugeordnet."
 }

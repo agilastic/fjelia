@@ -32,6 +32,9 @@ class FakeService implements HiloCalibrationService {
   @override
   Future<void> startCalibration() async {}
   @override
+  Future<void> startPodRecording() => startResearchMeasurement();
+
+  @override
   Future<void> startResearchMeasurement() async {
     at.add(clock());
     _state = const HiloCalibrationState(

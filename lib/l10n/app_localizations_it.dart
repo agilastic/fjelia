@@ -11923,4 +11923,53 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Alcuni report sul firmware WHOOP 5.0 / MG 50.43.1.0 e 50.43.2.0 descrivono un accesso ai dati bloccato. Il Bluetooth può ancora connettersi. OpenStrap non può emettere il token di iscrizione firmato da WHOOP che sblocca i bracciali interessati. Si sta lavorando a una soluzione, ma non ce n\'è ancora una.';
+
+  @override
+  String get otherCuffTitle => 'Misura con un altro bracciale';
+
+  @override
+  String get otherCuffRow => 'Un altro bracciale, il pod misura insieme';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, un misuratore standard o qualsiasi bracciale: i suoi valori calibrano la stima offline come il bracciale Hilo.';
+
+  @override
+  String get otherCuffIntro =>
+      'Stai seduto fermo, bracciale sul braccio, pod al polso. Avvia un round; quando richiesto, misura con il tuo bracciale e inserisci il valore. Tre round a un minuto di distanza.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Avvia il round $round di $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Il pod si sta preparando…';
+
+  @override
+  String get otherCuffMeasureNow => 'Misura ora con il tuo bracciale';
+
+  @override
+  String get otherCuffEnter => 'Inserisci il valore del bracciale';
+
+  @override
+  String get otherCuffSave => 'Salva valore';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Prossimo round tra $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count misurazioni effettuate con il pod.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'La registrazione del pod non è terminata. Riprova.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'I valori di un Omron arrivano con il proprio orario quando li importi; anche loro vengono abbinati al pod.';
 }

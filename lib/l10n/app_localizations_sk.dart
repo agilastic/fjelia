@@ -11917,4 +11917,52 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Správy o firmvéri WHOOP 5.0 / MG 50.43.1.0 a 50.43.2.0 opisujú zablokovaný prístup k údajom. Bluetooth sa stále dokáže pripojiť. OpenStrap nedokáže vydať token členstva podpísaný WHOOP, ktorý odomyká dotknuté náramky. Na riešení sa pracuje, ale zatiaľ žiadne nie je.';
+
+  @override
+  String get otherCuffTitle => 'Merať inou manžetou';
+
+  @override
+  String get otherCuffRow => 'Iná manžeta, pod meria súčasne';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, štandardný tlakomer alebo akákoľvek manžeta: jej hodnoty kalibrujú offline odhad ako manžeta Hilo.';
+
+  @override
+  String get otherCuffIntro =>
+      'Seď pokojne, manžeta na ramene, pod na zápästí. Spusti kolo; keď ťa vyzve, zmeraj svojou manžetou a zadaj hodnotu. Tri kolá s minútovým odstupom.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Spustiť kolo $round z $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Pod sa pripravuje…';
+
+  @override
+  String get otherCuffMeasureNow => 'Teraz meraj svojou manžetou';
+
+  @override
+  String get otherCuffEnter => 'Zadaj hodnotu manžety';
+
+  @override
+  String get otherCuffSave => 'Uložiť hodnotu';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Ďalšie kolo o $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count meraní vykonaných s podom.';
+  }
+
+  @override
+  String get otherCuffFailed => 'Záznam podu sa nedokončil. Skús to znova.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Hodnoty z Omronu prichádzajú pri importe s vlastným časom; aj tie sa spárujú s podom.';
 }

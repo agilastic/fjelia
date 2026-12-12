@@ -51,6 +51,29 @@ class FakeCalibration implements HiloCalibrationService {
     );
   }
 
+  int podStarts = 0;
+
+  /// A pod recording alone: measuring, then complete without a reading.
+  @override
+  Future<void> startPodRecording() async {
+    podStarts++;
+    emit(
+      const HiloCalibrationState(
+        phase: HiloCalibrationPhase.measuring,
+        round: 1,
+        research: true,
+      ),
+    );
+    await Future<void>.value();
+    emit(
+      const HiloCalibrationState(
+        phase: HiloCalibrationPhase.complete,
+        round: 1,
+        research: true,
+      ),
+    );
+  }
+
   @override
   Future<void> startResearchMeasurement() async {
     researchStarts++;

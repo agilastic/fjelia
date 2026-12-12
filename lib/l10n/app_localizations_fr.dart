@@ -11959,4 +11959,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Des rapports sur le firmware WHOOP 5.0 / MG 50.43.1.0 et 50.43.2.0 décrivent un accès aux données bloqué. Le Bluetooth peut toujours se connecter. OpenStrap ne peut pas émettre le jeton d\'adhésion signé par WHOOP qui déverrouille les bracelets concernés. Une solution est en cours, mais il n\'y en a pas encore.';
+
+  @override
+  String get otherCuffTitle => 'Mesurer avec un autre brassard';
+
+  @override
+  String get otherCuffRow => 'Un autre brassard, le pod mesure en même temps';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, un tensiomètre standard ou tout brassard : ses valeurs calibrent l\'estimation hors ligne comme le brassard Hilo.';
+
+  @override
+  String get otherCuffIntro =>
+      'Reste assis, brassard au bras, pod au poignet. Lance une manche ; quand c\'est indiqué, mesure avec ton brassard puis saisis la valeur. Trois manches à une minute d\'intervalle.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Lancer la manche $round sur $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Le pod se prépare…';
+
+  @override
+  String get otherCuffMeasureNow => 'Mesure maintenant avec ton brassard';
+
+  @override
+  String get otherCuffEnter => 'Saisis la valeur du brassard';
+
+  @override
+  String get otherCuffSave => 'Enregistrer la valeur';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Manche suivante dans $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count mesures prises avec le pod.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'L\'enregistrement du pod n\'a pas abouti. Réessaie.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Les valeurs d\'un Omron arrivent avec leur propre heure à l\'import ; elles sont aussi associées au pod.';
 }

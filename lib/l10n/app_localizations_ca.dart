@@ -11942,4 +11942,53 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Informes sobre el microprogramari de WHOOP 5.0 / MG 50.43.1.0 i 50.43.2.0 descriuen un accés a dades bloquejat. El Bluetooth encara es pot connectar. OpenStrap no pot emetre el testimoni de subscripció signat per WHOOP que desbloqueja les polseres afectades. S\'hi està treballant, però encara no hi ha solució.';
+
+  @override
+  String get otherCuffTitle => 'Mesura amb un altre maniguet';
+
+  @override
+  String get otherCuffRow => 'Un altre maniguet, el pod mesura alhora';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, un tensiòmetre estàndard o qualsevol maniguet: els seus valors calibren l\'estimació fora de línia com el maniguet Hilo.';
+
+  @override
+  String get otherCuffIntro =>
+      'Seu quiet, maniguet al braç, pod al canell. Comença una ronda; quan t\'ho digui, mesura amb el teu maniguet i introdueix el valor. Tres rondes amb un minut d\'interval.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Comença la ronda $round de $rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'El pod s\'està preparant…';
+
+  @override
+  String get otherCuffMeasureNow => 'Mesura ara amb el teu maniguet';
+
+  @override
+  String get otherCuffEnter => 'Introdueix el valor del maniguet';
+
+  @override
+  String get otherCuffSave => 'Desa el valor';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Següent ronda en $seconds s';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count mesures preses amb el pod.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'L\'enregistrament del pod no ha acabat. Torna-ho a provar.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Els valors d\'un Omron arriben amb la seva pròpia hora quan els importes; també s\'emparellen amb el pod.';
 }

@@ -16,6 +16,37 @@ final manualMeasurementActionsProvider = Provider<ManualMeasurementActions>(
 class ManualMeasurementActions {
   ManualMeasurementActions(this.ref);
   final Ref ref;
+
+  /// A cuff reading typed in at [at] (the time the pod recorded along with
+  /// it); false for impossible values. Paired with the pod's recording by
+  /// time, it calibrates the offline estimate.
+  Future<bool> saveCuffReading(
+    DateTime at, {
+    required int systolic,
+    required int diastolic,
+    int heartRate = 0,
+  }) async {
+    if (systolic <= diastolic ||
+        systolic < 50 ||
+        systolic > 300 ||
+        diastolic < 20 ||
+        diastolic > 200) {
+      return false;
+    }
+    await ref.read(databaseProvider).insertBpMeasurements([
+      BpMeasurementsCompanion.insert(
+        measuredAt: at,
+        systolic: systolic,
+        diastolic: diastolic,
+        heartRate: heartRate,
+        measurementType: const Value('MANUAL'),
+        source: const Value('manual'),
+      ),
+    ]);
+    ref.read(syncStatusListenerProvider.notifier).state++;
+    return true;
+  }
+
   Future<void> save(
     String? type,
     DateTime at,

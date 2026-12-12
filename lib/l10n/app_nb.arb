@@ -4896,5 +4896,18 @@
   "noRhrReadingsInThis": "Ingen hvilepuls i denne perioden",
   "ownoopWhoopWarnTitle": "WHOOP-brukere: ikke koble til WHOOP-appen igjen",
   "ownoopWhoopWarnBody": "Hvis du bruker OpenStrap eller en annen åpen kildekode-app, eller kan bytte til en senere, må du ikke koble båndet til den offisielle WHOOP-appen igjen. Den kan installere fastvareoppdateringer automatisk. Avinstaller eller deaktiver WHOOP-appen så den ikke oppdaterer båndet ditt.",
-  "ownoopWhoopWarnFirmware": "Rapporter om WHOOP 5.0 / MG-fastvare 50.43.1.0 og 50.43.2.0 beskriver blokkert datatilgang. Bluetooth kan fortsatt koble til. OpenStrap kan ikke utstede det WHOOP-signerte medlemskapstokenet som låser opp berørte bånd. Det jobbes med en løsning, men det finnes ingen ennå."
+  "ownoopWhoopWarnFirmware": "Rapporter om WHOOP 5.0 / MG-fastvare 50.43.1.0 og 50.43.2.0 beskriver blokkert datatilgang. Bluetooth kan fortsatt koble til. OpenStrap kan ikke utstede det WHOOP-signerte medlemskapstokenet som låser opp berørte bånd. Det jobbes med en løsning, men det finnes ingen ennå.",
+  "otherCuffTitle": "Mål med en annen mansjett",
+  "otherCuffRow": "En annen mansjett, poden måler samtidig",
+  "otherCuffRowHint": "Omron, en standardmåler eller hvilken som helst mansjett: verdiene kalibrerer offline-estimatet som Hilo-mansjetten.",
+  "otherCuffIntro": "Sitt stille, mansjett på overarmen, pod på håndleddet. Start en runde; når du blir bedt om det, mål med mansjetten din og skriv inn verdien. Tre runder med ett minutts mellomrom.",
+  "otherCuffStart": "Start runde {round} av {rounds}",
+  "otherCuffGetReady": "Poden gjør seg klar…",
+  "otherCuffMeasureNow": "Mål nå med mansjetten din",
+  "otherCuffEnter": "Skriv inn mansjettens verdi",
+  "otherCuffSave": "Lagre verdi",
+  "otherCuffPause": "Neste runde om {seconds} s",
+  "otherCuffDone": "{count} målinger tatt med poden.",
+  "otherCuffFailed": "Podens opptak ble ikke ferdig. Prøv igjen.",
+  "otherCuffOmronHint": "Verdier fra en Omron kommer med sitt eget tidspunkt når du importerer dem; de pares også med poden."
 }

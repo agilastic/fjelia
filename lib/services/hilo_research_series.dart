@@ -36,13 +36,16 @@ Future<void> startResearchWhenFree(
   DateTime Function()? now,
   void Function(DateTime? next)? onWait,
   bool Function()? stopped,
+  bool podOnly = false,
 }) async {
   final wait = delay ?? Future<void>.delayed;
   final clock = now ?? DateTime.now;
   bool done() => stopped?.call() ?? false;
   try {
     for (var tries = 1; ; tries++) {
-      await service.startResearchMeasurement();
+      await (podOnly
+          ? service.startPodRecording()
+          : service.startResearchMeasurement());
       final s = service.calibrationState;
       final busy =
           s.phase == HiloCalibrationPhase.failed &&

@@ -71,6 +71,13 @@ final hiloCalibrationReadyProvider = FutureProvider.autoDispose<bool>((
   return d.pod != null && d.cuff != null;
 });
 
+/// Whether the pod is paired: enough for a pod recording while any other
+/// cuff measures ([HiloCalibrationService.startPodRecording]).
+final hiloPodReadyProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final d = await ref.watch(hiloDevicesProvider.future);
+  return d.pod != null;
+});
+
 /// The background session's owner while a 24 h series runs.
 const hiloSeriesOwner = 'hilo-24h';
 

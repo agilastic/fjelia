@@ -20252,6 +20252,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth can still connect. OpenStrap cannot issue the WHOOP-signed membership token that unlocks affected straps. A fix is being worked on, but there is none yet.'**
   String get ownoopWhoopWarnFirmware;
+
+  /// No description provided for @otherCuffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure with another cuff'**
+  String get otherCuffTitle;
+
+  /// No description provided for @otherCuffRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Another cuff, the pod measures along'**
+  String get otherCuffRow;
+
+  /// No description provided for @otherCuffRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Omron, a standard monitor or any cuff: its readings calibrate the offline estimate like the Hilo cuff.'**
+  String get otherCuffRowHint;
+
+  /// No description provided for @otherCuffIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit still, cuff on the upper arm, pod on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.'**
+  String get otherCuffIntro;
+
+  /// No description provided for @otherCuffStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start round {round} of {rounds}'**
+  String otherCuffStart(int round, int rounds);
+
+  /// No description provided for @otherCuffGetReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The pod is getting ready…'**
+  String get otherCuffGetReady;
+
+  /// No description provided for @otherCuffMeasureNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure with your cuff now'**
+  String get otherCuffMeasureNow;
+
+  /// No description provided for @otherCuffEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cuff\'s reading'**
+  String get otherCuffEnter;
+
+  /// No description provided for @otherCuffSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reading'**
+  String get otherCuffSave;
+
+  /// No description provided for @otherCuffPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Next round in {seconds} s'**
+  String otherCuffPause(int seconds);
+
+  /// No description provided for @otherCuffDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} readings taken with the pod.'**
+  String otherCuffDone(int count);
+
+  /// No description provided for @otherCuffFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pod recording did not finish. Try again.'**
+  String get otherCuffFailed;
+
+  /// No description provided for @otherCuffOmronHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An Omron\'s readings come in with their own time when you import them; they pair with the pod too.'**
+  String get otherCuffOmronHint;
 }
 
 class _AppLocalizationsDelegate

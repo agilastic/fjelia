@@ -6517,5 +6517,21 @@
   "noRhrReadingsInThis": "No resting heart rate in this period",
   "ownoopWhoopWarnTitle": "WHOOP users: don't reconnect to the WHOOP app",
   "ownoopWhoopWarnBody": "If you use OpenStrap or another open-source app, or may switch to one later, do not reconnect your strap to the official WHOOP app. It can install firmware updates automatically. Uninstall or disable the WHOOP app so it cannot update your strap.",
-  "ownoopWhoopWarnFirmware": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth can still connect. OpenStrap cannot issue the WHOOP-signed membership token that unlocks affected straps. A fix is being worked on, but there is none yet."
+  "ownoopWhoopWarnFirmware": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth can still connect. OpenStrap cannot issue the WHOOP-signed membership token that unlocks affected straps. A fix is being worked on, but there is none yet.",
+  "otherCuffTitle": "Measure with another cuff",
+  "otherCuffRow": "Another cuff, the pod measures along",
+  "otherCuffRowHint": "Omron, a standard monitor or any cuff: its readings calibrate the offline estimate like the Hilo cuff.",
+  "otherCuffIntro": "Sit still, cuff on the upper arm, pod on the wrist. Start a round; when asked, measure with your cuff, then enter its reading. Three rounds a minute apart.",
+  "otherCuffStart": "Start round {round} of {rounds}",
+  "@otherCuffStart": {"placeholders": {"round": {"type": "int"}, "rounds": {"type": "int"}}},
+  "otherCuffGetReady": "The pod is getting ready…",
+  "otherCuffMeasureNow": "Measure with your cuff now",
+  "otherCuffEnter": "Enter the cuff's reading",
+  "otherCuffSave": "Save reading",
+  "otherCuffPause": "Next round in {seconds} s",
+  "@otherCuffPause": {"placeholders": {"seconds": {"type": "int"}}},
+  "otherCuffDone": "{count} readings taken with the pod.",
+  "@otherCuffDone": {"placeholders": {"count": {"type": "int"}}},
+  "otherCuffFailed": "The pod recording did not finish. Try again.",
+  "otherCuffOmronHint": "An Omron's readings come in with their own time when you import them; they pair with the pod too."
 }

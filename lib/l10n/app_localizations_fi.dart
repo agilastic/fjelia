@@ -11894,4 +11894,53 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get ownoopWhoopWarnFirmware =>
       'Raportit WHOOP 5.0 / MG -laiteohjelmistoista 50.43.1.0 ja 50.43.2.0 kuvaavat estettyä datan käyttöä. Bluetooth voi yhä yhdistää. OpenStrap ei voi myöntää WHOOPin allekirjoittamaa jäsenyystunnusta, joka avaa koskettavat rannekkeet. Ratkaisua kehitetään, mutta sitä ei vielä ole.';
+
+  @override
+  String get otherCuffTitle => 'Mittaa toisella mansetilla';
+
+  @override
+  String get otherCuffRow => 'Toinen mansetti, pod mittaa samalla';
+
+  @override
+  String get otherCuffRowHint =>
+      'Omron, tavallinen mittari tai mikä tahansa mansetti: sen arvot kalibroivat offline-arvion kuten Hilo-mansetti.';
+
+  @override
+  String get otherCuffIntro =>
+      'Istu paikallaan, mansetti olkavarressa, pod ranteessa. Aloita kierros; kun pyydetään, mittaa omalla mansetillasi ja syötä arvo. Kolme kierrosta minuutin välein.';
+
+  @override
+  String otherCuffStart(int round, int rounds) {
+    return 'Aloita kierros $round/$rounds';
+  }
+
+  @override
+  String get otherCuffGetReady => 'Pod valmistautuu…';
+
+  @override
+  String get otherCuffMeasureNow => 'Mittaa nyt mansetillasi';
+
+  @override
+  String get otherCuffEnter => 'Syötä mansetin arvo';
+
+  @override
+  String get otherCuffSave => 'Tallenna arvo';
+
+  @override
+  String otherCuffPause(int seconds) {
+    return 'Seuraava kierros $seconds s kuluttua';
+  }
+
+  @override
+  String otherCuffDone(int count) {
+    return '$count mittausta tehty podin kanssa.';
+  }
+
+  @override
+  String get otherCuffFailed =>
+      'Podin tallennus ei valmistunut. Yritä uudelleen.';
+
+  @override
+  String get otherCuffOmronHint =>
+      'Omronin arvot tulevat tuotaessa omalla ajallaan; nekin yhdistetään podiin.';
 }

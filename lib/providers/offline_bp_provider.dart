@@ -29,10 +29,12 @@ final offlineBpProvider = FutureProvider<OfflineBp>((ref) async {
   try {
     final now = DateTime.now();
     final changeMarks = await calibrations.changeMarks();
+    final otherCuffs = await otherCuffReadings(ref.read(databaseProvider), now);
     var bp = await offlineBpOf(
       store,
       calibrations: await calibrations.load(),
       changeMarks: changeMarks,
+      otherCuffs: otherCuffs,
       now: now,
     );
     // After a 24 h measurement, at expiry or after a drifted check, the
@@ -50,6 +52,7 @@ final offlineBpProvider = FutureProvider<OfflineBp>((ref) async {
         store,
         calibrations: await calibrations.load(),
         changeMarks: changeMarks,
+        otherCuffs: otherCuffs,
         now: now,
       );
     }
