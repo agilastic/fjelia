@@ -289,6 +289,20 @@ class DeveloperPage extends ConsumerWidget {
           ),
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
+            title: const Text(
+              'Ownoop 5 · write the official app\'s sensor flags',
+            ),
+            subtitle: const Text(
+              'One-off: the next sync writes 15 persistent feature flags to '
+              'the strap, then this switch turns itself off. Turning it off '
+              'does not undo them. Nothing in Fjelia needs them.',
+            ),
+            value: ref.watch(ownoopDeepDataProvider),
+            onChanged: (_) =>
+                ref.read(ownoopDeepDataProvider.notifier).toggle(),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.science_outlined),
             title: const Text('Ownoop · read AFE config (command 62)'),
             subtitle: const Text(
               'Read-only experiment: the next sync reads the strap\'s AFE '

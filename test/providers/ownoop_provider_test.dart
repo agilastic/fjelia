@@ -1,3 +1,9 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fjelia/providers/ownoop_directory_provider.dart';
+import 'package:fjelia/providers/database_provider.dart';
+import 'package:fjelia/db/database.dart';
+import 'package:drift/native.dart';
+import 'dart:io';
 import 'dart:async';
 import 'dart:convert';
 
@@ -41,6 +47,7 @@ class _Sink implements OwnoopHistorySink {
 class _Service extends OwnoopSyncService {
   _Service() : super(_Transport(), _Sink());
   int syncs = 0;
+  final deepData = <bool>[];
   @override
   Future<void> sync(
     OwnoopDevice device, {
@@ -52,6 +59,7 @@ class _Service extends OwnoopSyncService {
     bool readAfe = false,
   }) async {
     syncs++;
+    deepData.add(enableDeepData);
   }
 }
 
@@ -132,6 +140,41 @@ void main() {
       expect(
         await const FlutterSecureStorage().read(key: 'whoop_last_sync_v1'),
         isNull,
+      );
+    },
+  );
+
+  test(
+    'the developer switch writes the sensor flags once, then turns off',
+    () async {
+      SharedPreferences.setMockInitialValues({'ownoop_deep_data': true});
+      final service = _Service();
+      final archive = await Directory.systemTemp.createTemp('ownoop-deep-');
+      final db = AppDatabase(NativeDatabase.memory());
+      final container = ProviderContainer(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          ownoopDirectoryProvider.overrideWithValue(() async => archive),
+          ownoopServiceProvider.overrideWith((ref) async => service),
+        ],
+      );
+      addTearDown(() async {
+        container.dispose();
+        await service.dispose();
+        await db.close();
+        await archive.delete(recursive: true);
+      });
+      final actions = container.read(ownoopActionsProvider);
+      container.read(ownoopDeepDataProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(container.read(ownoopDeepDataProvider), isTrue);
+      await actions.sync(device);
+      await actions.sync(device);
+      expect(service.deepData, [true, false]);
+      expect(container.read(ownoopDeepDataProvider), isFalse);
+      expect(
+        (await SharedPreferences.getInstance()).getBool('ownoop_deep_data'),
+        isFalse,
       );
     },
   );

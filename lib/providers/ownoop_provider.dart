@@ -9,6 +9,7 @@ import '../services/ownoop_ble_transport.dart';
 import '../services/ownoop_history_store.dart';
 import '../services/ownoop_sync_service.dart';
 import 'database_provider.dart';
+import 'ownoop_directory_provider.dart';
 import 'day_data_provider.dart';
 import 'health_connect_provider.dart' show BoolToggleNotifier;
 
@@ -29,7 +30,7 @@ final ownoopHistoryStoreProvider = FutureProvider<OwnoopHistorySink>((
   ref,
 ) async {
   final db = ref.watch(databaseProvider);
-  return OwnoopHistoryStore(db, await ownoopHistoryDirectory());
+  return OwnoopHistoryStore(db, await ref.read(ownoopDirectoryProvider)());
 });
 
 final ownoopServiceProvider = FutureProvider<OwnoopSyncService>((ref) async {
@@ -126,6 +127,13 @@ final ownoopOpticalStreamProvider =
 /// Developer experiment, read-only: read the strap's AFE config (command 62,
 /// channels 1-6) once at the next sync, then switch off by itself. Never
 /// writes a setting.
+const ownoopDeepDataKey = 'ownoop_deep_data';
+
+/// Developer switch: the next sync writes the official app's persistent
+/// sensor flags to the strap once, then the switch turns itself off.
+final ownoopDeepDataProvider = StateNotifierProvider<BoolToggleNotifier, bool>(
+  (ref) => BoolToggleNotifier(ownoopDeepDataKey, false),
+);
 const ownoopReadAfeKey = 'ownoop_read_afe';
 final ownoopReadAfeProvider = StateNotifierProvider<BoolToggleNotifier, bool>(
   (ref) => BoolToggleNotifier(ownoopReadAfeKey, false),
@@ -143,7 +151,7 @@ class OwnoopActions {
     return generation == _generation ? devices : [];
   }
 
-  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) async {
+  Future<void> sync(OwnoopDevice device) async {
     final generation = _generation;
     final service = await ref.read(ownoopServiceProvider.future);
     if (generation != _generation) return;
@@ -170,6 +178,7 @@ class OwnoopActions {
         ? false
         : null;
     final readAfe = prefs.getBool(ownoopReadAfeKey) ?? false;
+    final enableDeepData = prefs.getBool(ownoopDeepDataKey) ?? false;
     await service.sync(
       device,
       enableDeepData: enableDeepData,
@@ -193,6 +202,10 @@ class OwnoopActions {
       await prefs.setBool(ownoopReadAfeKey, false);
       ref.invalidate(ownoopReadAfeProvider);
     }
+    if (enableDeepData) {
+      await prefs.setBool(ownoopDeepDataKey, false);
+      ref.invalidate(ownoopDeepDataProvider);
+    }
     await _storage.write(
       key: _lastSyncKey,
       value: DateTime.now().toIso8601String(),
@@ -201,7 +214,7 @@ class OwnoopActions {
     // The morning's sync ends the night.
     final nights = await importOwnoopNights(
       ref.read(databaseProvider),
-      await ownoopHistoryDirectory(),
+      await ref.read(ownoopDirectoryProvider)(),
     );
     if (nights > 0) ref.read(syncStatusListenerProvider.notifier).state++;
   }
@@ -222,7 +235,7 @@ class OwnoopActions {
     await cancel();
     final removed = await deleteOwnoopDataBefore(
       ref.read(databaseProvider),
-      await ownoopHistoryDirectory(),
+      await ref.read(ownoopDirectoryProvider)(),
       cutoff,
     );
     if (removed > 0) ref.read(syncStatusListenerProvider.notifier).state++;

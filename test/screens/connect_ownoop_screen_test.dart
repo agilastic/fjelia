@@ -13,25 +13,31 @@ const _device = OwnoopDevice(
 
 class _Actions extends OwnoopActions {
   _Actions(super.ref);
-  final deepDataRequests = <bool>[];
+  final syncs = <OwnoopDevice>[];
   final cleared = <OwnoopDevice>[];
   bool fail = false;
   @override
   Future<void> clearStrap(OwnoopDevice device) async => cleared.add(device);
   @override
-  Future<void> sync(OwnoopDevice device, {bool enableDeepData = false}) async {
-    deepDataRequests.add(enableDeepData);
+  Future<void> sync(OwnoopDevice device) async {
+    syncs.add(device);
     if (fail) throw StateError('Private transport details');
   }
 }
 
 void main() {
-  Future<_Actions> open(WidgetTester tester, {double scale = 1}) async {
+  Future<_Actions> open(
+    WidgetTester tester, {
+    double scale = 1,
+    bool paired = true,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           ownoopActionsProvider.overrideWith(_Actions.new),
-          ownoopPairedProvider.overrideWith((ref) async => _device),
+          ownoopPairedProvider.overrideWith(
+            (ref) async => paired ? _device : null,
+          ),
           ownoopLastSyncProvider.overrideWith((ref) async => null),
           ownoopStateProvider.overrideWith(
             (ref) => Stream.value(const OwnoopSyncState()),
@@ -58,30 +64,37 @@ void main() {
         as _Actions;
   }
 
-  testWidgets('sync is direct and persistent settings remain opt-in', (
+  testWidgets('a paired strap shows only what is needed', (tester) async {
+    final actions = await open(tester);
+    expect(find.text('My Ownoop'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Sync now'), 160);
+    // No pairing text, no WHOOP-app caution, no persistent-settings switch.
+    expect(
+      find.textContaining("don't reconnect to the WHOOP app"),
+      findsNothing,
+    );
+    expect(find.textContaining('Put your strap in pairing mode'), findsNothing);
+    expect(find.byType(Switch), findsNothing);
+    expect(find.textContaining('Sleep stages, SpO'), findsNothing);
+    await tester.tap(find.text('Sync now'));
+    await tester.pumpAndSettle();
+    expect(actions.syncs, [_device]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('before pairing the WHOOP-app caution and the hint show', (
     tester,
   ) async {
-    final actions = await open(tester);
-    expect(actions.deepDataRequests, isEmpty);
-    // The WHOOP-app caution is shown while pairing (near the top).
+    await open(tester, paired: false);
     expect(
       find.textContaining("don't reconnect to the WHOOP app"),
       findsOneWidget,
     );
-    await tester.scrollUntilVisible(find.text('My Ownoop'), 160);
-    expect(find.text('My Ownoop'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Sync now'), 160);
-    await tester.tap(find.text('Sync now'));
-    await tester.pumpAndSettle();
-    expect(actions.deepDataRequests, [false]);
-    await tester.ensureVisible(find.byType(Switch));
-    await tester.tap(find.byType(Switch));
-    await tester.pumpAndSettle();
-    expect(actions.deepDataRequests, [false]);
-    await tester.ensureVisible(find.text('Sync now'));
-    await tester.tap(find.text('Sync now'));
-    await tester.pumpAndSettle();
-    expect(actions.deepDataRequests, [false, true]);
+    expect(
+      find.textContaining('Put your strap in pairing mode'),
+      findsOneWidget,
+    );
+    expect(find.text('Sync now'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -124,7 +137,7 @@ void main() {
     await tester.tap(find.text('Clear'));
     await tester.pumpAndSettle();
     expect(actions.cleared, [_device]);
-    expect(actions.deepDataRequests, isEmpty);
+    expect(actions.syncs, isEmpty);
     expect(tester.takeException(), isNull);
   });
 }

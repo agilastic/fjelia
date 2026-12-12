@@ -18,7 +18,7 @@ class ConnectOwnoopScreen extends ConsumerStatefulWidget {
 
 class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
   List<OwnoopDevice> devices = [];
-  bool working = false, failed = false, deepData = false, scanned = false;
+  bool working = false, failed = false, scanned = false;
 
   /// A second-hand strap: let it forget its history instead of importing it.
   bool clearOnPair = false, cleared = false;
@@ -49,11 +49,7 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
 
   Future<void> sync(OwnoopDevice device) {
     cleared = false;
-    return run(
-      () => ref
-          .read(ownoopActionsProvider)
-          .sync(device, enableDeepData: deepData),
-    );
+    return run(() => ref.read(ownoopActionsProvider).sync(device));
   }
 
   Future<void> clear(OwnoopDevice device) {
@@ -161,16 +157,18 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
             icon: Icons.bluetooth_rounded,
             color: mint,
             title: ownoopConnectionLabel,
-            subtitle: l10n.ownoopBleIntro,
+            subtitle: paired == null ? l10n.ownoopBleIntro : '',
           ),
-          const SizedBox(height: 12),
-          Text(l10n.ownoopPairingHint, style: TextStyle(color: muted)),
-          const SizedBox(height: 16),
-          _WhoopWarning(
-            title: l10n.ownoopWhoopWarnTitle,
-            body: l10n.ownoopWhoopWarnBody,
-            firmware: l10n.ownoopWhoopWarnFirmware,
-          ),
+          if (paired == null) ...[
+            const SizedBox(height: 12),
+            Text(l10n.ownoopPairingHint, style: TextStyle(color: muted)),
+            const SizedBox(height: 16),
+            _WhoopWarning(
+              title: l10n.ownoopWhoopWarnTitle,
+              body: l10n.ownoopWhoopWarnBody,
+              firmware: l10n.ownoopWhoopWarnFirmware,
+            ),
+          ],
           const SizedBox(height: 20),
           if (paired != null) ...[
             ListTile(
@@ -194,16 +192,6 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
                 l10n.ownoopLastSync(
                   DateFormat.yMMMd().add_jm().format(lastSync.toLocal()),
                 ),
-              ),
-            if (paired.family == DeviceFamily.ownoop5)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                value: deepData,
-                onChanged: busy
-                    ? null
-                    : (value) => setState(() => deepData = value),
-                title: Text(l10n.ownoopDeepData),
-                subtitle: Text(l10n.ownoopDeepDataHint),
               ),
             const SizedBox(height: 12),
             FilledButton.icon(
@@ -290,11 +278,6 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
                   ? null
                   : () => clearOnPair ? clear(device) : sync(device),
             ),
-          const SizedBox(height: 20),
-          Text(
-            l10n.ownoopDataLimits,
-            style: TextStyle(color: muted, fontSize: 12),
-          ),
         ],
       ),
     );
