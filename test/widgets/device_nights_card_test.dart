@@ -20,6 +20,7 @@ void main() {
         source: source,
         rmssd: rmssd,
         coverage: c,
+        kind: 'measured',
         updatedAt: end,
       );
 
@@ -144,6 +145,7 @@ void main() {
     date: DateTime(2026, 11, 22 + day),
     source: source,
     restingHr: bpm,
+    kind: 'measured',
     updatedAt: end,
   );
 

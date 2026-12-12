@@ -162,25 +162,54 @@ void main() {
     }
   }
 
-  test('the H10 night gives the night HRV, unless a watch ranks first', () async {
-    await heartbeats();
-    order = ['fjelia_ecg', 'garmin_api'];
-    await ecg.reprocessSavedSleepStageSummaries();
-    final hrv = (await db.getHrvForDate(day))!;
-    expect(hrv.hrvLastNight, closeTo(100, 10));
-    expect(hrv.source, 'fjelia_ecg');
+  test(
+    'the H10 night gives the night HRV, unless a watch ranks first',
+    () async {
+      await heartbeats();
+      order = ['fjelia_ecg', 'garmin_api'];
+      await ecg.reprocessSavedSleepStageSummaries();
+      final hrv = (await db.getHrvForDate(day))!;
+      expect(hrv.hrvLastNight, closeTo(100, 10));
+      expect(hrv.source, 'fjelia_ecg');
 
-    // Garmin first: Garmin's own value replaces it, a later H10 one stays out.
+      // Garmin first: Garmin's own value replaces it, a later H10 one stays out.
+      order = ['garmin_api', 'fjelia_ecg'];
+      await db.upsertHrv(
+        HrvRecordsCompanion(
+          date: Value(day),
+          hrvLastNight: const Value(38),
+          source: const Value('garmin_api'),
+        ),
+      );
+      await ecg.reprocessSavedSleepStageSummaries();
+      expect((await db.getHrvForDate(day))!.hrvLastNight, 38);
+    },
+  );
+
+  test('the H10 night is kept whole under the H10, whoever leads', () async {
+    await heartbeats();
+    // Garmin leads: the H10's own HRV and resting heart rate still stay
+    // under the H10, as derived from its ECG.
     order = ['garmin_api', 'fjelia_ecg'];
     await db.upsertHrv(
       HrvRecordsCompanion(
         date: Value(day),
         hrvLastNight: const Value(38),
+        restingHeartRate: const Value(49),
         source: const Value('garmin_api'),
       ),
     );
     await ecg.reprocessSavedSleepStageSummaries();
-    expect((await db.getHrvForDate(day))!.hrvLastNight, 38);
+    final nights = {
+      for (final n in await db.select(db.hrvNightSources).get()) n.source: n,
+    };
+    final h10 = nights['fjelia_ecg']!;
+    expect(h10.rmssd, closeTo(100, 10));
+    expect(h10.restingHr, isNotNull, reason: 'derived from the ECG');
+    expect(h10.kind, 'derived');
+    expect(nights['garmin_api']!.rmssd, 38);
+    expect(nights['garmin_api']!.restingHr, 49);
+    expect(nights['garmin_api']!.kind, 'measured');
   });
 
   test('the HRV tile alone starts the backfill and shows the H10 night, '

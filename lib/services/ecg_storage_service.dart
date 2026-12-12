@@ -445,7 +445,8 @@ class EcgStorageService {
     final sleepStart = phases.first.start;
     final sleepEnd = phases.last.end;
     final date = DateTime(sleepEnd.year, sleepEnd.month, sleepEnd.day);
-    final hrv = await _sleepRmssd(row, sleepStart, sleepEnd);
+    final night = await _sleepHeart(row, sleepStart, sleepEnd);
+    final hrv = night?.rmssd;
     await db.transaction(() async {
       // The night this summary may replace: kept so it comes back when the
       // athlete ranks its source above the H10 again.
@@ -475,11 +476,12 @@ class EcgStorageService {
       );
       // The night's HRV for the health monitor: the source priority decides
       // whether a watch's value stays.
-      if (hrv != null) {
+      if (hrv != null || night?.restingHr != null) {
         await db.upsertHrv(
           HrvRecordsCompanion(
             date: Value(date),
-            hrvLastNight: Value(hrv),
+            hrvLastNight: Value.absentIfNull(hrv),
+            restingHeartRate: Value.absentIfNull(night?.restingHr),
             source: const Value(_source),
           ),
         );
@@ -493,9 +495,10 @@ class EcgStorageService {
     });
   }
 
-  /// RMSSD of the clean beats between falling asleep and waking, in ms, as
-  /// the ECG analysis finds them; null when there are too few.
-  Future<double?> _sleepRmssd(
+  /// RMSSD (ms) and resting heart rate (bpm) of the clean beats between
+  /// falling asleep and waking, as the ECG analysis finds them; null when
+  /// there are no beats to go by.
+  Future<({double? rmssd, int? restingHr})?> _sleepHeart(
     EcgRecording row,
     DateTime start,
     DateTime end,
@@ -513,7 +516,12 @@ class EcgStorageService {
           c,
     ];
     if (asleep.isEmpty) return null;
-    return Isolate.run(() => analyzeEcg(asleep, hz).heartRate?.rmssd);
+    return Isolate.run(() {
+      final heart = analyzeEcg(asleep, hz).heartRate;
+      return heart == null
+          ? null
+          : (rmssd: heart.rmssd, restingHr: heart.restingHr);
+    });
   }
 
   Future<void> _writeMetadata(String id, Map<String, dynamic> metadata) =>
