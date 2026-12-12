@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:isolate';
 
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show Value, Variable;
 import 'package:fjelia_core/services/hilo/hilo_context.dart';
 import 'package:fjelia_core/services/hilo/hilo_raw.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
@@ -11,6 +11,11 @@ import 'package:fjelia_service_api/fjelia_service_api.dart';
 import '../db/database.dart';
 import 'hilo_archive_store.dart';
 import 'hilo_sleep_import.dart';
+
+/// Raised whenever how the bracelet's night pulse variability is worked out
+/// changes: a new version computes the open nights once more.
+const hiloPrvAlgoVersion = 1;
+const _derivation = 'prv';
 
 /// Saves each night's pulse rate variability (PRV) from the bracelet's
 /// recordings while it saw you asleep, as the bracelet's own night HRV
@@ -24,6 +29,24 @@ Future<int> importHiloPrv(
   DateTime? now,
 }) async {
   final clock = now ?? DateTime.now();
+  // Nothing new from the bracelet since a run that left no night open:
+  // nothing to compute.
+  final key = await store.signalKey();
+  final mark = await db.derivationMark(hiloSleepSource, _derivation);
+  if (mark != null &&
+      mark.algoVersion == hiloPrvAlgoVersion &&
+      mark.inputKey == key) {
+    return 0;
+  }
+  // A night not over yet may end by the clock alone (an hour after it):
+  // then the next run must look again, even without new data.
+  var open = false;
+  Future<void> marked() => db.saveDerivationMark(
+    hiloSleepSource,
+    _derivation,
+    algoVersion: hiloPrvAlgoVersion,
+    inputKey: open ? null : key,
+  );
   final records = [
     for (final frames in await store.contextFrames())
       ...parseHiloContext(frames),
@@ -36,17 +59,29 @@ Future<int> importHiloPrv(
   };
   final recent = DateTime(clock.year, clock.month, clock.day - 1);
   final windows = hiloActivityWindows(records);
+  open = hiloSleepNights(windows).any((n) => !hiloNightOver(n, windows, clock));
   final nights = [
     for (final n in hiloSleepNights(windows))
       if (hiloNightOver(n, windows, clock))
         (night: n, day: _day(n.end.toLocal())),
   ].where((n) => !done.contains(n.day) || !n.day.isBefore(recent)).toList();
-  if (nights.isEmpty) return 0;
+  if (nights.isEmpty) {
+    await marked();
+    return 0;
+  }
 
   await store.decodeRecordings();
+  // Only the recordings of the nights still to compute.
+  final since = nights
+      .map((n) => n.night.start)
+      .reduce((a, b) => a.isBefore(b) ? a : b)
+      .toUtc()
+      .toIso8601String();
   final byNight = <DateTime, List<({List<int> samples, int rate})>>{};
   for (final row in await store.db.rows(
-    'SELECT id FROM recordings ORDER BY measured_at',
+    'SELECT id FROM recordings WHERE measured_at IS NULL OR measured_at >= ? '
+    'ORDER BY measured_at',
+    [Variable(since)],
   )) {
     final r = HiloRecording.parse(
       await store.recordingBytes(row['id'] as String),
@@ -58,15 +93,11 @@ Future<int> importHiloPrv(
       }
     }
   }
-  if (byNight.isEmpty) return 0;
-  final results = await Isolate.run(
-    () => {
-      for (final e in byNight.entries)
-        e.key: nightlyPrv([
-          for (final r in e.value) pulseRateOf(r.samples, r.rate),
-        ]),
-    },
-  );
+  if (byNight.isEmpty) {
+    await marked();
+    return 0;
+  }
+  final results = await _prvOff(byNight);
   var saved = 0;
   for (final e in results.entries) {
     final prv = e.value;
@@ -87,6 +118,7 @@ Future<int> importHiloPrv(
     saved++;
   }
   if (saved > 0) log('[HiloPrv] $saved nights of pulse variability');
+  await marked();
   return saved;
 }
 
@@ -118,3 +150,16 @@ StreamSubscription<HiloSyncState> importAfterHiloSync(
 }
 
 DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
+
+/// Each night's pulse variability from its recordings, off the main
+/// isolate. Its own function, so the isolate gets the recordings only.
+Future<Map<DateTime, NightlyPrv?>> _prvOff(
+  Map<DateTime, List<({List<int> samples, int rate})>> byNight,
+) => Isolate.run(
+  () => {
+    for (final e in byNight.entries)
+      e.key: nightlyPrv([
+        for (final r in e.value) pulseRateOf(r.samples, r.rate),
+      ]),
+  },
+);

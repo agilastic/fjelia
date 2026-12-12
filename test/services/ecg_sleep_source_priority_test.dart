@@ -26,7 +26,7 @@ void main() {
   setUp(() async {
     order = ['garmin_api', 'fjelia_ecg'];
     db = AppDatabase(NativeDatabase.memory(), metricPriorityReader: reader);
-    ecg = EcgStorageService(db, priorityReader: reader);
+    ecg = EcgStorageService(db);
     final estimate = EcgSleepStageEstimate(
       createdAt: night,
       epochs: [
@@ -85,7 +85,7 @@ void main() {
 
     // Ranked first, it replaces the night's stages.
     order = ['fjelia_ecg', 'garmin_api'];
-    await ecg.reprocessSavedSleepStageSummaries();
+    await db.reapplyHrvNightPriority();
     stored = (await db.getSleepForDate(day))!;
     expect(stored.totalSleepSeconds, 2 * 3600);
     expect(stored.phasesJson, isNot('[{"p":"garmin"}]'));
@@ -94,7 +94,7 @@ void main() {
 
     // Back down: Garmin's night returns without a Garmin sync.
     order = ['garmin_api', 'fjelia_ecg'];
-    await ecg.reprocessSavedSleepStageSummaries();
+    await db.reapplyHrvNightPriority();
     stored = (await db.getSleepForDate(day))!;
     expect(stored.totalSleepSeconds, 7 * 3600);
     expect(stored.deepSleepSeconds, 3600);
@@ -151,6 +151,8 @@ void main() {
     );
 
     order = ['garmin_api', 'fjelia_ecg'];
+    // An older version's recording: not summed up by this one yet.
+    await db.clearDerivationMarks('polar_h10');
     await ecg.reprocessSavedSleepStageSummaries();
     final nights = {
       for (final n in await db.select(db.deviceSleepNights).get()) n.source: n,
@@ -211,6 +213,16 @@ void main() {
           );
     }
   }
+
+  test('a recording summed up once is not read again', () async {
+    expect(await ecg.reprocessSavedSleepStageSummaries(), 1);
+    expect(await ecg.reprocessSavedSleepStageSummaries(), 0);
+    // Nor after a change of order: that only picks the night shown.
+    order = ['fjelia_ecg', 'garmin_api'];
+    expect(await ecg.reprocessSavedSleepStageSummaries(), 0);
+    await db.reapplyHrvNightPriority();
+    expect((await db.getSleepForDate(day))!.totalSleepSeconds, 2 * 3600);
+  });
 
   test(
     'the H10 night gives the night HRV, unless a watch ranks first',

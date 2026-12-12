@@ -1,0 +1,139 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:drift/native.dart';
+import 'package:fjelia/db/database.dart';
+import 'package:fjelia/services/ownoop_history_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/ownoop_archive.dart';
+
+/// The strap's nights are not worked out again from the whole archive after
+/// every sync: final nights stay, only new files and the open nights are
+/// read.
+void main() {
+  late AppDatabase db;
+  late Directory root, folder, device;
+  setUp(() async {
+    db = AppDatabase(NativeDatabase.memory());
+    root = await Directory.systemTemp.createTemp('ownoop-incremental-');
+    folder = Directory('${root.path}/history');
+    final key = sha256.convert(utf8.encode(ownoopArchiveDevice.id)).toString();
+    device = Directory('${folder.path}/$key')..createSync(recursive: true);
+  });
+  tearDown(() async {
+    await db.close();
+    await root.delete(recursive: true);
+  });
+
+  /// Night [n] (0 = 9 to 10 Dec) as its own archive file.
+  final bed = DateTime.utc(2026, 12, 9, 22);
+  DateTime bedOf(int n) => bed.add(Duration(days: n));
+  void addNight(int n) =>
+      File('${device.path}/night$n.json.gz').writeAsBytesSync(
+        gzip.encode(
+          utf8.encode(
+            jsonEncode({
+              'family': 'whoop5',
+              'frames': [
+                for (final f in ownoopStillFrames(
+                  bedOf(n),
+                  const Duration(hours: 7),
+                  50 + n,
+                ))
+                  base64Encode(f),
+              ],
+            }),
+          ),
+        ),
+      );
+
+  /// A file no reader can decode: reading it would throw.
+  void spoil(int n) =>
+      File('${device.path}/night$n.json.gz').writeAsBytesSync([1, 2, 3]);
+  DateTime after(int n) => bedOf(n).add(const Duration(hours: 20));
+  Future<Set<DateTime>> strapDays() async => {
+    for (final r in await (db.select(
+      db.hrvNightSources,
+    )..where((t) => t.source.equals('whoop'))).get())
+      r.date,
+  };
+
+  test('without new files nothing is read or written', () async {
+    addNight(0);
+    expect(await importOwnoopNights(db, folder, now: after(0)), 1);
+    spoil(0);
+    // The file is not read again: no error, nothing saved.
+    expect(await importOwnoopNights(db, folder, now: after(0)), 0);
+    expect(await strapDays(), hasLength(1));
+  });
+
+  test(
+    'a new night reads only the files from the last final night on',
+    () async {
+      addNight(0);
+      addNight(1);
+      expect(await importOwnoopNights(db, folder, now: after(1)), 2);
+      // The first night is final and before the open range: its file is not
+      // read for the third night.
+      spoil(0);
+      addNight(2);
+      expect(
+        await importOwnoopNights(db, folder, now: after(2)),
+        greaterThan(0),
+      );
+      expect(await strapDays(), hasLength(3));
+    },
+  );
+
+  test('history that arrives late opens its own nights again', () async {
+    addNight(1);
+    expect(await importOwnoopNights(db, folder, now: after(1)), 1);
+    addNight(0);
+    await importOwnoopNights(db, folder, now: after(1));
+    expect(await strapDays(), hasLength(2));
+  });
+
+  test('forced, or with a file gone, everything is read once more', () async {
+    addNight(0);
+    addNight(1);
+    await importOwnoopNights(db, folder, now: after(1));
+    spoil(0);
+    await expectLater(
+      importOwnoopNights(db, folder, now: after(1), force: true),
+      throwsA(anything),
+    );
+    // A file removed (e.g. data before a date deleted): read all again.
+    File('${device.path}/night0.json.gz').deleteSync();
+    await importOwnoopNights(db, folder, now: after(1));
+    final mark = await db.derivationMark('whoop', 'nights');
+    expect(mark?.algoVersion, ownoopNightsAlgoVersion);
+    expect(mark?.finalThrough, isNotNull);
+  });
+
+  test(
+    'the skin baseline of nights not read comes from what was saved',
+    () async {
+      for (var n = 0; n < 4; n++) {
+        addNight(n);
+      }
+      await importOwnoopNights(db, folder, now: after(3));
+      final whole = {
+        for (final r in await db.select(db.hrvNightSources).get())
+          r.date: r.skinTempC,
+      };
+      expect(whole.values, everyElement(isNotNull));
+      // A fifth night, read alone: its shift is against the saved four.
+      for (var n = 0; n < 3; n++) {
+        spoil(n);
+      }
+      addNight(4);
+      await importOwnoopNights(db, folder, now: after(4));
+      final fifth = (await db.getHrvForDate(
+        DateTime(2026, 12, 14),
+      ))?.skinTempDelta;
+      expect(fifth, isNotNull);
+    },
+  );
+}

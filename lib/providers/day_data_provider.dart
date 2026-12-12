@@ -38,7 +38,6 @@ import 'package:fjelia_core/utils/log.dart';
 import 'auth_provider.dart';
 import 'health_connect_provider.dart';
 import 'database_provider.dart';
-import 'source_priority_provider.dart';
 import 'training_load_provider.dart';
 import 'user_profile_provider.dart';
 import 'week_start_provider.dart';
@@ -455,16 +454,13 @@ final hrvIntradayProvider =
       }
     });
 
-/// Rebuilds legacy H10 sleep summaries from saved model epochs whenever the
-/// selected source order changes, without rerunning ECG model inference.
+/// Sums up saved H10 sleep recordings not yet worked out by the current
+/// version, from their saved model epochs (no ECG model inference); a
+/// recording done is not read again.
 final savedEcgSleepSummaryBackfillProvider = FutureProvider<void>((ref) async {
   try {
-    // The order already loaded: no second keychain read.
-    final priorities = await ref.watch(sourcePriorityProvider.future);
     await EcgStorageService(
       ref.read(databaseProvider),
-      priorityReader: (group) async =>
-          priorities[group.name] ?? defaultSourcePriorities[group.name]!,
     ).reprocessSavedSleepStageSummaries();
   } catch (e) {
     // A failed run (the device busy or locked) never blocks the sleep and

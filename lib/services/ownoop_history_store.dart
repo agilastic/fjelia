@@ -133,54 +133,122 @@ Future<int> deleteOwnoopDataBefore(
   return removed;
 }
 
-/// Saves each finished night the strap saw ([ownoopNights]): its HRV as the
-/// strap's own night HRV beside the other devices'
-/// ([AppDatabase.saveHrvNight]), its resting heart rate and skin
-/// temperature against the nights before. Where another device's night
-/// ranks higher, that one's values stay. Nights already saved are not
-/// computed again, except the last two days'. Returns how many nights were
+/// Raised whenever how the strap's nights are worked out changes: a new
+/// version computes every night once more.
+const ownoopNightsAlgoVersion = 1;
+
+const _source = 'whoop';
+const _derivation = 'nights';
+
+/// Saves each finished night the strap saw ([ownoopNights]): its HRV,
+/// resting heart rate and skin temperature as the strap's own night, and its
+/// staged sleep, each under the strap beside the other devices'.
+///
+/// Final nights are not computed again: the archive is indexed by the time
+/// span of each file, and only files from the last final night on (or from
+/// the earliest new file, for history that arrives late) are read. Without
+/// new files nothing is read. A new [ownoopNightsAlgoVersion], removed files
+/// or [force] compute everything once more. Returns how many nights were
 /// saved.
 Future<int> importOwnoopNights(
   AppDatabase db,
   Directory directory, {
   DateTime? now,
+  bool force = false,
 }) async {
   final clock = now ?? DateTime.now();
-  final done = {
-    for (final n in await (db.select(
-      db.hrvNightSources,
-    )..where((t) => t.source.equals('whoop'))).get())
-      n.date,
-  };
-  final recent = DateTime(clock.year, clock.month, clock.day - 1);
-  final nights = await readOwnoopNights(directory, now: clock);
-  final sleeps = await readOwnoopSleep(directory, now: clock);
-  // What the strap's record says now is the truth: a night saved earlier that
-  // it no longer shows (found to be a short still spell, or filed under the
-  // wrong day) is taken back, so the next device's night can stand.
-  // Only against an archive that holds something: a missing or emptied
-  // folder says nothing about the nights saved from it.
-  if (_hasArchive(directory)) {
-    await _forgetStaleOwnoop(db, nights, sleeps);
+  final index = await _indexArchive(db, directory);
+  final mark = await db.derivationMark(_source, _derivation);
+  final full =
+      force ||
+      index.gone > 0 ||
+      mark == null ||
+      mark.algoVersion != ownoopNightsAlgoVersion ||
+      mark.finalThrough == null;
+  if (!full && index.added.isEmpty) {
+    log('[Ownoop] nights: nothing new in the archive');
+    return 0;
+  }
+  // Read from the noon before the last final night, or before the earliest
+  // new record, whichever is first.
+  DateTime? from;
+  if (!full) {
+    from = _noonBefore(mark.finalThrough!);
+    for (final f in index.added) {
+      if (f.firstAt case final t? when t.isBefore(from!)) from = _noonBefore(t);
+    }
+  }
+  final paths = [
+    for (final f in index.files)
+      if (f.lastAt != null && (from == null || !f.lastAt!.isBefore(from)))
+        p.join(directory.path, f.name),
+  ];
+  final open = from == null
+      ? null
+      : DateTime(from.toLocal().year, from.toLocal().month, from.toLocal().day);
+  bool inOpen(DateTime day) => open == null || day.isAfter(open);
+  final prior = open == null
+      ? const <double>[]
+      : [
+          for (final r
+              in await (db.select(db.hrvNightSources)
+                    ..where(
+                      (t) =>
+                          t.source.equals(_source) &
+                          t.date.isSmallerOrEqualValue(open) &
+                          t.skinTempC.isNotNull(),
+                    )
+                    ..orderBy([(t) => OrderingTerm.asc(t.date)]))
+                  .get())
+            r.skinTempC!,
+        ];
+  final read = await _readNights(paths, clock, from, prior);
+  final nights = [
+    for (final n in read.nights)
+      if (inOpen(n.day)) n,
+  ];
+  final sleeps = [
+    for (final s in read.sleeps)
+      if (inOpen(s.data.date)) s,
+  ];
+  log(
+    '[Ownoop] nights: read ${paths.length} of ${index.files.length} files'
+    '${full ? ' (all)' : ''}',
+  );
+  // What the strap's record says now is the truth: a night saved earlier
+  // that it no longer shows (found to be a short still spell, or filed under
+  // the wrong day) is taken back, so the next device's night can stand. Only
+  // in the open range, and only against an archive that holds something: a
+  // missing or emptied folder says nothing about the nights saved from it.
+  if (index.files.isNotEmpty) {
+    await _forgetStaleOwnoop(db, nights, sleeps, inOpen);
   }
   var saved = 0;
+  var finalThrough = mark?.finalThrough;
+  void reached(DateTime end) {
+    if (finalThrough == null || end.isAfter(finalThrough!)) finalThrough = end;
+  }
+
   for (final n in nights) {
+    reached(n.end);
     final hrv = n.hrv;
     if (hrv == null && n.restingHr == null && n.skinTempDelta == null) {
       continue;
     }
-    if (done.contains(n.day) && n.day.isBefore(recent)) continue;
     await db.upsertHrv(
       HrvRecordsCompanion(
         date: Value(n.day),
         hrvLastNight: Value.absentIfNull(hrv?.rmssd),
         restingHeartRate: Value.absentIfNull(n.restingHr?.round()),
         skinTempDelta: Value.absentIfNull(n.skinTempDelta),
-        source: const Value('whoop'),
+        source: const Value(_source),
       ),
     );
     if (hrv != null) {
-      await db.saveHrvNight(n.day, 'whoop', hrv.rmssd, coverage: hrv.coverage);
+      await db.saveHrvNight(n.day, _source, hrv.rmssd, coverage: hrv.coverage);
+    }
+    if (n.skinTempC case final c?) {
+      await db.saveDeviceNight(n.day, _source, {'skin_temp_c': c});
     }
     log(
       '[Ownoop] night ${n.day.toIso8601String().substring(0, 10)}: '
@@ -198,6 +266,7 @@ Future<int> importOwnoopNights(
   for (final s in sleeps) {
     final d = s.data;
     if (d.sleepStart == null || d.sleepEnd == null) continue;
+    reached(d.sleepEnd!);
     await db.upsertSleep(
       SleepRecordsCompanion(
         date: Value(d.date),
@@ -218,7 +287,7 @@ Future<int> importOwnoopNights(
               },
           ]),
         ),
-        source: const Value('whoop'),
+        source: const Value(_source),
       ),
     );
     log(
@@ -227,21 +296,154 @@ Future<int> importOwnoopNights(
       'NREM ${d.lightSleep.inMinutes}, awake ${d.awakeSleep.inMinutes})',
     );
   }
+  DateTime? inputThrough;
+  for (final f in index.files) {
+    if (f.lastAt case final t?
+        when inputThrough == null || t.isAfter(inputThrough)) {
+      inputThrough = t;
+    }
+  }
+  await db.saveDerivationMark(
+    _source,
+    _derivation,
+    algoVersion: ownoopNightsAlgoVersion,
+    finalThrough: finalThrough,
+    inputThrough: inputThrough,
+  );
   return saved;
 }
 
-bool _hasArchive(Directory directory) =>
-    directory.existsSync() &&
-    directory
-        .listSync(recursive: true)
-        .any((e) => e is File && e.path.endsWith('.json.gz'));
+/// Local noon at or before [t] in the noon-to-noon day it belongs to: the
+/// start of the stretch that holds the night ending at [t].
+DateTime _noonBefore(DateTime t) {
+  final local = t.toLocal().subtract(const Duration(hours: 12));
+  return DateTime(local.year, local.month, local.day, 12);
+}
 
-/// Takes back the strap's saved nights that [nights] and [sleeps] (what the
-/// record shows now) no longer contain, then re-picks the winners.
+typedef _Indexed = ({String name, DateTime? firstAt, DateTime? lastAt});
+
+/// Brings the index of the archive's files up to date: new files are read
+/// once for the time span of their records, files no longer there leave it.
+Future<({List<_Indexed> files, List<_Indexed> added, int gone})> _indexArchive(
+  AppDatabase db,
+  Directory directory,
+) async {
+  final known = {
+    for (final f in await db.archiveFilesOf(_source))
+      f.name: (name: f.name, firstAt: f.firstAt, lastAt: f.lastAt),
+  };
+  final root = directory.path;
+  final present = !directory.existsSync()
+      ? const <String>[]
+      : [
+          for (final e in directory.listSync(recursive: true))
+            if (e is File && e.path.endsWith('.json.gz'))
+              p.relative(e.path, from: root),
+        ];
+  final fresh = [
+    for (final n in present)
+      if (!known.containsKey(n)) n,
+  ];
+  final added = fresh.isEmpty
+      ? const <_Indexed>[]
+      : await Isolate.run(() => [for (final n in fresh) _spanOf(root, n)]);
+  final presentSet = present.toSet();
+  final gone = [
+    for (final n in known.keys)
+      if (!presentSet.contains(n)) n,
+  ];
+  if (added.isNotEmpty || gone.isNotEmpty) {
+    await db.updateArchiveFiles(_source, added: added, gone: gone);
+  }
+  return (
+    files: [
+      for (final n in present) known[n] ?? added.firstWhere((a) => a.name == n),
+    ],
+    added: added,
+    gone: gone.length,
+  );
+}
+
+/// The first and last record time of one archive file; null for a file
+/// without per-second records.
+_Indexed _spanOf(String root, String name) {
+  final json =
+      jsonDecode(
+            utf8.decode(
+              gzip.decode(File(p.join(root, name)).readAsBytesSync()),
+            ),
+          )
+          as Map<String, dynamic>;
+  final family = DeviceFamily.fromStorageName(json['family'] as String);
+  final at = family == DeviceFamily.ownoop5 ? 15 : 11;
+  int? first, last;
+  for (final f in json['frames'] as List) {
+    final b = base64Decode(f as String);
+    if (b.length <= at + 4 || b[ownoopHeaderSize(family)] != 47) continue;
+    final t = ownoopU32(b, at);
+    if (first == null || t < first) first = t;
+    if (last == null || t > last) last = t;
+  }
+  DateTime? time(int? s) => s == null
+      ? null
+      : DateTime.fromMillisecondsSinceEpoch(s * 1000, isUtc: true);
+  return (name: name, firstAt: time(first), lastAt: time(last));
+}
+
+/// The strap's nights and staged sleep from the files at [paths], records
+/// from [from] on, decoded off the main isolate.
+Future<({List<OwnoopNight> nights, List<OwnoopSleep> sleeps})> _readNights(
+  List<String> paths,
+  DateTime clock,
+  DateTime? from,
+  List<double> priorSkins,
+) => Isolate.run(() {
+  final records = <OwnoopSensorRecord>[];
+  for (final path in paths) {
+    final json =
+        jsonDecode(utf8.decode(gzip.decode(File(path).readAsBytesSync())))
+            as Map<String, dynamic>;
+    final family = DeviceFamily.fromStorageName(json['family'] as String);
+    for (final f in json['frames'] as List) {
+      final bytes = base64Decode(f as String);
+      // Only the per-second records carry beats.
+      if (bytes.length <= ownoopHeaderSize(family) ||
+          bytes[ownoopHeaderSize(family)] != 47) {
+        continue;
+      }
+      final packet = OwnoopPacket.decode(bytes, family);
+      if (packet.sensor(now: clock) case final r?) {
+        if (from == null || !r.timestamp.isBefore(from)) records.add(r);
+      }
+    }
+  }
+  final sleeps = ownoopSleep(records, now: clock);
+  // A strap with no sleep state (the 4.0) has nights where its movement
+  // says it slept.
+  final windows = records.any((r) => r.sleepState != null)
+      ? const <(DateTime, DateTime)>[]
+      : [for (final s in sleeps) (s.start, s.end)];
+  return (
+    nights: ownoopNights(
+      records,
+      now: clock,
+      windows: windows,
+      priorSkins: priorSkins.length > ownoopSkinBaselineNights
+          ? priorSkins.sublist(priorSkins.length - ownoopSkinBaselineNights)
+          : priorSkins,
+    ),
+    sleeps: sleeps,
+  );
+});
+
+/// Takes back the strap's saved nights of the open days ([inOpen]) that
+/// [nights] and [sleeps] (what the record shows now) no longer contain,
+/// then re-picks the winners.
 Future<void> _forgetStaleOwnoop(
   AppDatabase db,
   List<OwnoopNight> nights,
   List<OwnoopSleep> sleeps,
+  bool Function(DateTime day) inOpen,
 ) async {
   final nightDays = {
     for (final n in nights)
@@ -249,93 +451,19 @@ Future<void> _forgetStaleOwnoop(
   };
   final saved = await (db.select(
     db.hrvNightSources,
-  )..where((t) => t.source.equals('whoop'))).get();
+  )..where((t) => t.source.equals(_source))).get();
   var changed = false;
   for (final row in saved) {
-    if (nightDays.contains(row.date)) continue;
-    await db.deleteHrvNightSource(row.date, 'whoop');
+    if (!inOpen(row.date) || nightDays.contains(row.date)) continue;
+    await db.deleteHrvNightSource(row.date, _source);
     changed = true;
   }
   final sleepDays = {for (final s in sleeps) s.data.date};
-  final origins =
-      await (db.select(db.summaryMetricOrigins)..where(
-            (t) =>
-                t.summaryTable.equals('sleep_records') &
-                t.metric.equals('total_sleep_seconds') &
-                t.source.equals('whoop'),
-          ))
-          .get();
-  for (final o in origins) {
-    if (sleepDays.contains(o.date)) continue;
-    await db.clearSleepNightFrom(o.date, 'whoop');
+  for (final n in await (db.select(
+    db.deviceSleepNights,
+  )..where((t) => t.source.equals(_source))).get()) {
+    if (!inOpen(n.date) || sleepDays.contains(n.date)) continue;
+    await db.clearSleepNightFrom(n.date, _source);
   }
   if (changed) await db.reapplyHrvNightPriority();
-}
-
-/// Source-specific night metrics for comparisons, independent of priority.
-Future<List<OwnoopNight>> readOwnoopNights(
-  Directory directory, {
-  DateTime? now,
-}) async {
-  final clock = now ?? DateTime.now();
-  final path = directory.path;
-  return Isolate.run(() {
-    final records = <OwnoopSensorRecord>[];
-    final dir = Directory(path);
-    if (!dir.existsSync()) return const <OwnoopNight>[];
-    for (final entry in dir.listSync(recursive: true)) {
-      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-      final json =
-          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
-              as Map<String, dynamic>;
-      final family = DeviceFamily.fromStorageName(json['family'] as String);
-      for (final f in json['frames'] as List) {
-        final bytes = base64Decode(f as String);
-        // Only the per-second records carry beats.
-        if (bytes.length <= ownoopHeaderSize(family) ||
-            bytes[ownoopHeaderSize(family)] != 47) {
-          continue;
-        }
-        final packet = OwnoopPacket.decode(bytes, family);
-        if (packet.sensor(now: clock) case final r?) records.add(r);
-      }
-    }
-    // A strap with no sleep state (the 4.0) has nights where its movement
-    // says it slept.
-    final windows = records.any((r) => r.sleepState != null)
-        ? const <(DateTime, DateTime)>[]
-        : [for (final s in ownoopSleep(records, now: clock)) (s.start, s.end)];
-    return ownoopNights(records, now: clock, windows: windows);
-  });
-}
-
-/// The strap's staged nights (wake/NREM/REM), decoded off the main isolate.
-Future<List<OwnoopSleep>> readOwnoopSleep(
-  Directory directory, {
-  DateTime? now,
-}) async {
-  final clock = now ?? DateTime.now();
-  final path = directory.path;
-  return Isolate.run(() {
-    final records = <OwnoopSensorRecord>[];
-    final dir = Directory(path);
-    if (!dir.existsSync()) return const <OwnoopSleep>[];
-    for (final entry in dir.listSync(recursive: true)) {
-      if (entry is! File || !entry.path.endsWith('.json.gz')) continue;
-      final json =
-          jsonDecode(utf8.decode(gzip.decode(entry.readAsBytesSync())))
-              as Map<String, dynamic>;
-      final family = DeviceFamily.fromStorageName(json['family'] as String);
-      for (final f in json['frames'] as List) {
-        final bytes = base64Decode(f as String);
-        if (bytes.length <= ownoopHeaderSize(family) ||
-            bytes[ownoopHeaderSize(family)] != 47) {
-          continue;
-        }
-        final packet = OwnoopPacket.decode(bytes, family);
-        if (packet.sensor(now: clock) case final r?) records.add(r);
-      }
-    }
-    return ownoopSleep(records, now: clock);
-  });
 }

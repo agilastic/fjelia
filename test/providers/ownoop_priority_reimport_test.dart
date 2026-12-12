@@ -73,14 +73,6 @@ void main() {
     ),
   );
 
-  Future<void> waitFor(Future<bool> Function() done) async {
-    for (var i = 0; i < 200; i++) {
-      if (await done()) return;
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    }
-    fail('the change never showed');
-  }
-
   Future<Directory> archive7h() => writeOwnoopArchive(
     Directory('${root.path}/history'),
     ownoopStillFrames(bed, const Duration(hours: 7), 52),
@@ -111,17 +103,14 @@ void main() {
           .read(sourcePriorityProvider.notifier)
           .reorder(SourceGroup.sleep, now.indexOf('whoop'), 0);
 
-      // Read in the background: the strap's night takes the day.
-      await waitFor(
-        () async => (await db.getSleepForDate(wakeDay))!.source == 'whoop',
-      );
+      // Its own night was kept under it: it takes the day at once, the
+      // archive is not read again.
       final sleep = (await db.getSleepForDate(wakeDay))!;
+      expect(sleep.source, 'whoop');
       expect(sleep.totalSleepSeconds, isNot(400 * 60));
       expect(sleep.deepSleepSeconds, 0, reason: 'three classes only');
-      // And the views redraw once more when it is in.
-      await waitFor(
-        () async => c.read(syncStatusListenerProvider) > before + 1,
-      );
+      // And the views redraw.
+      expect(c.read(syncStatusListenerProvider), greaterThan(before));
     },
   );
 

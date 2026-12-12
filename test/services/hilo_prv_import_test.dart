@@ -149,6 +149,26 @@ void main() {
     store.capture(_event(session, seq, 'end', 'raw'));
   }
 
+  test(
+    'without new data from the bracelet nothing is computed again',
+    () async {
+      final day = DateTime(2026, 12, 2);
+      night(day);
+      for (final h in [1, 2, 3]) {
+        record('n$h', DateTime(2026, 12, 2, h), 950, 1050);
+      }
+      final now = DateTime(2026, 12, 2, 18);
+      expect(await importHiloPrv(store, db, now: now), 1);
+      // Taken away to see: an unchanged archive is not read again.
+      await db.deleteHrvNightSource(day, hiloSleepSource);
+      expect(await importHiloPrv(store, db, now: now), 0);
+      expect(await db.getHrvNightsBySource(10000), isEmpty);
+      // New data from the bracelet: the open nights are worked out again.
+      record('n4', DateTime(2026, 12, 2, 4), 950, 1050);
+      expect(await importHiloPrv(store, db, now: now), 1);
+    },
+  );
+
   test('the night pulse variability is the bracelet\'s own night HRV, '
       'beside the watch\'s and never merged into it', () async {
     final day = DateTime(2026, 12, 2);

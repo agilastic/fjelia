@@ -1,7 +1,5 @@
 import '../../config/build_features.dart';
 
-import 'dart:async';
-
 import '../../l10n/l10n_ext.dart';
 import '../../providers/connection_actions_provider.dart';
 
@@ -12,7 +10,6 @@ import '../../providers/auth_provider.dart';
 import '../../providers/source_priority_provider.dart';
 import 'package:fjelia_core/services/data_providers.dart';
 import '../../providers/health_connect_provider.dart';
-import '../../providers/sync_provider.dart';
 import '../../providers/hilo_sync_provider.dart';
 import '../../providers/coros_provider.dart';
 import '../../providers/suunto_provider.dart';
@@ -271,8 +268,6 @@ class SourcePriorityPage extends ConsumerWidget {
   const SourcePriorityPage({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final messenger = ScaffoldMessenger.of(context);
-    final syncMessage = context.l10n.syncingYourData;
     return SheetPage(
       asPage: true,
       title: context.l10n.dataSourcePriority,
@@ -321,18 +316,6 @@ class SourcePriorityPage extends ConsumerWidget {
                                   await ref
                                       .read(sourcePriorityProvider.notifier)
                                       .reorderShown(group, shown, a, b);
-                                  if (group == SourceGroup.sleep) {
-                                    if (messenger.mounted) {
-                                      messenger.showSnackBar(
-                                        SnackBar(content: Text(syncMessage)),
-                                      );
-                                    }
-                                    unawaited(
-                                      ref
-                                          .read(syncProvider.notifier)
-                                          .sync(queueIfBusy: true),
-                                    );
-                                  }
                                 }),
                             itemBuilder: (c, i) {
                               final source = shown[i];

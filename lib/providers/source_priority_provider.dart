@@ -9,8 +9,6 @@ import '../services/source_priority_service.dart';
 // Unrestricted so the AppDatabase extension (reapplyHrvNightPriority) is in
 // scope, not only the class.
 import '../db/database.dart';
-import '../services/ownoop_history_store.dart' show importOwnoopNights;
-import 'ownoop_directory_provider.dart';
 import 'database_provider.dart' show databaseProvider;
 import 'day_data_provider.dart' show syncStatusListenerProvider;
 export '../services/source_priority_service.dart';
@@ -90,21 +88,8 @@ class SourcePriorityNotifier extends AsyncNotifier<Map<String, List<String>>> {
       } catch (_) {
         // A busy or locked database must not block saving the new order.
       }
-      unawaited(_reimportOwnoop());
     }
     ref.read(syncStatusListenerProvider.notifier).state++;
-  }
-
-  /// Reads the strap's archive again in the background and redraws once done;
-  /// saving the new order never waits for it.
-  Future<void> _reimportOwnoop() async {
-    try {
-      final db = ref.read(databaseProvider);
-      await importOwnoopNights(db, await ref.read(ownoopDirectoryProvider)());
-      ref.read(syncStatusListenerProvider.notifier).state++;
-    } catch (_) {
-      // No archive, or a disposed provider: nothing to re-pick.
-    }
   }
 }
 

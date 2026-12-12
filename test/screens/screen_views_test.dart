@@ -10,7 +10,6 @@ import 'package:fjelia/services/pro_analysis.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:fjelia/providers/health_monitor_alerts_provider.dart';
-import 'package:fjelia/providers/ownoop_night_provider.dart';
 import 'package:fjelia/widgets/app_widgets.dart' show HistoryChart, SectionCard;
 import 'package:fjelia/widgets/health_monitor_grid.dart';
 import 'package:fjelia/widgets/metric_card.dart';

@@ -150,7 +150,7 @@ void main() {
     late Directory dir;
     setUp(() async {
       db = AppDatabase(NativeDatabase.memory());
-      storage = EcgStorageService(db, priorityReader: (_) async => const []);
+      storage = EcgStorageService(db);
       dir = await Directory.systemTemp.createTemp('fjelia_sleep_csv');
     });
     tearDown(() async {

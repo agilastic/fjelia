@@ -16,7 +16,6 @@ import 'package:fjelia_core/models/ecg_sleep_staging.dart';
 import 'package:fjelia_core/services/ecg_analysis.dart' show analyzeEcg;
 
 import 'pdf_text_extractor.dart';
-import 'source_priority_service.dart' show SourceGroup, priorityForGroup;
 
 class EcgImport {
   const EcgImport({
@@ -160,18 +159,18 @@ EcgImport decodeEcgImport(Uint8List bytes) {
 }
 
 class EcgStorageService {
-  EcgStorageService(
-    this.db, {
-    Future<List<String>> Function(SourceGroup)? priorityReader,
-  }) : _priority = priorityReader ?? priorityForGroup;
+  EcgStorageService(this.db);
   final AppDatabase db;
-  final Future<List<String>> Function(SourceGroup) _priority;
 
   static const _source = 'fjelia_ecg';
 
-  /// 2: the night's HRV is written too; 3: also kept as the H10's own
-  /// (beside the other devices'), so older nights are summarised again.
-  static const _summaryVersion = 3;
+  /// Raised whenever how a recording's night is worked out changes: every
+  /// saved sleep recording is summed up once more. 4: the night is the H10's
+  /// own, with its resting heart rate.
+  static const _summaryVersion = 4;
+
+  /// The mark of one recording's night in `derivation_marks`.
+  static String _nightMark(String id) => 'night:$id';
 
   /// The columns of one night's stage measurement; they move as one, the
   /// same set the summary merge treats as a night.
@@ -416,15 +415,20 @@ class EcgStorageService {
       throw StateError('Sleep-stage estimation is only for sleep recordings.');
     }
     metadata['sleep_stage_estimate'] = estimate.toJson();
-    metadata['sleep_stage_summary_version'] = _summaryVersion;
-    metadata['sleep_stage_summary_step_seconds'] = 300;
-    metadata['sleep_stage_summary_priority'] = await _priority(
-      SourceGroup.sleep,
+    metadata
+      ..remove('sleep_stage_summary_version')
+      ..remove('sleep_stage_summary_step_seconds')
+      ..remove('sleep_stage_summary_priority');
+    Future<void> marked() => db.saveDerivationMark(
+      'polar_h10',
+      _nightMark(id),
+      algoVersion: _summaryVersion,
     );
 
     final phases = estimate.fiveMinutePhases(row.recordedAt.toLocal());
     if (phases.isEmpty) {
       await _writeMetadata(id, metadata);
+      await marked();
       return;
     }
     var deep = 0, light = 0, rem = 0, awake = 0;
@@ -483,6 +487,7 @@ class EcgStorageService {
         );
       }
       await _writeMetadata(id, metadata);
+      await marked();
     });
   }
 
@@ -554,14 +559,23 @@ class EcgStorageService {
     );
   }
 
-  /// Brings saved sleep recordings in line with the current sleep-source
-  /// order, without rerunning model inference: older recordings get their
-  /// five-minute summary, stored as the H10's own night; which device's
-  /// night the day shows follows from the order. A night an older version
-  /// kept in the recording goes back to its own device.
+  /// Sums up saved sleep recordings whose night is not yet worked out by the
+  /// current version, without rerunning model inference: each is stored as
+  /// the H10's own night, and which device's night the day shows follows from
+  /// the order. A recording already done is not read again. A night an older
+  /// version kept in the recording goes back to its own device.
   Future<int> reprocessSavedSleepStageSummaries() async {
     final rows = await history();
-    final currentPriority = await _priority(SourceGroup.sleep);
+    final done = {
+      for (final m
+          in await (db.select(db.derivationMarks)..where(
+                (t) =>
+                    t.source.equals('polar_h10') &
+                    t.algoVersion.equals(_summaryVersion),
+              ))
+              .get())
+        m.derivation,
+    };
     var changed = 0;
     for (final row in rows.reversed) {
       if (row.status != 'complete' ||
@@ -570,17 +584,7 @@ class EcgStorageService {
         continue;
       }
       final metadata = jsonDecode(row.metadataJson) as Map<String, dynamic>;
-      final previousPriority =
-          (metadata['sleep_stage_summary_priority'] as List?)?.cast<String>();
-      final alreadyCurrent =
-          metadata['sleep_stage_summary_version'] == _summaryVersion &&
-          metadata['sleep_stage_summary_step_seconds'] == 300 &&
-          previousPriority != null &&
-          previousPriority.length == currentPriority.length &&
-          List.generate(
-            currentPriority.length,
-            (index) => previousPriority[index] == currentPriority[index],
-          ).every((matches) => matches);
+      final alreadyCurrent = done.contains(_nightMark(row.recordingId));
       if (metadata['capture_purpose'] != 'sleep' || alreadyCurrent) {
         continue;
       }

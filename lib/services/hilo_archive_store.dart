@@ -588,6 +588,19 @@ class HiloArchiveStore extends ChangeNotifier {
 
   /// The context transfer's frames of every capture, each capture's in the
   /// order received (see fjelia_core's hilo_context.dart).
+  /// What the bracelet has sent of the data the night computations read
+  /// (context and raw): how much and the latest. Unchanged, there is
+  /// nothing new to compute.
+  Future<String> signalKey() async {
+    await flush();
+    final rows = await db.rows(
+      """SELECT COUNT(*) AS n, MAX(received_at) AS t FROM events
+      WHERE transfer IN ('context', 'raw') AND direction = 'rx_notification'""",
+    );
+    final r = rows.isEmpty ? const <String, dynamic>{} : rows.first;
+    return '${r['n'] ?? 0}/${r['t'] ?? ''}';
+  }
+
   Future<List<List<Uint8List>>> contextFrames() async {
     await flush();
     final bySession = <String, List<Uint8List>>{};
