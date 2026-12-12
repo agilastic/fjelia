@@ -57,6 +57,21 @@ class SourcePriorityNotifier extends AsyncNotifier<Map<String, List<String>>> {
     await _applyChange(group);
   }
 
+  /// Moves the [from]th of the [shown] sources of [group] to place [to]
+  /// among them; the sources not shown keep their places.
+  Future<void> reorderShown(
+    SourceGroup group,
+    List<String> shown,
+    int from,
+    int to,
+  ) async {
+    final current = _deepCopy(state.requireValue);
+    current[group.name] = moveAmongShown(current[group.name]!, shown, from, to);
+    await _storage.write(key: _key, value: jsonEncode(current));
+    state = AsyncData(current);
+    await _applyChange(group);
+  }
+
   Future<void> reset() async {
     await _storage.delete(key: _key);
     state = AsyncData(_deepCopy(defaultSourcePriorities));
@@ -97,3 +112,10 @@ final sourcePriorityProvider =
     AsyncNotifierProvider<SourcePriorityNotifier, Map<String, List<String>>>(
       SourcePriorityNotifier.new,
     );
+
+/// The providers with data in this app, by canonical key: the data priority
+/// page lists only these.
+final providersWithDataProvider = FutureProvider<Set<String>>((ref) {
+  ref.watch(syncStatusListenerProvider);
+  return ref.watch(databaseProvider).providersWithData();
+});

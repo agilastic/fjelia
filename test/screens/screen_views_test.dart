@@ -1,3 +1,4 @@
+import 'package:fjelia_core/services/data_providers.dart';
 import 'package:fjelia/services/open_meteo_client.dart';
 import 'package:fjelia/widgets/home_sky.dart';
 import 'package:fjelia/widgets/sync_orb.dart';
@@ -1758,6 +1759,61 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(Duration.zero);
       await tester.binding.setSurfaceSize(null);
+    },
+  );
+  testWidgets(
+    'data priority lists only providers with data; a move keeps the rest',
+    (tester) async {
+      // The strap, the H10 and Garmin have nights.
+      final day = DateTime(2026, 12, 11);
+      await db.saveDeviceNight(day, 'garmin_api', {'hrv_last_night': 38});
+      await db.saveDeviceNight(day, 'whoop', {'hrv_last_night': 60});
+      await db.saveDeviceNight(day, 'fjelia_ecg', {'hrv_last_night': 36});
+      final withData = await db.providersWithData();
+      await render(tester, const SourcePriorityPage(), 'connections');
+      await tester.pumpAndSettle();
+      final sleep = find.byKey(const ValueKey('priority-sleep'));
+      expect(sleep, findsOneWidget);
+      final rows = tester
+          .widgetList<ListTile>(
+            find.descendant(of: sleep, matching: find.byType(ListTile)),
+          )
+          .map((t) => (t.title! as Text).data)
+          .toList();
+      expect(rows, [
+        for (final s in defaultSourcePriorities['sleep']!)
+          if (withData.contains(canonicalProviderKey(s))) providerListName(s),
+      ]);
+      expect(rows, containsAll(['Ownoop', 'Fjelia · H10', 'Garmin (API)']));
+      expect(rows, isNot(contains('COROS')), reason: 'no COROS data');
+
+      // The H10 to the top: the hidden sources keep their order.
+      final scope = ProviderScope.containerOf(
+        tester.element(find.byType(SourcePriorityPage)),
+      );
+      final before = scope.read(sourcePriorityProvider).requireValue['sleep']!;
+      final shown = [
+        for (final s in before)
+          if (withData.contains(canonicalProviderKey(s))) s,
+      ];
+      await tester.runAsync(
+        () => scope
+            .read(sourcePriorityProvider.notifier)
+            .reorderShown(
+              SourceGroup.sleep,
+              shown,
+              shown.indexOf('fjelia_ecg'),
+              0,
+            ),
+      );
+      final after = scope.read(sourcePriorityProvider).requireValue['sleep']!;
+      expect(after.first, 'fjelia_ecg');
+      expect(
+        after.where((s) => !shown.contains(s)).toList(),
+        before.where((s) => !shown.contains(s)).toList(),
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(Duration.zero);
     },
   );
   testWidgets('source and attribution sections remain reachable by scrolling', (

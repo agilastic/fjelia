@@ -119,26 +119,26 @@ void main() {
     await seedTwoDevices(day);
     final c = makeContainer();
     await c.read(sourcePriorityProvider.future);
-    // Put Ownoop first, then reset back to defaults.
+    // Put Garmin first, then reset back to defaults.
     final sleep = c.read(sourcePriorityProvider).requireValue['sleep']!;
     await c
         .read(sourcePriorityProvider.notifier)
-        .reorder(SourceGroup.sleep, sleep.indexOf('whoop'), 0);
-    expect(
-      (await db.getMetricOrigins(
-        'hrv_records',
-        day,
-      ))['resting_heart_rate']?.source,
-      'whoop',
-    );
-    await c.read(sourcePriorityProvider.notifier).reset();
-    // Defaults rank garmin above whoop, so garmin wins again.
+        .reorder(SourceGroup.sleep, sleep.indexOf('garmin_api'), 0);
     expect(
       (await db.getMetricOrigins(
         'hrv_records',
         day,
       ))['resting_heart_rate']?.source,
       'garmin_api',
+    );
+    await c.read(sourcePriorityProvider.notifier).reset();
+    // Defaults rank the strap first, so it wins again.
+    expect(
+      (await db.getMetricOrigins(
+        'hrv_records',
+        day,
+      ))['resting_heart_rate']?.source,
+      'whoop',
     );
   });
 

@@ -252,11 +252,7 @@ class DeveloperPage extends ConsumerWidget {
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
             title: const Text('Ownoop · raw optical data (R22 = 1)'),
-            subtitle: const Text(
-              'Experiment: writes the strap\'s raw-data switches as 1 at the '
-              'next sync; off writes 2 back. The strap\'s answer appears in '
-              'the log as "[Ownoop] strap: SENSORS: …".',
-            ),
+            subtitle: const Text('Next sync; off writes it back.'),
             value: ref.watch(ownoopR22ExperimentProvider),
             onChanged: (_) =>
                 ref.read(ownoopR22ExperimentProvider.notifier).toggle(),
@@ -264,12 +260,7 @@ class DeveloperPage extends ConsumerWidget {
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
             title: const Text('Ownoop · start optical PPG (command 107)'),
-            subtitle: const Text(
-              'Experiment: on, the next sync sends ENABLE_OPTICAL_DATA to '
-              'start the strap\'s optical collection and keeps it on; off, the '
-              'next sync stops it once. Watch the log for "optical data on", '
-              '"[Ownoop] strap: SENSORS: … optical …" and new record types.',
-            ),
+            subtitle: const Text('Needed for blood pressure. Uses battery.'),
             value: ref.watch(ownoopOpticalExperimentProvider),
             onChanged: (_) =>
                 ref.read(ownoopOpticalExperimentProvider.notifier).toggle(),
@@ -277,12 +268,7 @@ class DeveloperPage extends ConsumerWidget {
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
             title: const Text('Ownoop · optical live stream (command 108)'),
-            subtitle: const Text(
-              'Experiment: on, the next sync sends SEND_OPTICAL_DATA_STREAM, '
-              'the live optical path (separate from 107); off stops it once. '
-              'Watch the log for the v20 optical sample count per chunk and any '
-              'realtime (type 43) frames.',
-            ),
+            subtitle: const Text('Next sync; off stops it.'),
             value: ref.watch(ownoopOpticalStreamProvider),
             onChanged: (_) =>
                 ref.read(ownoopOpticalStreamProvider.notifier).toggle(),
@@ -292,11 +278,7 @@ class DeveloperPage extends ConsumerWidget {
             title: const Text(
               'Ownoop 5 · write the official app\'s sensor flags',
             ),
-            subtitle: const Text(
-              'One-off: the next sync writes 15 persistent feature flags to '
-              'the strap, then this switch turns itself off. Turning it off '
-              'does not undo them. Nothing in Fjelia needs them.',
-            ),
+            subtitle: const Text('Once, cannot be undone. Not needed.'),
             value: ref.watch(ownoopDeepDataProvider),
             onChanged: (_) =>
                 ref.read(ownoopDeepDataProvider.notifier).toggle(),
@@ -304,12 +286,7 @@ class DeveloperPage extends ConsumerWidget {
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
             title: const Text('Ownoop · read AFE config (command 62)'),
-            subtitle: const Text(
-              'Read-only experiment: the next sync reads the strap\'s AFE '
-              'config for channels 1-6 once, then this switch turns itself '
-              'off. No setting is written. Watch the log for "reply to 62 … '
-              'body …".',
-            ),
+            subtitle: const Text('Once, read only.'),
             value: ref.watch(ownoopReadAfeProvider),
             onChanged: (_) => ref.read(ownoopReadAfeProvider.notifier).toggle(),
           ),

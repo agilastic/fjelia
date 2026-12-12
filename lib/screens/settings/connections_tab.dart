@@ -288,62 +288,80 @@ class SourcePriorityPage extends ConsumerWidget {
               .when(
                 loading: () => LinearProgressIndicator(),
                 error: (e, _) => DataError(e),
-                data: (groups) => Column(
-                  children: [
-                    for (final group in SourceGroup.values) ...[
-                      SectionLabel(switch (group) {
-                        SourceGroup.sleep => context.l10n.sleepRecovery,
-                        SourceGroup.activity => context.l10n.activitiesTraining,
-                        SourceGroup.body => context.l10n.bodyWellness,
-                      }),
-                      ReorderableListView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        itemCount: groups[group.name]!.length,
-                        onReorderItem: (a, b) => runUiAction(context, () async {
-                          await ref
-                              .read(sourcePriorityProvider.notifier)
-                              .reorder(group, a, b > a ? b + 1 : b);
-                          if (group == SourceGroup.sleep) {
-                            // Sleep summaries store the winning source only.
-                            // Re-sync now so providers are merged again using
-                            // the newly selected priority order.
-                            if (messenger.mounted) {
-                              messenger.showSnackBar(
-                                SnackBar(content: Text(syncMessage)),
+                data: (groups) {
+                  // Only providers with data here; all of them before any
+                  // data exists, so the order can be set up front.
+                  final withData =
+                      ref.watch(providersWithDataProvider).valueOrNull ??
+                      const <String>{};
+                  List<String> shownOf(SourceGroup g) => [
+                    for (final s in groups[g.name]!)
+                      if (withData.isEmpty ||
+                          withData.contains(canonicalProviderKey(s)))
+                        s,
+                  ];
+                  return Column(
+                    children: [
+                      for (final group in SourceGroup.values)
+                        if (shownOf(group) case final shown
+                            when shown.length > 1) ...[
+                          SectionLabel(switch (group) {
+                            SourceGroup.sleep => context.l10n.sleepRecovery,
+                            SourceGroup.activity =>
+                              context.l10n.activitiesTraining,
+                            SourceGroup.body => context.l10n.bodyWellness,
+                          }),
+                          ReorderableListView.builder(
+                            key: ValueKey('priority-${group.name}'),
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: shown.length,
+                            onReorderItem: (a, b) =>
+                                runUiAction(context, () async {
+                                  await ref
+                                      .read(sourcePriorityProvider.notifier)
+                                      .reorderShown(group, shown, a, b);
+                                  if (group == SourceGroup.sleep) {
+                                    if (messenger.mounted) {
+                                      messenger.showSnackBar(
+                                        SnackBar(content: Text(syncMessage)),
+                                      );
+                                    }
+                                    unawaited(
+                                      ref
+                                          .read(syncProvider.notifier)
+                                          .sync(queueIfBusy: true),
+                                    );
+                                  }
+                                }),
+                            itemBuilder: (c, i) {
+                              final source = shown[i];
+                              return Card(
+                                key: ValueKey('${group.name}-$source'),
+                                margin: EdgeInsets.only(bottom: 6),
+                                child: ListTile(
+                                  dense: true,
+                                  leading: Text('${i + 1}'),
+                                  title: Text(
+                                    source == 'renpho'
+                                        ? context.l10n.renphoScale
+                                        : providerListName(source),
+                                  ),
+                                  trailing: ReorderableDragStartListener(
+                                    index: i,
+                                    child: const Icon(
+                                      Icons.drag_handle,
+                                      size: 18,
+                                    ),
+                                  ),
+                                ),
                               );
-                            }
-                            unawaited(
-                              ref
-                                  .read(syncProvider.notifier)
-                                  .sync(queueIfBusy: true),
-                            );
-                          }
-                        }),
-                        itemBuilder: (c, i) {
-                          final source = groups[group.name]![i];
-                          return Card(
-                            key: ValueKey('${group.name}-$source'),
-                            margin: EdgeInsets.only(bottom: 6),
-                            child: ListTile(
-                              dense: true,
-                              leading: Text('${i + 1}'),
-                              title: Text(
-                                source == 'renpho'
-                                    ? context.l10n.renphoScale
-                                    : providerListName(source),
-                              ),
-                              trailing: ReorderableDragStartListener(
-                                index: i,
-                                child: const Icon(Icons.drag_handle, size: 18),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                            },
+                          ),
+                        ],
                     ],
-                  ],
-                ),
+                  );
+                },
               ),
           TextButton(
             onPressed: () => runUiAction(
