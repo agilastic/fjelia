@@ -20,10 +20,8 @@ class BeltSpeedPrototypeTile extends ConsumerWidget {
       title: const Text('Treadmill speed · iPhone LiDAR'),
       subtitle: const Text('Prototype: camera on the console, belt in view'),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => runUiAction(
-        context,
-        () => ref.read(beltSpeedCameraProvider).setup(),
-      ),
+      onTap: () =>
+          runUiAction(context, () => ref.read(beltSpeedCameraProvider).setup()),
     );
   }
 }

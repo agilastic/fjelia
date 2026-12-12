@@ -70,8 +70,9 @@ void main() {
             () async => false,
           ),
           localModelServiceProvider(localQwenModelId).overrideWithValue(model),
-          localModelServiceProvider(localQwen4bModelId)
-              .overrideWithValue(model4b ?? _Model(model: localQwen4b)),
+          localModelServiceProvider(
+            localQwen4bModelId,
+          ).overrideWithValue(model4b ?? _Model(model: localQwen4b)),
         ],
         child: MaterialApp(
           locale: const Locale('de'),

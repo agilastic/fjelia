@@ -181,18 +181,21 @@ void main() {
       expect(container.read(weatherLocationEnabledProvider), isFalse);
     },
   );
-  test('current location switches back to automatic rather than saving a fixed fix', () async {
-    final container = ProviderContainer(
-      overrides: [locationServiceProvider.overrideWithValue(_Location())],
-    );
-    addTearDown(container.dispose);
-    await container.read(heatAcclimationSettingsProvider.future);
-    final actions = container.read(weatherLocationActionsProvider);
-    await actions.saveFixed('39,8', '3,1');
-    await actions.useCurrent();
-    final saved = await const HeatAcclimationSettingsStore().load();
-    expect(saved.locationMode, HeatLocationMode.current);
-    expect(saved.fixedLatitude, 39.8);
-    expect(() => actions.saveFixed('91', '3'), throwsArgumentError);
-  });
+  test(
+    'current location switches back to automatic rather than saving a fixed fix',
+    () async {
+      final container = ProviderContainer(
+        overrides: [locationServiceProvider.overrideWithValue(_Location())],
+      );
+      addTearDown(container.dispose);
+      await container.read(heatAcclimationSettingsProvider.future);
+      final actions = container.read(weatherLocationActionsProvider);
+      await actions.saveFixed('39,8', '3,1');
+      await actions.useCurrent();
+      final saved = await const HeatAcclimationSettingsStore().load();
+      expect(saved.locationMode, HeatLocationMode.current);
+      expect(saved.fixedLatitude, 39.8);
+      expect(() => actions.saveFixed('91', '3'), throwsArgumentError);
+    },
+  );
 }

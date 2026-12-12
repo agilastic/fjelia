@@ -128,9 +128,9 @@ void main() {
       expect(skipped.status.label, 'Rest');
       expect(skipped.questions.first, 'Why is this a rest day?');
       expect(
-        CoachContextCard.planned(await session(db, status: 'adapted'))
-            .status
-            .label,
+        CoachContextCard.planned(
+          await session(db, status: 'adapted'),
+        ).status.label,
         'Adapted',
       );
     });

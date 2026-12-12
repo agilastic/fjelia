@@ -187,8 +187,9 @@ void main() {
           // A later sync the same day changes nothing, and the app opened
           // before it appears does not take it back: it has no card.
           expect(await n.scheduleMorning(text), isNull);
-          await notifications(() => sync.add(const Duration(minutes: 10)))
-              .onForeground();
+          await notifications(
+            () => sync.add(const Duration(minutes: 10)),
+          ).onForeground();
           expect(gateway.cancelled, isEmpty);
           expect(gateway.scheduled, hasLength(1));
         },
@@ -197,8 +198,9 @@ void main() {
       test('after noon the morning push is not sent', () async {
         final late = DateTime(now.year, now.month, now.day, 11, 55);
         expect(
-          await notifications(() => late)
-              .scheduleMorning((day: day(0), title: 't', body: 'b')),
+          await notifications(
+            () => late,
+          ).scheduleMorning((day: day(0), title: 't', body: 'b')),
           isNull,
         );
         expect(gateway.scheduled, isEmpty);

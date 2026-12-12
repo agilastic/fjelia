@@ -82,13 +82,16 @@ void main() {
     },
   );
 
-  test('own reference is primary and the device value remains in its source record', () async {
-    await night(day, 420, deviceNeed: 9 * 3600);
-    final score = await container.read(dayScoresProvider(day).future);
-    expect(score.sleep!.need, const Duration(hours: 8));
-    expect(score.sleep!.needSource, SleepNeedSource.defaultReference);
-    expect((await db.getSleepForDate(day))!.sleepNeedSeconds, 9 * 3600);
-  });
+  test(
+    'own reference is primary and the device value remains in its source record',
+    () async {
+      await night(day, 420, deviceNeed: 9 * 3600);
+      final score = await container.read(dayScoresProvider(day).future);
+      expect(score.sleep!.need, const Duration(hours: 8));
+      expect(score.sleep!.needSource, SleepNeedSource.defaultReference);
+      expect((await db.getSleepForDate(day))!.sleepNeedSeconds, 9 * 3600);
+    },
+  );
 
   test(
     'shared health view uses the same history and retains provenance',

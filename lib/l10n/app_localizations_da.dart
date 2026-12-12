@@ -7071,7 +7071,8 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n træninger, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader dem ligge, hvor du satte dem.',
-      one: '1 træning, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader den ligge, hvor du satte den.',
+      one:
+          '1 træning, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader den ligge, hvor du satte den.',
     );
     return '$_temp0';
   }
@@ -7083,7 +7084,8 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n træninger blev udeladt, fordi de valgte træninger var længere end den tid, der var tilbage i ugen.',
-      one: '1 træning blev udeladt, fordi den valgte træning var længere end den tid, der var tilbage i ugen.',
+      one:
+          '1 træning blev udeladt, fordi den valgte træning var længere end den tid, der var tilbage i ugen.',
     );
     return '$_temp0';
   }
@@ -7095,7 +7097,8 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n hårde træninger, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader dem ligge, hvor du satte dem.',
-      one: '1 hård træning, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader den ligge, hvor du satte den.',
+      one:
+          '1 hård træning, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader den ligge, hvor du satte den.',
     );
     return '$_temp0';
   }

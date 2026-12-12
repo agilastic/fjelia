@@ -21,9 +21,9 @@ void main() {
       expect(more.doubleDayAllowed, isTrue);
       expect(more.maxSessionsPerDay, 2);
       expect(
-        UserProfile.fromJson(chosen.toJson())
-            .copyWith(hoursPerWeek: 8)
-            .maxSessionsPerDay,
+        UserProfile.fromJson(
+          chosen.toJson(),
+        ).copyWith(hoursPerWeek: 8).maxSessionsPerDay,
         2,
       );
     });

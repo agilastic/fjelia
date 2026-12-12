@@ -172,8 +172,9 @@ void main() {
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         image.dispose();
         await Directory(output).create(recursive: true);
-        await File('$output/$name.png')
-            .writeAsBytes(bytes!.buffer.asUint8List());
+        await File(
+          '$output/$name.png',
+        ).writeAsBytes(bytes!.buffer.asUint8List());
       });
     }
 

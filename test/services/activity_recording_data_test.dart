@@ -47,6 +47,7 @@ void main() {
   bool ingest(IndoorCapture c, ActivityLocation p, {DateTime? received}) =>
       c.ingestLocation(p, received ?? p.at, recording: true);
   BpMeasurement bp(int seconds, {int id = 1}) => BpMeasurement(
+    kind: 'measured',
     id: id,
     measuredAt: start.add(Duration(seconds: seconds)),
     timezone: 'UTC',
@@ -200,42 +201,48 @@ void main() {
           ),
         );
     expect(
-      (await changed.future.timeout(const Duration(seconds: 3)))
-          .single
-          .systolic,
+      (await changed.future.timeout(
+        const Duration(seconds: 3),
+      )).single.systolic,
       122,
     );
     listener.close();
     container.dispose();
     await db.close();
   });
-  test('saved routes and later-synced BP are available without rewriting an activity', () async {
-    final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
-    final storage = IndoorRecordingService(db);
-    final c = capture();
-    ingest(c, fix(1));
-    c.snapshot(start.add(const Duration(seconds: 1)), 1000);
-    ingest(c, fix(60, lat: 52.001));
-    c.snapshot(start.add(const Duration(seconds: 60)), 60000);
-    await storage.save(c, zones: [100, 120, 140, 160]);
-    final activity = (await db.getActivityById(c.id))!;
-    expect(jsonDecode(activity.gpxJson!), hasLength(2));
-    expect(await storage.bloodPressure(c), isEmpty);
-    await db
-        .into(db.bpMeasurements)
-        .insert(
-          BpMeasurementsCompanion.insert(
-            measuredAt: bp(30).measuredAt,
-            systolic: 124,
-            diastolic: 76,
-            heartRate: 63,
-          ),
-        );
-    expect(
-      await storage.bloodPressure((await storage.load(c.id))!),
-      hasLength(1),
-    );
-    expect((await db.getActivityById(c.id))!.metricsJson, activity.metricsJson);
-  });
+  test(
+    'saved routes and later-synced BP are available without rewriting an activity',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final storage = IndoorRecordingService(db);
+      final c = capture();
+      ingest(c, fix(1));
+      c.snapshot(start.add(const Duration(seconds: 1)), 1000);
+      ingest(c, fix(60, lat: 52.001));
+      c.snapshot(start.add(const Duration(seconds: 60)), 60000);
+      await storage.save(c, zones: [100, 120, 140, 160]);
+      final activity = (await db.getActivityById(c.id))!;
+      expect(jsonDecode(activity.gpxJson!), hasLength(2));
+      expect(await storage.bloodPressure(c), isEmpty);
+      await db
+          .into(db.bpMeasurements)
+          .insert(
+            BpMeasurementsCompanion.insert(
+              measuredAt: bp(30).measuredAt,
+              systolic: 124,
+              diastolic: 76,
+              heartRate: 63,
+            ),
+          );
+      expect(
+        await storage.bloodPressure((await storage.load(c.id))!),
+        hasLength(1),
+      );
+      expect(
+        (await db.getActivityById(c.id))!.metricsJson,
+        activity.metricsJson,
+      );
+    },
+  );
 }

@@ -79,7 +79,10 @@ void main() {
       client: MockClient((req) async {
         host = req.url.host;
         return http.Response(
-          jsonEncode({'result': _ok, 'data': {'accessToken': 't', 'userId': 1}}),
+          jsonEncode({
+            'result': _ok,
+            'data': {'accessToken': 't', 'userId': 1},
+          }),
           200,
         );
       }),
@@ -90,27 +93,25 @@ void main() {
 
   test('activities streams rows and stops after one page', () async {
     final client = _signedIn(
-      MockClient(
-        (req) async {
-          expect(req.url.host, 'teameuapi.coros.com');
-          expect(req.url.path, '/activity/query');
-          return http.Response(
-            jsonEncode({
-              'result': _ok,
-              'data': {
-                'totalPage': 1,
-                'pageNumber': 1,
-                'count': 2,
-                'dataList': [
-                  {'labelId': 'a', 'startTime': 1700000000},
-                  {'labelId': 'b', 'startTime': 1700000001},
-                ],
-              },
-            }),
-            200,
-          );
-        },
-      ),
+      MockClient((req) async {
+        expect(req.url.host, 'teameuapi.coros.com');
+        expect(req.url.path, '/activity/query');
+        return http.Response(
+          jsonEncode({
+            'result': _ok,
+            'data': {
+              'totalPage': 1,
+              'pageNumber': 1,
+              'count': 2,
+              'dataList': [
+                {'labelId': 'a', 'startTime': 1700000000},
+                {'labelId': 'b', 'startTime': 1700000001},
+              ],
+            },
+          }),
+          200,
+        );
+      }),
     );
     final rows = <Map<String, dynamic>>[];
     await client.activities(
@@ -218,12 +219,10 @@ void main() {
   test('sleep returns empty when there is no mobile token', () async {
     var called = false;
     final client = _signedIn(
-      MockClient(
-        (req) async {
-          called = true;
-          return http.Response('{}', 200);
-        },
-      ),
+      MockClient((req) async {
+        called = true;
+        return http.Response('{}', 200);
+      }),
     );
     final days = await client.sleep(
       DateTime(2026, 10, 1),
@@ -237,16 +236,14 @@ void main() {
     // Carries a mobile token, so the endpoint is hit; a stale mobile token
     // must be skipped quietly (it must not trigger a web re-login).
     final client = _signedIn(
-      MockClient(
-        (req) async {
-          expect(req.url.host, 'apieu.coros.com');
-          expect(req.url.path, '/coros/data/statistic/daily');
-          return http.Response(
-            jsonEncode({'result': '1019', 'message': 'expired'}),
-            200,
-          );
-        },
-      ),
+      MockClient((req) async {
+        expect(req.url.host, 'apieu.coros.com');
+        expect(req.url.path, '/coros/data/statistic/daily');
+        return http.Response(
+          jsonEncode({'result': '1019', 'message': 'expired'}),
+          200,
+        );
+      }),
       mobileToken: 'mobiletok',
     );
     final days = await client.sleep(

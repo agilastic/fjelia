@@ -166,8 +166,8 @@ void main() {
       });
       final actions = container.read(ownoopActionsProvider);
       container.read(ownoopDeepDataProvider);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
-    expect(container.read(ownoopDeepDataProvider), isTrue);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(container.read(ownoopDeepDataProvider), isTrue);
       await actions.sync(device);
       await actions.sync(device);
       expect(service.deepData, [true, false]);

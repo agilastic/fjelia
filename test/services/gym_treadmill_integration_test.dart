@@ -308,7 +308,8 @@ void main() {
               '{"uuid":"user-1"}',
               200,
               headers: {
-                'set-cookie': 'other=value; Path=/, JSESSIONID=abc123; Path=/; Secure; HttpOnly',
+                'set-cookie':
+                    'other=value; Path=/, JSESSIONID=abc123; Path=/; Secure; HttpOnly',
               },
             );
           }),
@@ -489,8 +490,9 @@ void main() {
         await service.save([workout()]);
         await db.deleteActivityByUser('summary-1');
         expect(
-          (await service.save([workout(id: 'different', source: 'matrix_xid')]))
-              .duplicates,
+          (await service.save([
+            workout(id: 'different', source: 'matrix_xid'),
+          ])).duplicates,
           1,
         );
         expect(await db.select(db.activityRecords).get(), isEmpty);

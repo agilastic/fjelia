@@ -566,10 +566,7 @@ class GarminClient {
     String accept = 'application/json',
   }) async {
     final token = await _getValidToken();
-    return _nativeHeaders({
-      'Authorization': 'Bearer $token',
-      'Accept': accept,
-    });
+    return _nativeHeaders({'Authorization': 'Bearer $token', 'Accept': accept});
   }
 
   Future<String> _getValidToken() async {

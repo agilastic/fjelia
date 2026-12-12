@@ -164,7 +164,8 @@ void main() {
                   '',
                   302,
                   headers: {
-                    'location': 'https://openeu.coros.com/login?client_id=c&redirect_uri=r&state=x&scope=s',
+                    'location':
+                        'https://openeu.coros.com/login?client_id=c&redirect_uri=r&state=x&scope=s',
                     'set-cookie': 'SESSION=abc; Path=/; HttpOnly',
                   },
                 );
@@ -236,44 +237,47 @@ void main() {
     },
   );
 
-  test('a Garmin night keeps its phase timeline when COROS writes the same night', () async {
-    final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
-    const phases =
-        '[{"s":"2026-11-04T00:14:00Z","e":"2026-11-04T00:23:00Z","p":"light"}]';
-    await db.upsertSleep(
-      SleepRecordsCompanion(
-        date: Value(DateTime(2026, 11, 4)),
-        totalSleepSeconds: const Value(386 * 60),
-        deepSleepSeconds: const Value(130 * 60),
-        lightSleepSeconds: const Value(192 * 60),
-        remSleepSeconds: const Value(64 * 60),
-        awakeSleepSeconds: const Value(14 * 60),
-        phasesJson: const Value(phases),
-        source: const Value('garmin_api'),
-      ),
-    );
-    await db.upsertSleep(
-      SleepRecordsCompanion(
-        date: Value(DateTime(2026, 11, 4)),
-        totalSleepSeconds: const Value(387 * 60),
-        deepSleepSeconds: const Value(114 * 60),
-        lightSleepSeconds: const Value(180 * 60),
-        remSleepSeconds: const Value(93 * 60),
-        awakeSleepSeconds: const Value(10 * 60),
-        nightCurvesJson: const Value('{"hrv":[[1,25],[2,37]],"stress":[]}'),
-        source: const Value('coros'),
-      ),
-    );
-    final r = (await db.getSleepForDate(DateTime(2026, 11, 4)))!;
-    // Garmin ranks before COROS: its night and timeline stay as they were.
-    expect(r.phasesJson, phases);
-    expect(r.totalSleepSeconds, 386 * 60);
-    expect(r.deepSleepSeconds, 130 * 60);
-    expect(r.remSleepSeconds, 64 * 60);
-    // And the sleep sheet shows the timeline, not the COROS curves.
-    final sleep = sleepFromRecord(r);
-    expect(sleep.phases, isNotEmpty);
-    expect(sleep.phasesEstimated, isFalse);
-  });
+  test(
+    'a Garmin night keeps its phase timeline when COROS writes the same night',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      const phases =
+          '[{"s":"2026-11-04T00:14:00Z","e":"2026-11-04T00:23:00Z","p":"light"}]';
+      await db.upsertSleep(
+        SleepRecordsCompanion(
+          date: Value(DateTime(2026, 11, 4)),
+          totalSleepSeconds: const Value(386 * 60),
+          deepSleepSeconds: const Value(130 * 60),
+          lightSleepSeconds: const Value(192 * 60),
+          remSleepSeconds: const Value(64 * 60),
+          awakeSleepSeconds: const Value(14 * 60),
+          phasesJson: const Value(phases),
+          source: const Value('garmin_api'),
+        ),
+      );
+      await db.upsertSleep(
+        SleepRecordsCompanion(
+          date: Value(DateTime(2026, 11, 4)),
+          totalSleepSeconds: const Value(387 * 60),
+          deepSleepSeconds: const Value(114 * 60),
+          lightSleepSeconds: const Value(180 * 60),
+          remSleepSeconds: const Value(93 * 60),
+          awakeSleepSeconds: const Value(10 * 60),
+          nightCurvesJson: const Value('{"hrv":[[1,25],[2,37]],"stress":[]}'),
+          source: const Value('coros'),
+        ),
+      );
+      final r = (await db.getSleepForDate(DateTime(2026, 11, 4)))!;
+      // Garmin ranks before COROS: its night and timeline stay as they were.
+      expect(r.phasesJson, phases);
+      expect(r.totalSleepSeconds, 386 * 60);
+      expect(r.deepSleepSeconds, 130 * 60);
+      expect(r.remSleepSeconds, 64 * 60);
+      // And the sleep sheet shows the timeline, not the COROS curves.
+      final sleep = sleepFromRecord(r);
+      expect(sleep.phases, isNotEmpty);
+      expect(sleep.phasesEstimated, isFalse);
+    },
+  );
 }

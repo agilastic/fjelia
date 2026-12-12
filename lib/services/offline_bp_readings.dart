@@ -54,6 +54,9 @@ Future<int> storeOfflineBpReadings(
           diastolic: e.value.diastolic.round(),
           heartRate: e.recording.shape?.heartRate.round() ?? 0,
           measurementType: const Value(bpOfflineType),
+          // Worked out from the bracelet's pulse wave.
+          source: const Value('hilo_ble'),
+          kind: const Value('derived'),
         ),
   ];
   if (fresh.isEmpty) return 0;

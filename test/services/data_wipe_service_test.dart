@@ -25,8 +25,9 @@ void main() {
     File('${documents.path}/export.fit').writeAsStringSync('x');
     await Directory('${support.path}/media').create();
     File('${support.path}/media/photo.jpg').writeAsStringSync('x');
-    await Directory('${support.path}/local_models/qwen')
-        .create(recursive: true);
+    await Directory(
+      '${support.path}/local_models/qwen',
+    ).create(recursive: true);
     File('${temporary.path}/backup.zip').writeAsStringSync('x');
 
     await db

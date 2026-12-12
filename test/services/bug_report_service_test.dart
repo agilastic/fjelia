@@ -9,10 +9,7 @@ void main() {
     final service = BugReportService(
       client: MockClient((request) async {
         expect(request.method, 'POST');
-        expect(
-          request.url.toString(),
-          'https://www.fjelia.com/report/',
-        );
+        expect(request.url.toString(), 'https://www.fjelia.com/report/');
         expect(request.followRedirects, isFalse);
         expect(request.bodyFields, {
           'fromemail': 'tester@example.com',

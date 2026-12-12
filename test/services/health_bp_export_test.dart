@@ -81,6 +81,7 @@ void main() {
 
   final recent = DateTime.now().subtract(const Duration(days: 1));
   BpMeasurement row(DateTime at, int sys, int dia) => BpMeasurement(
+    kind: 'measured',
     id: 0,
     measuredAt: at,
     timezone: 'UTC',

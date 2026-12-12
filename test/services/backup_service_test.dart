@@ -188,15 +188,17 @@ void main() {
   });
   test('a schema 68 backup can omit the tables added since', () async {
     final file = await BackupService(db).export(directory: dir);
-    final backup = jsonDecode(
-      utf8.decode(
-        ZipDecoder()
-                .decodeBytes(await file.readAsBytes())
-                .findFile('backup.json')!
-                .content
-            as List<int>,
-      ),
-    ) as Map<String, dynamic>;
+    final backup =
+        jsonDecode(
+              utf8.decode(
+                ZipDecoder()
+                        .decodeBytes(await file.readAsBytes())
+                        .findFile('backup.json')!
+                        .content
+                    as List<int>,
+              ),
+            )
+            as Map<String, dynamic>;
     backup['schema'] = 68;
     (backup['tables'] as Map)
       ..remove('activity_sports')

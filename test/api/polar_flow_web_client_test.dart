@@ -82,7 +82,8 @@ MockClient _server({
         302,
         headers: {
           'location': '/',
-          'set-cookie': 'PLAY_SESSION_FLOW=signed; Path=/, XSRF-TOKEN=flow%2Btoken; Path=/',
+          'set-cookie':
+              'PLAY_SESSION_FLOW=signed; Path=/, XSRF-TOKEN=flow%2Btoken; Path=/',
         },
       );
     }

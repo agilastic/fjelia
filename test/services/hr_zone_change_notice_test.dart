@@ -48,27 +48,33 @@ void main() {
     at: at ?? noon,
   );
 
-  test('one notice a day, with what moved, for a sport trained lately', () async {
-    await ride(noon.subtract(const Duration(days: 3)));
-    await HrZoneChangeNotice.add(bike());
-    final notice = HrZoneChangeNotice(db, gateway);
-    expect(await notice.run(l, now: noon), isTrue);
-    final n = gateway.scheduled.single;
-    expect(n.feature, NotificationFeature.hrZones);
-    expect(n.title, 'Deine HF-Zonen haben sich geändert');
-    expect(
-      n.body,
-      'Radfahren (von deiner Uhr): Z2 ab 122, Z3 ab 132, Z4 ab 142, Z5 ab 149',
-    );
-    expect(HrZonesPayload.decode(n.payload), isNotNull);
-    // A second change the same day waits for tomorrow.
-    await HrZoneChangeNotice.add(bike());
-    expect(
-      await notice.run(l, now: noon.add(const Duration(hours: 2))),
-      isFalse,
-    );
-    expect(await notice.run(l, now: noon.add(const Duration(days: 1))), isTrue);
-  });
+  test(
+    'one notice a day, with what moved, for a sport trained lately',
+    () async {
+      await ride(noon.subtract(const Duration(days: 3)));
+      await HrZoneChangeNotice.add(bike());
+      final notice = HrZoneChangeNotice(db, gateway);
+      expect(await notice.run(l, now: noon), isTrue);
+      final n = gateway.scheduled.single;
+      expect(n.feature, NotificationFeature.hrZones);
+      expect(n.title, 'Deine HF-Zonen haben sich geändert');
+      expect(
+        n.body,
+        'Radfahren (von deiner Uhr): Z2 ab 122, Z3 ab 132, Z4 ab 142, Z5 ab 149',
+      );
+      expect(HrZonesPayload.decode(n.payload), isNotNull);
+      // A second change the same day waits for tomorrow.
+      await HrZoneChangeNotice.add(bike());
+      expect(
+        await notice.run(l, now: noon.add(const Duration(hours: 2))),
+        isFalse,
+      );
+      expect(
+        await notice.run(l, now: noon.add(const Duration(days: 1))),
+        isTrue,
+      );
+    },
+  );
 
   test('no notice for a sport not trained, or when switched off', () async {
     final notice = HrZoneChangeNotice(db, gateway);

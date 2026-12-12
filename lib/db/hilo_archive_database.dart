@@ -1,7 +1,8 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
-import 'package:fjelia_service_api/fjelia_service_api.dart' show aktiiaWallClock;
+import 'package:fjelia_service_api/fjelia_service_api.dart'
+    show aktiiaWallClock;
 
 part 'hilo_archive_database.g.dart';
 

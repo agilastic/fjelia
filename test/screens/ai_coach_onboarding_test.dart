@@ -131,10 +131,12 @@ void main() {
               }),
             ),
           ),
-          localModelServiceProvider(localQwenModelId)
-              .overrideWithValue(model ?? _Model()),
-          localModelServiceProvider(localQwen4bModelId)
-              .overrideWithValue(model4b ?? _Model(model: localQwen4b)),
+          localModelServiceProvider(
+            localQwenModelId,
+          ).overrideWithValue(model ?? _Model()),
+          localModelServiceProvider(
+            localQwen4bModelId,
+          ).overrideWithValue(model4b ?? _Model(model: localQwen4b)),
         ],
         child: MaterialApp(
           theme: AppTheme.dark(),
@@ -167,8 +169,9 @@ void main() {
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       await Directory(previewDir).create(recursive: true);
-      await File('$previewDir/$name.png')
-          .writeAsBytes(data!.buffer.asUint8List());
+      await File(
+        '$previewDir/$name.png',
+      ).writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
     await tester.pumpAndSettle();

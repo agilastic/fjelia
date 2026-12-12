@@ -72,10 +72,8 @@ class Secrets {
     OwnKey.pirateWeather,
     const String.fromEnvironment('PIRATE_WEATHER_KEY'),
   );
-  static String get weatherApiKey => _pick(
-    OwnKey.weatherApi,
-    const String.fromEnvironment('WEATHER_API_KEY'),
-  );
+  static String get weatherApiKey =>
+      _pick(OwnKey.weatherApi, const String.fromEnvironment('WEATHER_API_KEY'));
 
   static bool get hasPolar => polarOwnClient || polarViaServer;
   static bool get hasRenpho => renphoAesKey.length == 16;

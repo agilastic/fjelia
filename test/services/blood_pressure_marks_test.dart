@@ -3,6 +3,7 @@ import 'package:fjelia/services/blood_pressure_chart_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 BpMeasurement reading(DateTime at) => BpMeasurement(
+  kind: 'measured',
   id: 0,
   measuredAt: at,
   timezone: 'UTC',

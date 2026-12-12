@@ -39,7 +39,10 @@ void main() {
   testWidgets('the card offers the measurements only: calibrating asks for '
       'no one, and it shows no numbers', (tester) async {
     await pump(tester, () => OfflineBp.none);
-    expect(find.byKey(const ValueKey('offline-bp-measure-now')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('offline-bp-measure-now')),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey('offline-bp-24h')), findsOneWidget);
     expect(find.byKey(const ValueKey('offline-bp-calibrate')), findsNothing);
     expect(find.byType(Text), findsNWidgets(3));

@@ -131,8 +131,9 @@ void main() {
       final png = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
       final dir = await Directory(output).create(recursive: true);
-      await File('${dir.path}/$name.png')
-          .writeAsBytes(png!.buffer.asUint8List());
+      await File(
+        '${dir.path}/$name.png',
+      ).writeAsBytes(png!.buffer.asUint8List());
     });
   }
 
@@ -535,6 +536,7 @@ void main() {
       't': start.add(const Duration(minutes: 40)).millisecondsSinceEpoch,
     });
     BpMeasurement reading(int minutes, int sys) => BpMeasurement(
+      kind: 'measured',
       id: minutes,
       measuredAt: start.add(Duration(minutes: minutes)),
       timezone: 'UTC',

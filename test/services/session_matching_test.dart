@@ -332,8 +332,9 @@ void main() {
       // Not the same sport: the sync does not match it.
       expect(await scorer.score(ride), isFalse);
       expect(
-        (await scorer.unlinkedActivitiesFor(await session('run')))
-            .map((a) => a.activityId),
+        (await scorer.unlinkedActivitiesFor(
+          await session('run'),
+        )).map((a) => a.activityId),
         ['ride'],
       );
       await scorer.completeByHand(await session('run'), activity: ride);

@@ -42,6 +42,10 @@ void main() {
     );
     final rows = await db.getBpInRange(at(-3), at(100));
     expect(rows.map((r) => r.measurementType).toSet(), {bpOfflineType});
+    // Worked out from the bracelet's pulse wave, and named so.
+    expect(rows.map((r) => (r.source, r.kind)).toSet(), {
+      ('hilo_ble', 'derived'),
+    });
     expect(rows.map((r) => (r.systolic, r.diastolic)), [(121, 75), (125, 77)]);
 
     // Retention thinned the first; it stays out. A new one, and one earlier

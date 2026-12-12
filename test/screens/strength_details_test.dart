@@ -69,8 +69,9 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData.dark(),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
           home: Scaffold(
@@ -393,11 +394,11 @@ void main() {
       (e) => e.variantId == 'back_squat',
     );
     expect(squat.sets.map((s) => s.load?.kg), [70, 70, 70]);
-    expect(squat.sets.map((s) => s.repsText), [
-      '8–10',
-      '8–10',
-      '8–10',
-    ], reason: 'history never changes the programme reps');
+    expect(
+      squat.sets.map((s) => s.repsText),
+      ['8–10', '8–10', '8–10'],
+      reason: 'history never changes the programme reps',
+    );
     final other = saved.plan.exercises.firstWhere(
       (e) => e.variantId == 'deadlift',
     );

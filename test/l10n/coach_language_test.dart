@@ -53,37 +53,40 @@ void main() {
     );
   });
 
-  test('a German chat is told firmly to answer in German, without an English example', () {
-    setActiveLocale(const Locale('de'));
-    final request = AppleCoachRequest.build([
-      const ChatMessage(
-        text: 'morgen geht es mit Training weiter',
-        isUser: true,
-      ),
-    ], '[HRV:Latest:2026-10-28,Night:40ms]');
-    expect(request.instructions, contains('Reply in German.'));
-    expect(request.instructions, isNot(contains('Example.')));
-    expect(request.prompt, contains('MUST write your answer in German'));
-    expect(request.prompt, contains('NEVER in English'));
-    final again = AppleCoachRequest.build(
-      [
+  test(
+    'a German chat is told firmly to answer in German, without an English example',
+    () {
+      setActiveLocale(const Locale('de'));
+      final request = AppleCoachRequest.build([
         const ChatMessage(
           text: 'morgen geht es mit Training weiter',
           isUser: true,
         ),
-      ],
-      '[HRV:Latest:2026-10-28,Night:40ms]',
-      forceLanguage: true,
-    );
-    expect(again.instructions, contains('write ONLY in German'));
-    // English stays as it was, with its example.
-    setActiveLocale(const Locale('en'));
-    final english = AppleCoachRequest.build([
-      const ChatMessage(text: 'How am I?', isUser: true),
-    ], '[HRV:Latest:2026-10-28,Night:40ms]');
-    expect(english.instructions, contains('Example.'));
-    expect(english.prompt, isNot(contains('NEVER in English')));
-  });
+      ], '[HRV:Latest:2026-10-28,Night:40ms]');
+      expect(request.instructions, contains('Reply in German.'));
+      expect(request.instructions, isNot(contains('Example.')));
+      expect(request.prompt, contains('MUST write your answer in German'));
+      expect(request.prompt, contains('NEVER in English'));
+      final again = AppleCoachRequest.build(
+        [
+          const ChatMessage(
+            text: 'morgen geht es mit Training weiter',
+            isUser: true,
+          ),
+        ],
+        '[HRV:Latest:2026-10-28,Night:40ms]',
+        forceLanguage: true,
+      );
+      expect(again.instructions, contains('write ONLY in German'));
+      // English stays as it was, with its example.
+      setActiveLocale(const Locale('en'));
+      final english = AppleCoachRequest.build([
+        const ChatMessage(text: 'How am I?', isUser: true),
+      ], '[HRV:Latest:2026-10-28,Night:40ms]');
+      expect(english.instructions, contains('Example.'));
+      expect(english.prompt, isNot(contains('NEVER in English')));
+    },
+  );
 
   test('an English answer in a German app is recognised', () {
     const slip =

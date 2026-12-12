@@ -39,8 +39,9 @@ class CalendarActivityBubbles extends StatelessWidget {
                     ? Icon(
                         Icons.close,
                         size: 9,
-                        color: calendarActivityColor(activity)
-                            .withValues(alpha: .6),
+                        color: calendarActivityColor(
+                          activity,
+                        ).withValues(alpha: .6),
                       )
                     : Container(
                         width: 6,

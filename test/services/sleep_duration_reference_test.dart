@@ -58,36 +58,42 @@ void main() {
     },
   );
 
-  test('sufficient history adapts automatically without reacting to one outlier', () {
-    final nights = history(14, 510);
-    nights[0] = _Night(nights[0].date, 14 * 3600);
-    final r = SleepDurationReference.estimate(date: date, history: nights);
-    expect(r.duration, const Duration(minutes: 510));
-    expect(r.source, SleepNeedSource.historyReference);
-    expect(r.nights, 14);
-    // Neither a single short night nor a single long one resets the reference.
-    nights[1] = _Night(nights[1].date, 3 * 3600);
-    expect(
-      SleepDurationReference.estimate(date: date, history: nights).duration,
-      r.duration,
-    );
-  });
+  test(
+    'sufficient history adapts automatically without reacting to one outlier',
+    () {
+      final nights = history(14, 510);
+      nights[0] = _Night(nights[0].date, 14 * 3600);
+      final r = SleepDurationReference.estimate(date: date, history: nights);
+      expect(r.duration, const Duration(minutes: 510));
+      expect(r.source, SleepNeedSource.historyReference);
+      expect(r.nights, 14);
+      // Neither a single short night nor a single long one resets the reference.
+      nights[1] = _Night(nights[1].date, 3 * 3600);
+      expect(
+        SleepDurationReference.estimate(date: date, history: nights).duration,
+        r.duration,
+      );
+    },
+  );
 
-  test('selected night, future, stale, duplicate and partial records cannot inflate evidence', () {
-    final nights = [
-      ...history(13, 510),
-      _Night(date, 9 * 3600),
-      _Night(DateTime(2026, 12, 2), 9 * 3600),
-      _Night(DateTime(2026, 11, 2), 9 * 3600),
-      _Night(DateTime(2026, 11, 30), 9 * 3600),
-      _Night(DateTime(2026, 11, 17), 0),
-      _Night(DateTime(2026, 11, 16), 2 * 3600),
-      _Night(DateTime(2026, 11, 15), 15 * 3600),
-    ];
-    final r = SleepDurationReference.estimate(date: date, history: nights);
-    expect(r.nights, 13);
-    expect(r.source, SleepNeedSource.defaultReference);
-  });
+  test(
+    'selected night, future, stale, duplicate and partial records cannot inflate evidence',
+    () {
+      final nights = [
+        ...history(13, 510),
+        _Night(date, 9 * 3600),
+        _Night(DateTime(2026, 12, 2), 9 * 3600),
+        _Night(DateTime(2026, 11, 2), 9 * 3600),
+        _Night(DateTime(2026, 11, 30), 9 * 3600),
+        _Night(DateTime(2026, 11, 17), 0),
+        _Night(DateTime(2026, 11, 16), 2 * 3600),
+        _Night(DateTime(2026, 11, 15), 15 * 3600),
+      ];
+      final r = SleepDurationReference.estimate(date: date, history: nights);
+      expect(r.nights, 13);
+      expect(r.source, SleepNeedSource.defaultReference);
+    },
+  );
 
   test('rounding and guardrails do not become physiological predictions', () {
     expect(
@@ -106,24 +112,27 @@ void main() {
     );
   });
 
-  test('positive device estimate retains its provenance; zero and negative fall back', () {
-    const calc = ScoreCalculator();
-    final nights = history(14, 510);
-    final imported = calc.calculateSleep(
-      current(deviceNeed: 11 * 3600),
-      history: nights,
-    )!;
-    expect(imported.need, const Duration(hours: 11));
-    expect(imported.needSource, SleepNeedSource.deviceEstimate);
-    for (final invalid in [0, -1]) {
-      final result = calc.calculateSleep(
-        current(deviceNeed: invalid),
+  test(
+    'positive device estimate retains its provenance; zero and negative fall back',
+    () {
+      const calc = ScoreCalculator();
+      final nights = history(14, 510);
+      final imported = calc.calculateSleep(
+        current(deviceNeed: 11 * 3600),
         history: nights,
       )!;
-      expect(result.need, const Duration(minutes: 510));
-      expect(result.needSource, SleepNeedSource.historyReference);
-    }
-  });
+      expect(imported.need, const Duration(hours: 11));
+      expect(imported.needSource, SleepNeedSource.deviceEstimate);
+      for (final invalid in [0, -1]) {
+        final result = calc.calculateSleep(
+          current(deviceNeed: invalid),
+          history: nights,
+        )!;
+        expect(result.need, const Duration(minutes: 510));
+        expect(result.needSource, SleepNeedSource.historyReference);
+      }
+    },
+  );
 
   test('large exercise load cannot add minutes to the automatic reference', () {
     const calc = ScoreCalculator();

@@ -147,10 +147,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
   ];
 
   Future<void> _archive() async {
-    await ref.read(messagesProvider.notifier).archiveChat(
-      widget.thread,
-      archived: _row?.archived != true,
-    );
+    await ref
+        .read(messagesProvider.notifier)
+        .archiveChat(widget.thread, archived: _row?.archived != true);
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -264,12 +263,11 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               // Ended coaching/chat: local archive or delete.
               PopupMenuItem(
                 onTap: _archive,
-                child: Text(row?.archived == true ? 'Restore chat' : 'Archive chat'),
+                child: Text(
+                  row?.archived == true ? 'Restore chat' : 'Archive chat',
+                ),
               ),
-              PopupMenuItem(
-                onTap: _delete,
-                child: const Text('Delete chat'),
-              ),
+              PopupMenuItem(onTap: _delete, child: const Text('Delete chat')),
             ],
           ),
         ],
@@ -320,9 +318,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                       s.event.sender != me)
                                     Text(
                                       nameOf(s.event.sender),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.labelSmall,
                                     ),
                                   if (s.event.photo case final photo?)
                                     Padding(

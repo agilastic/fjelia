@@ -159,8 +159,11 @@ void main() {
         );
   }
 
-  TrainingPlanService serviceFor(AppDatabase target) =>
-      TrainingPlanService(target, garminProviders(target, FakeWorkoutGarmin()), clock: () => clock);
+  TrainingPlanService serviceFor(AppDatabase target) => TrainingPlanService(
+    target,
+    garminProviders(target, FakeWorkoutGarmin()),
+    clock: () => clock,
+  );
 
   Future<String> generate(
     AppDatabase target, {
@@ -635,7 +638,9 @@ void main() {
               s.plannedDurationMin >= 150,
         );
         final target = day(ride.sessionDate).add(const Duration(days: 9));
-        await PlanSessionActions(db, garminProviders(db, FakeWorkoutGarmin()),
+        await PlanSessionActions(
+          db,
+          garminProviders(db, FakeWorkoutGarmin()),
         ).moveToDate(ride, target);
         await serviceFor(db).replan(
           planId: planId,
@@ -682,7 +687,9 @@ void main() {
         await (db.update(db.raceGoals)..where((t) => t.id.equals('brevet')))
             .write(const RaceGoalsCompanion(participation: Value('cancelled')));
         final goals = await RaceGoalService(db).resolveGoalSet(today: later);
-        await TrainingPlanService(db, garminProviders(db, FakeWorkoutGarmin()),
+        await TrainingPlanService(
+          db,
+          garminProviders(db, FakeWorkoutGarmin()),
           clock: () => later,
         ).generatePlan(
           athleteId: 'self',
@@ -754,7 +761,9 @@ void main() {
         ).resolveGoalSet(today: monday);
         expect(goals.recent.map((g) => g.id), ['brevet']);
         final planB =
-            await TrainingPlanService(other, garminProviders(other, FakeWorkoutGarmin()),
+            await TrainingPlanService(
+              other,
+              garminProviders(other, FakeWorkoutGarmin()),
               clock: () => monday,
             ).generatePlan(
               athleteId: 'self',
@@ -1121,7 +1130,9 @@ void main() {
       AppDatabase? on,
     }) {
       final target = on ?? db;
-      return TrainingPlanService(target, garminProviders(target, FakeWorkoutGarmin()),
+      return TrainingPlanService(
+        target,
+        garminProviders(target, FakeWorkoutGarmin()),
         clock: () => now ?? clock,
       ).replan(
         planId: planId,
@@ -1194,7 +1205,9 @@ void main() {
               s.sessionType == 'long' &&
               s.sessionDate.isAfter(DateTime(2026, 10, 28)),
         );
-        await PlanSessionActions(db, garminProviders(db, FakeWorkoutGarmin()),
+        await PlanSessionActions(
+          db,
+          garminProviders(db, FakeWorkoutGarmin()),
         ).markRest(sick, reason: 'Illness');
         await replanWith(planId, perDay: 1);
         final after = await sessionsOf(db, planId);
@@ -1316,7 +1329,10 @@ void main() {
         final ride = (await sessionsOf(db, planId)).firstWhere(
           (s) => s.sport == 'cycling_road' && s.sessionType == 'long',
         );
-        final actions = PlanSessionActions(db, garminProviders(db, FakeWorkoutGarmin()));
+        final actions = PlanSessionActions(
+          db,
+          garminProviders(db, FakeWorkoutGarmin()),
+        );
         // The brevet is the B goal: the marathon is the one the plan shows.
         await expectLater(
           actions.moveToDate(ride, brevetDay),
@@ -1475,7 +1491,11 @@ void main() {
         // The rebuild is held in the middle of its work, on the watch
         // removal, when the plan is ended.
         final gated = _GatedGarmin();
-        final held = TrainingPlanService(db, garminProviders(db, gated), clock: () => clock);
+        final held = TrainingPlanService(
+          db,
+          garminProviders(db, gated),
+          clock: () => clock,
+        );
         await held.pushPlanToGarmin('self');
         final rebuild = held.replan(
           planId: planId,
@@ -1534,7 +1554,11 @@ void main() {
 
     test('9: only the active plan is sent to the watch', () async {
       final garmin = _FlakyGarmin();
-      final service = TrainingPlanService(db, garminProviders(db, garmin), clock: () => clock);
+      final service = TrainingPlanService(
+        db,
+        garminProviders(db, garmin),
+        clock: () => clock,
+      );
       final goals = await RaceGoalService(db).resolveGoalSet(today: clock);
       Future<String> build() => service.generatePlan(
         athleteId: 'self',
@@ -1578,7 +1602,11 @@ void main() {
       '9: a watch entry that cannot be removed is queued and tried again',
       () async {
         final garmin = _FlakyGarmin();
-        final service = TrainingPlanService(db, garminProviders(db, garmin), clock: () => clock);
+        final service = TrainingPlanService(
+          db,
+          garminProviders(db, garmin),
+          clock: () => clock,
+        );
         final goals = await RaceGoalService(db).resolveGoalSet(today: clock);
         final planId = await service.generatePlan(
           athleteId: 'self',
@@ -1648,7 +1676,9 @@ void main() {
             );
         final goals = await RaceGoalService(db).resolveGoalSet(today: monday);
         final planId =
-            await TrainingPlanService(db, garminProviders(db, FakeWorkoutGarmin()),
+            await TrainingPlanService(
+              db,
+              garminProviders(db, FakeWorkoutGarmin()),
               clock: () => monday,
             ).generatePlan(
               athleteId: 'self',

@@ -35,8 +35,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            activityBloodPressureProvider(start)
-                .overrideWith((ref) => readings.stream),
+            activityBloodPressureProvider(
+              start,
+            ).overrideWith((ref) => readings.stream),
           ],
           child: MaterialApp(
             locale: const Locale('en'),
@@ -53,6 +54,7 @@ void main() {
         findsOneWidget,
       );
       BpMeasurement reading(int minute, int sys, int dia) => BpMeasurement(
+        kind: 'measured',
         id: minute,
         measuredAt: start.add(Duration(minutes: minute)),
         timezone: 'UTC',

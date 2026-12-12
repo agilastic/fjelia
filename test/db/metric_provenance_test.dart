@@ -94,33 +94,36 @@ void main() {
     await custom.close();
   });
 
-  test('null candidates do not erase values or provenance and derived values are explicit', () async {
-    await db.upsertHrv(
-      HrvRecordsCompanion(
-        date: Value(day),
-        spo2: const Value(98),
-        source: const Value('garmin_api'),
-      ),
-    );
-    await db.upsertHrv(
-      HrvRecordsCompanion(
-        date: Value(day),
-        spo2: const Value(null),
-        stressLevel: const Value(0),
-        source: const Value('polar'),
-      ),
-    );
-    await db.updateHrvEnergie(day, 75);
-    final row = (await db.getHrvForDate(day))!;
-    expect(row.spo2, 98);
-    expect(row.stressLevel, 0);
-    expect(row.computedEnergie, 75);
-    final origins = await db.getMetricOrigins('hrv_records', day);
-    expect(origins['spo2']!.source, 'garmin_api');
-    expect(origins['stress_level']!.source, 'polar');
-    expect(origins['computed_energie']!.source, 'computed');
-    expect(origins['computed_energie']!.quality, 'derived');
-  });
+  test(
+    'null candidates do not erase values or provenance and derived values are explicit',
+    () async {
+      await db.upsertHrv(
+        HrvRecordsCompanion(
+          date: Value(day),
+          spo2: const Value(98),
+          source: const Value('garmin_api'),
+        ),
+      );
+      await db.upsertHrv(
+        HrvRecordsCompanion(
+          date: Value(day),
+          spo2: const Value(null),
+          stressLevel: const Value(0),
+          source: const Value('polar'),
+        ),
+      );
+      await db.updateHrvEnergie(day, 75);
+      final row = (await db.getHrvForDate(day))!;
+      expect(row.spo2, 98);
+      expect(row.stressLevel, 0);
+      expect(row.computedEnergie, 75);
+      final origins = await db.getMetricOrigins('hrv_records', day);
+      expect(origins['spo2']!.source, 'garmin_api');
+      expect(origins['stress_level']!.source, 'polar');
+      expect(origins['computed_energie']!.source, 'computed');
+      expect(origins['computed_energie']!.quality, 'derived');
+    },
+  );
 
   test(
     'sleep merges optional fields without deleting stages from another source',
@@ -167,31 +170,34 @@ void main() {
     expect(await db.getHrvForDate(day), isNull);
   });
 
-  test('v41 migration preserves values and marks unrecoverable legacy origins unknown', () async {
-    final dir = await Directory.systemTemp.createTemp(
-      'fjelia-origin-migration',
-    );
-    final file = File('${dir.path}/legacy.sqlite');
-    final old = AppDatabase(NativeDatabase(file));
-    await old.upsertHrv(
-      HrvRecordsCompanion(
-        date: Value(day),
-        spo2: const Value(98),
-        source: const Value('garmin_api'),
-      ),
-    );
-    await old.customStatement('DROP TABLE summary_metric_origins');
-    await old.customStatement('PRAGMA user_version = 41');
-    await old.close();
-    final migrated = AppDatabase(NativeDatabase(file));
-    expect((await migrated.getHrvForDate(day))!.spo2, 98);
-    final origin = (await migrated.getMetricOrigins(
-      'hrv_records',
-      day,
-    ))['spo2']!;
-    expect(origin.source, 'unknown');
-    expect(origin.quality, 'legacy_unknown');
-    await migrated.close();
-    await dir.delete(recursive: true);
-  });
+  test(
+    'v41 migration preserves values and marks unrecoverable legacy origins unknown',
+    () async {
+      final dir = await Directory.systemTemp.createTemp(
+        'fjelia-origin-migration',
+      );
+      final file = File('${dir.path}/legacy.sqlite');
+      final old = AppDatabase(NativeDatabase(file));
+      await old.upsertHrv(
+        HrvRecordsCompanion(
+          date: Value(day),
+          spo2: const Value(98),
+          source: const Value('garmin_api'),
+        ),
+      );
+      await old.customStatement('DROP TABLE summary_metric_origins');
+      await old.customStatement('PRAGMA user_version = 41');
+      await old.close();
+      final migrated = AppDatabase(NativeDatabase(file));
+      expect((await migrated.getHrvForDate(day))!.spo2, 98);
+      final origin = (await migrated.getMetricOrigins(
+        'hrv_records',
+        day,
+      ))['spo2']!;
+      expect(origin.source, 'unknown');
+      expect(origin.quality, 'legacy_unknown');
+      await migrated.close();
+      await dir.delete(recursive: true);
+    },
+  );
 }

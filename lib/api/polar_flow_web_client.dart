@@ -83,9 +83,9 @@ class PolarFlowWebClient {
     _userId = null;
 
     final page = await _get(Uri.parse('$_flow/login'));
-    final csrf = RegExp(r'name="csrfToken"\s+value="([^"]+)"')
-        .firstMatch(page.body)
-        ?.group(1);
+    final csrf = RegExp(
+      r'name="csrfToken"\s+value="([^"]+)"',
+    ).firstMatch(page.body)?.group(1);
     if (csrf == null) {
       throw PolarFlowException('Polar Flow login page not recognised.');
     }
@@ -98,8 +98,9 @@ class PolarFlowWebClient {
     // Flow hands over to the Polar account service; this lands on its login
     // page and sets the XSRF cookie.
     final sso = await _get(
-      Uri.parse('$_flow/flowSso/login')
-          .replace(queryParameters: {'csrfToken': csrf, 'returnUrl': '/'}),
+      Uri.parse(
+        '$_flow/flowSso/login',
+      ).replace(queryParameters: {'csrfToken': csrf, 'returnUrl': '/'}),
     );
     final loginUri = sso.finalUri;
     if (loginUri.host != 'auth.polar.com') {
@@ -391,8 +392,9 @@ class PolarFlowWebClient {
 
   /// ISO-8601 duration (`PT1H2M3.5S`) → seconds.
   static int? _parseIsoDuration(String s) {
-    final m = RegExp(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?')
-        .firstMatch(s);
+    final m = RegExp(
+      r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?',
+    ).firstMatch(s);
     if (m == null) return null;
     final h = int.tryParse(m.group(1) ?? '0') ?? 0;
     final min = int.tryParse(m.group(2) ?? '0') ?? 0;
@@ -404,8 +406,9 @@ class PolarFlowWebClient {
   Future<String> exportTcx(PolarFlowWorkout w) async {
     if (!_signedIn) throw PolarFlowException('Not signed in to Polar Flow.');
     final res = await _get(
-      Uri.parse('$_flow/api/export/training/tcx/${Uri.encodeComponent(w.id)}')
-          .replace(queryParameters: {'compress': 'false'}),
+      Uri.parse(
+        '$_flow/api/export/training/tcx/${Uri.encodeComponent(w.id)}',
+      ).replace(queryParameters: {'compress': 'false'}),
     );
     if (!res.body.contains('<TrainingCenterDatabase')) {
       throw PolarFlowException('Polar export for ${w.id} was not TCX.');

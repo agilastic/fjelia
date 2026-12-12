@@ -150,24 +150,27 @@ void main() {
       expect(openWater.guidance.join(' '), contains('water temperature'));
     },
   );
-  test('technical terrain, climbing, altitude, UV and cold remain explicit guidance', () {
-    final plan = planNutrition(
-      workout(sport: 'trail_running'),
-      const NutritionPreferences(),
-      const NutritionConditions(
-        temperature: -4,
-        wind: 35,
-        ascent: 900,
-        altitude: 2400,
-        uv: 7,
-        surface: 'Technical',
-      ),
-    );
-    expect(plan.guidance.join(' '), contains('time on feet'));
-    expect(plan.guidance.join(' '), contains('altitude'));
-    expect(plan.guidance.join(' '), contains('freezing'));
-    expect(plan.guidance.join(' '), contains('Strong sun'));
-  });
+  test(
+    'technical terrain, climbing, altitude, UV and cold remain explicit guidance',
+    () {
+      final plan = planNutrition(
+        workout(sport: 'trail_running'),
+        const NutritionPreferences(),
+        const NutritionConditions(
+          temperature: -4,
+          wind: 35,
+          ascent: 900,
+          altitude: 2400,
+          uv: 7,
+          surface: 'Technical',
+        ),
+      );
+      expect(plan.guidance.join(' '), contains('time on feet'));
+      expect(plan.guidance.join(' '), contains('altitude'));
+      expect(plan.guidance.join(' '), contains('freezing'));
+      expect(plan.guidance.join(' '), contains('Strong sun'));
+    },
+  );
   group('storage', () {
     late AppDatabase db;
     late NutritionService service;
@@ -260,25 +263,28 @@ void main() {
         );
       },
     );
-    test('a stored strategy is a snapshot, not rewritten by preferences or weather', () async {
-      final plan = planNutrition(
-        workout(),
-        const NutritionPreferences(),
-        const NutritionConditions(temperature: 12),
-      );
-      await service.savePlan(plan);
-      await service.savePreferences(
-        const NutritionPreferences(trainedCarbs: 90),
-      );
-      final saved = (await service.savedPlan(workout().key))!;
-      expect(saved.carbs, plan.carbs);
-      expect(saved.preferences.trainedCarbs, 60);
-      expect(saved.conditions.temperature, 12);
-      expect(
-        await service.planForActivity('a'),
-        isNull,
-      ); // No date-based guess.
-    });
+    test(
+      'a stored strategy is a snapshot, not rewritten by preferences or weather',
+      () async {
+        final plan = planNutrition(
+          workout(),
+          const NutritionPreferences(),
+          const NutritionConditions(temperature: 12),
+        );
+        await service.savePlan(plan);
+        await service.savePreferences(
+          const NutritionPreferences(trainedCarbs: 90),
+        );
+        final saved = (await service.savedPlan(workout().key))!;
+        expect(saved.carbs, plan.carbs);
+        expect(saved.preferences.trainedCarbs, 60);
+        expect(saved.conditions.temperature, 12);
+        expect(
+          await service.planForActivity('a'),
+          isNull,
+        ); // No date-based guess.
+      },
+    );
     test('sample timestamps include paused time, not just moving duration', () {
       final start = DateTime(2026, 10, 28, 10);
       final activity = ActivityRecord(

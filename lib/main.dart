@@ -195,8 +195,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       _listenForActivityFiles();
       _listenForCoachLinks();
       _listenForPolarPush();
-    // Android: messages and plan changes are told from the background.
-    unawaited(scheduleRelayInBackground());
+      // Android: messages and plan changes are told from the background.
+      unawaited(scheduleRelayInBackground());
       _triggerSync();
       unawaited(_startHrvReminders());
       _extendOpenAbsences();

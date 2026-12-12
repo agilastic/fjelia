@@ -436,15 +436,11 @@ class _HomeState extends ConsumerState<HomeScreen> {
                                       child: switch (e.$2.$2) {
                                         final icon? => Icon(
                                           icon,
-                                          color: current == e.$1
-                                              ? mint
-                                              : muted,
+                                          color: current == e.$1 ? mint : muted,
                                           size: 20,
                                         ),
                                         null => CoachIcon(
-                                          color: current == e.$1
-                                              ? mint
-                                              : muted,
+                                          color: current == e.$1 ? mint : muted,
                                           size: 20,
                                         ),
                                       },

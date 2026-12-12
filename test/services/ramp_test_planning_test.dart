@@ -37,12 +37,11 @@ void main() {
   });
   tearDown(() => db.close());
 
-  TrainingPlanService service() =>
-      TrainingPlanService(
-        db,
-        garminProviders(db, FakeWorkoutGarmin()),
-        clock: () => now,
-      );
+  TrainingPlanService service() => TrainingPlanService(
+    db,
+    garminProviders(db, FakeWorkoutGarmin()),
+    clock: () => now,
+  );
 
   /// A run [daysAgo] with chest-strap data: a progression or a steady run.
   Future<void> strapRun(

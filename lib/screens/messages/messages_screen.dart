@@ -14,7 +14,11 @@ import 'thread_screen.dart';
 
 /// Messages with the coach and the coach's groups.
 class MessagesScreen extends ConsumerStatefulWidget {
-  const MessagesScreen({super.key, this.embedded = false, this.archive = false});
+  const MessagesScreen({
+    super.key,
+    this.embedded = false,
+    this.archive = false,
+  });
 
   /// Inside the Coach tab, under its own switch: no title bar of its own.
   final bool embedded;
@@ -41,8 +45,12 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   Future<void> _load() async {
     final messages = ref.read(messagesProvider.notifier);
     final threads = await messages.threads(archived: widget.archive);
-    final contacts = widget.archive ? const <MessagePerson>[] : await messages.contacts();
-    final waiting = widget.archive ? const <MessagePerson>[] : await messages.waitingCoaches();
+    final contacts = widget.archive
+        ? const <MessagePerson>[]
+        : await messages.contacts();
+    final waiting = widget.archive
+        ? const <MessagePerson>[]
+        : await messages.waitingCoaches();
     if (!mounted) return;
     setState(() {
       _threads = threads;
@@ -59,8 +67,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   }
 
   Future<void> _push(Widget screen) async {
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => screen));
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
     await _load();
   }
 
@@ -82,7 +91,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     return Scaffold(
       appBar: widget.embedded
           ? null
-          : AppBar(title: Text(widget.archive ? 'Archive' : l10n.messagesTitle)),
+          : AppBar(
+              title: Text(widget.archive ? 'Archive' : l10n.messagesTitle),
+            ),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(data: true),
         child: ListView(

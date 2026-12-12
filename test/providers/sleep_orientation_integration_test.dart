@@ -126,31 +126,36 @@ void main() {
     }
   }
 
-  test('day provider, shared health and AI use the same own model, retaining Garmin separately', () async {
-    await seed();
-    final record = (await db.getSleepForDate(day))!;
-    final first = await loadSleepOrientation(db, record);
-    expect(first.modelled, isTrue);
-    expect(first.deviceSource, 'garmin_api');
-    final mobile = (await container.read(dayScoresProvider(day).future)).sleep!;
-    expect(mobile.needSource, SleepNeedSource.homeostaticReference);
-    expect(mobile.need, const Duration(hours: 8));
-    expect(record.sleepNeedSeconds, 470 * 60);
-    final shared = (await loadHealth(
-      db,
-      now: day.add(const Duration(hours: 12)),
-    )).sleepNeed!;
-    expect(shared.orientation!.toJson(), first.toJson());
-    expect(shared.need, mobile.need);
-    final context = await AiContextToonBuilder(
-      db,
-      now: () => day.add(const Duration(hours: 12)),
-    ).build(null, '', null);
-    expect(context, contains('NeedSource:homeostaticReference'));
-    expect(context, contains('[SleepOrientation:Version:homeostatic-v1'));
-    expect(context, contains('Modelled:true,Minutes:480'));
-    expect((await loadSleepOrientation(db, record)).toJson(), first.toJson());
-  });
+  test(
+    'day provider, shared health and AI use the same own model, retaining Garmin separately',
+    () async {
+      await seed();
+      final record = (await db.getSleepForDate(day))!;
+      final first = await loadSleepOrientation(db, record);
+      expect(first.modelled, isTrue);
+      expect(first.deviceSource, 'garmin_api');
+      final mobile = (await container.read(
+        dayScoresProvider(day).future,
+      )).sleep!;
+      expect(mobile.needSource, SleepNeedSource.homeostaticReference);
+      expect(mobile.need, const Duration(hours: 8));
+      expect(record.sleepNeedSeconds, 470 * 60);
+      final shared = (await loadHealth(
+        db,
+        now: day.add(const Duration(hours: 12)),
+      )).sleepNeed!;
+      expect(shared.orientation!.toJson(), first.toJson());
+      expect(shared.need, mobile.need);
+      final context = await AiContextToonBuilder(
+        db,
+        now: () => day.add(const Duration(hours: 12)),
+      ).build(null, '', null);
+      expect(context, contains('NeedSource:homeostaticReference'));
+      expect(context, contains('[SleepOrientation:Version:homeostatic-v1'));
+      expect(context, contains('Modelled:true,Minutes:480'));
+      expect((await loadSleepOrientation(db, record)).toJson(), first.toJson());
+    },
+  );
 
   test(
     'night-only Garmin data does not turn unobserved days into wakefulness',
@@ -160,8 +165,9 @@ void main() {
       final result = await loadSleepOrientation(db, record);
       expect(result.modelled, isFalse);
       expect(result.coverage, closeTo(1 / 3, .001));
-      final score = (await container.read(dayScoresProvider(day).future))
-          .sleep!;
+      final score = (await container.read(
+        dayScoresProvider(day).future,
+      )).sleep!;
       expect(score.needSource, SleepNeedSource.historyReference);
       expect(score.need, const Duration(hours: 8));
       expect(record.sleepNeedSeconds, 470 * 60);
@@ -172,15 +178,18 @@ void main() {
     },
   );
 
-  test('a generated stage chart from totals is not mistaken for classified history', () async {
-    await seed(phases: false);
-    final record = (await db.getSleepForDate(day))!;
-    final displayed = sleepFromRecord(record);
-    expect(displayed.phasesEstimated, isTrue);
-    final model = await loadSleepOrientation(db, record);
-    expect(model.modelled, isFalse);
-    expect(model.calibrationNights, 0);
-  });
+  test(
+    'a generated stage chart from totals is not mistaken for classified history',
+    () async {
+      await seed(phases: false);
+      final record = (await db.getSleepForDate(day))!;
+      final displayed = sleepFromRecord(record);
+      expect(displayed.phasesEstimated, isTrue);
+      final model = await loadSleepOrientation(db, record);
+      expect(model.modelled, isFalse);
+      expect(model.calibrationNights, 0);
+    },
+  );
 
   test(
     'phase parser accepts known source classes and preserves unknown gaps',

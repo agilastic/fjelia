@@ -112,86 +112,98 @@ void main() {
     expect(store.lastError, isNull);
   }
 
-  test('automatically stores original bytes, cuff BP HR and same-round frame links', () async {
-    await persist(acquisition('round-1'));
-    await persist(acquisition('round-2'));
-    final archive = await store.exportJson();
-    final cuff = (archive['calibrations'] as List).first as Map;
-    expect(
-      [cuff['systolic'], cuff['diastolic'], cuff['heartRate']],
-      [125, 80, 62],
-    );
-    expect((cuff['metadata'] as Map)['meanPressure'], 95);
-    final rows = await db.rows(
-      'SELECT session_id,calibration_id FROM recordings ORDER BY id',
-    );
-    expect(rows, [
-      {'session_id': 'round-1', 'calibration_id': 'round-1:cuff'},
-      {'session_id': 'round-2', 'calibration_id': 'round-2:cuff'},
-    ]);
-    expect(await store.recordingBytes('round-1:acquisition'), [
-      0,
-      10,
-      11,
-      0,
-      10,
-      11,
-    ]);
-    expect(
-      (archive['events'] as List).where((e) => e['hex'] == '93ce580dde'),
-      hasLength(2),
-    );
-    expect(await db.rows('SELECT * FROM results'), isEmpty);
-    final markdown = await store.exportMarkdown();
-    expect(markdown, contains('000a0b'));
-    expect(markdown, contains('125 | 80 | 62'));
-    expect(markdown, contains('cuff reference: same calibration acquisition'));
-  });
+  test(
+    'automatically stores original bytes, cuff BP HR and same-round frame links',
+    () async {
+      await persist(acquisition('round-1'));
+      await persist(acquisition('round-2'));
+      final archive = await store.exportJson();
+      final cuff = (archive['calibrations'] as List).first as Map;
+      expect(
+        [cuff['systolic'], cuff['diastolic'], cuff['heartRate']],
+        [125, 80, 62],
+      );
+      expect((cuff['metadata'] as Map)['meanPressure'], 95);
+      final rows = await db.rows(
+        'SELECT session_id,calibration_id FROM recordings ORDER BY id',
+      );
+      expect(rows, [
+        {'session_id': 'round-1', 'calibration_id': 'round-1:cuff'},
+        {'session_id': 'round-2', 'calibration_id': 'round-2:cuff'},
+      ]);
+      expect(await store.recordingBytes('round-1:acquisition'), [
+        0,
+        10,
+        11,
+        0,
+        10,
+        11,
+      ]);
+      expect(
+        (archive['events'] as List).where((e) => e['hex'] == '93ce580dde'),
+        hasLength(2),
+      );
+      expect(await db.rows('SELECT * FROM results'), isEmpty);
+      final markdown = await store.exportMarkdown();
+      expect(markdown, contains('000a0b'));
+      expect(markdown, contains('125 | 80 | 62'));
+      expect(
+        markdown,
+        contains('cuff reference: same calibration acquisition'),
+      );
+    },
+  );
 
-  test('quality and cancelled partial acquisitions retain evidence without BP invention', () async {
-    await persist(acquisition('quality', quality: true));
-    final partial = acquisition('partial');
-    ((partial.firstWhere(
-                (e) => e['kind'] == 'calibration_recording',
-              )['metadata']
-              as Map)['recording']
-          as Map)
-      ..['completeness'] = 'partial'
-      ..['calibrationId'] = null;
-    await persist(partial);
-    final records = await db.rows(
-      'SELECT completeness,calibration_id FROM recordings ORDER BY id',
-    );
-    expect(records, [
-      {'completeness': 'partial', 'calibration_id': null},
-      {'completeness': 'unknown', 'calibration_id': null},
-    ]);
-    expect(await db.rows('SELECT * FROM calibrations'), hasLength(1));
-    expect(
-      (await store.exportJson())['events'],
-      contains(
-        predicate<Map>(
-          (e) =>
-              e['kind'] == 'end' &&
-              (e['metadata'] as Map)['status'] == 'cancelled',
+  test(
+    'quality and cancelled partial acquisitions retain evidence without BP invention',
+    () async {
+      await persist(acquisition('quality', quality: true));
+      final partial = acquisition('partial');
+      ((partial.firstWhere(
+                  (e) => e['kind'] == 'calibration_recording',
+                )['metadata']
+                as Map)['recording']
+            as Map)
+        ..['completeness'] = 'partial'
+        ..['calibrationId'] = null;
+      await persist(partial);
+      final records = await db.rows(
+        'SELECT completeness,calibration_id FROM recordings ORDER BY id',
+      );
+      expect(records, [
+        {'completeness': 'partial', 'calibration_id': null},
+        {'completeness': 'unknown', 'calibration_id': null},
+      ]);
+      expect(await db.rows('SELECT * FROM calibrations'), hasLength(1));
+      expect(
+        (await store.exportJson())['events'],
+        contains(
+          predicate<Map>(
+            (e) =>
+                e['kind'] == 'end' &&
+                (e['metadata'] as Map)['status'] == 'cancelled',
+          ),
         ),
-      ),
-    );
-  });
+      );
+    },
+  );
 
-  test('dropped frame or cuff event leaves explicit partial data and queue keeps draining', () async {
-    await persist(
-      acquisition('gap')..removeWhere(
-        (e) => e['sequence'] == 2 || e['kind'] == 'calibration_cuff',
-      ),
-    );
-    final recording = (await db.rows('SELECT * FROM recordings')).single;
-    expect(recording['completeness'], 'partial');
-    expect(recording['calibration_id'], isNull);
-    expect(await store.recordingBytes('gap:acquisition'), [0, 10, 11]);
-    await persist(acquisition('next'));
-    expect(await db.rows('SELECT * FROM recordings'), hasLength(2));
-  });
+  test(
+    'dropped frame or cuff event leaves explicit partial data and queue keeps draining',
+    () async {
+      await persist(
+        acquisition('gap')..removeWhere(
+          (e) => e['sequence'] == 2 || e['kind'] == 'calibration_cuff',
+        ),
+      );
+      final recording = (await db.rows('SELECT * FROM recordings')).single;
+      expect(recording['completeness'], 'partial');
+      expect(recording['calibration_id'], isNull);
+      expect(await store.recordingBytes('gap:acquisition'), [0, 10, 11]);
+      await persist(acquisition('next'));
+      expect(await db.rows('SELECT * FROM recordings'), hasLength(2));
+    },
+  );
 
   test(
     'cuff-only interrupted round is retained even without pod frames',
@@ -215,9 +227,9 @@ void main() {
     'JSON roundtrip preserves calibration bytes, values, evidence and links',
     () async {
       await persist(acquisition('round-1'));
-      final exported = jsonDecode(
-        jsonEncode(await store.exportJson()),
-      ) as Map<String, dynamic>;
+      final exported =
+          jsonDecode(jsonEncode(await store.exportJson()))
+              as Map<String, dynamic>;
       final restored = HiloArchiveStore(
         HiloArchiveDatabase(NativeDatabase.memory()),
       );

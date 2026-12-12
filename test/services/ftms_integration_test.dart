@@ -179,49 +179,55 @@ void main() {
     },
   );
 
-  test('Matrix bike has its own short layout; Johnson/BowFlex are not misidentified', () {
-    final m = decodeFtms(FtmsMachine.bike, [
-      254,
-      29,
-      131,
-      12,
-      51,
-      12,
-      134,
-      0,
-      128,
-      0,
-      193,
-      9,
-      0,
-      13,
-      0,
-      162,
-      0,
-      157,
-      0,
-      54,
-    ], compatibility: FtmsCompatibility.matrix);
-    expect(m['cad'], 67);
-    expect(m['w'], 162);
-    expect(m['machine_distance'], 2497);
-    expect(m.containsKey('machine_kcal'), isFalse);
-    expect(m.containsKey('hr'), isFalse);
-    expect(ftmsCompatibilityForName('Matrix TF50'), FtmsCompatibility.matrix);
-    expect(ftmsCompatibilityForName('CTM123456'), FtmsCompatibility.matrix);
-    expect(ftmsCompatibilityForName('MatrixT7xi'), FtmsCompatibility.matrix);
-    expect(ftmsCompatibilityForName('T7xi'), FtmsCompatibility.matrix);
-    expect(ftmsCompatibilityForName('T5x'), FtmsCompatibility.matrix);
-    expect(ftmsCompatibilityForName('BFX_T6_8516'), FtmsCompatibility.standard);
-    expect(
-      ftmsCompatibilityForName('Johnson Health Tech NA'),
-      FtmsCompatibility.standard,
-    );
-    expect(
-      ftmsControlAllowed(FtmsMachine.treadmill, FtmsCompatibility.matrix),
-      isFalse,
-    );
-  });
+  test(
+    'Matrix bike has its own short layout; Johnson/BowFlex are not misidentified',
+    () {
+      final m = decodeFtms(FtmsMachine.bike, [
+        254,
+        29,
+        131,
+        12,
+        51,
+        12,
+        134,
+        0,
+        128,
+        0,
+        193,
+        9,
+        0,
+        13,
+        0,
+        162,
+        0,
+        157,
+        0,
+        54,
+      ], compatibility: FtmsCompatibility.matrix);
+      expect(m['cad'], 67);
+      expect(m['w'], 162);
+      expect(m['machine_distance'], 2497);
+      expect(m.containsKey('machine_kcal'), isFalse);
+      expect(m.containsKey('hr'), isFalse);
+      expect(ftmsCompatibilityForName('Matrix TF50'), FtmsCompatibility.matrix);
+      expect(ftmsCompatibilityForName('CTM123456'), FtmsCompatibility.matrix);
+      expect(ftmsCompatibilityForName('MatrixT7xi'), FtmsCompatibility.matrix);
+      expect(ftmsCompatibilityForName('T7xi'), FtmsCompatibility.matrix);
+      expect(ftmsCompatibilityForName('T5x'), FtmsCompatibility.matrix);
+      expect(
+        ftmsCompatibilityForName('BFX_T6_8516'),
+        FtmsCompatibility.standard,
+      );
+      expect(
+        ftmsCompatibilityForName('Johnson Health Tech NA'),
+        FtmsCompatibility.standard,
+      );
+      expect(
+        ftmsControlAllowed(FtmsMachine.treadmill, FtmsCompatibility.matrix),
+        isFalse,
+      );
+    },
+  );
 
   test(
     'bike flags, signed resistance/power, fractional cadence and energy',

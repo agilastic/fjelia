@@ -6,6 +6,7 @@ import '../../providers/offline_bp_provider.dart';
 import '../../providers/ownoop_bp_provider.dart';
 import '../../services/offline_bp_readings.dart';
 
+import 'package:fjelia_core/services/data_providers.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
     show OfflineBpEstimate;
 
@@ -139,11 +140,11 @@ class _BpState extends ConsumerState<BpScreen> {
         : (systolic: bp.avgSystolic, diastolic: bp.avgDiastolic);
     final source = current == null
         ? null
-        : current.measurementType == bpOfflineType
+        : current.kind == 'derived'
         ? context.l10n.bpSourceOffline
-        : const {'POD', 'REPORT'}.contains(current.measurementType)
-        ? 'Hilo'
-        : null;
+        : providerName(
+            current.source ?? bpSourceOfType(current.measurementType),
+          );
     final caption = current != null
         ? [
             DateFormat.Hm().format(current.measuredAt.toLocal()),

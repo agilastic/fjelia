@@ -858,8 +858,9 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                 if (!context.mounted || !buttonContext.mounted) return;
                 final box = buttonContext.findRenderObject() as RenderBox?;
                 if (why != null) {
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text(why)));
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(why)));
                 }
                 await SharePlus.instance.share(
                   ShareParams(

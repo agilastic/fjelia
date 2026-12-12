@@ -132,20 +132,23 @@ void main() {
     expect(result.issues, isNot(contains(SleepOrientationIssue.uncalibrated)));
   });
 
-  test('missing daytime classification stays unknown and cannot masquerade as awake', () {
-    final data = history();
-    final result = SleepOrientationModel.evaluate(
-      date: day,
-      bedtime: bedtime,
-      nights: data.nights,
-      sleepSource: 'test',
-    );
-    expect(result.modelled, isFalse);
-    expect(result.duration, result.base);
-    expect(result.coverage, lessThan(.5));
-    expect(result.issues, contains(SleepOrientationIssue.uncertainTimeline));
-    expect(result.calibrationNights, 0);
-  });
+  test(
+    'missing daytime classification stays unknown and cannot masquerade as awake',
+    () {
+      final data = history();
+      final result = SleepOrientationModel.evaluate(
+        date: day,
+        bedtime: bedtime,
+        nights: data.nights,
+        sleepSource: 'test',
+      );
+      expect(result.modelled, isFalse);
+      expect(result.duration, result.base);
+      expect(result.coverage, lessThan(.5));
+      expect(result.issues, contains(SleepOrientationIssue.uncertainTimeline));
+      expect(result.calibrationNights, 0);
+    },
+  );
 
   test('no onset cannot produce a timed personal prediction', () {
     final result = SleepOrientationModel.evaluate(
@@ -203,33 +206,39 @@ void main() {
     );
   });
 
-  test('the evaluated night and later outcomes never calibrate an earlier prediction', () {
-    final data = history();
-    final first = evaluate(data).toJson();
-    final future = SleepModelNight(
-      date: day,
-      totalSleepSeconds: 14 * 3600,
-      sleepStart: bedtime,
-      sleepEnd: bedtime.add(const Duration(hours: 14)),
-      source: 'test',
-      physiology: const SleepPhysiology(
-        hrv: 999,
-        restingHr: 10,
+  test(
+    'the evaluated night and later outcomes never calibrate an earlier prediction',
+    () {
+      final data = history();
+      final first = evaluate(data).toJson();
+      final future = SleepModelNight(
+        date: day,
+        totalSleepSeconds: 14 * 3600,
+        sleepStart: bedtime,
+        sleepEnd: bedtime.add(const Duration(hours: 14)),
         source: 'test',
-      ),
-      spans: [
-        SleepWakeSpan(
-          bedtime,
-          bedtime.add(const Duration(hours: 14)),
-          SleepWakeState.asleep,
+        physiology: const SleepPhysiology(
+          hrv: 999,
+          restingHr: 10,
+          source: 'test',
         ),
-      ],
-    );
-    expect(
-      evaluate((nights: [...data.nights, future], awake: data.awake)).toJson(),
-      first,
-    );
-  });
+        spans: [
+          SleepWakeSpan(
+            bedtime,
+            bedtime.add(const Duration(hours: 14)),
+            SleepWakeState.asleep,
+          ),
+        ],
+      );
+      expect(
+        evaluate((
+          nights: [...data.nights, future],
+          awake: data.awake,
+        )).toJson(),
+        first,
+      );
+    },
+  );
 
   test('a source switch cannot inherit the old source calibration', () {
     final old = history(source: 'old').nights;
@@ -255,23 +264,26 @@ void main() {
     expect(result.duration.inMinutes, inInclusiveRange(480, 540));
   });
 
-  test('contradictory classifications form uncertainty, never source-order preference', () {
-    final a = DateTime.utc(2026, 1, 1);
-    final b = a.add(const Duration(hours: 8));
-    final trace = SleepPressureTrace(
-      [
-        SleepWakeSpan(a, b, SleepWakeState.asleep),
-        SleepWakeSpan(a, b, SleepWakeState.awake),
-      ],
-      a,
-      b,
-    );
-    expect(trace.hasConflict, isTrue);
-    expect(trace.coverage(a, b), 0);
-    final s = trace.at(b);
-    expect(s.low, 0);
-    expect(s.high, 1);
-  });
+  test(
+    'contradictory classifications form uncertainty, never source-order preference',
+    () {
+      final a = DateTime.utc(2026, 1, 1);
+      final b = a.add(const Duration(hours: 8));
+      final trace = SleepPressureTrace(
+        [
+          SleepWakeSpan(a, b, SleepWakeState.asleep),
+          SleepWakeSpan(a, b, SleepWakeState.awake),
+        ],
+        a,
+        b,
+      );
+      expect(trace.hasConflict, isTrue);
+      expect(trace.coverage(a, b), 0);
+      final s = trace.at(b);
+      expect(s.low, 0);
+      expect(s.high, 1);
+    },
+  );
 
   test(
     'a known nap reduces S without subtracting a fixed amount of night sleep',
@@ -341,17 +353,20 @@ void main() {
     expect(result.modelled, isFalse);
   });
 
-  test('elapsed time across DST offsets is used rather than wall-clock subtraction', () {
-    final a = DateTime.parse('2026-10-25T01:00:00+02:00');
-    final b = DateTime.parse('2026-10-25T03:00:00+01:00');
-    expect(b.difference(a).inHours, 3);
-    final trace = SleepPressureTrace(
-      [SleepWakeSpan(a, b, SleepWakeState.asleep)],
-      a,
-      b,
-    );
-    expect(trace.at(b).high, closeTo(math.exp(-3 / 4.2), 1e-12));
-  });
+  test(
+    'elapsed time across DST offsets is used rather than wall-clock subtraction',
+    () {
+      final a = DateTime.parse('2026-10-25T01:00:00+02:00');
+      final b = DateTime.parse('2026-10-25T03:00:00+01:00');
+      expect(b.difference(a).inHours, 3);
+      final trace = SleepPressureTrace(
+        [SleepWakeSpan(a, b, SleepWakeState.asleep)],
+        a,
+        b,
+      );
+      expect(trace.at(b).high, closeTo(math.exp(-3 / 4.2), 1e-12));
+    },
+  );
 
   test(
     'a separate nap record is preserved without counting another main night',

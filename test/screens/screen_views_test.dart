@@ -1441,7 +1441,7 @@ void main() {
     expect(find.byKey(const ValueKey('bp-header')), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('bp-header-caption'))).data,
-      contains('pulse 60'),
+      allOf(contains('pulse 60'), contains('Hilo / Aktiia')),
     );
     expect(find.text('TODAY'), findsOneWidget);
     expect(find.text('NIGHT'), findsOneWidget);

@@ -141,6 +141,8 @@ class DeviceActions {
           diastolic: m.diastolic,
           heartRate: m.heartRate,
           measurementType: const Value('CUFF'),
+          // The Hilo cuff, measured over Bluetooth from this phone.
+          source: const Value('hilo_ble'),
         ),
       ]);
     } else {
@@ -203,6 +205,7 @@ class DeviceActions {
         diastolic: m.diastolic,
         heartRate: m.heartRate,
         measurementType: const Value('CUFF'),
+        source: const Value('hilo_ble'),
       ),
     ]);
     ref.read(syncStatusListenerProvider.notifier).state++;

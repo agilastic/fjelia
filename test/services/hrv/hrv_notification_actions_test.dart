@@ -255,21 +255,24 @@ void main() {
       expect(results.map((r) => r.kind), [ActionKind.skipped]);
     });
 
-    test('HRV-D12 a snooze taken in the background counts from when it was taken', () async {
-      final snooze = await due('snooze');
-      final results = <ActionResult>[];
-      final taken = atMin(150);
-      final router = build(
-        results,
-        inbox: [HrvInboxEntry('snooze', snooze.payload, taken.toUtc())],
-      );
-      addTearDown(router.dispose);
-      await router.markReady();
-      expect(results.single.kind, ActionKind.snoozed);
-      final row = await db.select(db.hrvPostReminders).getSingle();
-      // Ten minutes from the tap, not from the later moment the app was opened.
-      expect(row.nextDueAtUtc.toUtc(), atMin(160));
-    });
+    test(
+      'HRV-D12 a snooze taken in the background counts from when it was taken',
+      () async {
+        final snooze = await due('snooze');
+        final results = <ActionResult>[];
+        final taken = atMin(150);
+        final router = build(
+          results,
+          inbox: [HrvInboxEntry('snooze', snooze.payload, taken.toUtc())],
+        );
+        addTearDown(router.dispose);
+        await router.markReady();
+        expect(results.single.kind, ActionKind.snoozed);
+        final row = await db.select(db.hrvPostReminders).getSingle();
+        // Ten minutes from the tap, not from the later moment the app was opened.
+        expect(row.nextDueAtUtc.toUtc(), atMin(160));
+      },
+    );
 
     test('unknown or stale responses never reach the screen', () async {
       await due('measure');

@@ -32,9 +32,9 @@ HrvRecord _row(
   source: null,
 );
 
-List<String> _lines(List<HrvRecord> hrv) =>
-    MetricAnalysis(DateTime(2026, 10, 28, 21))
-        .lines(hrv: hrv, sleep: const [], wellness: const []);
+List<String> _lines(List<HrvRecord> hrv) => MetricAnalysis(
+  DateTime(2026, 10, 28, 21),
+).lines(hrv: hrv, sleep: const [], wellness: const []);
 
 String _line(List<String> lines, String name) =>
     lines.firstWhere((l) => l.startsWith('[Analysis:$name,'));
@@ -179,26 +179,29 @@ void main() {
     expect(request.instructions, contains('DO NOT list or repeat'));
   });
 
-  test('a full briefing request fits the budget on the first try and on retry', () {
-    for (final budget in [4600, 3600]) {
-      final request = AppleCoachRequest.build(
-        [
-          const ChatMessage(
-            text: 'Give me my evening briefing. Write it in German.',
-            isUser: true,
-          ),
-        ],
-        '[Context:V4][Today:2026-10-28,Weekday:Wed,TimeNow:21:15][Range:60d]\n'
-        '${briefLines(trainingHrv: 'down').join('\n')}\n'
-        '${'[Activities:today:${'run ' * 80}]\n' * 6}[TodayWorkout:Status:rest_day]',
-        briefingInstructions:
-            'You are FjeliaAI. Generate a short evening briefing.',
-        budget: budget,
-      );
-      expect(request.inputBytes, lessThanOrEqualTo(budget));
-      expect(request.prompt, contains('Readiness RED'));
-    }
-  });
+  test(
+    'a full briefing request fits the budget on the first try and on retry',
+    () {
+      for (final budget in [4600, 3600]) {
+        final request = AppleCoachRequest.build(
+          [
+            const ChatMessage(
+              text: 'Give me my evening briefing. Write it in German.',
+              isUser: true,
+            ),
+          ],
+          '[Context:V4][Today:2026-10-28,Weekday:Wed,TimeNow:21:15][Range:60d]\n'
+          '${briefLines(trainingHrv: 'down').join('\n')}\n'
+          '${'[Activities:today:${'run ' * 80}]\n' * 6}[TodayWorkout:Status:rest_day]',
+          briefingInstructions:
+              'You are FjeliaAI. Generate a short evening briefing.',
+          budget: budget,
+        );
+        expect(request.inputBytes, lessThanOrEqualTo(budget));
+        expect(request.prompt, contains('Readiness RED'));
+      }
+    },
+  );
 
   group('briefing guard', () {
     test('short, in the right language and not a copy is usable', () {
@@ -226,32 +229,29 @@ void main() {
         isFalse,
       );
     });
-    test(
-      'too long, too many figures or English in a German app are rejected',
-      () {
-        expect(
-          briefingIsUsable(
-            List.filled(300, 'wort').join(' '),
-            languageCode: 'de',
-          ),
-          isFalse,
-        );
-        expect(
-          briefingIsUsable(
-            'HRV 40 und RHR 47 bei Schlaf 6,1, Energie 5, Stress 22, Atmung 14 und SpO2 96.',
-            languageCode: 'de',
-          ),
-          isFalse,
-        );
-        expect(
-          briefingIsUsable(
-            'You are tired and the plan is fine, keep the training with your coach.',
-            languageCode: 'de',
-          ),
-          isFalse,
-        );
-      },
-    );
+    test('too long, too many figures or English in a German app are rejected', () {
+      expect(
+        briefingIsUsable(
+          List.filled(300, 'wort').join(' '),
+          languageCode: 'de',
+        ),
+        isFalse,
+      );
+      expect(
+        briefingIsUsable(
+          'HRV 40 und RHR 47 bei Schlaf 6,1, Energie 5, Stress 22, Atmung 14 und SpO2 96.',
+          languageCode: 'de',
+        ),
+        isFalse,
+      );
+      expect(
+        briefingIsUsable(
+          'You are tired and the plan is fine, keep the training with your coach.',
+          languageCode: 'de',
+        ),
+        isFalse,
+      );
+    });
     test('an empty answer is rejected', () {
       expect(briefingIsUsable('  ', languageCode: 'en'), isFalse);
     });
@@ -371,9 +371,9 @@ void main() {
   });
 
   BriefingBrief brief(List<HrvRecord> hrv) => BriefingBrief.parse(
-    MetricAnalysis(DateTime(2026, 10, 28, 21))
-        .lines(hrv: hrv, sleep: const [], wellness: const [])
-        .join('\n'),
+    MetricAnalysis(
+      DateTime(2026, 10, 28, 21),
+    ).lines(hrv: hrv, sleep: const [], wellness: const []).join('\n'),
   )!;
 
   test('a low stress day is not called high stress against its week', () {
@@ -404,32 +404,35 @@ void main() {
     expect(b.findings, ['hrvLow', 'rhrUp', 'skinTempOff']);
   });
 
-  test('the brief gives the model the why, the session, the goal and yesterday', () {
-    // HRV 39 against about 47: the briefing says why, with that one figure,
-    // and what today's session does for the next goal.
-    final lines = MetricAnalysis(DateTime(2026, 10, 28, 21)).lines(
-      hrv: [
-        _row(0, hrv: 39, rhr: 48, stress: 20, skin: 0),
-        for (var i = 1; i <= 8; i++)
-          _row(i, hrv: 47, rhr: 48, stress: 20, skin: 0),
-      ],
-      sleep: const [],
-      wellness: const [],
-      plannedToday: const ['strength/45'],
-      session: 'lower body strength 45 min, in the build phase',
-      goal: 'A goal trail running 100 km in 12 weeks',
-      yesterday: 'trail running 120 min',
-    );
-    final b = BriefingBrief.parse(lines.join('\n'))!;
-    expect(b.findings.first, 'hrvLow');
-    expect(b.why, startsWith('sleep HRV 39'));
-    expect(b.why, contains('against your 7-day average of 47'));
-    // Commas would break the line format; they are dropped from free text.
-    expect(b.session, 'lower body strength 45 min in the build phase');
-    final text = b.toModelText();
-    expect(text, contains('Why: sleep HRV 39'));
-    expect(text, contains("Today's session: lower body strength 45 min"));
-    expect(text, contains('Next goal: A goal trail running 100 km'));
-    expect(text, contains('Yesterday: trail running 120 min'));
-  });
+  test(
+    'the brief gives the model the why, the session, the goal and yesterday',
+    () {
+      // HRV 39 against about 47: the briefing says why, with that one figure,
+      // and what today's session does for the next goal.
+      final lines = MetricAnalysis(DateTime(2026, 10, 28, 21)).lines(
+        hrv: [
+          _row(0, hrv: 39, rhr: 48, stress: 20, skin: 0),
+          for (var i = 1; i <= 8; i++)
+            _row(i, hrv: 47, rhr: 48, stress: 20, skin: 0),
+        ],
+        sleep: const [],
+        wellness: const [],
+        plannedToday: const ['strength/45'],
+        session: 'lower body strength 45 min, in the build phase',
+        goal: 'A goal trail running 100 km in 12 weeks',
+        yesterday: 'trail running 120 min',
+      );
+      final b = BriefingBrief.parse(lines.join('\n'))!;
+      expect(b.findings.first, 'hrvLow');
+      expect(b.why, startsWith('sleep HRV 39'));
+      expect(b.why, contains('against your 7-day average of 47'));
+      // Commas would break the line format; they are dropped from free text.
+      expect(b.session, 'lower body strength 45 min in the build phase');
+      final text = b.toModelText();
+      expect(text, contains('Why: sleep HRV 39'));
+      expect(text, contains("Today's session: lower body strength 45 min"));
+      expect(text, contains('Next goal: A goal trail running 100 km'));
+      expect(text, contains('Yesterday: trail running 120 min'));
+    },
+  );
 }

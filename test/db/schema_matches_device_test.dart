@@ -36,10 +36,9 @@ void main() {
     try {
       await db.validateDatabaseSchema();
     } on SchemaMismatch catch (e) {
-      final diffs = RegExp(r'([a-z_0-9]+):\s*\n\s*Not equal')
-          .allMatches(e.toString())
-          .map((m) => m.group(1))
-          .toSet();
+      final diffs = RegExp(
+        r'([a-z_0-9]+):\s*\n\s*Not equal',
+      ).allMatches(e.toString()).map((m) => m.group(1)).toSet();
       expect(diffs, {
         'vo2max_cycling',
         'moving_duration_seconds',

@@ -181,65 +181,77 @@ void main() {
     },
   );
 
-  test('indoor workout completes a planned session and keeps original over a cloud copy', () async {
-    await db
-        .into(db.trainingSessions)
-        .insert(
-          TrainingSessionsCompanion.insert(
-            id: 'plan-session',
-            planId: 'plan',
-            athleteId: 'self',
-            sessionDate: DateTime.utc(2026, 11, 5),
-            sessionNumber: 1,
-            weekNumber: 1,
-            sport: 'cycling_road',
-            sessionType: 'endurance',
-            phase: 'base',
-            primaryZone: 2,
-            title: 'Indoor intervals',
-            plannedDurationMin: 30,
-            plannedTrimp: 20,
-            sessionLevel: 1,
-          ),
-        );
-    final c = indoor(sessionId: 'plan-session');
-    await db
-        .into(db.activityRecords)
-        .insert(
-          ActivityRecordsCompanion.insert(
-            activityId: 'cloud-copy',
-            name: 'Cloud bike ride',
-            type: 'cycling',
-            startDate: c.startedAt,
-            durationSeconds: 40,
-            source: const Value('garmin_api'),
-          ),
-        );
-    final ecg = EcgStorageService(db);
-    final ecgId = await ecg.begin(
-      deviceId: 'h10',
-      deviceName: 'Polar H10',
-      rate: 130,
-      resolution: 14,
-      activityId: 'cloud-copy',
-    );
-    await IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]);
-    expect(
-      (await db.select(db.trainingSessions).getSingle()).status,
-      'completed',
-    );
-    expect((await db.select(db.sessionActuals).getSingle()).activityId, c.id);
-    expect((await db.select(db.activityRecords).getSingle()).activityId, c.id);
-    expect((await db.select(db.ecgRecordings).getSingle()).activityId, c.id);
-    await db.deleteActivityByUser(c.id);
-    expect(await db.select(db.indoorRecordings).get(), isEmpty);
-    expect((await db.select(db.ecgRecordings).getSingle()).activityId, isNull);
-    expect((await db.select(db.ecgRecordings).getSingle()).recordingId, ecgId);
-    await expectLater(
-      IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]),
-      throwsStateError,
-    );
-  });
+  test(
+    'indoor workout completes a planned session and keeps original over a cloud copy',
+    () async {
+      await db
+          .into(db.trainingSessions)
+          .insert(
+            TrainingSessionsCompanion.insert(
+              id: 'plan-session',
+              planId: 'plan',
+              athleteId: 'self',
+              sessionDate: DateTime.utc(2026, 11, 5),
+              sessionNumber: 1,
+              weekNumber: 1,
+              sport: 'cycling_road',
+              sessionType: 'endurance',
+              phase: 'base',
+              primaryZone: 2,
+              title: 'Indoor intervals',
+              plannedDurationMin: 30,
+              plannedTrimp: 20,
+              sessionLevel: 1,
+            ),
+          );
+      final c = indoor(sessionId: 'plan-session');
+      await db
+          .into(db.activityRecords)
+          .insert(
+            ActivityRecordsCompanion.insert(
+              activityId: 'cloud-copy',
+              name: 'Cloud bike ride',
+              type: 'cycling',
+              startDate: c.startedAt,
+              durationSeconds: 40,
+              source: const Value('garmin_api'),
+            ),
+          );
+      final ecg = EcgStorageService(db);
+      final ecgId = await ecg.begin(
+        deviceId: 'h10',
+        deviceName: 'Polar H10',
+        rate: 130,
+        resolution: 14,
+        activityId: 'cloud-copy',
+      );
+      await IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]);
+      expect(
+        (await db.select(db.trainingSessions).getSingle()).status,
+        'completed',
+      );
+      expect((await db.select(db.sessionActuals).getSingle()).activityId, c.id);
+      expect(
+        (await db.select(db.activityRecords).getSingle()).activityId,
+        c.id,
+      );
+      expect((await db.select(db.ecgRecordings).getSingle()).activityId, c.id);
+      await db.deleteActivityByUser(c.id);
+      expect(await db.select(db.indoorRecordings).get(), isEmpty);
+      expect(
+        (await db.select(db.ecgRecordings).getSingle()).activityId,
+        isNull,
+      );
+      expect(
+        (await db.select(db.ecgRecordings).getSingle()).recordingId,
+        ecgId,
+      );
+      await expectLater(
+        IndoorRecordingService(db).save(c, zones: [90, 110, 130, 150, 170]),
+        throwsStateError,
+      );
+    },
+  );
 
   test('a phone recording with GPS keeps its climb from the altitude, and an '
       'older one without a stored climb gets it when read', () async {
@@ -273,66 +285,74 @@ void main() {
     expect(decodeActivityRecord(older).elevationGain, 40);
   });
 
-  test('portable backup restores ECG originals, device timestamps and indoor checkpoints', () async {
-    final repo = EcgStorageService(db);
-    final id = await repo.begin(
-      deviceId: 'h10',
-      deviceName: 'Polar H10',
-      rate: 130,
-      resolution: 14,
-    );
-    await repo.append(
-      id,
-      [
-        const EcgChunk(
-          offsetUs: 0,
-          microvolts: [-11, 22, 33],
-          deviceLastSampleNs: 599616023171427290,
-        ),
-      ],
-      0,
-      count: 3,
-      durationMs: 23,
-      gaps: 0,
-    );
-    await repo.finish(id, interrupted: true);
-    await repo.import(
-      'report.pdf',
-      Uint8List.fromList(ascii.encode('%PDF-1.7\nreport\n%%EOF')),
-      at: DateTime.utc(2026),
-      source: 'Garmin',
-    );
-    await IndoorRecordingService(db).checkpoint(indoor(), 'paused');
-    final archive = await BackupService(db).export(directory: dir);
-    final other = AppDatabase(NativeDatabase.memory());
-    addTearDown(other.close);
-    await BackupService(other).restore(await archive.readAsBytes());
-    expect(await other.select(other.ecgRecordings).get(), hasLength(2));
-    expect(
-      (await EcgStorageService(other).chunks(id)).single.deviceLastSampleNs,
-      599616023171427290,
-    );
-    expect(
-      (await IndoorRecordingService(other).load('ftms_original'))!
-          .distanceMeters,
-      200,
-    );
-    expect(
-      (await other.select(other.ecgRecordings).get())
-          .singleWhere((r) => r.kind == 'report')
-          .originalBase64,
-      isNotNull,
-    );
-  });
+  test(
+    'portable backup restores ECG originals, device timestamps and indoor checkpoints',
+    () async {
+      final repo = EcgStorageService(db);
+      final id = await repo.begin(
+        deviceId: 'h10',
+        deviceName: 'Polar H10',
+        rate: 130,
+        resolution: 14,
+      );
+      await repo.append(
+        id,
+        [
+          const EcgChunk(
+            offsetUs: 0,
+            microvolts: [-11, 22, 33],
+            deviceLastSampleNs: 599616023171427290,
+          ),
+        ],
+        0,
+        count: 3,
+        durationMs: 23,
+        gaps: 0,
+      );
+      await repo.finish(id, interrupted: true);
+      await repo.import(
+        'report.pdf',
+        Uint8List.fromList(ascii.encode('%PDF-1.7\nreport\n%%EOF')),
+        at: DateTime.utc(2026),
+        source: 'Garmin',
+      );
+      await IndoorRecordingService(db).checkpoint(indoor(), 'paused');
+      final archive = await BackupService(db).export(directory: dir);
+      final other = AppDatabase(NativeDatabase.memory());
+      addTearDown(other.close);
+      await BackupService(other).restore(await archive.readAsBytes());
+      expect(await other.select(other.ecgRecordings).get(), hasLength(2));
+      expect(
+        (await EcgStorageService(other).chunks(id)).single.deviceLastSampleNs,
+        599616023171427290,
+      );
+      expect(
+        (await IndoorRecordingService(
+          other,
+        ).load('ftms_original'))!.distanceMeters,
+        200,
+      );
+      expect(
+        (await other.select(other.ecgRecordings).get())
+            .singleWhere((r) => r.kind == 'report')
+            .originalBase64,
+        isNotNull,
+      );
+    },
+  );
 
   test(
     'schema 62 backups without new recording tables still restore',
     () async {
       final backup = await BackupService(db).export(directory: dir);
       final archive = ZipDecoder().decodeBytes(await backup.readAsBytes());
-      final payload = jsonDecode(
-        utf8.decode(archive.findFile('backup.json')!.content as List<int>),
-      ) as Map<String, dynamic>;
+      final payload =
+          jsonDecode(
+                utf8.decode(
+                  archive.findFile('backup.json')!.content as List<int>,
+                ),
+              )
+              as Map<String, dynamic>;
       payload['schema'] = 62;
       for (final table in [
         'ecg_recordings',

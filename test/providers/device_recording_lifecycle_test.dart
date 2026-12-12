@@ -159,27 +159,30 @@ void main() {
     },
   );
 
-  test('ECG disconnection commits partial samples once and releases capture ownership', () async {
-    final recorder = container.read(ecgRecorderProvider.notifier);
-    await recorder.start(strap);
-    await recorder.start(strap);
-    expect(ecg.starts, 1);
-    ecg.data.add(const EcgFrame(1000000000, [10, 20, 30]));
-    await Future<void>.delayed(Duration.zero);
-    ecg.data.addError(StateError('Sensor disconnected'));
-    await Future<void>.delayed(Duration.zero);
-    await recorder.stop(interrupted: true);
-    final row = await db.select(db.ecgRecordings).getSingle();
-    expect(row.status, 'interrupted');
-    expect(row.sampleCount, 3);
-    expect(await db.select(db.ecgSampleChunks).get(), hasLength(1));
-    expect(container.read(deviceRecordingOwnerProvider), isNull);
-    expect(container.read(ecgRecorderProvider).phase, EcgPhase.saved);
-    expect(
-      container.read(ecgRecorderProvider).error,
-      contains('Sensor disconnected'),
-    );
-  });
+  test(
+    'ECG disconnection commits partial samples once and releases capture ownership',
+    () async {
+      final recorder = container.read(ecgRecorderProvider.notifier);
+      await recorder.start(strap);
+      await recorder.start(strap);
+      expect(ecg.starts, 1);
+      ecg.data.add(const EcgFrame(1000000000, [10, 20, 30]));
+      await Future<void>.delayed(Duration.zero);
+      ecg.data.addError(StateError('Sensor disconnected'));
+      await Future<void>.delayed(Duration.zero);
+      await recorder.stop(interrupted: true);
+      final row = await db.select(db.ecgRecordings).getSingle();
+      expect(row.status, 'interrupted');
+      expect(row.sampleCount, 3);
+      expect(await db.select(db.ecgSampleChunks).get(), hasLength(1));
+      expect(container.read(deviceRecordingOwnerProvider), isNull);
+      expect(container.read(ecgRecorderProvider).phase, EcgPhase.saved);
+      expect(
+        container.read(ecgRecorderProvider).error,
+        contains('Sensor disconnected'),
+      );
+    },
+  );
 
   test(
     'cancelling during ECG connection cannot start a hidden recording',

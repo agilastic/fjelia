@@ -433,8 +433,9 @@ class _WeatherState extends ConsumerState<WeatherScreen> {
                 final daylight = rise != null && set != null
                     ? set.difference(rise)
                     : null;
-                final night = DateTime.parse(key)
-                    .add(const Duration(hours: 22));
+                final night = DateTime.parse(
+                  key,
+                ).add(const Duration(hours: 22));
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: Row(

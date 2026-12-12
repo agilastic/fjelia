@@ -32,8 +32,8 @@ class _FlutterSecureRenphoStorage implements RenphoStorage {
 /// and response payloads are AES-128/ECB encrypted JSON.
 class RenphoClient {
   RenphoClient({http.Client? client})
-      : _http = client ?? http.Client(),
-        _store = const _FlutterSecureRenphoStorage(FlutterSecureStorage());
+    : _http = client ?? http.Client(),
+      _store = const _FlutterSecureRenphoStorage(FlutterSecureStorage());
 
   final http.Client _http;
   // ignore: unused_field
@@ -52,11 +52,13 @@ class RenphoClient {
   /// AES key of the Renpho protocol (build-time secret).
   static Encrypter get _encrypter {
     if (!Secrets.hasRenpho) throw Secrets.missing('Renpho');
-    return Encrypter(AES(
-      Key.fromUtf8(Secrets.renphoAesKey),
-      mode: AESMode.ecb,
-      padding: 'PKCS7',
-    ));
+    return Encrypter(
+      AES(
+        Key.fromUtf8(Secrets.renphoAesKey),
+        mode: AESMode.ecb,
+        padding: 'PKCS7',
+      ),
+    );
   }
 
   Future<bool> get isLoggedIn async =>
@@ -91,9 +93,9 @@ class RenphoClient {
         ],
       },
     };
-    final json = await _post('renpho-aggregation/user/login',
-        {'encryptData': _encryptJson(payload)},
-        auth: false);
+    final json = await _post('renpho-aggregation/user/login', {
+      'encryptData': _encryptJson(payload),
+    }, auth: false);
     _checkResponse(json, 'Login');
 
     final data = _decryptData(json['data'] as String);
@@ -138,7 +140,8 @@ class RenphoClient {
     for (final scale in scales) {
       final table = scale['tableName'] as String?;
       final count = (scale['count'] as num?)?.toInt() ?? 0;
-      final bodyComp = scale['bodyCompositionScale'] == true ||
+      final bodyComp =
+          scale['bodyCompositionScale'] == true ||
           scale['bodyCompositionScaleImpedanceExists'] == true;
       final userIds =
           (scale['userIds'] as List?)?.map((e) => '$e').toList() ?? const [];
@@ -146,8 +149,10 @@ class RenphoClient {
       if (scaleUid == null || !userIds.contains('$scaleUid')) {
         scaleUid = userIds.isNotEmpty ? int.tryParse(userIds.first) : uid;
       }
-      log('[Renpho] scale: table=$table count=$count bodyComp=$bodyComp '
-          'scaleUserIds=$userIds uid=$scaleUid');
+      log(
+        '[Renpho] scale: table=$table count=$count bodyComp=$bodyComp '
+        'scaleUserIds=$userIds uid=$scaleUid',
+      );
       if (table == null || scaleUid == null) continue;
 
       if (bodyComp) {
@@ -156,14 +161,20 @@ class RenphoClient {
       all.addAll(await getMeasurements(table, count, scaleUid));
     }
 
-    all.sort((a, b) => (a.timestamp.millisecondsSinceEpoch ~/ 1000)
-        .compareTo(b.timestamp.millisecondsSinceEpoch ~/ 1000));
+    all.sort(
+      (a, b) => (a.timestamp.millisecondsSinceEpoch ~/ 1000).compareTo(
+        b.timestamp.millisecondsSinceEpoch ~/ 1000,
+      ),
+    );
     log('[Renpho] getAllMeasurements: ${all.length} measurements');
     return all;
   }
 
   Future<List<RenphoMeasurement>> getMeasurements(
-      String table, int total, int userId) async {
+    String table,
+    int total,
+    int userId,
+  ) async {
     final result = <RenphoMeasurement>[];
     var page = 1;
     while (true) {
@@ -186,21 +197,25 @@ class RenphoClient {
   }
 
   Future<List<RenphoMeasurement>> getBodyCompositionMeasurements(
-      String table, int userId) async {
+    String table,
+    int userId,
+  ) async {
     final result = <RenphoMeasurement>[];
     var page = 1;
     while (true) {
       // ignore: avoid_print
       print('[Renpho] getBodyCompositionMeasurements: table=$table page=$page');
-      final json =
-          await _post('RenphoHealth/scale/queryBodyCompositionMeasureData', {
-        'encryptData': _encryptJson({
-          'pageNum': page,
-          'pageSize': _pageSize,
-          'userIds': ['$userId'],
-          'tableName': table,
-        }),
-      });
+      final json = await _post(
+        'RenphoHealth/scale/queryBodyCompositionMeasureData',
+        {
+          'encryptData': _encryptJson({
+            'pageNum': page,
+            'pageSize': _pageSize,
+            'userIds': ['$userId'],
+            'tableName': table,
+          }),
+        },
+      );
       _checkResponse(json, 'BodyCompositionMeasurements page $page');
       final records = _extractRecords(_decryptData(json['data'] as String));
       result.addAll(records.map(RenphoMeasurement.fromJson));
@@ -224,8 +239,10 @@ class RenphoClient {
         final decrypted = data is String ? _decryptData(data) : null;
         _checkResponse(json, 'GetDeviceInfo');
         if (decrypted != null && decrypted['scale'] is List) {
-          log('[Renpho] getDeviceInfo: scales='
-              '${(decrypted['scale'] as List).length}');
+          log(
+            '[Renpho] getDeviceInfo: scales='
+            '${(decrypted['scale'] as List).length}',
+          );
           return decrypted;
         }
         fallback ??= decrypted;
@@ -260,8 +277,11 @@ class RenphoClient {
     }
   }
 
-  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body,
-      {bool auth = true}) async {
+  Future<Map<String, dynamic>> _post(
+    String path,
+    Map<String, dynamic> body, {
+    bool auth = true,
+  }) async {
     final uri = Uri.parse('$_baseUrl/$path');
     final headers = {'Content-Type': 'application/json'};
     if (auth) {
@@ -273,13 +293,19 @@ class RenphoClient {
     headers['appVersion'] = _appVersion;
     headers['platform'] = 'android';
 
-    final response =
-        await _http.post(uri, headers: headers, body: jsonEncode(body));
+    final response = await _http.post(
+      uri,
+      headers: headers,
+      body: jsonEncode(body),
+    );
     log('[Renpho] POST $path → ${response.statusCode}');
     final decoded = jsonDecode(response.body);
     if (decoded is Map<String, dynamic>) return decoded;
-    throw RenphoApiException(path, 'Unexpected response',
-        code: response.statusCode);
+    throw RenphoApiException(
+      path,
+      'Unexpected response',
+      code: response.statusCode,
+    );
   }
 
   static void _checkResponse(Map<String, dynamic> json, String operation) {
@@ -296,11 +322,13 @@ class RenphoClient {
   String _encryptJson(Object payload) =>
       base64.encode(_encrypter.encrypt(jsonEncode(payload)).bytes);
 
-  Map<String, dynamic> _encryptEmptyObject() =>
-      {'encryptData': _encryptJson(<String, dynamic>{})};
+  Map<String, dynamic> _encryptEmptyObject() => {
+    'encryptData': _encryptJson(<String, dynamic>{}),
+  };
 
-  Map<String, dynamic> _encryptEmptyBytes() =>
-      {'encryptData': _encryptEmptyBytePayload()};
+  Map<String, dynamic> _encryptEmptyBytes() => {
+    'encryptData': _encryptEmptyBytePayload(),
+  };
 
   String _encryptEmptyBytePayload() =>
       base64.encode(_encrypter.encryptBytes(Uint8List(0)).bytes);

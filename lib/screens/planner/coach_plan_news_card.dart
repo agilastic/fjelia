@@ -39,8 +39,9 @@ class _Card extends ConsumerWidget {
 
   String _line(BuildContext context, PlanNews n) {
     final l10n = context.l10n;
-    final day = DateFormat.MMMEd(Localizations.localeOf(context).toString())
-        .format;
+    final day = DateFormat.MMMEd(
+      Localizations.localeOf(context).toString(),
+    ).format;
     String on(DateTime? d) => d == null ? '' : day(d);
     return switch (n.kind) {
       PlanNewsKind.added => l10n.coachPlanAdded(n.title, on(n.to)),

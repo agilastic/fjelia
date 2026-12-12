@@ -120,8 +120,9 @@ void main() {
       const text =
           'Dein Schlaf war kurz. Halte den Lauf und das Krafttraining locker';
       String? source;
-      final reply = await _client(_Reply(text))
-          .sendBriefing(_settings, _context(), onSource: (s) => source = s);
+      final reply = await _client(
+        _Reply(text),
+      ).sendBriefing(_settings, _context(), onSource: (s) => source = s);
       expect(reply, '$text. Für heute sind 2 Einheiten geplant.');
       expect(source, isNot(briefingRulesSource));
     },
@@ -137,8 +138,9 @@ void main() {
     ]) {
       setActiveLocale(Locale(locale));
       String? source;
-      final reply = await _client(_Reply(text))
-          .sendBriefing(_settings, _context(), onSource: (s) => source = s);
+      final reply = await _client(
+        _Reply(text),
+      ).sendBriefing(_settings, _context(), onSource: (s) => source = s);
       expect(reply, isNot(contains(text)), reason: locale);
       expect(reply, contains(tr.briefPlannedTodayCount(2)), reason: locale);
       expect(source, briefingRulesSource, reason: locale);

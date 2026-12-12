@@ -100,9 +100,9 @@ void main() {
       db,
       PlanSessionActions(db, garminProviders(db, FakeWorkoutGarmin())),
     );
-    final inRange = (await generate(existing: planId))
-        .where((s) => within(s, day(21), day(27)))
-        .toList();
+    final inRange = (await generate(
+      existing: planId,
+    )).where((s) => within(s, day(21), day(27))).toList();
     expect(inRange, isNotEmpty);
     final cancelled = await absences.add(
       kind: 'vacation',

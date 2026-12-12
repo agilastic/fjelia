@@ -236,8 +236,10 @@ void main() {
 
   test('a corrected log changes the fingerprint (STR-A36)', () {
     final before = _eval(qualifying).fingerprint;
-    final after = _eval([_session('a2', d2, revision: 2), _session('a1', d1)])
-        .fingerprint;
+    final after = _eval([
+      _session('a2', d2, revision: 2),
+      _session('a1', d1),
+    ]).fingerprint;
     expect(after, isNot(before));
   });
 
@@ -378,14 +380,9 @@ void main() {
         // Deleting a supporting activity does not undo the accepted target.
         await db.deleteActivityById('a2');
         expect(
-          (await repo.loadPlan(owner))!
-              .plan
-              .exercises
-              .single
-              .sets
-              .first
-              .load
-              ?.kg,
+          (await repo.loadPlan(
+            owner,
+          ))!.plan.exercises.single.sets.first.load?.kg,
           72.5,
         );
       },

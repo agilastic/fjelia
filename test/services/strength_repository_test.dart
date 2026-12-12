@@ -103,13 +103,9 @@ void main() {
         expect(loaded.plan.exercises.single.sets.first.load?.kg, 70);
         // The earlier revision stays readable for comparisons.
         expect(
-          (await repo.revision(first.revisionId))!
-              .plan
-              .exercises
-              .single
-              .sets
-              .first
-              .load,
+          (await repo.revision(
+            first.revisionId,
+          ))!.plan.exercises.single.sets.first.load,
           isNull,
         );
       },

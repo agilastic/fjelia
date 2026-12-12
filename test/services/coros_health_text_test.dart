@@ -25,7 +25,8 @@ Awake Count (>5 min): 1
 Main Sleep Window: 2026-11-03 23:40 - 2026-11-04 07:00
 Naps Total: 10 min''';
 
-const _daily = '''Daily Health Data — Last 2 days | Resting HR: 50 bpm | HRV Baseline: 40 ms
+const _daily =
+    '''Daily Health Data — Last 2 days | Resting HR: 50 bpm | HRV Baseline: 40 ms
 Note: sleep entries are dated by their wake-up day.
 
 --- 20261103 ---

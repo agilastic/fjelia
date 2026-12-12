@@ -101,9 +101,7 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
                   if (change != null) ...[
                     StatusWord(
                       '${change > 0 ? '+' : ''}${change.round()}%',
-                      color: current > limit
-                          ? const Color(0xFFFFB13D)
-                          : mint,
+                      color: current > limit ? const Color(0xFFFFB13D) : mint,
                     ),
                     const SizedBox(height: 8),
                   ],

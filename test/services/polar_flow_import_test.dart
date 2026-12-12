@@ -245,8 +245,9 @@ void main() {
       client: PolarFlowWebClient(client: _flow()),
     );
     expect(
-      (await db.getActivitiesInRange(3100))
-          .where((a) => a.activityId == 'polar_flow_777'),
+      (await db.getActivitiesInRange(
+        3100,
+      )).where((a) => a.activityId == 'polar_flow_777'),
       hasLength(1),
     );
 

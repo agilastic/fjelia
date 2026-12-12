@@ -7119,7 +7119,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$n sesiones que moviste caen en un día de evento o en el descanso previo. El plan las deja donde las pusiste.',
-      one: '1 sesión que moviste cae en un día de evento o en el descanso previo. El plan la deja donde la pusiste.',
+      one:
+          '1 sesión que moviste cae en un día de evento o en el descanso previo. El plan la deja donde la pusiste.',
     );
     return '$_temp0';
   }
@@ -7131,7 +7132,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Se quitaron $n sesiones porque los entrenos elegidos duraban más que el tiempo que quedaba en la semana.',
-      one: 'Se quitó 1 sesión porque el entreno elegido duraba más que el tiempo que quedaba en la semana.',
+      one:
+          'Se quitó 1 sesión porque el entreno elegido duraba más que el tiempo que quedaba en la semana.',
     );
     return '$_temp0';
   }
@@ -7143,7 +7145,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$n sesiones duras que moviste caen en los días suaves tras un evento. El plan las deja donde las pusiste.',
-      one: '1 sesión dura que moviste cae en los días suaves tras un evento. El plan la deja donde la pusiste.',
+      one:
+          '1 sesión dura que moviste cae en los días suaves tras un evento. El plan la deja donde la pusiste.',
     );
     return '$_temp0';
   }

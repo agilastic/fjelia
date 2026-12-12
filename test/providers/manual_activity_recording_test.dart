@@ -625,15 +625,18 @@ void main() {
       expect(background.owners, isEmpty);
     },
   );
-  test('Android notification Stop saves the activity and releases background resources', () async {
-    background.clock = 10000;
-    await recorder.startManual(type: 'running', name: 'Run');
-    background.clock = 20000;
-    background.commands.add('stop');
-    await Future<void>.delayed(const Duration(milliseconds: 80));
-    expect(container.read(indoorRecorderProvider).phase, IndoorPhase.saved);
-    expect(await db.select(db.activityRecords).get(), hasLength(1));
-    expect(background.owners, isEmpty);
-    expect(container.read(deviceRecordingOwnerProvider), isNull);
-  });
+  test(
+    'Android notification Stop saves the activity and releases background resources',
+    () async {
+      background.clock = 10000;
+      await recorder.startManual(type: 'running', name: 'Run');
+      background.clock = 20000;
+      background.commands.add('stop');
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect(container.read(indoorRecorderProvider).phase, IndoorPhase.saved);
+      expect(await db.select(db.activityRecords).get(), hasLength(1));
+      expect(background.owners, isEmpty);
+      expect(container.read(deviceRecordingOwnerProvider), isNull);
+    },
+  );
 }

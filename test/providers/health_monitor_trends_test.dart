@@ -36,9 +36,7 @@ void main() {
       overrides: [
         hrvForDateProvider.overrideWith((ref, date) async => current),
         hrvRangeProvider.overrideWith((ref, days) async => history),
-        hrvSameSourceHistoryProvider.overrideWith(
-          (ref, date) async => history,
-        ),
+        hrvSameSourceHistoryProvider.overrideWith((ref, date) async => history),
       ],
     );
     addTearDown(container.dispose);
