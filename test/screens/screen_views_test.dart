@@ -1131,18 +1131,21 @@ void main() {
     'Health Monitor shows one value per metric with the source device below it',
     (tester) async {
       final day = DateTime(2026, 12, 11);
-      // HRV from Garmin, resting heart rate and skin temperature from Ownoop:
-      // each metric keeps its own leading source.
+      // Both devices have a whole night: the cards show one of them whole,
+      // never Garmin's HRV beside the strap's resting heart rate.
       await db.upsertHrv(
         HrvRecordsCompanion(
           date: Value(day),
           hrvLastNight: const Value(55),
+          restingHeartRate: const Value(52),
+          skinTempDelta: const Value(.1),
           source: const Value('garmin'),
         ),
       );
       await db.upsertHrv(
         HrvRecordsCompanion(
           date: Value(day),
+          hrvLastNight: const Value(61),
           restingHeartRate: const Value(48),
           skinTempDelta: const Value(.2),
           source: const Value('whoop'),
@@ -1164,12 +1167,21 @@ void main() {
         ),
       );
       // One value, and the source device below — no second device's value.
-      expect(card(HealthMetric.hrv).value, '55');
-      expect(card(HealthMetric.hrv).helper, 'Garmin');
-      expect(card(HealthMetric.rhr).value, '48');
-      expect(card(HealthMetric.rhr).helper, 'Ownoop');
-      expect(card(HealthMetric.skinTemperature).value, '+0.2');
-      expect(card(HealthMetric.skinTemperature).helper, 'Ownoop');
+      final shown = [
+        for (final m in [
+          HealthMetric.hrv,
+          HealthMetric.rhr,
+          HealthMetric.skinTemperature,
+        ])
+          (card(m).value, card(m).helper),
+      ];
+      expect(
+        shown,
+        anyOf([
+          [('55', 'Garmin'), ('52', 'Garmin'), ('+0.1', 'Garmin')],
+          [('61', 'Ownoop'), ('48', 'Ownoop'), ('+0.2', 'Ownoop')],
+        ]),
+      );
       expect(tester.takeException(), isNull);
     },
   );

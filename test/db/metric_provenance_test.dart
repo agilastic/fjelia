@@ -11,7 +11,9 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  test('partial device writes retain origins of untouched metrics', () async {
+  // Night values (HRV, resting heart rate, SpO2, breathing, stress, skin
+  // temperature) come whole from one device: the highest-ranked with a night.
+  test('a night is not put together from two devices', () async {
     await db.upsertHrv(
       HrvRecordsCompanion(
         date: Value(day),
@@ -29,16 +31,21 @@ void main() {
     );
     final row = (await db.getHrvForDate(day))!;
     expect(row.hrvLastNight, 42);
-    expect(row.spo2, 98);
-    expect(row.source, 'mixed');
+    expect(row.spo2, isNull, reason: 'the bracelet has none; not Garmin\'s');
+    expect(row.source, 'hilo_ble');
     final origins = await db.getMetricOrigins('hrv_records', day);
     expect(origins['hrv_last_night']!.source, 'hilo_ble');
-    expect(origins['spo2']!.source, 'garmin_api');
-    expect(origins['spo2']!.quality, 'observed');
+    expect(origins['hrv_last_night']!.quality, 'derived');
+    expect(origins.containsKey('spo2'), isFalse);
+    // Garmin's own night is kept under Garmin.
+    final garmin = (await db.select(db.hrvNightSources).get()).firstWhere(
+      (n) => n.source == 'garmin_api',
+    );
+    expect([garmin.rmssd, garmin.spo2], [38, 98]);
   });
 
   test(
-    'lower priority may fill a missing field but cannot overwrite a higher one',
+    'a lower-ranked device neither fills nor overwrites the leading night',
     () async {
       await db.upsertHrv(
         HrvRecordsCompanion(
@@ -57,10 +64,10 @@ void main() {
       );
       final row = (await db.getHrvForDate(day))!;
       expect(row.hrvLastNight, 42);
-      expect(row.restingHeartRate, 47);
+      expect(row.restingHeartRate, isNull);
       final origins = await db.getMetricOrigins('hrv_records', day);
       expect(origins['hrv_last_night']!.source, 'hilo_ble');
-      expect(origins['resting_heart_rate']!.source, 'garmin_api');
+      expect(origins.containsKey('resting_heart_rate'), isFalse);
     },
   );
 

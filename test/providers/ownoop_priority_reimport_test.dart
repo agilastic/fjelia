@@ -254,9 +254,6 @@ void main() {
 
   testWidgets(
     'the Health Monitor cards show the leading device, and switch with the order',
-    // Fails today on purpose: a night is not yet stored whole per device.
-    // Switched on with steps 2-4 of the provider plan.
-    skip: true,
     (tester) async {
       tester.view.physicalSize = const Size(393, 1200);
       tester.view.devicePixelRatio = 1;
@@ -270,7 +267,7 @@ void main() {
           HrvRecordsCompanion(
             date: Value(wakeDay),
             hrvLastNight: const Value(50),
-            restingHeartRate: const Value(52),
+            restingHeartRate: const Value(58),
             skinTempDelta: const Value(.1),
             spo2: const Value(97),
             source: const Value('garmin_api'),
@@ -326,23 +323,32 @@ void main() {
         for (final m in HealthMetric.values) m: healthMetricLabel(en, m),
       };
 
-      for (final (first, name, rhr, hrv, skin) in [
-        ('whoop', 'Ownoop', '45', '60', '+0.4'),
-        ('garmin_api', 'Garmin', '52', '50', '+0.1'),
-        ('whoop', 'Ownoop', '45', '60', '+0.4'),
+      for (final (first, name) in [
+        ('whoop', 'Ownoop'),
+        ('garmin_api', 'Garmin'),
+        ('whoop', 'Ownoop'),
       ]) {
         await lead(first);
+        // The leader's own night, as its device row holds it (the strap's
+        // is read again from its archive on every change of order).
+        final own = (await tester.runAsync(
+          () => (db.select(
+            db.hrvNightSources,
+          )..where((t) => t.source.equals(first))).getSingle(),
+        ))!;
         for (final (metric, value) in [
-          (HealthMetric.rhr, rhr),
-          (HealthMetric.hrv, hrv),
+          (HealthMetric.rhr, '${own.restingHr!.round()}'),
+          (HealthMetric.hrv, '${own.rmssd!.round()}'),
+          (HealthMetric.skinTemperature, '+${own.skinTempDelta}'),
         ]) {
-          final card0 = card(labels[metric]!);
-          expect(card0.value, value, reason: '$metric with $first leading');
-          expect(card0.helper, name, reason: '$metric with $first leading');
+          final shown = card(labels[metric]!);
+          expect(shown.value, value, reason: '$metric with $first leading');
+          expect(shown.helper, name, reason: '$metric with $first leading');
         }
       }
-      // What the strap does not measure stays with the device that has it.
-      expect(card(labels[HealthMetric.spo2]!).helper, 'Garmin');
+      // The night is one device's: with the strap leading, what it does not
+      // measure is empty, not Garmin's.
+      expect(card(labels[HealthMetric.spo2]!).helper, en.metricNoReading);
     },
   );
 }
