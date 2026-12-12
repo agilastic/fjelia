@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../providers/source_priority_provider.dart';
+import 'package:fjelia_core/services/data_providers.dart';
 import '../../providers/health_connect_provider.dart';
 import '../../providers/sync_provider.dart';
 import '../../providers/hilo_sync_provider.dart';
@@ -328,19 +329,9 @@ class SourcePriorityPage extends ConsumerWidget {
                               dense: true,
                               leading: Text('${i + 1}'),
                               title: Text(
-                                {
-                                      'health_connect':
-                                          context.l10n.appleHealth,
-                                      'aktiia': context.l10n.hilo,
-                                      'hilo_ble': context.l10n.hiloBle,
-                                      'garmin_api': context.l10n.garminApi,
-                                      'renpho': context.l10n.renphoScale,
-                                      'fjelia_ecg': 'Fjelia · H10',
-                                      'whoop': 'Ownoop',
-                                      'ownoop': 'Ownoop',
-                                      'noop': 'Ownoop',
-                                    }[source] ??
-                                    source,
+                                source == 'renpho'
+                                    ? context.l10n.renphoScale
+                                    : providerListName(source),
                               ),
                               trailing: ReorderableDragStartListener(
                                 index: i,

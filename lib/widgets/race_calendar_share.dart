@@ -544,9 +544,9 @@ class _Tickets extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  DateFormat('dd MMM')
-                                      .format(r.date)
-                                      .toUpperCase(),
+                                  DateFormat(
+                                    'dd MMM',
+                                  ).format(r.date).toUpperCase(),
                                   style: _mono.copyWith(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,

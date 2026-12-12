@@ -226,8 +226,9 @@ class _AbsenceState extends ConsumerState<AbsenceSheet> {
                             height: 28,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: absenceColor(a.kind)
-                                  .withValues(alpha: .16),
+                              color: absenceColor(
+                                a.kind,
+                              ).withValues(alpha: .16),
                             ),
                             child: Icon(
                               absenceIcon(a.kind),

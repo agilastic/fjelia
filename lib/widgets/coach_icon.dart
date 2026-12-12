@@ -48,15 +48,9 @@ class _CoachPainter extends CustomPainter {
       Path()
         ..moveTo(3, 22)
         ..lineTo(3, 20.2)
-        ..arcToPoint(
-          const Offset(9.4, 14.2),
-          radius: const Radius.circular(6),
-        )
+        ..arcToPoint(const Offset(9.4, 14.2), radius: const Radius.circular(6))
         ..lineTo(12.6, 14.2)
-        ..arcToPoint(
-          const Offset(19, 20.2),
-          radius: const Radius.circular(6),
-        )
+        ..arcToPoint(const Offset(19, 20.2), radius: const Radius.circular(6))
         ..lineTo(19, 22),
       line,
     );

@@ -53,9 +53,9 @@ class ConnectionCard extends StatelessWidget {
               connected ? context.l10n.manage : context.l10n.connect,
               style: const TextStyle(color: mint, fontSize: 11),
             ),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => screen)),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => screen)),
     ),
   );
 }

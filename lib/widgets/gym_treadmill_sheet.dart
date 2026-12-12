@@ -156,8 +156,9 @@ class _GymTreadmillState extends ConsumerState<GymTreadmillSheet> {
                                   '${dir.path}/fjelia-equipment-services.json',
                                 );
                                 await file.writeAsString(
-                                  const JsonEncoder.withIndent('  ')
-                                      .convert(found.toJson()),
+                                  const JsonEncoder.withIndent(
+                                    '  ',
+                                  ).convert(found.toJson()),
                                 );
                                 if (context.mounted) {
                                   await shareRecordingFile(context, file.path);

@@ -7,25 +7,14 @@ import '../db/database.dart' show HrvNightSource;
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/day_data_provider.dart';
-import '../services/hilo_sleep_import.dart' show hiloSleepSource;
+import 'package:fjelia_core/services/data_providers.dart';
 import '../theme/fjelia_style.dart';
 import 'app_widgets.dart';
 import 'data_source_label.dart';
+import '../services/hilo_sleep_import.dart' show hiloSleepSource;
 
 /// A device's line color; the same device always gets the same one.
-Color deviceNightColor(String source) {
-  final s = source.toLowerCase();
-  if (s == 'fjelia_ecg') return const Color(0xFF00D4A0);
-  if (s == hiloSleepSource || s.contains('aktiia')) {
-    return const Color(0xFFF26DB8);
-  }
-  if (s.contains('garmin')) return const Color(0xFF4FA8FF);
-  if (s.contains('coros')) return const Color(0xFFFFB13D);
-  if (s.contains('polar')) return const Color(0xFFFF5A7A);
-  if (s.contains('suunto')) return const Color(0xFF9D7BFF);
-  if (s.contains('health')) return const Color(0xFFFF8A4D);
-  return const Color(0xFFC6FF4D);
-}
+Color deviceNightColor(String source) => Color(providerColor(source));
 
 /// One device's nights of a metric in view.
 class DeviceNights {

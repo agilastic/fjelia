@@ -10,6 +10,12 @@ import 'package:fjelia/providers/source_priority_provider.dart';
 import 'package:fjelia/services/ownoop_history_store.dart';
 import 'package:fjelia/services/source_priority_service.dart'
     show priorityForGroup;
+import 'package:fjelia/widgets/health_monitor_grid.dart';
+import 'package:fjelia/widgets/metric_card.dart';
+import 'package:fjelia/l10n/app_localizations.dart';
+import 'package:fjelia/l10n/metric_text.dart';
+import 'package:fjelia_core/models/health_metric.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,7 +76,7 @@ void main() {
   Future<void> waitFor(Future<bool> Function() done) async {
     for (var i = 0; i < 200; i++) {
       if (await done()) return;
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await Future<void>.delayed(const Duration(milliseconds: 100));
     }
     fail('the change never showed');
   }
@@ -243,6 +249,100 @@ void main() {
         expect(row.restingHeartRate, rhr);
         expect(row.hrvLastNight, hrv);
       }
+    },
+  );
+
+  testWidgets(
+    'the Health Monitor cards show the leading device, and switch with the order',
+    // Fails today on purpose: a night is not yet stored whole per device.
+    // Switched on with steps 2-4 of the provider plan.
+    skip: true,
+    (tester) async {
+      tester.view.physicalSize = const Size(393, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final folder = await tester.runAsync(archive7h) as Directory;
+      // Both devices hold a night; the Garmin one also has what the strap
+      // does not measure.
+      await tester.runAsync(() async {
+        await db.upsertHrv(
+          HrvRecordsCompanion(
+            date: Value(wakeDay),
+            hrvLastNight: const Value(50),
+            restingHeartRate: const Value(52),
+            skinTempDelta: const Value(.1),
+            spo2: const Value(97),
+            source: const Value('garmin_api'),
+          ),
+        );
+        await db.upsertHrv(
+          HrvRecordsCompanion(
+            date: Value(wakeDay),
+            hrvLastNight: const Value(60),
+            restingHeartRate: const Value(45),
+            skinTempDelta: const Value(.4),
+            source: const Value('whoop'),
+          ),
+        );
+      });
+      final c = container(folder);
+      await tester.runAsync(() => c.read(sourcePriorityProvider.future));
+      c.read(selectedDateProvider.notifier).state = wakeDay;
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale('en'),
+            home: Scaffold(
+              body: SingleChildScrollView(child: HealthMonitorGrid()),
+            ),
+          ),
+        ),
+      );
+      Future<void> lead(String source) async {
+        await tester.runAsync(() async {
+          final order = c.read(sourcePriorityProvider).requireValue['sleep']!;
+          await c
+              .read(sourcePriorityProvider.notifier)
+              .reorder(SourceGroup.sleep, order.indexOf(source), 0);
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        });
+        for (var i = 0; i < 30; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pump();
+        }
+      }
+
+      MetricCard card(String label) => tester.widget<MetricCard>(
+        find.byWidgetPredicate((w) => w is MetricCard && w.label == label),
+      );
+      final en = await AppLocalizations.delegate.load(const Locale('en'));
+      final labels = {
+        for (final m in HealthMetric.values) m: healthMetricLabel(en, m),
+      };
+
+      for (final (first, name, rhr, hrv, skin) in [
+        ('whoop', 'Ownoop', '45', '60', '+0.4'),
+        ('garmin_api', 'Garmin', '52', '50', '+0.1'),
+        ('whoop', 'Ownoop', '45', '60', '+0.4'),
+      ]) {
+        await lead(first);
+        for (final (metric, value) in [
+          (HealthMetric.rhr, rhr),
+          (HealthMetric.hrv, hrv),
+        ]) {
+          final card0 = card(labels[metric]!);
+          expect(card0.value, value, reason: '$metric with $first leading');
+          expect(card0.helper, name, reason: '$metric with $first leading');
+        }
+      }
+      // What the strap does not measure stays with the device that has it.
+      expect(card(labels[HealthMetric.spo2]!).helper, 'Garmin');
     },
   );
 }

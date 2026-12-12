@@ -4,6 +4,7 @@ import '../l10n/l10n_ext.dart';
 import 'package:flutter/material.dart';
 
 import 'data_source_label.dart';
+import 'package:fjelia_core/services/data_providers.dart';
 
 import 'package:intl/intl.dart' hide TextDirection;
 
@@ -50,7 +51,7 @@ String _clock(DateTime t) => DateFormat.jm().format(t.toLocal()).toLowerCase();
 
 String _sleepSourceLabel(BuildContext context, String source) =>
     // The H10's stages are estimated from its ECG.
-    source.toLowerCase() == 'fjelia_ecg'
+    canonicalProviderKey(source) == 'polar_h10'
     ? 'Fjelia · Polar H10 · ${context.l10n.estimated}'
     : dataSourceName(source);
 
