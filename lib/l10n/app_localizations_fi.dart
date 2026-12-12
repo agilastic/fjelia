@@ -7098,8 +7098,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n siirtämääsi harjoitusta on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää ne siihen, mihin ne laitoit.',
-      one:
-          '1 siirtämäsi harjoitus on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
+      one: '1 siirtämäsi harjoitus on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
     );
     return '$_temp0';
   }
@@ -7111,8 +7110,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n harjoitusta jätettiin pois, koska valitut harjoitukset olivat pidempiä kuin viikolle jäänyt aika.',
-      one:
-          '1 harjoitus jätettiin pois, koska valittu harjoitus oli pidempi kuin viikolle jäänyt aika.',
+      one: '1 harjoitus jätettiin pois, koska valittu harjoitus oli pidempi kuin viikolle jäänyt aika.',
     );
     return '$_temp0';
   }
@@ -7124,8 +7122,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n siirtämääsi kovaa harjoitusta on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää ne siihen, mihin ne laitoit.',
-      one:
-          '1 siirtämäsi kova harjoitus on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
+      one: '1 siirtämäsi kova harjoitus on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
     );
     return '$_temp0';
   }

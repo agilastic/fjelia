@@ -303,6 +303,9 @@ Future<int> importOwnoopNights(
       inputThrough = t;
     }
   }
+  // A noon-to-noon day the record has passed the end of is done, with or
+  // without a night: from the noon of the latest day on is what is open.
+  if (inputThrough != null) reached(_noonBefore(inputThrough));
   await db.saveDerivationMark(
     _source,
     _derivation,

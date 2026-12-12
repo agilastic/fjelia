@@ -7110,8 +7110,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$n sedute che hai spostato cadono in un giorno di gara o nel giorno di riposo precedente. Il piano le lascia dove le hai messe.',
-      one:
-          '1 seduta che hai spostato cade in un giorno di gara o nel giorno di riposo precedente. Il piano la lascia dove l’hai messa.',
+      one: '1 seduta che hai spostato cade in un giorno di gara o nel giorno di riposo precedente. Il piano la lascia dove l’hai messa.',
     );
     return '$_temp0';
   }
@@ -7123,8 +7122,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$n sedute sono state tolte perché gli allenamenti scelti duravano più del tempo rimasto nella settimana.',
-      one:
-          '1 seduta è stata tolta perché l’allenamento scelto durava più del tempo rimasto nella settimana.',
+      one: '1 seduta è stata tolta perché l’allenamento scelto durava più del tempo rimasto nella settimana.',
     );
     return '$_temp0';
   }
@@ -7136,8 +7134,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           '$n sedute intense che hai spostato cadono nei giorni facili dopo un evento. Il piano le lascia dove le hai messe.',
-      one:
-          '1 seduta intensa che hai spostato cade nei giorni facili dopo un evento. Il piano la lascia dove l’hai messa.',
+      one: '1 seduta intensa che hai spostato cade nei giorni facili dopo un evento. Il piano la lascia dove l’hai messa.',
     );
     return '$_temp0';
   }

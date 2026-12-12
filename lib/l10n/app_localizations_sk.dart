@@ -7097,8 +7097,7 @@ class AppLocalizationsSk extends AppLocalizations {
           '$n tréningov, ktoré ste presunuli, je v deň podujatia alebo v deň voľna pred ním. Plán ich nechá tam, kam ste ich dali.',
       few:
           '$n tréningy, ktoré ste presunuli, sú v deň podujatia alebo v deň voľna pred ním. Plán ich nechá tam, kam ste ich dali.',
-      one:
-          '1 tréning, ktorý ste presunuli, je v deň podujatia alebo v deň voľna pred ním. Plán ho nechá tam, kam ste ho dali.',
+      one: '1 tréning, ktorý ste presunuli, je v deň podujatia alebo v deň voľna pred ním. Plán ho nechá tam, kam ste ho dali.',
     );
     return '$_temp0';
   }
@@ -7112,8 +7111,7 @@ class AppLocalizationsSk extends AppLocalizations {
           '$n tréningov bolo vynechaných, pretože zvolené tréningy boli dlhšie ako zostávajúci čas v týždni.',
       few:
           '$n tréningy boli vynechané, pretože zvolené tréningy boli dlhšie ako zostávajúci čas v týždni.',
-      one:
-          '1 tréning bol vynechaný, pretože zvolený tréning bol dlhší ako zostávajúci čas v týždni.',
+      one: '1 tréning bol vynechaný, pretože zvolený tréning bol dlhší ako zostávajúci čas v týždni.',
     );
     return '$_temp0';
   }
@@ -7127,8 +7125,7 @@ class AppLocalizationsSk extends AppLocalizations {
           '$n náročných tréningov, ktoré ste presunuli, je v ľahkých dňoch po podujatí. Plán ich nechá tam, kam ste ich dali.',
       few:
           '$n náročné tréningy, ktoré ste presunuli, sú v ľahkých dňoch po podujatí. Plán ich nechá tam, kam ste ich dali.',
-      one:
-          '1 náročný tréning, ktorý ste presunuli, je v ľahkých dňoch po podujatí. Plán ho nechá tam, kam ste ho dali.',
+      one: '1 náročný tréning, ktorý ste presunuli, je v ľahkých dňoch po podujatí. Plán ho nechá tam, kam ste ho dali.',
     );
     return '$_temp0';
   }

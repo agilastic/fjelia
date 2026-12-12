@@ -8,6 +8,7 @@ import 'package:fjelia/services/ownoop_history_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/ownoop_archive.dart';
+import 'ownoop_protocol_test.dart' show ownoopTestHistory;
 
 /// The strap's nights are not worked out again from the whole archive after
 /// every sync: final nights stay, only new files and the open nights are
@@ -84,6 +85,44 @@ void main() {
         greaterThan(0),
       );
       expect(await strapDays(), hasLength(3));
+    },
+  );
+
+  test(
+    'a day without a night is done once the record passes its end',
+    () async {
+      addNight(0);
+      await importOwnoopNights(db, folder, now: after(0));
+      // Two days awake (no sleep state), each its own file: no night.
+      void addAwake(int n) =>
+          File('${device.path}/awake$n.json.gz').writeAsBytesSync(
+            gzip.encode(
+              utf8.encode(
+                jsonEncode({
+                  'family': 'whoop5',
+                  'frames': [
+                    for (var m = 0; m < 120; m++)
+                      base64Encode(
+                        ownoopTestHistory(
+                          ownoopArchiveFamily,
+                          at: bedOf(n).add(Duration(hours: 6, minutes: m)),
+                        ),
+                      ),
+                  ],
+                }),
+              ),
+            ),
+          );
+      addAwake(1);
+      await importOwnoopNights(db, folder, now: after(1));
+      addAwake(2);
+      await importOwnoopNights(db, folder, now: after(2));
+      // Without a night since the first, the first night's file is still not
+      // read: the days after it are done.
+      spoil(0);
+      addAwake(3);
+      await importOwnoopNights(db, folder, now: after(3));
+      expect(await strapDays(), hasLength(1));
     },
   );
 
