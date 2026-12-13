@@ -11936,4 +11936,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Til: næste vindue kl. $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Båndets optiske data slås til …';
 }

@@ -4917,5 +4917,6 @@
   "bpOwnoopTeacher": "Parelles Hilo: {have} de {need}. Arriben soles quan el pod i la polsera mesuren alhora.",
   "bpOwnoop247": "Ownoop tot el dia",
   "bpOwnoop247Hint": "Cada 30 min de dia, cada 60 min de nit, 2 min cada vegada; el pod mesura alhora.",
-  "bpOwnoop247Next": "Activat: proper interval a les {time}"
+  "bpOwnoop247Next": "Activat: proper interval a les {time}",
+  "bpOwnoopPreparing": "S'activen les dades òptiques de la polsera…"
 }

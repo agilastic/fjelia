@@ -6080,5 +6080,6 @@
   "bpOwnoopTeacher": "Pares Hilo: {have} de {need}. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo.",
   "bpOwnoop247": "Ownoop 24 horas",
   "bpOwnoop247Hint": "De dia a cada 30 min, de noite a cada 60 min, 2 min de cada vez; o pod mede junto.",
-  "bpOwnoop247Next": "Ligado: próxima janela às {time}"
+  "bpOwnoop247Next": "Ligado: próxima janela às {time}",
+  "bpOwnoopPreparing": "A ligar os dados óticos da pulseira…"
 }

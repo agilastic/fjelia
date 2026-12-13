@@ -12040,4 +12040,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'An: nächstes Fenster um $time';
   }
+
+  @override
+  String get bpOwnoopPreparing =>
+      'Optische Daten des Bands werden eingeschaltet …';
 }

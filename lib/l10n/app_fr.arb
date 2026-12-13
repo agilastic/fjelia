@@ -4917,5 +4917,6 @@
   "bpOwnoopTeacher": "Paires Hilo : {have} sur {need}. Elles viennent d'elles-mêmes quand le pod et le bracelet mesurent en même temps.",
   "bpOwnoop247": "Ownoop jour et nuit",
   "bpOwnoop247Hint": "Toutes les 30 min le jour, toutes les 60 min la nuit, 2 min à chaque fois ; le pod mesure en même temps.",
-  "bpOwnoop247Next": "Activé : prochaine fenêtre à {time}"
+  "bpOwnoop247Next": "Activé : prochaine fenêtre à {time}",
+  "bpOwnoopPreparing": "Activation des données optiques du bracelet…"
 }

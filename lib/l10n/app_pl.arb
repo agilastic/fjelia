@@ -6080,5 +6080,6 @@
   "bpOwnoopTeacher": "Pary Hilo: {have} z {need}. Powstają same, gdy pod i opaska mierzą jednocześnie.",
   "bpOwnoop247": "Ownoop całą dobę",
   "bpOwnoop247Hint": "W dzień co 30 min, w nocy co 60 min, po 2 min; pod mierzy równocześnie.",
-  "bpOwnoop247Next": "Włączone: następne okno o {time}"
+  "bpOwnoop247Next": "Włączone: następne okno o {time}",
+  "bpOwnoopPreparing": "Włączanie danych optycznych opaski…"
 }

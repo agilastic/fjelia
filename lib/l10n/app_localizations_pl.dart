@@ -12055,4 +12055,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Włączone: następne okno o $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Włączanie danych optycznych opaski…';
 }

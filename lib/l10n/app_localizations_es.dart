@@ -12016,4 +12016,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Activado: próximo intervalo a las $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Activando los datos ópticos de la pulsera…';
 }

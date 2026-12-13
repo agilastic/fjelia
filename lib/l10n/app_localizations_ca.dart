@@ -12026,4 +12026,8 @@ class AppLocalizationsCa extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Activat: proper interval a les $time';
   }
+
+  @override
+  String get bpOwnoopPreparing =>
+      'S\'activen les dades òptiques de la polsera…';
 }

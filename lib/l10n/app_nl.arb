@@ -6080,5 +6080,6 @@
   "bpOwnoopTeacher": "Hilo-paren: {have} van {need}. Ze ontstaan vanzelf als de pod en de band tegelijk meten.",
   "bpOwnoop247": "Ownoop de klok rond",
   "bpOwnoop247Hint": "Overdag elke 30 min, 's nachts elke 60 min, telkens 2 min; de pod meet mee.",
-  "bpOwnoop247Next": "Aan: volgend venster om {time}"
+  "bpOwnoop247Next": "Aan: volgend venster om {time}",
+  "bpOwnoopPreparing": "Optische gegevens van de band worden ingeschakeld…"
 }

@@ -77,6 +77,9 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   /// The monitor of the round awaiting its reading; null when typed in.
   BpMonitor? _monitor;
 
+  /// While the strap gets its optical data switched on before round one.
+  bool _preparingStrap = false;
+
   /// Whether the last run had the strap along: then its calibration shows.
   bool _withStrap = false;
 
@@ -112,6 +115,19 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _optical = ref.read(ownoopOpticalExperimentProvider.notifier);
       await _optical!.toggle();
       _opticalOn = true;
+      // The strap takes the switch with a sync: before the first round, so
+      // it records that round's pulse wave too.
+      final device = ref.read(ownoopPairedProvider).valueOrNull;
+      if (device != null) {
+        setState(() => _preparingStrap = true);
+        try {
+          await ref.read(ownoopActionsProvider).sync(device);
+        } catch (_) {
+          // A strap out of reach: the later rounds' syncs try again.
+        }
+        if (mounted) setState(() => _preparingStrap = false);
+        if (gone()) return;
+      }
     }
     setState(() {
       _withStrap = strap;
@@ -508,7 +524,15 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                       ),
                       const SizedBox(height: 4),
                     ],
-                    if (_awaiting != null && _monitor != null) ...[
+                    if (_preparingStrap) ...[
+                      Text(
+                        l10n.bpOwnoopPreparing,
+                        key: const ValueKey('bp-measure-strap-preparing'),
+                        style: theme.titleMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      const LinearProgressIndicator(),
+                    ] else if (_awaiting != null && _monitor != null) ...[
                       Text(
                         l10n.bpMeasureWith(_monitor!.name),
                         key: const ValueKey('bp-measure-now'),

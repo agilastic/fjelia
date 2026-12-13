@@ -20378,6 +20378,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On: next window at {time}'**
   String bpOwnoop247Next(String time);
+
+  /// No description provided for @bpOwnoopPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching on the strap\'s optical data…'**
+  String get bpOwnoopPreparing;
 }
 
 class _AppLocalizationsDelegate

@@ -4917,5 +4917,6 @@
   "bpOwnoopTeacher": "Hilo-parit: {have}/{need}. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan.",
   "bpOwnoop247": "Ownoop ympäri vuorokauden",
   "bpOwnoop247Hint": "Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; pod mittaa samalla.",
-  "bpOwnoop247Next": "Päällä: seuraava jakso klo {time}"
+  "bpOwnoop247Next": "Päällä: seuraava jakso klo {time}",
+  "bpOwnoopPreparing": "Rannekkeen optista dataa kytketään päälle…"
 }

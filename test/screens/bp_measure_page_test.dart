@@ -217,7 +217,14 @@ void main() {
       );
       await tester.pump();
     }
-    expect(syncs, ['strap', 'strap', 'strap'], reason: 'synced while on');
+    // Once before the first round, so the strap records it too, and after
+    // each round.
+    expect(syncs, [
+      'strap',
+      'strap',
+      'strap',
+      'strap',
+    ], reason: 'synced while on');
     expect(scope.read(ownoopOpticalExperimentProvider), isFalse);
   });
 

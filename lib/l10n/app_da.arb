@@ -4917,5 +4917,6 @@
   "bpOwnoopTeacher": "Hilo-par: {have} af {need}. De kommer af sig selv, når poden og båndet måler samtidig.",
   "bpOwnoop247": "Ownoop døgnet rundt",
   "bpOwnoop247Hint": "Hver 30. min om dagen, hver 60. min om natten, 2 min ad gangen; poden måler med.",
-  "bpOwnoop247Next": "Til: næste vindue kl. {time}"
+  "bpOwnoop247Next": "Til: næste vindue kl. {time}",
+  "bpOwnoopPreparing": "Båndets optiske data slås til …"
 }

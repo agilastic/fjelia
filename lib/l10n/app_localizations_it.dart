@@ -12007,4 +12007,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Attivo: prossima finestra alle $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Attivazione dei dati ottici della fascia…';
 }

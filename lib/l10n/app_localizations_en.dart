@@ -11949,4 +11949,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'On: next window at $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Switching on the strap\'s optical data…';
 }

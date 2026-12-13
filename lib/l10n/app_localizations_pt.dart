@@ -12029,4 +12029,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Ligado: próxima janela às $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'A ligar os dados óticos da pulseira…';
 }

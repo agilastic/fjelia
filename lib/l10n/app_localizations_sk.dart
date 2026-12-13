@@ -12000,4 +12000,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Zapnuté: ďalšie okno o $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Zapínajú sa optické dáta náramku…';
 }

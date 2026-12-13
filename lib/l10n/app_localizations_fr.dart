@@ -12044,4 +12044,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Activé : prochaine fenêtre à $time';
   }
+
+  @override
+  String get bpOwnoopPreparing =>
+      'Activation des données optiques du bracelet…';
 }

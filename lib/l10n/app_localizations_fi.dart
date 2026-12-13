@@ -11978,4 +11978,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String bpOwnoop247Next(String time) {
     return 'Päällä: seuraava jakso klo $time';
   }
+
+  @override
+  String get bpOwnoopPreparing => 'Rannekkeen optista dataa kytketään päälle…';
 }
