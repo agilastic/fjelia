@@ -386,6 +386,43 @@ void main() {
     expect(standard.disposed, isTrue);
   });
 
+  test('live without the history: the heart rate at once, no history '
+      'request, no last sync', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final service = OwnoopSyncService(
+      strap,
+      _Sink(),
+      clock: () => ownoopTestNow,
+    );
+    final running = service.startLive(_device(strap.family), history: false);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(service.live, isTrue);
+    expect(strap.commands.where((p) => p.code == 22), isEmpty);
+    service.stopLive();
+    await running;
+    expect(service.state.lastSync, isNull);
+    await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('live started during a sync waits for it, then goes live', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final sink = _Sink()..release = Completer<void>();
+    final service = OwnoopSyncService(strap, sink, clock: () => ownoopTestNow);
+    final syncing = service.sync(_device(strap.family));
+    await sink.started.future;
+    final running = service.startLive(_device(strap.family), history: false);
+    sink.release!.complete();
+    await syncing;
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(service.live, isTrue);
+    expect(strap.connections, 2, reason: 'its own session after the sync');
+    service.stopLive();
+    await running;
+    await service.dispose();
+    await strap.stream.close();
+  });
+
   test('live HR traffic does not keep a stalled history sync alive', () async {
     final strap = _Strap(DeviceFamily.ownoop5)..sendData = false;
     final service = OwnoopSyncService(

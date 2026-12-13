@@ -6083,5 +6083,8 @@
   "bpOwnoop247Next": "Ligado: próxima janela às {time}",
   "bpOwnoopPreparing": "A ligar os dados óticos da pulseira…",
   "bpOwnoopScore": "Em média {estimate} mmHg de diferença em {count} verificações; a média da braçadeira sozinha: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam."
+  "bpOwnoopNotBetter": "Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Sem pulso",
+  "hrPickerEcgNote": "O ECG precisa do H10: outro dispositivo desliga o ECG."
 }

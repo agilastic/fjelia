@@ -11961,4 +11961,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'No pulse';
+
+  @override
+  String get hrPickerEcgNote =>
+      'The ECG needs the H10: another device switches the ECG off.';
 }

@@ -12019,4 +12019,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Verificata, ma non ancora più vicina al bracciale della sua media da sola, quindi non viene mostrata. Altre misurazioni aiutano.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Nessun battito';
+
+  @override
+  String get hrPickerEcgNote =>
+      'L\'ECG richiede l\'H10: un altro dispositivo disattiva l\'ECG.';
 }

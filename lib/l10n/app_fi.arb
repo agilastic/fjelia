@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Päällä: seuraava jakso klo {time}",
   "bpOwnoopPreparing": "Rannekkeen optista dataa kytketään päälle…",
   "bpOwnoopScore": "Keskimäärin {estimate} mmHg ohi {count} tarkistuksessa; mansetin keskiarvo yksin: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa."
+  "bpOwnoopNotBetter": "Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Ei pulssia",
+  "hrPickerEcgNote": "EKG vaatii H10:n: toinen laite kytkee EKG:n pois."
 }

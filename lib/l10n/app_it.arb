@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Attivo: prossima finestra alle {time}",
   "bpOwnoopPreparing": "Attivazione dei dati ottici della fascia…",
   "bpOwnoopScore": "In media {estimate} mmHg di scarto in {count} verifiche; la media del bracciale da sola: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Verificata, ma non ancora più vicina al bracciale della sua media da sola, quindi non viene mostrata. Altre misurazioni aiutano."
+  "bpOwnoopNotBetter": "Verificata, ma non ancora più vicina al bracciale della sua media da sola, quindi non viene mostrata. Altre misurazioni aiutano.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Nessun battito",
+  "hrPickerEcgNote": "L'ECG richiede l'H10: un altro dispositivo disattiva l'ECG."
 }

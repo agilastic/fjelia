@@ -10,6 +10,7 @@ import 'package:latlong2/latlong.dart';
 import '../db/database.dart' show TrainingSession;
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart';
+import 'heart_rate_picker.dart';
 import '../screens/settings/fjelia_pro_sheet.dart';
 
 import 'package:fjelia_core/models/gym_workout.dart';
@@ -198,16 +199,22 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     }
   });
 
+  /// The heart-rate wearables (H10, Ownoop strap, any sensor), each with its
+  /// live pulse while choosing. Another device than the ECG's H10 switches
+  /// the ECG off: it needs the H10.
   Future<void> chooseHeartRate() => run(() async {
-    final devices = await ref.read(indoorActionsProvider).scanHeartRate();
-    if (!mounted) return;
-    final device = await chooseTrainingDevice(
+    final device = await chooseHeartRateDevice(
       context,
-      devices,
-      title: context.l10n.manualChooseHr,
-      empty: context.l10n.noDevicesFoundTapTo,
+      scan: ref.read(indoorActionsProvider).scanHeartRate,
+      sensor: ref.read(indoorHeartRateFactoryProvider),
+      selected: chosenHr,
+      note: withEcg ? context.l10n.hrPickerEcgNote : null,
     );
-    if (device != null && mounted) setState(() => chosenHr = device);
+    if (device == null || !mounted) return;
+    setState(() {
+      chosenHr = device;
+      if (withEcg && !device.name.contains('H10')) withEcg = false;
+    });
   });
 
   Future<void> chooseSport() async {
@@ -515,7 +522,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               onChanged: waiting || withEcg
                   ? null
                   : (v) => setState(() => withHr = v),
-              onTap: withHr && !withEcg && !waiting ? chooseHeartRate : null,
+              onTap: withHr && !waiting ? chooseHeartRate : null,
             ),
             _OptionRow(
               key: const ValueKey('record-bp'),

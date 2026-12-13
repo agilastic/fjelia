@@ -12067,4 +12067,15 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Sprawdzono, ale jeszcze nie bliżej mankietu niż sama jego średnia, więc nie jest pokazywane. Pomogą kolejne pomiary.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Brak tętna';
+
+  @override
+  String get hrPickerEcgNote => 'EKG wymaga H10: inne urządzenie wyłącza EKG.';
 }

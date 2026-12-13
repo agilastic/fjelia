@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Activat: proper interval a les {time}",
   "bpOwnoopPreparing": "S'activen les dades òptiques de la polsera…",
   "bpOwnoopScore": "De mitjana {estimate} mmHg de diferència en {count} comprovacions; la mitjana del maniguet sola: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Comprovada, però encara no més a prop del maniguet que la seva mitjana sola; per això no es mostra. Més mesures ajuden."
+  "bpOwnoopNotBetter": "Comprovada, però encara no més a prop del maniguet que la seva mitjana sola; per això no es mostra. Més mesures ajuden.",
+  "hrPickerLive": "{bpm} ppm",
+  "hrPickerNoSignal": "Sense pols",
+  "hrPickerEcgNote": "L'ECG necessita l'H10: un altre dispositiu apaga l'ECG."
 }

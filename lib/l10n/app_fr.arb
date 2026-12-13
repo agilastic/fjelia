@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Activé : prochaine fenêtre à {time}",
   "bpOwnoopPreparing": "Activation des données optiques du bracelet…",
   "bpOwnoopScore": "En moyenne {estimate} mmHg d'écart sur {count} vérifications ; la moyenne du brassard seule : {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Vérifiée, mais pas encore plus proche du brassard que sa moyenne seule ; elle n'est donc pas affichée. D'autres mesures aident."
+  "bpOwnoopNotBetter": "Vérifiée, mais pas encore plus proche du brassard que sa moyenne seule ; elle n'est donc pas affichée. D'autres mesures aident.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Pas de pouls",
+  "hrPickerEcgNote": "L'ECG nécessite le H10 : un autre appareil désactive l'ECG."
 }

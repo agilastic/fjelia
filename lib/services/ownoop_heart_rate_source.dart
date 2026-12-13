@@ -64,7 +64,8 @@ class RoutingHeartRateService implements IndoorHeartRateService {
     });
     // The live session runs until dispose; a lost connection ends it.
     unawaited(
-      ownoop.startLive(paired).catchError((Object e) {
+      // At once: the history follows with the next sync.
+      ownoop.startLive(paired, history: false).catchError((Object e) {
         if (!_packets.isClosed) _packets.addError(e);
       }),
     );

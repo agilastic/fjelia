@@ -12012,4 +12012,15 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Overené, ale zatiaľ nie bližšie k manžete než jej samotný priemer, preto sa nezobrazuje. Pomôžu ďalšie merania.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Žiadny pulz';
+
+  @override
+  String get hrPickerEcgNote => 'EKG potrebuje H10: iné zariadenie EKG vypne.';
 }

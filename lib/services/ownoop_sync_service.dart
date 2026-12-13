@@ -180,15 +180,45 @@ class OwnoopSyncService {
   /// each beat's heart rate and RR intervals. Ends with [stopLive] (or a
   /// lost connection), which switches the realtime heart rate off again to
   /// spare the strap's battery.
-  Future<void> startLive(OwnoopDevice device) {
-    if (live) return _operation ?? Future.value();
-    _live = Completer<void>();
-    return sync(device).whenComplete(() => _live = null);
+  ///
+  /// Without the history first ([history] false), the heart rate comes
+  /// within seconds (a preview, or an activity starting at once); the
+  /// history then comes with the next sync.
+  Future<void> startLive(OwnoopDevice device, {bool history = true}) async {
+    if (live || _pendingLive != null) return _operation ?? Future.value();
+    final session = _pendingLive = Completer<void>();
+    // A sync running now (e.g. an around-the-clock window) ends first, as
+    // it is: it must not turn into the live session.
+    if (_operation case final running?) {
+      try {
+        await running;
+      } catch (_) {
+        // Its failure is its own.
+      }
+    }
+    _pendingLive = null;
+    if (session.isCompleted) return;
+    _live = session;
+    _liveOnly = !history;
+    try {
+      await sync(device);
+    } finally {
+      _live = null;
+      _liveOnly = false;
+    }
   }
+
+  /// A live session waiting for the sync running before it.
+  Completer<void>? _pendingLive;
+
+  /// The live session skips the history ([startLive]).
+  bool _liveOnly = false;
 
   /// Ends the live heart rate: switched off on the strap, then disconnected.
   void stopLive() {
-    if (_live case final live? when !live.isCompleted) live.complete();
+    for (final session in [_live, _pendingLive]) {
+      if (session != null && !session.isCompleted) session.complete();
+    }
   }
 
   Future<void> _send(int command, [List<int> payload = const [0]]) async {
@@ -364,12 +394,17 @@ class OwnoopSyncService {
       _check(generation);
       _active = true;
       _emit(phase: OwnoopPhase.syncing);
-      log('[Ownoop] requesting history');
-      _armIdle();
-      await _send(22);
-      await _complete!.future;
-      _check(generation);
-      _emit(phase: OwnoopPhase.complete, lastSync: _clock());
+      if (_liveOnly) {
+        log('[Ownoop] live heart rate first; history at the next sync');
+        _emit(phase: OwnoopPhase.complete);
+      } else {
+        log('[Ownoop] requesting history');
+        _armIdle();
+        await _send(22);
+        await _complete!.future;
+        _check(generation);
+        _emit(phase: OwnoopPhase.complete, lastSync: _clock());
+      }
       log(
         '[Ownoop] done: ${state.chunks} chunks, ${state.frames} frames '
         '${discard ? 'discarded' : 'saved, ${state.samples} heart-rate samples'}'
@@ -689,8 +724,9 @@ class OwnoopSyncService {
     if (_complete case final done? when !done.isCompleted) {
       done.completeError(error);
     }
-    // A lost connection ends a live session too.
-    stopLive();
+    // A lost connection ends the live session it carried (not one waiting
+    // for this sync to end).
+    if (_live case final live? when !live.isCompleted) live.complete();
     // Close promptly even if a transport operation is awaiting its own timeout.
     transport.close().catchError((Object _) {}).ignore();
   }

@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Activado: próximo intervalo a las {time}",
   "bpOwnoopPreparing": "Activando los datos ópticos de la pulsera…",
   "bpOwnoopScore": "De media {estimate} mmHg de diferencia en {count} comprobaciones; la media del manguito sola: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Comprobada, pero aún no más cerca del manguito que su media sola, así que no se muestra. Más mediciones ayudan."
+  "bpOwnoopNotBetter": "Comprobada, pero aún no más cerca del manguito que su media sola, así que no se muestra. Más mediciones ayudan.",
+  "hrPickerLive": "{bpm} ppm",
+  "hrPickerNoSignal": "Sin pulso",
+  "hrPickerEcgNote": "El ECG necesita el H10: otro dispositivo apaga el ECG."
 }

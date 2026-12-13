@@ -12029,4 +12029,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Geen hartslag';
+
+  @override
+  String get hrPickerEcgNote =>
+      'Het ecg heeft de H10 nodig: een ander apparaat zet het ecg uit.';
 }

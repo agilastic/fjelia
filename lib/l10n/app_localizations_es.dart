@@ -12028,4 +12028,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Comprobada, pero aún no más cerca del manguito que su media sola, así que no se muestra. Más mediciones ayudan.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm ppm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Sin pulso';
+
+  @override
+  String get hrPickerEcgNote =>
+      'El ECG necesita el H10: otro dispositivo apaga el ECG.';
 }

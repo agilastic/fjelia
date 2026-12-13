@@ -11990,4 +11990,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Ei pulssia';
+
+  @override
+  String get hrPickerEcgNote =>
+      'EKG vaatii H10:n: toinen laite kytkee EKG:n pois.';
 }

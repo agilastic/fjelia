@@ -12053,4 +12053,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Kein Puls';
+
+  @override
+  String get hrPickerEcgNote =>
+      'Das EKG braucht den H10: ein anderes Gerät schaltet das EKG aus.';
 }

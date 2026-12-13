@@ -4953,5 +4953,8 @@
   "bpOwnoop247Next": "An: nächstes Fenster um {time}",
   "bpOwnoopPreparing": "Optische Daten des Bands werden eingeschaltet …",
   "bpOwnoopScore": "Im Mittel {estimate} mmHg daneben in {count} Prüfungen; der Mittelwert deiner Manschette allein: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen."
+  "bpOwnoopNotBetter": "Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Kein Puls",
+  "hrPickerEcgNote": "Das EKG braucht den H10: ein anderes Gerät schaltet das EKG aus."
 }

@@ -12039,4 +12039,16 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Comprovada, però encara no més a prop del maniguet que la seva mitjana sola; per això no es mostra. Més mesures ajuden.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm ppm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Sense pols';
+
+  @override
+  String get hrPickerEcgNote =>
+      'L\'ECG necessita l\'H10: un altre dispositiu apaga l\'ECG.';
 }

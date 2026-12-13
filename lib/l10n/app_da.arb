@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "Til: næste vindue kl. {time}",
   "bpOwnoopPreparing": "Båndets optiske data slås til …",
   "bpOwnoopScore": "I gennemsnit {estimate} mmHg ved siden af i {count} kontroller; manchettens gennemsnit alene: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Kontrolleret, men endnu ikke tættere på manchetten end dens gennemsnit alene, så den vises ikke. Flere målinger hjælper."
+  "bpOwnoopNotBetter": "Kontrolleret, men endnu ikke tættere på manchetten end dens gennemsnit alene, så den vises ikke. Flere målinger hjælper.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Ingen puls",
+  "hrPickerEcgNote": "EKG kræver H10: en anden enhed slår EKG fra."
 }

@@ -11948,4 +11948,15 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Kontrolleret, men endnu ikke tættere på manchetten end dens gennemsnit alene, så den vises ikke. Flere målinger hjælper.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Ingen puls';
+
+  @override
+  String get hrPickerEcgNote => 'EKG kræver H10: en anden enhed slår EKG fra.';
 }

@@ -20396,6 +20396,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help.'**
   String get bpOwnoopNotBetter;
+
+  /// No description provided for @hrPickerLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{bpm} bpm'**
+  String hrPickerLive(int bpm);
+
+  /// No description provided for @hrPickerNoSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'No pulse'**
+  String get hrPickerNoSignal;
+
+  /// No description provided for @hrPickerEcgNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The ECG needs the H10: another device switches the ECG off.'**
+  String get hrPickerEcgNote;
 }
 
 class _AppLocalizationsDelegate

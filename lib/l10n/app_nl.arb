@@ -6083,5 +6083,8 @@
   "bpOwnoop247Next": "Aan: volgend venster om {time}",
   "bpOwnoopPreparing": "Optische gegevens van de band worden ingeschakeld…",
   "bpOwnoopScore": "Gemiddeld {estimate} mmHg ernaast in {count} controles; het gemiddelde van je manchet alleen: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen."
+  "bpOwnoopNotBetter": "Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Geen hartslag",
+  "hrPickerEcgNote": "Het ecg heeft de H10 nodig: een ander apparaat zet het ecg uit."
 }

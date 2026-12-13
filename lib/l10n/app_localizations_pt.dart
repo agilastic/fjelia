@@ -12041,4 +12041,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Sem pulso';
+
+  @override
+  String get hrPickerEcgNote =>
+      'O ECG precisa do H10: outro dispositivo desliga o ECG.';
 }

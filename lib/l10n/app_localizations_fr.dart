@@ -12057,4 +12057,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bpOwnoopNotBetter =>
       'Vérifiée, mais pas encore plus proche du brassard que sa moyenne seule ; elle n\'est donc pas affichée. D\'autres mesures aident.';
+
+  @override
+  String hrPickerLive(int bpm) {
+    return '$bpm bpm';
+  }
+
+  @override
+  String get hrPickerNoSignal => 'Pas de pouls';
+
+  @override
+  String get hrPickerEcgNote =>
+      'L\'ECG nécessite le H10 : un autre appareil désactive l\'ECG.';
 }

@@ -4920,5 +4920,8 @@
   "bpOwnoop247Next": "På: neste vindu kl. {time}",
   "bpOwnoopPreparing": "Båndets optiske data slås på …",
   "bpOwnoopScore": "I snitt {estimate} mmHg ved siden av i {count} kontroller; mansjettens snitt alene: {baseline} mmHg.",
-  "bpOwnoopNotBetter": "Kontrollert, men ennå ikke nærmere mansjetten enn snittet alene, så den vises ikke. Flere målinger hjelper."
+  "bpOwnoopNotBetter": "Kontrollert, men ennå ikke nærmere mansjetten enn snittet alene, så den vises ikke. Flere målinger hjelper.",
+  "hrPickerLive": "{bpm} bpm",
+  "hrPickerNoSignal": "Ingen puls",
+  "hrPickerEcgNote": "EKG krever H10: en annen enhet slår av EKG."
 }

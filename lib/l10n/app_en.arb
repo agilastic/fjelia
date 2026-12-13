@@ -6547,5 +6547,9 @@
   "bpOwnoopPreparing": "Switching on the strap's optical data…",
   "bpOwnoopScore": "Off by {estimate} mmHg on average in {count} checks; your cuff's mean alone: {baseline} mmHg.",
   "@bpOwnoopScore": {"placeholders": {"estimate": {"type": "String"}, "count": {"type": "int"}, "baseline": {"type": "String"}}},
-  "bpOwnoopNotBetter": "Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help."
+  "bpOwnoopNotBetter": "Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help.",
+  "hrPickerLive": "{bpm} bpm",
+  "@hrPickerLive": {"placeholders": {"bpm": {"type": "int"}}},
+  "hrPickerNoSignal": "No pulse",
+  "hrPickerEcgNote": "The ECG needs the H10: another device switches the ECG off."
 }
