@@ -126,6 +126,22 @@ void main() {
     },
   );
 
+  test('callers at the same time share one run', () async {
+    addNight(0);
+    final before = ownoopImportRuns;
+    final both = await Future.wait([
+      importOwnoopNights(db, folder, now: after(0)),
+      importOwnoopNights(db, folder, now: after(0)),
+    ]);
+    // One run saved the night; the second caller got its result, it did not
+    // read and save it again.
+    expect(both, [1, 1]);
+    expect(ownoopImportRuns - before, 1, reason: 'the archive read once');
+    expect(await strapDays(), hasLength(1));
+    // Once done, a new call runs again (nothing new: nothing saved).
+    expect(await importOwnoopNights(db, folder, now: after(0)), 0);
+  });
+
   test('history that arrives late opens its own nights again', () async {
     addNight(1);
     expect(await importOwnoopNights(db, folder, now: after(1)), 1);

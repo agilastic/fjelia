@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/bp_monitor_provider.dart';
 import '../../providers/device_actions_provider.dart';
+import '../../providers/health_connect_provider.dart' show BoolToggleNotifier;
 import '../../providers/omron_ble_provider.dart';
 import '../../providers/hilo_calibration_provider.dart';
 import '../../providers/manual_measurement_provider.dart';
@@ -72,6 +73,11 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   /// The monitor of the round awaiting its reading; null when typed in.
   BpMonitor? _monitor;
 
+  /// Whether this page switched the strap's optical data on, and the switch
+  /// (kept, so leaving the page can still turn it off).
+  bool _opticalOn = false;
+  BoolToggleNotifier? _optical;
+
   /// How many rounds the run has: three to calibrate, one alone.
   int _rounds = hiloMeasureRounds;
   final _sys = TextEditingController();
@@ -92,9 +98,13 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     final run = ++_run;
     _stopped = false;
     bool gone() => _stopped || !mounted || run != _run;
-    // The strap measures along only with its optical data on.
+    // The strap measures along only with its optical data on: switched on
+    // for the measurement, and off again after it when it was off before
+    // (its raw data make every sync and the battery work hard).
     if (strap && !ref.read(ownoopOpticalExperimentProvider)) {
-      await ref.read(ownoopOpticalExperimentProvider.notifier).toggle();
+      _optical = ref.read(ownoopOpticalExperimentProvider.notifier);
+      await _optical!.toggle();
+      _opticalOn = true;
     }
     setState(() {
       _results = [];
@@ -202,6 +212,17 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       }
     }
     if (mounted && run == _run) setState(() => _round = null);
+    await _opticalOff();
+  }
+
+  /// The strap's optical data off again when this page switched them on;
+  /// the strap's next sync stops its collection.
+  Future<void> _opticalOff() async {
+    if (!_opticalOn) return;
+    _opticalOn = false;
+    if (ref.read(ownoopOpticalExperimentProvider)) {
+      await ref.read(ownoopOpticalExperimentProvider.notifier).toggle();
+    }
   }
 
   Future<void> _save() async {
@@ -285,11 +306,17 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _round = null;
     });
     if (measuring) await service.cancelCalibration();
+    await _opticalOff();
   }
 
   @override
   void dispose() {
     _stopped = true;
+    // Left mid-measurement: the optical data go off as after it.
+    if (_opticalOn && (_optical?.mounted ?? false)) {
+      _opticalOn = false;
+      unawaited(_optical!.toggle());
+    }
     _entry?.complete(null);
     _sys.dispose();
     _dia.dispose();

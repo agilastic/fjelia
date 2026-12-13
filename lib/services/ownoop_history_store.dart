@@ -4,6 +4,7 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
@@ -155,7 +156,32 @@ Future<int> importOwnoopNights(
   Directory directory, {
   DateTime? now,
   bool force = false,
+}) {
+  // Callers that share one strap sync (the automatic one, a blood pressure
+  // round, the app's start) would each read the same files at once: they
+  // wait for the run under way instead.
+  final running = _importRunning;
+  if (running != null && !force) return running;
+  final run = _importNights(db, directory, now: now, force: force);
+  _importRunning = run;
+  return run.whenComplete(() {
+    if (identical(_importRunning, run)) _importRunning = null;
+  });
+}
+
+Future<int>? _importRunning;
+
+/// How many imports have read the archive; for tests.
+@visibleForTesting
+int ownoopImportRuns = 0;
+
+Future<int> _importNights(
+  AppDatabase db,
+  Directory directory, {
+  DateTime? now,
+  required bool force,
 }) async {
+  ownoopImportRuns++;
   final clock = now ?? DateTime.now();
   final index = await _indexArchive(db, directory);
   final mark = await db.derivationMark(_source, _derivation);

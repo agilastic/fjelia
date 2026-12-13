@@ -42,6 +42,7 @@ void main() {
     List<String>? syncs,
     List<BpMonitor> monitors = const [],
     OmronBleService? omron,
+    bool optical = true,
   }) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1200, 3000);
@@ -71,7 +72,7 @@ void main() {
           bpMonitorsProvider.overrideWith((ref) async => monitors),
           if (omron != null) omronBleServiceProvider.overrideWithValue(omron),
           ownoopOpticalExperimentProvider.overrideWith(
-            (_) => BoolToggleNotifier(ownoopOpticalExperimentKey, true),
+            (_) => BoolToggleNotifier(ownoopOpticalExperimentKey, optical),
           ),
           ownoopActionsProvider.overrideWith(
             (ref) => _Actions(ref, syncs ?? []),
@@ -164,6 +165,41 @@ void main() {
       () => db.select(db.bpMeasurements).get(),
     );
     expect(rows!.single.systolic, 131);
+  });
+
+  testWidgets('the optical data the page switched on go off after it', (
+    tester,
+  ) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final syncs = <String>[];
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      syncs: syncs,
+      optical: false,
+    );
+    final scope = ProviderScope.containerOf(
+      tester.element(find.byType(HiloMeasureNowPage)),
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(scope.read(ownoopOpticalExperimentProvider), isTrue);
+    // A cuff with the strap along calibrates it: three rounds.
+    for (var round = 1; round <= 3; round++) {
+      await enter(tester, 130 + round, 84);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+    expect(syncs, ['strap', 'strap', 'strap'], reason: 'synced while on');
+    expect(scope.read(ownoopOpticalExperimentProvider), isFalse);
   });
 
   testWidgets('an Omron with the pod along: the reading is fetched, three '
