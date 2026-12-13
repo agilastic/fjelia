@@ -271,43 +271,6 @@ void main() {
     );
   });
 
-  testWidgets('the strap around the clock: switched on, it shows the next '
-      'window and stays on', (tester) async {
-    final service = FakeCalibration();
-    addTearDown(service.events.close);
-    final windows = <String>[];
-    await pump(
-      tester,
-      service,
-      devices: (pod: null, cuff: null),
-      paired: strap,
-      windows: windows,
-    );
-    expect(
-      find.text(
-        'Every 30 min by day, every 60 min at night, 2 min each; the pod '
-        'measures along.',
-      ),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(const ValueKey('bp-measure-247')));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pump();
-    expect(windows, ['window'], reason: 'the first window at once');
-    expect(find.textContaining('On: next window at'), findsOneWidget);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool(ownoopPulseKey), isTrue);
-    await tester.tap(find.byKey(const ValueKey('bp-measure-247')));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pump();
-    expect(prefs.getBool(ownoopPulseKey), isFalse);
-    expect(find.textContaining('On: next window at'), findsNothing);
-  });
-
   testWidgets('shown on but saved off: the strap still gets its optical data '
       'before round one', (tester) async {
     final service = FakeCalibration();

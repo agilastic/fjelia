@@ -15,7 +15,8 @@ const ownoopPulseKey = 'ownoop_pulse_schedule';
 const _owner = 'ownoop-pulse';
 
 /// The strap's pulse wave around the clock in short windows
-/// ([OwnoopPulseSchedule]): on, it stays on across app starts; each window
+/// ([OwnoopPulseSchedule]): on by default while a strap is paired, and on
+/// again across app starts unless switched off; each window
 /// switches the strap's optical data on, has the pod record along when it
 /// is paired, and switches them off after [OwnoopPulseSchedule.window], each
 /// with a strap sync. What the windows bring calibrates the strap's blood
@@ -42,10 +43,20 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
   final Ref ref;
   late final OwnoopPulseSchedule schedule;
 
-  /// On at the last app start: on again.
+  /// On by default, and on again at every app start, as long as a strap is
+  /// paired; a strap paired later starts it too. Switched off, it stays off.
   Future<void> _resume() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(ownoopPulseKey) ?? false) unawaited(schedule.start());
+    Future<void> startIfOn() async {
+      final prefs = await SharedPreferences.getInstance();
+      if (!(prefs.getBool(ownoopPulseKey) ?? true)) return;
+      if (await ref.read(ownoopPairedProvider.future) == null) return;
+      unawaited(schedule.start());
+    }
+
+    ref.listen(ownoopPairedProvider, (_, next) {
+      if (next.valueOrNull != null) unawaited(startIfOn());
+    });
+    await startIfOn();
   }
 
   Future<void> start() async {

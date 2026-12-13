@@ -1,5 +1,9 @@
 import 'package:fjelia/l10n/app_localizations.dart';
+import 'dart:async';
+
 import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia/providers/ownoop_pulse_schedule_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fjelia/screens/onboarding/connect_ownoop_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,15 +30,30 @@ class _Actions extends OwnoopActions {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   Future<_Actions> open(
     WidgetTester tester, {
     double scale = 1,
     bool paired = true,
+    List<String>? windows,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           ownoopActionsProvider.overrideWith(_Actions.new),
+          // Windows that never wait: the test sees them start and stop.
+          ownoopPulseProvider.overrideWith(
+            (ref) => OwnoopPulseNotifier(
+              ref,
+              schedule: OwnoopPulseSchedule(
+                cycle: () async {
+                  windows?.add('window');
+                  return true;
+                },
+                delay: (_) => Completer<void>().future,
+              ),
+            ),
+          ),
           ownoopPairedProvider.overrideWith(
             (ref) async => paired ? _device : null,
           ),
@@ -74,12 +93,44 @@ void main() {
       findsNothing,
     );
     expect(find.textContaining('Put your strap in pairing mode'), findsNothing);
-    expect(find.byType(Switch), findsNothing);
+    // One switch: the strap around the clock.
+    expect(find.byType(Switch), findsOneWidget);
     expect(find.textContaining('Sleep stages, SpO'), findsNothing);
     await tester.tap(find.text('Sync now'));
     await tester.pumpAndSettle();
     expect(actions.syncs, [_device]);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the strap around the clock is on by default and can be '
+      'switched off for good', (tester) async {
+    final windows = <String>[];
+    await open(tester, windows: windows);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(windows, ['window'], reason: 'started with the strap paired');
+    final tile = find.byKey(const ValueKey('ownoop-247'));
+    await tester.scrollUntilVisible(tile, 120);
+    expect(find.textContaining('next window at'), findsOneWidget);
+    await tester.tap(tile);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(ownoopPulseKey), isFalse);
+    expect(find.textContaining('next window at'), findsNothing);
+  });
+
+  testWidgets('without a strap the windows do not start', (tester) async {
+    final windows = <String>[];
+    await open(tester, paired: false, windows: windows);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    expect(windows, isEmpty);
   });
 
   testWidgets('before pairing the WHOOP-app caution and the hint show', (

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/l10n_ext.dart';
+import '../../providers/ownoop_pulse_schedule_provider.dart';
 import '../../providers/ownoop_provider.dart';
 import '../../widgets/app_widgets.dart';
 import 'onboarding_widgets.dart';
@@ -193,6 +194,29 @@ class _ConnectOwnoopScreenState extends ConsumerState<ConnectOwnoopScreen> {
                   DateFormat.yMMMd().add_jm().format(lastSync.toLocal()),
                 ),
               ),
+            // The strap's pulse wave in short windows, day and night: what
+            // its blood pressure learns from and is shown with.
+            Builder(
+              builder: (context) {
+                final pulse = ref.watch(ownoopPulseProvider);
+                return SwitchListTile(
+                  key: const ValueKey('ownoop-247'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.bpOwnoop247),
+                  subtitle: Text(
+                    pulse.active
+                        ? l10n.bpOwnoop247Next(
+                            TimeOfDay.fromDateTime(pulse.next!).format(context),
+                          )
+                        : l10n.bpOwnoop247Hint,
+                  ),
+                  value: pulse.active,
+                  onChanged: (on) => on
+                      ? ref.read(ownoopPulseProvider.notifier).start()
+                      : ref.read(ownoopPulseProvider.notifier).stop(),
+                );
+              },
+            ),
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: busy ? null : () => sync(paired),
