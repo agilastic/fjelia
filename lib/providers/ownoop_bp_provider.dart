@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show BooleanExpressionOperators, ComparableExpr;
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -8,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Unrestricted for the archive index (AppDatabase extension).
 import '../db/database.dart';
+import '../services/offline_bp_readings.dart'
+    show bpOwnoopType, storeOfflineBpReadings;
 import '../services/ownoop_bp_service.dart';
 import 'database_provider.dart';
 import 'hilo_calibration_provider.dart' show hiloDevicesProvider;
@@ -27,7 +30,9 @@ final ownoopBpStatusProvider =
     FutureProvider<({OwnoopBpFit? fit, OwnoopBpProgress progress})?>((
       ref,
     ) async {
-      ref.watch(syncStatusListenerProvider);
+      // Only a strap sync brings new windows: reading 21 days of them again
+      // at every other source's sync kept the phone busy (and warm). New
+      // bracelet or cuff readings come in with the next strap sync.
       final synced = ref.watch(ownoopLastSyncProvider).valueOrNull;
       if (synced == null) return null;
       final device = await ref.read(ownoopPairedProvider.future);
@@ -90,6 +95,42 @@ final ownoopBpProgressProvider = FutureProvider<OwnoopBpProgress?>(
 
 /// The strap's estimates the blood pressure chart draws: none while the fit
 /// may not be drawn. Never stored as readings.
-final ownoopBpProvider = FutureProvider<List<OfflineBpEstimate>>(
-  (ref) async => drawableOwnoopFit(await ref.watch(ownoopBpFitProvider.future)),
-);
+final ownoopBpProvider = FutureProvider<List<OfflineBpEstimate>>((ref) async {
+  final drawn = drawableOwnoopFit(await ref.watch(ownoopBpFitProvider.future));
+  // Checked and drawn: the strap's estimates become readings in the blood
+  // pressure table (`ownoop`, derived), each window once, never replaced.
+  if (drawn.isNotEmpty) {
+    try {
+      final stored = await storeOfflineBpReadings(
+        ref.read(databaseProvider),
+        drawn,
+        calibratedFrom: DateTime.utc(2000),
+        type: bpOwnoopType,
+        source: 'ownoop',
+      );
+      log('[OwnoopBP] stored $stored new readings');
+      if (stored > 0) ref.invalidate(ownoopStoredBpProvider);
+    } catch (e) {
+      log('[OwnoopBP] storing readings failed: ${e.runtimeType}');
+    }
+  }
+  return drawn;
+});
+
+/// The strap's stored estimates from [range.start] to [range.end]: what the
+/// blood pressure page draws as the Ownoop series.
+final ownoopStoredBpProvider =
+    FutureProvider.family<
+      List<BpMeasurement>,
+      ({DateTime start, DateTime end})
+    >((ref, range) async {
+      ref.watch(syncStatusListenerProvider);
+      final db = ref.read(databaseProvider);
+      return (db.select(db.bpMeasurements)..where(
+            (t) =>
+                t.measurementType.equals(bpOwnoopType) &
+                t.measuredAt.isBiggerOrEqualValue(range.start) &
+                t.measuredAt.isSmallerThanValue(range.end),
+          ))
+          .get();
+    });

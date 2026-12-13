@@ -1,4 +1,6 @@
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
+import 'package:fjelia/providers/ownoop_pulse_schedule_provider.dart'
+    show ownoopKeepRunning;
 import 'package:fjelia/services/activity_background.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,5 +128,32 @@ void main() {
     expect(screen, [true]);
     await hiloKeepRunning(true, null, screen: keep);
     expect(screen, [true, true]);
+  });
+
+  test('the strap\'s around-the-clock windows never keep the screen on '
+      'instead of the background session', () async {
+    final toggles = <Object?>[];
+    const wakelock =
+        'dev.flutter.pigeon.wakelock_plus_platform_interface.WakelockPlusApi.toggle';
+    binding.defaultBinaryMessenger.setMockMessageHandler(wakelock, (
+      message,
+    ) async {
+      toggles.add(message);
+      return const StandardMessageCodec().encodeMessage(<Object?>[]);
+    });
+    addTearDown(
+      () =>
+          binding.defaultBinaryMessenger.setMockMessageHandler(wakelock, null),
+    );
+    failNext = true;
+    await ownoopKeepRunning(true, service);
+    await ownoopKeepRunning(true, null);
+    await ownoopKeepRunning(false, null);
+    expect(toggles, isEmpty);
+    // The 24 h Hilo series still falls back to the screen (the default).
+    failNext = true;
+    await hiloKeepRunning(true, service);
+    expect(toggles, isNotEmpty);
+    await hiloKeepRunning(false, service);
   });
 }

@@ -529,6 +529,15 @@ void main() {
     final hiloOnly = splitBpCuff([hilo]);
     expect(hiloOnly.bracelet, [hilo]);
     expect(hiloOnly.reference, isEmpty);
+    // The strap's stored estimates are their own series: not Hilo's main
+    // one, nor its reference.
+    final withStrap = splitBpCuff([
+      hilo,
+      typed(1, 124, 'OFFLINE'),
+      typed(3, 118, 'OWNOOP'),
+    ]);
+    expect(withStrap.bracelet.map((r) => r.systolic), [124]);
+    expect(withStrap.reference.map((p) => p.systolic), [130]);
   });
 
   testWidgets('Hilo\'s readings as reference have a legend and a line in the '

@@ -22,7 +22,13 @@ class _RainNowcastLineState extends ConsumerState<RainNowcastLine> {
   // The radar moves on every 5 minutes; so does the line while it shows.
   late final Timer _refresh = Timer.periodic(
     const Duration(minutes: 5),
-    (_) => ref.invalidate(rainNowcastProvider),
+    // Only while it can be seen: kept running in the background (the
+    // strap's windows), it would fetch the radar all day.
+    (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        ref.invalidate(rainNowcastProvider);
+      }
+    },
   );
 
   @override

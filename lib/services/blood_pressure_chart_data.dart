@@ -112,9 +112,12 @@ splitBpCuff(List<BpMeasurement> rows) {
     systolic: r.systolic.toDouble(),
     diastolic: r.diastolic.toDouble(),
   );
+  // The Ownoop strap's stored estimates are their own series.
   final readings = [
     for (final r in rows)
-      if (!bpCuffTypes.contains(r.measurementType)) r,
+      if (!bpCuffTypes.contains(r.measurementType) &&
+          !bpDerivedSeriesTypes.contains(r.measurementType))
+        r,
   ];
   final offline = readings.any((r) => r.measurementType == bpOfflineType);
   return (

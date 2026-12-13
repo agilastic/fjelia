@@ -177,4 +177,22 @@ void main() {
     expect(kept.where((r) => r.measurementType == 'POD'), hasLength(4));
     expect(bpForExport(rows).map((r) => r.measurementType).toSet(), {'POD'});
   });
+
+  test(
+    'the Ownoop strap\'s estimates are their own device: thinned apart '
+    'from Hilo\'s, nothing of either pushed out, none in Apple Health',
+    () async {
+      for (var m = 0; m < 60; m += 5) {
+        await bp(at(0, 9, m), 120);
+        await bp(at(0, 9, m, 20), 118, type: 'OFFLINE');
+        await bp(at(0, 9, m, 40), 116, type: 'OWNOOP');
+      }
+      final rows = await bpOn(0);
+      final kept = rows.where((r) => bpToKeep(rows).contains(r.id));
+      expect(kept.where((r) => r.measurementType == 'OWNOOP'), hasLength(4));
+      expect(kept.where((r) => r.measurementType == 'OFFLINE'), hasLength(4));
+      expect(kept.where((r) => r.measurementType == 'POD'), hasLength(4));
+      expect(bpForExport(rows).map((r) => r.measurementType).toSet(), {'POD'});
+    },
+  );
 }

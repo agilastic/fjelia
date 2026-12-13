@@ -94,7 +94,13 @@ class MessagesNotifier extends Notifier<MessagesState>
     WidgetsBinding.instance.addObserver(this);
     // Receiving is the listening loop's while the app is in front; the
     // timer only sends what waits (training data) now and then.
-    _timer = Timer.periodic(const Duration(minutes: 2), (_) => relay());
+    // Not in the background: there the relay's silent push wakes the app,
+    // and the app may be kept running all day (the strap's windows).
+    _timer = Timer.periodic(const Duration(minutes: 2), (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(relay());
+      }
+    });
     ref.onDispose(() {
       _timer?.cancel();
       _stopListening();

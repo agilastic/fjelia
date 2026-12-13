@@ -69,7 +69,11 @@ class _SportStatsState extends ConsumerState<_SportStats> {
     // Folded, the highlights take turns: a short change every few seconds,
     // no continuous motion (style.md).
     _ticker = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (mounted && !open) setState(() => tick++);
+      if (mounted &&
+          !open &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        setState(() => tick++);
+      }
     });
   }
 

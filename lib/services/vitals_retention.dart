@@ -26,15 +26,19 @@ int _rank(String type) => _alwaysKept.contains(type)
 int _bucketOf(DateTime t) =>
     t.toUtc().millisecondsSinceEpoch ~/ vitalsBucket.inMilliseconds;
 
+/// Estimates worked out from a pulse wave: each its own series.
+const _estimateTypes = {bpOfflineType, bpOwnoopType};
+
 /// The ids of the blood pressure readings to keep: every cuff and manual
 /// reading, and per window the highest-ranked one, closest to the middle of
 /// the window. A real reading is kept, never an average: in Apple Health and
 /// in the charts it stays a value that was actually measured. Offline
 /// estimates are thinned on their own, so that neither they nor the
-/// bracelet's readings, their reference, push the other out.
+/// bracelet's readings, their reference, push the other out; so are the
+/// Ownoop strap's, its own device.
 Set<int> bpToKeep(Iterable<BpMeasurement> rows) {
   final keep = <int>{};
-  final best = <(int, bool), BpMeasurement>{};
+  final best = <(int, String), BpMeasurement>{};
   final half = vitalsBucket.inMilliseconds ~/ 2;
   int offset(BpMeasurement r) {
     final ms = r.measuredAt.toUtc().millisecondsSinceEpoch;
@@ -46,7 +50,10 @@ Set<int> bpToKeep(Iterable<BpMeasurement> rows) {
       keep.add(r.id);
       continue;
     }
-    final b = (_bucketOf(r.measuredAt), r.measurementType == bpOfflineType);
+    final b = (
+      _bucketOf(r.measuredAt),
+      _estimateTypes.contains(r.measurementType) ? r.measurementType : '',
+    );
     final cur = best[b];
     if (cur == null) {
       best[b] = r;
@@ -67,12 +74,12 @@ Set<int> bpToKeep(Iterable<BpMeasurement> rows) {
 
 /// The readings for Apple Health: the same choice as the stored data, so the
 /// Health app holds at most one reading per window, also for today. Offline
-/// estimates stay in the app: they are no measurement.
+/// and Ownoop estimates stay in the app: they are no measurement.
 List<BpMeasurement> bpForExport(List<BpMeasurement> rows) {
   final keep = bpToKeep(rows);
   return [
     for (final r in rows)
-      if (keep.contains(r.id) && r.measurementType != bpOfflineType) r,
+      if (keep.contains(r.id) && !_estimateTypes.contains(r.measurementType)) r,
   ];
 }
 

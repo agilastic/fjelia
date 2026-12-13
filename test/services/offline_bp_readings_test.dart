@@ -104,4 +104,30 @@ void main() {
       'POD',
     ]);
   });
+
+  test('the Ownoop strap\'s estimates are stored as its own, derived, beside '
+      'a Hilo estimate of the same minute, each once', () async {
+    await storeOfflineBpReadings(db, [
+      estimate(at(1), 124, 76),
+    ], calibratedFrom: calibrated);
+    final ownoop = [estimate(at(1), 128, 79), estimate(at(2), 126, 78)];
+    Future<int> store() => storeOfflineBpReadings(
+      db,
+      ownoop,
+      calibratedFrom: DateTime.utc(2000),
+      type: bpOwnoopType,
+      source: 'ownoop',
+    );
+    expect(await store(), 2);
+    expect(await store(), 0, reason: 'each window once');
+    final rows = await db.getBpInRange(at(0), at(3));
+    expect(
+      rows.map((r) => (r.measurementType, r.source, r.kind, r.systolic)),
+      unorderedEquals([
+        (bpOfflineType, 'hilo_ble', 'derived', 124),
+        (bpOwnoopType, 'ownoop', 'derived', 128),
+        (bpOwnoopType, 'ownoop', 'derived', 126),
+      ]),
+    );
+  });
 }

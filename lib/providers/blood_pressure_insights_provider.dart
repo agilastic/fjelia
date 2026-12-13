@@ -56,9 +56,10 @@ final bloodPressureInsightsProvider =
       return (
         summary: buildBpSummaryFromRecords(request.start, [
           for (final r in rows)
-            if (split.reference.isEmpty ||
-                r.measurementType == bpOfflineType ||
-                bpCuffTypes.contains(r.measurementType))
+            if (!bpDerivedSeriesTypes.contains(r.measurementType) &&
+                (split.reference.isEmpty ||
+                    r.measurementType == bpOfflineType ||
+                    bpCuffTypes.contains(r.measurementType)))
               r,
         ]),
         buckets: buckets,

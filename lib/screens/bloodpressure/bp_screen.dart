@@ -111,6 +111,27 @@ class _BpState extends ConsumerState<BpScreen> {
             diastolic: c.diastolic.toDouble(),
           ),
     ];
+    // The strap's series: its stored readings, and the drawn estimates not
+    // stored yet, each minute once.
+    final ownoopStored =
+        ref
+            .watch(ownoopStoredBpProvider((start: start, end: end)))
+            .valueOrNull ??
+        const <BpMeasurement>[];
+    final ownoopMinutes = {
+      for (final r in ownoopStored)
+        r.measuredAt.millisecondsSinceEpoch ~/ 60000,
+    };
+    final ownoop = <BpPoint>[
+      for (final r in ownoopStored)
+        (
+          at: r.measuredAt,
+          systolic: r.systolic.toDouble(),
+          diastolic: r.diastolic.toDouble(),
+        ),
+      for (final p in inPeriod(ownoopBp ?? const []))
+        if (!ownoopMinutes.contains(p.at.millisecondsSinceEpoch ~/ 60000)) p,
+    ];
     final bp = state.valueOrNull?.summary;
     final buckets = state.valueOrNull?.buckets ?? <BpVariationBucket>[];
     final periodLabel = period == BpPeriod.month
@@ -323,7 +344,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     offline: offline,
                     reference: state.valueOrNull?.reference ?? const [],
                     cuff: cuff,
-                    ownoop: inPeriod(ownoopBp ?? const []),
+                    ownoop: ownoop,
                   ),
               ],
             ),

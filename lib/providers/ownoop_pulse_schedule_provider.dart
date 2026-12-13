@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/hilo_research_series.dart' show startResearchWhenFree;
 import '../services/ownoop_pulse_schedule.dart';
+import '../services/activity_background.dart' show ActivityBackground;
 import 'activity_background_provider.dart';
 import 'hilo_calibration_provider.dart';
 import 'ownoop_provider.dart';
@@ -13,6 +14,12 @@ export '../services/ownoop_pulse_schedule.dart';
 
 const ownoopPulseKey = 'ownoop_pulse_schedule';
 const _owner = 'ownoop-pulse';
+
+/// Keeps Fjelia running for the strap's windows: the background session
+/// only, never the screen kept on instead (around the clock that would drain
+/// the battery and warm the phone); without the session a window is missed.
+Future<void> ownoopKeepRunning(bool on, ActivityBackground? background) =>
+    hiloKeepRunning(on, background, owner: _owner, screen: (_) async {});
 
 /// The strap's pulse wave around the clock in short windows
 /// ([OwnoopPulseSchedule]): on by default while a strap is paired, and on
@@ -28,11 +35,8 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
         schedule ??
         OwnoopPulseSchedule(
           cycle: _window,
-          keepAwake: (on) => hiloKeepRunning(
-            on,
-            ref.read(activityBackgroundProvider),
-            owner: _owner,
-          ),
+          keepAwake: (on) =>
+              ownoopKeepRunning(on, ref.read(activityBackgroundProvider)),
         );
     this.schedule.onChange = (s) {
       if (mounted) state = s;
