@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -12,6 +13,10 @@ import 'package:fjelia/providers/ecg_provider.dart';
 import 'package:fjelia/providers/belt_speed_provider.dart';
 import 'package:fjelia/providers/indoor_recording_provider.dart';
 import 'package:fjelia/services/belt_speed_camera.dart';
+import 'package:fjelia/services/ftms_device_service.dart'
+    show IndoorHeartRateService;
+import 'package:fjelia_core/models/spot_hrv.dart' show H10HeartRatePacket;
+import 'package:fjelia_core/models/training_device.dart';
 import 'package:fjelia/providers/polar_h10_provider.dart';
 import 'package:fjelia/screens/activities/activities_screen.dart';
 import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
@@ -224,6 +229,42 @@ void main() {
     await tester.pumpAndSettle();
     expect(startAction(tester), isNotNull);
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('heart rate: the wearables to choose from with their live '
+      'pulse; another than the H10 switches the ECG off', (tester) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      app(
+        const ManualActivitySheet(),
+        overrides: [
+          indoorActionsProvider.overrideWith(_HrActions.new),
+          indoorHeartRateFactoryProvider.overrideWithValue(_LiveHr.new),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    bool ecgOn() => tester.widget<Switch>(switchOf('record-ecg')).value;
+    expect(ecgOn(), isTrue);
+    // With the ECG on, the heart rate row still opens the choice.
+    await tester.ensureVisible(find.byKey(const ValueKey('record-hr')));
+    await tester.tap(find.text('Heart rate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ownoop 5.0'), findsOneWidget);
+    expect(find.text('72 bpm'), findsNWidgets(2));
+    expect(
+      find.text('The ECG needs the H10: another device switches the ECG off.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Ownoop 5.0'));
+    await tester.pumpAndSettle();
+    expect(ecgOn(), isFalse);
+    expect(find.text('Ownoop 5.0'), findsOneWidget, reason: 'the row says it');
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
@@ -734,4 +775,24 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+}
+
+class _HrActions extends IndoorActions {
+  _HrActions(super.ref);
+  @override
+  Future<List<TrainingDevice>> scanHeartRate() async => const [
+    TrainingDevice(id: 'ownoop:s', name: 'Ownoop 5.0'),
+    TrainingDevice(id: 'h10', name: 'Polar H10 1C4BC83B'),
+  ];
+}
+
+class _LiveHr implements IndoorHeartRateService {
+  final _c = StreamController<H10HeartRatePacket>.broadcast();
+  @override
+  Stream<H10HeartRatePacket> get packets => _c.stream;
+  @override
+  Future<void> connect(TrainingDevice device) async =>
+      scheduleMicrotask(() => _c.add(const H10HeartRatePacket(72, [], true)));
+  @override
+  Future<void> dispose() => _c.close();
 }

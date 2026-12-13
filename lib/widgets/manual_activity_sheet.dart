@@ -202,7 +202,9 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   /// The heart-rate wearables (H10, Ownoop strap, any sensor), each with its
   /// live pulse while choosing. Another device than the ECG's H10 switches
   /// the ECG off: it needs the H10.
-  Future<void> chooseHeartRate() => run(() async {
+  /// Not a running action: the choice is open, nothing spins behind it.
+  Future<void> chooseHeartRate() async {
+    if (busy) return;
     final device = await chooseHeartRateDevice(
       context,
       scan: ref.read(indoorActionsProvider).scanHeartRate,
@@ -215,7 +217,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       chosenHr = device;
       if (withEcg && !device.name.contains('H10')) withEcg = false;
     });
-  });
+  }
 
   Future<void> chooseSport() async {
     final state = ref.read(indoorRecorderProvider);
