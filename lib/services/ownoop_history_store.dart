@@ -155,31 +155,45 @@ const _pruned = 'raw_pruned';
 /// new files nothing is read. A new [ownoopNightsAlgoVersion], removed files
 /// or [force] compute everything once more. Returns how many nights were
 /// saved.
-/// How many days of the strap's raw history the phone and a backup keep:
-/// what was worked out from older history is in the tables.
-const ownoopRawDays = 30;
+/// How long the strap's raw history stays on the phone and in a backup once
+/// everything is worked out from it: its nights, steps and pulse windows
+/// are in the tables then.
+const ownoopRawKeep = Duration(hours: 24);
+
+/// Raw history older than this goes even when something was not worked out
+/// from it (a failing read must not fill the phone).
+const ownoopRawMaxDays = 30;
 
 /// Removes the strap's raw history files whose records all ended more than
-/// [days] days ago, and only once the nights' import is final beyond them,
-/// so nothing that was not worked out yet goes. They leave the archive index
-/// with them, so the next import does not take them for lost files. Returns
-/// how many went.
+/// [keep] ago, once the nights' import is final beyond them and their pulse
+/// windows were read ([pulseWindowsThrough]); after [ownoopRawMaxDays] once
+/// the nights are final. So nothing that was not worked out yet goes. They
+/// leave the archive index with them, so the next import does not take
+/// them for lost files. Returns how many went.
 Future<int> pruneOwnoopRaw(
   AppDatabase db,
   Directory directory, {
   DateTime? now,
-  int days = ownoopRawDays,
+  Duration keep = ownoopRawKeep,
+  DateTime? pulseWindowsThrough,
 }) async {
   final finalThrough = (await db.derivationMark(
     _source,
     _derivation,
   ))?.finalThrough;
   if (finalThrough == null) return 0;
-  final before = (now ?? DateTime.now()).subtract(Duration(days: days));
+  final clock = now ?? DateTime.now();
+  final before = clock.subtract(keep);
+  final latest = clock.subtract(const Duration(days: ownoopRawMaxDays));
+  final windows = pulseWindowsThrough;
   final old = [
     for (final f in await db.archiveFilesOf(_source))
       if (f.lastAt case final last?
-          when last.isBefore(before) && last.isBefore(finalThrough))
+          when last.isBefore(finalThrough) &&
+              (last.isBefore(latest) ||
+                  (last.isBefore(before) &&
+                      windows != null &&
+                      !last.isAfter(windows))))
         (name: f.name, last: last),
   ];
   if (old.isEmpty) return 0;
@@ -200,9 +214,7 @@ Future<int> pruneOwnoopRaw(
     algoVersion: 1,
     finalThrough: through,
   );
-  log(
-    '[Ownoop] raw history older than $days days removed: ${old.length} files',
-  );
+  log('[Ownoop] raw history worked out removed: ${old.length} files');
   return old.length;
 }
 
@@ -268,7 +280,7 @@ Future<int> _importNights(
       ? null
       : DateTime(from.toLocal().year, from.toLocal().month, from.toLocal().day);
   bool inOpen(DateTime day) => open == null || day.isAfter(open);
-  // Raw history older than [ownoopRawDays] is removed from the phone
+  // Raw history worked out is removed from the phone
   // ([pruneOwnoopRaw]): a night up to the day after the last removed record
   // was worked out (partly) from files that are gone, and stays as saved.
   final pruned = (await db.derivationMark(_source, _pruned))?.finalThrough;

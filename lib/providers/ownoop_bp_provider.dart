@@ -1,4 +1,5 @@
-import 'package:drift/drift.dart' show BooleanExpressionOperators, ComparableExpr;
+import 'package:drift/drift.dart'
+    show BooleanExpressionOperators, ComparableExpr;
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -12,15 +13,13 @@ import '../db/database.dart';
 import '../services/offline_bp_readings.dart'
     show bpOwnoopType, storeOfflineBpReadings;
 import '../services/ownoop_bp_service.dart';
+export '../services/ownoop_bp_service.dart' show ownoopBpDays;
 import 'database_provider.dart';
 import 'hilo_calibration_provider.dart' show hiloDevicesProvider;
 import 'day_data_provider.dart' show syncStatusListenerProvider;
 import 'offline_bp_provider.dart' show archiveCuffReadingsProvider;
 import 'ownoop_directory_provider.dart';
 import 'ownoop_provider.dart';
-
-/// How far back the strap's fit reads.
-const ownoopBpDays = 21;
 
 /// The strap's research blood pressure, fitted on the phone the Hilo way
 /// ([ownoopBpStatus]): the bracelet's readings at the same time teach (without
@@ -41,10 +40,10 @@ final ownoopBpStatusProvider =
         final now = DateTime.now();
         final db = ref.read(databaseProvider);
         final windows = await loadOwnoopBpWindows(
+          db,
           await ref.read(ownoopDirectoryProvider)(),
           sha256.convert(utf8.encode(device.id)).toString(),
           now: now,
-          indexed: await db.archiveFilesOf('whoop'),
           days: ownoopBpDays,
         );
         final refs = await ownoopBpReferences(

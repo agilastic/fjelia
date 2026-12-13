@@ -138,7 +138,7 @@ void main() {
     },
   );
 
-  test('a backup carries the last 30 days of raw strap history only: what '
+  test('a backup carries the last day of raw strap history only: what '
       'came from older is in the tables already', () async {
     final history = Directory('${root.path}/history');
     final store = OwnoopHistoryStore(db, history);
@@ -164,8 +164,8 @@ void main() {
       return zip.where((e) => e.name.startsWith('whoop/')).length;
     }
 
-    expect(await chunksAt(const Duration(days: 29)), 1);
-    expect(await chunksAt(const Duration(days: ownoopRawDays + 1)), 0);
+    expect(await chunksAt(const Duration(hours: 23)), 1);
+    expect(await chunksAt(ownoopRawKeep + const Duration(hours: 1)), 0);
     // On the phone the file stays.
     expect(
       await history.list(recursive: true).where((e) => e is File).length,

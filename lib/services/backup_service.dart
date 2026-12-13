@@ -17,7 +17,7 @@ import 'package:fjelia_core/models/backup_restore.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import 'media_service.dart';
-import 'ownoop_history_store.dart' show ownoopRawDays;
+import 'ownoop_history_store.dart' show ownoopRawKeep;
 
 // Decompression and JSON parsing must not block the progress indicator.
 Map<String, dynamic> _decodeBackup(List<int> bytes) =>
@@ -230,7 +230,7 @@ class BackupService {
   /// videos under `media/`, streamed from disk. Without [includeVideos] the
   /// video files are left out, without [includePhotos] the photo files; their
   /// entries stay, so a restore on this phone keeps them ([_replaceMedia]).
-  /// The strap's raw history goes in for the last [ownoopRawDays] days only:
+  /// The strap's raw history goes in for the last [ownoopRawKeep] only:
   /// what was worked out from older history is in the tables already.
   Future<File> export({
     Directory? directory,
@@ -311,9 +311,7 @@ class BackupService {
       if (ownoop != null && await ownoop.exists()) {
         // Only the last days of raw history: an indexed file whose records
         // all ended before goes no more; one not indexed yet always does.
-        final since = (now ?? DateTime.now()).subtract(
-          const Duration(days: ownoopRawDays),
-        );
+        final since = (now ?? DateTime.now()).subtract(ownoopRawKeep);
         final ended = {
           for (final f in await db.archiveFilesOf('whoop'))
             if (f.lastAt case final last? when last.isBefore(since)) f.name,

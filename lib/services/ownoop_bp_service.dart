@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
+import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 import 'package:fjelia_core/services/ownoop_bp.dart';
 import 'package:fjelia_core/services/ownoop_bp_fit.dart';
 import 'package:fjelia_core/utils/log.dart';
@@ -15,52 +16,146 @@ import 'offline_bp_readings.dart' show bpOfflineType;
 // fjelia_core must not touch the file system, so this file reads the archive
 // and the readings here and runs the pure computation in an isolate.
 
-/// The strap's 30-second pulse-wave windows of the last [days] days, per
-/// optical slot (A, B), read off the main isolate from the archive files
-/// whose records reach into that time ([indexed] by the night import; all
-/// files without an index).
-Future<Map<String, List<BpRecording>>> loadOwnoopBpWindows(
+/// How far back the strap's fit reads, and its pulse windows are kept.
+const ownoopBpDays = 21;
+
+/// Raised whenever how the strap's pulse windows are worked out changes: a
+/// new version reads the raw history still on the phone once more.
+const ownoopPulseWindowsVersion = 1;
+
+/// The strap's source key and the mark of how far its raw files were read
+/// for pulse windows.
+const _source = 'whoop';
+const ownoopPulseWindowsMark = 'bp_windows';
+
+/// Up to where the strap's raw files were read for pulse windows.
+Future<DateTime?> ownoopPulseWindowsThrough(AppDatabase db) async =>
+    (await db.derivationMark(_source, ownoopPulseWindowsMark))?.inputThrough;
+
+/// Reads the pulse windows ([ownoopBpRecordings]) of the strap's raw files
+/// of device [deviceKey] not read yet into the [PulseWindows] table, so the
+/// raw files may leave the phone; windows older than [days] days go. Only
+/// files indexed by the night import, from an hour before where the last
+/// read ended (a window may span two files). Returns how many windows were
+/// saved.
+Future<int> updateOwnoopPulseWindows(
+  AppDatabase db,
   Directory archive,
   String deviceKey, {
   required DateTime now,
-  List<RawArchiveFile> indexed = const [],
-  int days = 21,
-}) {
+  int days = ownoopBpDays,
+}) async {
   final since = now.subtract(Duration(days: days));
-  final path = '${archive.path}/$deviceKey';
-  final known = {
-    for (final f in indexed)
-      if (f.name.startsWith('$deviceKey/'))
-        f.name.substring(deviceKey.length + 1): f.lastAt,
-  };
-  return Isolate.run(() {
-    final directory = Directory(path);
-    if (!directory.existsSync()) return const <String, List<BpRecording>>{};
+  final mark = await db.derivationMark(_source, ownoopPulseWindowsMark);
+  final through = mark?.algoVersion == ownoopPulseWindowsVersion
+      ? mark?.inputThrough
+      : null;
+  final files = [
+    for (final f in await db.archiveFilesOf(_source))
+      if (f.name.startsWith('$deviceKey/') && f.lastAt != null) f,
+  ];
+  if (through != null && !files.any((f) => f.lastAt!.isAfter(through))) {
+    return 0;
+  }
+  DateTime? oldest;
+  for (final f in files) {
+    if (f.firstAt case final t? when oldest == null || t.isBefore(oldest)) {
+      oldest = t;
+    }
+  }
+  // Never before the oldest raw file still here: windows it cannot read
+  // again stay as they are.
+  var from = through?.subtract(const Duration(hours: 1)) ?? since;
+  if (oldest != null && from.isBefore(oldest)) from = oldest;
+  if (from.isBefore(since)) from = since;
+  final read = [
+    for (final f in files)
+      if (!f.lastAt!.isBefore(from)) f,
+  ];
+  final paths = [for (final f in read) '${archive.path}/${f.name}'];
+  final windows = await Isolate.run(() {
     final frames = <List<int>>[];
-    for (final f in directory.listSync().whereType<File>()) {
-      final name = f.uri.pathSegments.last;
-      if (!name.endsWith('.json.gz')) continue;
-      // A file whose records all ended before the window is not read.
-      if (known.containsKey(name)) {
-        final last = known[name];
-        if (last == null || last.isBefore(since)) continue;
-      }
+    for (final path in paths) {
+      final file = File(path);
+      if (!file.existsSync()) continue;
       final doc =
-          jsonDecode(utf8.decode(gzip.decode(f.readAsBytesSync())))
+          jsonDecode(utf8.decode(gzip.decode(file.readAsBytesSync())))
               as Map<String, dynamic>;
       if (doc['family'] != 'whoop5') continue;
       for (final encoded in doc['frames'] as List) {
         frames.add(base64Decode(encoded as String));
       }
     }
-    return {
+    return [
       for (final slot in const ['A', 'B'])
-        slot: [
-          for (final w in ownoopBpRecordings(frames, slot: slot))
-            if (!w.start.isBefore(since)) w,
-        ],
-    };
+        for (final w in ownoopBpRecordings(frames, slot: slot))
+          if (!w.start.isBefore(from)) (slot, w.start, w.shape!),
+    ];
   });
+  await db.savePulseWindows(_source, from, [
+    for (final (slot, start, s) in windows)
+      PulseWindowsCompanion.insert(
+        source: _source,
+        slot: slot,
+        start: start,
+        heartRate: s.heartRate,
+        upSlope: s.upSlope,
+        peakTime: s.peakTime,
+        width50: s.width50,
+        width75: s.width75,
+        beats: s.beats,
+        clarity: s.clarity,
+      ),
+  ]);
+  await db.forgetPulseWindows(_source, since);
+  DateTime? last = through;
+  for (final f in files) {
+    if (last == null || f.lastAt!.isAfter(last)) last = f.lastAt;
+  }
+  await db.saveDerivationMark(
+    _source,
+    ownoopPulseWindowsMark,
+    algoVersion: ownoopPulseWindowsVersion,
+    inputThrough: last,
+  );
+  log('[OwnoopBP] ${windows.length} pulse windows from ${read.length} files');
+  return windows.length;
+}
+
+/// The strap's 30-second pulse-wave windows of the last [days] days, per
+/// optical slot (A, B), from the [PulseWindows] table, after reading what
+/// is new in the archive ([updateOwnoopPulseWindows]).
+Future<Map<String, List<BpRecording>>> loadOwnoopBpWindows(
+  AppDatabase db,
+  Directory archive,
+  String deviceKey, {
+  required DateTime now,
+  int days = ownoopBpDays,
+}) async {
+  await updateOwnoopPulseWindows(db, archive, deviceKey, now: now, days: days);
+  final bySlot = <String, List<BpRecording>>{'A': [], 'B': []};
+  for (final w in await db.pulseWindowsOf(
+    _source,
+    now.subtract(Duration(days: days)),
+  )) {
+    (bySlot[w.slot] ??= []).add(
+      BpRecording(
+        id: 'ownoop-${w.slot}-${w.start.millisecondsSinceEpoch}',
+        start: w.start,
+        night: false,
+        shape: PulseShape(
+          heartRate: w.heartRate,
+          upSlope: w.upSlope,
+          peakTime: w.peakTime,
+          width50: w.width50,
+          width75: w.width75,
+          beats: w.beats,
+          clarity: w.clarity,
+        ),
+      ),
+    );
+  }
+  return bySlot;
 }
 
 /// The bracelet's readings (the pod's own and the offline estimate) and the

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/ownoop_ble_transport.dart';
+import '../services/ownoop_bp_service.dart'
+    show ownoopBpDays, ownoopPulseWindowsThrough, updateOwnoopPulseWindows;
 import '../services/ownoop_history_store.dart';
 import '../services/ownoop_sync_service.dart';
 import 'database_provider.dart';
@@ -304,11 +308,22 @@ class OwnoopActions {
       ref.read(databaseProvider),
       await ref.read(ownoopDirectoryProvider)(),
     );
-    // Older raw history goes once its nights are in the tables.
+    // The new raw files' pulse windows into the table, then the raw history
+    // goes once its nights, steps and windows are in the tables.
     try {
+      final db = ref.read(databaseProvider);
+      final directory = await ref.read(ownoopDirectoryProvider)();
+      await updateOwnoopPulseWindows(
+        db,
+        directory,
+        sha256.convert(utf8.encode(device.id)).toString(),
+        now: DateTime.now(),
+        days: ownoopBpDays,
+      );
       await pruneOwnoopRaw(
-        ref.read(databaseProvider),
-        await ref.read(ownoopDirectoryProvider)(),
+        db,
+        directory,
+        pulseWindowsThrough: await ownoopPulseWindowsThrough(db),
       );
     } catch (e) {
       log('[Ownoop] raw history not pruned: ${e.runtimeType}');
