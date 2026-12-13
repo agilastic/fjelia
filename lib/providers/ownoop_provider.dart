@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fjelia_core/utils/log.dart';
+import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -204,7 +205,19 @@ class OwnoopActions {
     return generation == _generation ? devices : [];
   }
 
-  Future<void> sync(OwnoopDevice device) async {
+  Future<void> sync(OwnoopDevice device) => _syncWith(device);
+
+  /// The sync that opens an around-the-clock window: the history first,
+  /// then the optical data on only if the strap's latest records say it is
+  /// worn and still ([ownoopWindowCheck]). What the check said; null when
+  /// none was made (an Ownoop 4, or the optical data not wanted).
+  Future<OwnoopWindowCheck?> windowSync(OwnoopDevice device) async {
+    final service = await ref.read(ownoopServiceProvider.future);
+    await _syncWith(device, checkFirst: true);
+    return service.windowCheck;
+  }
+
+  Future<void> _syncWith(OwnoopDevice device, {bool checkFirst = false}) async {
     final generation = _generation;
     final service = await ref.read(ownoopServiceProvider.future);
     if (generation != _generation) return;
@@ -260,10 +273,18 @@ class OwnoopActions {
           : wanted.codeUnitAt(0),
       optical: optical,
       opticalStream: opticalStream,
+      checkFirst: checkFirst,
     );
     if (generation != _generation) return;
     if (wanted != null) await prefs.setString(_r22WrittenKey, wanted);
-    if (optical != null) await prefs.setBool(_opticalStartedKey, opticalOn);
+    if (optical != null) {
+      // Left off by the check: the strap was never switched on.
+      final leftOff =
+          checkFirst &&
+          service.windowCheck != null &&
+          service.windowCheck != OwnoopWindowCheck.go;
+      await prefs.setBool(_opticalStartedKey, opticalOn && !leftOff);
+    }
     if (opticalStream != null) {
       await prefs.setBool(_opticalStreamStartedKey, streamOn);
     }

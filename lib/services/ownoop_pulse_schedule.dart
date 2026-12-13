@@ -15,8 +15,9 @@ class OwnoopPulseSchedule {
        _delay = delay ?? Future<void>.delayed;
 
   /// One window: the strap's optical data on, [window] long, off again;
-  /// true when it went through.
-  final Future<bool> Function() cycle;
+  /// true when it went through, null when it was left out (the strap not
+  /// worn, or the arm moving).
+  final Future<bool?> Function() cycle;
   final DateTime Function() _now;
   final Future<void> Function(Duration) _delay;
   final Future<void> Function(bool on)? keepAwake;
@@ -54,7 +55,7 @@ class OwnoopPulseSchedule {
       if (wait > Duration.zero) await _delay(wait);
       if (run != _run) return;
       final at = _now();
-      var ok = false;
+      bool? ok = false;
       try {
         ok = await cycle();
       } catch (e) {
@@ -65,8 +66,9 @@ class OwnoopPulseSchedule {
       _set(
         OwnoopPulseState(
           next: next,
-          done: _state.done + (ok ? 1 : 0),
-          failed: _state.failed + (ok ? 0 : 1),
+          done: _state.done + (ok == true ? 1 : 0),
+          failed: _state.failed + (ok == false ? 1 : 0),
+          skipped: _state.skipped + (ok == null ? 1 : 0),
         ),
       );
       log('[OwnoopPulse] window ok=$ok next=${next.toIso8601String()}');
@@ -90,17 +92,19 @@ class OwnoopPulseSchedule {
   }
 }
 
-/// One window: the strap's optical data on ([optical], which also syncs),
+/// One window: the strap's optical data on ([optical], which also syncs, and
+/// says whether it went on; when not, nothing else happens and the result
+/// is false),
 /// the [pod] recording along when there is one, and the optical data off
 /// once [OwnoopPulseSchedule.window] has passed and the pod's reading is in
 /// (it may wait for a sync first), so the two overlap; the pod gets at most
 /// [OwnoopPulseSchedule.podWait].
-Future<void> runOwnoopWindow({
-  required Future<void> Function(bool on) optical,
+Future<bool> runOwnoopWindow({
+  required Future<bool> Function(bool on) optical,
   Future<void> Function()? pod,
   Future<void> Function(Duration)? delay,
 }) async {
-  await optical(true);
+  if (!await optical(true)) return false;
   final podDone = pod == null
       ? Future<void>.value()
       : pod().timeout(OwnoopPulseSchedule.podWait, onTimeout: () {}).catchError(
@@ -113,14 +117,22 @@ Future<void> runOwnoopWindow({
     podDone,
   ]);
   await optical(false);
+  return true;
 }
 
 /// Where the strap's windows stand.
 class OwnoopPulseState {
-  const OwnoopPulseState({this.next, this.done = 0, this.failed = 0});
+  const OwnoopPulseState({
+    this.next,
+    this.done = 0,
+    this.failed = 0,
+    this.skipped = 0,
+  });
 
   /// When the next window starts; null while stopped.
   final DateTime? next;
-  final int done, failed;
+
+  /// Windows taken, failed, and left out (not worn, or moving).
+  final int done, failed, skipped;
   bool get active => next != null;
 }

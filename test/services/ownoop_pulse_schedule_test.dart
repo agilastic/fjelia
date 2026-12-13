@@ -74,7 +74,10 @@ void main() {
     final events = <String>[];
     final pod = Completer<void>();
     final running = runOwnoopWindow(
-      optical: (on) async => events.add(on ? 'on' : 'off'),
+      optical: (on) async {
+        events.add(on ? 'on' : 'off');
+        return true;
+      },
       pod: () {
         events.add('pod');
         return pod.future;
@@ -92,16 +95,55 @@ void main() {
       'with the optical data off', () async {
     final plain = <String>[];
     await runOwnoopWindow(
-      optical: (on) async => plain.add(on ? 'on' : 'off'),
+      optical: (on) async {
+        plain.add(on ? 'on' : 'off');
+        return true;
+      },
       delay: (d) async => plain.add('waited'),
     );
     expect(plain, ['on', 'waited', 'off']);
     final failed = <String>[];
     await runOwnoopWindow(
-      optical: (on) async => failed.add(on ? 'on' : 'off'),
+      optical: (on) async {
+        failed.add(on ? 'on' : 'off');
+        return true;
+      },
       pod: () async => throw StateError('pod gone'),
       delay: (d) async {},
     );
     expect(failed, ['on', 'off']);
+  });
+
+  test('a window the strap\'s check leaves out has no pod, no wait and no '
+      'second sync, and counts as left out', () async {
+    final events = <String>[];
+    final ran = await runOwnoopWindow(
+      optical: (on) async {
+        events.add(on ? 'on?' : 'off');
+        return false;
+      },
+      pod: () async => events.add('pod'),
+      delay: (d) async => events.add('waited'),
+    );
+    expect(ran, isFalse);
+    expect(events, ['on?']);
+
+    final states = <OwnoopPulseState>[];
+    late OwnoopPulseSchedule schedule;
+    var t = DateTime(2026, 12, 13, 12);
+    schedule = OwnoopPulseSchedule(
+      cycle: () async => null,
+      now: () => t,
+      delay: (d) async {
+        t = t.add(d);
+        await schedule.stop();
+      },
+      onChange: states.add,
+    );
+    await schedule.start();
+    expect(
+      states.map((s) => (s.done, s.failed, s.skipped)),
+      contains((0, 0, 1)),
+    );
   });
 }

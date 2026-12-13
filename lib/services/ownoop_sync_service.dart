@@ -6,6 +6,7 @@ import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_gaps.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import 'ownoop_ble_transport.dart';
@@ -140,6 +141,7 @@ class OwnoopSyncService {
     bool? optical,
     bool? opticalStream,
     bool readAfe = false,
+    bool checkFirst = false,
   }) {
     // A live session (an activity's heart rate) holds the strap: its
     // history comes with the sync after it.
@@ -159,6 +161,7 @@ class OwnoopSyncService {
       optical,
       opticalStream,
       readAfe,
+      checkFirst,
     );
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
@@ -167,6 +170,14 @@ class OwnoopSyncService {
 
   /// The sync running now, if any: a new [sync] call joins it.
   Future<void>? get running => _operation;
+
+  /// What the last sync's check said ([sync]'s `checkFirst`); null when it
+  /// made none.
+  OwnoopWindowCheck? get windowCheck => _windowCheck;
+  OwnoopWindowCheck? _windowCheck;
+
+  /// The strap's per-second records of this sync, for the check.
+  final _seconds = <List<int>>[];
 
   /// While the strap streams its heart rate live (an activity is recorded):
   /// completed by [stopLive].
@@ -257,8 +268,15 @@ class OwnoopSyncService {
     bool? optical,
     bool? opticalStream,
     bool readAfe,
+    bool checkFirst,
   ) async {
     final generation = ++_generation;
+    _windowCheck = null;
+    _seconds.clear();
+    // Optical data on after a check: only once the history says the strap is
+    // worn and still (an around-the-clock window), see below.
+    final opticalLater =
+        checkFirst && optical == true && device.family == DeviceFamily.ownoop5;
     _device = device;
     _discard = discard;
     _console = '';
@@ -342,7 +360,9 @@ class OwnoopSyncService {
       // the official app's documented start of PPG collection. On its own, no
       // reboot. Sent before the history request so this session already
       // carries any new optical records.
-      if (device.family == DeviceFamily.ownoop5 && optical != null) {
+      if (device.family == DeviceFamily.ownoop5 &&
+          optical != null &&
+          !opticalLater) {
         log('[Ownoop] optical data ${optical ? 'on' : 'off'} (command 107)');
         await _send(107, [1, optical ? 1 : 0]);
         await Future<void>.delayed(const Duration(milliseconds: 60));
@@ -403,6 +423,17 @@ class OwnoopSyncService {
         await _send(22);
         await _complete!.future;
         _check(generation);
+        if (opticalLater) {
+          final check = ownoopWindowCheck(_seconds, now: _clock());
+          _windowCheck = check;
+          if (check == OwnoopWindowCheck.go) {
+            log('[Ownoop] optical data on (command 107)');
+            await _send(107, [1, 1]);
+            await Future<void>.delayed(const Duration(milliseconds: 60));
+          } else {
+            log('[Ownoop] optical data left off: ${check.name}');
+          }
+        }
         _emit(phase: OwnoopPhase.complete, lastSync: _clock());
       }
       log(
@@ -530,6 +561,10 @@ class OwnoopSyncService {
       // the chunk so it is saved; it carries no history end.
       if (!_active || !(packet.isOffload || packet.type == 43)) continue;
       _armIdle();
+      if (packet.type == 47 && packet.sequence == 18) {
+        _seconds.add(packet.bytes);
+        if (_seconds.length > 4000) _seconds.removeRange(0, 1000);
+      }
       _chunk.add(packet);
       _chunkBytes += frame.length;
       if (_chunkBytes > 16 * 1024 * 1024) {

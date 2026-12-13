@@ -113,6 +113,7 @@ class _Service extends OwnoopSyncService {
     bool? optical,
     bool? opticalStream,
     bool readAfe = false,
+    bool checkFirst = false,
   }) async => this.optical.add(optical);
 }
 

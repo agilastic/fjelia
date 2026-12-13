@@ -12,6 +12,7 @@ import 'package:fjelia/services/ownoop_ble_transport.dart';
 import 'package:fjelia/services/ownoop_history_store.dart';
 import 'package:fjelia/services/ownoop_sync_service.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,6 +50,13 @@ class _Service extends OwnoopSyncService {
   int syncs = 0;
   final deepData = <bool>[];
   final optical = <bool?>[];
+  final checks = <bool>[];
+
+  /// What the strap's check says at a window's sync.
+  OwnoopWindowCheck check = OwnoopWindowCheck.go;
+  OwnoopWindowCheck? _said;
+  @override
+  OwnoopWindowCheck? get windowCheck => _said;
 
   /// A sync already running (the app's own), until completed.
   Completer<void>? busy;
@@ -64,12 +72,15 @@ class _Service extends OwnoopSyncService {
     bool? optical,
     bool? opticalStream,
     bool readAfe = false,
+    bool checkFirst = false,
   }) async {
     // Joining the running sync would drop this call's commands.
     if (running != null) return running!;
     syncs++;
     deepData.add(enableDeepData);
     this.optical.add(optical);
+    checks.add(checkFirst);
+    _said = checkFirst && optical == true ? check : null;
   }
 }
 
@@ -214,5 +225,40 @@ void main() {
     service.busy!.complete();
     await window;
     expect(service.optical, [true]);
+  });
+
+  test('a window the check leaves out switches nothing on, and the app\'s '
+      'next syncs do not either', () async {
+    SharedPreferences.setMockInitialValues({'ownoop_optical_experiment': true});
+    final service = _Service()..check = OwnoopWindowCheck.moving;
+    final archive = await Directory.systemTemp.createTemp('ownoop-check-');
+    final db = AppDatabase(NativeDatabase.memory());
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        ownoopDirectoryProvider.overrideWithValue(() async => archive),
+        ownoopServiceProvider.overrideWith((ref) async => service),
+      ],
+    );
+    addTearDown(() async {
+      container.dispose();
+      await service.dispose();
+      await db.close();
+      await archive.delete(recursive: true);
+    });
+    final actions = container.read(ownoopActionsProvider);
+    expect(await actions.windowSync(device), OwnoopWindowCheck.moving);
+    expect(service.checks, [true]);
+    final prefs = await SharedPreferences.getInstance();
+    // Never switched on: nothing to switch off.
+    expect(prefs.getBool('ownoop_optical_started'), isFalse);
+    await prefs.setBool('ownoop_optical_experiment', false);
+    await actions.sync(device);
+    expect(service.optical, [true, null]);
+    // Worn and still: on, and off once afterwards.
+    service.check = OwnoopWindowCheck.go;
+    await prefs.setBool('ownoop_optical_experiment', true);
+    expect(await actions.windowSync(device), OwnoopWindowCheck.go);
+    expect(prefs.getBool('ownoop_optical_started'), isTrue);
   });
 }

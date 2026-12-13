@@ -12,6 +12,7 @@ import 'package:fjelia/services/ownoop_sync_service.dart';
 import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
+import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ownoop_protocol_test.dart'
@@ -456,6 +457,43 @@ void main() {
     expect(strap.commands.where((p) => p.code == 120), hasLength(15));
     await service.dispose();
     await strap.stream.close();
+  });
+
+  test('a window\'s sync switches the optical data on only after the '
+      'history, and only when the strap is worn and still', () async {
+    for (final worn in [true, false]) {
+      final strap = _Strap(DeviceFamily.ownoop5);
+      if (!worn) {
+        strap.more = [
+          for (var s = 1; s <= 60; s++)
+            ownoopTestHistory(
+              DeviceFamily.ownoop5,
+              heartRate: 0,
+              at: ownoopTestNow.subtract(Duration(seconds: s)),
+            ),
+        ];
+      }
+      final service = OwnoopSyncService(
+        strap,
+        _Sink(),
+        clock: () => ownoopTestNow,
+      );
+      await service.sync(
+        _device(strap.family),
+        optical: true,
+        checkFirst: true,
+      );
+      final codes = [for (final p in strap.commands) p.code];
+      if (worn) {
+        expect(service.windowCheck, OwnoopWindowCheck.go);
+        expect(codes.indexOf(107), greaterThan(codes.indexOf(22)));
+      } else {
+        expect(service.windowCheck, OwnoopWindowCheck.notWorn);
+        expect(codes, isNot(contains(107)));
+      }
+      await service.dispose();
+      await strap.stream.close();
+    }
   });
 
   test(

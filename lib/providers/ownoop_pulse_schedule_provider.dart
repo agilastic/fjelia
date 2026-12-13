@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:fjelia_core/services/ownoop_window_check.dart';
+import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -76,9 +78,11 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     await schedule.stop();
   }
 
-  /// One window: optical data on (a sync sends it), the pod along, the
-  /// window's time, optical data off (a sync sends it and brings the data).
-  Future<bool> _window() async {
+  /// One window: the history first and optical data on only when the
+  /// strap is worn and still (one sync); the pod along, the window's time,
+  /// optical data off (a sync sends it and brings the data). Not worn or
+  /// moving: the optical data stays off and nothing else happens (null).
+  Future<bool?> _window() async {
     final device = await ref.read(ownoopPairedProvider.future);
     if (device == null) return false;
     final optical = ref.read(ownoopOpticalExperimentProvider.notifier);
@@ -89,10 +93,20 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     } catch (_) {
       // Without the Hilo service the pod is simply not there.
     }
+    OwnoopWindowCheck? leftOut;
     await runOwnoopWindow(
       optical: (on) async {
         await optical.set(on);
-        await actions.sync(device);
+        if (!on) {
+          await actions.sync(device);
+          return true;
+        }
+        final check = await actions.windowSync(device);
+        if (check == null || check == OwnoopWindowCheck.go) return true;
+        leftOut = check;
+        // Not wanted on: the app's next syncs must not switch it on.
+        await optical.set(false);
+        return false;
       },
       pod: pod
           ? () => startResearchWhenFree(
@@ -101,6 +115,10 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
             )
           : null,
     );
+    if (leftOut case final why?) {
+      log('[OwnoopPulse] window left out: ${why.name}');
+      return null;
+    }
     return true;
   }
 
