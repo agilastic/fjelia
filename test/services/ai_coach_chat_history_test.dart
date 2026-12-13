@@ -102,8 +102,12 @@ void main() {
     final system =
         ((jsonDecode(body)['messages'] as List).first as Map)['content']
             as String;
-    expect(system, contains('- [Rows:D|Type|Dur]\n  2026-12-01|running|40m'));
+    expect(
+      system,
+      contains('- [Rows:D|Type|Dur|Year=2026]\n  12-01|running|40m'),
+    );
     expect(system, contains('A [Rows:field|field|...] line names the fields'));
+    expect(system, contains('Year=yyyy says the D dates'));
     expect(system, isNot(contains('- [D:2026-12-01')));
   });
 }

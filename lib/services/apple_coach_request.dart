@@ -7,6 +7,7 @@ import 'package:fjelia_core/models/chat_message.dart';
 import 'package:fjelia_core/services/ai_coach_rules.dart';
 import 'briefing_brief.dart';
 import 'package:fjelia_core/services/apple_context_facts.dart';
+import 'package:fjelia_core/services/toon_compact.dart';
 import 'coach_tasks.dart';
 
 /// Closes every Apple prompt, after the user's question.
@@ -214,8 +215,9 @@ class AppleCoachRequest {
         questionTooLongMessage ?? tr.messageTooLongForApple,
       );
     }
+    final compacted = compactToon(context);
     final allLines = appleEcgBlocks(
-      context
+      compacted
           .split('\n')
           .where((s) => includeContext && s.trim().isNotEmpty)
           .toList(),
@@ -265,7 +267,9 @@ class AppleCoachRequest {
         : '\n\n$factsTitle:\n${keyFacts.join('\n')}';
     final suffix =
         '$factsBlock\n\nLatest user message:\n$latest\n\n${isBriefing ? 'Write the briefing now in ${coachLanguageName()}: $appleBriefingLength.' : appleAnswerInstructionFor(coachLanguageName())}';
-    final finalInstructions = '$instructions $scheduleInstruction';
+    final finalInstructions =
+        '$instructions $scheduleInstruction'
+        '${includeContext && compacted.contains('- [Rows:') ? toonCompactRuleShort : ''}';
     var remaining =
         budget - utf8.encode(finalInstructions + suffix).length - 100;
     if (remaining < 0) {
@@ -337,15 +341,30 @@ class AppleCoachRequest {
       '[Date:',
       '[Compare:',
     ];
-    final lines = allLines
-        .where((s) => !isBriefing || !briefingSkips.any(s.startsWith))
-        .where((s) => raceCalendar == null || !s.startsWith('[RaceGoal:'))
-        .where((s) => !strict || priority(s) < priorities.length)
-        .map((s) => strict ? s.replaceAll(RegExp(r'[^\x20-\x7E]'), '') : s)
-        .toList();
-    final ordered = lines.indexed.toList()
+    // A section is its line and the entries below it (a table of dated
+    // lines, [compactToon]): chosen together, never an entry without the
+    // section that says what it is.
+    final sections = <List<String>>[];
+    for (final l in allLines) {
+      final child = l.startsWith(' ') || l.startsWith('- ');
+      if (child && sections.isNotEmpty) {
+        sections.last.add(l);
+      } else {
+        sections.add([l]);
+      }
+    }
+    String ascii(String s) =>
+        strict ? s.replaceAll(RegExp(r'[^\x20-\x7E]'), '') : s;
+    final kept = [
+      for (final section in sections)
+        if ((!isBriefing || !briefingSkips.any(section.first.startsWith)) &&
+            (raceCalendar == null || !section.first.startsWith('[RaceGoal:')) &&
+            (!strict || priority(section.first) < priorities.length))
+          [for (final l in section) ascii(l)],
+    ];
+    final ordered = kept.indexed.toList()
       ..sort((a, b) {
-        final order = priority(a.$2).compareTo(priority(b.$2));
+        final order = priority(a.$2.first).compareTo(priority(b.$2.first));
         return order != 0 ? order : a.$1.compareTo(b.$1);
       });
     final excerpts = <String>[];
@@ -360,16 +379,36 @@ class AppleCoachRequest {
         used += size;
       }
     }
-    for (final line in ordered) {
+    for (final (_, section) in ordered) {
       // Priority was decided on the compact line; the model reads sentences,
-      // after a safety-filter block in plain words.
-      final fact = appleFactLine(line.$2);
+      // after a safety-filter block in plain words. Its entries stay as
+      // they are: a table, or dated lines.
+      final fact = appleFactLine(section.first);
       final text = neutral ? applePlainFactLine(fact) : fact;
       final size = utf8.encode(text).length + 1;
-      if (used + size <= contextBudget) {
+      if (used + size > contextBudget) continue;
+      final entries = section.skip(1).toList();
+      if (entries.isEmpty) {
         excerpts.add(text);
         used += size;
+        continue;
       }
+      // With as many entries as fit, in their order; a table's header and
+      // at least one entry, or the section stays out.
+      final taken = <String>[];
+      var more = size;
+      for (final e in entries) {
+        final bytes = utf8.encode(e).length + 1;
+        if (used + more + bytes > contextBudget) break;
+        taken.add(e);
+        more += bytes;
+      }
+      final header = taken.isNotEmpty && taken.first.contains('- [Rows:');
+      if (taken.length < (header ? 2 : 1)) continue;
+      excerpts
+        ..add(text)
+        ..addAll(taken);
+      used += more;
     }
     remaining -= used;
     final history = <String>[];
@@ -401,4 +440,82 @@ class AppleCoachRequest {
       permissive: permissive,
     );
   }
+}
+
+/// Tokens a request takes with the on-device model's own tokenizer, and its
+/// context window; null where the system cannot count.
+typedef AppleTokenCounter =
+    Future<({int instructions, int prompt, int contextSize})?> Function(
+      AppleCoachRequest request,
+    );
+
+/// The request ([build] at a byte budget) with the most data that fits the
+/// on-device model's window, counted with its own tokenizer ([count]):
+/// room is left for an answer of [answerTokens] and [marginTokens] of
+/// framing. The byte budget is only a first guess; from the bytes per token
+/// of each try the next is worked out, up to [maxBudget]. Without counting
+/// it is [build] at [budget], as before.
+Future<AppleCoachRequest> fitAppleRequest(
+  AppleCoachRequest Function(int budget) build, {
+  required int budget,
+  required AppleTokenCounter count,
+  int answerTokens = 400,
+  int marginTokens = 120,
+  int maxBudget = 16000,
+}) async {
+  AppleCoachRequest? first;
+  Object? tooLong;
+  try {
+    first = build(budget);
+  } on AiCoachException catch (e) {
+    // The fixed part alone may outgrow a byte guess that the model's own
+    // count would allow: try with more room.
+    tooLong = e;
+  }
+  var bytes = budget;
+  var request = first;
+  if (request == null) {
+    bytes = budget * 2;
+    try {
+      request = build(bytes);
+    } on AiCoachException {
+      throw tooLong!;
+    }
+  }
+  var counted = await count(request);
+  if (counted == null) {
+    if (first != null) return first;
+    throw tooLong!;
+  }
+  final limit = counted.contextSize - answerTokens - marginTokens;
+  int used(({int instructions, int prompt, int contextSize}) c) =>
+      c.instructions + c.prompt;
+  AppleCoachRequest? best = used(counted) <= limit ? request : null;
+  for (var i = 0; i < 4; i++) {
+    final perToken = request!.inputBytes / used(counted!);
+    final next = (limit * perToken * .97).floor().clamp(0, maxBudget);
+    final fits = used(counted) <= limit;
+    // Grown as far as it goes, or no meaningfully larger guess.
+    if (fits && next <= bytes * 1.03) break;
+    final AppleCoachRequest tried;
+    try {
+      tried = build(next);
+    } on AiCoachException {
+      break;
+    }
+    final c = await count(tried);
+    if (c == null) break;
+    final grew = tried.inputBytes != request.inputBytes;
+    bytes = next;
+    request = tried;
+    counted = c;
+    if (used(c) <= limit &&
+        (best == null || tried.inputBytes > best.inputBytes)) {
+      best = tried;
+    }
+    if (!grew && used(c) <= limit) break;
+  }
+  if (best != null) return best;
+  if (first != null) return first;
+  throw tooLong!;
 }

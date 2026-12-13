@@ -30,6 +30,7 @@ import AppKit
         let messenger = registrar.messenger()
         FoundationModelsApiSetup.setUp(binaryMessenger: messenger, api: plugin)
         plugin.configureStreamChannel(with: messenger)
+        plugin.configureTokenChannel(with: messenger)
     }
     #elseif os(macOS)
     public static func register(with registrar: FlutterPluginRegistrar) {
@@ -37,6 +38,7 @@ import AppKit
         let messenger = registrar.messenger
         FoundationModelsApiSetup.setUp(binaryMessenger: messenger, api: plugin)
         plugin.configureStreamChannel(with: messenger)
+        plugin.configureTokenChannel(with: messenger)
     }
     #endif
 
@@ -44,6 +46,46 @@ import AppKit
         for (_, task) in streamTasks {
             task.cancel()
         }
+    }
+
+    private var tokenChannel: FlutterMethodChannel?
+
+    /// Counts tokens with the on-device model's own tokenizer: "count" with
+    /// {instructions, prompt} answers {instructions, prompt, contextSize},
+    /// or nil where the system cannot count (before iOS/macOS 26.4).
+    func configureTokenChannel(with messenger: FlutterBinaryMessenger) {
+        let channel = FlutterMethodChannel(
+            name: "foundation_models_framework/tokens",
+            binaryMessenger: messenger
+        )
+        channel.setMethodCallHandler { call, result in
+            guard call.method == "count",
+                  let args = call.arguments as? [String: Any],
+                  let instructions = args["instructions"] as? String,
+                  let prompt = args["prompt"] as? String else {
+                result(FlutterMethodNotImplemented)
+                return
+            }
+            guard #available(iOS 26.4, macOS 26.4, *) else {
+                result(nil)
+                return
+            }
+            Task {
+                do {
+                    let model = SystemLanguageModel.default
+                    let i = try await model.tokenCount(for: Instructions(instructions))
+                    let p = try await model.tokenCount(for: prompt)
+                    result([
+                        "instructions": i,
+                        "prompt": p,
+                        "contextSize": model.contextSize,
+                    ])
+                } catch {
+                    result(nil)
+                }
+            }
+        }
+        tokenChannel = channel
     }
 
     // MARK: - FoundationModelsApi Implementation

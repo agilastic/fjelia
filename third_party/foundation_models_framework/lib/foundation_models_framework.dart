@@ -293,6 +293,34 @@ class FoundationModelsFramework {
     return _api.checkAvailability();
   }
 
+  static const _tokens = MethodChannel('foundation_models_framework/tokens');
+
+  /// How many tokens [instructions] and [prompt] take with the on-device
+  /// model's own tokenizer, and its context window; null where the system
+  /// cannot count (before iOS/macOS 26.4) or in the mock.
+  Future<({int instructions, int prompt, int contextSize})?> countTokens(
+    String instructions,
+    String prompt,
+  ) async {
+    if (_isMock) return null;
+    try {
+      final r = await _tokens.invokeMapMethod<String, Object?>('count', {
+        'instructions': instructions,
+        'prompt': prompt,
+      });
+      if (r == null) return null;
+      return (
+        instructions: r['instructions']! as int,
+        prompt: r['prompt']! as int,
+        contextSize: r['contextSize']! as int,
+      );
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
   /// Create a new language model session.
   LanguageModelSession createSession({
     String? instructions,

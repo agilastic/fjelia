@@ -11,13 +11,12 @@ import 'package:foundation_models_framework/foundation_models_framework.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:fjelia_core/services/toon_tables.dart';
+import 'package:fjelia_core/services/toon_compact.dart';
 import 'package:fjelia_core/services/chat_history.dart';
 import 'package:fjelia_core/services/ai_coach_rules.dart';
 import 'ai_response_cache.dart';
 import 'ai_coach_settings.dart';
 import 'apple_coach_request.dart';
-import 'local_model_catalog.dart' show localModelSpec;
 import 'briefing_brief.dart';
 import 'briefing_consent.dart' show ProBriefing;
 import 'briefing_text.dart';
@@ -71,7 +70,7 @@ typedef AppleSender = Future<String> Function(AppleCoachRequest request);
 const _rawTask = '\u0000raw\u0000';
 
 String _system(String? taskPrompt, [String context = '']) {
-  final tables = context.contains('[Rows:') ? '\n\n$toonTablesRule' : '';
+  final tables = context.contains('[Rows:') ? '\n\n$toonCompactRule' : '';
   if (taskPrompt != null && taskPrompt.startsWith(_rawTask)) {
     return '${taskPrompt.substring(_rawTask.length)}$tables\n\nDATE: ${coachTodayLine()}';
   }
@@ -103,7 +102,7 @@ String coachChatSystemPrompt(String context) => _cloudSystem(null, context);
 /// What a model that reads the raw context gets as system text: the rules and
 /// the health context, its dated lines as tables (lossless, fewer tokens).
 String _cloudSystem(String? taskPrompt, String context) {
-  final tabled = tabulateToon(context);
+  final tabled = compactToon(context);
   return '${_system(taskPrompt, tabled)}\n\nHEALTH_CONTEXT:\n$tabled';
 }
 
@@ -130,6 +129,7 @@ class AiCoachClient {
     http.Client? client,
     AiCoachSettingsStore? store,
     AppleSender? appleSender,
+    AppleTokenCounter? appleTokenCounter,
     LocalModelService? localModel,
     LocalModelService Function(String modelId)? localModelFor,
     AiResponseCache? responseCache,
@@ -140,6 +140,8 @@ class AiCoachClient {
        _proAccess = proAccess,
        // ignore: prefer_initializing_formals
        _appleSender = appleSender,
+       // ignore: prefer_initializing_formals
+       _appleTokenCounter = appleTokenCounter,
        _localModelFor =
            localModelFor ??
            ((modelId) =>
@@ -148,6 +150,9 @@ class AiCoachClient {
 
   /// Replaces the on-device model, for tests.
   final AppleSender? _appleSender;
+
+  /// Replaces the on-device model's token count, for tests.
+  final AppleTokenCounter? _appleTokenCounter;
 
   final http.Client _http;
   final AiCoachSettingsStore _store;
@@ -1141,7 +1146,7 @@ class AiCoachClient {
       throw StateError('Missing ${_providerLabel(provider)} API key.');
     }
     final history = _historyText(messages);
-    final tabled = tabulateToon(toonContext);
+    final tabled = compactToon(toonContext);
     final rules = _system(systemPrompt, tabled);
     log(
       '[AiSize] kind=$kind context ${_sizeChange(toonContext, tabled)} '
@@ -1494,12 +1499,21 @@ class AiCoachClient {
     // rewording the person's own data, then the same data in plain words.
     var permissive = false;
     var neutral = false;
+    // The model's own token count sizes the request (iOS 26.4 on): the byte
+    // budget is only the first guess. Not after the window was exceeded
+    // anyway, or for a retry that wants less data.
+    var counted = true;
+    final counter =
+        _appleTokenCounter ??
+        (_appleSender == null
+            ? (AppleCoachRequest r) => fm.countTokens(r.instructions, r.prompt)
+            : null);
     for (var attempt = 0; attempt < 6; attempt++) {
-      final request = AppleCoachRequest.build(
+      AppleCoachRequest build(int bytes) => AppleCoachRequest.build(
         messages,
         toonContext,
         briefingInstructions: systemPrompt,
-        budget: budget,
+        budget: bytes,
         locale: locale,
         strict: strict,
         includeContext: !bare,
@@ -1507,6 +1521,9 @@ class AiCoachClient {
         permissive: permissive,
         neutral: neutral,
       );
+      final request = counted && !echoed && !bare && counter != null
+          ? await fitAppleRequest(build, budget: budget, count: counter)
+          : build(budget);
       log(
         '[AiCoach] Apple input=${request.inputBytes} bytes, '
         'attempt=${attempt + 1}, locale=$locale, strict=$strict, bare=$bare'
@@ -1590,7 +1607,8 @@ class AiCoachClient {
         final language =
             msg.contains('unsupportedlanguageorlocale') ||
             msg.contains('unsupported language');
-        if (contextExceeded && budget > retryBudget) {
+        if (contextExceeded && (counted || budget > retryBudget)) {
+          counted = false;
           budget = retryBudget;
           continue;
         }
