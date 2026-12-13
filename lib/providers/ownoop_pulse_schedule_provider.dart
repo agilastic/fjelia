@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fjelia_core/services/ownoop_window_check.dart';
 import 'package:fjelia_core/utils/log.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -78,6 +79,10 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     await schedule.stop();
   }
 
+  /// One window, as the schedule takes it; for tests.
+  @visibleForTesting
+  Future<bool?> window() => _window();
+
   /// One window: the history first and optical data on only when the
   /// strap is worn and still (one sync); the pod along, the window's time,
   /// optical data off (a sync sends it and brings the data). Not worn or
@@ -101,7 +106,15 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
           await actions.sync(device);
           return true;
         }
-        final check = await actions.windowSync(device);
+        final OwnoopWindowCheck? check;
+        try {
+          check = await actions.windowSync(device);
+        } catch (_) {
+          // Left on, every later sync would switch it on again and none
+          // off: off with the next sync instead.
+          await actions.opticalMayBeOn();
+          rethrow;
+        }
         if (check == null || check == OwnoopWindowCheck.go) return true;
         leftOut = check;
         // Not wanted on: the app's next syncs must not switch it on.

@@ -8,6 +8,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia/providers/ownoop_pulse_schedule_provider.dart';
+import 'package:fjelia/providers/hilo_calibration_provider.dart'
+    show hiloPodReadyProvider;
 import 'package:fjelia/services/ownoop_ble_transport.dart';
 import 'package:fjelia/services/ownoop_history_store.dart';
 import 'package:fjelia/services/ownoop_sync_service.dart';
@@ -52,6 +55,9 @@ class _Service extends OwnoopSyncService {
   final optical = <bool?>[];
   final checks = <bool>[];
 
+  /// A window's sync fails (the strap out of reach).
+  bool failWindow = false;
+
   /// What the strap's check says at a window's sync.
   OwnoopWindowCheck check = OwnoopWindowCheck.go;
   OwnoopWindowCheck? _said;
@@ -76,6 +82,7 @@ class _Service extends OwnoopSyncService {
   }) async {
     // Joining the running sync would drop this call's commands.
     if (running != null) return running!;
+    if (failWindow && checkFirst) throw StateError('connect timed out');
     syncs++;
     deepData.add(enableDeepData);
     this.optical.add(optical);
@@ -260,5 +267,44 @@ void main() {
     await prefs.setBool('ownoop_optical_experiment', true);
     expect(await actions.windowSync(device), OwnoopWindowCheck.go);
     expect(prefs.getBool('ownoop_optical_started'), isTrue);
+  });
+
+  test('a window whose sync fails leaves the optical data to be switched '
+      'off by the next sync, never on by every later one', () async {
+    SharedPreferences.setMockInitialValues({});
+    final service = _Service()..failWindow = true;
+    final archive = await Directory.systemTemp.createTemp('ownoop-fail-');
+    final db = AppDatabase(NativeDatabase.memory());
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        ownoopDirectoryProvider.overrideWithValue(() async => archive),
+        ownoopServiceProvider.overrideWith((ref) async => service),
+        ownoopPairedProvider.overrideWith((ref) async => device),
+        hiloPodReadyProvider.overrideWith((ref) async => false),
+        ownoopPulseProvider.overrideWith(
+          (ref) => OwnoopPulseNotifier(
+            ref,
+            schedule: OwnoopPulseSchedule(cycle: () async => true),
+          ),
+        ),
+      ],
+    );
+    addTearDown(() async {
+      container.dispose();
+      await service.dispose();
+      await db.close();
+      await archive.delete(recursive: true);
+    });
+    await expectLater(
+      container.read(ownoopPulseProvider.notifier).window(),
+      throwsStateError,
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('ownoop_optical_experiment'), isFalse);
+    // The app's next syncs: off once, then nothing.
+    await container.read(ownoopActionsProvider).sync(device);
+    await container.read(ownoopActionsProvider).sync(device);
+    expect(service.optical, [false, null]);
   });
 }

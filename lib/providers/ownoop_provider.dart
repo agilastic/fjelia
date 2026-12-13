@@ -211,6 +211,17 @@ class OwnoopActions {
 
   Future<void> sync(OwnoopDevice device) => _syncWith(device);
 
+  /// After a sync that was to switch the optical data on failed: whether
+  /// the strap got the command is not known, so the next sync switches it
+  /// off once rather than leaving it collecting.
+  Future<void> opticalMayBeOn() async {
+    await ref.read(ownoopOpticalExperimentProvider.notifier).set(false);
+    await (await SharedPreferences.getInstance()).setBool(
+      _opticalStartedKey,
+      true,
+    );
+  }
+
   /// The sync that opens an around-the-clock window: the history first,
   /// then the optical data on only if the strap's latest records say it is
   /// worn and still ([ownoopWindowCheck]). What the check said; null when
