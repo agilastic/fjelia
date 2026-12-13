@@ -225,4 +225,39 @@ void main() {
     expect(await pruneOwnoopRaw(db, folder, now: after(60)), 0);
     expect(File('${device.path}/night0.json.gz').existsSync(), isTrue);
   });
+
+  test("the strap's steps are kept per day, its own and under the priority, "
+      "but not those of the day its record began in", () async {
+    final start = DateTime(2026, 12, 10, 20);
+    File('${device.path}/steps.json.gz').writeAsBytesSync(
+      gzip.encode(
+        utf8.encode(
+          jsonEncode({
+            'family': 'whoop5',
+            'frames': [
+              // A record a minute with ten steps each, until 2:00 on the 12th.
+              for (var m = 0; m <= 30 * 60; m++)
+                base64Encode(
+                  ownoopTestHistory(
+                    ownoopArchiveFamily,
+                    at: start.add(Duration(minutes: m)).toUtc(),
+                    steps: 500 + 10 * m,
+                  ),
+                ),
+            ],
+          }),
+        ),
+      ),
+    );
+    await importOwnoopNights(db, folder, now: DateTime(2026, 12, 12, 2, 1));
+    final own = {
+      for (final r in await db.select(db.deviceDayValues).get())
+        r.date: (r.source, r.metric, r.value),
+    };
+    expect(own, {
+      DateTime(2026, 12, 11): ('whoop', 'steps', 14400.0),
+      DateTime(2026, 12, 12): ('whoop', 'steps', 1210.0),
+    });
+    expect((await db.getWellnessForDate(DateTime(2026, 12, 11)))?.steps, 14400);
+  });
 }

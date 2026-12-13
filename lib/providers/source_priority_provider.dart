@@ -78,7 +78,8 @@ class SourcePriorityNotifier extends AsyncNotifier<Map<String, List<String>>> {
 
   /// A priority change decides which device wins a metric. The stored summary
   /// keeps the previous winner, so re-pick it: HRV and resting heart rate from
-  /// the per-source nights right away (no device re-sync needed), then redraw
+  /// the per-source nights, the day values (steps …) from the per-device days
+  /// right away (no device re-sync needed), then redraw
   /// every view that reads merged data (Health Monitor, charts).
   Future<void> _applyChange(SourceGroup? group) async {
     if (group == null || group == SourceGroup.sleep) {
@@ -87,6 +88,13 @@ class SourcePriorityNotifier extends AsyncNotifier<Map<String, List<String>>> {
         await db.reapplyHrvNightPriority();
       } catch (_) {
         // A busy or locked database must not block saving the new order.
+      }
+    }
+    if (group == null || group == SourceGroup.body) {
+      try {
+        await ref.read(databaseProvider).reapplyDayPriority();
+      } catch (_) {
+        // As above.
       }
     }
     ref.read(syncStatusListenerProvider.notifier).state++;

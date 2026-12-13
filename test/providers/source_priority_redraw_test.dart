@@ -114,6 +114,30 @@ void main() {
     },
   );
 
+  test('reordering the body group re-picks each day\'s steps', () async {
+    final day = DateTime(2026, 12, 11);
+    await db.upsertWellness(
+      WellnessRecordsCompanion(
+        date: Value(day),
+        steps: const Value(16235),
+        source: const Value('garmin_api'),
+      ),
+    );
+    await db.saveDeviceDay(day, 'whoop', {'steps': 17984});
+    await db.deriveWellnessDay(day);
+    // Defaults rank the strap first.
+    expect((await db.getWellnessForDate(day))?.steps, 17984);
+    final c = makeContainer();
+    await c.read(sourcePriorityProvider.future);
+    final body = c.read(sourcePriorityProvider).requireValue['body']!;
+    await c
+        .read(sourcePriorityProvider.notifier)
+        .reorder(SourceGroup.body, body.indexOf('garmin_api'), 0);
+    expect((await db.getWellnessForDate(day))?.steps, 16235);
+    await c.read(sourcePriorityProvider.notifier).reset();
+    expect((await db.getWellnessForDate(day))?.steps, 17984);
+  });
+
   test('reset re-picks the winner from the default order', () async {
     final day = DateTime(2026, 12, 10);
     await seedTwoDevices(day);

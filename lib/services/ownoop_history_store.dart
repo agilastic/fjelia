@@ -10,6 +10,7 @@ import 'package:fjelia_core/services/ownoop_device_family.dart';
 import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_night_hrv.dart';
 import 'package:fjelia_core/services/ownoop_sleep.dart';
+import 'package:fjelia_core/services/ownoop_steps.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:path/path.dart' as p;
@@ -135,8 +136,8 @@ Future<int> deleteOwnoopDataBefore(
 }
 
 /// Raised whenever how the strap's nights are worked out changes: a new
-/// version computes every night once more.
-const ownoopNightsAlgoVersion = 1;
+/// version computes every night once more. 2: the strap's steps per day.
+const ownoopNightsAlgoVersion = 2;
 
 const _source = 'whoop';
 const _derivation = 'nights';
@@ -389,6 +390,21 @@ Future<int> _importNights(
       'NREM ${d.lightSleep.inMinutes}, awake ${d.awakeSleep.inMinutes})',
     );
   }
+  // Steps per day, the strap's own, under the body priority. Read from
+  // the start of the archive, its first day began before the record did.
+  final first = read.firstAt?.toLocal();
+  final firstDay = from != null || first == null
+      ? null
+      : DateTime(first.year, first.month, first.day);
+  for (final e in read.steps.entries) {
+    if (!inCovered(e.key) || e.key == firstDay) continue;
+    await db.saveDeviceDay(e.key, _source, {'steps': e.value.toDouble()});
+    await db.deriveWellnessDay(e.key);
+  }
+  if (read.steps.isNotEmpty) {
+    log('[Ownoop] steps: ${read.steps.length} days');
+  }
+
   DateTime? inputThrough;
   for (final f in index.files) {
     if (f.lastAt case final t?
@@ -488,7 +504,15 @@ _Indexed _spanOf(String root, String name) {
 
 /// The strap's nights and staged sleep from the files at [paths], records
 /// from [from] on, decoded off the main isolate.
-Future<({List<OwnoopNight> nights, List<OwnoopSleep> sleeps})> _readNights(
+Future<
+  ({
+    List<OwnoopNight> nights,
+    List<OwnoopSleep> sleeps,
+    Map<DateTime, int> steps,
+    DateTime? firstAt,
+  })
+>
+_readNights(
   List<String> paths,
   DateTime clock,
   DateTime? from,
@@ -529,6 +553,12 @@ Future<({List<OwnoopNight> nights, List<OwnoopSleep> sleeps})> _readNights(
           : priorSkins,
     ),
     sleeps: sleeps,
+    steps: ownoopDailySteps(records),
+    firstAt: records.isEmpty
+        ? null
+        : records
+              .map((r) => r.timestamp)
+              .reduce((a, b) => a.isBefore(b) ? a : b),
   );
 });
 
