@@ -187,8 +187,14 @@ class BackupService {
     this.ownoopHistoryDirectory,
     this.hiloArchiveExport,
     this.hiloArchiveImport,
+    this.onRestored,
   });
   final AppDatabase db;
+
+  /// Runs at the very end of a restore, once the database, the photos and
+  /// the strap's and Hilo's raw archives are all back: the app reloads what
+  /// it shows and works out (the data were written behind its back).
+  final Future<void> Function()? onRestored;
 
   /// Where the media folder lives; the app's support folder unless given.
   final Directory? mediaRoot;
@@ -429,6 +435,11 @@ class BackupService {
         } catch (e) {
           log('[Backup] Hilo archive not restored: $e');
         }
+      }
+      try {
+        await onRestored?.call();
+      } catch (e) {
+        log('[Backup] reload after restore failed: $e');
       }
       return result;
     } finally {

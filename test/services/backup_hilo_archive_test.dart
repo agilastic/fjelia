@@ -91,4 +91,37 @@ void main() {
     ).restore(await file.readAsBytes());
     expect(imported, isFalse);
   });
+
+  test('blood pressure readings are in the backup, back after a restore, and '
+      'the app reloads only once everything (archives too) is back', () async {
+    await db
+        .into(db.bpMeasurements)
+        .insert(
+          BpMeasurementsCompanion.insert(
+            measuredAt: DateTime.utc(2026, 12, 12, 9),
+            systolic: 124,
+            diastolic: 78,
+            heartRate: 60,
+          ),
+        );
+    final file = await BackupService(
+      db,
+      mediaRoot: root,
+    ).export(directory: root);
+    await db.delete(db.bpMeasurements).go();
+    final order = <String>[];
+    await BackupService(
+      db,
+      mediaRoot: root,
+      hiloArchiveExport: () async => const {},
+      hiloArchiveImport: (_) async => order.add('hilo archive'),
+      afterRestore: () async => order.add('after restore'),
+      onRestored: () async {
+        order.add('reload');
+        expect((await db.select(db.bpMeasurements).get()).single.systolic, 124);
+      },
+    ).restore(await file.readAsBytes());
+    expect(order.last, 'reload');
+    expect(order, contains('after restore'));
+  });
 }

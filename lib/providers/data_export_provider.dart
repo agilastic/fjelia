@@ -7,6 +7,11 @@ import '../services/backup_service.dart';
 import '../services/data_wipe_service.dart';
 import '../services/ownoop_history_store.dart' show ownoopHistoryDirectory;
 import 'ownoop_provider.dart';
+import 'day_data_provider.dart'
+    show syncStatusListenerProvider, fullSyncListenerProvider;
+import 'offline_bp_provider.dart'
+    show offlineBpProvider, archiveCuffReadingsProvider;
+import 'ownoop_bp_provider.dart' show ownoopBpStatusProvider;
 import 'hilo_archive_provider.dart';
 import 'connection_actions_provider.dart';
 import 'database_provider.dart';
@@ -27,6 +32,16 @@ final backupServiceProvider = Provider<BackupService>(
     ownoopHistoryDirectory: ownoopHistoryDirectory,
     hiloArchiveExport: () => ref.read(hiloArchiveProvider).exportJson(),
     hiloArchiveImport: (a) => ref.read(hiloArchiveProvider).importJson(a),
+    // Everything shown or worked out from the data reloads: the days, the
+    // blood pressure (stored readings, the Hilo and Ownoop estimates).
+    onRestored: () async {
+      ref.invalidate(ownoopBpStatusProvider);
+      ref.invalidate(offlineBpProvider);
+      ref.invalidate(archiveCuffReadingsProvider);
+      ref.invalidate(ownoopLastSyncProvider);
+      ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
+      ref.read(fullSyncListenerProvider.notifier).update((v) => v + 1);
+    },
     beforeRestore: () async {
       if (ref.read(deviceRecordingOwnerProvider) != null) {
         throw StateError(tr.recordingBeforeRestore);
