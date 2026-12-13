@@ -31,7 +31,7 @@ class WeatherApiClient extends GlobalWeatherClient {
       start: day,
       end: day,
     );
-    final point = _closest(result.points, at);
+    final point = closestWeatherPoint(result.points, at);
     if (point == null) throw Exception('WeatherAPI: no data');
     final hour = DateTime(
       point.time.year,
@@ -53,21 +53,6 @@ class WeatherApiClient extends GlobalWeatherClient {
       wetBulbC: OpenMeteoClient.wetBulbC(point.temperatureC, point.humidityPct),
       rawJson: result.rawJson,
     );
-  }
-
-  OpenMeteoPoint? _closest(List<OpenMeteoPoint> points, DateTime at) {
-    if (points.isEmpty) return null;
-    final target = at.toLocal();
-    var best = points.first;
-    var bestDiff = best.time.difference(target).abs();
-    for (final p in points.skip(1)) {
-      final diff = p.time.difference(target).abs();
-      if (diff < bestDiff) {
-        best = p;
-        bestDiff = diff;
-      }
-    }
-    return best;
   }
 
   @override

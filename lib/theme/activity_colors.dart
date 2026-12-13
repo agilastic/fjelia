@@ -2,6 +2,9 @@ import 'package:fjelia_core/services/activity_kind.dart';
 import 'package:flutter/material.dart';
 
 export 'package:fjelia_core/services/activity_kind.dart';
+// The sport's icon lives in fjelia_ui, shared with the desktop app.
+export 'package:fjelia_ui/sport_icon.dart'
+    show activitySportIcon, sportKindIcon;
 
 const _mint = Color(0xFF00D4A0);
 
@@ -18,18 +21,6 @@ Color completedActivityColor(String sport) => switch (activityKind(sport)) {
   ActivityKind.walking => const Color(0xFFFFC857),
   ActivityKind.yoga => const Color(0xFFFF8FB1),
   ActivityKind.other => const Color(0xFFB0B8C5),
-};
-
-IconData activitySportIcon(String sport) => switch (activityKind(sport)) {
-  ActivityKind.running => Icons.directions_run,
-  ActivityKind.cycling => Icons.directions_bike,
-  ActivityKind.swimming => Icons.pool,
-  ActivityKind.strength => Icons.fitness_center,
-  ActivityKind.rowing => Icons.rowing,
-  ActivityKind.hiking => Icons.hiking,
-  ActivityKind.walking => Icons.directions_walk,
-  ActivityKind.yoga => Icons.self_improvement,
-  ActivityKind.other => Icons.sports,
 };
 
 Color plannedActivityColor(String? phase) => switch (phase) {

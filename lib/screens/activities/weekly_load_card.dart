@@ -11,6 +11,7 @@ import '../../widgets/app_widgets.dart';
 import '../ai_coach/ai_coach_screen.dart';
 import 'activities_screen.dart';
 import 'load_visuals.dart';
+import '../../theme/activity_colors.dart' show activitySportIcon;
 import 'package:fjelia_core/models/week_progress.dart';
 import 'package:fjelia_core/utils/week.dart';
 import '../../providers/week_start_provider.dart';
@@ -154,7 +155,7 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
               child: Row(
                 children: [
                   Icon(
-                    sportIcon(e.key),
+                    activitySportIcon(e.key),
                     size: 16,
                     color: duo(0xFFBBBBBB, 0xFF4B5563),
                   ),
@@ -268,19 +269,6 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
       ),
     );
   }
-}
-
-IconData sportIcon(String type) {
-  final t = type.toLowerCase();
-  return t.contains('run')
-      ? Icons.directions_run
-      : t.contains('swim')
-      ? Icons.pool
-      : t.contains('cycl') || t.contains('bik')
-      ? Icons.directions_bike
-      : t.contains('walk') || t.contains('hik')
-      ? Icons.hiking
-      : Icons.fitness_center;
 }
 
 String sportName(String type) => type

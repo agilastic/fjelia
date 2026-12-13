@@ -5,20 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../models/coach_context_card.dart';
+import '../theme/activity_colors.dart' show activitySportIcon;
 import 'app_widgets.dart';
 
-IconData _sportIcon(String sport) {
-  final t = sport.toLowerCase();
-  if (t == 'ecg') return Icons.monitor_heart_outlined;
-  if (t.contains('run')) return Icons.directions_run;
-  if (t.contains('cycl') || t.contains('bik') || t.contains('ride')) {
-    return Icons.directions_bike;
-  }
-  if (t.contains('swim')) return Icons.pool;
-  if (t.contains('walk') || t.contains('hik')) return Icons.hiking;
-  if (t.contains('yoga') || t.contains('mobil')) return Icons.self_improvement;
-  return Icons.fitness_center;
-}
+/// The ECG's own icon; any sport the app's.
+IconData _sportIcon(String sport) => sport.toLowerCase() == 'ecg'
+    ? Icons.monitor_heart_outlined
+    : activitySportIcon(sport);
 
 Color _statusColor(CoachCardStatus status) => switch (status) {
   CoachCardStatus.planned => const Color(0xFF4FC3F7),
