@@ -1,3 +1,4 @@
+import 'package:fjelia_core/services/ownoop_protocol.dart' show OwnoopDevice;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -18,6 +19,8 @@ import 'package:fjelia_core/models/rowing_stroke_average.dart';
 
 import '../services/belt_speed_camera.dart';
 import '../services/ftms_device_service.dart';
+import '../services/ownoop_heart_rate_source.dart';
+import 'ownoop_provider.dart' show ownoopPairedProvider, ownoopServiceProvider;
 import '../services/indoor_fit_export.dart';
 import '../services/indoor_recording_service.dart';
 import '../services/training_ble.dart';
@@ -52,9 +55,16 @@ final manualRecordingPendingProvider = StreamProvider(
 final ftmsDeviceFactoryProvider = Provider<FtmsDeviceService Function()>(
   (ref) => FtmsDeviceService.new,
 );
+
+/// An activity's heart-rate sensor: a standard Bluetooth one, or the Ownoop
+/// strap live when it is the chosen device.
 final indoorHeartRateFactoryProvider =
     Provider<IndoorHeartRateService Function()>(
-      (ref) => IndoorHeartRateService.new,
+      (ref) =>
+          () => RoutingHeartRateService(
+            strap: () => ref.read(ownoopPairedProvider.future),
+            service: () => ref.read(ownoopServiceProvider.future),
+          ),
     );
 final indoorPairedProvider = FutureProvider((ref) async {
   final raw = await const FlutterSecureStorage().read(key: 'ftms_equipment_v1');
@@ -87,8 +97,19 @@ class IndoorActions {
   );
 
   Future<List<TrainingDevice>> scanAllEquipment() => scanTrainingDevices();
-  Future<List<TrainingDevice>> scanHeartRate() =>
-      scanTrainingDevices(serviceUuid: '180d');
+
+  /// The heart-rate sensors in reach, and the paired Ownoop strap first.
+  Future<List<TrainingDevice>> scanHeartRate() async {
+    OwnoopDevice? strap;
+    try {
+      strap = await ref.read(ownoopPairedProvider.future);
+    } catch (_) {
+      // Without the strap's service it is simply not offered.
+    }
+    final sensors = await scanTrainingDevices(serviceUuid: '180d');
+    return [if (strap != null) ownoopHeartRateDevice(strap), ...sensors];
+  }
+
   Future<void> remember(TrainingDevice device) async {
     await const FlutterSecureStorage().write(
       key: 'ftms_equipment_v1',

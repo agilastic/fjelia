@@ -1,3 +1,8 @@
+import 'package:fjelia/services/ftms_device_service.dart'
+    show IndoorHeartRateService;
+import 'package:fjelia/services/ownoop_heart_rate_source.dart';
+import 'package:fjelia_core/models/spot_hrv.dart' show H10HeartRatePacket;
+import 'package:fjelia_core/models/training_device.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -65,6 +70,21 @@ class _Strap implements OwnoopTransport {
 
   @override
   Future<void> close() async {}
+}
+
+class _StandardHr implements IndoorHeartRateService {
+  String? connected;
+  bool disposed = false;
+  final _c = StreamController<H10HeartRatePacket>.broadcast();
+  @override
+  Stream<H10HeartRatePacket> get packets => _c.stream;
+  @override
+  Future<void> connect(TrainingDevice device) async => connected = device.id;
+  @override
+  Future<void> dispose() async {
+    disposed = true;
+    await _c.close();
+  }
 }
 
 class _Sink implements OwnoopHistorySink {
@@ -287,6 +307,83 @@ void main() {
     expect(strap.commands.where((p) => p.code == 23), isNotEmpty);
     await service.dispose();
     await strap.stream.close();
+  });
+
+  test('live: realtime heart rate on after the sync, off when the '
+      'recording ends', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final sink = _Sink();
+    final service = OwnoopSyncService(
+      strap,
+      sink,
+      clock: () => ownoopTestNow,
+      idleTimeout: const Duration(milliseconds: 25),
+    );
+    final running = service.startLive(_device(strap.family));
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+    expect(service.live, isTrue, reason: 'idle timeout must not end it');
+    expect(sink.saved, isNotEmpty, reason: 'history synced first');
+    final realtime = strap.commands.where((p) => p.code == 3).toList();
+    expect(realtime.map((p) => p.payload.first), [1]);
+    // A sync meanwhile does not interrupt the live session.
+    await service.sync(_device(strap.family));
+    expect(service.live, isTrue);
+    service.stopLive();
+    await running;
+    expect(service.live, isFalse);
+    expect(
+      strap.commands.where((p) => p.code == 3).map((p) => p.payload.first),
+      [1, 0],
+      reason: 'switched off to spare the battery',
+    );
+    await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('an activity with the strap as heart-rate device gets its pulse '
+      'live, and switches it off at the end', () async {
+    final strap = _Strap(DeviceFamily.ownoop5);
+    final service = OwnoopSyncService(
+      strap,
+      _Sink(),
+      clock: () => ownoopTestNow,
+    );
+    final device = _device(strap.family);
+    final source = RoutingHeartRateService(
+      strap: () async => device,
+      service: () async => service,
+      standard: () => throw StateError('no standard sensor wanted'),
+    );
+    final beats = <int>[];
+    source.packets.listen((p) => beats.add(p.bpm));
+    await source.connect(ownoopHeartRateDevice(device));
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(service.live, isTrue);
+    strap.stream.add(const OwnoopNotification('heart', [0, 72]));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    expect(beats, contains(72));
+    await source.dispose();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(service.live, isFalse);
+    expect(
+      strap.commands.where((p) => p.code == 3).map((p) => p.payload.first),
+      [1, 0],
+    );
+    await service.dispose();
+    await strap.stream.close();
+  });
+
+  test('another heart-rate device goes the standard way', () async {
+    final standard = _StandardHr();
+    final source = RoutingHeartRateService(
+      strap: () async => null,
+      service: () async => throw StateError('no strap wanted'),
+      standard: () => standard,
+    );
+    await source.connect(const TrainingDevice(id: 'h10', name: 'Polar H10'));
+    expect(standard.connected, 'h10');
+    await source.dispose();
+    expect(standard.disposed, isTrue);
   });
 
   test('live HR traffic does not keep a stalled history sync alive', () async {

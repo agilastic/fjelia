@@ -141,6 +141,12 @@ class OwnoopSyncService {
     bool? opticalStream,
     bool readAfe = false,
   }) {
+    // A live session (an activity's heart rate) holds the strap: its
+    // history comes with the sync after it.
+    if (_live case final live? when !live.isCompleted && _operation != null) {
+      log('[Ownoop] live heart rate on — sync skipped');
+      return Future.value();
+    }
     if (_operation case final running?) return running;
     if (_disposed || state.phase == OwnoopPhase.scanning) {
       return Future.error(StateError('Ownoop session unavailable'));
@@ -157,6 +163,29 @@ class OwnoopSyncService {
     _operation = running;
     running.whenComplete(() => _operation = null).ignore();
     return running;
+  }
+
+  /// While the strap streams its heart rate live (an activity is recorded):
+  /// completed by [stopLive].
+  Completer<void>? _live;
+
+  /// Whether the strap streams its heart rate live now.
+  bool get live => _live != null && !_live!.isCompleted;
+
+  /// Syncs the strap and keeps the connection open afterwards with its
+  /// realtime heart rate on, for an activity's recording: [state] carries
+  /// each beat's heart rate and RR intervals. Ends with [stopLive] (or a
+  /// lost connection), which switches the realtime heart rate off again to
+  /// spare the strap's battery.
+  Future<void> startLive(OwnoopDevice device) {
+    if (live) return _operation ?? Future.value();
+    _live = Completer<void>();
+    return sync(device).whenComplete(() => _live = null);
+  }
+
+  /// Ends the live heart rate: switched off on the strap, then disconnected.
+  void stopLive() {
+    if (_live case final live? when !live.isCompleted) live.complete();
   }
 
   Future<void> _send(int command, [List<int> payload = const [0]]) async {
@@ -343,6 +372,18 @@ class OwnoopSyncService {
         '${discard ? 'discarded' : 'saved, ${state.samples} heart-rate samples'}'
         '${state.battery == null ? '' : ', battery ${state.battery}%'}',
       );
+      // Live: the connection stays, the realtime heart rate (on since the
+      // start of the sync) keeps coming until the recording ends.
+      if (_live case final live?) {
+        // No history arrives any more: nothing may re-arm the idle timeout.
+        _active = false;
+        _idle?.cancel();
+        log('[Ownoop] live heart rate on');
+        await live.future;
+        _check(generation);
+        await _send(3, [0]);
+        log('[Ownoop] live heart rate off');
+      }
     } catch (error) {
       _fail(error);
       rethrow;
@@ -645,6 +686,8 @@ class OwnoopSyncService {
     if (_complete case final done? when !done.isCompleted) {
       done.completeError(error);
     }
+    // A lost connection ends a live session too.
+    stopLive();
     // Close promptly even if a transport operation is awaiting its own timeout.
     transport.close().catchError((Object _) {}).ignore();
   }
