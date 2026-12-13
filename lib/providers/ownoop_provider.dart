@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,9 +17,51 @@ import 'health_connect_provider.dart' show BoolToggleNotifier;
 export '../services/ownoop_sync_service.dart'
     show OwnoopPhase, OwnoopSyncState, OwnoopDevice, DeviceFamily;
 
-const _storage = FlutterSecureStorage();
+/// Readable while the phone is locked (after its first unlock): the
+/// around-the-clock windows sync the strap with the display off.
+const _storage = FlutterSecureStorage(
+  iOptions: IOSOptions(
+    accessibility: KeychainAccessibility.first_unlock_this_device,
+    synchronizable: false,
+  ),
+  mOptions: MacOsOptions(
+    accessibility: KeychainAccessibility.first_unlock_this_device,
+    synchronizable: false,
+  ),
+);
+
+/// Where the pairing was before: readable only while unlocked.
+const _lockedStorage = FlutterSecureStorage();
 const _pairingKey = 'whoop_pairing_v1';
 const _lastSyncKey = 'whoop_last_sync_v1';
+const _keychainMovedKey = 'ownoop_keychain_after_first_unlock';
+
+/// Once, while the phone is unlocked: the pairing and last sync move to
+/// [_storage]. Locked, it fails and is tried again next time.
+Future<void> _moveKeychain() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_keychainMovedKey) ?? false) return;
+    for (final key in [_pairingKey, _lastSyncKey]) {
+      final value = await _lockedStorage.read(key: key);
+      if (value == null) continue;
+      await _lockedStorage.delete(key: key);
+      await _storage.write(key: key, value: value);
+    }
+    await prefs.setBool(_keychainMovedKey, true);
+  } catch (e) {
+    log('[Ownoop] keychain move later: ${e.runtimeType}');
+  }
+}
+
+/// A keychain write that must never stop a sync.
+Future<void> _remember(String key, String value) async {
+  try {
+    await _storage.write(key: key, value: value);
+  } catch (e) {
+    log('[Ownoop] could not remember $key: ${e.runtimeType}');
+  }
+}
 
 final ownoopTransportProvider = Provider<OwnoopTransport>((ref) {
   final transport = OwnoopBleTransport();
@@ -47,9 +90,9 @@ final ownoopServiceProvider = FutureProvider<OwnoopSyncService>((ref) async {
     transport,
     sink,
     onConnected: (device) async {
-      await _storage.write(
-        key: _pairingKey,
-        value: jsonEncode({
+      await _remember(
+        _pairingKey,
+        jsonEncode({
           'id': device.id,
           'name': device.name,
           'family': device.family.storageName,
@@ -72,7 +115,14 @@ final ownoopStateProvider = StreamProvider<OwnoopSyncState>((ref) async* {
 });
 
 final ownoopPairedProvider = FutureProvider<OwnoopDevice?>((ref) async {
-  final raw = await _storage.read(key: _pairingKey);
+  await _moveKeychain();
+  final String? raw;
+  try {
+    raw = await _storage.read(key: _pairingKey);
+  } catch (e) {
+    log('[Ownoop] pairing not readable: ${e.runtimeType}');
+    return null;
+  }
   if (raw == null) return null;
   try {
     final json = jsonDecode(raw) as Map<String, dynamic>;
@@ -87,10 +137,13 @@ final ownoopPairedProvider = FutureProvider<OwnoopDevice?>((ref) async {
   }
 });
 
-final ownoopLastSyncProvider = FutureProvider<DateTime?>(
-  (ref) async =>
-      DateTime.tryParse(await _storage.read(key: _lastSyncKey) ?? ''),
-);
+final ownoopLastSyncProvider = FutureProvider<DateTime?>((ref) async {
+  try {
+    return DateTime.tryParse(await _storage.read(key: _lastSyncKey) ?? '');
+  } catch (_) {
+    return null;
+  }
+});
 
 final ownoopActionsProvider = Provider<OwnoopActions>(OwnoopActions.new);
 
@@ -223,10 +276,7 @@ class OwnoopActions {
       await prefs.setBool(ownoopDeepDataKey, false);
       ref.invalidate(ownoopDeepDataProvider);
     }
-    await _storage.write(
-      key: _lastSyncKey,
-      value: DateTime.now().toIso8601String(),
-    );
+    await _remember(_lastSyncKey, DateTime.now().toIso8601String());
     ref.invalidate(ownoopLastSyncProvider);
     // The morning's sync ends the night.
     final nights = await importOwnoopNights(
@@ -275,8 +325,10 @@ class OwnoopActions {
 
   Future<void> forget() async {
     await cancel();
-    await _storage.delete(key: _pairingKey);
-    await _storage.delete(key: _lastSyncKey);
+    for (final storage in [_storage, _lockedStorage]) {
+      await storage.delete(key: _pairingKey);
+      await storage.delete(key: _lastSyncKey);
+    }
     ref.invalidate(ownoopPairedProvider);
     ref.invalidate(ownoopLastSyncProvider);
   }
