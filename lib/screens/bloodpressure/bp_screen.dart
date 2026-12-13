@@ -4,6 +4,8 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/blood_pressure_insights_provider.dart';
 import '../../providers/offline_bp_provider.dart';
 import '../../providers/ownoop_bp_provider.dart';
+import '../../providers/ownoop_provider.dart' show ownoopPairedProvider;
+import '../../widgets/ownoop_calibration_card.dart';
 import '../../services/offline_bp_readings.dart';
 
 import 'package:fjelia_core/services/data_providers.dart';
@@ -327,6 +329,10 @@ class _BpState extends ConsumerState<BpScreen> {
             ),
           ),
           const OfflineBpCalibrationCard(),
+          // A paired strap whose estimate is not drawn says why.
+          if (ref.watch(ownoopPairedProvider).valueOrNull != null &&
+              ref.watch(ownoopBpProgressProvider).valueOrNull?.done != true)
+            const OwnoopCalibrationCard(),
         ],
       ),
     );

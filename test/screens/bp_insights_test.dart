@@ -2,6 +2,11 @@ import 'dart:async';
 
 import 'package:fjelia/providers/blood_pressure_insights_provider.dart';
 import 'package:fjelia/providers/ownoop_bp_provider.dart';
+import 'package:fjelia/providers/ownoop_provider.dart'
+    show ownoopPairedProvider, OwnoopDevice, DeviceFamily;
+import 'package:fjelia_core/services/hilo/offline_bp.dart'
+    show BpValue, OfflineBpScore;
+import 'package:fjelia_core/services/ownoop_bp_fit.dart' show OwnoopBpProgress;
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/services/blood_pressure_chart_data.dart';
 import 'package:drift/native.dart';
@@ -154,6 +159,92 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox());
     container.dispose();
+    await db.close();
+  });
+
+  testWidgets('a paired strap whose blood pressure is not drawn says why on '
+      'the blood pressure page; once drawn the card goes', (tester) async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 2, 10);
+    final data = (
+      summary: null,
+      buckets: bpVariationBuckets(
+        [reading(day.add(const Duration(hours: 9)), 125, 75)],
+        day,
+        day.add(const Duration(days: 1)),
+        BpPeriod.day,
+      ),
+      reference: <BpPoint>[],
+      cuff: <BpPoint>[],
+    );
+    Future<void> show(OwnoopBpProgress progress) async {
+      final container = ProviderContainer(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          offlineBpProvider.overrideWith((ref) async => OfflineBp.none),
+          ownoopBpProvider.overrideWith((ref) async => []),
+          ownoopPairedProvider.overrideWith(
+            (ref) async => const OwnoopDevice(
+              id: 's',
+              name: 'Ownoop',
+              family: DeviceFamily.ownoop5,
+            ),
+          ),
+          ownoopBpProgressProvider.overrideWith((ref) async => progress),
+          archiveCuffReadingsProvider.overrideWith((ref) async => []),
+          bloodPressureInsightsProvider.overrideWith(
+            (ref, request) => Future.value(data),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(selectedDateProvider.notifier).state = day;
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: BpScreen()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await show(
+      const OwnoopBpProgress(
+        teacherPairs: 50,
+        cuffPairs: 10,
+        checks: 7,
+        showable: false,
+        cuffTaught: false,
+        score: OfflineBpScore(
+          count: 7,
+          estimate: BpValue(9, 6),
+          baseline: BpValue(7, 5),
+        ),
+      ),
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('bp-ownoop-not-better')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.byKey(const ValueKey('bp-ownoop-score')), findsOneWidget);
+
+    await show(
+      const OwnoopBpProgress(
+        teacherPairs: 50,
+        cuffPairs: 10,
+        checks: 7,
+        showable: true,
+        cuffTaught: false,
+      ),
+    );
+    expect(find.byKey(const ValueKey('bp-ownoop-calibration')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
     await db.close();
   });
 

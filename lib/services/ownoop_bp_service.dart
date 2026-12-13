@@ -120,7 +120,13 @@ List<OfflineBpEstimate> drawableOwnoopFit(OwnoopBpFit? fit) {
   log(
     '[OwnoopBP] slot ${fit.slot}: ${fit.teacherPairs} bracelet pairs, '
     '${fit.cuffPairs} cuff pairs, ${fit.checks.length} checks, '
-    '${fit.estimates.length} estimates${fit.showable ? '' : ' (not drawn)'}',
+    '${fit.estimates.length} estimates${fit.showable ? '' : ' (not drawn)'}'
+    '${fit.score == null ? '' : ', checks off by ${_mmHg(fit.score!.estimate)}'
+              ' mmHg, cuff mean alone ${_mmHg(fit.score!.baseline)} mmHg'}'
+    '${fit.cuffTaught ? ', taught by the cuff' : ''}',
   );
   return fit.showable ? fit.estimates : const [];
 }
+
+String _mmHg(BpValue v) =>
+    '${v.systolic.toStringAsFixed(1)}/${v.diastolic.toStringAsFixed(1)}';
