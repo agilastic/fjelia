@@ -233,6 +233,8 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.byKey(const ValueKey('bp-ownoop-score')), findsOneWidget);
+    // Measuring (now, or 24 h) is in the + menu, not on this page.
+    expect(find.byKey(const ValueKey('offline-bp-calibration')), findsNothing);
 
     await show(
       const OwnoopBpProgress(

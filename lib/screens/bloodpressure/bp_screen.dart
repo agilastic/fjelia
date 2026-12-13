@@ -21,7 +21,6 @@ import '../../widgets/app_widgets.dart';
 import 'package:intl/intl.dart';
 
 import 'bp_variation_chart.dart';
-import 'offline_bp_calibration_card.dart';
 
 import 'package:fjelia_core/utils/week.dart';
 
@@ -349,7 +348,7 @@ class _BpState extends ConsumerState<BpScreen> {
               ],
             ),
           ),
-          const OfflineBpCalibrationCard(),
+          // Measuring (now, or 24 h) is in the + menu, not here.
           // A paired strap whose estimate is not drawn says why.
           if (ref.watch(ownoopPairedProvider).valueOrNull != null &&
               ref.watch(ownoopBpProgressProvider).valueOrNull?.done != true)
