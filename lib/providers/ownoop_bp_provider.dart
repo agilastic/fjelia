@@ -19,51 +19,64 @@ import 'ownoop_provider.dart';
 const ownoopBpDays = 21;
 
 /// The strap's research blood pressure, fitted on the phone the Hilo way
-/// ([ownoopBpFit]): the bracelet's readings at the same time teach, any cuff
+/// ([ownoopBpStatus]): the bracelet's readings at the same time teach, any cuff
 /// sets the level and checks it. Fitted again after a strap sync or a new
 /// reading. Null without a strap, or before the first fit.
-final ownoopBpFitProvider = FutureProvider<OwnoopBpFit?>((ref) async {
-  ref.watch(syncStatusListenerProvider);
-  final synced = ref.watch(ownoopLastSyncProvider).valueOrNull;
-  if (synced == null) return null;
-  final device = await ref.read(ownoopPairedProvider.future);
-  if (device == null) return null;
-  try {
-    final now = DateTime.now();
-    final db = ref.read(databaseProvider);
-    final windows = await loadOwnoopBpWindows(
-      await ref.read(ownoopDirectoryProvider)(),
-      sha256.convert(utf8.encode(device.id)).toString(),
-      now: now,
-      indexed: await db.archiveFilesOf('whoop'),
-      days: ownoopBpDays,
-    );
-    final refs = await ownoopBpReferences(
-      db,
-      since: now.subtract(const Duration(days: ownoopBpDays)),
-      now: now,
-      archiveCuffs: await ref.watch(archiveCuffReadingsProvider.future),
-    );
-    // Where the fit stands, before it: what each slot can pair.
-    for (final e in windows.entries) {
-      log(
-        '[OwnoopBP] slot ${e.key}: ${e.value.length} windows, '
-        '${offlineBpTeacherPairs(e.value, refs.teacher, calibrations: [for (final c in refs.cuff) c.at]).length}'
-        ' of ${refs.teacher.length} bracelet readings and '
-        '${ownoopCuffPairs(e.value, refs.cuff).length} of ${refs.cuff.length}'
-        ' cuff readings pair',
-      );
-    }
-    return ownoopBpFit(
-      windowsBySlot: windows,
-      teacher: refs.teacher,
-      cuff: refs.cuff,
-    );
-  } catch (e) {
-    log('[OwnoopBP] unavailable: ${e.runtimeType}');
-    return null;
-  }
-});
+final ownoopBpStatusProvider =
+    FutureProvider<({OwnoopBpFit? fit, OwnoopBpProgress progress})?>((
+      ref,
+    ) async {
+      ref.watch(syncStatusListenerProvider);
+      final synced = ref.watch(ownoopLastSyncProvider).valueOrNull;
+      if (synced == null) return null;
+      final device = await ref.read(ownoopPairedProvider.future);
+      if (device == null) return null;
+      try {
+        final now = DateTime.now();
+        final db = ref.read(databaseProvider);
+        final windows = await loadOwnoopBpWindows(
+          await ref.read(ownoopDirectoryProvider)(),
+          sha256.convert(utf8.encode(device.id)).toString(),
+          now: now,
+          indexed: await db.archiveFilesOf('whoop'),
+          days: ownoopBpDays,
+        );
+        final refs = await ownoopBpReferences(
+          db,
+          since: now.subtract(const Duration(days: ownoopBpDays)),
+          now: now,
+          archiveCuffs: await ref.watch(archiveCuffReadingsProvider.future),
+        );
+        // Where the fit stands, before it: what each slot can pair.
+        for (final e in windows.entries) {
+          log(
+            '[OwnoopBP] slot ${e.key}: ${e.value.length} windows, '
+            '${offlineBpTeacherPairs(e.value, refs.teacher, calibrations: [for (final c in refs.cuff) c.at]).length}'
+            ' of ${refs.teacher.length} bracelet readings and '
+            '${ownoopCuffPairs(e.value, refs.cuff).length} of ${refs.cuff.length}'
+            ' cuff readings pair',
+          );
+        }
+        return ownoopBpStatus(
+          windowsBySlot: windows,
+          teacher: refs.teacher,
+          cuff: refs.cuff,
+        );
+      } catch (e) {
+        log('[OwnoopBP] unavailable: ${e.runtimeType}');
+        return null;
+      }
+    });
+
+/// The strap's fit; null before it can be made.
+final ownoopBpFitProvider = FutureProvider<OwnoopBpFit?>(
+  (ref) async => (await ref.watch(ownoopBpStatusProvider.future))?.fit,
+);
+
+/// Where the strap's calibration stands; null without a strap.
+final ownoopBpProgressProvider = FutureProvider<OwnoopBpProgress?>(
+  (ref) async => (await ref.watch(ownoopBpStatusProvider.future))?.progress,
+);
 
 /// The strap's estimates the blood pressure chart draws: none while the fit
 /// may not be drawn. Never stored as readings.

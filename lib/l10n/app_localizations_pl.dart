@@ -12012,4 +12012,35 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Brak nowego wyniku na urządzeniu. Zmierz i spróbuj ponownie.';
+
+  @override
+  String get bpOwnoopTitle => 'Kalibracja Ownoop';
+
+  @override
+  String get bpOwnoopWaiting => 'Czekam na dane z opaski…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Skalibrowano i sprawdzono: wyświetlane jest ciśnienie z opaski.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Skalibrowano, ale szacunek jeszcze się nie zmienia. Pomogą pomiary w inne dni.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Jeszcze $count pomiary mankietem i opaską, co najmniej 30 minut odstępu',
+      one: 'Jeszcze 1 pomiar mankietem i opaską, najwcześniej 30 minut po tym',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Pary Hilo: $have z $need. Powstają same, gdy pod i opaska mierzą jednocześnie.';
+  }
 }

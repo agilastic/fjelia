@@ -11986,4 +11986,35 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Ainda não há um valor novo no aparelho. Mede e tenta de novo.';
+
+  @override
+  String get bpOwnoopTitle => 'Calibração Ownoop';
+
+  @override
+  String get bpOwnoopWaiting => 'À espera dos dados da pulseira…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Calibrada e verificada: a tensão da pulseira é mostrada.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Calibrada, mas a estimativa ainda não varia. Ajudam medições noutros dias.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Faltam $count medições com braçadeira e pulseira, com pelo menos 30 minutos entre elas',
+      one: 'Falta 1 medição com braçadeira e pulseira, pelo menos 30 minutos depois desta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Pares Hilo: $have de $need. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo.';
+  }
 }

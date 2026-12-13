@@ -4908,5 +4908,11 @@
   "bpMeasureCuffNone": "Žiadna",
   "bpMeasureWith": "Teraz meraj zariadením {device}",
   "bpMeasureFetch": "Získať hodnotu z {device}",
-  "bpMeasureFetchNone": "Na zariadení ešte nie je nová hodnota. Zmeraj a skús znova."
+  "bpMeasureFetchNone": "Na zariadení ešte nie je nová hodnota. Zmeraj a skús znova.",
+  "bpOwnoopTitle": "Kalibrácia Ownoop",
+  "bpOwnoopWaiting": "Čaká sa na dáta z náramku…",
+  "bpOwnoopDone": "Skalibrované a overené: zobrazuje sa tlak z náramku.",
+  "bpOwnoopFlat": "Skalibrované, ale odhad sa zatiaľ nemení. Pomôžu merania v iné dni.",
+  "bpOwnoopSessions": "{count, plural, =1{Ešte 1 meranie manžetou a náramkom, najskôr 30 minút po tomto} other{Ešte {count} merania manžetou a náramkom, aspoň 30 minút od seba}}",
+  "bpOwnoopTeacher": "Páry Hilo: {have} z {need}. Vznikajú samy, keď pod a náramok merajú súčasne."
 }

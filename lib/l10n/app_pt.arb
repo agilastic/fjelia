@@ -6071,5 +6071,11 @@
   "bpMeasureCuffNone": "Nenhuma",
   "bpMeasureWith": "Mede agora com {device}",
   "bpMeasureFetch": "Obter o valor de {device}",
-  "bpMeasureFetchNone": "Ainda não há um valor novo no aparelho. Mede e tenta de novo."
+  "bpMeasureFetchNone": "Ainda não há um valor novo no aparelho. Mede e tenta de novo.",
+  "bpOwnoopTitle": "Calibração Ownoop",
+  "bpOwnoopWaiting": "À espera dos dados da pulseira…",
+  "bpOwnoopDone": "Calibrada e verificada: a tensão da pulseira é mostrada.",
+  "bpOwnoopFlat": "Calibrada, mas a estimativa ainda não varia. Ajudam medições noutros dias.",
+  "bpOwnoopSessions": "{count, plural, =1{Falta 1 medição com braçadeira e pulseira, pelo menos 30 minutos depois desta} other{Faltam {count} medições com braçadeira e pulseira, com pelo menos 30 minutos entre elas}}",
+  "bpOwnoopTeacher": "Pares Hilo: {have} de {need}. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo."
 }

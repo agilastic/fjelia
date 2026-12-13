@@ -20324,6 +20324,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No new reading on the monitor yet. Measure, then try again.'**
   String get bpMeasureFetchNone;
+
+  /// No description provided for @bpOwnoopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownoop calibration'**
+  String get bpOwnoopTitle;
+
+  /// No description provided for @bpOwnoopWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the strap\'s data…'**
+  String get bpOwnoopWaiting;
+
+  /// No description provided for @bpOwnoopDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrated and checked: the strap\'s blood pressure is shown.'**
+  String get bpOwnoopDone;
+
+  /// No description provided for @bpOwnoopFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrated, but the estimate does not vary yet. Measurements on other days help.'**
+  String get bpOwnoopFlat;
+
+  /// No description provided for @bpOwnoopSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more measurement with cuff and strap, at least 30 minutes after this one} other{{count} more measurements with cuff and strap, at least 30 minutes apart}}'**
+  String bpOwnoopSessions(int count);
+
+  /// No description provided for @bpOwnoopTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilo pairs: {have} of {need}. They come by themselves while the pod and the strap measure at the same time.'**
+  String bpOwnoopTeacher(int have, int need);
 }
 
 class _AppLocalizationsDelegate

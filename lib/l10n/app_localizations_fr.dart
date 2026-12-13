@@ -7139,8 +7139,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$n séances que tu as déplacées tombent un jour d’événement ou le jour de repos qui le précède. Le plan les laisse où tu les as mises.',
-      one:
-          '1 séance que tu as déplacée tombe un jour d’événement ou le jour de repos qui le précède. Le plan la laisse où tu l’as mise.',
+      one: '1 séance que tu as déplacée tombe un jour d’événement ou le jour de repos qui le précède. Le plan la laisse où tu l’as mise.',
     );
     return '$_temp0';
   }
@@ -7152,8 +7151,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$n séances ont été retirées car les entraînements choisis duraient plus longtemps que le temps restant dans la semaine.',
-      one:
-          '1 séance a été retirée car l’entraînement choisi durait plus longtemps que le temps restant dans la semaine.',
+      one: '1 séance a été retirée car l’entraînement choisi durait plus longtemps que le temps restant dans la semaine.',
     );
     return '$_temp0';
   }
@@ -7165,8 +7163,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$n séances intenses que tu as déplacées tombent dans les jours faciles après un événement. Le plan les laisse où tu les as mises.',
-      one:
-          '1 séance intense que tu as déplacée tombe dans les jours faciles après un événement. Le plan la laisse où tu l’as mise.',
+      one: '1 séance intense que tu as déplacée tombe dans les jours faciles après un événement. Le plan la laisse où tu l’as mise.',
     );
     return '$_temp0';
   }
@@ -12004,4 +12001,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Pas encore de nouvelle valeur sur l\'appareil. Mesure, puis réessaie.';
+
+  @override
+  String get bpOwnoopTitle => 'Calibrage Ownoop';
+
+  @override
+  String get bpOwnoopWaiting => 'En attente des données du bracelet…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Calibré et vérifié : la tension du bracelet est affichée.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Calibré, mais l\'estimation ne varie pas encore. Des mesures d\'autres jours aident.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Encore $count mesures avec brassard et bracelet, à au moins 30 minutes d\'intervalle',
+      one: 'Encore 1 mesure avec brassard et bracelet, au moins 30 minutes après celle-ci',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Paires Hilo : $have sur $need. Elles viennent d\'elles-mêmes quand le pod et le bracelet mesurent en même temps.';
+  }
 }

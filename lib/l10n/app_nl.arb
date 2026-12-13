@@ -6071,5 +6071,11 @@
   "bpMeasureCuffNone": "Geen",
   "bpMeasureWith": "Meet nu met {device}",
   "bpMeasureFetch": "Waarde ophalen van {device}",
-  "bpMeasureFetchNone": "Nog geen nieuwe waarde op het apparaat. Meet en probeer het opnieuw."
+  "bpMeasureFetchNone": "Nog geen nieuwe waarde op het apparaat. Meet en probeer het opnieuw.",
+  "bpOwnoopTitle": "Ownoop-kalibratie",
+  "bpOwnoopWaiting": "Wachten op de gegevens van de band…",
+  "bpOwnoopDone": "Gekalibreerd en gecontroleerd: de bloeddruk van de band wordt getoond.",
+  "bpOwnoopFlat": "Gekalibreerd, maar de schatting varieert nog niet. Metingen op andere dagen helpen.",
+  "bpOwnoopSessions": "{count, plural, =1{Nog 1 meting met manchet en band, minstens 30 minuten na deze} other{Nog {count} metingen met manchet en band, minstens 30 minuten uit elkaar}}",
+  "bpOwnoopTeacher": "Hilo-paren: {have} van {need}. Ze ontstaan vanzelf als de pod en de band tegelijk meten."
 }

@@ -7122,8 +7122,7 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions que has mogut cauen en un dia d’esdeveniment o en el descans previ. El pla les deixa on les vas posar.',
-      one:
-          '1 sessió que has mogut cau en un dia d’esdeveniment o en el descans previ. El pla la deixa on la vas posar.',
+      one: '1 sessió que has mogut cau en un dia d’esdeveniment o en el descans previ. El pla la deixa on la vas posar.',
     );
     return '$_temp0';
   }
@@ -7135,8 +7134,7 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           'S’han tret $n sessions perquè els entrenaments triats duraven més que el temps que quedava a la setmana.',
-      one:
-          'S’ha tret 1 sessió perquè l’entrenament triat durava més que el temps que quedava a la setmana.',
+      one: 'S’ha tret 1 sessió perquè l’entrenament triat durava més que el temps que quedava a la setmana.',
     );
     return '$_temp0';
   }
@@ -7148,8 +7146,7 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions dures que has mogut cauen en els dies suaus després d’un esdeveniment. El pla les deixa on les vas posar.',
-      one:
-          '1 sessió dura que has mogut cau en els dies suaus després d’un esdeveniment. El pla la deixa on la vas posar.',
+      one: '1 sessió dura que has mogut cau en els dies suaus després d’un esdeveniment. El pla la deixa on la vas posar.',
     );
     return '$_temp0';
   }
@@ -11986,4 +11983,35 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Encara no hi ha cap valor nou a l\'aparell. Mesura i torna-ho a provar.';
+
+  @override
+  String get bpOwnoopTitle => 'Calibratge d\'Ownoop';
+
+  @override
+  String get bpOwnoopWaiting => 'S\'esperen les dades de la polsera…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Calibrada i comprovada: es mostra la pressió de la polsera.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Calibrada, però l\'estimació encara no varia. Ajuden mesures d\'altres dies.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Falten $count mesures amb maniguet i polsera, amb almenys 30 minuts entre elles',
+      one: 'Falta 1 mesura amb maniguet i polsera, com a mínim 30 minuts després d\'aquesta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Parelles Hilo: $have de $need. Arriben soles quan el pod i la polsera mesuren alhora.';
+  }
 }

@@ -11973,4 +11973,35 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Nog geen nieuwe waarde op het apparaat. Meet en probeer het opnieuw.';
+
+  @override
+  String get bpOwnoopTitle => 'Ownoop-kalibratie';
+
+  @override
+  String get bpOwnoopWaiting => 'Wachten op de gegevens van de band…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Gekalibreerd en gecontroleerd: de bloeddruk van de band wordt getoond.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Gekalibreerd, maar de schatting varieert nog niet. Metingen op andere dagen helpen.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Nog $count metingen met manchet en band, minstens 30 minuten uit elkaar',
+      one: 'Nog 1 meting met manchet en band, minstens 30 minuten na deze',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Hilo-paren: $have van $need. Ze ontstaan vanzelf als de pod en de band tegelijk meten.';
+  }
 }

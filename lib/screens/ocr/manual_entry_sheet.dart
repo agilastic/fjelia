@@ -486,7 +486,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
           if (h10)
             _Entry(
               'Polar H10 HRV measurement',
-              Icons.favorite_rounded,
+              Icons.monitor_heart_outlined,
               l.plusHrv,
               l.plusHrvHint,
               badge: 'LIVE',
@@ -496,7 +496,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
           if (pod || strap || hilo || monitor)
             _Entry(
               'Hilo measure now',
-              Icons.monitor_heart_outlined,
+              Icons.favorite_rounded,
               l.hiloMeasureNowTitle,
               l.hiloMeasureNowSubtitle,
               badge: 'BLE',

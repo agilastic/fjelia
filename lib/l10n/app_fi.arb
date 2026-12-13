@@ -4908,5 +4908,11 @@
   "bpMeasureCuffNone": "Ei mitään",
   "bpMeasureWith": "Mittaa nyt laitteella {device}",
   "bpMeasureFetch": "Hae arvo laitteelta {device}",
-  "bpMeasureFetchNone": "Laitteessa ei ole vielä uutta arvoa. Mittaa ja yritä uudelleen."
+  "bpMeasureFetchNone": "Laitteessa ei ole vielä uutta arvoa. Mittaa ja yritä uudelleen.",
+  "bpOwnoopTitle": "Ownoop-kalibrointi",
+  "bpOwnoopWaiting": "Odotetaan rannekkeen dataa…",
+  "bpOwnoopDone": "Kalibroitu ja tarkistettu: rannekkeen verenpaine näytetään.",
+  "bpOwnoopFlat": "Kalibroitu, mutta arvio ei vielä vaihtele. Mittaukset muina päivinä auttavat.",
+  "bpOwnoopSessions": "{count, plural, =1{Vielä 1 mittaus mansetilla ja rannekkeella, aikaisintaan 30 minuuttia tämän jälkeen} other{Vielä {count} mittausta mansetilla ja rannekkeella, vähintään 30 minuutin välein}}",
+  "bpOwnoopTeacher": "Hilo-parit: {have}/{need}. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan."
 }

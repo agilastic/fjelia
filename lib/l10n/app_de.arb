@@ -4941,5 +4941,11 @@
   "bpMeasureCuffNone": "Keine",
   "bpMeasureWith": "Jetzt mit {device} messen",
   "bpMeasureFetch": "Wert von {device} holen",
-  "bpMeasureFetchNone": "Noch kein neuer Wert auf dem Gerät. Messen, dann erneut versuchen."
+  "bpMeasureFetchNone": "Noch kein neuer Wert auf dem Gerät. Messen, dann erneut versuchen.",
+  "bpOwnoopTitle": "Ownoop-Kalibrierung",
+  "bpOwnoopWaiting": "Warte auf die Daten des Bands …",
+  "bpOwnoopDone": "Kalibriert und geprüft: Der Blutdruck des Bands wird angezeigt.",
+  "bpOwnoopFlat": "Kalibriert, aber die Schätzung schwankt noch nicht. Messungen an anderen Tagen helfen.",
+  "bpOwnoopSessions": "{count, plural, =1{Noch 1 Messung mit Manschette und Band, frühestens 30 Minuten nach dieser} other{Noch {count} Messungen mit Manschette und Band, mindestens 30 Minuten auseinander}}",
+  "bpOwnoopTeacher": "Hilo-Paare: {have} von {need}. Sie entstehen von selbst, wenn Pod und Band gleichzeitig messen."
 }

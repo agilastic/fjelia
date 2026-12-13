@@ -7071,8 +7071,7 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n træninger, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader dem ligge, hvor du satte dem.',
-      one:
-          '1 træning, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader den ligge, hvor du satte den.',
+      one: '1 træning, du flyttede, ligger på en arrangementsdag eller hviledagen før. Planen lader den ligge, hvor du satte den.',
     );
     return '$_temp0';
   }
@@ -7084,8 +7083,7 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n træninger blev udeladt, fordi de valgte træninger var længere end den tid, der var tilbage i ugen.',
-      one:
-          '1 træning blev udeladt, fordi den valgte træning var længere end den tid, der var tilbage i ugen.',
+      one: '1 træning blev udeladt, fordi den valgte træning var længere end den tid, der var tilbage i ugen.',
     );
     return '$_temp0';
   }
@@ -7097,8 +7095,7 @@ class AppLocalizationsDa extends AppLocalizations {
       locale: localeName,
       other:
           '$n hårde træninger, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader dem ligge, hvor du satte dem.',
-      one:
-          '1 hård træning, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader den ligge, hvor du satte den.',
+      one: '1 hård træning, du flyttede, ligger i de rolige dage efter et arrangement. Planen lader den ligge, hvor du satte den.',
     );
     return '$_temp0';
   }
@@ -11895,4 +11892,36 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Ingen ny værdi på apparatet endnu. Mål, og prøv igen.';
+
+  @override
+  String get bpOwnoopTitle => 'Ownoop-kalibrering';
+
+  @override
+  String get bpOwnoopWaiting => 'Venter på båndets data …';
+
+  @override
+  String get bpOwnoopDone =>
+      'Kalibreret og kontrolleret: båndets blodtryk vises.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Kalibreret, men estimatet varierer endnu ikke. Målinger på andre dage hjælper.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count målinger mere med manchet og bånd, mindst 30 minutter imellem',
+      one:
+          '1 måling mere med manchet og bånd, tidligst 30 minutter efter denne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Hilo-par: $have af $need. De kommer af sig selv, når poden og båndet måler samtidig.';
+  }
 }

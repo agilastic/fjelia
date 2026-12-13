@@ -4908,5 +4908,11 @@
   "bpMeasureCuffNone": "Ninguno",
   "bpMeasureWith": "Mide ahora con {device}",
   "bpMeasureFetch": "Obtener el valor de {device}",
-  "bpMeasureFetchNone": "Aún no hay un valor nuevo en el aparato. Mide y vuelve a intentarlo."
+  "bpMeasureFetchNone": "Aún no hay un valor nuevo en el aparato. Mide y vuelve a intentarlo.",
+  "bpOwnoopTitle": "Calibración de Ownoop",
+  "bpOwnoopWaiting": "Esperando los datos de la pulsera…",
+  "bpOwnoopDone": "Calibrada y comprobada: se muestra la presión de la pulsera.",
+  "bpOwnoopFlat": "Calibrada, pero la estimación aún no varía. Ayudan mediciones de otros días.",
+  "bpOwnoopSessions": "{count, plural, =1{Falta 1 medición con manguito y pulsera, al menos 30 minutos después de esta} other{Faltan {count} mediciones con manguito y pulsera, con al menos 30 minutos entre ellas}}",
+  "bpOwnoopTeacher": "Pares de Hilo: {have} de {need}. Llegan solos cuando el pod y la pulsera miden a la vez."
 }

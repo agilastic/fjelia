@@ -4908,5 +4908,11 @@
   "bpMeasureCuffNone": "Ingen",
   "bpMeasureWith": "Mål nu med {device}",
   "bpMeasureFetch": "Hent værdien fra {device}",
-  "bpMeasureFetchNone": "Ingen ny værdi på apparatet endnu. Mål, og prøv igen."
+  "bpMeasureFetchNone": "Ingen ny værdi på apparatet endnu. Mål, og prøv igen.",
+  "bpOwnoopTitle": "Ownoop-kalibrering",
+  "bpOwnoopWaiting": "Venter på båndets data …",
+  "bpOwnoopDone": "Kalibreret og kontrolleret: båndets blodtryk vises.",
+  "bpOwnoopFlat": "Kalibreret, men estimatet varierer endnu ikke. Målinger på andre dage hjælper.",
+  "bpOwnoopSessions": "{count, plural, =1{1 måling mere med manchet og bånd, tidligst 30 minutter efter denne} other{{count} målinger mere med manchet og bånd, mindst 30 minutter imellem}}",
+  "bpOwnoopTeacher": "Hilo-par: {have} af {need}. De kommer af sig selv, når poden og båndet måler samtidig."
 }

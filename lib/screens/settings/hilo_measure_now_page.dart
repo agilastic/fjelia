@@ -12,7 +12,10 @@ import '../../providers/health_connect_provider.dart' show BoolToggleNotifier;
 import '../../providers/omron_ble_provider.dart';
 import '../../providers/hilo_calibration_provider.dart';
 import '../../providers/manual_measurement_provider.dart';
+import '../../providers/ownoop_bp_provider.dart' show ownoopBpProgressProvider;
 import '../../providers/ownoop_provider.dart';
+import 'package:fjelia_core/services/hilo/offline_bp.dart'
+    show offlineBpMinTeacher;
 import '../../services/hilo_research_series.dart';
 import '../../widgets/app_widgets.dart';
 import 'hilo_calibration_status.dart';
@@ -73,6 +76,9 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   /// The monitor of the round awaiting its reading; null when typed in.
   BpMonitor? _monitor;
 
+  /// Whether the last run had the strap along: then its calibration shows.
+  bool _withStrap = false;
+
   /// Whether this page switched the strap's optical data on, and the switch
   /// (kept, so leaving the page can still turn it off).
   bool _opticalOn = false;
@@ -107,6 +113,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _opticalOn = true;
     }
     setState(() {
+      _withStrap = strap;
       _results = [];
       _round = 1;
     });
@@ -633,9 +640,62 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
               ),
             ),
             const SizedBox(height: 12),
+            // After a run with the strap: where its calibration stands.
+            if (_withStrap && _round == null && _results.isNotEmpty) ...[
+              const _OwnoopCalibrationCard(),
+              const SizedBox(height: 12),
+            ],
             const HiloDevicesCard(),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// What the strap's calibration has, and what it still needs: more
+/// measurements with a cuff and the strap, bracelet pairs, or nothing.
+class _OwnoopCalibrationCard extends ConsumerWidget {
+  const _OwnoopCalibrationCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context).textTheme;
+    final progress = ref.watch(ownoopBpProgressProvider);
+    final p = progress.valueOrNull;
+    return SectionCard(
+      key: const ValueKey('bp-ownoop-calibration'),
+      title: l.bpOwnoopTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (p == null)
+            Text(l.bpOwnoopWaiting, key: const ValueKey('bp-ownoop-waiting'))
+          else if (p.done)
+            Text(
+              l.bpOwnoopDone,
+              key: const ValueKey('bp-ownoop-done'),
+              style: theme.titleMedium,
+            )
+          else if (p.flat)
+            Text(l.bpOwnoopFlat, key: const ValueKey('bp-ownoop-flat'))
+          else ...[
+            if (p.sessionsNeeded > 0)
+              Text(
+                l.bpOwnoopSessions(p.sessionsNeeded),
+                key: const ValueKey('bp-ownoop-sessions'),
+                style: theme.titleMedium,
+              ),
+            if (p.teacherNeeded > 0) ...[
+              const SizedBox(height: 8),
+              Text(
+                l.bpOwnoopTeacher(p.teacherPairs, offlineBpMinTeacher),
+                key: const ValueKey('bp-ownoop-teacher'),
+              ),
+            ],
+          ],
+        ],
       ),
     );
   }

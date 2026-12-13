@@ -6531,5 +6531,13 @@
   "@bpMeasureWith": {"placeholders": {"device": {"type": "String"}}},
   "bpMeasureFetch": "Get the reading from {device}",
   "@bpMeasureFetch": {"placeholders": {"device": {"type": "String"}}},
-  "bpMeasureFetchNone": "No new reading on the monitor yet. Measure, then try again."
+  "bpMeasureFetchNone": "No new reading on the monitor yet. Measure, then try again.",
+  "bpOwnoopTitle": "Ownoop calibration",
+  "bpOwnoopWaiting": "Waiting for the strap's data…",
+  "bpOwnoopDone": "Calibrated and checked: the strap's blood pressure is shown.",
+  "bpOwnoopFlat": "Calibrated, but the estimate does not vary yet. Measurements on other days help.",
+  "bpOwnoopSessions": "{count, plural, =1{1 more measurement with cuff and strap, at least 30 minutes after this one} other{{count} more measurements with cuff and strap, at least 30 minutes apart}}",
+  "@bpOwnoopSessions": {"placeholders": {"count": {"type": "int"}}},
+  "bpOwnoopTeacher": "Hilo pairs: {have} of {need}. They come by themselves while the pod and the strap measure at the same time.",
+  "@bpOwnoopTeacher": {"placeholders": {"have": {"type": "int"}, "need": {"type": "int"}}}
 }

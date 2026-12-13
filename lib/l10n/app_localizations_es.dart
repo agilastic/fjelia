@@ -7119,8 +7119,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$n sesiones que moviste caen en un día de evento o en el descanso previo. El plan las deja donde las pusiste.',
-      one:
-          '1 sesión que moviste cae en un día de evento o en el descanso previo. El plan la deja donde la pusiste.',
+      one: '1 sesión que moviste cae en un día de evento o en el descanso previo. El plan la deja donde la pusiste.',
     );
     return '$_temp0';
   }
@@ -7132,8 +7131,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Se quitaron $n sesiones porque los entrenos elegidos duraban más que el tiempo que quedaba en la semana.',
-      one:
-          'Se quitó 1 sesión porque el entreno elegido duraba más que el tiempo que quedaba en la semana.',
+      one: 'Se quitó 1 sesión porque el entreno elegido duraba más que el tiempo que quedaba en la semana.',
     );
     return '$_temp0';
   }
@@ -7145,8 +7143,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$n sesiones duras que moviste caen en los días suaves tras un evento. El plan las deja donde las pusiste.',
-      one:
-          '1 sesión dura que moviste cae en los días suaves tras un evento. El plan la deja donde la pusiste.',
+      one: '1 sesión dura que moviste cae en los días suaves tras un evento. El plan la deja donde la pusiste.',
     );
     return '$_temp0';
   }
@@ -11976,4 +11973,35 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Aún no hay un valor nuevo en el aparato. Mide y vuelve a intentarlo.';
+
+  @override
+  String get bpOwnoopTitle => 'Calibración de Ownoop';
+
+  @override
+  String get bpOwnoopWaiting => 'Esperando los datos de la pulsera…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Calibrada y comprobada: se muestra la presión de la pulsera.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Calibrada, pero la estimación aún no varía. Ayudan mediciones de otros días.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Faltan $count mediciones con manguito y pulsera, con al menos 30 minutos entre ellas',
+      one: 'Falta 1 medición con manguito y pulsera, al menos 30 minutos después de esta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Pares de Hilo: $have de $need. Llegan solos cuando el pod y la pulsera miden a la vez.';
+  }
 }

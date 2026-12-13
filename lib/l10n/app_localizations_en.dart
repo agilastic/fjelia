@@ -7051,8 +7051,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions you moved sit on an event day or the rest day before it. The plan keeps them where you put them.',
-      one:
-          '1 session you moved sits on an event day or the rest day before it. The plan keeps it where you put it.',
+      one: '1 session you moved sits on an event day or the rest day before it. The plan keeps it where you put it.',
     );
     return '$_temp0';
   }
@@ -7064,8 +7063,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n sessions were left out because the workouts chosen for them ran longer than the time left in the week.',
-      one:
-          '1 session was left out because the workouts chosen for it ran longer than the time left in the week.',
+      one: '1 session was left out because the workouts chosen for it ran longer than the time left in the week.',
     );
     return '$_temp0';
   }
@@ -7077,8 +7075,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$n hard sessions you moved sit in the easy days after an event. The plan keeps them where you put them.',
-      one:
-          '1 hard session you moved sits in the easy days after an event. The plan keeps it where you put it.',
+      one: '1 hard session you moved sits in the easy days after an event. The plan keeps it where you put it.',
     );
     return '$_temp0';
   }
@@ -11909,4 +11906,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'No new reading on the monitor yet. Measure, then try again.';
+
+  @override
+  String get bpOwnoopTitle => 'Ownoop calibration';
+
+  @override
+  String get bpOwnoopWaiting => 'Waiting for the strap\'s data…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Calibrated and checked: the strap\'s blood pressure is shown.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Calibrated, but the estimate does not vary yet. Measurements on other days help.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count more measurements with cuff and strap, at least 30 minutes apart',
+      one: '1 more measurement with cuff and strap, at least 30 minutes after this one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Hilo pairs: $have of $need. They come by themselves while the pod and the strap measure at the same time.';
+  }
 }

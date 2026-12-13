@@ -7116,8 +7116,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n von dir verschobene Einheiten liegen auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
-      one:
-          '1 von dir verschobene Einheit liegt auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
+      one: '1 von dir verschobene Einheit liegt auf einem Eventtag oder dem Ruhetag davor. Der Plan lässt sie, wo du sie hingelegt hast.',
     );
     return '$_temp0';
   }
@@ -7129,8 +7128,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n Einheiten fielen weg, weil die gewählten Trainings länger dauerten als die restliche Zeit der Woche.',
-      one:
-          '1 Einheit fiel weg, weil das gewählte Training länger dauerte als die restliche Zeit der Woche.',
+      one: '1 Einheit fiel weg, weil das gewählte Training länger dauerte als die restliche Zeit der Woche.',
     );
     return '$_temp0';
   }
@@ -7142,8 +7140,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$n von dir verschobene harte Einheiten liegen in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
-      one:
-          '1 von dir verschobene harte Einheit liegt in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
+      one: '1 von dir verschobene harte Einheit liegt in den lockeren Tagen nach einem Event. Der Plan lässt sie, wo du sie hingelegt hast.',
     );
     return '$_temp0';
   }
@@ -12000,4 +11997,35 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Noch kein neuer Wert auf dem Gerät. Messen, dann erneut versuchen.';
+
+  @override
+  String get bpOwnoopTitle => 'Ownoop-Kalibrierung';
+
+  @override
+  String get bpOwnoopWaiting => 'Warte auf die Daten des Bands …';
+
+  @override
+  String get bpOwnoopDone =>
+      'Kalibriert und geprüft: Der Blutdruck des Bands wird angezeigt.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Kalibriert, aber die Schätzung schwankt noch nicht. Messungen an anderen Tagen helfen.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Noch $count Messungen mit Manschette und Band, mindestens 30 Minuten auseinander',
+      one: 'Noch 1 Messung mit Manschette und Band, frühestens 30 Minuten nach dieser',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Hilo-Paare: $have von $need. Sie entstehen von selbst, wenn Pod und Band gleichzeitig messen.';
+  }
 }

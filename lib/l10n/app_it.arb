@@ -4908,5 +4908,11 @@
   "bpMeasureCuffNone": "Nessuno",
   "bpMeasureWith": "Misura ora con {device}",
   "bpMeasureFetch": "Prendi il valore da {device}",
-  "bpMeasureFetchNone": "Nessun nuovo valore sul dispositivo. Misura, poi riprova."
+  "bpMeasureFetchNone": "Nessun nuovo valore sul dispositivo. Misura, poi riprova.",
+  "bpOwnoopTitle": "Calibrazione Ownoop",
+  "bpOwnoopWaiting": "In attesa dei dati della fascia…",
+  "bpOwnoopDone": "Calibrata e verificata: viene mostrata la pressione della fascia.",
+  "bpOwnoopFlat": "Calibrata, ma la stima non varia ancora. Aiutano misurazioni in altri giorni.",
+  "bpOwnoopSessions": "{count, plural, =1{Ancora 1 misurazione con bracciale e fascia, almeno 30 minuti dopo questa} other{Ancora {count} misurazioni con bracciale e fascia, ad almeno 30 minuti di distanza}}",
+  "bpOwnoopTeacher": "Coppie Hilo: {have} di {need}. Arrivano da sole quando il pod e la fascia misurano insieme."
 }

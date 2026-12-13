@@ -12,7 +12,9 @@ import 'package:fjelia/providers/offline_bp_provider.dart';
 import 'package:fjelia/providers/omron_ble_provider.dart';
 import 'package:fjelia/services/bp_monitor_registry.dart';
 import 'package:fjelia/services/omron_ble_service.dart';
+import 'package:fjelia/providers/ownoop_bp_provider.dart';
 import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia_core/services/ownoop_bp_fit.dart' show OwnoopBpProgress;
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
@@ -43,6 +45,7 @@ void main() {
     List<BpMonitor> monitors = const [],
     OmronBleService? omron,
     bool optical = true,
+    OwnoopBpProgress? progress,
   }) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1200, 3000);
@@ -70,6 +73,7 @@ void main() {
           ),
           ownoopPairedProvider.overrideWith((ref) async => paired),
           bpMonitorsProvider.overrideWith((ref) async => monitors),
+          ownoopBpProgressProvider.overrideWith((ref) async => progress),
           if (omron != null) omronBleServiceProvider.overrideWithValue(omron),
           ownoopOpticalExperimentProvider.overrideWith(
             (_) => BoolToggleNotifier(ownoopOpticalExperimentKey, optical),
@@ -200,6 +204,47 @@ void main() {
     }
     expect(syncs, ['strap', 'strap', 'strap'], reason: 'synced while on');
     expect(scope.read(ownoopOpticalExperimentProvider), isFalse);
+  });
+
+  testWidgets('after a run with the strap, the calibration says what is '
+      'still needed', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      progress: const OwnoopBpProgress(
+        teacherPairs: 3,
+        cuffPairs: 3,
+        checks: 0,
+        showable: false,
+      ),
+    );
+    expect(find.byKey(const ValueKey('bp-ownoop-calibration')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    for (var round = 1; round <= 3; round++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      await enter(tester, 120 + round, 80);
+    }
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hilo-now-average')), findsOneWidget);
+    expect(
+      find.text(
+        '1 more measurement with cuff and strap, at least 30 minutes after '
+        'this one',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('bp-ownoop-teacher')),
+      findsOneWidget,
+      reason: '3 of 8 bracelet pairs',
+    );
   });
 
   testWidgets('an Omron with the pod along: the reading is fetched, three '

@@ -7098,8 +7098,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n siirtämääsi harjoitusta on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää ne siihen, mihin ne laitoit.',
-      one:
-          '1 siirtämäsi harjoitus on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
+      one: '1 siirtämäsi harjoitus on tapahtumapäivänä tai sitä edeltävänä lepopäivänä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
     );
     return '$_temp0';
   }
@@ -7111,8 +7110,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n harjoitusta jätettiin pois, koska valitut harjoitukset olivat pidempiä kuin viikolle jäänyt aika.',
-      one:
-          '1 harjoitus jätettiin pois, koska valittu harjoitus oli pidempi kuin viikolle jäänyt aika.',
+      one: '1 harjoitus jätettiin pois, koska valittu harjoitus oli pidempi kuin viikolle jäänyt aika.',
     );
     return '$_temp0';
   }
@@ -7124,8 +7122,7 @@ class AppLocalizationsFi extends AppLocalizations {
       locale: localeName,
       other:
           '$n siirtämääsi kovaa harjoitusta on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää ne siihen, mihin ne laitoit.',
-      one:
-          '1 siirtämäsi kova harjoitus on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
+      one: '1 siirtämäsi kova harjoitus on tapahtuman jälkeisinä kevyinä päivinä. Suunnitelma jättää sen siihen, mihin sen laitoit.',
     );
     return '$_temp0';
   }
@@ -11938,4 +11935,35 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get bpMeasureFetchNone =>
       'Laitteessa ei ole vielä uutta arvoa. Mittaa ja yritä uudelleen.';
+
+  @override
+  String get bpOwnoopTitle => 'Ownoop-kalibrointi';
+
+  @override
+  String get bpOwnoopWaiting => 'Odotetaan rannekkeen dataa…';
+
+  @override
+  String get bpOwnoopDone =>
+      'Kalibroitu ja tarkistettu: rannekkeen verenpaine näytetään.';
+
+  @override
+  String get bpOwnoopFlat =>
+      'Kalibroitu, mutta arvio ei vielä vaihtele. Mittaukset muina päivinä auttavat.';
+
+  @override
+  String bpOwnoopSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vielä $count mittausta mansetilla ja rannekkeella, vähintään 30 minuutin välein',
+      one: 'Vielä 1 mittaus mansetilla ja rannekkeella, aikaisintaan 30 minuuttia tämän jälkeen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bpOwnoopTeacher(int have, int need) {
+    return 'Hilo-parit: $have/$need. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan.';
+  }
 }
