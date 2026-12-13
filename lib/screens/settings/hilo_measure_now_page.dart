@@ -704,6 +704,11 @@ class _OwnoopCalibrationCard extends ConsumerWidget {
               key: const ValueKey('bp-ownoop-done'),
               style: theme.titleMedium,
             )
+          else if (p.notBetter)
+            Text(
+              l.bpOwnoopNotBetter,
+              key: const ValueKey('bp-ownoop-not-better'),
+            )
           else if (p.flat)
             Text(l.bpOwnoopFlat, key: const ValueKey('bp-ownoop-flat'))
           else ...[
@@ -720,6 +725,21 @@ class _OwnoopCalibrationCard extends ConsumerWidget {
                 key: const ValueKey('bp-ownoop-teacher'),
               ),
             ],
+          ],
+          // How far the checks were off, beside the cuff's mean alone.
+          if (p?.score case final score?) ...[
+            const SizedBox(height: 8),
+            Text(
+              l.bpOwnoopScore(
+                '${score.estimate.systolic.round()}/'
+                    '${score.estimate.diastolic.round()}',
+                score.count,
+                '${score.baseline.systolic.round()}/'
+                    '${score.baseline.diastolic.round()}',
+              ),
+              key: const ValueKey('bp-ownoop-score'),
+              style: theme.bodySmall,
+            ),
           ],
         ],
       ),

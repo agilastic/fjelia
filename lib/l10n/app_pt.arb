@@ -6081,5 +6081,7 @@
   "bpOwnoop247": "Ownoop 24 horas",
   "bpOwnoop247Hint": "De dia a cada 30 min, de noite a cada 60 min, 2 min de cada vez; o pod mede junto.",
   "bpOwnoop247Next": "Ligado: próxima janela às {time}",
-  "bpOwnoopPreparing": "A ligar os dados óticos da pulseira…"
+  "bpOwnoopPreparing": "A ligar os dados óticos da pulseira…",
+  "bpOwnoopScore": "Em média {estimate} mmHg de diferença em {count} verificações; a média da braçadeira sozinha: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam."
 }

@@ -4918,5 +4918,7 @@
   "bpOwnoop247": "Ownoop a todas horas",
   "bpOwnoop247Hint": "Cada 30 min de día, cada 60 min de noche, 2 min cada vez; el pod mide a la vez.",
   "bpOwnoop247Next": "Activado: próximo intervalo a las {time}",
-  "bpOwnoopPreparing": "Activando los datos ópticos de la pulsera…"
+  "bpOwnoopPreparing": "Activando los datos ópticos de la pulsera…",
+  "bpOwnoopScore": "De media {estimate} mmHg de diferencia en {count} comprobaciones; la media del manguito sola: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Comprobada, pero aún no más cerca del manguito que su media sola, así que no se muestra. Más mediciones ayudan."
 }

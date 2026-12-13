@@ -12048,4 +12048,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bpOwnoopPreparing =>
       'Activation des données optiques du bracelet…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'En moyenne $estimate mmHg d\'écart sur $count vérifications ; la moyenne du brassard seule : $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Vérifiée, mais pas encore plus proche du brassard que sa moyenne seule ; elle n\'est donc pas affichée. D\'autres mesures aident.';
 }

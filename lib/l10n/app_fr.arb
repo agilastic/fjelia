@@ -4918,5 +4918,7 @@
   "bpOwnoop247": "Ownoop jour et nuit",
   "bpOwnoop247Hint": "Toutes les 30 min le jour, toutes les 60 min la nuit, 2 min à chaque fois ; le pod mesure en même temps.",
   "bpOwnoop247Next": "Activé : prochaine fenêtre à {time}",
-  "bpOwnoopPreparing": "Activation des données optiques du bracelet…"
+  "bpOwnoopPreparing": "Activation des données optiques du bracelet…",
+  "bpOwnoopScore": "En moyenne {estimate} mmHg d'écart sur {count} vérifications ; la moyenne du brassard seule : {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Vérifiée, mais pas encore plus proche du brassard que sa moyenne seule ; elle n'est donc pas affichée. D'autres mesures aident."
 }

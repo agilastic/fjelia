@@ -11939,4 +11939,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Båndets optiske data slås til …';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'I gennemsnit $estimate mmHg ved siden af i $count kontroller; manchettens gennemsnit alene: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Kontrolleret, men endnu ikke tættere på manchetten end dens gennemsnit alene, så den vises ikke. Flere målinger hjælper.';
 }

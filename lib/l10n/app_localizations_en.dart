@@ -11952,4 +11952,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Switching on the strap\'s optical data…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Off by $estimate mmHg on average in $count checks; your cuff\'s mean alone: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help.';
 }

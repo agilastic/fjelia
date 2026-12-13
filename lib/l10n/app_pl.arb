@@ -6081,5 +6081,7 @@
   "bpOwnoop247": "Ownoop całą dobę",
   "bpOwnoop247Hint": "W dzień co 30 min, w nocy co 60 min, po 2 min; pod mierzy równocześnie.",
   "bpOwnoop247Next": "Włączone: następne okno o {time}",
-  "bpOwnoopPreparing": "Włączanie danych optycznych opaski…"
+  "bpOwnoopPreparing": "Włączanie danych optycznych opaski…",
+  "bpOwnoopScore": "Średnio {estimate} mmHg różnicy w {count} sprawdzeniach; sama średnia mankietu: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Sprawdzono, ale jeszcze nie bliżej mankietu niż sama jego średnia, więc nie jest pokazywane. Pomogą kolejne pomiary."
 }

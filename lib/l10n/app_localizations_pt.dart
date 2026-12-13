@@ -12032,4 +12032,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'A ligar os dados óticos da pulseira…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Em média $estimate mmHg de diferença em $count verificações; a média da braçadeira sozinha: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam.';
 }

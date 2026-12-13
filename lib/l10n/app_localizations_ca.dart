@@ -12030,4 +12030,13 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get bpOwnoopPreparing =>
       'S\'activen les dades òptiques de la polsera…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'De mitjana $estimate mmHg de diferència en $count comprovacions; la mitjana del maniguet sola: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Comprovada, però encara no més a prop del maniguet que la seva mitjana sola; per això no es mostra. Més mesures ajuden.';
 }

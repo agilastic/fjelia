@@ -15,6 +15,8 @@ import 'package:fjelia/services/omron_ble_service.dart';
 import 'package:fjelia/providers/ownoop_bp_provider.dart';
 import 'package:fjelia/providers/ownoop_provider.dart';
 import 'package:fjelia/providers/ownoop_pulse_schedule_provider.dart';
+import 'package:fjelia_core/services/hilo/offline_bp.dart'
+    show BpValue, OfflineBpScore;
 import 'package:fjelia_core/services/ownoop_bp_fit.dart' show OwnoopBpProgress;
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
@@ -268,6 +270,46 @@ void main() {
       find.byKey(const ValueKey('bp-ownoop-teacher')),
       findsOneWidget,
       reason: '3 of 8 bracelet pairs',
+    );
+  });
+
+  testWidgets('a checked strap no closer than the cuff mean says so, with '
+      'both errors', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      progress: const OwnoopBpProgress(
+        teacherPairs: 40,
+        cuffPairs: 10,
+        checks: 7,
+        showable: false,
+        score: OfflineBpScore(
+          count: 7,
+          estimate: BpValue(9, 6),
+          baseline: BpValue(7, 5),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    for (var round = 1; round <= 3; round++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      await enter(tester, 120 + round, 80);
+    }
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('bp-ownoop-not-better')), findsOneWidget);
+    expect(
+      find.text(
+        "Off by 9/6 mmHg on average in 7 checks; your cuff's mean alone: "
+        '7/5 mmHg.',
+      ),
+      findsOneWidget,
     );
   });
 

@@ -12020,4 +12020,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get bpOwnoopPreparing =>
       'Optische gegevens van de band worden ingeschakeld…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Gemiddeld $estimate mmHg ernaast in $count controles; het gemiddelde van je manchet alleen: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen.';
 }

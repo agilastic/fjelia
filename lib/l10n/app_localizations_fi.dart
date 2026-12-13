@@ -11981,4 +11981,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Rannekkeen optista dataa kytketään päälle…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Keskimäärin $estimate mmHg ohi $count tarkistuksessa; mansetin keskiarvo yksin: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa.';
 }

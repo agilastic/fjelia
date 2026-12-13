@@ -4918,5 +4918,7 @@
   "bpOwnoop247": "Ownoop ympäri vuorokauden",
   "bpOwnoop247Hint": "Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; pod mittaa samalla.",
   "bpOwnoop247Next": "Päällä: seuraava jakso klo {time}",
-  "bpOwnoopPreparing": "Rannekkeen optista dataa kytketään päälle…"
+  "bpOwnoopPreparing": "Rannekkeen optista dataa kytketään päälle…",
+  "bpOwnoopScore": "Keskimäärin {estimate} mmHg ohi {count} tarkistuksessa; mansetin keskiarvo yksin: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa."
 }

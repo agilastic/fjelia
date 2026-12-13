@@ -4951,5 +4951,7 @@
   "bpOwnoop247": "Ownoop rund um die Uhr",
   "bpOwnoop247Hint": "Tagsüber alle 30 min, nachts alle 60 min, je 2 min; der Pod misst mit.",
   "bpOwnoop247Next": "An: nächstes Fenster um {time}",
-  "bpOwnoopPreparing": "Optische Daten des Bands werden eingeschaltet …"
+  "bpOwnoopPreparing": "Optische Daten des Bands werden eingeschaltet …",
+  "bpOwnoopScore": "Im Mittel {estimate} mmHg daneben in {count} Prüfungen; der Mittelwert deiner Manschette allein: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen."
 }

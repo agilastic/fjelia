@@ -20384,6 +20384,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switching on the strap\'s optical data…'**
   String get bpOwnoopPreparing;
+
+  /// No description provided for @bpOwnoopScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by {estimate} mmHg on average in {count} checks; your cuff\'s mean alone: {baseline} mmHg.'**
+  String bpOwnoopScore(String estimate, int count, String baseline);
+
+  /// No description provided for @bpOwnoopNotBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help.'**
+  String get bpOwnoopNotBetter;
 }
 
 class _AppLocalizationsDelegate

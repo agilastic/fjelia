@@ -12058,4 +12058,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Włączanie danych optycznych opaski…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Średnio $estimate mmHg różnicy w $count sprawdzeniach; sama średnia mankietu: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Sprawdzono, ale jeszcze nie bliżej mankietu niż sama jego średnia, więc nie jest pokazywane. Pomogą kolejne pomiary.';
 }

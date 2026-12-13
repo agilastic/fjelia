@@ -4918,5 +4918,7 @@
   "bpOwnoop247": "Ownoop nepretržite",
   "bpOwnoop247Hint": "Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; pod meria súčasne.",
   "bpOwnoop247Next": "Zapnuté: ďalšie okno o {time}",
-  "bpOwnoopPreparing": "Zapínajú sa optické dáta náramku…"
+  "bpOwnoopPreparing": "Zapínajú sa optické dáta náramku…",
+  "bpOwnoopScore": "V priemere {estimate} mmHg vedľa v {count} kontrolách; samotný priemer manžety: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Overené, ale zatiaľ nie bližšie k manžete než jej samotný priemer, preto sa nezobrazuje. Pomôžu ďalšie merania."
 }

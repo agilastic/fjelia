@@ -12019,4 +12019,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Activando los datos ópticos de la pulsera…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'De media $estimate mmHg de diferencia en $count comprobaciones; la media del manguito sola: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Comprobada, pero aún no más cerca del manguito que su media sola, así que no se muestra. Más mediciones ayudan.';
 }

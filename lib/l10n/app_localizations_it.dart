@@ -12010,4 +12010,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Attivazione dei dati ottici della fascia…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'In media $estimate mmHg di scarto in $count verifiche; la media del bracciale da sola: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Verificata, ma non ancora più vicina al bracciale della sua media da sola, quindi non viene mostrata. Altre misurazioni aiutano.';
 }

@@ -12003,4 +12003,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bpOwnoopPreparing => 'Zapínajú sa optické dáta náramku…';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'V priemere $estimate mmHg vedľa v $count kontrolách; samotný priemer manžety: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Overené, ale zatiaľ nie bližšie k manžete než jej samotný priemer, preto sa nezobrazuje. Pomôžu ďalšie merania.';
 }

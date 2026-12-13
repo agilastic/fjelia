@@ -12044,4 +12044,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bpOwnoopPreparing =>
       'Optische Daten des Bands werden eingeschaltet …';
+
+  @override
+  String bpOwnoopScore(String estimate, int count, String baseline) {
+    return 'Im Mittel $estimate mmHg daneben in $count Prüfungen; der Mittelwert deiner Manschette allein: $baseline mmHg.';
+  }
+
+  @override
+  String get bpOwnoopNotBetter =>
+      'Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen.';
 }

@@ -4918,5 +4918,7 @@
   "bpOwnoop247": "Ownoop døgnet rundt",
   "bpOwnoop247Hint": "Hvert 30. min om dagen, hvert 60. min om natten, 2 min hver gang; poden måler samtidig.",
   "bpOwnoop247Next": "På: neste vindu kl. {time}",
-  "bpOwnoopPreparing": "Båndets optiske data slås på …"
+  "bpOwnoopPreparing": "Båndets optiske data slås på …",
+  "bpOwnoopScore": "I snitt {estimate} mmHg ved siden av i {count} kontroller; mansjettens snitt alene: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Kontrollert, men ennå ikke nærmere mansjetten enn snittet alene, så den vises ikke. Flere målinger hjelper."
 }

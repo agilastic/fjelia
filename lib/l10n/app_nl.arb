@@ -6081,5 +6081,7 @@
   "bpOwnoop247": "Ownoop de klok rond",
   "bpOwnoop247Hint": "Overdag elke 30 min, 's nachts elke 60 min, telkens 2 min; de pod meet mee.",
   "bpOwnoop247Next": "Aan: volgend venster om {time}",
-  "bpOwnoopPreparing": "Optische gegevens van de band worden ingeschakeld…"
+  "bpOwnoopPreparing": "Optische gegevens van de band worden ingeschakeld…",
+  "bpOwnoopScore": "Gemiddeld {estimate} mmHg ernaast in {count} controles; het gemiddelde van je manchet alleen: {baseline} mmHg.",
+  "bpOwnoopNotBetter": "Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen."
 }

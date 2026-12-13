@@ -6544,5 +6544,8 @@
   "bpOwnoop247Hint": "Every 30 min by day, every 60 min at night, 2 min each; the pod measures along.",
   "bpOwnoop247Next": "On: next window at {time}",
   "@bpOwnoop247Next": {"placeholders": {"time": {"type": "String"}}},
-  "bpOwnoopPreparing": "Switching on the strap's optical data…"
+  "bpOwnoopPreparing": "Switching on the strap's optical data…",
+  "bpOwnoopScore": "Off by {estimate} mmHg on average in {count} checks; your cuff's mean alone: {baseline} mmHg.",
+  "@bpOwnoopScore": {"placeholders": {"estimate": {"type": "String"}, "count": {"type": "int"}, "baseline": {"type": "String"}}},
+  "bpOwnoopNotBetter": "Checked, but not yet closer to the cuff than its mean alone, so it is not shown. More measurements help."
 }
