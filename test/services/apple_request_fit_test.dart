@@ -100,29 +100,35 @@ void main() {
     expect(data, isNot(contains('- [D:')));
   });
 
-  test('the app sizes Apple\'s request by its count, and falls back to the '
-      'byte budget once the window was exceeded anyway', () async {
-    final sent = <int>[];
-    var calls = 0;
-    final client = AiCoachClient(
-      appleSender: (r) async {
-        sent.add(r.inputBytes);
-        if (calls++ == 0) throw Exception('exceededContextWindowSize');
-        return 'Keep tomorrow easy: your HRV of 52 is below its average.';
-      },
-      appleTokenCounter: counter(4096),
-      client: MockClient((_) async => fail('no HTTP')),
-    );
-    await client.send(
-      const AiCoachSettings(
-        provider: AiProvider.appleIntelligence,
-        enabled: true,
-      ),
-      question,
-      context,
-    );
-    expect(sent, hasLength(2));
-    expect(sent.first, greaterThan(build(3000).inputBytes));
-    expect(sent.last, lessThanOrEqualTo(2200));
-  });
+  for (final failure in [
+    'exceededContextWindowSize',
+    // The plugin's own cap on the prompt's length.
+    'PlatformException(promptTooLong(10925), FoundationModelsError)',
+  ]) {
+    test('the app sizes Apple\'s request by its count, and falls back to the '
+        'byte budget after $failure', () async {
+      final sent = <int>[];
+      var calls = 0;
+      final client = AiCoachClient(
+        appleSender: (r) async {
+          sent.add(r.inputBytes);
+          if (calls++ == 0) throw Exception(failure);
+          return 'Keep tomorrow easy: your HRV of 52 is below its average.';
+        },
+        appleTokenCounter: counter(4096),
+        client: MockClient((_) async => fail('no HTTP')),
+      );
+      await client.send(
+        const AiCoachSettings(
+          provider: AiProvider.appleIntelligence,
+          enabled: true,
+        ),
+        question,
+        context,
+      );
+      expect(sent, hasLength(2));
+      expect(sent.first, greaterThan(build(3000).inputBytes));
+      expect(sent.last, lessThanOrEqualTo(2200));
+    });
+  }
 }

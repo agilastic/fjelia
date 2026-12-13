@@ -993,6 +993,12 @@ class AiCoachClient {
         log('[AiBriefing] Fjelia AI Pro failed; the usual route writes it: $e');
       }
     }
+    log(
+      '[AiBriefing] route provider=${settings.provider.name} '
+      'local=${settings.localModelBriefing} (enabled=${settings.enabled}, '
+      'supported=${settings.localModelAvailable}, '
+      'installed=${settings.localModelInstalled}, model=${settings.model})',
+    );
     // The local model the athlete chose writes it; Apple Intelligence and
     // then the cloud only when it fails.
     if (settings.localModelBriefing) {
@@ -1503,11 +1509,21 @@ class AiCoachClient {
     // budget is only the first guess. Not after the window was exceeded
     // anyway, or for a retry that wants less data.
     var counted = true;
-    final counter =
+    final count =
         _appleTokenCounter ??
         (_appleSender == null
             ? (AppleCoachRequest r) => fm.countTokens(r.instructions, r.prompt)
             : null);
+    final AppleTokenCounter? counter = count == null
+        ? null
+        : (r) async {
+            final c = await count(r);
+            log(
+              '[AiCoach] Apple tokens: ${r.inputBytes} bytes = '
+              '${c == null ? 'not counted' : '${c.instructions} + ${c.prompt} of ${c.contextSize}'}',
+            );
+            return c;
+          };
     for (var attempt = 0; attempt < 6; attempt++) {
       AppleCoachRequest build(int bytes) => AppleCoachRequest.build(
         messages,
@@ -1601,6 +1617,7 @@ class AiCoachClient {
         log('[AiCoach] Apple request failed: $e');
         final msg = e.toString().toLowerCase();
         final contextExceeded =
+            msg.contains('prompttoolong') ||
             msg.contains('context window') ||
             msg.contains('exceededcontextwindowsize') ||
             msg.contains('contextsizeexceeded');

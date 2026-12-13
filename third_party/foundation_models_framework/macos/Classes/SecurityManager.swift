@@ -39,7 +39,8 @@ enum FoundationModelsError: Error, LocalizedError {
 }
 
 enum SecurityManager {
-    static let maxPromptLength = 10_000
+    // The model's window is the real limit: the app counts its tokens.
+    static let maxPromptLength = 100_000
     static let suspiciousPatterns: [String] = [
         "ignore previous",
         "system:",
