@@ -179,7 +179,9 @@ void main() {
     expect(find.byKey(const ValueKey('bp-measure-now')), findsOneWidget);
     await enter(tester, 131, 84);
     expect(service.podStarts, 0);
-    expect(syncs, ['strap'], reason: 'its pulse wave comes with a sync');
+    // Before the first round (the strap takes its optical data on), and
+    // after it (its pulse wave comes with that sync).
+    expect(syncs, ['strap', 'strap']);
     final rows = await tester.runAsync(
       () => db.select(db.bpMeasurements).get(),
     );
@@ -304,6 +306,31 @@ void main() {
     await tester.pump();
     expect(prefs.getBool(ownoopPulseKey), isFalse);
     expect(find.textContaining('On: next window at'), findsNothing);
+  });
+
+  testWidgets('shown on but saved off: the strap still gets its optical data '
+      'before round one', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final syncs = <String>[];
+    // The switch shows on (optical: true) but nothing is saved: what the
+    // strap's sync goes by is off.
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      syncs: syncs,
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(ownoopOpticalExperimentKey), isNull);
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(prefs.getBool(ownoopOpticalExperimentKey), isTrue);
+    expect(syncs, ['strap'], reason: 'synced before the first round');
   });
 
   testWidgets('an Omron with the pod along: the reading is fetched, three '

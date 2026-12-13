@@ -111,23 +111,27 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     // The strap measures along only with its optical data on: switched on
     // for the measurement, and off again after it when it was off before
     // (its raw data make every sync and the battery work hard).
-    if (strap && !ref.read(ownoopOpticalExperimentProvider)) {
-      _optical = ref.read(ownoopOpticalExperimentProvider.notifier);
-      await _optical!.toggle();
-      _opticalOn = true;
+    if (strap) {
+      // As saved (what the strap's sync goes by), not as last shown.
+      final optical = ref.read(ownoopOpticalExperimentProvider.notifier);
+      _optical = optical;
+      if (!await optical.saved()) {
+        await optical.set(true);
+        _opticalOn = true;
+      }
       // The strap takes the switch with a sync: before the first round, so
       // it records that round's pulse wave too.
-      final device = ref.read(ownoopPairedProvider).valueOrNull;
+      final device = await ref.read(ownoopPairedProvider.future);
       if (device != null) {
-        setState(() => _preparingStrap = true);
+        if (mounted) setState(() => _preparingStrap = true);
         try {
           await ref.read(ownoopActionsProvider).sync(device);
         } catch (_) {
           // A strap out of reach: the later rounds' syncs try again.
         }
         if (mounted) setState(() => _preparingStrap = false);
-        if (gone()) return;
       }
+      if (gone()) return;
     }
     setState(() {
       _withStrap = strap;
@@ -244,9 +248,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
   Future<void> _opticalOff() async {
     if (!_opticalOn) return;
     _opticalOn = false;
-    if (ref.read(ownoopOpticalExperimentProvider)) {
-      await ref.read(ownoopOpticalExperimentProvider.notifier).toggle();
-    }
+    await ref.read(ownoopOpticalExperimentProvider.notifier).set(false);
   }
 
   Future<void> _save() async {
@@ -339,7 +341,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     // Left mid-measurement: the optical data go off as after it.
     if (_opticalOn && (_optical?.mounted ?? false)) {
       _opticalOn = false;
-      unawaited(_optical!.toggle());
+      unawaited(_optical!.set(false));
     }
     _entry?.complete(null);
     _sys.dispose();

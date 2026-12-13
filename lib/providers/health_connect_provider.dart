@@ -47,6 +47,18 @@ class BoolToggleNotifier extends StateNotifier<bool> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_key, state);
   }
+
+  /// Sets it to [on], saved as well, whatever was shown before (the saved
+  /// value may not have been read yet).
+  Future<void> set(bool on) async {
+    state = on;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_key, on);
+  }
+
+  /// The saved value, read now.
+  Future<bool> saved() async =>
+      (await SharedPreferences.getInstance()).getBool(_key) ?? false;
 }
 
 /// Apple Health is connected and was not found unreachable. Readable

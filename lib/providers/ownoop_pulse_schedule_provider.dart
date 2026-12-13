@@ -68,7 +68,7 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     if (device == null) return false;
     final optical = ref.read(ownoopOpticalExperimentProvider.notifier);
     final actions = ref.read(ownoopActionsProvider);
-    if (!ref.read(ownoopOpticalExperimentProvider)) await optical.toggle();
+    await optical.set(true);
     await actions.sync(device);
     var pod = false;
     try {
@@ -85,7 +85,7 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
       );
     }
     await Future<void>.delayed(OwnoopPulseSchedule.window);
-    if (ref.read(ownoopOpticalExperimentProvider)) await optical.toggle();
+    await optical.set(false);
     await actions.sync(device);
     return true;
   }
