@@ -104,6 +104,7 @@ class MessagesNotifier extends Notifier<MessagesState>
       }
     });
     ref.onDispose(() {
+      _disposed = true;
       _timer?.cancel();
       _stopListening();
       WidgetsBinding.instance.removeObserver(this);
@@ -139,8 +140,12 @@ class MessagesNotifier extends Notifier<MessagesState>
     _resting = null;
   }
 
+  /// Set when the provider goes: a relay or listen still under way stops
+  /// there instead of reading the closed container.
+  bool _disposed = false;
+
   Future<void> _listen() async {
-    if (_listening) return;
+    if (_listening || _disposed) return;
     _listening = true;
     while (_listening) {
       String? problem;
@@ -598,10 +603,12 @@ class MessagesNotifier extends Notifier<MessagesState>
   }
 
   Future<void> _refresh({bool bump = true}) async {
+    if (_disposed) return;
     final db = ref.read(databaseProvider);
     await db.installMessages();
     final threads = await db.threads();
     final people = await db.people();
+    if (_disposed) return;
     state = MessagesState(
       unread: threads.fold(0, (n, t) => n + t.unread),
       // A coach, or athletes for someone who coaches from the phone.
@@ -694,6 +701,7 @@ class MessagesNotifier extends Notifier<MessagesState>
   /// of dropping it; receive uses HTTP long-polling ([_longPollWait]).
   /// [data]: also the training data for coaches (after a sync).
   Future<void> relay({bool data = false}) async {
+    if (_disposed) return;
     if (data) _dataWaiting = true;
     if (_running) {
       _pending = true;
@@ -741,7 +749,7 @@ class MessagesNotifier extends Notifier<MessagesState>
           log('[Messages] relay: $e');
           syncDebugLog('[Relay] relay failed: $e');
         }
-      } while (_pending && problem == null);
+      } while (_pending && problem == null && !_disposed);
     } on Object catch (e) {
       problem = '$e';
       log('[Messages] relay: $e');
@@ -749,7 +757,9 @@ class MessagesNotifier extends Notifier<MessagesState>
     } finally {
       _running = false;
     }
+    if (_disposed) return;
     await _refresh();
+    if (_disposed) return;
     if (state.relayProblem != problem) {
       state = MessagesState(
         unread: state.unread,
