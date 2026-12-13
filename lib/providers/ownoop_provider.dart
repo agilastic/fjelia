@@ -179,6 +179,23 @@ class OwnoopActions {
         : null;
     final readAfe = prefs.getBool(ownoopReadAfeKey) ?? false;
     final enableDeepData = prefs.getBool(ownoopDeepDataKey) ?? false;
+    // A sync that carries a command must not join one already running
+    // without it (e.g. optical data on for a blood-pressure window started
+    // during the app's own sync): wait for that one, then send.
+    final carries =
+        optical != null ||
+        opticalStream != null ||
+        readAfe ||
+        enableDeepData ||
+        (wanted != null && wanted != written);
+    if (carries && service.running != null && !service.live) {
+      try {
+        await service.running;
+      } catch (_) {
+        // The other sync's failure is its own; this one goes on.
+      }
+      if (generation != _generation) return;
+    }
     await service.sync(
       device,
       enableDeepData: enableDeepData,

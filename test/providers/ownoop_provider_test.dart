@@ -48,6 +48,13 @@ class _Service extends OwnoopSyncService {
   _Service() : super(_Transport(), _Sink());
   int syncs = 0;
   final deepData = <bool>[];
+  final optical = <bool?>[];
+
+  /// A sync already running (the app's own), until completed.
+  Completer<void>? busy;
+  @override
+  Future<void>? get running =>
+      busy == null || busy!.isCompleted ? null : busy!.future;
   @override
   Future<void> sync(
     OwnoopDevice device, {
@@ -58,8 +65,11 @@ class _Service extends OwnoopSyncService {
     bool? opticalStream,
     bool readAfe = false,
   }) async {
+    // Joining the running sync would drop this call's commands.
+    if (running != null) return running!;
     syncs++;
     deepData.add(enableDeepData);
+    this.optical.add(optical);
   }
 }
 
@@ -178,4 +188,31 @@ void main() {
       );
     },
   );
+
+  test('optical data on is sent even when the app is syncing already: '
+      'after that sync, not joined to it', () async {
+    SharedPreferences.setMockInitialValues({'ownoop_optical_experiment': true});
+    final service = _Service()..busy = Completer<void>();
+    final archive = await Directory.systemTemp.createTemp('ownoop-opt-');
+    final db = AppDatabase(NativeDatabase.memory());
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        ownoopDirectoryProvider.overrideWithValue(() async => archive),
+        ownoopServiceProvider.overrideWith((ref) async => service),
+      ],
+    );
+    addTearDown(() async {
+      container.dispose();
+      await service.dispose();
+      await db.close();
+      await archive.delete(recursive: true);
+    });
+    final window = container.read(ownoopActionsProvider).sync(device);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(service.syncs, 0, reason: 'waits for the running sync');
+    service.busy!.complete();
+    await window;
+    expect(service.optical, [true]);
+  });
 }

@@ -165,6 +165,9 @@ class OwnoopSyncService {
     return running;
   }
 
+  /// The sync running now, if any: a new [sync] call joins it.
+  Future<void>? get running => _operation;
+
   /// While the strap streams its heart rate live (an activity is recorded):
   /// completed by [stopLive].
   Completer<void>? _live;
