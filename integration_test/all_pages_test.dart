@@ -30,6 +30,7 @@ import 'package:fjelia/screens/onboarding/connect_devices_screen.dart';
 import 'package:fjelia/screens/onboarding/connect_garmin_screen.dart';
 import 'package:fjelia/screens/onboarding/connect_health_screen.dart';
 import 'package:fjelia/screens/onboarding/connect_hilo_ble_screen.dart';
+import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/screens/onboarding/connect_mywhoosh_screen.dart';
 import 'package:fjelia/screens/onboarding/connect_polar_h10_screen.dart';
 import 'package:fjelia/screens/onboarding/connect_polar_screen.dart';
@@ -363,7 +364,7 @@ void main() {
       }
       await sheet('waist', const WaistSheet());
       await sheet('grip-strength', const GripStrengthSheet());
-      await sheet('bp-measure', const BpMeasureSheet());
+      await page('bp-measure', const HiloMeasureNowPage());
       await sheet('bp-add-monitor', const AddBpMonitorSheet());
 
       // Load sheets.
