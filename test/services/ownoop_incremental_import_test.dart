@@ -191,4 +191,38 @@ void main() {
       expect(fifth, isNotNull);
     },
   );
+
+  test('raw history older than 30 days leaves the phone once its nights are '
+      'in; the nights stay, also when everything is read again', () async {
+    addNight(0);
+    addNight(1);
+    await importOwnoopNights(db, folder, now: after(1));
+    final saved = await strapDays();
+    expect(saved, hasLength(2));
+
+    // Not yet 30 days: nothing goes.
+    expect(await pruneOwnoopRaw(db, folder, now: after(1)), 0);
+
+    // 30 days on, a new night: the old files go, out of the index too.
+    addNight(31);
+    await importOwnoopNights(db, folder, now: after(31));
+    expect(await pruneOwnoopRaw(db, folder, now: after(31)), 2);
+    expect(File('${device.path}/night0.json.gz').existsSync(), isFalse);
+    expect(File('${device.path}/night31.json.gz').existsSync(), isTrue);
+    expect(await db.archiveFilesOf('whoop'), hasLength(1));
+
+    // The next import does not take them for lost files, and even a full
+    // read keeps the nights worked out from them.
+    await importOwnoopNights(db, folder, now: after(31));
+    await importOwnoopNights(db, folder, now: after(31), force: true);
+    expect(await strapDays(), containsAll(saved));
+    expect(await strapDays(), hasLength(3));
+  });
+
+  test('raw history is not removed before its nights are worked out', () async {
+    addNight(0);
+    // Never imported: no final mark, nothing goes however old.
+    expect(await pruneOwnoopRaw(db, folder, now: after(60)), 0);
+    expect(File('${device.path}/night0.json.gz').existsSync(), isTrue);
+  });
 }

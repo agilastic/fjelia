@@ -283,6 +283,15 @@ class OwnoopActions {
       ref.read(databaseProvider),
       await ref.read(ownoopDirectoryProvider)(),
     );
+    // Older raw history goes once its nights are in the tables.
+    try {
+      await pruneOwnoopRaw(
+        ref.read(databaseProvider),
+        await ref.read(ownoopDirectoryProvider)(),
+      );
+    } catch (e) {
+      log('[Ownoop] raw history not pruned: ${e.runtimeType}');
+    }
     if (nights > 0) ref.read(syncStatusListenerProvider.notifier).state++;
   }
 

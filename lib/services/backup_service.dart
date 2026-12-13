@@ -17,6 +17,7 @@ import 'package:fjelia_core/models/backup_restore.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import 'media_service.dart';
+import 'ownoop_history_store.dart' show ownoopRawDays;
 
 // Decompression and JSON parsing must not block the progress indicator.
 Map<String, dynamic> _decodeBackup(List<int> bytes) =>
@@ -177,9 +178,6 @@ const _installationLocal = {
 /// Settings of this installation that a restore never switches on: the
 /// reminder is off after a restore until the athlete turns it on again here.
 const _reminderPreferences = 'hrv_reminder_preferences';
-
-/// How many days of the strap's raw history a backup carries.
-const ownoopRawDays = 30;
 
 class BackupService {
   BackupService(

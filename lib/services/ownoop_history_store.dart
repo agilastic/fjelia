@@ -141,6 +141,9 @@ const ownoopNightsAlgoVersion = 1;
 const _source = 'whoop';
 const _derivation = 'nights';
 
+/// The mark of how far the strap's raw history was removed from the phone.
+const _pruned = 'raw_pruned';
+
 /// Saves each finished night the strap saw ([ownoopNights]): its HRV,
 /// resting heart rate and skin temperature as the strap's own night, and its
 /// staged sleep, each under the strap beside the other devices'.
@@ -151,6 +154,57 @@ const _derivation = 'nights';
 /// new files nothing is read. A new [ownoopNightsAlgoVersion], removed files
 /// or [force] compute everything once more. Returns how many nights were
 /// saved.
+/// How many days of the strap's raw history the phone and a backup keep:
+/// what was worked out from older history is in the tables.
+const ownoopRawDays = 30;
+
+/// Removes the strap's raw history files whose records all ended more than
+/// [days] days ago, and only once the nights' import is final beyond them,
+/// so nothing that was not worked out yet goes. They leave the archive index
+/// with them, so the next import does not take them for lost files. Returns
+/// how many went.
+Future<int> pruneOwnoopRaw(
+  AppDatabase db,
+  Directory directory, {
+  DateTime? now,
+  int days = ownoopRawDays,
+}) async {
+  final finalThrough = (await db.derivationMark(
+    _source,
+    _derivation,
+  ))?.finalThrough;
+  if (finalThrough == null) return 0;
+  final before = (now ?? DateTime.now()).subtract(Duration(days: days));
+  final old = [
+    for (final f in await db.archiveFilesOf(_source))
+      if (f.lastAt case final last?
+          when last.isBefore(before) && last.isBefore(finalThrough))
+        (name: f.name, last: last),
+  ];
+  if (old.isEmpty) return 0;
+  for (final f in old) {
+    final file = File(p.join(directory.path, f.name));
+    if (file.existsSync()) await file.delete();
+  }
+  await db.updateArchiveFiles(_source, gone: [for (final f in old) f.name]);
+  // How far raw history is gone: the nights up to there are never taken
+  // back by a later import (they were worked out from these files).
+  var through = (await db.derivationMark(_source, _pruned))?.finalThrough;
+  for (final f in old) {
+    if (through == null || f.last.isAfter(through)) through = f.last;
+  }
+  await db.saveDerivationMark(
+    _source,
+    _pruned,
+    algoVersion: 1,
+    finalThrough: through,
+  );
+  log(
+    '[Ownoop] raw history older than $days days removed: ${old.length} files',
+  );
+  return old.length;
+}
+
 Future<int> importOwnoopNights(
   AppDatabase db,
   Directory directory, {
@@ -213,6 +267,19 @@ Future<int> _importNights(
       ? null
       : DateTime(from.toLocal().year, from.toLocal().month, from.toLocal().day);
   bool inOpen(DateTime day) => open == null || day.isAfter(open);
+  // Raw history older than [ownoopRawDays] is removed from the phone
+  // ([pruneOwnoopRaw]): a night up to the day after the last removed record
+  // was worked out (partly) from files that are gone, and stays as saved.
+  final pruned = (await db.derivationMark(_source, _pruned))?.finalThrough;
+  final kept = pruned == null
+      ? null
+      : DateTime(
+          pruned.toLocal().year,
+          pruned.toLocal().month,
+          pruned.toLocal().day + 1,
+        );
+  bool inCovered(DateTime day) =>
+      inOpen(day) && (kept == null || day.isAfter(kept));
   final prior = open == null
       ? const <double>[]
       : [
@@ -247,7 +314,7 @@ Future<int> _importNights(
   // in the open range, and only against an archive that holds something: a
   // missing or emptied folder says nothing about the nights saved from it.
   if (index.files.isNotEmpty) {
-    await _forgetStaleOwnoop(db, nights, sleeps, inOpen);
+    await _forgetStaleOwnoop(db, nights, sleeps, inCovered);
   }
   var saved = 0;
   var finalThrough = mark?.finalThrough;
