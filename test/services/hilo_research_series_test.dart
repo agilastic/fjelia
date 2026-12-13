@@ -16,6 +16,9 @@ class FakeService implements HiloCalibrationService {
 
   /// The first so many measurements find the devices held by a sync.
   int busy = 0;
+
+  /// Connection failures before the pod answers.
+  int unreachable = 0;
   int cancels = 0;
 
   /// Each [keepCuffAwake] call.
@@ -47,6 +50,15 @@ class FakeService implements HiloCalibrationService {
       _state = const HiloCalibrationState(
         phase: HiloCalibrationPhase.failed,
         problem: HiloCalibrationProblem.busy,
+        research: true,
+      );
+      return;
+    }
+    if (unreachable > 0) {
+      unreachable--;
+      _state = const HiloCalibrationState(
+        phase: HiloCalibrationPhase.failed,
+        problem: HiloCalibrationProblem.network,
         research: true,
       );
       return;
@@ -220,6 +232,34 @@ void main() {
       start.add(hiloBusyWait * 2),
     ]);
     expect(waits.last, isNull);
+  });
+
+  test('a pod not reached right after a sync is tried again 10 s later, '
+      'a few times; a full measurement is not', () async {
+    final pod = FakeService(() => now)..unreachable = 1;
+    await startResearchWhenFree(
+      pod,
+      now: () => now,
+      delay: wait,
+      podOnly: true,
+    );
+    expect(pod.at, [start, start.add(hiloConnectWait)]);
+    expect(pod.calibrationState.phase, HiloCalibrationPhase.complete);
+
+    now = start;
+    final gone = FakeService(() => now)..unreachable = 100;
+    await startResearchWhenFree(
+      gone,
+      now: () => now,
+      delay: wait,
+      podOnly: true,
+    );
+    expect(gone.at, hasLength(hiloConnectTries));
+
+    now = start;
+    final full = FakeService(() => now)..unreachable = 1;
+    await startResearchWhenFree(full, now: () => now, delay: wait);
+    expect(full.at, hasLength(1));
   });
 
   test(

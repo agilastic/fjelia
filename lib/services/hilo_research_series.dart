@@ -18,6 +18,11 @@ Future<void> cancelOldHiloReminders(LocalNotificationGateway gateway) async {
 const hiloBusyWait = Duration(seconds: 20);
 const hiloBusyTries = 9;
 
+/// A pod recording whose connection failed (right after a sync let the pod
+/// go, it does not answer at once) tries again this often, this far apart.
+const hiloConnectWait = Duration(seconds: 10);
+const hiloConnectTries = 3;
+
 /// Measure now takes this many pairs, [hiloMeasurePause] apart: a single
 /// cuff reading scatters by several mmHg, three averaged by less. Within
 /// ten minutes, the offline model counts them as one round
@@ -42,6 +47,7 @@ Future<void> startResearchWhenFree(
   final clock = now ?? DateTime.now;
   bool done() => stopped?.call() ?? false;
   try {
+    var connectTries = 0;
     for (var tries = 1; ; tries++) {
       await (podOnly
           ? service.startPodRecording()
@@ -50,10 +56,24 @@ Future<void> startResearchWhenFree(
       final busy =
           s.phase == HiloCalibrationPhase.failed &&
           s.problem == HiloCalibrationProblem.busy;
-      if (!busy || tries >= hiloBusyTries || done()) return;
-      log('[HiloAuto] devices busy, try $tries; again in $hiloBusyWait');
-      onWait?.call(clock().add(hiloBusyWait));
-      await wait(hiloBusyWait);
+      // Pod only needs no network: such a failure is the pod's connection.
+      final unreachable =
+          podOnly &&
+          s.phase == HiloCalibrationPhase.failed &&
+          const {
+            HiloCalibrationProblem.network,
+            HiloCalibrationProblem.timeout,
+            HiloCalibrationProblem.disconnected,
+          }.contains(s.problem) &&
+          ++connectTries < hiloConnectTries;
+      if ((!busy && !unreachable) || tries >= hiloBusyTries || done()) return;
+      final pause = busy ? hiloBusyWait : hiloConnectWait;
+      log(
+        '[HiloAuto] ${busy ? 'devices busy' : 'pod not reached'}, try '
+        '$tries; again in $pause',
+      );
+      onWait?.call(clock().add(pause));
+      await wait(pause);
       onWait?.call(null);
       if (done()) return;
     }

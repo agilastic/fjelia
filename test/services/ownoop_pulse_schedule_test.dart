@@ -68,4 +68,40 @@ void main() {
     expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 6, 59)), isTrue);
     expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 7)), isFalse);
   });
+
+  test('a window keeps the optical data on until the pod reading is in, '
+      'also when it comes after the two minutes', () async {
+    final events = <String>[];
+    final pod = Completer<void>();
+    final running = runOwnoopWindow(
+      optical: (on) async => events.add(on ? 'on' : 'off'),
+      pod: () {
+        events.add('pod');
+        return pod.future;
+      },
+      delay: (d) async => events.add('waited ${d.inMinutes} min'),
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(events, ['on', 'pod', 'waited 2 min']);
+    pod.complete();
+    await running;
+    expect(events.last, 'off');
+  });
+
+  test('a window without a pod is two minutes; a failed pod still ends it '
+      'with the optical data off', () async {
+    final plain = <String>[];
+    await runOwnoopWindow(
+      optical: (on) async => plain.add(on ? 'on' : 'off'),
+      delay: (d) async => plain.add('waited'),
+    );
+    expect(plain, ['on', 'waited', 'off']);
+    final failed = <String>[];
+    await runOwnoopWindow(
+      optical: (on) async => failed.add(on ? 'on' : 'off'),
+      pod: () async => throw StateError('pod gone'),
+      delay: (d) async {},
+    );
+    expect(failed, ['on', 'off']);
+  });
 }

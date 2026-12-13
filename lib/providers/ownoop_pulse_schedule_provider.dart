@@ -79,25 +79,24 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     if (device == null) return false;
     final optical = ref.read(ownoopOpticalExperimentProvider.notifier);
     final actions = ref.read(ownoopActionsProvider);
-    await optical.set(true);
-    await actions.sync(device);
     var pod = false;
     try {
       pod = await ref.read(hiloPodReadyProvider.future);
     } catch (_) {
       // Without the Hilo service the pod is simply not there.
     }
-    if (pod) {
-      unawaited(
-        startResearchWhenFree(
-          ref.read(hiloCalibrationServiceProvider),
-          podOnly: true,
-        ),
-      );
-    }
-    await Future<void>.delayed(OwnoopPulseSchedule.window);
-    await optical.set(false);
-    await actions.sync(device);
+    await runOwnoopWindow(
+      optical: (on) async {
+        await optical.set(on);
+        await actions.sync(device);
+      },
+      pod: pod
+          ? () => startResearchWhenFree(
+              ref.read(hiloCalibrationServiceProvider),
+              podOnly: true,
+            )
+          : null,
+    );
     return true;
   }
 

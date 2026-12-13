@@ -26,6 +26,9 @@ class OwnoopPulseSchedule {
   static const nightEvery = Duration(minutes: 60);
   static const window = Duration(minutes: 2);
 
+  /// Longest a window stays open for the pod's reading to come in.
+  static const podWait = Duration(minutes: 5);
+
   /// Night: 22:00 to 7:00 local time.
   static bool isNight(DateTime t) => t.hour >= 22 || t.hour < 7;
   static Duration everyAt(DateTime t) => isNight(t) ? nightEvery : dayEvery;
@@ -85,6 +88,31 @@ class OwnoopPulseSchedule {
       log('[OwnoopPulse] keep awake $on failed: ${e.runtimeType}');
     }
   }
+}
+
+/// One window: the strap's optical data on ([optical], which also syncs),
+/// the [pod] recording along when there is one, and the optical data off
+/// once [OwnoopPulseSchedule.window] has passed and the pod's reading is in
+/// (it may wait for a sync first), so the two overlap; the pod gets at most
+/// [OwnoopPulseSchedule.podWait].
+Future<void> runOwnoopWindow({
+  required Future<void> Function(bool on) optical,
+  Future<void> Function()? pod,
+  Future<void> Function(Duration)? delay,
+}) async {
+  await optical(true);
+  final podDone = pod == null
+      ? Future<void>.value()
+      : pod().timeout(OwnoopPulseSchedule.podWait, onTimeout: () {}).catchError(
+          (Object e) {
+            log('[OwnoopPulse] pod: ${e.runtimeType}');
+          },
+        );
+  await Future.wait([
+    (delay ?? Future<void>.delayed)(OwnoopPulseSchedule.window),
+    podDone,
+  ]);
+  await optical(false);
 }
 
 /// Where the strap's windows stand.
