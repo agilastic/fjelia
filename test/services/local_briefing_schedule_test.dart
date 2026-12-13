@@ -31,13 +31,11 @@ class _Reply {
   }
 }
 
-// Briefings are written on the device whatever the chat provider is.
+// Briefings by Apple Intelligence, the chat answered by the cloud.
 const _settings = AiCoachSettings(
-  provider: AiProvider.localQwen,
-  model: localQwenModelId,
+  provider: AiProvider.freeAi,
+  model: 'default',
   enabled: true,
-  localModelAvailable: true,
-  localModelInstalled: true,
 );
 const _brief = BriefingBrief(
   readiness: 'yellow',
@@ -56,7 +54,7 @@ String _context() {
 
 AiCoachClient _client(_Reply model) => AiCoachClient(
   appleSender: model.send,
-  localModelFor: (_) => fail('Briefings never use the local chat model'),
+  localModelFor: (_) => fail('No local model is chosen'),
   client: MockClient(
     (_) async => fail('An on-device briefing must not use HTTP'),
   ),
@@ -160,7 +158,7 @@ void main() {
             ? 'Dein Schlaf war kurz. Heute ist ein Ruhetag.'
             : good;
       },
-      localModelFor: (_) => fail('Briefings never use the local chat model'),
+      localModelFor: (_) => fail('No local model is chosen'),
       client: MockClient((_) async => fail('No HTTP for an on-device brief')),
     );
     String? source;
@@ -204,4 +202,60 @@ void main() {
       }
     },
   );
+
+  group('a local model chosen in the settings', () {
+    const qwen = AiCoachSettings(
+      provider: AiProvider.localQwen,
+      model: localQwenModelId,
+      enabled: true,
+      localModelAvailable: true,
+      localModelInstalled: true,
+    );
+    const good =
+        'Heute war ein ruhiger Tag. Für heute sind 2 Einheiten geplant, '
+        'nimm sie locker und schlaf früh.';
+
+    test('writes the briefing, labelled with its name', () async {
+      setActiveLocale(const Locale('de'));
+      final apple = _Reply('Apple schreibt das nicht.');
+      final local = _Local(good);
+      String? source;
+      final reply = await AiCoachClient(
+        appleSender: apple.send,
+        localModelFor: (_) => local,
+        client: MockClient((_) async => fail('no HTTP')),
+      ).sendBriefing(qwen, _context(), onSource: (s) => source = s);
+      expect(reply, good);
+      expect(source, 'Lokal · Qwen3.5-2B');
+      expect(apple.request, isNull);
+      expect(local.calls, 1);
+    });
+
+    test('a reply in lower case goes to Apple Intelligence instead', () async {
+      setActiveLocale(const Locale('de'));
+      final apple = _Reply(good);
+      String? source;
+      final reply = await AiCoachClient(
+        appleSender: apple.send,
+        localModelFor: (_) => _Local(good.toLowerCase()),
+        client: MockClient((_) async => fail('no HTTP')),
+      ).sendBriefing(qwen, _context(), onSource: (s) => source = s);
+      expect(reply, good);
+      expect(source, 'Lokal · Apple Intelligence');
+    });
+  });
+}
+
+class _Local extends LocalModelService {
+  _Local(this.reply);
+  final String reply;
+  var calls = 0;
+  @override
+  Future<String> generate(
+    List<Map<String, String>> messages, {
+    int maxTokens = 512,
+  }) async {
+    calls++;
+    return reply;
+  }
 }

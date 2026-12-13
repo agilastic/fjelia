@@ -17,6 +17,7 @@ import 'package:fjelia_core/services/ai_coach_rules.dart';
 import 'ai_response_cache.dart';
 import 'ai_coach_settings.dart';
 import 'apple_coach_request.dart';
+import 'local_model_catalog.dart' show localModelSpec;
 import 'briefing_brief.dart';
 import 'briefing_consent.dart' show ProBriefing;
 import 'briefing_text.dart';
@@ -883,6 +884,8 @@ class AiCoachClient {
         (cloudFallback || !settings.onDeviceAvailable ? active : null);
     final route = proFirst != null
         ? 'Pro first|$proAiModel'
+        : settings.localModelBriefing
+        ? 'Local|${settings.model}'
         : settings.onDeviceAvailable
         ? cloudFallback
               ? 'Apple Intelligence|${pro == null ? 'default' : proAiModel}'
@@ -901,6 +904,9 @@ class AiCoachClient {
       'healthContext': toonContext,
       'cloudFallback': cloudFallback,
       'onDeviceAvailable': settings.onDeviceAvailable,
+      // Raised when what makes an answer acceptable changes, so an answer
+      // cached before is not shown again: 2, capital letters required.
+      'acceptance': 2,
       'cloudCredentialFingerprint': await _credentialFingerprint(
         AiProvider.freeAi,
         pro: pro,
@@ -956,7 +962,9 @@ class AiCoachClient {
         BriefingBrief.parse(toonContext)?.scheduleInstruction(tr) ?? '';
     final messages = [
       ChatMessage(
-        text: '$userPrompt Write it in ${coachLanguageName()}.',
+        text:
+            '$userPrompt Write it in ${coachLanguageName()}, with correct '
+            'spelling and capitalization.',
         isUser: true,
       ),
     ];
@@ -978,6 +986,33 @@ class AiCoachClient {
         );
       } catch (e) {
         log('[AiBriefing] Fjelia AI Pro failed; the usual route writes it: $e');
+      }
+    }
+    // The local model the athlete chose writes it; Apple Intelligence and
+    // then the cloud only when it fails.
+    if (settings.localModelBriefing) {
+      try {
+        final reply = await _sendLocalQwen(
+          settings.model,
+          messages,
+          toonContext,
+          briefingInstructions: systemPrompt,
+          kind: kind,
+        );
+        if (_acceptBriefing(reply, toonContext, kind) != null ||
+            (!settings.onDeviceAvailable && !cloudFallback)) {
+          return _finishBriefing(
+            reply,
+            toonContext,
+            kind,
+            source: 'Lokal · ${localModelSpec(settings.model).label}',
+            onSource: onSource,
+          );
+        }
+        log('[AiBriefing] local model reply not usable; next route writes it');
+      } catch (e) {
+        if (!settings.onDeviceAvailable && !cloudFallback) rethrow;
+        log('[AiBriefing] local model failed; next route writes it: $e');
       }
     }
     if (settings.onDeviceAvailable) {

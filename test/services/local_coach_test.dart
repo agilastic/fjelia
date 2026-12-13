@@ -142,7 +142,7 @@ void main() {
   });
 
   test(
-    'chat uses the chosen 4B backend, briefings stay on the device',
+    'the chosen 4B backend answers the chat and writes the briefing',
     () async {
       final small = _LocalModel();
       final large = _LocalModel();
@@ -166,16 +166,16 @@ void main() {
         ChatMessage(text: 'Training?', isUser: true),
       ], '');
       await client.sendBriefing(settings, '');
-      // Only the chat goes to Qwen; Apple writes the briefing.
-      expect(selected, [localQwen4bModelId]);
+      // The local model the athlete chose writes both; Apple is not asked.
+      expect(selected, [localQwen4bModelId, localQwen4bModelId]);
       expect(large.messages, isNotNull);
       expect(small.messages, isNull);
-      expect(apple, 1);
+      expect(apple, 0);
     },
   );
 
   test(
-    'without Apple a briefing needs consent, not the local chat model',
+    'without Apple the local model writes the briefing, no cloud',
     () async {
       final local = _LocalModel();
       final client = AiCoachClient(
@@ -184,14 +184,14 @@ void main() {
           (_) async => fail('No cloud briefing without consent'),
         ),
       );
-      await expectLater(
-        client.sendBriefing(
+      expect(
+        await client.sendBriefing(
           _ready.copyWith(onDeviceAvailable: false, hasBriefingCloud: true),
           '',
         ),
-        throwsStateError,
+        'Your training summary is ready.',
       );
-      expect(local.messages, isNull);
+      expect(local.messages, isNotNull);
     },
   );
 

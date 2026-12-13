@@ -137,11 +137,15 @@ class AiCoachSettings {
   /// Apple Intelligence writes it when it runs on this device.
   bool get usesOnDeviceBriefing => onDeviceAvailable;
 
-  /// Briefings follow neither the chat provider nor the old Apple switch, but
-  /// a "continue without AI" (any non-AI briefing mode) keeps them off.
+  /// A local Qwen model chosen and installed writes the briefings itself.
+  bool get localModelBriefing => provider == AiProvider.localQwen && ready;
+
+  /// Briefings follow the chat provider only for a local model; otherwise
+  /// Apple Intelligence or the Fjelia cloud. A "continue without AI" (any
+  /// non-AI briefing mode) keeps them off.
   bool get readyForBriefing =>
       briefingMode == BriefingMode.ai &&
-      (onDeviceAvailable || hasBriefingCloud);
+      (localModelBriefing || onDeviceAvailable || hasBriefingCloud);
 
   AiCoachSettings copyWith({
     bool? appleIntelligenceForBriefing,
