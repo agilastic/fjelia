@@ -1,6 +1,9 @@
 import 'package:drift/drift.dart';
 
 import '../db/database.dart';
+import 'package:fjelia_core/services/data_providers.dart' show bpSourceOfType;
+
+import 'blood_pressure_chart_data.dart' show bpCuffTypes;
 import 'offline_bp_readings.dart';
 import 'package:fjelia_core/utils/log.dart';
 
@@ -11,9 +14,9 @@ const vitalsRawDays = 2;
 /// Older data keeps one value per window of this length: 96 a day.
 const vitalsBucket = Duration(minutes: 15);
 
-/// Readings that are always kept: a cuff measurement or one the athlete typed
-/// in is deliberate and rare.
-const _alwaysKept = {'CUFF', 'MANUAL'};
+/// Readings that are always kept: a cuff measurement (Hilo's, Omron's, any
+/// Bluetooth cuff's) or one the athlete typed in is deliberate and rare.
+const _alwaysKept = bpCuffTypes;
 
 /// Within one window, the reading to keep first: a cuff or manual reading, then
 /// one from a Hilo report (the readings Hilo confirmed), then a stream reading.
@@ -35,7 +38,8 @@ const _estimateTypes = {bpOfflineType, bpOwnoopType};
 /// in the charts it stays a value that was actually measured. Offline
 /// estimates are thinned on their own, so that neither they nor the
 /// bracelet's readings, their reference, push the other out; so are the
-/// Ownoop strap's, its own device.
+/// Ownoop strap's. Each device is thinned on its own: one device's reading
+/// never pushes out another's.
 Set<int> bpToKeep(Iterable<BpMeasurement> rows) {
   final keep = <int>{};
   final best = <(int, String), BpMeasurement>{};
@@ -52,7 +56,9 @@ Set<int> bpToKeep(Iterable<BpMeasurement> rows) {
     }
     final b = (
       _bucketOf(r.measuredAt),
-      _estimateTypes.contains(r.measurementType) ? r.measurementType : '',
+      _estimateTypes.contains(r.measurementType)
+          ? r.measurementType
+          : bpSourceOfType(r.measurementType),
     );
     final cur = best[b];
     if (cur == null) {

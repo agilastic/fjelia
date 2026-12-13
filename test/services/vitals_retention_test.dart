@@ -195,4 +195,29 @@ void main() {
       expect(bpForExport(rows).map((r) => r.measurementType).toSet(), {'POD'});
     },
   );
+
+  test('each device is thinned on its own: an Omron or Bluetooth cuff '
+      'reading is never pushed out by Hilo\'s in the same window', () async {
+    for (var m = 0; m < 15; m += 2) {
+      await bp(at(0, 9, m), 120);
+    }
+    await bp(at(0, 9, 5), 131, type: 'OMRON');
+    await bp(at(0, 9, 7), 133, type: 'BLE_STANDARD');
+    final rows = await bpOn(0);
+    final kept = rows.where((r) => bpToKeep(rows).contains(r.id)).toList();
+    expect(kept.where((r) => r.measurementType == 'POD'), hasLength(1));
+    expect(kept.where((r) => r.measurementType == 'OMRON'), hasLength(1));
+    expect(
+      kept.where((r) => r.measurementType == 'BLE_STANDARD'),
+      hasLength(1),
+    );
+    // Also after the thinning run.
+    await VitalsRetentionService(db, now: () => at(5, 9, 0)).run();
+    final after = await bpOn(0);
+    expect(after.map((r) => r.measurementType).toSet(), {
+      'POD',
+      'OMRON',
+      'BLE_STANDARD',
+    });
+  });
 }
