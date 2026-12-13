@@ -78,6 +78,29 @@ final historicSyncProvider =
       (ref) => HistoricSyncNotifier(ref, ref.watch(syncServiceProvider)),
     );
 
+/// Which parts of a sync run. Without a network (flight mode) only what
+/// needs one is left out: the online services (Garmin, Renpho, Polar,
+/// Suunto, COROS, MyWhoosh, Matrix, the Aktiia cloud) and the history
+/// download. The Bluetooth devices, Apple Health (on the phone) and all that
+/// is worked out on the phone run as usual.
+typedef SyncPlan = ({
+  bool onlineServices,
+  bool appleHealth,
+  bool hiloBluetooth,
+  bool aktiiaCloud,
+  bool historyDownload,
+  bool onPhone,
+});
+
+SyncPlan syncPlan({required bool online, required bool hiloPaired}) => (
+  onlineServices: online,
+  appleHealth: true,
+  hiloBluetooth: hiloPaired,
+  aktiiaCloud: online && !hiloPaired,
+  historyDownload: online,
+  onPhone: true,
+);
+
 Future<bool> _hasInternet() async {
   try {
     final socket = await Socket.connect(
@@ -408,19 +431,27 @@ class SyncNotifier extends StateNotifier<SyncState> {
         log('[Sync] Ownoop BLE sync did not complete; retry in Connections');
       }),
     );
+    // Without a network (flight mode) only what needs one is skipped: the
+    // Bluetooth devices, Apple Health and everything worked out on the phone
+    // go on as usual.
     final online = await _hasInternet();
     log('[Sync] internet: $online');
-    if (!online) {
-      log('[Sync] offline — skipping sync (Garmin API requires internet)');
-      _finish(SyncResult());
-      return;
-    }
-    log('[Sync] online — fetching all APIs');
+    final hilo = activeHiloBleService;
+    final plan = syncPlan(
+      online: online,
+      hiloPaired: hilo != null && await hilo.getPairedMac() != null,
+    );
     final today = DateTime.now();
-    final result = await _service.syncDay(today);
-    log('[Sync] API done — garmin=${result.garmin} renpho=${result.renpho}');
+    var result = SyncResult();
+    if (plan.onlineServices) {
+      log('[Sync] online — fetching all APIs');
+      result = await _service.syncDay(today);
+      log('[Sync] API done — garmin=${result.garmin} renpho=${result.renpho}');
+      _handleAuthErrors(result);
+    } else {
+      log('[Sync] offline — skipping the online services, devices go on');
+    }
     state = state.copyWith(progress: 40);
-    _handleAuthErrors(result);
     _bump(syncStatusListenerProvider);
 
     final sleepPriority = await priorityForGroup(SourceGroup.sleep);
@@ -516,12 +547,15 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
 
     await Future.wait([
-      polar(),
-      suunto(),
-      coros(),
-      myWhoosh(),
-      health(),
-      matrix(),
+      // Online services only with a network; Apple Health is on the phone.
+      if (plan.onlineServices) ...[
+        polar(),
+        suunto(),
+        coros(),
+        myWhoosh(),
+        matrix(),
+      ],
+      if (plan.appleHealth) health(),
     ]);
     state = state.copyWith(progress: 70);
     // A workout Apple Health delivered in the background comes again from its
@@ -533,10 +567,10 @@ class SyncNotifier extends StateNotifier<SyncState> {
       log('[Sync] activity dedup error: $e');
     }
 
-    final hilo = activeHiloBleService;
-    if (hilo != null && await hilo.getPairedMac() != null) {
-      unawaited(hilo.triggerSync());
-    } else {
+    if (plan.hiloBluetooth) {
+      // Bluetooth: also without a network.
+      unawaited(hilo!.triggerSync());
+    } else if (plan.aktiiaCloud) {
       await _syncAktiiaDirect();
     }
 
@@ -594,7 +628,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
     // First run: download the training history in the background; the plan
     // is generated (or recalibrated) when it completes.
-    if (!await _historyDownloaded() && !await _importAttemptedToday()) {
+    if (plan.historyDownload &&
+        !await _historyDownloaded() &&
+        !await _importAttemptedToday()) {
       log('[Sync] no year of history yet — starting historic sync');
       unawaited(_ref.read(historicSyncProvider.notifier).start(force: true));
     }
