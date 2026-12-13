@@ -182,6 +182,11 @@ void main() {
     // Folded: one highlight at a time, rounded.
     expect(find.text('30 km'), findsOneWidget);
     expect(find.text('22:02'), findsNothing);
+    // In the background (the app kept running for the strap) it holds still.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump(const Duration(seconds: 9));
+    expect(find.text('30 km'), findsOneWidget);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('1,343 km'), findsOneWidget);

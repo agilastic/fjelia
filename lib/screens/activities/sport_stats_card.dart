@@ -71,7 +71,9 @@ class _SportStatsState extends ConsumerState<_SportStats> {
     _ticker = Timer.periodic(const Duration(seconds: 4), (_) {
       if (mounted &&
           !open &&
-          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+          (WidgetsBinding.instance.lifecycleState ??
+                  AppLifecycleState.resumed) ==
+              AppLifecycleState.resumed) {
         setState(() => tick++);
       }
     });

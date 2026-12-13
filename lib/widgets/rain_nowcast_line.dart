@@ -25,7 +25,9 @@ class _RainNowcastLineState extends ConsumerState<RainNowcastLine> {
     // Only while it can be seen: kept running in the background (the
     // strap's windows), it would fetch the radar all day.
     (_) {
-      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      if ((WidgetsBinding.instance.lifecycleState ??
+              AppLifecycleState.resumed) ==
+          AppLifecycleState.resumed) {
         ref.invalidate(rainNowcastProvider);
       }
     },

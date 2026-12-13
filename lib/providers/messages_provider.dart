@@ -97,7 +97,9 @@ class MessagesNotifier extends Notifier<MessagesState>
     // Not in the background: there the relay's silent push wakes the app,
     // and the app may be kept running all day (the strap's windows).
     _timer = Timer.periodic(const Duration(minutes: 2), (_) {
-      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      if ((WidgetsBinding.instance.lifecycleState ??
+              AppLifecycleState.resumed) ==
+          AppLifecycleState.resumed) {
         unawaited(relay());
       }
     });
