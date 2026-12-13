@@ -4916,7 +4916,7 @@
   "bpOwnoopSessions": "{count, plural, =1{Falta 1 mesura amb maniguet i polsera, com a mínim 30 minuts després d'aquesta} other{Falten {count} mesures amb maniguet i polsera, amb almenys 30 minuts entre elles}}",
   "bpOwnoopTeacher": "Parelles Hilo: {have} de {need}. Arriben soles quan el pod i la polsera mesuren alhora.",
   "bpOwnoop247": "Ownoop tot el dia",
-  "bpOwnoop247Hint": "Cada 30 min de dia, cada 60 min de nit, 2 min cada vegada; el pod mesura alhora.",
+  "bpOwnoop247Hint": "Cada 30 min de dia, cada 60 min de nit, 2 min cada vegada; un pod Hilo vinculat mesura alhora.",
   "bpOwnoop247Next": "Activat: proper interval a les {time}",
   "bpOwnoopPreparing": "S'activen les dades òptiques de la polsera…",
   "bpOwnoopScore": "De mitjana {estimate} mmHg de diferència en {count} comprovacions; la mitjana del maniguet sola: {baseline} mmHg.",

@@ -4916,7 +4916,7 @@
   "bpOwnoopSessions": "{count, plural, =1{1 måling til med mansjett og bånd, tidligst 30 minutter etter denne} other{{count} målinger til med mansjett og bånd, minst 30 minutter mellom}}",
   "bpOwnoopTeacher": "Hilo-par: {have} av {need}. De kommer av seg selv når poden og båndet måler samtidig.",
   "bpOwnoop247": "Ownoop døgnet rundt",
-  "bpOwnoop247Hint": "Hvert 30. min om dagen, hvert 60. min om natten, 2 min hver gang; poden måler samtidig.",
+  "bpOwnoop247Hint": "Hvert 30. min om dagen, hvert 60. min om natten, 2 min hver gang; en paret Hilo-pod måler samtidig.",
   "bpOwnoop247Next": "På: neste vindu kl. {time}",
   "bpOwnoopPreparing": "Båndets optiske data slås på …",
   "bpOwnoopScore": "I snitt {estimate} mmHg ved siden av i {count} kontroller; mansjettens snitt alene: {baseline} mmHg.",

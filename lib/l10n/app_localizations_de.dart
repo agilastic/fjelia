@@ -12034,7 +12034,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bpOwnoop247Hint =>
-      'Tagsüber alle 30 min, nachts alle 60 min, je 2 min; der Pod misst mit.';
+      'Tagsüber alle 30 min, nachts alle 60 min, je 2 min; ein gekoppelter Hilo-Pod misst mit.';
 
   @override
   String bpOwnoop247Next(String time) {

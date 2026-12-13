@@ -20370,7 +20370,7 @@ abstract class AppLocalizations {
   /// No description provided for @bpOwnoop247Hint.
   ///
   /// In en, this message translates to:
-  /// **'Every 30 min by day, every 60 min at night, 2 min each; the pod measures along.'**
+  /// **'Every 30 min by day, every 60 min at night, 2 min each; a paired Hilo pod measures along.'**
   String get bpOwnoop247Hint;
 
   /// No description provided for @bpOwnoop247Next.

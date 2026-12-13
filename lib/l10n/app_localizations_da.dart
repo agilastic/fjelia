@@ -11930,7 +11930,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get bpOwnoop247Hint =>
-      'Hver 30. min om dagen, hver 60. min om natten, 2 min ad gangen; poden måler med.';
+      'Hver 30. min om dagen, hver 60. min om natten, 2 min ad gangen; en parret Hilo-pod måler med.';
 
   @override
   String bpOwnoop247Next(String time) {

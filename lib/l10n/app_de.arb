@@ -4949,7 +4949,7 @@
   "bpOwnoopSessions": "{count, plural, =1{Noch 1 Messung mit Manschette und Band, frühestens 30 Minuten nach dieser} other{Noch {count} Messungen mit Manschette und Band, mindestens 30 Minuten auseinander}}",
   "bpOwnoopTeacher": "Hilo-Paare: {have} von {need}. Sie entstehen von selbst, wenn Pod und Band gleichzeitig messen.",
   "bpOwnoop247": "Ownoop rund um die Uhr",
-  "bpOwnoop247Hint": "Tagsüber alle 30 min, nachts alle 60 min, je 2 min; der Pod misst mit.",
+  "bpOwnoop247Hint": "Tagsüber alle 30 min, nachts alle 60 min, je 2 min; ein gekoppelter Hilo-Pod misst mit.",
   "bpOwnoop247Next": "An: nächstes Fenster um {time}",
   "bpOwnoopPreparing": "Optische Daten des Bands werden eingeschaltet …",
   "bpOwnoopScore": "Im Mittel {estimate} mmHg daneben in {count} Prüfungen; der Mittelwert deiner Manschette allein: {baseline} mmHg.",

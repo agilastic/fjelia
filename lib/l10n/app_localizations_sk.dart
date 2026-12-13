@@ -11994,7 +11994,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bpOwnoop247Hint =>
-      'Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; pod meria súčasne.';
+      'Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; spárovaný pod Hilo meria súčasne.';
 
   @override
   String bpOwnoop247Next(String time) {

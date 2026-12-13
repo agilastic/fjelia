@@ -246,6 +246,7 @@ void main() {
         cuffPairs: 3,
         checks: 0,
         showable: false,
+        cuffTaught: false,
       ),
     );
     expect(find.byKey(const ValueKey('bp-ownoop-calibration')), findsNothing);
@@ -271,6 +272,41 @@ void main() {
       findsOneWidget,
       reason: '3 of 8 bracelet pairs',
     );
+  });
+
+  testWidgets('a strap without a Hilo bracelet: only the measurements with '
+      'cuff and strap, no bracelet pairs', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      progress: const OwnoopBpProgress(
+        teacherPairs: 0,
+        cuffPairs: 3,
+        checks: 0,
+        showable: false,
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    for (var round = 1; round <= 3; round++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      await enter(tester, 120 + round, 80);
+    }
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        '3 more measurements with cuff and strap, at least 30 minutes apart',
+      ),
+      findsOneWidget,
+      reason: 'two to teach the remaining five pairs, one to check',
+    );
+    expect(find.byKey(const ValueKey('bp-ownoop-teacher')), findsNothing);
   });
 
   testWidgets('a checked strap no closer than the cuff mean says so, with '

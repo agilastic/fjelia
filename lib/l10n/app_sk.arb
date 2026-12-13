@@ -4916,7 +4916,7 @@
   "bpOwnoopSessions": "{count, plural, =1{Ešte 1 meranie manžetou a náramkom, najskôr 30 minút po tomto} other{Ešte {count} merania manžetou a náramkom, aspoň 30 minút od seba}}",
   "bpOwnoopTeacher": "Páry Hilo: {have} z {need}. Vznikajú samy, keď pod a náramok merajú súčasne.",
   "bpOwnoop247": "Ownoop nepretržite",
-  "bpOwnoop247Hint": "Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; pod meria súčasne.",
+  "bpOwnoop247Hint": "Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; spárovaný pod Hilo meria súčasne.",
   "bpOwnoop247Next": "Zapnuté: ďalšie okno o {time}",
   "bpOwnoopPreparing": "Zapínajú sa optické dáta náramku…",
   "bpOwnoopScore": "V priemere {estimate} mmHg vedľa v {count} kontrolách; samotný priemer manžety: {baseline} mmHg.",

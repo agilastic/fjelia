@@ -11972,7 +11972,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bpOwnoop247Hint =>
-      'Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; pod mittaa samalla.';
+      'Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; yhdistetty Hilo-pod mittaa samalla.';
 
   @override
   String bpOwnoop247Next(String time) {

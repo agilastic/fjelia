@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../db/database.dart';
 import '../services/ownoop_bp_service.dart';
 import 'database_provider.dart';
+import 'hilo_calibration_provider.dart' show hiloDevicesProvider;
 import 'day_data_provider.dart' show syncStatusListenerProvider;
 import 'offline_bp_provider.dart' show archiveCuffReadingsProvider;
 import 'ownoop_directory_provider.dart';
@@ -19,8 +20,8 @@ import 'ownoop_provider.dart';
 const ownoopBpDays = 21;
 
 /// The strap's research blood pressure, fitted on the phone the Hilo way
-/// ([ownoopBpStatus]): the bracelet's readings at the same time teach, any cuff
-/// sets the level and checks it. Fitted again after a strap sync or a new
+/// ([ownoopBpStatus]): the bracelet's readings at the same time teach (without
+/// a bracelet the cuff's do), any cuff sets the level and checks it. Fitted again after a strap sync or a new
 /// reading. Null without a strap, or before the first fit.
 final ownoopBpStatusProvider =
     FutureProvider<({OwnoopBpFit? fit, OwnoopBpProgress progress})?>((
@@ -57,10 +58,19 @@ final ownoopBpStatusProvider =
             ' cuff readings pair',
           );
         }
+        // A Hilo bracelet teaches when there is one; most people have only
+        // the strap, and then the cuff does.
+        var pod = false;
+        try {
+          pod = (await ref.read(hiloDevicesProvider.future)).pod != null;
+        } catch (_) {
+          // Without the Hilo service there is no bracelet.
+        }
         return ownoopBpStatus(
           windowsBySlot: windows,
           teacher: refs.teacher,
           cuff: refs.cuff,
+          bracelet: pod || refs.teacher.isNotEmpty,
         );
       } catch (e) {
         log('[OwnoopBP] unavailable: ${e.runtimeType}');

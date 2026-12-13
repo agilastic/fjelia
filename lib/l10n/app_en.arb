@@ -6541,7 +6541,7 @@
   "bpOwnoopTeacher": "Hilo pairs: {have} of {need}. They come by themselves while the pod and the strap measure at the same time.",
   "@bpOwnoopTeacher": {"placeholders": {"have": {"type": "int"}, "need": {"type": "int"}}},
   "bpOwnoop247": "Ownoop around the clock",
-  "bpOwnoop247Hint": "Every 30 min by day, every 60 min at night, 2 min each; the pod measures along.",
+  "bpOwnoop247Hint": "Every 30 min by day, every 60 min at night, 2 min each; a paired Hilo pod measures along.",
   "bpOwnoop247Next": "On: next window at {time}",
   "@bpOwnoop247Next": {"placeholders": {"time": {"type": "String"}}},
   "bpOwnoopPreparing": "Switching on the strap's optical data…",
