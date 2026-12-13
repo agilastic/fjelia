@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fjelia_core/config/map_tiles.dart';
-import 'package:fjelia_core/utils/label_rows.dart';
+import 'package:fjelia_ui/course_profile_painter.dart';
 import 'package:fjelia_views/fjelia_views.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -310,156 +310,24 @@ class _ProfileChart extends StatelessWidget {
         onTapDown: (d) => onHover(km(d.localPosition.dx)),
         child: CustomPaint(
           size: size.biggest,
-          painter: _ProfilePainter(
+          // The same profile as on the desktop, in the phone's sizes.
+          painter: CourseProfilePainter(
             profile: profile,
             checkpoints: checkpoints,
             hoverKm: hoverKm,
-            ink: fjInk70,
+            left: left,
+            bottom: 16,
+            text: TextStyle(color: fjInk70),
             line: fjInk10,
+            labelSize: 9,
+            rowHeight: 12,
+            nameWidth: 90,
+            dotRadius: 3.5,
           ),
         ),
       );
     },
   );
-}
-
-class _ProfilePainter extends CustomPainter {
-  _ProfilePainter({
-    required this.profile,
-    required this.checkpoints,
-    required this.hoverKm,
-    required this.ink,
-    required this.line,
-  });
-  final CourseProfile profile;
-  final List<CourseCheckpoint> checkpoints;
-  final double? hoverKm;
-  final Color ink, line;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final pts = profile.profile;
-    if (pts.length < 2) return;
-    const left = 38.0, bottom = 16.0;
-    final w = size.width - left, h = size.height - bottom;
-    // Room above the profile for the checkpoint names, two rows.
-    const rowHeight = 12.0;
-    final band = checkpoints.isEmpty ? 0.0 : rowHeight * 2 + 4;
-    final step = profile.maxEle - profile.minEle > 1000 ? 500.0 : 100.0;
-    final lo = (profile.minEle / step).floor() * step;
-    final hi = math.max(lo + step, (profile.maxEle / step).ceil() * step);
-    double x(double km) => left + km / profile.distanceKm * w;
-    double y(double ele) => h - (ele - lo) / (hi - lo) * (h - band) * 0.95;
-    void label(String s, Offset at, {bool right = false}) {
-      final p = TextPainter(
-        text: TextSpan(
-          text: s,
-          style: TextStyle(fontSize: 9, color: ink),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      p.paint(canvas, at - Offset(right ? p.width : p.width / 2, 0));
-    }
-
-    for (var e = lo; e <= hi; e += step) {
-      canvas.drawLine(
-        Offset(left, y(e)),
-        Offset(size.width, y(e)),
-        Paint()
-          ..color = line
-          ..strokeWidth = .5,
-      );
-      label('${e.round()}', Offset(left - 4, y(e) - 6), right: true);
-    }
-    final kmStep = profile.distanceKm > 100
-        ? 20
-        : profile.distanceKm > 40
-        ? 10
-        : 5;
-    for (var k = 0; k <= profile.distanceKm; k += kmStep) {
-      label('$k', Offset(x(k.toDouble()), h + 3));
-    }
-    final columns = w.ceil();
-    var i = 0;
-    for (var col = 0; col < columns; col++) {
-      final km = col / columns * profile.distanceKm;
-      while (i < pts.length - 1 && pts[i].km < km) {
-        i++;
-      }
-      canvas.drawRect(
-        Rect.fromLTRB(left + col, y(pts[i].ele), left + col + 1.2, h),
-        Paint()..color = Color(gradeArgb(pts[i].grade)).withValues(alpha: .85),
-      );
-    }
-    // Each checkpoint: its name above the profile (rows shared by
-    // placeLabels from fjelia_core), a dashed line down to a dot on it.
-    final marks = [...checkpoints]..sort((a, b) => a.km.compareTo(b.km));
-    final names = [
-      for (final c in marks)
-        TextPainter(
-          text: TextSpan(
-            text: c.name,
-            style: TextStyle(fontSize: 9, color: ink),
-          ),
-          textDirection: TextDirection.ltr,
-          maxLines: 1,
-          ellipsis: '…',
-        )..layout(maxWidth: 90),
-    ];
-    final places = placeLabels(
-      [
-        for (final (i, c) in marks.indexed)
-          (centre: x(c.km.clamp(0, profile.distanceKm)), width: names[i].width),
-      ],
-      left: left,
-      right: size.width,
-    );
-    for (final (i, c) in marks.indexed) {
-      final cx = x(c.km.clamp(0, profile.distanceKm));
-      final at =
-          pts[((c.km / profile.distanceKm) * (pts.length - 1)).round().clamp(
-            0,
-            pts.length - 1,
-          )];
-      final row = places[i].row;
-      names[i].paint(canvas, Offset(places[i].x, row * rowHeight));
-      final dot = y(at.ele);
-      final dash = Paint()
-        ..color = ink.withValues(alpha: .7)
-        ..strokeWidth = 1;
-      for (var d = row * rowHeight + rowHeight; d < dot - 4; d += 6) {
-        canvas.drawLine(
-          Offset(cx, d),
-          Offset(cx, math.min(d + 3, dot - 4)),
-          dash,
-        );
-      }
-      canvas.drawCircle(Offset(cx, dot), 3.5, Paint()..color = Colors.white);
-      canvas.drawCircle(
-        Offset(cx, dot),
-        3.5,
-        Paint()
-          ..color = ink
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
-      );
-    }
-    if (hoverKm case final km?) {
-      canvas.drawLine(
-        Offset(x(km), 0),
-        Offset(x(km), h),
-        Paint()
-          ..color = ink
-          ..strokeWidth = 1,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ProfilePainter old) =>
-      old.profile != profile ||
-      old.hoverKm != hoverKm ||
-      old.checkpoints != checkpoints;
 }
 
 class _CourseMap extends StatelessWidget {
@@ -1186,17 +1054,11 @@ class _CheckpointEditor extends ConsumerStatefulWidget {
 
 class _CheckpointRow {
   _CheckpointRow(CourseCheckpoint c, DateTime? start)
-    : name = TextEditingController(text: c.name),
-      km = TextEditingController(
-        text: c.km == 0 ? '' : c.km.toStringAsFixed(1),
-      ),
-      cutoff = TextEditingController(
-        text: c.cutoff == null || start == null
-            ? ''
-            : formatHoursMinutes(
-                c.cutoff!.difference(start).inSeconds.toDouble(),
-              ),
-      );
+    : this._(checkpointText(c, start));
+  _CheckpointRow._(({String name, String km, String cutoff}) t)
+    : name = TextEditingController(text: t.name),
+      km = TextEditingController(text: t.km),
+      cutoff = TextEditingController(text: t.cutoff);
   final TextEditingController name, km, cutoff;
 
   void dispose() {
@@ -1221,24 +1083,10 @@ class _CheckpointEditorState extends ConsumerState<_CheckpointEditor> {
   }
 
   Future<void> _save() async {
-    final out = <CourseCheckpoint>[];
-    for (final r in _rows) {
-      final km = double.tryParse(r.km.text.replaceAll(',', '.'));
-      if (km == null || r.name.text.trim().isEmpty) continue;
-      final m = RegExp(
-        r'^(\d{1,3})[:.](\d{2})$',
-      ).firstMatch(r.cutoff.text.trim());
-      final after = m == null
-          ? null
-          : Duration(hours: int.parse(m[1]!), minutes: int.parse(m[2]!));
-      out.add(
-        CourseCheckpoint(
-          name: r.name.text.trim(),
-          km: km,
-          cutoff: after == null || _start == null ? null : _start.add(after),
-        ),
-      );
-    }
+    final out = checkpointsFromText([
+      for (final r in _rows)
+        (name: r.name.text, km: r.km.text, cutoff: r.cutoff.text),
+    ], _start);
     await ref
         .read(raceCourseActionsProvider)
         .setCheckpoints(widget.view.goal.id, out);

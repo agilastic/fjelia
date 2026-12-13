@@ -418,13 +418,7 @@ class MessagesNotifier extends Notifier<MessagesState>
       );
       final me = r.identity;
       if (me == null) return r.problem;
-      final old = await db.self();
-      if (old != null && old.person != me.personId) {
-        await db.forgetPerson(old.person);
-      }
-      await db.savePerson(
-        MessagePerson(person: me.personId, name: _name, role: PersonRole.self),
-      );
+      await db.becomeSelf(me.personId, _name);
       _me = me;
       _opening = Future.value(me);
       changed();

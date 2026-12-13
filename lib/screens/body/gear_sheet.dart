@@ -213,38 +213,18 @@ class _GearFormState extends ConsumerState<_GearForm> {
   }
 
   Future<void> _save() async {
-    final edits = ref.read(gearEditsProvider);
-    final start = double.tryParse(_start.text.replaceAll(',', '.')) ?? 0;
-    final retire = double.tryParse(_retire.text.replaceAll(',', '.'));
-    final name = _name.text.trim().isEmpty
-        ? _kindName(context, _kind)
-        : _name.text.trim();
-    final brand = _brand.text.trim().isEmpty ? null : _brand.text.trim();
-    final item = widget.item;
-    if (item == null) {
-      await edits.add(
-        kind: _kind,
-        name: name,
-        brand: brand,
-        sports: switch (_kind) {
-          'shoes' => const ['running'],
-          'bike' => const ['cycling'],
-          _ => const [],
-        },
-        isDefault: _default,
-        startKm: start,
-        retireAtKm: retire,
-      );
-    } else {
-      await edits.update(
-        item.id,
-        name: name,
-        brand: brand ?? '',
-        isDefault: _default,
-        startKm: start,
-        retireAtKm: retire ?? 0,
-      );
-    }
+    await ref
+        .read(gearEditsProvider)
+        .saveForm(
+          item: widget.item,
+          kind: _kind,
+          nameText: _name.text,
+          defaultName: _kindName(context, _kind),
+          brandText: _brand.text,
+          startText: _start.text,
+          retireText: _retire.text,
+          isDefault: _default,
+        );
     if (mounted) Navigator.pop(context);
   }
 

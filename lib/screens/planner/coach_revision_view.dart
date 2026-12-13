@@ -1,5 +1,5 @@
-import 'dart:convert';
 
+import 'package:fjelia_core/models/workout_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -358,7 +358,8 @@ class _StepBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final steps = flatSteps(stepsJson);
+    // The steps one after the other, repeats unrolled (fjelia_core).
+    final steps = workoutProfile(stepsJson, primaryZone: 2, sport: sport);
     if (steps.isEmpty) return const SizedBox.shrink();
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
@@ -374,7 +375,7 @@ class _StepBar extends StatelessWidget {
               widthFactor: t,
               child: Row(
                 children: [
-                  for (final (seconds, zone) in steps)
+                  for (final WorkoutBlock(:seconds, :zone) in steps)
                     Expanded(
                       flex: seconds.round().clamp(1, 100000),
                       child: Container(
@@ -392,38 +393,6 @@ class _StepBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The steps one after the other, repeats unrolled: seconds and zone.
-List<(double, int)> flatSteps(String stepsJson) {
-  final out = <(double, int)>[];
-  void walk(List items) {
-    for (final i in items) {
-      if (i is! Map) continue;
-      if (i['workoutSteps'] is List) {
-        final n = (i['numberOfIterations'] as num?)?.round() ?? 1;
-        for (var k = 0; k < n.clamp(1, 30); k++) {
-          walk(i['workoutSteps'] as List);
-        }
-        continue;
-      }
-      final seconds = (i['endConditionValue'] as num?)?.toDouble();
-      if (seconds == null || seconds <= 0) continue;
-      out.add((seconds, (i['zoneNumber'] as num?)?.round() ?? 2));
-    }
-  }
-
-  Object? decoded;
-  try {
-    decoded = jsonDecode(stepsJson);
-  } on FormatException {
-    return out;
-  }
-  final steps = decoded is Map
-      ? decoded['workoutSteps'] ?? decoded['steps']
-      : decoded;
-  if (steps is List) walk(steps);
-  return out;
 }
 
 class _StrengthRevision extends StatelessWidget {
