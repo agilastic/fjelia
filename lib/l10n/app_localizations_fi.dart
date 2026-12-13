@@ -6639,20 +6639,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Napauta katsoaksesi, pidä painettuna siirtääksesi tai poistaaksesi.';
 
   @override
-  String get backupVideosTitle => 'Otetaanko videot mukaan?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Videosi vievät $size. Ilman niitä varmuuskopio on paljon pienempi; kuvat ovat aina mukana.';
-  }
-
-  @override
-  String get backupWithVideos => 'Videoiden kanssa';
-
-  @override
-  String get backupWithoutVideos => 'Ilman videoita';
-
-  @override
   String get mediaShareCard => 'Jaa korttina';
 
   @override
@@ -12002,4 +11988,18 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'EKG vaatii H10:n: toinen laite kytkee EKG:n pois.';
+
+  @override
+  String get backupMediaTitle => 'Sisällytetäänkö kuvat ja videot?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Kuvasi ja videosi vievät $size. Ilman niitä varmuuskopio on paljon pienempi. Tähän puhelimeen palautettaessa ne säilyvät; uudessa puhelimessa ne puuttuvat.';
+  }
+
+  @override
+  String get backupWithMedia => 'Kuvien ja videoiden kanssa';
+
+  @override
+  String get backupWithoutMedia => 'Ilman kuvia ja videoita';
 }

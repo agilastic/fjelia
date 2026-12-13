@@ -3671,8 +3671,6 @@
   "mediaDeleteMessage": "Usuwa zdjęcie lub film z Fjelia. Oryginał w bibliotece zdjęć pozostaje.",
   "mediaAddFailed": "Nie udało się dodać niektórych plików.",
   "mediaHint": "Dotknij, aby wyświetlić, przytrzymaj, aby przenieść lub usunąć.",
-  "backupVideosTitle": "Dołączyć filmy?",
-  "backupVideosMessage": "Twoje filmy zajmują {size}. Bez nich kopia jest znacznie mniejsza; zdjęcia są zawsze dołączane.",
   "@backupVideosMessage": {
     "placeholders": {
       "size": {
@@ -3680,8 +3678,6 @@
       }
     }
   },
-  "backupWithVideos": "Z filmami",
-  "backupWithoutVideos": "Bez filmów",
   "mediaShareCard": "Udostępnij jako kartę",
   "mediaShareCardHint": "Przeciągnij panel lub trasę, aby je przesunąć. Szczypnij i przeciągnij zdjęcie, aby je wykadrować; dwukrotne dotknięcie przywraca je.",
   "shareGymPhoto": "Zdjęcie z siłowni",
@@ -6086,5 +6082,9 @@
   "bpOwnoopNotBetter": "Sprawdzono, ale jeszcze nie bliżej mankietu niż sama jego średnia, więc nie jest pokazywane. Pomogą kolejne pomiary.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Brak tętna",
-  "hrPickerEcgNote": "EKG wymaga H10: inne urządzenie wyłącza EKG."
+  "hrPickerEcgNote": "EKG wymaga H10: inne urządzenie wyłącza EKG.",
+  "backupMediaTitle": "Dołączyć zdjęcia i filmy?",
+  "backupMediaMessage": "Twoje zdjęcia i filmy zajmują {size}. Bez nich kopia jest znacznie mniejsza. Przywrócone na tym telefonie zostają; na nowym telefonie ich brakuje.",
+  "backupWithMedia": "Ze zdjęciami i filmami",
+  "backupWithoutMedia": "Bez zdjęć i filmów"
 }

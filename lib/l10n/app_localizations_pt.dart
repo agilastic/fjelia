@@ -6652,20 +6652,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Toca para ver, mantém premido para mover ou eliminar.';
 
   @override
-  String get backupVideosTitle => 'Incluir vídeos?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Os teus vídeos ocupam $size. Sem eles a cópia é muito mais pequena; as fotos são sempre incluídas.';
-  }
-
-  @override
-  String get backupWithVideos => 'Com vídeos';
-
-  @override
-  String get backupWithoutVideos => 'Sem vídeos';
-
-  @override
   String get mediaShareCard => 'Partilhar como cartão';
 
   @override
@@ -12053,4 +12039,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'O ECG precisa do H10: outro dispositivo desliga o ECG.';
+
+  @override
+  String get backupMediaTitle => 'Incluir fotos e vídeos?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'As tuas fotos e vídeos ocupam $size. Sem eles a cópia é muito menor. Restaurada neste telemóvel, mantêm-se; num telemóvel novo faltam.';
+  }
+
+  @override
+  String get backupWithMedia => 'Com fotos e vídeos';
+
+  @override
+  String get backupWithoutMedia => 'Sem fotos nem vídeos';
 }

@@ -6644,20 +6644,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Tik om te bekijken, houd vast om te verplaatsen of te verwijderen.';
 
   @override
-  String get backupVideosTitle => 'Video\'s meenemen?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Je video\'s nemen $size in beslag. Zonder video\'s is de back-up veel kleiner; foto\'s gaan altijd mee.';
-  }
-
-  @override
-  String get backupWithVideos => 'Met video\'s';
-
-  @override
-  String get backupWithoutVideos => 'Zonder video\'s';
-
-  @override
   String get mediaShareCard => 'Delen als kaart';
 
   @override
@@ -12041,4 +12027,18 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'Het ecg heeft de H10 nodig: een ander apparaat zet het ecg uit.';
+
+  @override
+  String get backupMediaTitle => 'Foto\'s en video\'s meenemen?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Je foto\'s en video\'s nemen $size in. Zonder is de back-up veel kleiner. Hersteld op deze telefoon blijven ze bewaard; op een nieuwe telefoon ontbreken ze.';
+  }
+
+  @override
+  String get backupWithMedia => 'Met foto\'s en video\'s';
+
+  @override
+  String get backupWithoutMedia => 'Zonder foto\'s en video\'s';
 }

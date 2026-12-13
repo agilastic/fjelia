@@ -3437,10 +3437,6 @@
   "mediaDeleteMessage": "Kuva tai video poistetaan Fjeliasta. Alkuperäinen jää kuvakirjastoosi.",
   "mediaAddFailed": "Joitakin tiedostoja ei voitu lisätä.",
   "mediaHint": "Napauta katsoaksesi, pidä painettuna siirtääksesi tai poistaaksesi.",
-  "backupVideosTitle": "Otetaanko videot mukaan?",
-  "backupVideosMessage": "Videosi vievät {size}. Ilman niitä varmuuskopio on paljon pienempi; kuvat ovat aina mukana.",
-  "backupWithVideos": "Videoiden kanssa",
-  "backupWithoutVideos": "Ilman videoita",
   "mediaShareCard": "Jaa korttina",
   "mediaShareCardHint": "Siirrä paneelia tai reittiä vetämällä. Nipistä ja vedä kuvaa rajataksesi sen; kaksoisnapautus palauttaa.",
   "shareGymPhoto": "Kuntosalikuva",
@@ -4923,5 +4919,9 @@
   "bpOwnoopNotBetter": "Tarkistettu, mutta ei vielä lähempänä mansettia kuin sen keskiarvo yksin, joten sitä ei näytetä. Lisää mittauksia auttaa.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Ei pulssia",
-  "hrPickerEcgNote": "EKG vaatii H10:n: toinen laite kytkee EKG:n pois."
+  "hrPickerEcgNote": "EKG vaatii H10:n: toinen laite kytkee EKG:n pois.",
+  "backupMediaTitle": "Sisällytetäänkö kuvat ja videot?",
+  "backupMediaMessage": "Kuvasi ja videosi vievät {size}. Ilman niitä varmuuskopio on paljon pienempi. Tähän puhelimeen palautettaessa ne säilyvät; uudessa puhelimessa ne puuttuvat.",
+  "backupWithMedia": "Kuvien ja videoiden kanssa",
+  "backupWithoutMedia": "Ilman kuvia ja videoita"
 }

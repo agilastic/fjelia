@@ -138,6 +138,41 @@ void main() {
     },
   );
 
+  test('a backup carries the last 30 days of raw strap history only: what '
+      'came from older is in the tables already', () async {
+    final history = Directory('${root.path}/history');
+    final store = OwnoopHistoryStore(db, history);
+    const family = DeviceFamily.ownoop5;
+    const device = OwnoopDevice(id: 'test', name: 'Ownoop', family: family);
+    await store.save(device, [
+      OwnoopPacket.decode(ownoopTestHistory(family), family),
+    ], ownoopTestNow);
+    // As after every sync: the nights' import indexes the files.
+    await importOwnoopNights(db, history);
+    expect(await db.archiveFilesOf('whoop'), hasLength(1), reason: 'indexed');
+    final backup = BackupService(
+      db,
+      mediaRoot: root,
+      ownoopHistoryDirectory: () async => history,
+    );
+    Future<int> chunksAt(Duration later) async {
+      final file = await backup.export(
+        directory: root,
+        now: ownoopTestNow.add(later),
+      );
+      final zip = ZipDecoder().decodeBytes(await file.readAsBytes());
+      return zip.where((e) => e.name.startsWith('whoop/')).length;
+    }
+
+    expect(await chunksAt(const Duration(days: 29)), 1);
+    expect(await chunksAt(const Duration(days: ownoopRawDays + 1)), 0);
+    // On the phone the file stays.
+    expect(
+      await history.list(recursive: true).where((e) => e is File).length,
+      1,
+    );
+  });
+
   test('an earlier owner\'s data goes, the new owner\'s stays', () async {
     final folder = Directory('${root.path}/history');
     final store = OwnoopHistoryStore(db, folder);

@@ -178,6 +178,9 @@ const _installationLocal = {
 /// reminder is off after a restore until the athlete turns it on again here.
 const _reminderPreferences = 'hrv_reminder_preferences';
 
+/// How many days of the strap's raw history a backup carries.
+const ownoopRawDays = 30;
+
 class BackupService {
   BackupService(
     this.db, {
@@ -227,8 +230,16 @@ class BackupService {
 
   /// Writes the backup ZIP: the data as `backup.json` and the photos and
   /// videos under `media/`, streamed from disk. Without [includeVideos] the
-  /// videos and their entries are left out.
-  Future<File> export({Directory? directory, bool includeVideos = true}) async {
+  /// video files are left out, without [includePhotos] the photo files; their
+  /// entries stay, so a restore on this phone keeps them ([_replaceMedia]).
+  /// The strap's raw history goes in for the last [ownoopRawDays] days only:
+  /// what was worked out from older history is in the tables already.
+  Future<File> export({
+    Directory? directory,
+    bool includeVideos = true,
+    bool includePhotos = true,
+    DateTime? now,
+  }) async {
     final tables = <String, Object?>{};
     await db.transaction(() async {
       for (final table in db.allTables) {
@@ -240,12 +251,6 @@ class BackupService {
         tables[name] = (await db.customSelect('SELECT * FROM "$name"').get())
             .map((r) => r.data)
             .toList();
-      }
-      if (!includeVideos) {
-        tables['media_items'] = [
-          for (final row in (tables['media_items'] as List?) ?? const [])
-            if ((row as Map)['kind'] != 'video') row,
-        ];
       }
       // The epoch and the switch are this installation's, not portable.
       for (final row in (tables[_reminderPreferences] as List?) ?? const []) {
@@ -290,6 +295,8 @@ class BackupService {
       if (media.isNotEmpty) {
         final folder = await _media.folder();
         for (final row in media) {
+          final video = row['kind'] == 'video';
+          if (video ? !includeVideos : !includePhotos) continue;
           for (final name in [row['file_name'], row['thumb_name']]) {
             if (name is! String) continue;
             final file = File('${folder.path}/$name');
@@ -304,6 +311,15 @@ class BackupService {
       }
       final ownoop = await ownoopHistoryDirectory?.call();
       if (ownoop != null && await ownoop.exists()) {
+        // Only the last days of raw history: an indexed file whose records
+        // all ended before goes no more; one not indexed yet always does.
+        final since = (now ?? DateTime.now()).subtract(
+          const Duration(days: ownoopRawDays),
+        );
+        final ended = {
+          for (final f in await db.archiveFilesOf('whoop'))
+            if (f.lastAt case final last? when last.isBefore(since)) f.name,
+        };
         await for (final file in ownoop.list(
           recursive: true,
           followLinks: false,
@@ -314,6 +330,7 @@ class BackupService {
               .replaceAll('\\', '/');
           final name = 'whoop/$relative';
           if (!_ownoopArchivePath.hasMatch(name)) continue;
+          if (ended.contains(relative)) continue;
           encoder.addArchiveFile(
             ArchiveFile.stream(name, InputFileStream(file.path))
               ..compression = CompressionType.none,
@@ -338,11 +355,12 @@ class BackupService {
   }
 
   /// Videos that a backup would include, for asking before the export.
-  Future<({int count, int bytes})> videoSummary() async {
+  /// How many photos and videos there are and how much room they take: the
+  /// backup asks whether to include them.
+  Future<({int count, int bytes})> mediaSummary() async {
     final row = await db
         .customSelect(
-          "SELECT COUNT(*) AS n, COALESCE(SUM(bytes), 0) AS b "
-          "FROM media_items WHERE kind = 'video'",
+          'SELECT COUNT(*) AS n, COALESCE(SUM(bytes), 0) AS b FROM media_items',
           readsFrom: {db.mediaItems},
         )
         .getSingle();
@@ -448,15 +466,29 @@ class BackupService {
     }
   }
 
-  /// The restored data replaced every media entry: the folder now holds
-  /// exactly the backup's files. A failure here leaves the data restored.
+  /// The restored data replaced every media entry: the backup's files come
+  /// in beside the ones on this phone (a backup without photos or videos
+  /// keeps those here), then what no entry names goes, and an entry whose
+  /// file is on neither goes too. A failure here leaves the data restored.
   Future<void> _replaceMedia(Object zip) async {
     try {
       final folder = await _media.folder();
-      await for (final entity in folder.list()) {
-        await entity.delete(recursive: true);
-      }
       final count = await compute(_extractMedia, (zip, folder.path));
+      final rows = await db.select(db.mediaItems).get();
+      final named = {
+        for (final r in rows) ...[r.fileName, ?r.thumbName],
+      };
+      await for (final entity in folder.list()) {
+        final name = entity.uri.pathSegments.lastWhere((s) => s.isNotEmpty);
+        if (!named.contains(name)) await entity.delete(recursive: true);
+      }
+      for (final r in rows) {
+        if (!await File('${folder.path}/${r.fileName}').exists()) {
+          await (db.delete(
+            db.mediaItems,
+          )..where((t) => t.id.equals(r.id))).go();
+        }
+      }
       log('[Backup] restored $count media files');
     } catch (e) {
       log('[Backup] media not restored: $e');

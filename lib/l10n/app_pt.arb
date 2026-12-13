@@ -3671,8 +3671,6 @@
   "mediaDeleteMessage": "Isto remove a foto ou o vídeo da Fjelia. O original na tua biblioteca de fotos mantém-se.",
   "mediaAddFailed": "Não foi possível adicionar alguns ficheiros.",
   "mediaHint": "Toca para ver, mantém premido para mover ou eliminar.",
-  "backupVideosTitle": "Incluir vídeos?",
-  "backupVideosMessage": "Os teus vídeos ocupam {size}. Sem eles a cópia é muito mais pequena; as fotos são sempre incluídas.",
   "@backupVideosMessage": {
     "placeholders": {
       "size": {
@@ -3680,8 +3678,6 @@
       }
     }
   },
-  "backupWithVideos": "Com vídeos",
-  "backupWithoutVideos": "Sem vídeos",
   "mediaShareCard": "Partilhar como cartão",
   "mediaShareCardHint": "Arrasta o painel ou o percurso para os mover. Afasta os dedos e arrasta a foto para a enquadrar; dois toques repõem-na.",
   "shareGymPhoto": "Foto do ginásio",
@@ -6086,5 +6082,9 @@
   "bpOwnoopNotBetter": "Verificada, mas ainda não mais perto da braçadeira do que a sua média sozinha, por isso não é mostrada. Mais medições ajudam.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Sem pulso",
-  "hrPickerEcgNote": "O ECG precisa do H10: outro dispositivo desliga o ECG."
+  "hrPickerEcgNote": "O ECG precisa do H10: outro dispositivo desliga o ECG.",
+  "backupMediaTitle": "Incluir fotos e vídeos?",
+  "backupMediaMessage": "As tuas fotos e vídeos ocupam {size}. Sem eles a cópia é muito menor. Restaurada neste telemóvel, mantêm-se; num telemóvel novo faltam.",
+  "backupWithMedia": "Com fotos e vídeos",
+  "backupWithoutMedia": "Sem fotos nem vídeos"
 }

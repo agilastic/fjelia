@@ -460,36 +460,41 @@ class _ExportState extends ConsumerState<DataExportPage> {
               trailing: const Icon(Icons.chevron_right, size: 20),
               onTap: () => run(() async {
                 final backup = ref.read(backupServiceProvider);
-                // Videos can make a backup very large: ask first.
-                final videos = await backup.videoSummary();
-                var includeVideos = true;
-                if (videos.count > 0) {
+                // Photos and videos make a backup large: ask first.
+                final media = await backup.mediaSummary();
+                var includeMedia = true;
+                if (media.count > 0) {
                   if (!context.mounted) return;
                   final choice = await showDialog<bool>(
                     context: context,
                     builder: (dialog) => AlertDialog(
-                      title: Text(context.l10n.backupVideosTitle),
+                      title: Text(context.l10n.backupMediaTitle),
                       content: Text(
-                        context.l10n.backupVideosMessage(
-                          '${(videos.bytes / 1048576).fixed(0)} MB',
+                        context.l10n.backupMediaMessage(
+                          '${(media.bytes / 1048576).fixed(0)} MB',
                         ),
                       ),
                       actions: [
                         TextButton(
+                          key: const ValueKey('backup-without-media'),
                           onPressed: () => Navigator.pop(dialog, false),
-                          child: Text(context.l10n.backupWithoutVideos),
+                          child: Text(context.l10n.backupWithoutMedia),
                         ),
                         FilledButton(
+                          key: const ValueKey('backup-with-media'),
                           onPressed: () => Navigator.pop(dialog, true),
-                          child: Text(context.l10n.backupWithVideos),
+                          child: Text(context.l10n.backupWithMedia),
                         ),
                       ],
                     ),
                   );
                   if (choice == null) return;
-                  includeVideos = choice;
+                  includeMedia = choice;
                 }
-                final file = await backup.export(includeVideos: includeVideos);
+                final file = await backup.export(
+                  includeVideos: includeMedia,
+                  includePhotos: includeMedia,
+                );
                 await share(file.path);
               }),
             ),

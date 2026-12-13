@@ -6650,20 +6650,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dotknij, aby wyświetlić, przytrzymaj, aby przenieść lub usunąć.';
 
   @override
-  String get backupVideosTitle => 'Dołączyć filmy?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Twoje filmy zajmują $size. Bez nich kopia jest znacznie mniejsza; zdjęcia są zawsze dołączane.';
-  }
-
-  @override
-  String get backupWithVideos => 'Z filmami';
-
-  @override
-  String get backupWithoutVideos => 'Bez filmów';
-
-  @override
   String get mediaShareCard => 'Udostępnij jako kartę';
 
   @override
@@ -12078,4 +12064,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hrPickerEcgNote => 'EKG wymaga H10: inne urządzenie wyłącza EKG.';
+
+  @override
+  String get backupMediaTitle => 'Dołączyć zdjęcia i filmy?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Twoje zdjęcia i filmy zajmują $size. Bez nich kopia jest znacznie mniejsza. Przywrócone na tym telefonie zostają; na nowym telefonie ich brakuje.';
+  }
+
+  @override
+  String get backupWithMedia => 'Ze zdjęciami i filmami';
+
+  @override
+  String get backupWithoutMedia => 'Bez zdjęć i filmów';
 }

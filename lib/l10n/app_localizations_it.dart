@@ -6651,20 +6651,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tocca per vedere, tieni premuto per spostare o eliminare.';
 
   @override
-  String get backupVideosTitle => 'Includere i video?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'I tuoi video occupano $size. Senza di essi il backup è molto più piccolo; le foto sono sempre incluse.';
-  }
-
-  @override
-  String get backupWithVideos => 'Con i video';
-
-  @override
-  String get backupWithoutVideos => 'Senza video';
-
-  @override
   String get mediaShareCard => 'Condividi come scheda';
 
   @override
@@ -12031,4 +12017,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'L\'ECG richiede l\'H10: un altro dispositivo disattiva l\'ECG.';
+
+  @override
+  String get backupMediaTitle => 'Includere foto e video?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Le tue foto e i tuoi video occupano $size. Senza di essi il backup è molto più piccolo. Ripristinato su questo telefono restano; su un nuovo telefono mancano.';
+  }
+
+  @override
+  String get backupWithMedia => 'Con foto e video';
+
+  @override
+  String get backupWithoutMedia => 'Senza foto né video';
 }

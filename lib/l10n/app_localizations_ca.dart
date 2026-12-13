@@ -6660,20 +6660,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mediaHint => 'Toca per veure, mantén premut per moure o eliminar.';
 
   @override
-  String get backupVideosTitle => 'Vols incloure els vídeos?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Els teus vídeos ocupen $size. Sense ells la còpia és molt més petita; les fotos sempre s’hi inclouen.';
-  }
-
-  @override
-  String get backupWithVideos => 'Amb vídeos';
-
-  @override
-  String get backupWithoutVideos => 'Sense vídeos';
-
-  @override
   String get mediaShareCard => 'Comparteix com a targeta';
 
   @override
@@ -12051,4 +12037,18 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'L\'ECG necessita l\'H10: un altre dispositiu apaga l\'ECG.';
+
+  @override
+  String get backupMediaTitle => 'Incloure fotos i vídeos?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Les teves fotos i vídeos ocupen $size. Sense ells la còpia és molt més petita. Restaurada en aquest telèfon, es conserven; en un telèfon nou falten.';
+  }
+
+  @override
+  String get backupWithMedia => 'Amb fotos i vídeos';
+
+  @override
+  String get backupWithoutMedia => 'Sense fotos ni vídeos';
 }

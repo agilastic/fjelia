@@ -6592,20 +6592,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaHint => 'Tap to view, hold to move or delete.';
 
   @override
-  String get backupVideosTitle => 'Include videos?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Your videos take $size. Without them the backup is much smaller; photos are always included.';
-  }
-
-  @override
-  String get backupWithVideos => 'With videos';
-
-  @override
-  String get backupWithoutVideos => 'Without videos';
-
-  @override
   String get mediaShareCard => 'Share as card';
 
   @override
@@ -11973,4 +11959,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'The ECG needs the H10: another device switches the ECG off.';
+
+  @override
+  String get backupMediaTitle => 'Include photos and videos?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Your photos and videos take $size. Without them the backup is much smaller. Restored on this phone, they stay; on a new phone they are missing.';
+  }
+
+  @override
+  String get backupWithMedia => 'With photos and videos';
+
+  @override
+  String get backupWithoutMedia => 'Without photos and videos';
 }

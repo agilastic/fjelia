@@ -11603,30 +11603,6 @@ abstract class AppLocalizations {
   /// **'Tap to view, hold to move or delete.'**
   String get mediaHint;
 
-  /// No description provided for @backupVideosTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Include videos?'**
-  String get backupVideosTitle;
-
-  /// No description provided for @backupVideosMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your videos take {size}. Without them the backup is much smaller; photos are always included.'**
-  String backupVideosMessage(String size);
-
-  /// No description provided for @backupWithVideos.
-  ///
-  /// In en, this message translates to:
-  /// **'With videos'**
-  String get backupWithVideos;
-
-  /// No description provided for @backupWithoutVideos.
-  ///
-  /// In en, this message translates to:
-  /// **'Without videos'**
-  String get backupWithoutVideos;
-
   /// No description provided for @mediaShareCard.
   ///
   /// In en, this message translates to:
@@ -20414,6 +20390,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The ECG needs the H10: another device switches the ECG off.'**
   String get hrPickerEcgNote;
+
+  /// No description provided for @backupMediaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include photos and videos?'**
+  String get backupMediaTitle;
+
+  /// No description provided for @backupMediaMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos and videos take {size}. Without them the backup is much smaller. Restored on this phone, they stay; on a new phone they are missing.'**
+  String backupMediaMessage(String size);
+
+  /// No description provided for @backupWithMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'With photos and videos'**
+  String get backupWithMedia;
+
+  /// No description provided for @backupWithoutMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Without photos and videos'**
+  String get backupWithoutMedia;
 }
 
 class _AppLocalizationsDelegate

@@ -6653,20 +6653,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippen zum Ansehen, halten zum Verschieben oder Löschen.';
 
   @override
-  String get backupVideosTitle => 'Videos einschließen?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Deine Videos belegen $size. Ohne sie ist das Backup viel kleiner; Fotos sind immer enthalten.';
-  }
-
-  @override
-  String get backupWithVideos => 'Mit Videos';
-
-  @override
-  String get backupWithoutVideos => 'Ohne Videos';
-
-  @override
   String get mediaShareCard => 'Als Karte teilen';
 
   @override
@@ -12065,4 +12051,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get hrPickerEcgNote =>
       'Das EKG braucht den H10: ein anderes Gerät schaltet das EKG aus.';
+
+  @override
+  String get backupMediaTitle => 'Fotos und Videos einschließen?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Deine Fotos und Videos belegen $size. Ohne sie ist das Backup viel kleiner. Auf diesem iPhone wiederhergestellt, bleiben sie erhalten; auf einem neuen Gerät fehlen sie.';
+  }
+
+  @override
+  String get backupWithMedia => 'Mit Fotos und Videos';
+
+  @override
+  String get backupWithoutMedia => 'Ohne Fotos und Videos';
 }

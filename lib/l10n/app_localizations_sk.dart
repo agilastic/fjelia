@@ -6636,20 +6636,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Ťukni na zobrazenie, podrž na presun alebo odstránenie.';
 
   @override
-  String get backupVideosTitle => 'Zahrnúť videá?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Tvoje videá zaberajú $size. Bez nich je záloha oveľa menšia; fotky sú vždy zahrnuté.';
-  }
-
-  @override
-  String get backupWithVideos => 'S videami';
-
-  @override
-  String get backupWithoutVideos => 'Bez videí';
-
-  @override
   String get mediaShareCard => 'Zdieľať ako kartu';
 
   @override
@@ -12023,4 +12009,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hrPickerEcgNote => 'EKG potrebuje H10: iné zariadenie EKG vypne.';
+
+  @override
+  String get backupMediaTitle => 'Zahrnúť fotky a videá?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Tvoje fotky a videá zaberajú $size. Bez nich je záloha oveľa menšia. Obnovené na tomto telefóne zostanú; na novom telefóne chýbajú.';
+  }
+
+  @override
+  String get backupWithMedia => 'S fotkami a videami';
+
+  @override
+  String get backupWithoutMedia => 'Bez fotiek a videí';
 }

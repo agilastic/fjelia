@@ -3437,10 +3437,6 @@
   "mediaDeleteMessage": "La foto o il video viene rimosso da Fjelia. L’originale nella tua libreria resta.",
   "mediaAddFailed": "Alcuni file non sono stati aggiunti.",
   "mediaHint": "Tocca per vedere, tieni premuto per spostare o eliminare.",
-  "backupVideosTitle": "Includere i video?",
-  "backupVideosMessage": "I tuoi video occupano {size}. Senza di essi il backup è molto più piccolo; le foto sono sempre incluse.",
-  "backupWithVideos": "Con i video",
-  "backupWithoutVideos": "Senza video",
   "mediaShareCard": "Condividi come scheda",
   "mediaShareCardHint": "Trascina il riquadro o il percorso per spostarli. Pizzica e trascina la foto per inquadrarla; doppio tocco per ripristinarla.",
   "shareGymPhoto": "Foto della palestra",
@@ -4923,5 +4919,9 @@
   "bpOwnoopNotBetter": "Verificata, ma non ancora più vicina al bracciale della sua media da sola, quindi non viene mostrata. Altre misurazioni aiutano.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Nessun battito",
-  "hrPickerEcgNote": "L'ECG richiede l'H10: un altro dispositivo disattiva l'ECG."
+  "hrPickerEcgNote": "L'ECG richiede l'H10: un altro dispositivo disattiva l'ECG.",
+  "backupMediaTitle": "Includere foto e video?",
+  "backupMediaMessage": "Le tue foto e i tuoi video occupano {size}. Senza di essi il backup è molto più piccolo. Ripristinato su questo telefono restano; su un nuovo telefono mancano.",
+  "backupWithMedia": "Con foto e video",
+  "backupWithoutMedia": "Senza foto né video"
 }

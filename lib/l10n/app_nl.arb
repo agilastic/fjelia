@@ -3671,8 +3671,6 @@
   "mediaDeleteMessage": "Hiermee wordt de foto of video uit Fjelia verwijderd. Het origineel in je fotobibliotheek blijft.",
   "mediaAddFailed": "Sommige bestanden konden niet worden toegevoegd.",
   "mediaHint": "Tik om te bekijken, houd vast om te verplaatsen of te verwijderen.",
-  "backupVideosTitle": "Video's meenemen?",
-  "backupVideosMessage": "Je video's nemen {size} in beslag. Zonder video's is de back-up veel kleiner; foto's gaan altijd mee.",
   "@backupVideosMessage": {
     "placeholders": {
       "size": {
@@ -3680,8 +3678,6 @@
       }
     }
   },
-  "backupWithVideos": "Met video's",
-  "backupWithoutVideos": "Zonder video's",
   "mediaShareCard": "Delen als kaart",
   "mediaShareCardHint": "Sleep het paneel of de route om ze te verplaatsen. Knijp en sleep de foto om hem in te kaderen; dubbeltikken zet hem terug.",
   "shareGymPhoto": "Sportschoolfoto",
@@ -6086,5 +6082,9 @@
   "bpOwnoopNotBetter": "Gecontroleerd, maar nog niet dichter bij de manchet dan het gemiddelde alleen, dus niet getoond. Meer metingen helpen.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Geen hartslag",
-  "hrPickerEcgNote": "Het ecg heeft de H10 nodig: een ander apparaat zet het ecg uit."
+  "hrPickerEcgNote": "Het ecg heeft de H10 nodig: een ander apparaat zet het ecg uit.",
+  "backupMediaTitle": "Foto's en video's meenemen?",
+  "backupMediaMessage": "Je foto's en video's nemen {size} in. Zonder is de back-up veel kleiner. Hersteld op deze telefoon blijven ze bewaard; op een nieuwe telefoon ontbreken ze.",
+  "backupWithMedia": "Met foto's en video's",
+  "backupWithoutMedia": "Zonder foto's en video's"
 }

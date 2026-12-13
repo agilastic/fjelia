@@ -3437,10 +3437,6 @@
   "mediaDeleteMessage": "Fotka alebo video sa odstráni z Fjelie. Originál v tvojej knižnici zostane.",
   "mediaAddFailed": "Niektoré súbory sa nepodarilo pridať.",
   "mediaHint": "Ťukni na zobrazenie, podrž na presun alebo odstránenie.",
-  "backupVideosTitle": "Zahrnúť videá?",
-  "backupVideosMessage": "Tvoje videá zaberajú {size}. Bez nich je záloha oveľa menšia; fotky sú vždy zahrnuté.",
-  "backupWithVideos": "S videami",
-  "backupWithoutVideos": "Bez videí",
   "mediaShareCard": "Zdieľať ako kartu",
   "mediaShareCardHint": "Potiahni panel alebo trasu a presuň ich. Fotku priblíž dvoma prstami a posuň; dvojité ťuknutie ju vráti.",
   "shareGymPhoto": "Fotka z posilňovne",
@@ -4923,5 +4919,9 @@
   "bpOwnoopNotBetter": "Overené, ale zatiaľ nie bližšie k manžete než jej samotný priemer, preto sa nezobrazuje. Pomôžu ďalšie merania.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Žiadny pulz",
-  "hrPickerEcgNote": "EKG potrebuje H10: iné zariadenie EKG vypne."
+  "hrPickerEcgNote": "EKG potrebuje H10: iné zariadenie EKG vypne.",
+  "backupMediaTitle": "Zahrnúť fotky a videá?",
+  "backupMediaMessage": "Tvoje fotky a videá zaberajú {size}. Bez nich je záloha oveľa menšia. Obnovené na tomto telefóne zostanú; na novom telefóne chýbajú.",
+  "backupWithMedia": "S fotkami a videami",
+  "backupWithoutMedia": "Bez fotiek a videí"
 }

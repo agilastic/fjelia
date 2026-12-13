@@ -3444,10 +3444,6 @@
   "mediaDeleteMessage": "Das Foto oder Video wird aus Fjelia entfernt. Das Original in deiner Mediathek bleibt erhalten.",
   "mediaAddFailed": "Einige Dateien konnten nicht hinzugefügt werden.",
   "mediaHint": "Tippen zum Ansehen, halten zum Verschieben oder Löschen.",
-  "backupVideosTitle": "Videos einschließen?",
-  "backupVideosMessage": "Deine Videos belegen {size}. Ohne sie ist das Backup viel kleiner; Fotos sind immer enthalten.",
-  "backupWithVideos": "Mit Videos",
-  "backupWithoutVideos": "Ohne Videos",
   "mediaShareCard": "Als Karte teilen",
   "mediaShareCardHint": "Ziehe das Feld oder die Route, um sie zu verschieben. Foto mit zwei Fingern zoomen und ziehen; Doppeltippen setzt es zurück.",
   "shareGymPhoto": "Gym-Foto",
@@ -4956,5 +4952,9 @@
   "bpOwnoopNotBetter": "Geprüft, aber noch nicht näher an der Manschette als ihr Mittelwert allein, deshalb nicht angezeigt. Weitere Messungen helfen.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Kein Puls",
-  "hrPickerEcgNote": "Das EKG braucht den H10: ein anderes Gerät schaltet das EKG aus."
+  "hrPickerEcgNote": "Das EKG braucht den H10: ein anderes Gerät schaltet das EKG aus.",
+  "backupMediaTitle": "Fotos und Videos einschließen?",
+  "backupMediaMessage": "Deine Fotos und Videos belegen {size}. Ohne sie ist das Backup viel kleiner. Auf diesem iPhone wiederhergestellt, bleiben sie erhalten; auf einem neuen Gerät fehlen sie.",
+  "backupWithMedia": "Mit Fotos und Videos",
+  "backupWithoutMedia": "Ohne Fotos und Videos"
 }

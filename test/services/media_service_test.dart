@@ -162,7 +162,7 @@ void main() {
       await pick('c.mov', 900),
     ]);
     final backup = BackupService(db, mediaRoot: root);
-    expect(await backup.videoSummary(), (count: 1, bytes: 900));
+    expect(await backup.mediaSummary(), (count: 2, bytes: 1200));
 
     final out = await Directory.systemTemp.createTemp('fjelia-media-backup');
     addTearDown(() => out.delete(recursive: true));
@@ -196,5 +196,39 @@ void main() {
       expect(await (await media.file(item.fileName)).length(), item.bytes);
     }
     expect(await File('${root.path}/media/stray.jpg').exists(), isFalse);
+  });
+
+  test('a backup without photos and videos is small, and restored on the '
+      'same phone keeps them; on a new phone their entries go', () async {
+    const owner = MediaOwner.activity('garmin_1');
+    await media.add(owner, [
+      await pick('a.jpg', 300),
+      await pick('c.mov', 900),
+    ]);
+    final backup = BackupService(db, mediaRoot: root);
+    final out = await Directory.systemTemp.createTemp('fjelia-media-backup');
+    addTearDown(() => out.delete(recursive: true));
+    final file = await backup.export(
+      directory: out,
+      includeVideos: false,
+      includePhotos: false,
+    );
+    final zip = ZipDecoder().decodeBytes(await file.readAsBytes());
+    expect(zip.files.where((f) => f.name.startsWith('media/')), isEmpty);
+
+    // Same phone: the files are still here, nothing is lost.
+    await backup.restoreFile(file.path);
+    final kept = await media.list(owner);
+    expect(kept.map((i) => i.kind), ['photo', 'video']);
+    for (final item in kept) {
+      expect(await (await media.file(item.fileName)).exists(), isTrue);
+    }
+
+    // New phone: no files, so no entries pointing at nothing.
+    await for (final f in Directory('${root.path}/media').list()) {
+      await f.delete(recursive: true);
+    }
+    await backup.restoreFile(file.path);
+    expect(await media.list(owner), isEmpty);
   });
 }

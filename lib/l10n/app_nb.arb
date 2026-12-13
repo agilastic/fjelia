@@ -3437,10 +3437,6 @@
   "mediaDeleteMessage": "Bildet eller videoen fjernes fra Fjelia. Originalen i bildebiblioteket ditt blir værende.",
   "mediaAddFailed": "Noen filer kunne ikke legges til.",
   "mediaHint": "Trykk for å se, hold for å flytte eller slette.",
-  "backupVideosTitle": "Ta med videoer?",
-  "backupVideosMessage": "Videoene dine bruker {size}. Uten dem blir sikkerhetskopien mye mindre; bilder er alltid med.",
-  "backupWithVideos": "Med videoer",
-  "backupWithoutVideos": "Uten videoer",
   "mediaShareCard": "Del som kort",
   "mediaShareCardHint": "Dra feltet eller ruten for å flytte dem. Knip og dra bildet for å beskjære det; dobbelttrykk tilbakestiller.",
   "shareGymPhoto": "Bilde fra treningssenter",
@@ -4923,5 +4919,9 @@
   "bpOwnoopNotBetter": "Kontrollert, men ennå ikke nærmere mansjetten enn snittet alene, så den vises ikke. Flere målinger hjelper.",
   "hrPickerLive": "{bpm} bpm",
   "hrPickerNoSignal": "Ingen puls",
-  "hrPickerEcgNote": "EKG krever H10: en annen enhet slår av EKG."
+  "hrPickerEcgNote": "EKG krever H10: en annen enhet slår av EKG.",
+  "backupMediaTitle": "Ta med bilder og videoer?",
+  "backupMediaMessage": "Bildene og videoene dine tar {size}. Uten dem blir sikkerhetskopien mye mindre. Gjenopprettet på denne telefonen beholdes de; på en ny telefon mangler de.",
+  "backupWithMedia": "Med bilder og videoer",
+  "backupWithoutMedia": "Uten bilder og videoer"
 }

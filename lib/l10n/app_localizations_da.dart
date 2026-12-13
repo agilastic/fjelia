@@ -6610,20 +6610,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mediaHint => 'Tryk for at se, hold for at flytte eller slette.';
 
   @override
-  String get backupVideosTitle => 'Medtag videoer?';
-
-  @override
-  String backupVideosMessage(String size) {
-    return 'Dine videoer fylder $size. Uden dem bliver sikkerhedskopien meget mindre; fotos er altid med.';
-  }
-
-  @override
-  String get backupWithVideos => 'Med videoer';
-
-  @override
-  String get backupWithoutVideos => 'Uden videoer';
-
-  @override
   String get mediaShareCard => 'Del som kort';
 
   @override
@@ -11959,4 +11945,18 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hrPickerEcgNote => 'EKG kræver H10: en anden enhed slår EKG fra.';
+
+  @override
+  String get backupMediaTitle => 'Medtag fotos og videoer?';
+
+  @override
+  String backupMediaMessage(String size) {
+    return 'Dine fotos og videoer fylder $size. Uden dem er backuppen meget mindre. Gendannet på denne telefon bevares de; på en ny telefon mangler de.';
+  }
+
+  @override
+  String get backupWithMedia => 'Med fotos og videoer';
+
+  @override
+  String get backupWithoutMedia => 'Uden fotos og videoer';
 }

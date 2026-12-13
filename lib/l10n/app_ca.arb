@@ -3437,10 +3437,6 @@
   "mediaDeleteMessage": "La foto o el vídeo es treu de Fjelia. L’original es queda a la teva fototeca.",
   "mediaAddFailed": "No s’han pogut afegir alguns fitxers.",
   "mediaHint": "Toca per veure, mantén premut per moure o eliminar.",
-  "backupVideosTitle": "Vols incloure els vídeos?",
-  "backupVideosMessage": "Els teus vídeos ocupen {size}. Sense ells la còpia és molt més petita; les fotos sempre s’hi inclouen.",
-  "backupWithVideos": "Amb vídeos",
-  "backupWithoutVideos": "Sense vídeos",
   "mediaShareCard": "Comparteix com a targeta",
   "mediaShareCardHint": "Arrossega el quadre o la ruta per moure’ls. Pessiga i arrossega la foto per enquadrar-la; toca dues vegades per restablir-la.",
   "shareGymPhoto": "Foto del gimnàs",
@@ -4923,5 +4919,9 @@
   "bpOwnoopNotBetter": "Comprovada, però encara no més a prop del maniguet que la seva mitjana sola; per això no es mostra. Més mesures ajuden.",
   "hrPickerLive": "{bpm} ppm",
   "hrPickerNoSignal": "Sense pols",
-  "hrPickerEcgNote": "L'ECG necessita l'H10: un altre dispositiu apaga l'ECG."
+  "hrPickerEcgNote": "L'ECG necessita l'H10: un altre dispositiu apaga l'ECG.",
+  "backupMediaTitle": "Incloure fotos i vídeos?",
+  "backupMediaMessage": "Les teves fotos i vídeos ocupen {size}. Sense ells la còpia és molt més petita. Restaurada en aquest telèfon, es conserven; en un telèfon nou falten.",
+  "backupWithMedia": "Amb fotos i vídeos",
+  "backupWithoutMedia": "Sense fotos ni vídeos"
 }
