@@ -12032,4 +12032,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Paires Hilo : $have sur $need. Elles viennent d\'elles-mêmes quand le pod et le bracelet mesurent en même temps.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop jour et nuit';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'Toutes les 30 min le jour, toutes les 60 min la nuit, 2 min à chaque fois ; le pod mesure en même temps.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Activé : prochaine fenêtre à $time';
+  }
 }

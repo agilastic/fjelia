@@ -11966,4 +11966,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Hilo-parit: $have/$need. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop ympäri vuorokauden';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; pod mittaa samalla.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Päällä: seuraava jakso klo $time';
+  }
 }

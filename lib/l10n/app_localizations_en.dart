@@ -11937,4 +11937,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Hilo pairs: $have of $need. They come by themselves while the pod and the strap measure at the same time.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop around the clock';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'Every 30 min by day, every 60 min at night, 2 min each; the pod measures along.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'On: next window at $time';
+  }
 }

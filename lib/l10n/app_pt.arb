@@ -6077,5 +6077,8 @@
   "bpOwnoopDone": "Calibrada e verificada: a tensão da pulseira é mostrada.",
   "bpOwnoopFlat": "Calibrada, mas a estimativa ainda não varia. Ajudam medições noutros dias.",
   "bpOwnoopSessions": "{count, plural, =1{Falta 1 medição com braçadeira e pulseira, pelo menos 30 minutos depois desta} other{Faltam {count} medições com braçadeira e pulseira, com pelo menos 30 minutos entre elas}}",
-  "bpOwnoopTeacher": "Pares Hilo: {have} de {need}. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo."
+  "bpOwnoopTeacher": "Pares Hilo: {have} de {need}. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo.",
+  "bpOwnoop247": "Ownoop 24 horas",
+  "bpOwnoop247Hint": "De dia a cada 30 min, de noite a cada 60 min, 2 min de cada vez; o pod mede junto.",
+  "bpOwnoop247Next": "Ligado: próxima janela às {time}"
 }

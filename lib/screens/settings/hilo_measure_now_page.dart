@@ -14,6 +14,7 @@ import '../../providers/hilo_calibration_provider.dart';
 import '../../providers/manual_measurement_provider.dart';
 import '../../providers/ownoop_bp_provider.dart' show ownoopBpProgressProvider;
 import '../../providers/ownoop_provider.dart';
+import '../../providers/ownoop_pulse_schedule_provider.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart'
     show offlineBpMinTeacher;
 import '../../services/hilo_research_series.dart';
@@ -368,6 +369,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _ => !pod || service.calibrationAvailable,
     };
     final choosing = _round == null && !state.running;
+    final pulse = ref.watch(ownoopPulseProvider);
     final auto = ref.watch(hiloAutoProvider);
     final count = ref.watch(hiloResearchCountProvider).valueOrNull;
     final l10n = context.l10n;
@@ -461,6 +463,26 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                       onChanged: choosing
                           ? (v) => setState(() => _useStrap = v)
                           : null,
+                    ),
+                  // The strap's pulse wave in short windows, day and night.
+                  if (strapPaired)
+                    SwitchListTile(
+                      key: const ValueKey('bp-measure-247'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.bpOwnoop247),
+                      subtitle: Text(
+                        pulse.active
+                            ? l10n.bpOwnoop247Next(
+                                TimeOfDay.fromDateTime(
+                                  pulse.next!,
+                                ).format(context),
+                              )
+                            : l10n.bpOwnoop247Hint,
+                      ),
+                      value: pulse.active,
+                      onChanged: (on) => on
+                          ? ref.read(ownoopPulseProvider.notifier).start()
+                          : ref.read(ownoopPulseProvider.notifier).stop(),
                     ),
                 ],
               ),

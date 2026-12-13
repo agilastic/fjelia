@@ -6077,5 +6077,8 @@
   "bpOwnoopDone": "Skalibrowano i sprawdzono: wyświetlane jest ciśnienie z opaski.",
   "bpOwnoopFlat": "Skalibrowano, ale szacunek jeszcze się nie zmienia. Pomogą pomiary w inne dni.",
   "bpOwnoopSessions": "{count, plural, =1{Jeszcze 1 pomiar mankietem i opaską, najwcześniej 30 minut po tym} other{Jeszcze {count} pomiary mankietem i opaską, co najmniej 30 minut odstępu}}",
-  "bpOwnoopTeacher": "Pary Hilo: {have} z {need}. Powstają same, gdy pod i opaska mierzą jednocześnie."
+  "bpOwnoopTeacher": "Pary Hilo: {have} z {need}. Powstają same, gdy pod i opaska mierzą jednocześnie.",
+  "bpOwnoop247": "Ownoop całą dobę",
+  "bpOwnoop247Hint": "W dzień co 30 min, w nocy co 60 min, po 2 min; pod mierzy równocześnie.",
+  "bpOwnoop247Next": "Włączone: następne okno o {time}"
 }

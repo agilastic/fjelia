@@ -12017,4 +12017,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Pares Hilo: $have de $need. Surgem sozinhos quando o pod e a pulseira medem ao mesmo tempo.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop 24 horas';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'De dia a cada 30 min, de noite a cada 60 min, 2 min de cada vez; o pod mede junto.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Ligado: próxima janela às $time';
+  }
 }

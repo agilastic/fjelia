@@ -11988,4 +11988,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Páry Hilo: $have z $need. Vznikajú samy, keď pod a náramok merajú súčasne.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop nepretržite';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; pod meria súčasne.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Zapnuté: ďalšie okno o $time';
+  }
 }

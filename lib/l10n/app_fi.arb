@@ -4914,5 +4914,8 @@
   "bpOwnoopDone": "Kalibroitu ja tarkistettu: rannekkeen verenpaine näytetään.",
   "bpOwnoopFlat": "Kalibroitu, mutta arvio ei vielä vaihtele. Mittaukset muina päivinä auttavat.",
   "bpOwnoopSessions": "{count, plural, =1{Vielä 1 mittaus mansetilla ja rannekkeella, aikaisintaan 30 minuuttia tämän jälkeen} other{Vielä {count} mittausta mansetilla ja rannekkeella, vähintään 30 minuutin välein}}",
-  "bpOwnoopTeacher": "Hilo-parit: {have}/{need}. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan."
+  "bpOwnoopTeacher": "Hilo-parit: {have}/{need}. Ne syntyvät itsestään, kun pod ja ranneke mittaavat samaan aikaan.",
+  "bpOwnoop247": "Ownoop ympäri vuorokauden",
+  "bpOwnoop247Hint": "Päivällä 30 min välein, yöllä 60 min välein, 2 min kerrallaan; pod mittaa samalla.",
+  "bpOwnoop247Next": "Päällä: seuraava jakso klo {time}"
 }

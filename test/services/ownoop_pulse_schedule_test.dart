@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:fjelia/services/ownoop_pulse_schedule.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// The strap's windows: every 30 minutes by day, every 60 at night.
+void main() {
+  test(
+    'windows every 30 min by day, every 60 min at night, until stopped',
+    () async {
+      var clock = DateTime(2026, 12, 13, 20, 10);
+      final at = <DateTime>[];
+      final awake = <bool>[];
+      late OwnoopPulseSchedule schedule;
+      var calls = 0;
+      schedule = OwnoopPulseSchedule(
+        now: () => clock,
+        delay: (d) async => clock = clock.add(d),
+        keepAwake: (on) async => awake.add(on),
+        cycle: () async {
+          at.add(clock);
+          calls++;
+          // The third window fails; the sixth is the last.
+          if (calls == 6) unawaited(schedule.stop());
+          return calls != 3;
+        },
+      );
+      await schedule.start();
+      String hm(DateTime t) =>
+          '${t.hour}:${t.minute.toString().padLeft(2, '0')}';
+      expect(at.map(hm), [
+        '20:10',
+        '20:40',
+        '21:10',
+        '21:40',
+        '22:10',
+        '23:10',
+      ]);
+      expect(awake, [true, false]);
+      expect(schedule.state.active, isFalse);
+    },
+  );
+
+  test('a failed window counts and the next one still comes', () async {
+    var clock = DateTime(2026, 12, 13, 9);
+    final states = <OwnoopPulseState>[];
+    late OwnoopPulseSchedule schedule;
+    var calls = 0;
+    schedule = OwnoopPulseSchedule(
+      now: () => clock,
+      delay: (d) async => clock = clock.add(d),
+      onChange: states.add,
+      cycle: () async {
+        calls++;
+        if (calls == 1) throw StateError('strap away');
+        if (calls == 2) unawaited(schedule.stop());
+        return true;
+      },
+    );
+    await schedule.start();
+    expect(states.map((s) => (s.done, s.failed)), contains((0, 1)));
+    expect(calls, 2);
+  });
+
+  test('night is 22:00 to 7:00', () {
+    expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 21, 59)), isFalse);
+    expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 22)), isTrue);
+    expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 6, 59)), isTrue);
+    expect(OwnoopPulseSchedule.isNight(DateTime(2026, 1, 1, 7)), isFalse);
+  });
+}

@@ -11924,4 +11924,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Hilo-par: $have af $need. De kommer af sig selv, når poden og båndet måler samtidig.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop døgnet rundt';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'Hver 30. min om dagen, hver 60. min om natten, 2 min ad gangen; poden måler med.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Til: næste vindue kl. $time';
+  }
 }

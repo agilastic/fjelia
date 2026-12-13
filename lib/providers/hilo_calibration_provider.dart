@@ -89,12 +89,13 @@ Future<void> hiloKeepRunning(
   bool on,
   ActivityBackground? background, {
   Future<void> Function(bool on)? screen,
+  String owner = hiloSeriesOwner,
 }) async {
   final keepScreen =
       screen ?? (on) => on ? WakelockPlus.enable() : WakelockPlus.disable();
   if (!on) {
     await keepScreen(false);
-    await background?.stop(hiloSeriesOwner);
+    await background?.stop(owner);
     log('[HiloAuto] background session off');
     return;
   }
@@ -102,7 +103,7 @@ Future<void> hiloKeepRunning(
     if (background == null) throw StateError('no background session');
     await background.prepare(gps: true, bluetooth: true);
     await background.start(
-      hiloSeriesOwner,
+      owner,
       gps: false,
       bluetooth: true,
       keepAlive: true,

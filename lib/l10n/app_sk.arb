@@ -4914,5 +4914,8 @@
   "bpOwnoopDone": "Skalibrované a overené: zobrazuje sa tlak z náramku.",
   "bpOwnoopFlat": "Skalibrované, ale odhad sa zatiaľ nemení. Pomôžu merania v iné dni.",
   "bpOwnoopSessions": "{count, plural, =1{Ešte 1 meranie manžetou a náramkom, najskôr 30 minút po tomto} other{Ešte {count} merania manžetou a náramkom, aspoň 30 minút od seba}}",
-  "bpOwnoopTeacher": "Páry Hilo: {have} z {need}. Vznikajú samy, keď pod a náramok merajú súčasne."
+  "bpOwnoopTeacher": "Páry Hilo: {have} z {need}. Vznikajú samy, keď pod a náramok merajú súčasne.",
+  "bpOwnoop247": "Ownoop nepretržite",
+  "bpOwnoop247Hint": "Cez deň každých 30 min, v noci každých 60 min, vždy 2 min; pod meria súčasne.",
+  "bpOwnoop247Next": "Zapnuté: ďalšie okno o {time}"
 }

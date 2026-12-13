@@ -12043,4 +12043,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String bpOwnoopTeacher(int have, int need) {
     return 'Pary Hilo: $have z $need. Powstają same, gdy pod i opaska mierzą jednocześnie.';
   }
+
+  @override
+  String get bpOwnoop247 => 'Ownoop całą dobę';
+
+  @override
+  String get bpOwnoop247Hint =>
+      'W dzień co 30 min, w nocy co 60 min, po 2 min; pod mierzy równocześnie.';
+
+  @override
+  String bpOwnoop247Next(String time) {
+    return 'Włączone: następne okno o $time';
+  }
 }

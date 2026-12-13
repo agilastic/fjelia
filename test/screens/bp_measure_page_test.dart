@@ -14,6 +14,7 @@ import 'package:fjelia/services/bp_monitor_registry.dart';
 import 'package:fjelia/services/omron_ble_service.dart';
 import 'package:fjelia/providers/ownoop_bp_provider.dart';
 import 'package:fjelia/providers/ownoop_provider.dart';
+import 'package:fjelia/providers/ownoop_pulse_schedule_provider.dart';
 import 'package:fjelia_core/services/ownoop_bp_fit.dart' show OwnoopBpProgress;
 import 'package:fjelia/screens/settings/hilo_measure_now_page.dart';
 import 'package:fjelia/services/hilo_research_series.dart';
@@ -46,9 +47,10 @@ void main() {
     OmronBleService? omron,
     bool optical = true,
     OwnoopBpProgress? progress,
+    List<String>? windows,
   }) async {
     SharedPreferences.setMockInitialValues({});
-    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.physicalSize = const Size(1200, 6000);
     addTearDown(tester.view.resetPhysicalSize);
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -74,6 +76,19 @@ void main() {
           ownoopPairedProvider.overrideWith((ref) async => paired),
           bpMonitorsProvider.overrideWith((ref) async => monitors),
           ownoopBpProgressProvider.overrideWith((ref) async => progress),
+          // Windows that never wait: the test sees them start and stop.
+          ownoopPulseProvider.overrideWith(
+            (ref) => OwnoopPulseNotifier(
+              ref,
+              schedule: OwnoopPulseSchedule(
+                cycle: () async {
+                  windows?.add('window');
+                  return true;
+                },
+                delay: (_) => Completer<void>().future,
+              ),
+            ),
+          ),
           if (omron != null) omronBleServiceProvider.overrideWithValue(omron),
           ownoopOpticalExperimentProvider.overrideWith(
             (_) => BoolToggleNotifier(ownoopOpticalExperimentKey, optical),
@@ -245,6 +260,43 @@ void main() {
       findsOneWidget,
       reason: '3 of 8 bracelet pairs',
     );
+  });
+
+  testWidgets('the strap around the clock: switched on, it shows the next '
+      'window and stays on', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final windows = <String>[];
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: null),
+      paired: strap,
+      windows: windows,
+    );
+    expect(
+      find.text(
+        'Every 30 min by day, every 60 min at night, 2 min each; the pod '
+        'measures along.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('bp-measure-247')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(windows, ['window'], reason: 'the first window at once');
+    expect(find.textContaining('On: next window at'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(ownoopPulseKey), isTrue);
+    await tester.tap(find.byKey(const ValueKey('bp-measure-247')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(prefs.getBool(ownoopPulseKey), isFalse);
+    expect(find.textContaining('On: next window at'), findsNothing);
   });
 
   testWidgets('an Omron with the pod along: the reading is fetched, three '

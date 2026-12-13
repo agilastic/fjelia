@@ -13,6 +13,7 @@ import 'l10n/l10n_ext.dart';
 import 'config/build_features.dart' show ignoreCertificatesForTesting;
 import 'config/fjelia_pro.dart' show proAiModel;
 import 'config/secrets.dart';
+import 'providers/ownoop_pulse_schedule_provider.dart';
 import 'providers/activity_file_import_provider.dart';
 import 'providers/coach_link_inbox.dart';
 import 'providers/messages_provider.dart'
@@ -203,6 +204,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       // FjeliaPro listens to the App Store from the start (renewals,
       // interrupted purchases).
       ref.read(fjeliaProProvider);
+      // The strap's pulse windows around the clock, when switched on.
+      ref.read(ownoopPulseProvider);
     });
   }
 
