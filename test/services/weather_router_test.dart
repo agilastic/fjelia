@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show SocketException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -134,6 +135,48 @@ void main() {
         expect(hours.toSet().length, hours.length);
       },
     );
+
+    test(
+      'no network pauses no service: once it is back they are asked',
+      () async {
+        var online = false;
+        http.Client serving(String body) => MockClient((_) async {
+          if (!online) {
+            throw const SocketException("Failed host lookup: 'api.example'");
+          }
+          return http.Response(body, 200);
+        });
+        final router = WeatherRouter(
+          clients: [
+            BrightSkyClient(client: serving(_brightSky())),
+            OpenMeteoClient(client: serving(_openMeteo())),
+          ],
+        );
+        Future<OpenMeteoResult> fetch() => router.fetchHourlyWeather(
+          latitude: _lat,
+          longitude: _lng,
+          start: _start,
+          end: DateTime(2026, 11, 15),
+        );
+        await expectLater(fetch(), throwsA(anything));
+        online = true;
+        expect((await fetch()).source, 'Bright Sky (DWD)');
+      },
+    );
+
+    test('offline errors are told apart from a service\'s', () {
+      expect(weatherOffline(const SocketException('x')), isTrue);
+      expect(
+        weatherOffline(
+          Exception(
+            "ClientException with SocketException: Failed host lookup: "
+            "'api.brightsky.dev'",
+          ),
+        ),
+        isTrue,
+      );
+      expect(weatherOffline(Exception('BrightSky HTTP 500')), isFalse);
+    });
 
     test('without DWD the week comes from Open-Meteo', () async {
       final result = await week(

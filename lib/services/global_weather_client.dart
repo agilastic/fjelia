@@ -1,4 +1,5 @@
 import '../config/secrets.dart';
+import 'dart:io' show SocketException;
 import 'dart:math';
 
 import 'package:fjelia_core/models/heat_acclimation.dart';
@@ -15,8 +16,18 @@ export 'package:fjelia_core/models/heat_acclimation.dart'
 
 /// A weather provider with Open-Meteo-shaped hourly output.
 
+/// Whether [error] says the phone had no network (no name lookup, no
+/// connection), not that the weather service failed.
+bool weatherOffline(Object error) {
+  if (error is SocketException) return true;
+  final text = error.toString();
+  return text.contains('SocketException') ||
+      text.contains('Failed host lookup') ||
+      text.contains('Network is unreachable');
+}
+
 /// Spreads requests over several free weather APIs. A provider that errors
-/// is paused for 24 h; Bright Sky (DWD) is preferred inside Germany.
+/// is paused for 24 h (not when the phone is offline); Bright Sky (DWD) is preferred inside Germany.
 class WeatherRouter extends GlobalWeatherClient {
   WeatherRouter({
     List<GlobalWeatherClient>? clients,
@@ -65,6 +76,8 @@ class WeatherRouter extends GlobalWeatherClient {
 
   void _pause(GlobalWeatherClient c, Object error) {
     log('[Weather] ${c.serviceName} error: $error');
+    // No network is not the service's fault: it is asked again next time.
+    if (weatherOffline(error)) return;
     _pausedUntil[c.serviceName] = DateTime.now().add(const Duration(days: 1));
     log('[Weather] ${c.serviceName} paused for 24h after error');
   }
