@@ -577,6 +577,7 @@ void main() {
       't': start.add(const Duration(minutes: 40)).millisecondsSinceEpoch,
     });
     BpMeasurement reading(int minutes, int sys) => BpMeasurement(
+      sampleCount: 1,
       kind: 'measured',
       id: minutes,
       measuredAt: start.add(Duration(minutes: minutes)),

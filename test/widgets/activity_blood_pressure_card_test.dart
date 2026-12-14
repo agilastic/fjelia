@@ -54,6 +54,7 @@ void main() {
         findsOneWidget,
       );
       BpMeasurement reading(int minute, int sys, int dia) => BpMeasurement(
+        sampleCount: 1,
         kind: 'measured',
         id: minute,
         measuredAt: start.add(Duration(minutes: minute)),

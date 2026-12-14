@@ -47,6 +47,7 @@ void main() {
   bool ingest(IndoorCapture c, ActivityLocation p, {DateTime? received}) =>
       c.ingestLocation(p, received ?? p.at, recording: true);
   BpMeasurement bp(int seconds, {int id = 1}) => BpMeasurement(
+    sampleCount: 1,
     kind: 'measured',
     id: id,
     measuredAt: start.add(Duration(seconds: seconds)),

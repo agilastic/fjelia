@@ -57,6 +57,26 @@ void main() {
     expect((await service.run()).bpRemoved, 0);
   });
 
+  test('after a week: one weighted mean per hour, cuffs as measured', () async {
+    await streamDay(-9);
+    await bp(at(-9, 8, 7), 140, type: 'CUFF');
+    final r = await service.run();
+    final rows = await bpOn(-9);
+    // 24 hourly means and the cuff reading.
+    expect(rows, hasLength(25));
+    expect(rows.where((x) => x.measurementType == 'CUFF'), hasLength(1));
+    final means = rows.where((x) => x.sampleCount > 1).toList();
+    expect(means, hasLength(24));
+    // Each hour stands for its 4 kept readings (one per 15 minutes).
+    expect(means.every((x) => x.sampleCount == 4), isTrue);
+    expect(r.bpRemoved, 720 - 24);
+    // A day 5 days back stays at one reading per 15 minutes.
+    await streamDay(-5);
+    await service.run();
+    expect(await bpOn(-5), hasLength(96));
+    expect((await service.run()).bpRemoved, 0);
+  });
+
   test('cuff and manual readings stay, a report reading wins', () async {
     await streamDay(-5);
     await bp(at(-5, 8, 3), 131, type: 'CUFF');

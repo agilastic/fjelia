@@ -5,6 +5,7 @@ import 'package:fjelia/providers/day_data_provider.dart';
 
 BpMeasurement bp(int hour, int sys, int dia, {int hr = 60, int minute = 0}) =>
     BpMeasurement(
+      sampleCount: 1,
       kind: 'measured',
       id: hour * 100 + minute,
       measuredAt: DateTime(2026, 11, 12, hour, minute),

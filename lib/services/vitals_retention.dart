@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../db/database.dart';
+import 'package:fjelia_core/services/bp_hourly.dart' show bpHourlyAfterDays;
 import 'package:fjelia_core/services/data_providers.dart' show bpSourceOfType;
 
 import 'blood_pressure_chart_data.dart' show bpCuffTypes;
@@ -168,6 +169,12 @@ class VitalsRetentionService {
       bpRemoved += await _thinBp(day, stop);
       hrRemoved += await _thinHr(day, stop);
     }
+    // Older still: one weighted mean per device and hour (fjelia-core);
+    // the paired devices get it with the next sync.
+    final n = now();
+    bpRemoved += await db.mergeBpHours(
+      before: DateTime(n.year, n.month, n.day - bpHourlyAfterDays),
+    );
     if (bpRemoved + hrRemoved > 0) {
       log(
         '[Retention] thinned before $until: '

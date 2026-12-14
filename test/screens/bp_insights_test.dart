@@ -24,6 +24,7 @@ import 'package:fjelia/screens/bloodpressure/bp_screen.dart';
 import 'package:fjelia/screens/bloodpressure/bp_variation_chart.dart';
 
 BpMeasurement reading(DateTime date, int sys, int dia) => BpMeasurement(
+  sampleCount: 1,
   kind: 'measured',
   id: sys,
   measuredAt: date,
@@ -510,6 +511,7 @@ void main() {
   test('with offline readings they are the main series and Hilo\'s the '
       'reference; without, Hilo\'s are the main series', () {
     BpMeasurement typed(int minute, int sys, String type) => BpMeasurement(
+      sampleCount: 1,
       kind: 'measured',
       id: minute,
       measuredAt: DateTime(2026, 2, 10, 9, minute),
@@ -646,6 +648,7 @@ void main() {
 
   test('cuff readings are kept apart from the bracelet\'s', () {
     BpMeasurement typed(int id, String type) => BpMeasurement(
+      sampleCount: 1,
       kind: 'measured',
       id: id,
       measuredAt: DateTime(2026, 2, 10, 8 + id),
