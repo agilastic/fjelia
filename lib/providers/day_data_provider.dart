@@ -17,17 +17,18 @@ import '../db/database.dart' hide DailyBpSummary;
 import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/scores.dart';
 import 'package:fjelia_core/services/activity_decoder.dart';
-import 'package:fjelia_core/services/score_calculator.dart';
-import 'package:fjelia_core/services/sleep_stage_estimate.dart';
-import 'package:fjelia_views/coach/sleep_orientation_reader.dart';
 import 'package:fjelia_core/services/training_form.dart';
 import 'package:fjelia_views/fjelia_views.dart'
     show
         TrainingLoadSummary,
         buildBpSummaryFromRecords,
+        loadDayScores,
+        sleepFromRecord,
         readTrainingLoadHistory;
-// The day's blood pressure summary is the core's, as on the computer.
-export 'package:fjelia_views/fjelia_views.dart' show buildBpSummaryFromRecords;
+// The day's blood pressure summary and scores are the core's, as on the
+// computer.
+export 'package:fjelia_views/fjelia_views.dart'
+    show buildBpSummaryFromRecords, sleepFromRecord;
 
 import '../services/ecg_storage_service.dart';
 import '../services/hilo_prv_import.dart';
@@ -64,19 +65,6 @@ final fullSyncListenerProvider = StateProvider<int>((ref) => 0);
 // ---------------------------------------------------------------------------
 // Record → model conversion
 // ---------------------------------------------------------------------------
-
-WellnessData _wellnessFromRecord(WellnessRecord r) => WellnessData(
-  date: r.date,
-  steps: r.steps,
-  activeCalories: r.activeCalories,
-  totalCalories: r.totalCalories,
-  averageStress: r.averageStress,
-  bodyBatteryHighest: r.bodyBatteryHighest,
-  bodyBatteryLowest: r.bodyBatteryLowest,
-  floorsAscended: r.floorsAscended,
-  intensityMinutes: r.intensityMinutes,
-  fitnessAge: r.fitnessAge,
-);
 
 /// The night's heart rate per device that recorded it, from the same places
 /// as the heart-rate chart on the Status page: the stored samples of every
@@ -144,93 +132,6 @@ Future<List<List<(DateTime, double)>>> _nightHeartRate(
     for (final l in bySource.values) l..sort((x, y) => x.$1.compareTo(y.$1)),
   ];
 }
-
-SleepData sleepFromRecord(
-  SleepRecord r, {
-  List<List<(DateTime, double)>> heartRates = const [],
-  String? stageSource,
-}) {
-  final phases = <SleepPhase>[];
-  final json = r.phasesJson;
-  if (json != null) {
-    try {
-      for (final p in (jsonDecode(json) as List).cast<Map<String, dynamic>>()) {
-        phases.add(
-          SleepPhase(
-            DateTime.parse(p['s'] as String).toLocal(),
-            DateTime.parse(p['e'] as String).toLocal(),
-            p['p'] as String,
-          ),
-        );
-      }
-    } catch (_) {}
-  }
-  final hrvCurve = _curve(r.nightCurvesJson, 'hrv');
-  final stressCurve = _curve(r.nightCurvesJson, 'stress');
-  // No stage timeline from the watch (COROS): estimated from its night
-  // curves, matching its stage totals.
-  var estimated = false;
-  if (phases.isEmpty && r.sleepStart != null && r.sleepEnd != null) {
-    phases.addAll(
-      estimateSleepStages(
-        start: r.sleepStart!,
-        end: r.sleepEnd!,
-        deep: Duration(seconds: r.deepSleepSeconds),
-        light: Duration(seconds: r.lightSleepSeconds),
-        rem: Duration(seconds: r.remSleepSeconds),
-        awake: Duration(seconds: r.awakeSleepSeconds),
-        hrv: hrvCurve,
-        stress: stressCurve,
-        heartRates: heartRates,
-      ),
-    );
-    estimated = phases.isNotEmpty;
-  }
-  return SleepData(
-    date: r.date,
-    totalSleep: Duration(seconds: r.totalSleepSeconds),
-    deepSleep: Duration(seconds: r.deepSleepSeconds),
-    remSleep: Duration(seconds: r.remSleepSeconds),
-    lightSleep: Duration(seconds: r.lightSleepSeconds),
-    awakeSleep: Duration(seconds: r.awakeSleepSeconds),
-    sleepScore: r.sleepScore,
-    sleepStart: r.sleepStart,
-    sleepEnd: r.sleepEnd,
-    phases: phases,
-    avgOvernightHrv: r.avgOvernightHrv,
-    sleepNeedSeconds: r.sleepNeedSeconds,
-    hrvCurve: hrvCurve,
-    stressCurve: stressCurve,
-    phasesEstimated: estimated,
-    source: stageSource ?? r.source,
-  );
-}
-
-List<(DateTime, double)> _curve(String? json, String key) {
-  if (json == null) return const [];
-  try {
-    return [
-      for (final p in ((jsonDecode(json) as Map)[key] as List? ?? const []))
-        if (p is List && p.length == 2)
-          (
-            DateTime.fromMillisecondsSinceEpoch((p[0] as num).toInt()),
-            (p[1] as num).toDouble(),
-          ),
-    ];
-  } catch (_) {
-    return const [];
-  }
-}
-
-HrvData _hrvFromRecord(HrvRecord r) => HrvData(
-  date: r.date,
-  lastNightAvg: r.hrvLastNight,
-  weeklyAvg: r.hrvWeeklyAvg,
-  restingHeartRate: r.restingHeartRate,
-  spo2: r.spo2,
-  respirationRate: r.respirationRate,
-  skinTempDelta: r.skinTempDelta,
-);
 
 // ---------------------------------------------------------------------------
 // Simple per-day lookups
@@ -674,92 +575,21 @@ final dayScoresProvider = FutureProvider.family<DayScores, DateTime>((
   ref,
   date,
 ) async {
-  final db = ref.watch(databaseProvider);
   ref.watch(syncStatusListenerProvider);
   final day = dayOf(date);
-
+  // The same scores as on the computer; the phone's night and its blood
+  // pressure (fetched fresh from Aktiia) watched, so they update.
   final hrv = await ref.watch(hrvForDateProvider(day).future);
-  var sleep = await db.getSleepForDate(day);
   final bp = await ref.watch(bpSummaryForDateProvider(day).future);
-  final wellness = await ref.watch(wellnessForDateProvider(day).future);
-  final activities = await db.getActivitiesForDate(day);
-  // Before last night's sleep has synced, fall back to the previous night.
-  if (sleep == null && day == dayOf(DateTime.now())) {
-    sleep = await db.getSleepForDate(day.subtract(const Duration(days: 1)));
-  }
-
+  await ref.watch(wellnessForDateProvider(day).future);
   final profile = await ref.watch(userProfileProvider.future);
-  final age = profile.age?.round() ?? 30;
-  final yesterday = await db.getScoreForDate(
-    day.subtract(const Duration(days: 1)),
-  );
-  final sleepHistory = sleep == null
-      ? const <SleepRecord>[]
-      : await db.getSleepBefore(sleep.date);
-
-  var scores = const ScoreCalculator().calculateAll(
-    date: day,
-    hrv: hrv == null ? null : _hrvFromRecord(hrv),
-    sleep: sleep == null ? null : sleepFromRecord(sleep),
+  return loadDayScores(
+    ref.watch(databaseProvider),
+    day,
+    age: profile.age?.round() ?? 30,
     bp: bp,
-    wellness: wellness == null ? null : _wellnessFromRecord(wellness),
-    activities: activities.map(decodeActivityRecord).toList(),
-    previousLoad: yesterday?.strainScore ?? 0.0,
-    sleepHistory: sleepHistory,
-    sleepOrientation: sleep == null
-        ? null
-        : await loadSleepOrientation(db, sleep),
-    userAge: age,
+    hrv: hrv,
   );
-
-  // Prefer stored values for days synced from other sources.
-  final stored = await db.getScoreForDate(day);
-  if (stored != null) {
-    final storedStrain = (stored.strainScore ?? 0).clamp(0.0, 2000.0);
-    scores = DayScores(
-      date: day,
-      recovery:
-          scores.recovery ??
-          (stored.recoveryScore == null
-              ? null
-              : RecoveryScore(
-                  score: stored.recoveryScore,
-                  recommendation: stored.recommendation ?? 'rest',
-                )),
-      sleep:
-          scores.sleep ??
-          (stored.sleepScore == null
-              ? null
-              : SleepScore(
-                  score: stored.sleepScore!,
-                  duration: Duration.zero,
-                  need: const Duration(hours: 8),
-                  deepPercent: 0,
-                  remPercent: 0,
-                  efficiency: 0,
-                )),
-      strain: StrainScore(
-        score: activities.isNotEmpty
-            ? activities.fold<double>(0, (sum, a) => sum + effectiveLoad(a))
-            : storedStrain,
-        zones: scores.strain.zones,
-      ),
-      bloodPressure: scores.bloodPressure,
-    );
-  }
-  if (stored == null) {
-    scores = DayScores(
-      date: scores.date,
-      recovery: scores.recovery,
-      sleep: scores.sleep,
-      strain: StrainScore(
-        score: activities.fold<double>(0, (sum, a) => sum + effectiveLoad(a)),
-        zones: scores.strain.zones,
-      ),
-      bloodPressure: scores.bloodPressure,
-    );
-  }
-  return scores;
 });
 
 /// Acute/chronic load (ATL 7-day, CTL 42-day EWMA) and the athlete's
