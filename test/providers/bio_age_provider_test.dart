@@ -108,4 +108,39 @@ void main() {
       expect(r.contributions, contains('activity'));
     },
   );
+
+  test('the change over four weeks: the age gap now against the data as it '
+      'stood then', () async {
+    Future<void> rhr(int daysAgo, int bpm) => db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(DateTime(today.year, today.month, today.day - daysAgo)),
+        restingHeartRate: Value(bpm),
+        source: const Value('garmin_api'),
+      ),
+    );
+    // Four weeks ago a resting heart rate of 70, now 50.
+    for (var d = 28; d < 33; d++) {
+      await rhr(d, 70);
+    }
+    for (var d = 0; d < 5; d++) {
+      await rhr(d, 50);
+    }
+    final now = (await container.read(bioAgeProvider.future))!;
+    final change = await container.read(bioAgeChangeProvider.future);
+    expect(change, isNotNull);
+    // 20 bpm less: younger by the resting heart rate's share.
+    expect(change, lessThan(-1));
+    expect(now.contributions['resting_hr'], lessThan(0));
+  });
+
+  test('no change without data four weeks ago', () async {
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(today),
+        restingHeartRate: const Value(50),
+        source: const Value('garmin_api'),
+      ),
+    );
+    expect(await container.read(bioAgeChangeProvider.future), isNull);
+  });
 }

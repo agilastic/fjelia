@@ -11998,4 +11998,32 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get backupWithoutMedia => 'Ilman kuvia ja videoita';
+
+  @override
+  String bioAgeYoungerThan(String years) {
+    return '$years vuotta ikääsi nuorempi';
+  }
+
+  @override
+  String bioAgeOlderThan(String years) {
+    return '$years vuotta ikääsi vanhempi';
+  }
+
+  @override
+  String get bioAgeSameAsAge => 'Kuin ikäsi';
+
+  @override
+  String bioAgeRange(String low, String high) {
+    return 'Vaihteluväli $low–$high vuotta';
+  }
+
+  @override
+  String bioAgeChange4Weeks(String change) {
+    return '$change vuotta 4 viikossa';
+  }
+
+  @override
+  String fitnessAgeLine(String age) {
+    return 'Kuntoikä VO₂maxista: $age';
+  }
 }

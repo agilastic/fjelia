@@ -4922,5 +4922,11 @@
   "backupMediaTitle": "Incloure fotos i vídeos?",
   "backupMediaMessage": "Les teves fotos i vídeos ocupen {size}. Sense ells la còpia és molt més petita. Restaurada en aquest telèfon, es conserven; en un telèfon nou falten.",
   "backupWithMedia": "Amb fotos i vídeos",
-  "backupWithoutMedia": "Sense fotos ni vídeos"
+  "backupWithoutMedia": "Sense fotos ni vídeos",
+  "bioAgeYoungerThan": "{years} anys més jove que la teva edat",
+  "bioAgeOlderThan": "{years} anys per sobre de la teva edat",
+  "bioAgeSameAsAge": "Com la teva edat",
+  "bioAgeRange": "Interval {low}–{high} anys",
+  "bioAgeChange4Weeks": "{change} anys en 4 setmanes",
+  "fitnessAgeLine": "Edat de forma segons el VO₂max: {age}"
 }

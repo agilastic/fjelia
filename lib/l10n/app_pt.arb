@@ -6085,5 +6085,11 @@
   "backupMediaTitle": "Incluir fotos e vídeos?",
   "backupMediaMessage": "As tuas fotos e vídeos ocupam {size}. Sem eles a cópia é muito menor. Restaurada neste telemóvel, mantêm-se; num telemóvel novo faltam.",
   "backupWithMedia": "Com fotos e vídeos",
-  "backupWithoutMedia": "Sem fotos nem vídeos"
+  "backupWithoutMedia": "Sem fotos nem vídeos",
+  "bioAgeYoungerThan": "{years} anos mais novo do que a tua idade",
+  "bioAgeOlderThan": "{years} anos acima da tua idade",
+  "bioAgeSameAsAge": "Como a tua idade",
+  "bioAgeRange": "Intervalo {low}–{high} anos",
+  "bioAgeChange4Weeks": "{change} anos em 4 semanas",
+  "fitnessAgeLine": "Idade física pelo VO₂max: {age}"
 }

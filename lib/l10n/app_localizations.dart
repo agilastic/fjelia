@@ -20408,6 +20408,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without photos and videos'**
   String get backupWithoutMedia;
+
+  /// No description provided for @bioAgeYoungerThan.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years younger than your age'**
+  String bioAgeYoungerThan(String years);
+
+  /// No description provided for @bioAgeOlderThan.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years above your age'**
+  String bioAgeOlderThan(String years);
+
+  /// No description provided for @bioAgeSameAsAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Like your age'**
+  String get bioAgeSameAsAge;
+
+  /// No description provided for @bioAgeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range {low}–{high} years'**
+  String bioAgeRange(String low, String high);
+
+  /// No description provided for @bioAgeChange4Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} years in 4 weeks'**
+  String bioAgeChange4Weeks(String change);
+
+  /// No description provided for @fitnessAgeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness age from VO₂max: {age}'**
+  String fitnessAgeLine(String age);
 }
 
 class _AppLocalizationsDelegate

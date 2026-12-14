@@ -12061,4 +12061,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupWithoutMedia => 'Ohne Fotos und Videos';
+
+  @override
+  String bioAgeYoungerThan(String years) {
+    return '$years Jahre jünger als dein Alter';
+  }
+
+  @override
+  String bioAgeOlderThan(String years) {
+    return '$years Jahre über deinem Alter';
+  }
+
+  @override
+  String get bioAgeSameAsAge => 'Wie dein Alter';
+
+  @override
+  String bioAgeRange(String low, String high) {
+    return 'Spanne $low–$high Jahre';
+  }
+
+  @override
+  String bioAgeChange4Weeks(String change) {
+    return '$change Jahre in 4 Wochen';
+  }
+
+  @override
+  String fitnessAgeLine(String age) {
+    return 'Fitnessalter nach VO₂max: $age';
+  }
 }

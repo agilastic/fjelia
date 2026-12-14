@@ -4955,5 +4955,11 @@
   "backupMediaTitle": "Fotos und Videos einschließen?",
   "backupMediaMessage": "Deine Fotos und Videos belegen {size}. Ohne sie ist das Backup viel kleiner. Auf diesem iPhone wiederhergestellt, bleiben sie erhalten; auf einem neuen Gerät fehlen sie.",
   "backupWithMedia": "Mit Fotos und Videos",
-  "backupWithoutMedia": "Ohne Fotos und Videos"
+  "backupWithoutMedia": "Ohne Fotos und Videos",
+  "bioAgeYoungerThan": "{years} Jahre jünger als dein Alter",
+  "bioAgeOlderThan": "{years} Jahre über deinem Alter",
+  "bioAgeSameAsAge": "Wie dein Alter",
+  "bioAgeRange": "Spanne {low}–{high} Jahre",
+  "bioAgeChange4Weeks": "{change} Jahre in 4 Wochen",
+  "fitnessAgeLine": "Fitnessalter nach VO₂max: {age}"
 }

@@ -4922,5 +4922,11 @@
   "backupMediaTitle": "Medtag fotos og videoer?",
   "backupMediaMessage": "Dine fotos og videoer fylder {size}. Uden dem er backuppen meget mindre. Gendannet på denne telefon bevares de; på en ny telefon mangler de.",
   "backupWithMedia": "Med fotos og videoer",
-  "backupWithoutMedia": "Uden fotos og videoer"
+  "backupWithoutMedia": "Uden fotos og videoer",
+  "bioAgeYoungerThan": "{years} år yngre end din alder",
+  "bioAgeOlderThan": "{years} år over din alder",
+  "bioAgeSameAsAge": "Som din alder",
+  "bioAgeRange": "Spænd {low}–{high} år",
+  "bioAgeChange4Weeks": "{change} år på 4 uger",
+  "fitnessAgeLine": "Fitnessalder ud fra VO₂max: {age}"
 }

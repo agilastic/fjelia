@@ -4922,5 +4922,11 @@
   "backupMediaTitle": "Sisällytetäänkö kuvat ja videot?",
   "backupMediaMessage": "Kuvasi ja videosi vievät {size}. Ilman niitä varmuuskopio on paljon pienempi. Tähän puhelimeen palautettaessa ne säilyvät; uudessa puhelimessa ne puuttuvat.",
   "backupWithMedia": "Kuvien ja videoiden kanssa",
-  "backupWithoutMedia": "Ilman kuvia ja videoita"
+  "backupWithoutMedia": "Ilman kuvia ja videoita",
+  "bioAgeYoungerThan": "{years} vuotta ikääsi nuorempi",
+  "bioAgeOlderThan": "{years} vuotta ikääsi vanhempi",
+  "bioAgeSameAsAge": "Kuin ikäsi",
+  "bioAgeRange": "Vaihteluväli {low}–{high} vuotta",
+  "bioAgeChange4Weeks": "{change} vuotta 4 viikossa",
+  "fitnessAgeLine": "Kuntoikä VO₂maxista: {age}"
 }

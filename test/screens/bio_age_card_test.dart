@@ -77,6 +77,7 @@ void main() {
     bool expanded = true,
     double textScale = 1,
     Size size = const Size(393, 852),
+    double? change,
   }) async {
     setActiveLocale(locale);
     tester.view.devicePixelRatio = 1;
@@ -91,7 +92,10 @@ void main() {
     });
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [bioAgeProvider.overrideWith((ref) async => result)],
+        overrides: [
+          bioAgeProvider.overrideWith((ref) async => result),
+          bioAgeChangeProvider.overrideWith((ref) async => change),
+        ],
         child: MaterialApp(
           theme: AppTheme.dark(),
           locale: locale,
@@ -230,4 +234,25 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the biological age leads, with its range, its change in four '
+      'weeks and the fitness age from VO2max beside it', (tester) async {
+    final r = fixture();
+    await show(tester, r, locale: const Locale('en'), change: -.4);
+    await tester.pumpAndSettle();
+    final gap = r.deltaYears.abs().toStringAsFixed(1);
+    expect(find.text('$gap years younger than your age'), findsOneWidget);
+    final range = tester.widget<Text>(
+      find.byKey(const ValueKey('bio-age-range')),
+    );
+    expect(
+      range.data,
+      contains('Range ${r.rangeLow.round()}–${r.rangeHigh.round()} years'),
+    );
+    expect(range.data, contains('−0.4 years in 4 weeks'));
+    expect(
+      find.textContaining('Fitness age from VO₂max: ${r.fitnessAge.round()}'),
+      findsOneWidget,
+    );
+  });
 }

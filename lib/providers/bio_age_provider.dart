@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fjelia_core/services/bio_age_service.dart';
 import 'package:fjelia_core/services/bio_age_activity.dart';
+import '../db/database.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 import 'user_profile_provider.dart';
@@ -11,12 +12,44 @@ import 'package:fjelia_core/utils/stats.dart';
 final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
   ref.watch(syncStatusListenerProvider);
   final profile = ref.watch(userProfileProvider).valueOrNull;
-  final db = ref.read(databaseProvider);
-  final age = profile?.age;
-  if (profile == null || age == null) return null;
+  if (profile == null) return null;
+  return bioAgeAsOf(ref.read(databaseProvider), profile, DateTime.now());
+});
 
+/// How many years the biological age moved in the last four weeks: the
+/// difference to its age gap ([BioAgeResult.deltaYears]) worked out from the
+/// data as it stood then; negative is younger. Null without data then.
+final bioAgeChangeProvider = FutureProvider<double?>((ref) async {
+  final now = await ref.watch(bioAgeProvider.future);
+  final profile = ref.watch(userProfileProvider).valueOrNull;
+  if (now == null || profile == null) return null;
+  final then = await bioAgeAsOf(
+    ref.read(databaseProvider),
+    profile,
+    DateTime.now().subtract(bioAgeChangeSpan),
+    requireData: true,
+  );
+  if (then == null) return null;
+  return double.parse((now.deltaYears - then.deltaYears).toStringAsFixed(1));
+});
+
+/// How far back [bioAgeChangeProvider] compares.
+const bioAgeChangeSpan = Duration(days: 28);
+
+/// The biological age from the data as it stood at [asOf]: the readings of
+/// the days up to it. With [requireData], null when none of the wearable,
+/// scale or BP readings existed then (the person's profile alone is no
+/// change).
+Future<BioAgeResult?> bioAgeAsOf(
+  AppDatabase db,
+  UserProfile profile,
+  DateTime asOf, {
+  bool requireData = false,
+}) async {
+  final age = profile.age;
+  if (age == null) return null;
   final rhr = median(
-    (await db.getHrvRange(7))
+    (await db.getHrvRange(7, until: asOf))
         .where((h) => h.restingHeartRate != null)
         .map((h) => h.restingHeartRate!.toDouble())
         .toList(),
@@ -24,13 +57,17 @@ final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
   final systolic = median(
     (await db.getRecentBp(
       14,
+      until: asOf,
     )).where((b) => b.systolic > 0).map((b) => b.systolic.toDouble()).toList(),
   );
 
-  final scale = await db.getRenphoRange(90);
+  final scale = await db.getRenphoRange(90, until: asOf);
   final latestScale = scale.isEmpty ? null : scale.last;
 
-  final grips = await db.getGripStrengthRange();
+  final grips = [
+    for (final g in await db.getGripStrengthRange())
+      if (!g.measuredAt.isAfter(asOf)) g,
+  ];
   final latestGrip = grips.isEmpty ? null : grips.last;
   final gripKg = latestGrip == null
       ? null
@@ -39,7 +76,7 @@ final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
           latestGrip.rightKg ?? 0.0,
         ].reduce((a, b) => a > b ? a : b);
 
-  final wellness = await db.getWellnessRange(30);
+  final wellness = await db.getWellnessRange(30, until: asOf);
   final activity = BioAgeActivity.fromDays(
     wellness.map(
       (day) => BioAgeActivityDay(
@@ -48,7 +85,7 @@ final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
         steps: day.steps,
       ),
     ),
-    today: DateTime.now(),
+    today: asOf,
   );
   double? vo2max;
   for (final w in wellness.reversed) {
@@ -64,6 +101,13 @@ final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
     bmi = latestScale!.weight! / (h * h);
   }
 
+  if (requireData &&
+      rhr == null &&
+      systolic == null &&
+      latestScale == null &&
+      wellness.isEmpty) {
+    return null;
+  }
   return estimateBioAge(
     BioAgePerson(
       sex: profile.sex,
@@ -95,4 +139,4 @@ final bioAgeProvider = FutureProvider<BioAgeResult?>((ref) async {
       egfr: profile.eGfr,
     ),
   );
-});
+}

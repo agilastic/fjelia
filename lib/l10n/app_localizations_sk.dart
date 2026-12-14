@@ -12019,4 +12019,32 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get backupWithoutMedia => 'Bez fotiek a videí';
+
+  @override
+  String bioAgeYoungerThan(String years) {
+    return '$years rokov mladší ako tvoj vek';
+  }
+
+  @override
+  String bioAgeOlderThan(String years) {
+    return '$years rokov nad tvojím vekom';
+  }
+
+  @override
+  String get bioAgeSameAsAge => 'Ako tvoj vek';
+
+  @override
+  String bioAgeRange(String low, String high) {
+    return 'Rozpätie $low–$high rokov';
+  }
+
+  @override
+  String bioAgeChange4Weeks(String change) {
+    return '$change rokov za 4 týždne';
+  }
+
+  @override
+  String fitnessAgeLine(String age) {
+    return 'Kondičný vek z VO₂max: $age';
+  }
 }

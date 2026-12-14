@@ -6085,5 +6085,11 @@
   "backupMediaTitle": "Dołączyć zdjęcia i filmy?",
   "backupMediaMessage": "Twoje zdjęcia i filmy zajmują {size}. Bez nich kopia jest znacznie mniejsza. Przywrócone na tym telefonie zostają; na nowym telefonie ich brakuje.",
   "backupWithMedia": "Ze zdjęciami i filmami",
-  "backupWithoutMedia": "Bez zdjęć i filmów"
+  "backupWithoutMedia": "Bez zdjęć i filmów",
+  "bioAgeYoungerThan": "{years} lat mniej niż twój wiek",
+  "bioAgeOlderThan": "{years} lat więcej niż twój wiek",
+  "bioAgeSameAsAge": "Jak twój wiek",
+  "bioAgeRange": "Zakres {low}–{high} lat",
+  "bioAgeChange4Weeks": "{change} lat w 4 tygodnie",
+  "fitnessAgeLine": "Wiek sprawności z VO₂max: {age}"
 }

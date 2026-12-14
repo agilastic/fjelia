@@ -4922,5 +4922,11 @@
   "backupMediaTitle": "Includere foto e video?",
   "backupMediaMessage": "Le tue foto e i tuoi video occupano {size}. Senza di essi il backup è molto più piccolo. Ripristinato su questo telefono restano; su un nuovo telefono mancano.",
   "backupWithMedia": "Con foto e video",
-  "backupWithoutMedia": "Senza foto né video"
+  "backupWithoutMedia": "Senza foto né video",
+  "bioAgeYoungerThan": "{years} anni più giovane della tua età",
+  "bioAgeOlderThan": "{years} anni sopra la tua età",
+  "bioAgeSameAsAge": "Come la tua età",
+  "bioAgeRange": "Intervallo {low}–{high} anni",
+  "bioAgeChange4Weeks": "{change} anni in 4 settimane",
+  "fitnessAgeLine": "Età di fitness dal VO₂max: {age}"
 }

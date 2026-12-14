@@ -6085,5 +6085,11 @@
   "backupMediaTitle": "Foto's en video's meenemen?",
   "backupMediaMessage": "Je foto's en video's nemen {size} in. Zonder is de back-up veel kleiner. Hersteld op deze telefoon blijven ze bewaard; op een nieuwe telefoon ontbreken ze.",
   "backupWithMedia": "Met foto's en video's",
-  "backupWithoutMedia": "Zonder foto's en video's"
+  "backupWithoutMedia": "Zonder foto's en video's",
+  "bioAgeYoungerThan": "{years} jaar jonger dan je leeftijd",
+  "bioAgeOlderThan": "{years} jaar boven je leeftijd",
+  "bioAgeSameAsAge": "Zoals je leeftijd",
+  "bioAgeRange": "Bereik {low}–{high} jaar",
+  "bioAgeChange4Weeks": "{change} jaar in 4 weken",
+  "fitnessAgeLine": "Fitheidsleeftijd uit VO₂max: {age}"
 }

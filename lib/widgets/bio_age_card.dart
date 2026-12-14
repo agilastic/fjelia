@@ -17,10 +17,10 @@ const _band = [Color(0xFF3EE0FF), Color(0xFF9D7BFF), Color(0xFFFF7AD9)];
 const _helps = [mint, Color(0xFF3EE0FF)];
 const _slows = [Color(0xFFFFB13D), Color(0xFFFF7A59)];
 
-/// Fitness age and where life tends to lead, without pretending to know a
-/// year: the fitness age compares VO₂max with age norms; the lifespan is a
-/// band from population statistics and the factors only say which way they
-/// push.
+/// The biological age from all factors (with its ±4-year range and how it
+/// moved in four weeks), the fitness age from VO₂max alone beside it, and
+/// where life tends to lead: a band from population statistics; the factors
+/// say which way they push.
 class BioAgeCard extends ConsumerWidget {
   const BioAgeCard({super.key, this.expanded = false});
   final bool expanded;
@@ -51,16 +51,23 @@ class BioAgeCard extends ConsumerWidget {
               ),
         child: r == null
             ? EmptyState(context.l10n.addYourBirthYearIn)
-            : _Body(r: r, expanded: expanded),
+            : _Body(
+                r: r,
+                change: ref.watch(bioAgeChangeProvider).valueOrNull,
+                expanded: expanded,
+              ),
       ),
     );
   }
 }
 
 class _Body extends StatefulWidget {
-  const _Body({required this.r, required this.expanded});
+  const _Body({required this.r, required this.expanded, this.change});
   final BioAgeResult r;
   final bool expanded;
+
+  /// How the age gap moved in four weeks, in years; null without data then.
+  final double? change;
 
   @override
   State<_Body> createState() => _BodyState();
@@ -100,7 +107,10 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final r = widget.r, l10n = context.l10n;
-    final years = (r.age - r.fitnessAge).round();
+    // The biological age's gap to the calendar age, to a tenth of a year.
+    final gap = r.deltaYears;
+    final years = valueText(gap.abs(), 1);
+    final change = widget.change;
     final lean = switch (r.lean) {
       BioAgeLean.muchYounger => l10n.bioLeanMuchYounger,
       BioAgeLean.younger => l10n.bioLeanYounger,
@@ -114,8 +124,8 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
         Row(
           children: [
             _FitnessOrb(
-              value: r.fitnessAge,
-              atMost20: r.fitnessAge <= 20,
+              value: r.bioAge,
+              atMost20: r.bioAge <= 20,
               progress: _phase(0, .55),
             ),
             const SizedBox(width: 16),
@@ -126,15 +136,37 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
                   GradientTitle(lean, colors: _accent, size: 17),
                   const SizedBox(height: 6),
                   _Pill(
-                    text: years > 0
-                        ? l10n.fitnessYoungerBy(years)
-                        : years < 0
-                        ? l10n.fitnessOlderBy(-years)
-                        : l10n.fitnessSameAsAge,
-                    colors: years >= 0 ? _fit : _slows,
+                    key: const ValueKey('bio-age-gap'),
+                    text: gap <= -.05
+                        ? l10n.bioAgeYoungerThan(years)
+                        : gap >= .05
+                        ? l10n.bioAgeOlderThan(years)
+                        : l10n.bioAgeSameAsAge,
+                    colors: gap <= 0 ? _fit : _slows,
                   ),
                   const SizedBox(height: 6),
                   Text(
+                    [
+                      l10n.bioAgeRange(
+                        valueText(r.rangeLow, 0),
+                        valueText(r.rangeHigh, 0),
+                      ),
+                      if (change != null)
+                        l10n.bioAgeChange4Weeks(
+                          '${change > 0
+                              ? '+'
+                              : change < 0
+                              ? '−'
+                              : '±'}'
+                          '${valueText(change.abs(), 1)}',
+                        ),
+                    ].join(' · '),
+                    key: const ValueKey('bio-age-range'),
+                    style: TextStyle(fontSize: 11, color: muted),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${l10n.fitnessAgeLine(valueText(r.fitnessAge, 0))} · '
                     'VO₂max ${valueText(r.vo2max, 1)} · '
                     '${switch (r.vo2Class) {
                       'Below Avg' => l10n.vo2ClassBelowAvg,
@@ -631,7 +663,7 @@ class _FactorChip extends StatelessWidget {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.text, required this.colors});
+  const _Pill({super.key, required this.text, required this.colors});
   final String text;
   final List<Color> colors;
 

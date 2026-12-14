@@ -6551,5 +6551,16 @@
   "backupMediaMessage": "Your photos and videos take {size}. Without them the backup is much smaller. Restored on this phone, they stay; on a new phone they are missing.",
   "@backupMediaMessage": {"placeholders": {"size": {"type": "String"}}},
   "backupWithMedia": "With photos and videos",
-  "backupWithoutMedia": "Without photos and videos"
+  "backupWithoutMedia": "Without photos and videos",
+  "bioAgeYoungerThan": "{years} years younger than your age",
+  "@bioAgeYoungerThan": {"placeholders": {"years": {"type": "String"}}},
+  "bioAgeOlderThan": "{years} years above your age",
+  "@bioAgeOlderThan": {"placeholders": {"years": {"type": "String"}}},
+  "bioAgeSameAsAge": "Like your age",
+  "bioAgeRange": "Range {low}–{high} years",
+  "@bioAgeRange": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "bioAgeChange4Weeks": "{change} years in 4 weeks",
+  "@bioAgeChange4Weeks": {"placeholders": {"change": {"type": "String"}}},
+  "fitnessAgeLine": "Fitness age from VO₂max: {age}",
+  "@fitnessAgeLine": {"placeholders": {"age": {"type": "String"}}}
 }

@@ -4922,5 +4922,11 @@
   "backupMediaTitle": "Zahrnúť fotky a videá?",
   "backupMediaMessage": "Tvoje fotky a videá zaberajú {size}. Bez nich je záloha oveľa menšia. Obnovené na tomto telefóne zostanú; na novom telefóne chýbajú.",
   "backupWithMedia": "S fotkami a videami",
-  "backupWithoutMedia": "Bez fotiek a videí"
+  "backupWithoutMedia": "Bez fotiek a videí",
+  "bioAgeYoungerThan": "{years} rokov mladší ako tvoj vek",
+  "bioAgeOlderThan": "{years} rokov nad tvojím vekom",
+  "bioAgeSameAsAge": "Ako tvoj vek",
+  "bioAgeRange": "Rozpätie {low}–{high} rokov",
+  "bioAgeChange4Weeks": "{change} rokov za 4 týždne",
+  "fitnessAgeLine": "Kondičný vek z VO₂max: {age}"
 }
