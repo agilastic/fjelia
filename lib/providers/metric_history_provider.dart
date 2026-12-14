@@ -62,9 +62,13 @@ final metricHistoryProvider =
       }
       final all = await db.getHrvRange(365);
       // Night HRV is compared only within one device: the latest night's.
-      final rows = metric == HealthMetric.hrv
-          ? await db.withSameHrvSource(all)
-          : all;
+      // So is the stress: Garmin's and the strap's share a scale, not its
+      // meaning.
+      final rows = switch (metric) {
+        HealthMetric.hrv => await db.withSameHrvSource(all),
+        HealthMetric.stress => await db.withSameStressSource(all),
+        _ => all,
+      };
       return [
         for (final r in rows)
           if ((switch (metric) {

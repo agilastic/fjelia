@@ -287,6 +287,23 @@ final hrv30dProvider = FutureProvider<List<HrvRecord>>((ref) {
   return ref.watch(databaseProvider).getHrvRange(30);
 });
 
+/// The two weeks before [date] for its stress: only days whose stress came
+/// from the same source as [date]'s (Garmin's and the strap's share a scale,
+/// not its meaning).
+final stressSameSourceHistoryProvider =
+    FutureProvider.family<List<HrvRecord>, DateTime>((ref, date) async {
+      ref.watch(syncStatusListenerProvider);
+      final db = ref.watch(databaseProvider);
+      final day = DateTime(date.year, date.month, date.day);
+      return [
+        for (final r in await db.withSameStressSource([
+          ...await db.getHrvRange(15, until: day),
+          ?await db.getHrvForDate(day),
+        ]))
+          if (r.date.isBefore(day)) r,
+      ];
+    });
+
 /// The two weeks before [date] for its night HRV: only nights measured by
 /// the same device as [date]'s, since devices measure HRV differently.
 final hrvSameSourceHistoryProvider =

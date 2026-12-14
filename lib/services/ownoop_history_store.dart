@@ -11,6 +11,7 @@ import 'package:fjelia_core/services/ownoop_framing.dart';
 import 'package:fjelia_core/services/ownoop_night_hrv.dart';
 import 'package:fjelia_core/services/ownoop_sleep.dart';
 import 'package:fjelia_core/services/ownoop_steps.dart';
+import 'package:fjelia_core/services/ownoop_stress.dart';
 import 'package:fjelia_core/services/ownoop_protocol.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:path/path.dart' as p;
@@ -137,8 +138,8 @@ Future<int> deleteOwnoopDataBefore(
 
 /// Raised whenever how the strap's nights are worked out changes: a new
 /// version computes every night once more. 2: the strap's steps per day.
-/// 3: its blood oxygen per night.
-const ownoopNightsAlgoVersion = 3;
+/// 3: its blood oxygen per night. 4: its stress per day.
+const ownoopNightsAlgoVersion = 4;
 
 const _source = 'whoop';
 const _derivation = 'nights';
@@ -412,6 +413,50 @@ Future<int> _importNights(
       'NREM ${d.lightSleep.inMinutes}, awake ${d.awakeSleep.inMinutes})',
     );
   }
+  // Stress per day, the strap's own: its calm blocks against its own nights
+  // before the day, with the variability of the optical windows in them.
+  final calmByDay = <DateTime, List<({DateTime start, double heartRate})>>{};
+  for (final b in read.calm) {
+    final local = b.start.toLocal();
+    (calmByDay[DateTime(local.year, local.month, local.day)] ??= []).add(b);
+  }
+  for (final e in calmByDay.entries) {
+    if (!inCovered(e.key)) continue;
+    final day = e.key, next = DateTime(day.year, day.month, day.day + 1);
+    final nights =
+        await (db.select(db.hrvNightSources)
+              ..where(
+                (t) =>
+                    t.source.equals(_source) & t.date.isSmallerThanValue(day),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.date)]))
+            .get();
+    final base = ownoopStressBaseline([
+      for (final n in nights) (restingHr: n.restingHr, rmssd: n.rmssd),
+    ]);
+    final resting = base.restingHr;
+    if (resting == null) continue;
+    final windows = [
+      for (final w in await db.pulseWindowsOf(_source, day))
+        if (w.start.isBefore(next) && w.prvRmssd != null)
+          (start: w.start, rmssd: w.prvRmssd!),
+    ];
+    final stress = ownoopDayStress(
+      calm: e.value,
+      windows: windows,
+      restingHr: resting,
+      nightRmssd: base.rmssd,
+    );
+    if (stress == null) continue;
+    await db.saveDeviceNight(day, _source, {'stress_level': stress.stress});
+    await db.deriveHrvNight(day);
+    log(
+      '[Ownoop] stress ${day.toIso8601String().substring(0, 10)}: '
+      '${stress.stress.toStringAsFixed(0)} from ${stress.blocks} calm blocks '
+      '(${stress.withPrv} with variability)',
+    );
+  }
+
   // Steps per day, the strap's own, under the body priority. Read from
   // the start of the archive, its first day began before the record did.
   final first = read.firstAt?.toLocal();
@@ -531,6 +576,7 @@ Future<
     List<OwnoopNight> nights,
     List<OwnoopSleep> sleeps,
     Map<DateTime, int> steps,
+    List<({DateTime start, double heartRate})> calm,
     DateTime? firstAt,
   })
 >
@@ -576,6 +622,7 @@ _readNights(
     ),
     sleeps: sleeps,
     steps: ownoopDailySteps(records),
+    calm: ownoopCalmBlocks(records),
     firstAt: records.isEmpty
         ? null
         : records

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/services/ownoop_history_store.dart';
@@ -329,5 +330,59 @@ void main() {
     expect(night.spo2, closeTo(math.exp(log / spots.length), 1e-9));
     expect(night.spo2Min, 92);
     expect((await db.getHrvForDate(night.date))?.spo2, closeTo(95.4, .1));
+  });
+
+  test("the strap's own stress of a day: its calm blocks against its own "
+      'nights, shown under the priority', () async {
+    final day = DateTime(2026, 12, 11);
+    // Three earlier nights: resting 45 bpm.
+    for (var n = 1; n <= 3; n++) {
+      await db.saveDeviceNight(DateTime(2026, 12, 10 - n), 'whoop', {
+        'resting_heart_rate': 45,
+        'hrv_last_night': 40,
+      });
+    }
+    // Their raw history has left the phone: the nights stay as saved.
+    await db.saveDerivationMark(
+      'whoop',
+      'raw_pruned',
+      algoVersion: 1,
+      finalThrough: DateTime(2026, 12, 9, 12),
+    );
+    // Garmin's stress of the day, ranked after the strap.
+    await db.upsertHrv(
+      HrvRecordsCompanion(
+        date: Value(day),
+        stressLevel: const Value(21),
+        source: const Value('garmin_api'),
+      ),
+    );
+    // Half an hour awake and still at 60 bpm.
+    final start = DateTime(2026, 12, 11, 10).toUtc();
+    File('${device.path}/day.json.gz').writeAsBytesSync(
+      gzip.encode(
+        utf8.encode(
+          jsonEncode({
+            'family': 'whoop5',
+            'frames': [
+              for (var s = 0; s < 30 * 60; s++)
+                base64Encode(
+                  ownoopTestHistory(
+                    ownoopArchiveFamily,
+                    at: start.add(Duration(seconds: s)),
+                    heartRate: 60,
+                  ),
+                ),
+            ],
+          }),
+        ),
+      ),
+    );
+    await importOwnoopNights(db, folder, now: DateTime(2026, 12, 11, 12));
+    final own = await (db.select(
+      db.hrvNightSources,
+    )..where((t) => t.source.equals('whoop') & t.date.equals(day))).getSingle();
+    expect(own.stressLevel, closeTo(100 * (15 / 45) / 1.2, .01));
+    expect((await db.getHrvForDate(day))?.stressLevel, closeTo(27.8, .1));
   });
 }

@@ -24,6 +24,8 @@ final healthMonitorTrendsProvider = Provider.family<HealthTrends, DateTime>((
   // HRV only against nights of the same device as this one's.
   final sameDevice =
       ref.watch(hrvSameSourceHistoryProvider(date)).valueOrNull ?? const [];
+  final sameStress =
+      ref.watch(stressSameSourceHistoryProvider(date)).valueOrNull ?? const [];
   double? delta(
     double? Function(HrvRecord) read, {
     double noise = 0,
@@ -46,7 +48,7 @@ final healthMonitorTrendsProvider = Provider.family<HealthTrends, DateTime>((
     hrv: delta((r) => r.hrvLastNight, from: sameDevice),
     spo2: delta((r) => r.spo2, noise: 1),
     resp: delta((r) => r.respirationRate, noise: .5),
-    stress: delta((r) => r.stressLevel, noise: 5),
+    stress: delta((r) => r.stressLevel, noise: 5, from: sameStress),
     skinTemp: delta((r) => r.skinTempDelta, noise: .2),
   );
 });

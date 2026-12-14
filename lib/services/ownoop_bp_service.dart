@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 import 'package:fjelia_core/services/ownoop_bp.dart';
@@ -124,11 +125,11 @@ Future<int> _updatePulseWindows(
     return [
       for (final slot in const ['A', 'B'])
         for (final w in ownoopBpRecordings(frames, slot: slot))
-          if (!w.start.isBefore(from)) (slot, w.start, w.shape!),
+          if (!w.start.isBefore(from)) (slot, w.start, w.shape!, w.prv),
     ];
   });
   await db.savePulseWindows(_source, from, [
-    for (final (slot, start, s) in windows)
+    for (final (slot, start, s, prv) in windows)
       PulseWindowsCompanion.insert(
         source: _source,
         slot: slot,
@@ -140,6 +141,7 @@ Future<int> _updatePulseWindows(
         width75: s.width75,
         beats: s.beats,
         clarity: s.clarity,
+        prvRmssd: Value(prv),
       ),
   ]);
   await db.forgetPulseWindows(_source, since);
@@ -178,6 +180,7 @@ Future<Map<String, List<BpRecording>>> loadOwnoopBpWindows(
         id: 'ownoop-${w.slot}-${w.start.millisecondsSinceEpoch}',
         start: w.start,
         night: false,
+        prv: w.prvRmssd,
         shape: PulseShape(
           heartRate: w.heartRate,
           upSlope: w.upSlope,

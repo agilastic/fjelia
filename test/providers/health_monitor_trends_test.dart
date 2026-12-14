@@ -30,19 +30,24 @@ void main() {
   final today = DateTime(2026, 11, 14);
   Future<HealthTrends> trends(
     HrvRecord current,
-    List<HrvRecord> history,
-  ) async {
+    List<HrvRecord> history, {
+    List<HrvRecord>? sameStress,
+  }) async {
     final container = ProviderContainer(
       overrides: [
         hrvForDateProvider.overrideWith((ref, date) async => current),
         hrvRangeProvider.overrideWith((ref, days) async => history),
         hrvSameSourceHistoryProvider.overrideWith((ref, date) async => history),
+        stressSameSourceHistoryProvider.overrideWith(
+          (ref, date) async => sameStress ?? history,
+        ),
       ],
     );
     addTearDown(container.dispose);
     await container.read(hrvForDateProvider(today).future);
     await container.read(hrvRangeProvider(15).future);
     await container.read(hrvSameSourceHistoryProvider(today).future);
+    await container.read(stressSameSourceHistoryProvider(today).future);
     return container.read(healthMonitorTrendsProvider(today));
   }
 
@@ -65,6 +70,16 @@ void main() {
     expect(t.spo2, 0);
     expect(t.resp, 0);
     expect(t.stress, 0);
+  });
+
+  test("stress is compared only with days of its own source's", () async {
+    // The days before were another source's: no comparison.
+    final t = await trends(
+      _row(today, stress: 60),
+      history,
+      sameStress: const [],
+    );
+    expect(t.stress, isNull);
   });
 
   test('a clear change shows its direction', () async {

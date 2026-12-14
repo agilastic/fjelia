@@ -27,6 +27,11 @@ final healthMonitorAlertsProvider =
         for (final r in await db.withSameHrvSource([...rows, ?current]))
           if (r.date.isBefore(end)) r,
       ];
+      // Stress too: only days of the same source as this one's.
+      final stressHistory = [
+        for (final r in await db.withSameStressSource([...rows, ?current]))
+          if (r.date.isBefore(end)) r,
+      ];
       final alerts = <HealthMetric>{};
       void check(HealthMetric metric, num? value, Iterable<num?> readings) {
         if (outsideExpandedMetricRange(
@@ -57,7 +62,7 @@ final healthMonitorAlertsProvider =
       check(
         HealthMetric.stress,
         current?.stressLevel,
-        history.map((r) => r.stressLevel),
+        stressHistory.map((r) => r.stressLevel),
       );
       check(
         HealthMetric.skinTemperature,
