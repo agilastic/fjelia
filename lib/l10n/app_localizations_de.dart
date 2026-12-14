@@ -11313,10 +11313,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hiloResearchTitle => '24-h-Blutdruckmessung (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod und Manschette messen zweimal gemeinsam, eine Minute auseinander; die Manschette pumpt von selbst auf, und beide Werte werden gemittelt. Alles bleibt auf diesem Telefon, nichts wird an Hilo gesendet. Sitz vor einer Messung ein paar Minuten still.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Auf diesem Telefon gespeichert: $count';
   }

@@ -5894,7 +5894,6 @@
   "hiloCalibrationSignal": "Beweging of een zwak signaal gedetecteerd. Controleer de pasvorm, zit stil en probeer opnieuw.",
   "hiloCalibrationError": "De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.",
   "hiloResearchTitle": "24-uurs bloeddrukmeting (offline)",
-  "hiloResearchIntro": "Pod en manchet meten samen twee keer, een minuut na elkaar; de manchet pompt zichzelf op en de twee metingen worden gemiddeld. Alles blijft op deze telefoon, er wordt niets naar Hilo gestuurd. Zit een paar minuten stil voordat je meet.",
   "hiloResearchCount": "Opgeslagen op deze telefoon: {count}",
   "hiloResearchMeasure": "Nu meten",
   "hiloResearchSaved": "Opgeslagen op deze telefoon.",

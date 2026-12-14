@@ -4731,7 +4731,6 @@
   "hiloCalibrationSignal": "Liikettä tai heikko signaali havaittu. Tarkista istuvuus, pysy paikallasi ja yritä uudelleen.",
   "hiloCalibrationError": "Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.",
   "hiloResearchTitle": "24 h verenpaineen mittaus (offline)",
-  "hiloResearchIntro": "Pod ja mansetti mittaavat yhdessä kahdesti minuutin välein; mansetti täyttyy itsestään ja lukemista lasketaan keskiarvo. Kaikki pysyy tässä puhelimessa, Hilolle ei lähetetä mitään. Istu paikallasi muutama minuutti ennen mittausta.",
   "hiloResearchCount": "Tallennettu tähän puhelimeen: {count}",
   "hiloResearchMeasure": "Mittaa nyt",
   "hiloResearchSaved": "Tallennettu tähän puhelimeen.",

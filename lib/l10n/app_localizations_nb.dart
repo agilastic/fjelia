@@ -11219,10 +11219,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get hiloResearchTitle => '24-timers blodtrykksmåling (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod og mansjett måler sammen to ganger med ett minutts mellomrom; mansjetten pumper seg opp selv, og de to målingene midles. Alt blir på denne telefonen, ingenting sendes til Hilo. Sitt stille noen minutter før du måler.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Lagret på denne telefonen: $count';
   }

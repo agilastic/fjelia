@@ -634,8 +634,6 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l10n.hiloResearchIntro),
-                  const SizedBox(height: 12),
                   if (single)
                     OutlinedButton(
                       key: const ValueKey('hilo-now-cancel'),

@@ -11300,10 +11300,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hiloResearchTitle => 'Medição da pressão de 24 h (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'O pod e a braçadeira medem juntos duas vezes, com um minuto de intervalo; a braçadeira enche sozinha e as duas leituras são combinadas numa média. Tudo fica neste telemóvel, nada é enviado para a Hilo. Fica quieto alguns minutos antes de medir.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Guardadas neste telemóvel: $count';
   }

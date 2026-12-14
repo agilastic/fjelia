@@ -19257,12 +19257,6 @@ abstract class AppLocalizations {
   /// **'24 h BP measurement (offline)'**
   String get hiloResearchTitle;
 
-  /// No description provided for @hiloResearchIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Pod and cuff measure together twice, a minute apart; the cuff inflates by itself and the two readings are averaged. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.'**
-  String get hiloResearchIntro;
-
   /// No description provided for @hiloResearchCount.
   ///
   /// In en, this message translates to:

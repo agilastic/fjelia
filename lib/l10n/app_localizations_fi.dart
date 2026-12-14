@@ -11255,10 +11255,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hiloResearchTitle => '24 h verenpaineen mittaus (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod ja mansetti mittaavat yhdessä kahdesti minuutin välein; mansetti täyttyy itsestään ja lukemista lasketaan keskiarvo. Kaikki pysyy tässä puhelimessa, Hilolle ei lähetetä mitään. Istu paikallasi muutama minuutti ennen mittausta.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Tallennettu tähän puhelimeen: $count';
   }

@@ -11265,10 +11265,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get hiloResearchTitle => '24-hodinové meranie tlaku (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod a manžeta merajú spolu dvakrát, s odstupom jednej minúty; manžeta sa nafúkne sama a z oboch hodnôt sa vypočíta priemer. Všetko zostáva v tomto telefóne, nič sa neposiela do Hilo. Pred meraním pár minút pokojne seď.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Uložené v tomto telefóne: $count';
   }

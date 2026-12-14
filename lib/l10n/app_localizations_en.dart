@@ -11225,10 +11225,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiloResearchTitle => '24 h BP measurement (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod and cuff measure together twice, a minute apart; the cuff inflates by itself and the two readings are averaged. Everything stays on this phone, nothing is sent to Hilo. Sit still for a few minutes before you measure.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Stored on this phone: $count';
   }

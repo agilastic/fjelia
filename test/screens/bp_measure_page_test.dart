@@ -128,6 +128,15 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('no description of measuring pod and cuff twice: the page '
+      'says each choice\'s rounds itself', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(tester, service, devices: (pod: 'Hilo 1234', cuff: 'Hilo Cuff'));
+    expect(find.textContaining('measure together twice'), findsNothing);
+    expect(find.textContaining('a minute apart'), findsNothing);
+  });
+
   testWidgets('another cuff with the pod along: three rounds, typed in', (
     tester,
   ) async {

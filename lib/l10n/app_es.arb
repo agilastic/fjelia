@@ -4731,7 +4731,6 @@
   "hiloCalibrationSignal": "Se detectó movimiento o una señal débil. Revisa el ajuste, permanece quieto e inténtalo de nuevo.",
   "hiloCalibrationError": "No se pudo completar la calibración. Comprueba Bluetooth, la conexión a internet y ambos dispositivos e inténtalo de nuevo.",
   "hiloResearchTitle": "Medición de presión de 24 h (sin conexión)",
-  "hiloResearchIntro": "El pod y el manguito miden juntos dos veces, con un minuto de separación; el manguito se infla solo y se promedian las dos lecturas. Todo se queda en este teléfono, no se envía nada a Hilo. Quédate quieto unos minutos antes de medir.",
   "hiloResearchCount": "Guardadas en este teléfono: {count}",
   "hiloResearchMeasure": "Medir ahora",
   "hiloResearchSaved": "Guardada en este teléfono.",

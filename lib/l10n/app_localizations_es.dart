@@ -11288,10 +11288,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hiloResearchTitle => 'Medición de presión de 24 h (sin conexión)';
 
   @override
-  String get hiloResearchIntro =>
-      'El pod y el manguito miden juntos dos veces, con un minuto de separación; el manguito se infla solo y se promedian las dos lecturas. Todo se queda en este teléfono, no se envía nada a Hilo. Quédate quieto unos minutos antes de medir.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Guardadas en este teléfono: $count';
   }

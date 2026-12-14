@@ -4764,7 +4764,6 @@
   "hiloCalibrationSignal": "Bewegung oder schlechtes Signal erkannt. Prüfe den Sitz, halte dich ruhig und versuche es erneut.",
   "hiloCalibrationError": "Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.",
   "hiloResearchTitle": "24-h-Blutdruckmessung (offline)",
-  "hiloResearchIntro": "Pod und Manschette messen zweimal gemeinsam, eine Minute auseinander; die Manschette pumpt von selbst auf, und beide Werte werden gemittelt. Alles bleibt auf diesem Telefon, nichts wird an Hilo gesendet. Sitz vor einer Messung ein paar Minuten still.",
   "hiloResearchCount": "Auf diesem Telefon gespeichert: {count}",
   "hiloResearchMeasure": "Jetzt messen",
   "hiloResearchSaved": "Auf diesem Telefon gespeichert.",

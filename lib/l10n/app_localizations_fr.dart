@@ -11312,10 +11312,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hiloResearchTitle => 'Mesure de tension sur 24 h (hors ligne)';
 
   @override
-  String get hiloResearchIntro =>
-      'Le pod et le brassard mesurent ensemble deux fois, à une minute d’intervalle ; le brassard se gonfle tout seul et les deux valeurs sont moyennées. Tout reste sur ce téléphone, rien n’est envoyé à Hilo. Reste immobile quelques minutes avant de mesurer.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Enregistrées sur ce téléphone : $count';
   }

@@ -4731,7 +4731,6 @@
   "hiloCalibrationSignal": "S’ha detectat moviment o un senyal feble. Revisa l’ajust, queda’t quiet i torna-ho a provar.",
   "hiloCalibrationError": "No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.",
   "hiloResearchTitle": "Mesura de pressió de 24 h (sense connexió)",
-  "hiloResearchIntro": "El pod i el braçalet mesuren junts dues vegades, amb un minut de diferència; el braçalet s’infla sol i es fa la mitjana de les dues lectures. Tot es queda en aquest telèfon, no s’envia res a Hilo. Estigues quiet uns minuts abans de mesurar.",
   "hiloResearchCount": "Desades en aquest telèfon: {count}",
   "hiloResearchMeasure": "Mesura ara",
   "hiloResearchSaved": "Desada en aquest telèfon.",

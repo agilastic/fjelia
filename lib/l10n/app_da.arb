@@ -4731,7 +4731,6 @@
   "hiloCalibrationSignal": "Bevægelse eller svagt signal registreret. Kontroller placeringen, sid stille, og prøv igen.",
   "hiloCalibrationError": "Kalibreringen kunne ikke afsluttes. Kontroller Bluetooth, internetforbindelsen og begge enheder, og prøv igen.",
   "hiloResearchTitle": "24-timers blodtryksmåling (offline)",
-  "hiloResearchIntro": "Pod og manchet måler sammen to gange med et minuts mellemrum; manchetten pumper selv op, og de to målinger midles. Alt bliver på denne telefon, intet sendes til Hilo. Sid stille et par minutter, før du måler.",
   "hiloResearchCount": "Gemt på denne telefon: {count}",
   "hiloResearchMeasure": "Mål nu",
   "hiloResearchSaved": "Gemt på denne telefon.",

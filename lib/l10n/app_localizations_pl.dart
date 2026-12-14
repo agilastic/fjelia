@@ -11321,10 +11321,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hiloResearchTitle => '24-godzinny pomiar ciśnienia (offline)';
 
   @override
-  String get hiloResearchIntro =>
-      'Pod i mankiet mierzą razem dwa razy, w odstępie minuty; mankiet pompuje się sam, a oba wyniki są uśredniane. Wszystko zostaje na tym telefonie, nic nie jest wysyłane do Hilo. Posiedź spokojnie kilka minut przed pomiarem.';
-
-  @override
   String hiloResearchCount(int count) {
     return 'Zapisane na tym telefonie: $count';
   }
