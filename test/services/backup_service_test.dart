@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fjelia/db/database.dart';
+import 'package:fjelia_data/sync.dart';
 import 'package:fjelia/services/backup_service.dart';
 import 'package:fjelia/config/free_ai.dart';
 import 'package:fjelia/services/ai_coach_settings.dart';
@@ -126,6 +127,46 @@ void main() {
       expect(await store.readFreeAiInstallationId(), destinationId);
     },
   );
+
+  test('a restore keeps the sync ids, so a paired computer gets no second '
+      'copy; samples are stored packed', () async {
+    await db.installSync();
+    await db.upsertHrv(
+      HrvRecordsCompanion.insert(date: DateTime(2026, 12, 12)),
+    );
+    await db
+        .into(db.activityRecords)
+        .insert(
+          ActivityRecordsCompanion.insert(
+            activityId: 'ride',
+            name: 'Ride',
+            type: 'cycling',
+            startDate: DateTime(2026, 12, 1, 9),
+            durationSeconds: 60,
+            metricsJson: Value(
+              jsonEncode([
+                for (var t = 0; t < 60; t++) {'t': t, 'hr': 120},
+              ]),
+            ),
+          ),
+        );
+    final ids = {
+      for (final r in await db.syncRowIdsForBackup())
+        (r['record_table'], r['row_id']): r['sync_id'],
+    };
+    final file = await BackupService(db).export(directory: dir);
+    await BackupService(db).restore(await file.readAsBytes());
+    expect({
+      for (final r in await db.syncRowIdsForBackup())
+        (r['record_table'], r['row_id']): r['sync_id'],
+    }, ids);
+    final raw = await db
+        .customSelect('SELECT metrics_json AS m FROM activity_records')
+        .getSingle();
+    expect(raw.read<String>('m'), startsWith('fj1:'));
+    final row = await db.select(db.activityRecords).getSingle();
+    expect((jsonDecode(row.metricsJson!) as List).length, 60);
+  });
 
   test('a schema 63 JSON backup has no plan log and no memory cards', () async {
     await db.saveCoachMemory(

@@ -11,6 +11,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:fjelia_data/sync.dart';
+
 import '../db/database.dart';
 
 import 'package:fjelia_core/models/backup_restore.dart';
@@ -279,6 +281,9 @@ class BackupService {
         'tables': tables,
         'settings': settings,
         'preferences': preferences,
+        // The ids the other devices know the records by: a restore keeps
+        // them, so a paired computer gets no second copy.
+        'syncRowIds': await db.syncRowIdsForBackup(),
       }),
     );
     final dir = directory ?? await getTemporaryDirectory();
@@ -631,6 +636,16 @@ class BackupService {
       // updates as part of the transaction so open views see committed data.
       db.markTablesUpdated(db.allTables);
     });
+    // The records keep the sync ids of the backup (one without them, or a
+    // database file, gives new ones); routes and samples of an older backup
+    // are packed as this version stores them.
+    final ids = payload['syncRowIds'];
+    if (ids is List) {
+      await db.keepSyncRowIds([
+        for (final r in ids) Map<String, Object?>.from(r as Map),
+      ]);
+    }
+    await db.packActivitySeries();
     onProgress?.call(
       BackupRestoreProgress(
         tr.restoringSettings,
