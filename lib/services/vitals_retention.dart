@@ -186,6 +186,9 @@ class VitalsRetentionService {
     // them (each merge above leaves one per reading).
     final deletions = await db.forgetDeliveredDeletions();
     if (deletions > 0) log('[Retention] sync log deletions -$deletions');
+    // The space of what went back to the disk, when there is much of it.
+    final freed = await db.compactIfWasteful();
+    if (freed > 0) log('[Retention] compacted ${freed >> 20} MB');
     if (bpRemoved + hrRemoved > 0) {
       log(
         '[Retention] thinned before $until: '
