@@ -424,7 +424,11 @@ class OwnoopSyncService {
         await _complete!.future;
         _check(generation);
         if (opticalLater) {
-          final check = ownoopWindowCheck(_seconds, now: _clock());
+          final check = ownoopWindowCheck(
+            _seconds,
+            now: _clock(),
+            explain: (detail) => log('[Ownoop] window check: $detail'),
+          );
           _windowCheck = check;
           if (check == OwnoopWindowCheck.go) {
             log('[Ownoop] optical data on (command 107)');

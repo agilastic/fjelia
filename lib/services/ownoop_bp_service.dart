@@ -25,6 +25,10 @@ const ownoopBpDays = 21;
 /// 2: the pulse template finer than 25 Hz ([pulseTemplateOf]).
 const ownoopPulseWindowsVersion = 2;
 
+/// How far before where the last read ended the next one starts: a window
+/// (a few minutes of optical data) may span two files.
+const ownoopPulseWindowsOverlap = Duration(minutes: 10);
+
 /// The strap's source key and the mark of how far its raw files were read
 /// for pulse windows.
 const _source = 'whoop';
@@ -37,8 +41,8 @@ Future<DateTime?> ownoopPulseWindowsThrough(AppDatabase db) async =>
 /// Reads the pulse windows ([ownoopBpRecordings]) of the strap's raw files
 /// of device [deviceKey] not read yet into the [PulseWindows] table, so the
 /// raw files may leave the phone; windows older than [days] days go. Only
-/// files indexed by the night import, from an hour before where the last
-/// read ended (a window may span two files). Returns how many windows were
+/// files indexed by the night import, from [ownoopPulseWindowsOverlap]
+/// before where the last read ended. Returns how many windows were
 /// saved.
 Future<int> updateOwnoopPulseWindows(
   AppDatabase db,
@@ -96,7 +100,7 @@ Future<int> _updatePulseWindows(
   }
   // Never before the oldest raw file still here: windows it cannot read
   // again stay as they are.
-  var from = through?.subtract(const Duration(hours: 1)) ?? since;
+  var from = through?.subtract(ownoopPulseWindowsOverlap) ?? since;
   if (oldest != null && from.isBefore(oldest)) from = oldest;
   if (from.isBefore(since)) from = since;
   final read = [
