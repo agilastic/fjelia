@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 
+import 'package:fjelia_data/sync.dart';
+
 import '../db/database.dart';
 import 'package:fjelia_core/services/bp_hourly.dart' show bpHourlyAfterDays;
 import 'package:fjelia_core/services/data_providers.dart' show bpSourceOfType;
@@ -180,6 +182,10 @@ class VitalsRetentionService {
       before: DateTime(n.year, n.month, n.day - 30),
     );
     if (weather > 0) log('[Retention] weather -$weather');
+    // Deletions every paired device and the relay have: the log forgets
+    // them (each merge above leaves one per reading).
+    final deletions = await db.forgetDeliveredDeletions();
+    if (deletions > 0) log('[Retention] sync log deletions -$deletions');
     if (bpRemoved + hrRemoved > 0) {
       log(
         '[Retention] thinned before $until: '
