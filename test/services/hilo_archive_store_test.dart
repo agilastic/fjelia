@@ -116,6 +116,30 @@ void main() {
   });
 
   test(
+    'night data goes after a week; recordings and newer nights stay',
+    () async {
+      await capture();
+      // A context frame that is part of a recording stays too.
+      store.capture(event(6, 'frame', transfer: 'context', bytes: [3, 4]));
+      await store.flush();
+      final id = await result();
+      final r = recording(id);
+      r['parts'] = [
+        {'sequence': 1, 'start': 1, 'end': 4},
+        {'sequence': 6, 'start': 0, 'end': 2},
+      ];
+      await store.saveRecording(r);
+      // Before the frames came: nothing goes.
+      expect(await store.forgetContext(before: DateTime.utc(2026, 12, 1)), 0);
+      // A week later: the plain context frame goes, nothing else.
+      expect(await store.forgetContext(before: DateTime.utc(2026, 12, 8)), 1);
+      expect(await store.archivedFrames('session-A', 'context'), 1);
+      expect(await store.archivedFrames('session-A', 'raw'), 3);
+      expect(await store.recordingBytes('recording-A'), isNotEmpty);
+    },
+  );
+
+  test(
     'preserves ordered repeated frames, markers, context and buffer ownership',
     () async {
       final buffer = Uint8List.fromList([0, 10, 11, 12]);

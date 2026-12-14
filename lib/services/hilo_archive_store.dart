@@ -640,6 +640,34 @@ class HiloArchiveStore extends ChangeNotifier {
     return rows.single['n'] as int;
   }
 
+  /// Forgets the bracelet's night data (its context frames) received before
+  /// [before]: the nights worked out of it are saved in the app's database
+  /// and final 12 hours after they end. The pulse-wave recordings stay,
+  /// whole: the bracelet's calibration is fitted to them. Returns how many
+  /// frames went.
+  Future<int> forgetContext({required DateTime before}) async {
+    await flush();
+    final cut = before.toUtc().toIso8601String();
+    final rows = await db.rows(
+      '''SELECT COUNT(*) AS n FROM events WHERE transfer = 'context'
+      AND received_at < ? AND NOT EXISTS (SELECT 1 FROM recording_frames p
+      WHERE p.session_id = events.session_id
+      AND p.frame_sequence = events.sequence)''',
+      [Variable(cut)],
+    );
+    final n = rows.single['n'] as int;
+    if (n == 0) return 0;
+    await db.customStatement(
+      '''DELETE FROM events WHERE transfer = 'context' AND received_at < ?
+      AND NOT EXISTS (SELECT 1 FROM recording_frames p
+      WHERE p.session_id = events.session_id
+      AND p.frame_sequence = events.sequence)''',
+      [cut],
+    );
+    notifyListeners();
+    return n;
+  }
+
   /// How many received frames with bytes of [transfer] ('raw' or 'context')
   /// of [session] are written; 0 while anything captured is still unwritten.
   /// An offline sync erases the bracelet only once this covers every frame

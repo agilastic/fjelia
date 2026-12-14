@@ -17,6 +17,10 @@ import 'hilo_sleep_import.dart';
 const hiloPrvAlgoVersion = 1;
 const _derivation = 'prv';
 
+/// How long the bracelet's night data stays in the archive after it came:
+/// well past [hiloNightFinalAfter], so every night is final before it goes.
+const hiloContextKept = Duration(days: 7);
+
 /// How long after a night's end its saved pulse variability may still change.
 const hiloNightFinalAfter = Duration(hours: 12);
 
@@ -142,6 +146,11 @@ Future<bool> importHiloNights(
 }) async {
   final slept = await importHiloSleep(store, db, now: now);
   final prv = await importHiloPrv(store, db, now: now);
+  // Its night data once worked out and final: the archive stays small.
+  final gone = await store.forgetContext(
+    before: (now ?? DateTime.now()).subtract(hiloContextKept),
+  );
+  if (gone > 0) log('[HiloNights] forgot $gone night frames');
   return slept + prv > 0;
 }
 
