@@ -169,4 +169,33 @@ void main() {
     expect(File('${device.path}/a.json.gz').existsSync(), isFalse);
     expect(await starts(), hasLength(2));
   });
+
+  test('windows worked out by an earlier version go: their features are not '
+      'comparable', () async {
+    final old = t0.subtract(const Duration(days: 3));
+    await db.savePulseWindows('whoop', old, [
+      PulseWindowsCompanion.insert(
+        source: 'whoop',
+        slot: 'B',
+        start: old,
+        heartRate: 60,
+        upSlope: 5,
+        peakTime: .3,
+        width50: .5,
+        width75: .3,
+        beats: 20,
+        clarity: .9,
+      ),
+    ]);
+    await db.saveDerivationMark(
+      'whoop',
+      ownoopPulseWindowsMark,
+      algoVersion: ownoopPulseWindowsVersion - 1,
+      inputThrough: old,
+    );
+    addMinute('a', t0);
+    await importOwnoopNights(db, folder, now: now);
+    await updateOwnoopPulseWindows(db, folder, key, now: now);
+    expect(await starts(), [t0, t0.add(const Duration(seconds: 30))]);
+  });
 }

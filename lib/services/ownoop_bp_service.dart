@@ -20,8 +20,10 @@ import 'offline_bp_readings.dart' show bpOfflineType;
 const ownoopBpDays = 21;
 
 /// Raised whenever how the strap's pulse windows are worked out changes: a
-/// new version reads the raw history still on the phone once more.
-const ownoopPulseWindowsVersion = 1;
+/// new version reads the raw history still on the phone once more, and the
+/// windows of an earlier version go: their features are not comparable.
+/// 2: the pulse template finer than 25 Hz ([pulseTemplateOf]).
+const ownoopPulseWindowsVersion = 2;
 
 /// The strap's source key and the mark of how far its raw files were read
 /// for pulse windows.
@@ -50,6 +52,12 @@ Future<int> updateOwnoopPulseWindows(
   final through = mark?.algoVersion == ownoopPulseWindowsVersion
       ? mark?.inputThrough
       : null;
+  if (mark != null && mark.algoVersion != ownoopPulseWindowsVersion) {
+    final gone = await db.forgetPulseWindows(_source, DateTime.utc(9999));
+    log(
+      '[OwnoopBP] $gone pulse windows of version ${mark.algoVersion} removed',
+    );
+  }
   final files = [
     for (final f in await db.archiveFilesOf(_source))
       if (f.name.startsWith('$deviceKey/') && f.lastAt != null) f,
