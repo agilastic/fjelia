@@ -137,7 +137,8 @@ Future<int> deleteOwnoopDataBefore(
 
 /// Raised whenever how the strap's nights are worked out changes: a new
 /// version computes every night once more. 2: the strap's steps per day.
-const ownoopNightsAlgoVersion = 2;
+/// 3: its blood oxygen per night.
+const ownoopNightsAlgoVersion = 3;
 
 const _source = 'whoop';
 const _derivation = 'nights';
@@ -338,7 +339,10 @@ Future<int> _importNights(
   for (final n in nights) {
     reached(n.end);
     final hrv = n.hrv;
-    if (hrv == null && n.restingHr == null && n.skinTempDelta == null) {
+    if (hrv == null &&
+        n.restingHr == null &&
+        n.skinTempDelta == null &&
+        n.spo2 == null) {
       continue;
     }
     await db.upsertHrv(
@@ -347,6 +351,7 @@ Future<int> _importNights(
         hrvLastNight: Value.absentIfNull(hrv?.rmssd),
         restingHeartRate: Value.absentIfNull(n.restingHr?.round()),
         skinTempDelta: Value.absentIfNull(n.skinTempDelta),
+        spo2: Value.absentIfNull(n.spo2),
         source: const Value(_source),
       ),
     );
@@ -356,11 +361,16 @@ Future<int> _importNights(
     if (n.skinTempC case final c?) {
       await db.saveDeviceNight(n.day, _source, {'skin_temp_c': c});
     }
+    if (n.spo2Min case final low?) {
+      await db.saveDeviceNight(n.day, _source, {'spo2_min': low});
+    }
     log(
       '[Ownoop] night ${n.day.toIso8601String().substring(0, 10)}: '
       'HRV ${hrv?.rmssd.toStringAsFixed(0) ?? '–'} ms, resting '
       '${n.restingHr?.toStringAsFixed(0) ?? '–'} bpm, skin '
-      '${n.skinTempC?.toStringAsFixed(2) ?? '–'} °C'
+      '${n.skinTempC?.toStringAsFixed(2) ?? '–'} °C, SpO2 '
+      '${n.spo2?.toStringAsFixed(1) ?? '–'} % (lowest '
+      '${n.spo2Min?.toStringAsFixed(0) ?? '–'})'
       '${n.skinTempDelta == null ? '' : ' (${n.skinTempDelta! >= 0 ? '+' : ''}${n.skinTempDelta!.toStringAsFixed(2)})'}',
     );
     saved++;

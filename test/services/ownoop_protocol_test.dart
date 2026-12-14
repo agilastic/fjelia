@@ -17,6 +17,7 @@ List<int> ownoopTestHistory(
   List<int> rr = const [920, 925],
   int sleepState = 0,
   int? steps,
+  int spo2 = 0,
 }) {
   final header = ownoopHeaderSize(family);
   final bytes = Uint8List(116);
@@ -37,6 +38,7 @@ List<int> ownoopTestHistory(
   }
   if (five) bytes[81 - header] = sleepState << 4;
   if (five && steps != null) data.setUint16(57 - header, steps, Endian.little);
+  if (five) bytes[82 - header] = spo2;
   final gravity = (five ? 45 : 40) - header;
   data.setFloat32(gravity, 0, Endian.little);
   data.setFloat32(gravity + 4, 0, Endian.little);

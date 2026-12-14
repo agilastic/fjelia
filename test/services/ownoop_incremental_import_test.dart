@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
@@ -259,5 +260,74 @@ void main() {
       DateTime(2026, 12, 12): ('whoop', 'steps', 1210.0),
     });
     expect((await db.getWellnessForDate(DateTime(2026, 12, 11)))?.steps, 14400);
+  });
+
+  test("the strap's blood oxygen of a night: the geometric mean of its spot "
+      'measurements and the lowest, as its own night', () async {
+    final bed = DateTime.utc(2026, 12, 10, 22);
+    // Seven hours asleep; a spot measurement of five seconds every 20 min.
+    const spots = [
+      96,
+      97,
+      95,
+      94,
+      96,
+      97,
+      93,
+      95,
+      96,
+      97,
+      95,
+      96,
+      94,
+      92,
+      96,
+      97,
+      95,
+      96,
+      95,
+      96,
+      97,
+    ];
+    File('${device.path}/spo2.json.gz').writeAsBytesSync(
+      gzip.encode(
+        utf8.encode(
+          jsonEncode({
+            'family': 'whoop5',
+            'frames': [
+              for (var s = 0; s < 7 * 3600; s++)
+                base64Encode(
+                  ownoopTestHistory(
+                    ownoopArchiveFamily,
+                    at: bed.add(Duration(seconds: s)),
+                    heartRate: 52,
+                    sleepState: 2,
+                    spo2: s % 1200 < 5 && s ~/ 1200 < spots.length
+                        ? spots[s ~/ 1200]
+                        : s % 1200 == 5
+                        ? 160
+                        : 0,
+                  ),
+                ),
+            ],
+          }),
+        ),
+      ),
+    );
+    await importOwnoopNights(
+      db,
+      folder,
+      now: bed.add(const Duration(hours: 9)),
+    );
+    final [night] = await (db.select(
+      db.hrvNightSources,
+    )..where((t) => t.source.equals('whoop'))).get();
+    var log = 0.0;
+    for (final v in spots) {
+      log += math.log(v);
+    }
+    expect(night.spo2, closeTo(math.exp(log / spots.length), 1e-9));
+    expect(night.spo2Min, 92);
+    expect((await db.getHrvForDate(night.date))?.spo2, closeTo(95.4, .1));
   });
 }
