@@ -77,6 +77,32 @@ void main() {
     expect((await service.run()).bpRemoved, 0);
   });
 
+  test('cached weather older than a month goes', () async {
+    Future<void> weather(String key, DateTime t) => db.upsertWeatherSnapshot(
+      WeatherSnapshotRecordsCompanion.insert(
+        cacheKey: key,
+        source: 'Bright Sky (DWD)',
+        observedAt: t,
+        latitude: 52.3,
+        longitude: 9.8,
+        temperatureC: 10,
+        humidityPct: 80,
+        wetBulbC: 8,
+        rawJson: '{}',
+      ),
+    );
+    await weather('old', at(-40, 9));
+    await weather('new', at(-3, 9));
+    await service.run();
+    expect(
+      [
+        for (final r in await db.select(db.weatherSnapshotRecords).get())
+          r.cacheKey,
+      ],
+      ['new'],
+    );
+  });
+
   test('cuff and manual readings stay, a report reading wins', () async {
     await streamDay(-5);
     await bp(at(-5, 8, 3), 131, type: 'CUFF');

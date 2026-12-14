@@ -175,6 +175,11 @@ class VitalsRetentionService {
     bpRemoved += await db.mergeBpHours(
       before: DateTime(n.year, n.month, n.day - bpHourlyAfterDays),
     );
+    // Cached weather older than a month that no workout needs.
+    final weather = await db.forgetWeatherSnapshots(
+      before: DateTime(n.year, n.month, n.day - 30),
+    );
+    if (weather > 0) log('[Retention] weather -$weather');
     if (bpRemoved + hrRemoved > 0) {
       log(
         '[Retention] thinned before $until: '
