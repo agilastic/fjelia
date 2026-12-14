@@ -46,6 +46,29 @@ Future<int> updateOwnoopPulseWindows(
   String deviceKey, {
   required DateTime now,
   int days = ownoopBpDays,
+}) {
+  // The strap's sync and the blood pressure view ask at the same moment:
+  // the second waits for the read under way instead of reading the same
+  // files again.
+  final running = _windowsRunning;
+  if (running != null) return running;
+  late final Future<int> run;
+  run = _updatePulseWindows(db, archive, deviceKey, now: now, days: days)
+      .whenComplete(() {
+        if (identical(_windowsRunning, run)) _windowsRunning = null;
+      });
+  _windowsRunning = run;
+  return run;
+}
+
+Future<int>? _windowsRunning;
+
+Future<int> _updatePulseWindows(
+  AppDatabase db,
+  Directory archive,
+  String deviceKey, {
+  required DateTime now,
+  required int days,
 }) async {
   final since = now.subtract(Duration(days: days));
   final mark = await db.derivationMark(_source, ownoopPulseWindowsMark);

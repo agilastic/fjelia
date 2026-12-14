@@ -198,4 +198,15 @@ void main() {
     await updateOwnoopPulseWindows(db, folder, key, now: now);
     expect(await starts(), [t0, t0.add(const Duration(seconds: 30))]);
   });
+
+  test('two reads at the same moment read the files once', () async {
+    addMinute('a', t0);
+    await importOwnoopNights(db, folder, now: now);
+    final first = updateOwnoopPulseWindows(db, folder, key, now: now);
+    final second = updateOwnoopPulseWindows(db, folder, key, now: now);
+    // The second is the first's run, not a read of its own.
+    expect(identical(first, second), isTrue);
+    expect(await second, 4);
+    expect(await updateOwnoopPulseWindows(db, folder, key, now: now), 0);
+  });
 }
