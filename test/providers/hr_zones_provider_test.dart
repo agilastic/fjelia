@@ -41,6 +41,29 @@ void main() {
     expect(c.read(hrZonesProvider).cycling.bounds, [112, 126, 139, 151, 166]);
   });
 
+  test(
+    'a sync does not undo Auto-adjust: the watch\'s cycling zones, '
+    'unchanged, leave the athlete\'s; changed on the watch, they win',
+    () async {
+      final c = container();
+      final notifier = c.read(hrZonesProvider.notifier);
+      const watch = [112, 126, 139, 151, 166];
+      const own = [109, 121, 133, 145, 157];
+      await notifier.applyDeviceZones(cycling: watch);
+      await notifier.saveCycling(const HrZones(own));
+      // The next syncs report the same zones: the athlete's stay.
+      await notifier.applyDeviceZones(cycling: watch);
+      await notifier.applyDeviceZones(cycling: watch);
+      expect(c.read(hrZonesProvider).cycling.bounds, own);
+      final book = c.read(hrZonesProvider).book.of('cycling');
+      expect([for (final d in book) d.method], ['device', 'manual']);
+      // Zones changed on the watch are new: they count.
+      const changed = [110, 124, 137, 149, 162];
+      await notifier.applyDeviceZones(cycling: changed);
+      expect(c.read(hrZonesProvider).cycling.bounds, changed);
+    },
+  );
+
   test('stored zones are loaded on the next start', () async {
     final first = container();
     await first

@@ -108,6 +108,14 @@ void main() {
     expect(await HrZoneChangeNotice.forCoach(), isEmpty);
     await zones.saveCycling(const HrZones([100, 120, 132, 142, 150]));
     expect(await HrZoneChangeNotice.forCoach(), isEmpty);
+    // The watch's cycling zones do not undo the athlete's own ...
+    await zones.applyDeviceZones(
+      running: [105, 133, 144, 154, 163],
+      cycling: [95, 123, 133, 143, 150],
+    );
+    expect(await HrZoneChangeNotice.forCoach(), isEmpty);
+    expect(c.read(hrZonesProvider).cycling.bounds, [100, 120, 132, 142, 150]);
+    // ... until they are changed on the watch.
     await zones.applyDeviceZones(
       running: [105, 133, 144, 154, 163],
       cycling: [93, 122, 132, 142, 149],

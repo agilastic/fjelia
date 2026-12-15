@@ -26,10 +26,10 @@ class PowerCurveCard extends ConsumerWidget {
     if (curve == null || curve.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final year = (now ?? DateTime.now()).year;
-    final cp = fitCriticalPower(curve.thisYear);
+    final cp = fitCriticalPower(curve.current);
     final durations = [
       for (final d in powerCurveDurations)
-        if (curve.thisYear.containsKey(d) || curve.lastYear.containsKey(d)) d,
+        if (curve.current.containsKey(d) || curve.previous.containsKey(d)) d,
     ];
     final axis = TextStyle(fontSize: 9, color: fjMuted);
     LineChartBarData line(Map<int, double> values, Color color) =>
@@ -111,8 +111,8 @@ class PowerCurveCard extends ConsumerWidget {
                   ),
                 ),
                 lineBarsData: [
-                  line(curve.lastYear, fjInk30),
-                  line(curve.thisYear, _thisYear),
+                  line(curve.previous, fjInk30),
+                  line(curve.current, _thisYear),
                 ],
               ),
             ),

@@ -35,7 +35,7 @@ void main() {
     await _show(
       tester,
       const PowerCurve(
-        thisYear: {
+        current: {
           5: 900,
           60: 520,
           180: 400,
@@ -44,7 +44,7 @@ void main() {
           1200: 320,
           3600: 290,
         },
-        lastYear: {5: 850, 180: 380, 1200: 300},
+        previous: {5: 850, 180: 380, 1200: 300},
       ),
     );
     expect(find.text('BEST POWER, RIDE'), findsOneWidget);
@@ -61,7 +61,7 @@ void main() {
   });
 
   testWidgets('without a ride with power, no card', (tester) async {
-    await _show(tester, const PowerCurve(thisYear: {}, lastYear: {}));
+    await _show(tester, const PowerCurve(current: {}, previous: {}));
     expect(find.text('BEST POWER, RIDE'), findsNothing);
   });
 

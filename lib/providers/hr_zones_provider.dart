@@ -166,6 +166,7 @@ class HrZonesNotifier extends StateNotifier<HrZonesState> {
   static const _legacyBikeFromDevice = 'hr_zones_cycling_from_device';
   static const _conflictsKey = 'hr_zone_conflicts_v1';
   static const _deviceSchemeKey = 'hr_zones_device_lthr_scheme';
+  static const _deviceSeenKey = 'hr_zones_device_seen_v1';
 
   HrZoneHistory? get _history => _db == null ? null : HrZoneHistory(_db);
 
@@ -391,27 +392,47 @@ class HrZonesNotifier extends StateNotifier<HrZonesState> {
   }
 
   /// Zones set on the athlete's device, per sport; a sport the device has
-  /// no zones of its own for is left out (null).
+  /// no zones of its own for is left out (null). Zones the athlete or a test
+  /// set stay until the device's own zones change (fjelia_views'
+  /// takeDeviceZones): a sync never undoes Auto-adjust or a manual change.
   Future<void> applyDeviceZones({
     List<int>? running,
     List<int>? cycling,
     List<int>? swimming,
     String source = 'device',
   }) async {
+    await loaded;
+    final seen = await _deviceZonesSeen();
     for (final (sport, zones) in [
       ('running', running),
       ('cycling', cycling),
       ('swimming', swimming),
     ]) {
       if (zones == null) continue;
-      await record(
-        sport,
-        zones,
-        method: ZoneMethod.device,
-        source: source,
-        notify: true,
-      );
+      if (takeDeviceZones(state.book, sport, zones, seen: seen[sport])) {
+        await record(
+          sport,
+          zones,
+          method: ZoneMethod.device,
+          source: source,
+          notify: true,
+        );
+      } else {
+        log('[HrZones] $sport: device zones unchanged, the athlete\'s kept');
+      }
+      seen[sport] = zones;
     }
+    await _storage.write(key: _deviceSeenKey, value: jsonEncode(seen));
+  }
+
+  /// What the device reported per sport the last time.
+  Future<Map<String, List<int>>> _deviceZonesSeen() async {
+    final raw = await _storage.read(key: _deviceSeenKey);
+    if (raw == null) return {};
+    return {
+      for (final e in (jsonDecode(raw) as Map<String, dynamic>).entries)
+        e.key: [for (final v in e.value as List) (v as num).toInt()],
+    };
   }
 
   Future<void> saveRunning(
