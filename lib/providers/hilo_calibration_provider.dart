@@ -96,7 +96,7 @@ Future<void> hiloKeepRunning(
   if (!on) {
     await keepScreen(false);
     await background?.stop(owner);
-    log('[HiloAuto] background session off');
+    log('[Background] session off ($owner)');
     return;
   }
   try {
@@ -109,9 +109,9 @@ Future<void> hiloKeepRunning(
       keepAlive: true,
       name: 'Fjelia',
     );
-    log('[HiloAuto] background session on');
+    log('[Background] session on ($owner)');
   } catch (e) {
-    log('[HiloAuto] background session unavailable: ${e.runtimeType}');
+    log('[Background] session unavailable ($owner): ${e.runtimeType}');
     await keepScreen(true);
   }
 }
