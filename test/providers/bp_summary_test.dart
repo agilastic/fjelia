@@ -1,4 +1,7 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fjelia/providers/database_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fjelia/db/database.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
@@ -87,5 +90,32 @@ void main() {
         1,
       );
     });
+  });
+
+  test('a reading stored by any device shows on the card at once, without '
+      'a sync', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final container = ProviderContainer(
+      overrides: [databaseProvider.overrideWithValue(db)],
+    );
+    addTearDown(container.dispose);
+    // An earlier day: no cloud fetch.
+    final sub = container.listen(bpSummaryForDateProvider(day), (_, _) {});
+    addTearDown(sub.close);
+    expect(await container.read(bpSummaryForDateProvider(day).future), isNull);
+    // A cuff over Bluetooth writes a reading.
+    await db.insertBpMeasurements([
+      BpMeasurementsCompanion.insert(
+        measuredAt: DateTime(2026, 11, 12, 7),
+        systolic: 121,
+        diastolic: 79,
+        heartRate: 58,
+        measurementType: const Value('BLE_STANDARD'),
+      ),
+    ]);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    final s = await container.read(bpSummaryForDateProvider(day).future);
+    expect((s?.count, s?.avgSystolic), (1, 121));
   });
 }

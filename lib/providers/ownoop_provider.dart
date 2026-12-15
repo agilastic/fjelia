@@ -10,6 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/ownoop_ble_transport.dart';
+import 'ownoop_bp_provider.dart' show ownoopBpFitProvider, ownoopBpProvider;
 import '../services/ownoop_bp_service.dart'
     show ownoopBpDays, ownoopPulseWindowsThrough, updateOwnoopPulseWindows;
 import '../services/ownoop_history_store.dart';
@@ -324,13 +325,14 @@ class OwnoopActions {
     try {
       final db = ref.read(databaseProvider);
       final directory = await ref.read(ownoopDirectoryProvider)();
-      await updateOwnoopPulseWindows(
+      final windows = await updateOwnoopPulseWindows(
         db,
         directory,
         sha256.convert(utf8.encode(device.id)).toString(),
         now: DateTime.now(),
         days: ownoopBpDays,
       );
+      unawaited(estimateOwnoopBpAfterSync(ref, newWindows: windows));
       await pruneOwnoopRaw(
         db,
         directory,
@@ -387,5 +389,23 @@ class OwnoopActions {
     }
     ref.invalidate(ownoopPairedProvider);
     ref.invalidate(ownoopLastSyncProvider);
+  }
+}
+
+/// After a strap sync that brought [newWindows] pulse windows: its blood
+/// pressure fitted again and the new estimates stored, so the Status card
+/// shows them without the blood pressure page opened. Without new windows
+/// there is nothing new to fit.
+Future<void> estimateOwnoopBpAfterSync(
+  Ref ref, {
+  required int newWindows,
+}) async {
+  if (newWindows <= 0) return;
+  try {
+    // The fit again with the new windows; the estimates follow it.
+    await ref.refresh(ownoopBpFitProvider.future);
+    await ref.read(ownoopBpProvider.future);
+  } catch (e) {
+    log('[OwnoopBP] estimates after sync: ${e.runtimeType}');
   }
 }

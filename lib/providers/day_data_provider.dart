@@ -153,11 +153,25 @@ final wellnessForDateProvider =
       return ref.watch(databaseProvider).getWellnessForDate(date);
     });
 
+/// Counts the changes to the stored blood pressure readings, from any
+/// device or import: what reads them watches it and reads again.
+final bpChangesProvider = StreamProvider<int>((ref) {
+  final db = ref.watch(databaseProvider);
+  var n = 0;
+  return db
+      .tableUpdates(TableUpdateQuery.onTable(db.bpMeasurements))
+      .map((_) => ++n);
+});
+
+/// The day's readings, again as soon as any are stored: a cuff, a bracelet
+/// or the strap synced over Bluetooth shows on the card at once, not only
+/// after the next cloud sync.
 final bpForDateProvider = FutureProvider.family<List<BpMeasurement>, DateTime>((
   ref,
   date,
 ) {
   ref.watch(syncStatusListenerProvider);
+  ref.watch(bpChangesProvider);
   return ref.watch(databaseProvider).getBpForDate(date);
 });
 
