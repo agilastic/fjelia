@@ -84,6 +84,52 @@ void main() {
     },
   );
 
+  test('samples that arrive later are counted: a run first stored without '
+      'heart rate gets its zone time; a full one is left alone', () async {
+    await setZones([100, 130, 145, 160, 170]);
+    await db
+        .into(db.activityRecords)
+        .insert(
+          ActivityRecordsCompanion.insert(
+            activityId: 'late',
+            name: 'Run',
+            type: 'running',
+            startDate: start,
+            durationSeconds: 3600,
+          ),
+        );
+    await run(
+      'full',
+      start.add(const Duration(days: 1)),
+      minutes: 60,
+      bpm: (_) => 150,
+    );
+    await service.update();
+    Future<Map<String, double>> covered() async => {
+      for (final w in await service.workouts()) w.activityId: w.coveredSeconds,
+    };
+    expect((await covered())['late'], 0);
+    // The details come: the empty summary goes and is worked out again.
+    String samples(DateTime at) => jsonEncode([
+      for (var s = 0; s <= 3600; s += 5)
+        {'hr': 150, 't': at.add(Duration(seconds: s)).millisecondsSinceEpoch},
+    ]);
+    await (db.update(db.activityRecords)
+          ..where((t) => t.activityId.equals('late')))
+        .write(ActivityRecordsCompanion(metricsJson: Value(samples(start))));
+    // A full summary stays when its samples are written again.
+    await (db.update(
+      db.activityRecords,
+    )..where((t) => t.activityId.equals('full'))).write(
+      ActivityRecordsCompanion(
+        metricsJson: Value(samples(start.add(const Duration(days: 1)))),
+      ),
+    );
+    expect((await covered()).containsKey('late'), isFalse);
+    expect(await service.update(), 1);
+    expect((await covered())['late'], closeTo(3600, 5));
+  });
+
   test('missing heart rate is missing, never Z1', () async {
     await setZones([100, 130, 145, 160, 170]);
     // A 60-minute run whose strap only recorded the first 40 minutes.
