@@ -13,7 +13,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart' as geo;
 import 'package:fjelia_views/fjelia_views.dart'
-    show ThreadAbout, maxTitleLength;
+    show
+        ActivityExportFormat,
+        ThreadAbout,
+        activityGpx,
+        exportFileName,
+        maxTitleLength;
 import 'package:intl/intl.dart';
 
 import '../planner/session_comments.dart';
@@ -443,12 +448,13 @@ class ActivityDetailSheet extends ConsumerWidget {
                 route: route,
                 pins: pins,
                 exportGpx: (buttonContext) async {
+                  // fjelia-core's GPX: the route with time, elevation, heart
+                  // rate, cadence and power, as on the computer.
                   final file = File(
-                    '${(await getTemporaryDirectory()).path}/activity-${a.startTime.millisecondsSinceEpoch}.gpx',
+                    '${(await getTemporaryDirectory()).path}/'
+                    '${exportFileName(a, ActivityExportFormat.gpx)}',
                   );
-                  await file.writeAsString(
-                    '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Fjelia" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>${a.route.map((p) => '<trkpt lat="${p.lat}" lon="${p.lng}"/>').join()}</trkseg></trk></gpx>',
-                  );
+                  await file.writeAsString(activityGpx(a));
                   if (!buttonContext.mounted) return;
                   final box = buttonContext.findRenderObject() as RenderBox?;
                   await SharePlus.instance.share(
