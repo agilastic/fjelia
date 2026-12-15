@@ -171,6 +171,18 @@ void main() {
       false,
     );
   });
+  test('a run\'s steps a minute go out as strides and come back as steps', () {
+    final c = capture();
+    ingest(c, fix(1));
+    c.snapshot(start.add(const Duration(seconds: 1)), 1000);
+    ingest(c, fix(6, lat: 52.0001));
+    c.snapshot(start.add(const Duration(seconds: 6)), 6000);
+    for (final s in c.samples) {
+      s['cad'] = 172;
+    }
+    final decoded = parseFitActivity(indoorFit(c, bloodPressure: []))!;
+    expect({for (final s in decoded.samples) s['cad']}, {172});
+  });
   test('the real BP provider observes later database inserts', () async {
     final db = AppDatabase(NativeDatabase.memory());
     final container = ProviderContainer(

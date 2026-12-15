@@ -614,6 +614,8 @@ class SyncService {
             'spd': s.speed,
             if (s.elevation != null) 'ele': s.elevation,
             if (s.power != null) 'w': s.power,
+            if (s.cadence != null) 'cad': s.cadence,
+            if (s.temperature != null) 'tmp': s.temperature,
           },
         )
         .toList(),

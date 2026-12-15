@@ -18,13 +18,11 @@ class ActivityHeatCard extends ConsumerWidget {
     final data = ref.watch(activityHeatDetailsProvider(activityId)).valueOrNull;
     final h = data?.context;
     if (h == null) return const SizedBox.shrink();
-    final samples = data!.samples;
-    final temps =
-        samples.map((s) => s.temperatureC).where((v) => v.isFinite).toList()
-          ..sort();
-    final temperature = temps.length < 2
+    final samples = data!.readings;
+    final air = data.air;
+    final temperature = air == null || air.low == air.high
         ? '${valueText(h.temperatureC, 1)} °C'
-        : '${valueText(temps.first, 1)}–${valueText(temps.last, 1)} °C';
+        : '${valueText(air.low, 1)}–${valueText(air.high, 1)} °C';
     final delta = h.scoreAfter - h.scoreBefore;
     final color = h.qualifies ? mint : Colors.redAccent;
     Widget cell(String label, String value) => Container(

@@ -51,6 +51,7 @@ Uint8List indoorFit(
           FtmsMachine.rower => fit.Sport.rowing,
           _ => fit.Sport.fitnessEquipment,
         };
+  final onFoot = sport == fit.Sport.running || sport == fit.Sport.walking;
   final subSport =
       capture.isManual && capture.activityType != 'treadmill_running'
       ? fit.SubSport.generic
@@ -228,10 +229,15 @@ Uint8List indoorFit(
     if ((sample['w'] ?? -1) >= 0) {
       field(fit.RecordMesg.fieldPower, sample['w']?.round());
     }
-    if ((sample['cad'] ?? 255) < 255) {
-      field(fit.RecordMesg.fieldCadence, sample['cad']?.floor());
-      if (sample['cad'] != null) {
-        field(fit.RecordMesg.fieldFractionalCadence, sample['cad']! % 1);
+    // FIT counts one foot on foot: strides a minute, half the steps.
+    final cadence = switch (sample['cad']) {
+      final c? when onFoot => c / 2,
+      final c => c,
+    };
+    if ((cadence ?? 255) < 255) {
+      field(fit.RecordMesg.fieldCadence, cadence?.floor());
+      if (cadence != null) {
+        field(fit.RecordMesg.fieldFractionalCadence, cadence % 1);
       }
     }
     field(

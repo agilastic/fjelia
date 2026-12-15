@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:cupertino_http/cupertino_http.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
@@ -884,58 +885,7 @@ class GarminClient {
           log('[Garmin] GPS points: ${track.length}');
         }
 
-        final descriptors =
-            (json['metricDescriptors'] as List?)
-                ?.cast<Map<String, dynamic>>() ??
-            const [];
-        final rows = (json['activityDetailMetrics'] as List?) ?? const [];
-        // ignore: avoid_print
-        print(
-          '[Garmin] descriptor count: ${descriptors.length}, '
-          'row count: ${rows.length}',
-        );
-
-        final index = <String, int>{};
-        for (final d in descriptors) {
-          final key =
-              (d['key'] ?? d['appDescriptorKey'] ?? d['columnHeaderKey'] ?? '')
-                  as String;
-          final idx =
-              (d['metricsIndex'] ?? d['index'] ?? d['columnIndex']) as int?;
-          if (idx != null) index[key] = idx;
-        }
-        int? first(List<String> keys) {
-          for (final k in keys) {
-            if (index.containsKey(k)) return index[k];
-          }
-          return null;
-        }
-
-        final tsIdx = first(['directTimestamp', 'sumDuration']);
-        final distIdx = first(['directDistance', 'sumDistance']);
-        final hrIdx = first(['directHeartRate']);
-        final speedIdx = first(['directSpeed', 'directGradeAdjustedSpeed']);
-        final eleIdx = first([
-          'directElevation',
-          'directAltitude',
-          'directElevationCorrected',
-          'sumElevationGain',
-        ]);
-        final powerIdx = first(['directPower']);
-        // ignore: avoid_print
-        print(
-          '[Garmin] idx: ts=$tsIdx dist=$distIdx hr=$hrIdx '
-          'spd=$speedIdx ele=$eleIdx pwr=$powerIdx',
-        );
-        samples = _parseMetricRows(
-          rows,
-          distIdx,
-          hrIdx,
-          speedIdx,
-          powerIdx,
-          eleIdx: eleIdx,
-          timestampIdx: first(['directTimestamp']),
-        );
+        samples = samplesFromDetails(json);
         log('[Garmin] samples parsed: ${samples.length}');
       } else {
         // ignore: avoid_print
@@ -1041,7 +991,67 @@ class GarminClient {
   }
 
   /// One sample per detail row that has a distance.
-  List<ActivitySample> _parseMetricRows(
+  /// The samples of an activity's details as Garmin sends them: the
+  /// metric descriptors name each column of the rows.
+  @visibleForTesting
+  static List<ActivitySample> samplesFromDetails(Map<String, dynamic> json) {
+    final descriptors =
+        (json['metricDescriptors'] as List?)?.cast<Map<String, dynamic>>() ??
+        const [];
+    final rows = (json['activityDetailMetrics'] as List?) ?? const [];
+    // ignore: avoid_print
+    print(
+      '[Garmin] descriptor count: ${descriptors.length}, '
+      'row count: ${rows.length}',
+    );
+
+    final index = <String, int>{};
+    for (final d in descriptors) {
+      final key =
+          (d['key'] ?? d['appDescriptorKey'] ?? d['columnHeaderKey'] ?? '')
+              as String;
+      final idx = (d['metricsIndex'] ?? d['index'] ?? d['columnIndex']) as int?;
+      if (idx != null) index[key] = idx;
+    }
+    int? first(List<String> keys) {
+      for (final k in keys) {
+        if (index.containsKey(k)) return index[k];
+      }
+      return null;
+    }
+
+    final tsIdx = first(['directTimestamp', 'sumDuration']);
+    final distIdx = first(['directDistance', 'sumDistance']);
+    final hrIdx = first(['directHeartRate']);
+    final speedIdx = first(['directSpeed', 'directGradeAdjustedSpeed']);
+    final eleIdx = first([
+      'directElevation',
+      'directAltitude',
+      'directElevationCorrected',
+      'sumElevationGain',
+    ]);
+    final powerIdx = first(['directPower']);
+    // ignore: avoid_print
+    print(
+      '[Garmin] idx: ts=$tsIdx dist=$distIdx hr=$hrIdx '
+      'spd=$speedIdx ele=$eleIdx pwr=$powerIdx',
+    );
+    return _parseMetricRows(
+      rows,
+      distIdx,
+      hrIdx,
+      speedIdx,
+      powerIdx,
+      eleIdx: eleIdx,
+      timestampIdx: first(['directTimestamp']),
+      // Steps a minute on foot (the "double" cadence), turns a minute
+      // on the bike; Garmin's run cadence alone counts one foot.
+      cadenceIdx: first(['directDoubleCadence', 'directBikeCadence']),
+      temperatureIdx: first(['directAirTemperature']),
+    );
+  }
+
+  static List<ActivitySample> _parseMetricRows(
     List rows,
     int? distIdx,
     int? hrIdx,
@@ -1049,6 +1059,8 @@ class GarminClient {
     int? powerIdx, {
     int? eleIdx,
     int? timestampIdx,
+    int? cadenceIdx,
+    int? temperatureIdx,
   }) {
     double? valueAt(List values, int? idx) {
       if (idx == null || idx >= values.length) return null;
@@ -1063,6 +1075,8 @@ class GarminClient {
       if (dist == null && timestamp == null) continue;
       final hr = valueAt(values, hrIdx);
       final power = valueAt(values, powerIdx);
+      final cadence = valueAt(values, cadenceIdx);
+      final temperature = valueAt(values, temperatureIdx);
       samples.add(
         ActivitySample(
           distanceMeters: dist ?? 0,
@@ -1071,6 +1085,11 @@ class GarminClient {
           speed: valueAt(values, speedIdx),
           elevation: valueAt(values, eleIdx),
           power: power != null && power > 0 ? power : null,
+          cadence: cadence != null && cadence > 0 ? cadence : null,
+          temperature:
+              temperature != null && temperature > -60 && temperature < 70
+              ? temperature
+              : null,
         ),
       );
     }
