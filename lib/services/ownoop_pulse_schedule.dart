@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fjelia_core/utils/log.dart';
 
 /// The strap's pulse wave around the clock, without its raw data on all the
@@ -11,8 +13,22 @@ class OwnoopPulseSchedule {
     Future<void> Function(Duration)? delay,
     this.keepAwake,
     this.onChange,
+    this.onHung,
+    this.cycleLimit = defaultCycleLimit,
   }) : _now = now ?? DateTime.now,
        _delay = delay ?? Future<void>.delayed;
+
+  /// Called when a window ran past [cycleLimit]: the strap's optical data
+  /// may have been left on.
+  final Future<void> Function()? onHung;
+
+  /// Longest one window may take before the schedule goes on without it.
+  final Duration cycleLimit;
+
+  /// The window, the pod's wait and two syncs with room to spare. A window
+  /// that never ended stopped every later one (16 Dec 2026: none from
+  /// 10:50 to 20:00, the optical data left on all night before).
+  static const defaultCycleLimit = Duration(minutes: 15);
 
   /// One window: the strap's optical data on, [window] long, off again;
   /// true when it went through, null when it was left out (the strap not
@@ -57,7 +73,17 @@ class OwnoopPulseSchedule {
       final at = _now();
       bool? ok = false;
       try {
-        ok = await cycle();
+        ok = await cycle().timeout(cycleLimit);
+      } on TimeoutException {
+        log(
+          '[OwnoopPulse] window still running after '
+          '${cycleLimit.inMinutes} min: going on without it',
+        );
+        try {
+          await onHung?.call();
+        } catch (e) {
+          log('[OwnoopPulse] after a hung window: ${e.runtimeType}');
+        }
       } catch (e) {
         log('[OwnoopPulse] window failed: ${e.runtimeType}');
       }

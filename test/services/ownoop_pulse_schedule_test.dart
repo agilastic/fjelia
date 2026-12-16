@@ -146,4 +146,27 @@ void main() {
       contains((0, 0, 1)),
     );
   });
+
+  test('a window that never ends does not stop the next ones (16 Dec 2026)',
+      () async {
+    var clock = DateTime(2026, 12, 16, 10, 50);
+    var calls = 0, hung = 0;
+    late OwnoopPulseSchedule schedule;
+    schedule = OwnoopPulseSchedule(
+      now: () => clock,
+      delay: (d) async => clock = clock.add(d),
+      cycleLimit: const Duration(milliseconds: 20),
+      onHung: () async => hung++,
+      cycle: () {
+        calls++;
+        if (calls == 3) unawaited(schedule.stop());
+        // The first window hangs, as a sync or the pod check did.
+        return calls == 1 ? Completer<bool?>().future : Future.value(true);
+      },
+    );
+    await schedule.start();
+    expect(calls, 3);
+    expect(hung, 1, reason: 'the optical data may be left on: off next sync');
+    expect(schedule.state.active, isFalse);
+  });
 }

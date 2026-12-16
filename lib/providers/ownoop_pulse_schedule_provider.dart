@@ -18,6 +18,9 @@ export '../services/ownoop_pulse_schedule.dart';
 const ownoopPulseKey = 'ownoop_pulse_schedule';
 const _owner = 'ownoop-pulse';
 
+/// How long a window waits to learn whether the pod is there.
+const ownoopPodCheckLimit = Duration(seconds: 20);
+
 /// Keeps Fjelia running for the strap's windows: the background session
 /// only, never the screen kept on instead (around the clock that would drain
 /// the battery and warm the phone); without the session a window is missed.
@@ -40,6 +43,8 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
           cycle: _window,
           keepAwake: (on) =>
               ownoopKeepRunning(on, ref.read(activityBackgroundProvider)),
+          // Left on by the hung window: the next sync switches it off.
+          onHung: () => ref.read(ownoopActionsProvider).opticalMayBeOn(),
         );
     this.schedule.onChange = (s) {
       if (mounted) state = s;
@@ -93,10 +98,17 @@ class OwnoopPulseNotifier extends StateNotifier<OwnoopPulseState> {
     final optical = ref.read(ownoopOpticalExperimentProvider.notifier);
     final actions = ref.read(ownoopActionsProvider);
     var pod = false;
+    // Listened to while it is awaited: a read of an autoDispose provider's
+    // future may be disposed before it completes, and then never completes
+    // (the windows stopped for the rest of the day). Not known in time:
+    // the window goes on without the pod.
+    final podReady = ref.listen(hiloPodReadyProvider.future, (_, _) {});
     try {
-      pod = await ref.read(hiloPodReadyProvider.future);
+      pod = await podReady.read().timeout(ownoopPodCheckLimit);
     } catch (_) {
       // Without the Hilo service the pod is simply not there.
+    } finally {
+      podReady.close();
     }
     OwnoopWindowCheck? leftOut;
     await runOwnoopWindow(
