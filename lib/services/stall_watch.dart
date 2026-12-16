@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:ui' show FrameTiming;
+
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_data/series_pack.dart' show onSeriesUnpacked;
@@ -26,6 +29,29 @@ class StallWatch {
       final late = now - last - tick;
       last = now;
       if (late >= limit) log('[Stall] UI blocked ${late.inMilliseconds} ms');
+    });
+    // Frames over 16.7 ms, per second: where the time went, the UI's
+    // build or the GPU's raster ("[Frames]"); a scroll that lags with an
+    // idle UI isolate is the raster's.
+    var frames = 0, slow = 0, worstBuild = 0, worstRaster = 0;
+    SchedulerBinding.instance.addTimingsCallback((timings) {
+      for (final t in timings) {
+        frames++;
+        final build = t.buildDuration.inMilliseconds;
+        final raster = t.rasterDuration.inMilliseconds;
+        if (t.totalSpan.inMicroseconds > 16700) slow++;
+        if (build > worstBuild) worstBuild = build;
+        if (raster > worstRaster) worstRaster = raster;
+      }
+    });
+    Timer.periodic(const Duration(seconds: 1), (_) {
+      if (slow > 0) {
+        log(
+          '[Frames] $slow of $frames slow, worst build $worstBuild ms, '
+          'raster $worstRaster ms',
+        );
+      }
+      frames = slow = worstBuild = worstRaster = 0;
     });
     onSeriesUnpacked = (took) {
       final caller = _callerOf(StackTrace.current);
