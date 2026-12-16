@@ -270,10 +270,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hilo-now-average')), findsOneWidget);
     expect(
-      find.text(
-        '1 more measurement with cuff and strap, at least 30 minutes after '
-        'this one',
-      ),
+      // Checks on three days: the level now, then each day once.
+      find.text('3 more measurements with cuff and strap, each on its own day'),
       findsOneWidget,
     );
     expect(
@@ -309,9 +307,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(
-      find.text(
-        '3 more measurements with cuff and strap, at least 30 minutes apart',
-      ),
+      find.text('3 more measurements with cuff and strap, each on its own day'),
       findsOneWidget,
       reason: 'two to teach the remaining five pairs, one to check',
     );

@@ -4911,7 +4911,7 @@
   "bpOwnoopWaiting": "Venter på båndets data …",
   "bpOwnoopDone": "Kalibreret og kontrolleret: båndets blodtryk vises.",
   "bpOwnoopFlat": "Kalibreret, men estimatet varierer endnu ikke. Målinger på andre dage hjælper.",
-  "bpOwnoopSessions": "{count, plural, =1{1 måling mere med manchet og bånd, tidligst 30 minutter efter denne} other{{count} målinger mere med manchet og bånd, mindst 30 minutter imellem}}",
+  "bpOwnoopSessions": "{count, plural, =1{1 måling mere med manchet og bånd, på en dag uden måling endnu} other{{count} målinger mere med manchet og bånd, hver på sin egen dag}}",
   "bpOwnoopTeacher": "Hilo-par: {have} af {need}. De kommer af sig selv, når poden og båndet måler samtidig.",
   "bpOwnoop247": "Ownoop døgnet rundt",
   "bpOwnoop247Hint": "Hver 30. min om dagen, hver 60. min om natten, 2 min ad gangen; en parret Hilo-pod måler med.",

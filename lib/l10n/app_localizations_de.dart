@@ -12010,8 +12010,8 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Noch $count Messungen mit Manschette und Band, mindestens 30 Minuten auseinander',
-      one: 'Noch 1 Messung mit Manschette und Band, frühestens 30 Minuten nach dieser',
+          'Noch $count Messungen mit Manschette und Band, jede an einem eigenen Tag',
+      one: 'Noch 1 Messung mit Manschette und Band, an einem noch nicht gemessenen Tag',
     );
     return '$_temp0';
   }

@@ -11999,8 +11999,8 @@ class AppLocalizationsPt extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Faltam $count medições com braçadeira e pulseira, com pelo menos 30 minutos entre elas',
-      one: 'Falta 1 medição com braçadeira e pulseira, pelo menos 30 minutos depois desta',
+          'Mais $count medições com braçadeira e banda, cada uma num dia diferente',
+      one: 'Mais 1 medição com braçadeira e banda, num dia ainda não medido',
     );
     return '$_temp0';
   }

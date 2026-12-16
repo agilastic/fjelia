@@ -11996,8 +11996,8 @@ class AppLocalizationsCa extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Falten $count mesures amb maniguet i polsera, amb almenys 30 minuts entre elles',
-      one: 'Falta 1 mesura amb maniguet i polsera, com a mínim 30 minuts després d\'aquesta',
+          '$count mesures més amb maneguet i cinta, cadascuna en un dia diferent',
+      one: '1 mesura més amb maneguet i cinta, en un dia encara no mesurat',
     );
     return '$_temp0';
   }

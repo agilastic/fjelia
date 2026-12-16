@@ -6074,7 +6074,7 @@
   "bpOwnoopWaiting": "Wachten op de gegevens van de band…",
   "bpOwnoopDone": "Gekalibreerd en gecontroleerd: de bloeddruk van de band wordt getoond.",
   "bpOwnoopFlat": "Gekalibreerd, maar de schatting varieert nog niet. Metingen op andere dagen helpen.",
-  "bpOwnoopSessions": "{count, plural, =1{Nog 1 meting met manchet en band, minstens 30 minuten na deze} other{Nog {count} metingen met manchet en band, minstens 30 minuten uit elkaar}}",
+  "bpOwnoopSessions": "{count, plural, =1{Nog 1 meting met manchet en band, op een dag die nog niet gemeten is} other{Nog {count} metingen met manchet en band, elk op een eigen dag}}",
   "bpOwnoopTeacher": "Hilo-paren: {have} van {need}. Ze ontstaan vanzelf als de pod en de band tegelijk meten.",
   "bpOwnoop247": "Ownoop de klok rond",
   "bpOwnoop247Hint": "Overdag elke 30 min, 's nachts elke 60 min, telkens 2 min; een gekoppelde Hilo-pod meet mee.",

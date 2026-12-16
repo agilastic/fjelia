@@ -11977,8 +11977,8 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Ancora $count misurazioni con bracciale e fascia, ad almeno 30 minuti di distanza',
-      one: 'Ancora 1 misurazione con bracciale e fascia, almeno 30 minuti dopo questa',
+          'Ancora $count misurazioni con bracciale e fascia, ognuna in un giorno diverso',
+      one: 'Ancora 1 misurazione con bracciale e fascia, in un giorno non ancora misurato',
     );
     return '$_temp0';
   }

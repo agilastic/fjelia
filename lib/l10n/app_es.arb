@@ -4911,7 +4911,7 @@
   "bpOwnoopWaiting": "Esperando los datos de la pulsera…",
   "bpOwnoopDone": "Calibrada y comprobada: se muestra la presión de la pulsera.",
   "bpOwnoopFlat": "Calibrada, pero la estimación aún no varía. Ayudan mediciones de otros días.",
-  "bpOwnoopSessions": "{count, plural, =1{Falta 1 medición con manguito y pulsera, al menos 30 minutos después de esta} other{Faltan {count} mediciones con manguito y pulsera, con al menos 30 minutos entre ellas}}",
+  "bpOwnoopSessions": "{count, plural, =1{1 medición más con manguito y banda, en un día aún no medido} other{{count} mediciones más con manguito y banda, cada una en un día distinto}}",
   "bpOwnoopTeacher": "Pares de Hilo: {have} de {need}. Llegan solos cuando el pod y la pulsera miden a la vez.",
   "bpOwnoop247": "Ownoop a todas horas",
   "bpOwnoop247Hint": "Cada 30 min de día, cada 60 min de noche, 2 min cada vez; un pod Hilo vinculado mide a la vez.",

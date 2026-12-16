@@ -11985,9 +11985,8 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Nog $count metingen met manchet en band, minstens 30 minuten uit elkaar',
-      one: 'Nog 1 meting met manchet en band, minstens 30 minuten na deze',
+      other: 'Nog $count metingen met manchet en band, elk op een eigen dag',
+      one: 'Nog 1 meting met manchet en band, op een dag die nog niet gemeten is',
     );
     return '$_temp0';
   }

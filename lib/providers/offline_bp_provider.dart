@@ -113,9 +113,16 @@ Future<OfflineBp> _estimate(
     // The calibrated estimates become readings, flagged as offline.
     try {
       final kept = await calibrations.load();
-      final stored = await storeOfflineBpReadings(
+      // Corrected by a circumstance of the day once one is proven (step
+      // 3b of the flow in hilo_sync_provider.dart); as estimated otherwise.
+      final corrected = await bpCorrectedEstimates(
         db,
         bp.estimatesV3,
+        archiveCuffs: await store.cuffReadings(),
+      );
+      final stored = await storeOfflineBpReadings(
+        db,
+        corrected,
         calibratedFrom: kept.isEmpty
             ? null
             : kept.map((c) => c.at).reduce((a, b) => a.isBefore(b) ? a : b),

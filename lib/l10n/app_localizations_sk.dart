@@ -11970,8 +11970,10 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ešte $count merania manžetou a náramkom, aspoň 30 minút od seba',
-      one: 'Ešte 1 meranie manžetou a náramkom, najskôr 30 minút po tomto',
+      other: 'Ešte $count meraní s manžetou a pásom, každé v iný deň',
+      many: 'Ešte $count merania s manžetou a pásom, každé v iný deň',
+      few: 'Ešte $count merania s manžetou a pásom, každé v iný deň',
+      one: 'Ešte 1 meranie s manžetou a pásom, v deň, ktorý ešte nebol meraný',
     );
     return '$_temp0';
   }

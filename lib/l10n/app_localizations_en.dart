@@ -11919,8 +11919,8 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count more measurements with cuff and strap, at least 30 minutes apart',
-      one: '1 more measurement with cuff and strap, at least 30 minutes after this one',
+          '$count more measurements with cuff and strap, each on its own day',
+      one: '1 more measurement with cuff and strap, on a day not measured yet',
     );
     return '$_temp0';
   }

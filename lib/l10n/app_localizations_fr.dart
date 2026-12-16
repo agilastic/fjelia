@@ -12014,8 +12014,8 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Encore $count mesures avec brassard et bracelet, à au moins 30 minutes d\'intervalle',
-      one: 'Encore 1 mesure avec brassard et bracelet, au moins 30 minutes après celle-ci',
+          'Encore $count mesures avec brassard et bande, chacune un jour différent',
+      one: 'Encore 1 mesure avec brassard et bande, un jour pas encore mesuré',
     );
     return '$_temp0';
   }

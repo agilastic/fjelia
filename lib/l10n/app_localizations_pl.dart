@@ -12024,9 +12024,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Jeszcze $count pomiary mankietem i opaską, co najmniej 30 minut odstępu',
-      one: 'Jeszcze 1 pomiar mankietem i opaską, najwcześniej 30 minut po tym',
+      other: 'Jeszcze $count pomiaru z mankietem i opaską, każdy innego dnia',
+      many: 'Jeszcze $count pomiarów z mankietem i opaską, każdy innego dnia',
+      few: 'Jeszcze $count pomiary z mankietem i opaską, każdy innego dnia',
+      one: 'Jeszcze 1 pomiar z mankietem i opaską, w dniu jeszcze niemierzonym',
     );
     return '$_temp0';
   }

@@ -4911,7 +4911,7 @@
   "bpOwnoopWaiting": "S'esperen les dades de la polsera…",
   "bpOwnoopDone": "Calibrada i comprovada: es mostra la pressió de la polsera.",
   "bpOwnoopFlat": "Calibrada, però l'estimació encara no varia. Ajuden mesures d'altres dies.",
-  "bpOwnoopSessions": "{count, plural, =1{Falta 1 mesura amb maniguet i polsera, com a mínim 30 minuts després d'aquesta} other{Falten {count} mesures amb maniguet i polsera, amb almenys 30 minuts entre elles}}",
+  "bpOwnoopSessions": "{count, plural, =1{1 mesura més amb maneguet i cinta, en un dia encara no mesurat} other{{count} mesures més amb maneguet i cinta, cadascuna en un dia diferent}}",
   "bpOwnoopTeacher": "Parelles Hilo: {have} de {need}. Arriben soles quan el pod i la polsera mesuren alhora.",
   "bpOwnoop247": "Ownoop tot el dia",
   "bpOwnoop247Hint": "Cada 30 min de dia, cada 60 min de nit, 2 min cada vegada; un pod Hilo vinculat mesura alhora.",

@@ -20340,7 +20340,7 @@ abstract class AppLocalizations {
   /// No description provided for @bpOwnoopSessions.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 more measurement with cuff and strap, at least 30 minutes after this one} other{{count} more measurements with cuff and strap, at least 30 minutes apart}}'**
+  /// **'{count, plural, =1{1 more measurement with cuff and strap, on a day not measured yet} other{{count} more measurements with cuff and strap, each on its own day}}'**
   String bpOwnoopSessions(int count);
 
   /// No description provided for @bpOwnoopTeacher.

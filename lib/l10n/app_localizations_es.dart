@@ -11986,8 +11986,8 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Faltan $count mediciones con manguito y pulsera, con al menos 30 minutos entre ellas',
-      one: 'Falta 1 medición con manguito y pulsera, al menos 30 minutos después de esta',
+          '$count mediciones más con manguito y banda, cada una en un día distinto',
+      one: '1 medición más con manguito y banda, en un día aún no medido',
     );
     return '$_temp0';
   }

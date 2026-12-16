@@ -8,6 +8,14 @@ import 'package:fjelia_core/services/hilo/offline_bp_calibration.dart';
 import 'package:fjelia_core/services/hilo/pulse_rate_variability.dart';
 import 'package:fjelia_core/services/hilo/pulse_shape.dart';
 import 'package:fjelia_core/utils/log.dart';
+import 'package:fjelia_views/fjelia_views.dart'
+    show
+        bpCorrection,
+        bpCorrectionMinDays,
+        bpCorrectionMinGain,
+        bpCovariateSearch,
+        loadBpDayCovariates,
+        loadBpErrorSamples;
 
 import '../db/database.dart';
 import 'hilo_archive_store.dart';
@@ -329,3 +337,73 @@ Future<List<OtherCuffReading>> otherCuffReadings(
         heartRate: r.heartRate > 0 ? r.heartRate : null,
       ),
 ];
+
+/// [estimates] as they are to be stored: corrected by the circumstance of
+/// their day (fjelia_core's bpCorrection) once one has proven, day by day,
+/// that it brings the bracelet's estimates closer to the cuff; as they are
+/// otherwise. The search holds the cuff against these estimates as worked
+/// out (never the stored, corrected ones), so a correction never learns
+/// from itself. Logs where the search stands.
+Future<List<OfflineBpEstimate>> bpCorrectedEstimates(
+  AppDatabase db,
+  List<OfflineBpEstimate> estimates, {
+  List<({DateTime at, int systolic, int diastolic})> archiveCuffs = const [],
+  DateTime? now,
+}) async {
+  if (estimates.isEmpty) return estimates;
+  final at = now ?? DateTime.now();
+  final samples = await loadBpErrorSamples(
+    db,
+    extraCuffs: archiveCuffs,
+    estimates: [
+      for (final e in estimates) (at: e.recording.start, value: e.value),
+    ],
+    now: at,
+  );
+  for (final r in bpCovariateSearch(samples).take(3)) {
+    log(
+      '[BpCorrection] ${r.covariate}: ${r.before.systolic.toStringAsFixed(1)}'
+      ' → ${r.after.systolic.toStringAsFixed(1)} mmHg over ${r.days} days '
+      '(r ${r.correlation.toStringAsFixed(2)})',
+    );
+  }
+  final correction = bpCorrection(samples);
+  if (correction == null) {
+    final days = {
+      for (final s in samples)
+        DateTime(s.at.toLocal().year, s.at.toLocal().month, s.at.toLocal().day),
+    }.length;
+    log(
+      days < bpCorrectionMinDays
+          ? '[BpCorrection] none yet: cuff beside an estimate on $days days, '
+                '$bpCorrectionMinDays needed'
+          : '[BpCorrection] none proven: no circumstance brought the estimates '
+                '${bpCorrectionMinGain.toStringAsFixed(1)} mmHg closer over '
+                '$days days',
+    );
+    return estimates;
+  }
+  final first = estimates
+      .map((e) => e.recording.start)
+      .reduce((a, b) => a.isBefore(b) ? a : b);
+  final days = await loadBpDayCovariates(db, from: first, to: at);
+  log(
+    '[BpCorrection] by ${correction.covariate}: '
+    '${correction.result.gain.toStringAsFixed(1)} mmHg closer over '
+    '${correction.result.days} days',
+  );
+  return [
+    for (final e in estimates)
+      OfflineBpEstimate(
+        e.recording,
+        correction.apply(
+          e.value,
+          days[DateTime(
+            e.recording.start.toLocal().year,
+            e.recording.start.toLocal().month,
+            e.recording.start.toLocal().day,
+          )]?[correction.covariate],
+        ),
+      ),
+  ];
+}

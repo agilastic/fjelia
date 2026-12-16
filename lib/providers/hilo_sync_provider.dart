@@ -72,6 +72,12 @@ final hiloBleConnectedProvider = FutureProvider<bool>(
 //    frozen calibration (fjelia_core's offline BP model);
 //    storeOfflineBpReadings (offline_bp_readings.dart) writes the new ones
 //    to bp_measurements as OFFLINE (source hilo_ble, kind derived).
+//    Before storing, bpCorrectedEstimates (offline_bp_service.dart, step
+//    3b) holds every cuff reading against the estimate as worked out and
+//    looks at the day's circumstances (fjelia_core's bp_correction.dart:
+//    night HRV, resting HR, night stress, sleep, training load …); one
+//    that has proven itself day by day corrects the estimates. "[BpCorrection]"
+//    in the log says where the search stands.
 // 4. bp_measurements is what the Status card, the blood pressure page, the
 //    sync to the Mac and retention (vitals_retention.dart: hourly means
 //    after a week) read. Nothing reads the archive for the readings shown.

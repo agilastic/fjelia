@@ -11948,8 +11948,8 @@ class AppLocalizationsFi extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Vielä $count mittausta mansetilla ja rannekkeella, vähintään 30 minuutin välein',
-      one: 'Vielä 1 mittaus mansetilla ja rannekkeella, aikaisintaan 30 minuuttia tämän jälkeen',
+          'Vielä $count mittausta mansetilla ja rannekkeella, kukin eri päivänä',
+      one: 'Vielä 1 mittaus mansetilla ja rannekkeella, päivänä jona ei vielä ole mitattu',
     );
     return '$_temp0';
   }

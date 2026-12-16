@@ -4911,7 +4911,7 @@
   "bpOwnoopWaiting": "En attente des données du bracelet…",
   "bpOwnoopDone": "Calibré et vérifié : la tension du bracelet est affichée.",
   "bpOwnoopFlat": "Calibré, mais l'estimation ne varie pas encore. Des mesures d'autres jours aident.",
-  "bpOwnoopSessions": "{count, plural, =1{Encore 1 mesure avec brassard et bracelet, au moins 30 minutes après celle-ci} other{Encore {count} mesures avec brassard et bracelet, à au moins 30 minutes d'intervalle}}",
+  "bpOwnoopSessions": "{count, plural, =1{Encore 1 mesure avec brassard et bande, un jour pas encore mesuré} other{Encore {count} mesures avec brassard et bande, chacune un jour différent}}",
   "bpOwnoopTeacher": "Paires Hilo : {have} sur {need}. Elles viennent d'elles-mêmes quand le pod et le bracelet mesurent en même temps.",
   "bpOwnoop247": "Ownoop jour et nuit",
   "bpOwnoop247Hint": "Toutes les 30 min le jour, toutes les 60 min la nuit, 2 min à chaque fois ; un pod Hilo couplé mesure en même temps.",

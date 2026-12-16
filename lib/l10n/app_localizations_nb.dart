@@ -11913,10 +11913,8 @@ class AppLocalizationsNb extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count målinger til med mansjett og bånd, minst 30 minutter mellom',
-      one:
-          '1 måling til med mansjett og bånd, tidligst 30 minutter etter denne',
+      other: '$count målinger til med mansjett og bånd, hver på sin egen dag',
+      one: '1 måling til med mansjett og bånd, på en dag uten måling ennå',
     );
     return '$_temp0';
   }
