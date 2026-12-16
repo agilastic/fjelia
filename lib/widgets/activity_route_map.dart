@@ -184,7 +184,6 @@ class _RouteMapState extends State<ActivityRouteMap> {
                       SheetPage(
                         title: context.l10n.route2,
                         showBack: false,
-                        backgroundColor: panel,
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: ActivityRouteMap(

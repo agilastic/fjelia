@@ -207,7 +207,6 @@ class _BpState extends ConsumerState<BpScreen> {
       title: context.l10n.bloodPressureInsights,
       showBack: false,
       titleSize: 12,
-      backgroundColor: panel,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [

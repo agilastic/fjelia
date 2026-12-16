@@ -341,7 +341,6 @@ class ActivityPerformanceChart extends ConsumerWidget {
                         title: byTime
                             ? context.l10n.performanceTime
                             : context.l10n.performanceDistance,
-                        backgroundColor: panel,
                         child: ListView(
                           padding: const EdgeInsets.all(12),
                           children: [

@@ -306,7 +306,6 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
     return SheetPage(
       title: s.title,
       showHeader: false,
-      backgroundColor: panel,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
         children: [

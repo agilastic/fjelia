@@ -26,7 +26,6 @@ class SleepScreen extends ConsumerWidget {
       title: context.l10n.sleep,
       showBack: false,
       titleSize: 13,
-      backgroundColor: panel,
       headerDivider: true,
       child: ref
           .watch(sleepDataProvider(day))

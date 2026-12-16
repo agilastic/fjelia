@@ -60,7 +60,6 @@ class _MetricDetailState extends ConsumerState<MetricDetailSheet> {
     return SheetPage(
       title: healthMetricLabel(context.l10n, widget.metric).toUpperCase(),
       showHeader: false,
-      backgroundColor: panel,
       child: data.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => DataError(

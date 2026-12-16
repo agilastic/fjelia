@@ -234,7 +234,6 @@ class ActivityDetailSheet extends ConsumerWidget {
     return SheetPage(
       title: a.name,
       showHeader: false,
-      backgroundColor: panel,
       // Every card is built once and kept. A lazy list built the charts
       // only as they scrolled near and dropped them again behind: they load
       // their data with no height at first, so the list kept ending early

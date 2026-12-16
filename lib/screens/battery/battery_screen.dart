@@ -23,7 +23,6 @@ class BatteryScreen extends ConsumerWidget {
       title: context.l10n.energy,
       showBack: false,
       titleSize: 13,
-      backgroundColor: panel,
       headerDivider: true,
       child: ref
           .watch(bodyBatteryReportProvider(d))

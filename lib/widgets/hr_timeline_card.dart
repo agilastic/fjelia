@@ -255,7 +255,6 @@ class _HrTimelineState extends ConsumerState<HrTimelineScreen> {
         ),
       ],
       showBack: false,
-      backgroundColor: panel,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [

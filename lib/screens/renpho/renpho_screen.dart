@@ -20,7 +20,6 @@ class RenphoScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => SheetPage(
     title: context.l10n.bodyScale,
     showHeader: false,
-    backgroundColor: panel,
     child: ref
         .watch(latestBodyMeasurementProvider)
         .when(
