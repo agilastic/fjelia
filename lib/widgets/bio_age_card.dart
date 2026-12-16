@@ -26,35 +26,37 @@ class BioAgeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final result = ref.watch(bioAgeProvider);
+    // The detail view shows the content on the page itself, under the
+    // sheet's title; Status shows it as a card.
+    Widget framed(Widget child, {VoidCallback? onTap}) => expanded
+        ? child
+        : SectionCard(
+            title: context.l10n.biologicalAge,
+            accent: _accent,
+            onTap: onTap,
+            child: child,
+          );
     return result.when(
-      loading: () => SectionCard(
-        title: context.l10n.biologicalAge,
-        accent: _accent,
-        child: const LinearProgressIndicator(),
-      ),
+      loading: () => framed(const LinearProgressIndicator()),
       error: (e, _) => DataError(e),
-      data: (r) => SectionCard(
-        title: context.l10n.biologicalAge,
-        accent: _accent,
-        onTap: expanded
-            ? null
-            : () => showAppSheet(
-                context,
-                SheetPage(
-                  title: context.l10n.biologicalAge,
-                  child: const SingleChildScrollView(
-                    padding: EdgeInsets.all(16),
-                    child: BioAgeCard(expanded: true),
-                  ),
-                ),
-              ),
-        child: r == null
+      data: (r) => framed(
+        r == null
             ? EmptyState(context.l10n.addYourBirthYearIn)
             : _Body(
                 r: r,
                 change: ref.watch(bioAgeChangeProvider).valueOrNull,
                 expanded: expanded,
               ),
+        onTap: () => showAppSheet(
+          context,
+          SheetPage(
+            title: context.l10n.biologicalAge,
+            child: const SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: BioAgeCard(expanded: true),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -153,9 +155,7 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
         Row(
           key: const ValueKey('bio-age-range'),
           children: [
-            Expanded(
-              child: StatPair(l10n.calendarAge, '${r.age.floor()}'),
-            ),
+            Expanded(child: StatPair(l10n.calendarAge, '${r.age.floor()}')),
             Expanded(
               child: StatPair(l10n.fitnessAge, valueText(r.fitnessAge, 0)),
             ),

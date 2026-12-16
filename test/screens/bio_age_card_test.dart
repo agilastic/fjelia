@@ -282,6 +282,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('VO₂max ${r.vo2max.toStringAsFixed(1).replaceAll('.', ',')}'),
         findsOneWidget);
+    // No card in the detail view: the content on the page, under the
+    // sheet's title (which the test's page names once).
+    expect(find.byType(SectionCard), findsNothing);
+    expect(find.text('BIOLOGISCHES ALTER'), findsNothing);
     await capture(tester, 'bio-age-detail-de');
   });
 }

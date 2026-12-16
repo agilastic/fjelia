@@ -9,7 +9,6 @@ export 'package:fjelia_core/models/chart_point.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
-import 'home_sky.dart' show HomeSkyBand;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -141,21 +140,7 @@ class SheetPage extends StatelessWidget {
     final plain = sheet != null && backgroundColor == Colors.transparent;
     return Material(
       color: plain ? duo(0xFF111111, 0xFFF2F4F7) : backgroundColor,
-      // The detail views have Status's sky behind their top, as Status
-      // has: a plain dark page looked unfinished next to it.
-      child: Stack(
-        children: [
-          if (plain)
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 250,
-              child: const HomeSkyBand(),
-            ),
-          _body(context, sheet),
-        ],
-      ),
+      child: _body(context, sheet),
     );
   }
 

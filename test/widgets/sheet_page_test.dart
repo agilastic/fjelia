@@ -6,11 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The detail views have Status's sky behind their top and a grab handle
-/// large enough to take hold of (16 Dec 2026: a plain dark page, a small
-/// handle).
+/// The detail views: plain black, with a grab handle large enough to take
+/// hold of (16 Dec 2026).
 void main() {
-  testWidgets('a detail page: the sky behind it, a 48 × 5 handle', (
+  testWidgets('a detail page: plain, a 48 × 5 handle', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -28,7 +27,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(HomeSkyBand), findsOneWidget);
+    expect(find.byType(HomeSkyBand), findsNothing);
     final handle = tester.getSize(
       find
           .descendant(
