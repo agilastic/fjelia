@@ -67,6 +67,9 @@ class _BpState extends ConsumerState<BpScreen> {
     );
     final offlineBp = ref.watch(offlineBpProvider).valueOrNull;
     final ownoopBp = ref.watch(ownoopBpProvider).valueOrNull;
+    final unchecked =
+        ref.watch(ownoopUncheckedBpProvider).valueOrNull?.estimates ??
+        const <OfflineBpEstimate>[];
     List<BpPoint> inPeriod(List<OfflineBpEstimate> estimates) => [
       for (final e in estimates)
         if (!e.recording.start.toLocal().isBefore(start) &&
@@ -130,6 +133,9 @@ class _BpState extends ConsumerState<BpScreen> {
         ),
       for (final p in inPeriod(ownoopBp ?? const []))
         if (!ownoopMinutes.contains(p.at.millisecondsSinceEpoch ~/ 60000)) p,
+      // Before its checks pass, the strap's estimate only when asked for:
+      // research, named unchecked, never stored.
+      ...inPeriod(unchecked),
     ];
     final bp = state.valueOrNull?.summary;
     final buckets = state.valueOrNull?.buckets ?? <BpVariationBucket>[];
@@ -344,6 +350,7 @@ class _BpState extends ConsumerState<BpScreen> {
                     reference: state.valueOrNull?.reference ?? const [],
                     cuff: cuff,
                     ownoop: ownoop,
+                    ownoopUnchecked: unchecked.isNotEmpty,
                   ),
               ],
             ),

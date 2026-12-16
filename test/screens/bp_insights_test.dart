@@ -88,6 +88,59 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('the unchecked strap estimate is named so, also in the fullscreen chart', (
+    tester,
+  ) async {
+    final day = DateTime(2026, 12, 10);
+    final points = <BpPoint>[
+      (at: day.add(const Duration(hours: 23)), systolic: 129, diastolic: 77),
+    ];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: BpVariationChart(
+            buckets: bpVariationBuckets(
+              [],
+              day,
+              day.add(const Duration(days: 1)),
+              BpPeriod.day,
+            ),
+            period: BpPeriod.day,
+            ownoop: points,
+            ownoopUnchecked: true,
+            now: day,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Ownoop (unchecked)'), findsOneWidget);
+    expect(find.text('No measurements in this period'), findsNothing);
+    await tester.tap(find.byIcon(Icons.fullscreen_rounded));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<BpVariationChart>(find.byType(BpVariationChart).last)
+          .ownoop,
+      points,
+    );
+    expect(find.text('Ownoop (unchecked)'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('BP chart stays mounted during repeated sync refreshes', (
     tester,
   ) async {
@@ -234,6 +287,8 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.byKey(const ValueKey('bp-ownoop-score')), findsOneWidget);
+    // Not shown, but it may be looked at as unchecked research.
+    expect(find.byKey(const ValueKey('bp-ownoop-unchecked')), findsOneWidget);
     // Measuring (now, or 24 h) is in the + menu, not on this page.
     expect(find.byKey(const ValueKey('offline-bp-calibration')), findsNothing);
 

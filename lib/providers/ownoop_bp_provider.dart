@@ -7,6 +7,7 @@ import 'package:fjelia_core/services/hilo/offline_bp.dart';
 import 'package:fjelia_core/services/ownoop_bp_fit.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Unrestricted for the archive index (AppDatabase extension).
 import '../db/database.dart';
@@ -147,4 +148,46 @@ final ownoopStoredBpProvider =
                 t.measuredAt.isSmallerThanValue(range.end),
           ))
           .get();
+    });
+
+/// Whether the blood pressure page also draws the strap's estimate before
+/// its checks pass ([ownoopUncheckedBpProvider]); off by default, kept.
+final ownoopUncheckedShownProvider =
+    NotifierProvider<OwnoopUncheckedShown, bool>(OwnoopUncheckedShown.new);
+
+class OwnoopUncheckedShown extends Notifier<bool> {
+  static const key = 'bp_ownoop_unchecked_shown_v1';
+
+  @override
+  bool build() {
+    SharedPreferences.getInstance().then((p) {
+      final v = p.getBool(key) ?? false;
+      if (v != state) state = v;
+    }, onError: (Object _) {});
+    return false;
+  }
+
+  Future<void> set(bool shown) async {
+    state = shown;
+    try {
+      await (await SharedPreferences.getInstance()).setBool(key, shown);
+    } catch (_) {
+      // Kept for this run only.
+    }
+  }
+}
+
+/// The strap's estimate while its checks have not passed: research to look
+/// at, nothing else. Drawn only when [ownoopUncheckedShownProvider] is on;
+/// never stored, never in the summary, Status or the sync to the Mac.
+/// Empty once the fit is drawn the checked way ([ownoopBpProvider]).
+final ownoopUncheckedBpProvider =
+    FutureProvider<
+      ({List<OfflineBpEstimate> estimates, OfflineBpScore? score})
+    >((ref) async {
+      const none = (estimates: <OfflineBpEstimate>[], score: null);
+      if (!ref.watch(ownoopUncheckedShownProvider)) return none;
+      final fit = await ref.watch(ownoopBpFitProvider.future);
+      if (fit == null || fit.showable) return none;
+      return (estimates: fit.estimates, score: fit.score);
     });

@@ -11877,6 +11877,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (výskum)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Zobraziť neoverený odhad';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Len výskum: neukladá sa, nie je v súhrne ani stave, neposiela sa do Macu.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (neoverené)';
+
+  @override
   String get rhrByDeviceTitle =>
       'Pokojová tepová frekvencia spánku podľa zariadenia';
 

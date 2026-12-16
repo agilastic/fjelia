@@ -11894,6 +11894,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (onderzoek)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Ongecontroleerde schatting tonen';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Alleen onderzoek: niet opgeslagen, niet in samenvatting of status, niet naar de Mac.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (ongecontroleerd)';
+
+  @override
   String get rhrByDeviceTitle => 'Rusthartslag in de slaap per apparaat';
 
   @override

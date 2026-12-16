@@ -11919,6 +11919,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (recherche)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Afficher l\'estimation non vérifiée';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Recherche uniquement : non enregistrée, absente du résumé et du statut, non envoyée au Mac.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (non vérifié)';
+
+  @override
   String get rhrByDeviceTitle =>
       'Fréquence cardiaque de repos du sommeil par appareil';
 

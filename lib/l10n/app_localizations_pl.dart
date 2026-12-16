@@ -11933,6 +11933,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (badania)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Pokaż niesprawdzone oszacowanie';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Tylko badania: nie zapisywane, nie w podsumowaniu ani statusie, nie wysyłane na Maca.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (niesprawdzone)';
+
+  @override
   String get rhrByDeviceTitle => 'Tętno spoczynkowe snu według urządzenia';
 
   @override

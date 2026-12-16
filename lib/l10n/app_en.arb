@@ -6506,6 +6506,9 @@
     }
   },
   "bpOwnoopLegend": "Ownoop (research)",
+  "bpOwnoopUncheckedShow": "Show unchecked estimate",
+  "bpOwnoopUncheckedNote": "Research only: not stored, not in the summary or Status, not sent to the Mac.",
+  "bpOwnoopUncheckedLegend": "Ownoop (unchecked)",
   "@bpOwnoopLegend": {"description": "Chart legend for experimental blood pressure estimated from Ownoop optical data"},
   "rhrByDeviceTitle": "Sleep resting heart rate by device",
   "rhrByDeviceNote": "Each device measures resting heart rate its own way, so each line is compared only with itself.",

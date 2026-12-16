@@ -11827,6 +11827,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (research)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Show unchecked estimate';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Research only: not stored, not in the summary or Status, not sent to the Mac.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (unchecked)';
+
+  @override
   String get rhrByDeviceTitle => 'Sleep resting heart rate by device';
 
   @override

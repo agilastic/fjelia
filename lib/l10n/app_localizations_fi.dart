@@ -11856,6 +11856,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (tutkimus)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Näytä tarkistamaton arvio';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Vain tutkimus: ei tallenneta, ei yhteenvedossa eikä tilassa, ei lähetetä Macille.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (tarkistamaton)';
+
+  @override
   String get rhrByDeviceTitle => 'Unen leposyke laitteittain';
 
   @override

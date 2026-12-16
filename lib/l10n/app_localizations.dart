@@ -20187,6 +20187,24 @@ abstract class AppLocalizations {
   /// **'Ownoop (research)'**
   String get bpOwnoopLegend;
 
+  /// No description provided for @bpOwnoopUncheckedShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show unchecked estimate'**
+  String get bpOwnoopUncheckedShow;
+
+  /// No description provided for @bpOwnoopUncheckedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Research only: not stored, not in the summary or Status, not sent to the Mac.'**
+  String get bpOwnoopUncheckedNote;
+
+  /// No description provided for @bpOwnoopUncheckedLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownoop (unchecked)'**
+  String get bpOwnoopUncheckedLegend;
+
   /// No description provided for @rhrByDeviceTitle.
   ///
   /// In en, this message translates to:

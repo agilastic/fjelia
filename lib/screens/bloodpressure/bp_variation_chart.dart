@@ -32,10 +32,14 @@ class BpVariationChart extends StatefulWidget {
     this.reference = const [],
     this.cuff = const [],
     this.ownoop = const [],
+    this.ownoopUnchecked = false,
     this.fullscreen = false,
     this.now,
   });
   final List<BpVariationBucket> buckets;
+
+  /// [ownoop] is the strap's estimate before its checks passed: named so.
+  final bool ownoopUnchecked;
   final BpPeriod period;
 
   /// The offline estimates not stored as readings, their own series.
@@ -245,6 +249,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                       reference: reference[selected!],
                       cuff: cuff[selected!],
                       ownoop: own[selected!],
+                      ownoopUnchecked: widget.ownoopUnchecked,
                     ),
                   ),
                 ),
@@ -307,6 +312,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
                             reference: widget.reference,
                             cuff: widget.cuff,
                             ownoop: widget.ownoop,
+                            ownoopUnchecked: widget.ownoopUnchecked,
                           ),
                         ),
                       ),
@@ -346,7 +352,9 @@ class _BpVariationChartState extends State<BpVariationChart> {
                 _MarkLegend(
                   Icons.science_outlined,
                   bpOwnoopColor,
-                  context.l10n.bpOwnoopLegend,
+                  widget.ownoopUnchecked
+                      ? context.l10n.bpOwnoopUncheckedLegend
+                      : context.l10n.bpOwnoopLegend,
                 ),
               if (_reference.any((o) => o.isNotEmpty))
                 _MarkLegend(
@@ -387,11 +395,13 @@ class _BpInfoBox extends StatelessWidget {
     required this.reference,
     required this.cuff,
     required this.ownoop,
+    this.ownoopUnchecked = false,
   });
   final BpVariationBucket bucket;
   final BpPeriod period;
   final List<BpPoint> offline, reference;
   final List<BpPoint> cuff, ownoop;
+  final bool ownoopUnchecked;
   @override
   Widget build(BuildContext context) => Container(
     key: const ValueKey('bp-chart-tooltip'),
@@ -499,7 +509,7 @@ class _BpInfoBox extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              '${context.l10n.bpOwnoopLegend}: ${_mean(ownoop, true).round()}/${_mean(ownoop, false).round()} mmHg · ${ownoop.length}',
+              '${ownoopUnchecked ? context.l10n.bpOwnoopUncheckedLegend : context.l10n.bpOwnoopLegend}: ${_mean(ownoop, true).round()}/${_mean(ownoop, false).round()} mmHg · ${ownoop.length}',
               style: const TextStyle(color: bpOwnoopColor, fontSize: 11),
             ),
           ),
@@ -531,11 +541,13 @@ class BpChartFullscreen extends StatefulWidget {
     this.reference = const [],
     this.cuff = const [],
     this.ownoop = const [],
+    this.ownoopUnchecked = false,
   });
   final List<BpVariationBucket> buckets;
   final BpPeriod period;
   final List<BpPoint> offline, reference;
   final List<BpPoint> cuff, ownoop;
+  final bool ownoopUnchecked;
   @override
   State<BpChartFullscreen> createState() => _BpChartFullscreenState();
 }
@@ -603,6 +615,7 @@ class _BpChartFullscreenState extends State<BpChartFullscreen> {
                   reference: widget.reference,
                   cuff: widget.cuff,
                   ownoop: widget.ownoop,
+                  ownoopUnchecked: widget.ownoopUnchecked,
                   fullscreen: true,
                 ),
               ),

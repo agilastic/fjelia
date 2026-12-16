@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n_ext.dart';
-import '../providers/ownoop_bp_provider.dart' show ownoopBpProgressProvider;
+import '../providers/ownoop_bp_provider.dart'
+    show ownoopBpProgressProvider, ownoopUncheckedShownProvider;
 import 'app_widgets.dart';
 
 /// Where the strap's blood pressure calibration stands, and why it is not
@@ -68,6 +69,20 @@ class OwnoopCalibrationCard extends ConsumerWidget {
               ),
               key: const ValueKey('bp-ownoop-score'),
               style: theme.bodySmall,
+            ),
+          ],
+          // Before the checks pass, the estimate may still be looked at:
+          // research, named unchecked on the chart, never stored.
+          if (p != null && p.teacherNeeded == 0) ...[
+            const SizedBox(height: 4),
+            SwitchListTile.adaptive(
+              key: const ValueKey('bp-ownoop-unchecked'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.bpOwnoopUncheckedShow),
+              subtitle: Text(l.bpOwnoopUncheckedNote, style: theme.bodySmall),
+              value: ref.watch(ownoopUncheckedShownProvider),
+              onChanged: (v) =>
+                  ref.read(ownoopUncheckedShownProvider.notifier).set(v),
             ),
           ],
         ],

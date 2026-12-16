@@ -11918,6 +11918,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (Forschung)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Ungeprüfte Schätzung zeigen';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Nur Forschung: nicht gespeichert, nicht in Zusammenfassung oder Status, nicht an den Mac.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (ungeprüft)';
+
+  @override
   String get rhrByDeviceTitle => 'Ruhepuls im Schlaf nach Gerät';
 
   @override

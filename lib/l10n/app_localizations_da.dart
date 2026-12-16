@@ -11813,6 +11813,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get bpOwnoopLegend => 'Ownoop (forskning)';
 
   @override
+  String get bpOwnoopUncheckedShow => 'Vis ukontrolleret estimat';
+
+  @override
+  String get bpOwnoopUncheckedNote =>
+      'Kun forskning: gemmes ikke, ikke i oversigt eller status, sendes ikke til Mac.';
+
+  @override
+  String get bpOwnoopUncheckedLegend => 'Ownoop (ukontrolleret)';
+
+  @override
   String get rhrByDeviceTitle => 'Hvilepuls under søvn pr. enhed';
 
   @override
