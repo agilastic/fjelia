@@ -50,31 +50,42 @@ class OwnoopHistoryStore implements OwnoopHistorySink {
     final deviceKey = sha256.convert(utf8.encode(device.id)).toString();
     final dir = Directory(p.join(directory.path, deviceKey));
     await dir.create(recursive: true);
-    final frames = [for (final packet in packets) base64Encode(packet.bytes)];
-    final encoded = utf8.encode(
-      jsonEncode({
-        'version': 1,
-        'device': device.id,
-        'family': device.family.storageName,
-        'frames': frames,
-      }),
-    );
-    final hash = sha256.convert(encoded).toString();
+    // Encoding, hashing, packing and decoding about 1,200 frames every few
+    // seconds of a sync, off the UI's isolate: on it the app stuttered
+    // through a strap's catch-up (16 Dec 2026).
+    final id = device.id, family = device.family.storageName;
+    final (:hash, :packed, :samples) = await Isolate.run(() {
+      final encoded = utf8.encode(
+        jsonEncode({
+          'version': 1,
+          'device': id,
+          'family': family,
+          'frames': [for (final packet in packets) base64Encode(packet.bytes)],
+        }),
+      );
+      return (
+        hash: sha256.convert(encoded).toString(),
+        packed: gzip.encode(encoded),
+        samples: [
+          for (final packet in packets)
+            if (packet.sensor(now: now) case final record?
+                when record.heartRate != null)
+              TimedHeartRate(
+                record.timestamp,
+                record.heartRate!.toDouble(),
+                'whoop',
+              ),
+        ],
+      );
+    });
     final target = File(p.join(dir.path, '$hash.json.gz'));
     if (!await target.exists()) {
       final pending = File('${target.path}.pending');
-      await pending.writeAsBytes(gzip.encode(encoded), flush: true);
+      await pending.writeAsBytes(packed, flush: true);
       await pending.rename(target.path);
     }
     // Archive comes first: even if a DB operation fails, nothing is ACKed and
     // the original packet bytes are available for replay after a decoder update.
-    final samples = <TimedHeartRate>[];
-    for (final packet in packets) {
-      final record = packet.sensor(now: now);
-      if (record?.heartRate case final int hr) {
-        samples.add(TimedHeartRate(record!.timestamp, hr.toDouble(), 'whoop'));
-      }
-    }
     await db.saveHeartRateSamples(samples);
     return samples.length;
   }

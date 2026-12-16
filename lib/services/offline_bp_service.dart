@@ -360,14 +360,21 @@ Future<List<OfflineBpEstimate>> bpCorrectedEstimates(
     ],
     now: at,
   );
-  for (final r in bpCovariateSearch(samples).take(3)) {
+  // The search tries every circumstance on every day left out: off the
+  // UI's isolate, as the fits.
+  final (:search, :correction) = await Isolate.run(
+    () => (
+      search: bpCovariateSearch(samples).take(3).toList(),
+      correction: bpCorrection(samples),
+    ),
+  );
+  for (final r in search) {
     log(
       '[BpCorrection] ${r.covariate}: ${r.before.systolic.toStringAsFixed(1)}'
       ' → ${r.after.systolic.toStringAsFixed(1)} mmHg over ${r.days} days '
       '(r ${r.correlation.toStringAsFixed(2)})',
     );
   }
-  final correction = bpCorrection(samples);
   if (correction == null) {
     final days = {
       for (final s in samples)

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart'
     show BooleanExpressionOperators, ComparableExpr;
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:fjelia_core/services/hilo/offline_bp.dart';
@@ -70,22 +71,31 @@ final ownoopBpStatusProvider =
           now: now,
           archiveCuffs: await archiveCuffs,
         );
-        // Where the fit stands, before it: what each slot can pair.
-        for (final e in windows.entries) {
-          log(
-            '[OwnoopBP] slot ${e.key}: ${e.value.length} windows, '
-            '${offlineBpTeacherPairs(e.value, refs.teacher, calibrations: [for (final c in refs.cuff) c.at]).length}'
-            ' of ${refs.teacher.length} bracelet readings and '
-            '${ownoopCuffPairs(e.value, refs.cuff).length} of ${refs.cuff.length}'
-            ' cuff readings pair',
-          );
-        }
-        return ownoopBpStatus(
-          windowsBySlot: windows,
-          teacher: refs.teacher,
-          cuff: refs.cuff,
-          bracelet: await pod || refs.teacher.isNotEmpty,
+        final bracelet = await pod || refs.teacher.isNotEmpty;
+        final teacher = refs.teacher, cuff = refs.cuff;
+        // The fit off the UI's isolate: about 150 ms each, again after
+        // every strap sync, made the app stutter (16 Dec 2026).
+        final (:lines, :status) = await Isolate.run(
+          () => (
+            // Where the fit stands, before it: what each slot can pair.
+            lines: [
+              for (final e in windows.entries)
+                '[OwnoopBP] slot ${e.key}: ${e.value.length} windows, '
+                    '${offlineBpTeacherPairs(e.value, teacher, calibrations: [for (final c in cuff) c.at]).length}'
+                    ' of ${teacher.length} bracelet readings and '
+                    '${ownoopCuffPairs(e.value, cuff).length} of ${cuff.length}'
+                    ' cuff readings pair',
+            ],
+            status: ownoopBpStatus(
+              windowsBySlot: windows,
+              teacher: teacher,
+              cuff: cuff,
+              bracelet: bracelet,
+            ),
+          ),
         );
+        lines.forEach(log);
+        return status;
       } catch (e, st) {
         log(
           '[OwnoopBP] unavailable: $e\n'
