@@ -9,20 +9,38 @@ import 'package:fjelia/providers/offline_bp_provider.dart';
 import 'package:fjelia/providers/ownoop_bp_provider.dart';
 import 'package:fjelia/providers/ownoop_provider.dart';
 import 'package:fjelia/services/hilo_archive_store.dart';
-import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:fjelia/services/hilo_prv_import.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Runs [body] with a Ref of [container].
 final _probe = FutureProvider.family<void, Future<void> Function(Ref)>(
   (ref, body) => body(ref),
 );
 
+/// What [body] prints (the log).
+Future<List<String>> _printed(Future<void> Function() body) async {
+  final lines = <String>[];
+  await runZoned(
+    body,
+    zoneSpecification: ZoneSpecification(
+      print: (_, _, _, line) => lines.add(line),
+    ),
+  );
+  return lines;
+}
+
+bool _estimated(String line) =>
+    line.contains('[OfflineBp] ') && line.contains('recordings') ||
+    line.contains('[OfflineBp] failed');
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('after a bracelet sync its blood pressure is estimated and stored, '
       'without the blood pressure page', () async {
@@ -32,23 +50,42 @@ void main() {
     );
     addTearDown(db.close);
     addTearDown(store.close);
-    var estimated = 0;
     final container = ProviderContainer(
       overrides: [
         databaseProvider.overrideWithValue(db),
         hiloArchiveProvider.overrideWith((ref) => store),
-        offlineBpProvider.overrideWith((ref) async {
-          estimated++;
-          return OfflineBp.none;
-        }),
       ],
     );
     addTearDown(container.dispose);
-    await container.read(_probe(afterHiloSync).future);
-    expect(estimated, 1);
-    // Every sync again: new recordings.
-    await container.read(_probe((ref) => afterHiloSync(ref)).future);
-    expect(estimated, 2);
+    final lines = await _printed(() async {
+      await container.read(_probe(afterHiloSync).future);
+      // Every sync again: new recordings.
+      await container.read(_probe((ref) => afterHiloSync(ref)).future);
+    });
+    expect(lines.where(_estimated), hasLength(2));
+  });
+
+  test('a sync waits for no provider: the archive changing during the '
+      'estimate never leaves the run after it hanging', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final store = HiloArchiveStore(
+      HiloArchiveDatabase(NativeDatabase.memory()),
+    );
+    addTearDown(db.close);
+    addTearDown(store.close);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        hiloArchiveProvider.overrideWith((ref) => store),
+      ],
+    );
+    addTearDown(container.dispose);
+    // The page shows it: the provider follows the archive.
+    final sub = container.listen(offlineBpProvider, (_, _) {});
+    addTearDown(sub.close);
+    final run = container.read(_probe(afterHiloSync).future);
+    store.notifyListeners();
+    await run.timeout(const Duration(seconds: 20));
   });
 
   test('after a strap sync with new pulse windows its blood pressure is '
@@ -78,31 +115,28 @@ void main() {
     expect((fitted, estimated), (1, 1));
   });
 
-  test('a bracelet sync stores its blood pressure even when the nights '
-      'fail, and estimates it before them', () async {
+  test('a bracelet sync with a broken archive still tries its blood '
+      'pressure and ends', () async {
     final db = AppDatabase(NativeDatabase.memory());
     final store = HiloArchiveStore(
       HiloArchiveDatabase(NativeDatabase.memory()),
     );
     addTearDown(db.close);
-    var estimated = 0;
     final container = ProviderContainer(
       overrides: [
         databaseProvider.overrideWithValue(db),
-        // The archive closed under the nights: they fail.
-        hiloArchiveProvider.overrideWith((ref) {
-          unawaited(store.close());
-          return store;
-        }),
-        offlineBpProvider.overrideWith((ref) async {
-          estimated++;
-          return OfflineBp.none;
-        }),
+        hiloArchiveProvider.overrideWith((ref) => store),
       ],
     );
     addTearDown(container.dispose);
-    await container.read(_probe(afterHiloSync).future);
-    expect(estimated, 1);
+    // The archive is gone: the estimate is tried all the same, and the
+    // run ends.
+    await store.db.close();
+    final lines = await _printed(
+      () => container.read(_probe(afterHiloSync).future),
+    );
+    final estimate = lines.indexWhere(_estimated);
+    expect(estimate, isNonNegative);
   });
 
   test(
@@ -133,4 +167,38 @@ void main() {
       expect(runs, 2);
     },
   );
+
+  test('the archive changing while the blood pressure is worked out builds '
+      'it anew without the old run failing', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final store = HiloArchiveStore(
+      HiloArchiveDatabase(NativeDatabase.memory()),
+    );
+    addTearDown(db.close);
+    addTearDown(store.close);
+    final printed = <String>[];
+    await runZoned(
+      () async {
+        final container = ProviderContainer(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            hiloArchiveProvider.overrideWith((ref) => store),
+          ],
+        );
+        addTearDown(container.dispose);
+        final sub = container.listen(offlineBpProvider, (_, _) {});
+        addTearDown(sub.close);
+        final first = container.read(offlineBpProvider.future);
+        // A bracelet transfer writes to the archive meanwhile.
+        store.notifyListeners();
+        await first;
+        await container.read(offlineBpProvider.future);
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      },
+      zoneSpecification: ZoneSpecification(
+        print: (_, _, _, line) => printed.add(line),
+      ),
+    );
+    expect(printed.where((l) => l.contains('[OfflineBp] failed')), isEmpty);
+  });
 }

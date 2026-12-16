@@ -5,7 +5,11 @@ import 'package:fjelia_service/fjelia_service.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'offline_bp_provider.dart' show offlineBpProvider;
+import 'offline_bp_provider.dart'
+    show
+        estimateOfflineBp,
+        offlineBpCalibrationStoreProvider,
+        offlineBpReminderProvider;
 
 import '../services/hilo_prv_import.dart';
 import 'database_provider.dart';
@@ -62,8 +66,8 @@ final hiloBleConnectedProvider = FutureProvider<bool>(
 //    A sync that does not end in `done` (another sync holds the bracelet,
 //    another isolate's lock, an error) is caught by SyncNotifier._doSync,
 //    which runs [estimateBpAfterSync] itself.
-// 3. [estimateBpAfterSync] refreshes offlineBpProvider
-//    (offline_bp_provider.dart): offlineBpOf (offline_bp_service.dart)
+// 3. [estimateBpAfterSync] runs estimateOfflineBp (offline_bp_provider.dart,
+//    one run at a time; offlineBpProvider uses it too): offlineBpOf (offline_bp_service.dart)
 //    decodes the archive's new recordings and estimates each with the
 //    frozen calibration (fjelia_core's offline BP model);
 //    storeOfflineBpReadings (offline_bp_readings.dart) writes the new ones
@@ -100,9 +104,30 @@ Future<void> afterHiloSync(Ref ref) async {
 }
 
 /// Estimates the blood pressure of the archive's recordings and stores the
-/// new readings (step 3 above).
-Future<void> estimateBpAfterSync(Ref ref) =>
-    _step('blood pressure', () => ref.refresh(offlineBpProvider.future));
+/// new readings (step 3 above). It calls [estimateOfflineBp] itself, not
+/// `ref.refresh(offlineBpProvider.future)`: that future never completed
+/// when the archive changed during the run (the provider is built anew
+/// then), which left the run after a sync hanging and kept every later
+/// sync from estimating (16 Dec 2026). The provider follows the archive by
+/// itself; the stored readings reach the views through
+/// syncStatusListenerProvider.
+Future<void> estimateBpAfterSync(Ref ref) {
+  final store = ref.read(hiloArchiveProvider);
+  final calibrations = ref.read(offlineBpCalibrationStoreProvider);
+  final db = ref.read(databaseProvider);
+  final reminder = ref.read(offlineBpReminderProvider);
+  final stored = ref.read(syncStatusListenerProvider.notifier);
+  return _step(
+    'blood pressure',
+    () => estimateOfflineBp(
+      store: store,
+      calibrations: calibrations,
+      db: db,
+      reminder: reminder,
+      onStored: () => stored.update((v) => v + 1),
+    ),
+  );
+}
 
 Future<void> _step(String name, Future<void> Function() body) async {
   try {
