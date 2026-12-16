@@ -37,8 +37,10 @@ class HrTimelinePlot extends StatelessWidget {
               style: TextStyle(color: muted),
             ),
           )
+        // Its own layer: scrolling moves the drawn graph, not drawn again.
         : LayoutBuilder(
-            builder: (context, c) => CustomPaint(
+            builder: (context, c) => RepaintBoundary(
+              child: CustomPaint(
               size: Size(c.maxWidth, height ?? (compact ? 110 : 235)),
               painter: _HrPainter(
                 points,
@@ -46,12 +48,34 @@ class HrTimelinePlot extends StatelessWidget {
                 activities,
                 date,
                 days,
-                compact,
-                average,
+                  compact,
+                  average,
+                ),
               ),
             ),
           ),
   );
+}
+
+/// [points] by time, at most the lowest and the highest of each pixel
+/// column ([xOf] gives a point's x): the same line drawn, peaks kept.
+/// A day of a strap's per-second values (66,000) was drawn as as many
+/// lines, and the phone's GPU took over 100 ms a frame to scroll past
+/// them (16 Dec 2026).
+List<ChartPoint> thinToColumns(
+  List<ChartPoint> points,
+  double Function(ChartPoint) xOf,
+) {
+  final lows = <int, ChartPoint>{}, highs = <int, ChartPoint>{};
+  for (final p in points) {
+    final column = xOf(p).floor();
+    final low = lows[column], high = highs[column];
+    if (low == null || p.value < low.value) lows[column] = p;
+    if (high == null || p.value > high.value) highs[column] = p;
+  }
+  final kept = <ChartPoint>{...lows.values, ...highs.values}.toList()
+    ..sort((a, b) => a.at.compareTo(b.at));
+  return kept;
 }
 
 class _HrPainter extends CustomPainter {
@@ -172,7 +196,7 @@ class _HrPainter extends CustomPainter {
       }
     }
     void series(List<ChartPoint> raw, Color color, bool intensity) {
-      final sorted = raw.toList()..sort((a, b) => a.at.compareTo(b.at));
+      final sorted = thinToColumns(raw, (p) => x(p.at));
       for (var i = 1; i < sorted.length; i++) {
         final a = sorted[i - 1], b = sorted[i];
         final c = intensity
