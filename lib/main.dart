@@ -10,7 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n_ext.dart';
-import 'config/build_features.dart' show ignoreCertificatesForTesting;
+import 'config/build_features.dart'
+    show developerMenuEnabled, ignoreCertificatesForTesting;
 import 'config/fjelia_pro.dart' show proAiModel;
 import 'config/secrets.dart';
 import 'providers/ownoop_pulse_schedule_provider.dart';
@@ -74,6 +75,7 @@ import 'screens/startup_splash.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'widgets/app_restart.dart';
 import 'services/debug_log.dart';
+import 'services/stall_watch.dart';
 import 'services/health_connect_service.dart';
 import 'services/hrv/hrv_training_service.dart';
 import 'services/hrv/post_hrv_missing.dart';
@@ -122,6 +124,7 @@ void main() {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
+    if (developerMenuEnabled) StallWatch.start();
     runApp(const AppRestart(child: FjeliaApp()));
   });
 }

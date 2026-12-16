@@ -39,6 +39,7 @@ while [ "$#" -gt 0 ]; do
       shift 2 ;;
     --prepare) prepare=1; shift ;;
     --release) mode=--release; shift ;;
+    --profile) mode=--profile; shift ;;
     -h|--help) usage; exit 0 ;;
     --) shift; break ;;
     *) usage >&2; exit 2 ;;

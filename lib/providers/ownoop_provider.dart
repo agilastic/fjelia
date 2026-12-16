@@ -82,6 +82,42 @@ final ownoopHistoryStoreProvider = FutureProvider<OwnoopHistorySink>((
   return OwnoopHistoryStore(db, await ref.read(ownoopDirectoryProvider)());
 });
 
+/// Tells the views about the strap's newly stored data at most every
+/// [OwnoopStoredRefresh.every] during a sync, and once at its end
+/// ([OwnoopStoredRefresh.flush]): after every chunk (about every 5 s) each
+/// view watching the syncs reloaded, the heart rate graph the day's 66,000
+/// per-second values on the UI's isolate, and the app lagged through the
+/// sync (16 Dec 2026).
+class OwnoopStoredRefresh {
+  OwnoopStoredRefresh(this._bump, {this.every = defaultEvery});
+  final void Function() _bump;
+  final Duration every;
+  Timer? _pending;
+
+  static const defaultEvery = Duration(seconds: 20);
+
+  void stored() => _pending ??= Timer(every, flush);
+
+  /// The views told now when anything is pending.
+  void flush() {
+    final pending = _pending;
+    if (pending == null) return;
+    pending.cancel();
+    _pending = null;
+    _bump();
+  }
+
+  void dispose() => _pending?.cancel();
+}
+
+final ownoopStoredRefreshProvider = Provider<OwnoopStoredRefresh>((ref) {
+  final refresh = OwnoopStoredRefresh(
+    () => ref.read(syncStatusListenerProvider.notifier).state++,
+  );
+  ref.onDispose(refresh.dispose);
+  return refresh;
+});
+
 final ownoopServiceProvider = FutureProvider<OwnoopSyncService>((ref) async {
   var alive = true;
   OwnoopSyncService? created;
@@ -107,7 +143,7 @@ final ownoopServiceProvider = FutureProvider<OwnoopSyncService>((ref) async {
       if (alive) ref.invalidate(ownoopPairedProvider);
     },
     onStored: () {
-      if (alive) ref.read(syncStatusListenerProvider.notifier).state++;
+      if (alive) ref.read(ownoopStoredRefreshProvider).stored();
     },
   );
   created = service;
@@ -341,7 +377,10 @@ class OwnoopActions {
     } catch (e) {
       log('[Ownoop] raw history not pruned: ${e.runtimeType}');
     }
-    if (nights > 0) ref.read(syncStatusListenerProvider.notifier).state++;
+    // What the chunks stored reaches the views now, the nights with it.
+    final refresh = ref.read(ownoopStoredRefreshProvider);
+    if (nights > 0) refresh.stored();
+    refresh.flush();
   }
 
   /// Lets the strap forget everything it holds without keeping any of it,
