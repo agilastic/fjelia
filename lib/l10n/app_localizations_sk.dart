@@ -12059,4 +12059,20 @@ class AppLocalizationsSk extends AppLocalizations {
   String fitnessAgeLine(String age) {
     return 'Kondičný vek z VO₂max: $age';
   }
+
+  @override
+  String bioAgeYoungerShort(String years) {
+    return 'o $years roka menej';
+  }
+
+  @override
+  String bioAgeOlderShort(String years) {
+    return 'o $years roka viac';
+  }
+
+  @override
+  String get calendarAge => 'Kalendárny vek';
+
+  @override
+  String get ageYearsUnit => 'rokov';
 }

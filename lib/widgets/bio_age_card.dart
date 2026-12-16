@@ -12,7 +12,6 @@ import 'package:fjelia_core/services/bio_age_service.dart';
 import 'app_widgets.dart';
 
 const _accent = [Color(0xFF9D7BFF), Color(0xFFFF7AD9)];
-const _fit = [mint, Color(0xFF3EE0FF)];
 const _band = [Color(0xFF3EE0FF), Color(0xFF9D7BFF), Color(0xFFFF7AD9)];
 const _helps = [mint, Color(0xFF3EE0FF)];
 const _slows = [Color(0xFFFFB13D), Color(0xFFFF7A59)];
@@ -111,81 +110,70 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
     final gap = r.deltaYears;
     final years = valueText(gap.abs(), 1);
     final change = widget.change;
-    final lean = switch (r.lean) {
-      BioAgeLean.muchYounger => l10n.bioLeanMuchYounger,
-      BioAgeLean.younger => l10n.bioLeanYounger,
-      BioAgeLean.even => l10n.bioLeanEven,
-      BioAgeLean.older => l10n.bioLeanOlder,
-      BioAgeLean.muchOlder => l10n.bioLeanMuchOlder,
+    final younger = gap <= -.05, older = gap >= .05;
+    final vo2Class = switch (r.vo2Class) {
+      'Below Avg' => l10n.vo2ClassBelowAvg,
+      'Average' => l10n.vo2ClassAverage,
+      'Above Avg' => l10n.vo2ClassAboveAvg,
+      'Good' => l10n.vo2ClassGood,
+      'Excellent' => l10n.vo2ClassExcellent,
+      'Elite' => l10n.vo2ClassElite,
+      _ => r.vo2Class,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // As the other cards: the figure, and on the right how it compares
+        // with the calendar age and how it moved in four weeks.
+        HeroRow(
+          value: r.bioAge <= 20 ? '≤ 20' : valueText(r.bioAge, 0),
+          unit: l10n.ageYearsUnit,
+          status: younger
+              ? l10n.bioAgeYoungerShort(years)
+              : older
+              ? l10n.bioAgeOlderShort(years)
+              : l10n.bioAgeSameAsAge,
+          statusColor: younger
+              ? mint
+              : older
+              ? _slows.first
+              : muted,
+          detail: change == null
+              ? null
+              : l10n.bioAgeChange4Weeks(
+                  '${change > 0
+                      ? '+'
+                      : change < 0
+                      ? '−'
+                      : '±'}'
+                  '${valueText(change.abs(), 1)}',
+                ),
+        ),
+        const SizedBox(height: 14),
         Row(
+          key: const ValueKey('bio-age-range'),
           children: [
-            _FitnessOrb(
-              value: r.bioAge,
-              atMost20: r.bioAge <= 20,
-              progress: _phase(0, .55),
-            ),
-            const SizedBox(width: 16),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GradientTitle(lean, colors: _accent, size: 17),
-                  const SizedBox(height: 6),
-                  _Pill(
-                    key: const ValueKey('bio-age-gap'),
-                    text: gap <= -.05
-                        ? l10n.bioAgeYoungerThan(years)
-                        : gap >= .05
-                        ? l10n.bioAgeOlderThan(years)
-                        : l10n.bioAgeSameAsAge,
-                    colors: gap <= 0 ? _fit : _slows,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    [
-                      l10n.bioAgeRange(
-                        valueText(r.rangeLow, 0),
-                        valueText(r.rangeHigh, 0),
-                      ),
-                      if (change != null)
-                        l10n.bioAgeChange4Weeks(
-                          '${change > 0
-                              ? '+'
-                              : change < 0
-                              ? '−'
-                              : '±'}'
-                          '${valueText(change.abs(), 1)}',
-                        ),
-                    ].join(' · '),
-                    key: const ValueKey('bio-age-range'),
-                    style: TextStyle(fontSize: 11, color: muted),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${l10n.fitnessAgeLine(valueText(r.fitnessAge, 0))} · '
-                    'VO₂max ${valueText(r.vo2max, 1)} · '
-                    '${switch (r.vo2Class) {
-                      'Below Avg' => l10n.vo2ClassBelowAvg,
-                      'Average' => l10n.vo2ClassAverage,
-                      'Above Avg' => l10n.vo2ClassAboveAvg,
-                      'Good' => l10n.vo2ClassGood,
-                      'Excellent' => l10n.vo2ClassExcellent,
-                      'Elite' => l10n.vo2ClassElite,
-                      _ => r.vo2Class,
-                    }}',
-                    style: TextStyle(fontSize: 11, color: muted),
-                  ),
-                ],
+              child: StatPair(l10n.calendarAge, '${r.age.floor()}'),
+            ),
+            Expanded(
+              child: StatPair(l10n.fitnessAge, valueText(r.fitnessAge, 0)),
+            ),
+            Expanded(
+              child: StatPair(
+                l10n.range,
+                '${valueText(r.rangeLow, 0)}–${valueText(r.rangeHigh, 0)}',
               ),
             ),
           ],
         ),
-        const SizedBox(height: 18),
-        _LifespanLine(r: r, glow: _phase(.3, 1)),
+        if (widget.expanded) ...[
+          const SizedBox(height: 10),
+          Text(
+            'VO₂max ${valueText(r.vo2max, 1)} · $vo2Class',
+            style: TextStyle(fontSize: 12, color: muted),
+          ),
+        ],
         if (!r.activity.isComplete || r.activity.usesStepEstimate)
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -207,6 +195,8 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
           ),
         if (widget.expanded) ...[
           const SizedBox(height: 18),
+          _LifespanLine(r: r, glow: _phase(.3, 1)),
+          const SizedBox(height: 18),
           _Factors(pushes: r.pushes, activity: r.activity, run: _run),
           const SizedBox(height: 14),
           _ActivityDetails(activity: r.activity),
@@ -219,109 +209,6 @@ class _BodyState extends State<_Body> with SingleTickerProviderStateMixin {
       ],
     );
   }
-}
-
-/// The fitness age inside a glowing ring that sweeps in as it counts up.
-class _FitnessOrb extends StatelessWidget {
-  const _FitnessOrb({
-    required this.value,
-    required this.atMost20,
-    required this.progress,
-  });
-  final double value;
-  final bool atMost20;
-  final Animation<double> progress;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 104,
-    child: AnimatedBuilder(
-      animation: progress,
-      builder: (context, _) {
-        final t = progress.value;
-        return CustomPaint(
-          painter: _OrbPaint(t),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ShaderMask(
-                  blendMode: BlendMode.srcIn,
-                  shaderCallback: LinearGradient(
-                    colors: [for (final c in _fit) fjAccent(c)],
-                  ).createShader,
-                  child: Text(
-                    '${atMost20 ? '≤' : ''}${(value * t).round()}',
-                    style: const TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w900,
-                      height: 1,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  context.l10n.fitnessAge.toUpperCase(),
-                  style: TextStyle(
-                    fontSize: 8,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1,
-                    color: muted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    ),
-  );
-}
-
-class _OrbPaint extends CustomPainter {
-  _OrbPaint(this.t);
-  final double t;
-
-  @override
-  void paint(Canvas c, Size s) {
-    final rect = Rect.fromLTWH(8, 8, s.width - 16, s.height - 16);
-    final track = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 7
-      ..color = fjInk.withValues(alpha: .07);
-    c.drawArc(rect, 0, math.pi * 2, false, track);
-    if (t <= 0) return;
-    const start = -math.pi / 2;
-    final shader = SweepGradient(
-      colors: [..._fit, _accent.first, _fit.first],
-      transform: const GradientRotation(start),
-    ).createShader(rect);
-    Paint arc(double width, double blur, double alpha) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width
-      ..strokeCap = StrokeCap.round
-      ..shader = shader
-      ..color = Colors.white.withValues(alpha: alpha)
-      ..maskFilter = blur == 0 ? null : MaskFilter.blur(BlurStyle.normal, blur);
-    final sweep = math.pi * 2 * t * .999;
-    c.drawArc(rect, start, sweep, false, arc(14, 10, .5));
-    c.drawArc(rect, start, sweep, false, arc(7, 0, 1));
-    final tip =
-        rect.center +
-        Offset(math.cos(start + sweep), math.sin(start + sweep)) *
-            (rect.width / 2);
-    c.drawCircle(
-      tip,
-      7,
-      Paint()
-        ..color = Colors.white.withValues(alpha: .6)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
-    );
-    c.drawCircle(tip, 2.5, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant _OrbPaint old) => old.t != t;
 }
 
 /// The life line from today on, with the lifespan as a glowing band, not a
@@ -353,10 +240,9 @@ class _LifespanLine extends StatelessWidget {
                 ),
               ),
             ),
-            GradientTitle(
+            Text(
               l10n.lifespanBandYears(band.low, band.high),
-              colors: _band,
-              size: 20,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ],
         ),
@@ -434,45 +320,22 @@ class _LinePaint extends CustomPainter {
         ..strokeWidth = 2,
     );
 
-    // The band grows out from its middle and glows; its ends are soft, as
-    // the statistics are.
+    // The band, plain: where the statistics place the lifespan.
     final mid = (x(low) + x(high)) / 2;
     final half = (x(high) - x(low)) / 2 * t;
     if (half > 0) {
-      final band = Rect.fromLTRB(mid - half, y - 9, mid + half, y + 9);
-      final shader = LinearGradient(
-        colors: [
-          _band.first.withValues(alpha: 0),
-          for (final col in _band) col,
-          _band.last.withValues(alpha: 0),
-        ],
-        stops: const [0, .2, .5, .8, 1],
-      ).createShader(band);
       c.drawRRect(
-        RRect.fromRectAndRadius(band.inflate(6), const Radius.circular(14)),
-        Paint()
-          ..shader = shader
-          ..color = Colors.white.withValues(alpha: .45 * t)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
-      );
-      c.drawRRect(
-        RRect.fromRectAndRadius(band, const Radius.circular(9)),
-        Paint()
-          ..shader = shader
-          ..color = Colors.white.withValues(alpha: .9 * t),
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(mid - half, y - 5, mid + half, y + 5),
+          const Radius.circular(5),
+        ),
+        Paint()..color = fjAccent(_band[1]).withValues(alpha: .55),
       );
     }
 
-    // Today: a bright dot with its age above.
+    // Today: a dot with its age above.
     final dot = Offset(x(today), y);
-    c.drawCircle(
-      dot,
-      8,
-      Paint()
-        ..color = mint.withValues(alpha: .5)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
-    );
-    c.drawCircle(dot, 4.5, Paint()..color = mint);
+    c.drawCircle(dot, 4.5, Paint()..color = fjAccent(mint));
     final label = TextPainter(
       text: TextSpan(text: todayLabel, style: labelStyle),
       textDirection: TextDirection.ltr,
@@ -541,7 +404,15 @@ class _Factors extends StatelessWidget {
     ) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GradientTitle(title.toUpperCase(), colors: colors, size: 10.5),
+        Text(
+          title.toUpperCase(),
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.2,
+            color: fjAccent(colors.first),
+          ),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -658,32 +529,6 @@ class _FactorChip extends StatelessWidget {
             ),
           ),
       ],
-    ),
-  );
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({super.key, required this.text, required this.colors});
-  final String text;
-  final List<Color> colors;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(20),
-      gradient: LinearGradient(
-        colors: [for (final c in colors) c.withValues(alpha: .18)],
-      ),
-      border: Border.all(color: colors.first.withValues(alpha: .4)),
-    ),
-    child: Text(
-      text,
-      style: TextStyle(
-        fontSize: 11.5,
-        fontWeight: FontWeight.w700,
-        color: fjAccent(colors.first),
-      ),
     ),
   );
 }

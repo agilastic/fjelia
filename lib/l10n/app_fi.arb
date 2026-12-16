@@ -4931,5 +4931,9 @@
   "bioAgeSameAsAge": "Kuin ikäsi",
   "bioAgeRange": "Vaihteluväli {low}–{high} vuotta",
   "bioAgeChange4Weeks": "{change} vuotta 4 viikossa",
-  "fitnessAgeLine": "Kuntoikä VO₂maxista: {age}"
+  "fitnessAgeLine": "Kuntoikä VO₂maxista: {age}",
+  "bioAgeYoungerShort": "{years} vuotta nuorempi",
+  "bioAgeOlderShort": "{years} vuotta vanhempi",
+  "calendarAge": "Kalenteri-ikä",
+  "ageYearsUnit": "vuotta"
 }

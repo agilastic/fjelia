@@ -4964,5 +4964,9 @@
   "bioAgeSameAsAge": "Wie dein Alter",
   "bioAgeRange": "Spanne {low}–{high} Jahre",
   "bioAgeChange4Weeks": "{change} Jahre in 4 Wochen",
-  "fitnessAgeLine": "Fitnessalter nach VO₂max: {age}"
+  "fitnessAgeLine": "Fitnessalter nach VO₂max: {age}",
+  "bioAgeYoungerShort": "{years} Jahre jünger",
+  "bioAgeOlderShort": "{years} Jahre älter",
+  "calendarAge": "Kalenderalter",
+  "ageYearsUnit": "Jahre"
 }

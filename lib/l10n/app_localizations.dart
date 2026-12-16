@@ -20462,6 +20462,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fitness age from VO₂max: {age}'**
   String fitnessAgeLine(String age);
+
+  /// No description provided for @bioAgeYoungerShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years younger'**
+  String bioAgeYoungerShort(String years);
+
+  /// No description provided for @bioAgeOlderShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years older'**
+  String bioAgeOlderShort(String years);
+
+  /// No description provided for @calendarAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar age'**
+  String get calendarAge;
+
+  /// No description provided for @ageYearsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get ageYearsUnit;
 }
 
 class _AppLocalizationsDelegate

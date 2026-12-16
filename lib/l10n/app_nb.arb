@@ -4931,5 +4931,9 @@
   "bioAgeSameAsAge": "Som alderen din",
   "bioAgeRange": "Spenn {low}–{high} år",
   "bioAgeChange4Weeks": "{change} år på 4 uker",
-  "fitnessAgeLine": "Formalder fra VO₂maks: {age}"
+  "fitnessAgeLine": "Formalder fra VO₂maks: {age}",
+  "bioAgeYoungerShort": "{years} år yngre",
+  "bioAgeOlderShort": "{years} år eldre",
+  "calendarAge": "Kalenderalder",
+  "ageYearsUnit": "år"
 }

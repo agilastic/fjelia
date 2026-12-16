@@ -4931,5 +4931,9 @@
   "bioAgeSameAsAge": "Comme ton âge",
   "bioAgeRange": "Fourchette {low}–{high} ans",
   "bioAgeChange4Weeks": "{change} ans en 4 semaines",
-  "fitnessAgeLine": "Âge de forme selon la VO₂max : {age}"
+  "fitnessAgeLine": "Âge de forme selon la VO₂max : {age}",
+  "bioAgeYoungerShort": "{years} ans de moins",
+  "bioAgeOlderShort": "{years} ans de plus",
+  "calendarAge": "Âge civil",
+  "ageYearsUnit": "ans"
 }

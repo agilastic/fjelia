@@ -6565,5 +6565,11 @@
   "bioAgeChange4Weeks": "{change} years in 4 weeks",
   "@bioAgeChange4Weeks": {"placeholders": {"change": {"type": "String"}}},
   "fitnessAgeLine": "Fitness age from VO₂max: {age}",
-  "@fitnessAgeLine": {"placeholders": {"age": {"type": "String"}}}
+  "@fitnessAgeLine": {"placeholders": {"age": {"type": "String"}}},
+  "bioAgeYoungerShort": "{years} years younger",
+  "bioAgeOlderShort": "{years} years older",
+  "calendarAge": "Calendar age",
+  "ageYearsUnit": "years",
+  "@bioAgeYoungerShort": {"placeholders": {"years": {"type": "String"}}},
+  "@bioAgeOlderShort": {"placeholders": {"years": {"type": "String"}}}
 }

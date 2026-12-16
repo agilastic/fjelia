@@ -12036,4 +12036,20 @@ class AppLocalizationsFi extends AppLocalizations {
   String fitnessAgeLine(String age) {
     return 'Kuntoikä VO₂maxista: $age';
   }
+
+  @override
+  String bioAgeYoungerShort(String years) {
+    return '$years vuotta nuorempi';
+  }
+
+  @override
+  String bioAgeOlderShort(String years) {
+    return '$years vuotta vanhempi';
+  }
+
+  @override
+  String get calendarAge => 'Kalenteri-ikä';
+
+  @override
+  String get ageYearsUnit => 'vuotta';
 }

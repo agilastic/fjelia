@@ -4931,5 +4931,9 @@
   "bioAgeSameAsAge": "Ako tvoj vek",
   "bioAgeRange": "Rozpätie {low}–{high} rokov",
   "bioAgeChange4Weeks": "{change} rokov za 4 týždne",
-  "fitnessAgeLine": "Kondičný vek z VO₂max: {age}"
+  "fitnessAgeLine": "Kondičný vek z VO₂max: {age}",
+  "bioAgeYoungerShort": "o {years} roka menej",
+  "bioAgeOlderShort": "o {years} roka viac",
+  "calendarAge": "Kalendárny vek",
+  "ageYearsUnit": "rokov"
 }

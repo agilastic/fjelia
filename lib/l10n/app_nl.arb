@@ -6094,5 +6094,9 @@
   "bioAgeSameAsAge": "Zoals je leeftijd",
   "bioAgeRange": "Bereik {low}–{high} jaar",
   "bioAgeChange4Weeks": "{change} jaar in 4 weken",
-  "fitnessAgeLine": "Fitheidsleeftijd uit VO₂max: {age}"
+  "fitnessAgeLine": "Fitheidsleeftijd uit VO₂max: {age}",
+  "bioAgeYoungerShort": "{years} jaar jonger",
+  "bioAgeOlderShort": "{years} jaar ouder",
+  "calendarAge": "Kalenderleeftijd",
+  "ageYearsUnit": "jaar"
 }

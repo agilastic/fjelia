@@ -12103,4 +12103,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String fitnessAgeLine(String age) {
     return 'Âge de forme selon la VO₂max : $age';
   }
+
+  @override
+  String bioAgeYoungerShort(String years) {
+    return '$years ans de moins';
+  }
+
+  @override
+  String bioAgeOlderShort(String years) {
+    return '$years ans de plus';
+  }
+
+  @override
+  String get calendarAge => 'Âge civil';
+
+  @override
+  String get ageYearsUnit => 'ans';
 }

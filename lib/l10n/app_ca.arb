@@ -4931,5 +4931,9 @@
   "bioAgeSameAsAge": "Com la teva edat",
   "bioAgeRange": "Interval {low}–{high} anys",
   "bioAgeChange4Weeks": "{change} anys en 4 setmanes",
-  "fitnessAgeLine": "Edat de forma segons el VO₂max: {age}"
+  "fitnessAgeLine": "Edat de forma segons el VO₂max: {age}",
+  "bioAgeYoungerShort": "{years} anys més jove",
+  "bioAgeOlderShort": "{years} anys més gran",
+  "calendarAge": "Edat cronològica",
+  "ageYearsUnit": "anys"
 }

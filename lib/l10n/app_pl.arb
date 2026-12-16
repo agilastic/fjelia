@@ -6094,5 +6094,9 @@
   "bioAgeSameAsAge": "Jak twój wiek",
   "bioAgeRange": "Zakres {low}–{high} lat",
   "bioAgeChange4Weeks": "{change} lat w 4 tygodnie",
-  "fitnessAgeLine": "Wiek sprawności z VO₂max: {age}"
+  "fitnessAgeLine": "Wiek sprawności z VO₂max: {age}",
+  "bioAgeYoungerShort": "o {years} lat mniej",
+  "bioAgeOlderShort": "o {years} lat więcej",
+  "calendarAge": "Wiek metrykalny",
+  "ageYearsUnit": "lat"
 }

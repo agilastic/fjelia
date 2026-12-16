@@ -12000,4 +12000,20 @@ class AppLocalizationsNb extends AppLocalizations {
   String fitnessAgeLine(String age) {
     return 'Formalder fra VO₂maks: $age';
   }
+
+  @override
+  String bioAgeYoungerShort(String years) {
+    return '$years år yngre';
+  }
+
+  @override
+  String bioAgeOlderShort(String years) {
+    return '$years år eldre';
+  }
+
+  @override
+  String get calendarAge => 'Kalenderalder';
+
+  @override
+  String get ageYearsUnit => 'år';
 }

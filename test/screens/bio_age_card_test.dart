@@ -235,24 +235,53 @@ void main() {
     });
   }
 
-  testWidgets('the biological age leads, with its range, its change in four '
-      'weeks and the fitness age from VO2max beside it', (tester) async {
+  testWidgets('the biological age leads as on the other cards: years, '
+      'how it compares and moved, then calendar age, fitness age and range '
+      '(no ring, slogan or badge)', (tester) async {
     final r = fixture();
-    await show(tester, r, locale: const Locale('en'), change: -.4);
+    await show(tester, r, locale: const Locale('en'), change: -.4,
+        expanded: false);
     await tester.pumpAndSettle();
     final gap = r.deltaYears.abs().toStringAsFixed(1);
-    expect(find.text('$gap years younger than your age'), findsOneWidget);
-    final range = tester.widget<Text>(
-      find.byKey(const ValueKey('bio-age-range')),
-    );
+    expect(find.text('${r.bioAge.round()}'), findsOneWidget);
+    expect(find.text('$gap YEARS YOUNGER'), findsOneWidget);
+    expect(find.text('−0.4 years in 4 weeks'), findsOneWidget);
+    final row = find.byKey(const ValueKey('bio-age-range'));
     expect(
-      range.data,
-      contains('Range ${r.rangeLow.round()}–${r.rangeHigh.round()} years'),
-    );
-    expect(range.data, contains('−0.4 years in 4 weeks'));
-    expect(
-      find.textContaining('Fitness age from VO₂max: ${r.fitnessAge.round()}'),
+      find.descendant(of: row, matching: find.text('${r.age.floor()}')),
       findsOneWidget,
     );
+    expect(
+      find.descendant(
+        of: row,
+        matching: find.text('${r.fitnessAge.round()}'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: row,
+        matching: find.text('${r.rangeLow.round()}–${r.rangeHigh.round()}'),
+      ),
+      findsOneWidget,
+    );
+    // The lifespan is the detail view's, not the Status card's.
+    expect(find.text('Younger on the road'), findsNothing);
+    expect(
+      find.textContaining(RegExp('\\d+–\\d+ years')),
+      findsNothing,
+    );
+    await capture(tester, 'bio-age-status-en');
+  });
+
+  testWidgets('the detail view adds VO2max, the lifespan and the factors', (
+    tester,
+  ) async {
+    final r = fixture();
+    await show(tester, r, change: -.4);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('VO₂max ${r.vo2max.toStringAsFixed(1).replaceAll('.', ',')}'),
+        findsOneWidget);
+    await capture(tester, 'bio-age-detail-de');
   });
 }
