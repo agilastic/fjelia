@@ -3276,7 +3276,7 @@
   "creditsAndLicenses": "Licencias y agradecimientos",
   "bioAgeActivity": "Actividad",
   "bioAgeActivityBasis": "Datos de actividad · últimos 7 días",
-  "bioAgeActivityReported": "{minutes} minutos moderados registrados",
+  "bioAgeActivityReported": "{minutes} minutos de resistencia (reloj y actividades)",
   "bioAgeActivitySteps": "≈ {minutes} minutos de marcha estimados a partir de los pasos",
   "bioAgeActivityCoverage": "Datos de {days} de 7 días",
   "bioAgeActivityEstimateNotice": "Supuesto: 100 pasos ≈ 1 minuto de marcha. El total diario de pasos no revela el ritmo ni la intensidad. Los minutos registrados tienen prioridad cada día; los pasos de ese día no se vuelven a contar.",

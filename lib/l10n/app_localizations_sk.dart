@@ -6058,7 +6058,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String bioAgeActivityReported(String minutes) {
-    return '$minutes zaznamenaných minút strednej intenzity';
+    return '$minutes min vytrvalosti (hodinky a aktivity)';
   }
 
   @override

@@ -3283,7 +3283,7 @@
   "creditsAndLicenses": "Lizenzen & Danksagungen",
   "bioAgeActivity": "Bewegung",
   "bioAgeActivityBasis": "Bewegungsdaten · letzte 7 Tage",
-  "bioAgeActivityReported": "{minutes} gemeldete moderate Minuten",
+  "bioAgeActivityReported": "{minutes} Minuten Ausdauer (Uhr und Aktivitäten)",
   "bioAgeActivitySteps": "≈ {minutes} Gehminuten aus Schritten geschätzt",
   "bioAgeActivityCoverage": "Daten für {days} von 7 Tagen",
   "bioAgeActivityEstimateNotice": "Annahme: 100 Schritte ≈ 1 Gehminute. Aus Tages-Schrittsummen lassen sich Tempo und Intensität nicht erkennen. Gemeldete Minuten haben pro Tag Vorrang; die Schritte dieses Tages werden nicht zusätzlich gezählt.",

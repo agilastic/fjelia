@@ -3344,7 +3344,7 @@
   "creditsAndLicenses": "Vermeldingen & licenties",
   "bioAgeActivity": "Activiteit",
   "bioAgeActivityBasis": "Activiteitsgegevens · laatste 7 dagen",
-  "bioAgeActivityReported": "{minutes} gemelde matige minuten",
+  "bioAgeActivityReported": "{minutes} minuten duursport (horloge en activiteiten)",
   "bioAgeActivitySteps": "≈ {minutes} wandelminuten geschat uit stappen",
   "bioAgeActivityCoverage": "Gegevens voor {days} van 7 dagen",
   "bioAgeActivityEstimateNotice": "Aanname: 100 stappen ≈ 1 wandelminuut. Dagelijkse stappentotalen zeggen niets over tempo of intensiteit. Gemelde minuten gaan per dag voor; de stappen van die dag tellen dan niet nog eens mee.",

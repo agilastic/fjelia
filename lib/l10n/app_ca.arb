@@ -3276,7 +3276,7 @@
   "creditsAndLicenses": "Llicències i agraïments",
   "bioAgeActivity": "Activitat",
   "bioAgeActivityBasis": "Dades d’activitat · darrers 7 dies",
-  "bioAgeActivityReported": "{minutes} minuts moderats registrats",
+  "bioAgeActivityReported": "{minutes} minuts de resistència (rellotge i activitats)",
   "bioAgeActivitySteps": "≈ {minutes} minuts de marxa estimats a partir dels passos",
   "bioAgeActivityCoverage": "Dades de {days} de 7 dies",
   "bioAgeActivityEstimateNotice": "Supòsit: 100 passos ≈ 1 minut de marxa. El total diari de passos no revela el ritme ni la intensitat. Els minuts registrats tenen prioritat cada dia; els passos d’aquell dia no es tornen a comptar.",

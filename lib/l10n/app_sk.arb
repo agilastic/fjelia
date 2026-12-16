@@ -3276,7 +3276,7 @@
   "creditsAndLicenses": "Licencie a poďakovania",
   "bioAgeActivity": "Pohyb",
   "bioAgeActivityBasis": "Údaje o pohybe · posledných 7 dní",
-  "bioAgeActivityReported": "{minutes} zaznamenaných minút strednej intenzity",
+  "bioAgeActivityReported": "{minutes} min vytrvalosti (hodinky a aktivity)",
   "bioAgeActivitySteps": "≈ {minutes} minút chôdze odhadnutých z krokov",
   "bioAgeActivityCoverage": "Údaje za {days} zo 7 dní",
   "bioAgeActivityEstimateNotice": "Predpoklad: 100 krokov ≈ 1 minúta chôdze. Denný počet krokov neukazuje tempo ani intenzitu. Zaznamenané minúty majú každý deň prednosť; kroky z toho istého dňa sa už nepripočítavajú.",

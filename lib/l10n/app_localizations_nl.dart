@@ -6067,7 +6067,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String bioAgeActivityReported(String minutes) {
-    return '$minutes gemelde matige minuten';
+    return '$minutes minuten duursport (horloge en activiteiten)';
   }
 
   @override

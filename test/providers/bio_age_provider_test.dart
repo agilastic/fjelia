@@ -109,6 +109,41 @@ void main() {
     },
   );
 
+  test(
+    'the week\'s recorded runs and rides count, strength does not, and '
+    'never with the watch\'s minutes twice (16 Dec 2026: 112 of 359)',
+    () async {
+      for (var i = 0; i < 7; i++) {
+        await save(i, steps: 12000, minutes: i == 1 ? 4 : 0);
+      }
+      Future<void> activity(String id, String type, int daysAgo, int minutes) =>
+          db
+              .into(db.activityRecords)
+              .insert(
+                ActivityRecordsCompanion.insert(
+                  activityId: id,
+                  name: type,
+                  type: type,
+                  startDate: DateTime(
+                    today.year,
+                    today.month,
+                    today.day - daysAgo,
+                    17,
+                  ),
+                  durationSeconds: minutes * 60,
+                ),
+              );
+      await activity('run', 'running', 1, 54);
+      await activity('ride', 'cycling', 1, 48);
+      await activity('trainer', 'indoor_cycling', 2, 67);
+      await activity('gym', 'strength_training', 3, 49);
+      final r = (await container.read(bioAgeProvider.future))!;
+      // Day 1: 102 (activities) over the watch's 4; day 2: 67; the gym none.
+      expect(r.activity.reportedMinutes, 169);
+      expect(r.activity.reportedDays, 7);
+    },
+  );
+
   test('the change over four weeks: the age gap now against the data as it '
       'stood then', () async {
     Future<void> rhr(int daysAgo, int bpm) => db.upsertHrv(

@@ -3344,7 +3344,7 @@
   "creditsAndLicenses": "Autorzy i licencje",
   "bioAgeActivity": "Aktywność",
   "bioAgeActivityBasis": "Dane aktywności · ostatnie 7 dni",
-  "bioAgeActivityReported": "{minutes} zgłoszonych minut umiarkowanej aktywności",
+  "bioAgeActivityReported": "{minutes} min wytrzymałości (zegarek i aktywności)",
   "bioAgeActivitySteps": "≈ {minutes} minut marszu oszacowanych z kroków",
   "bioAgeActivityCoverage": "Dane z {days} z 7 dni",
   "bioAgeActivityEstimateNotice": "Założenie: 100 kroków ≈ 1 minuta marszu. Dzienne sumy kroków nie mówią nic o tempie ani intensywności. Zgłoszone minuty mają pierwszeństwo każdego dnia; kroki z tego dnia nie są liczone ponownie.",

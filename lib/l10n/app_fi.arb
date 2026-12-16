@@ -3276,7 +3276,7 @@
   "creditsAndLicenses": "Lisenssit ja kiitokset",
   "bioAgeActivity": "Liikunta",
   "bioAgeActivityBasis": "Liikuntatiedot · viimeiset 7 päivää",
-  "bioAgeActivityReported": "{minutes} kirjattua kohtuukuormitteista minuuttia",
+  "bioAgeActivityReported": "{minutes} minuuttia kestävyysliikuntaa (kello ja harjoitukset)",
   "bioAgeActivitySteps": "≈ {minutes} askelista arvioitua kävelyminuuttia",
   "bioAgeActivityCoverage": "Tiedot {days} päivältä seitsemästä",
   "bioAgeActivityEstimateNotice": "Oletus: 100 askelta ≈ 1 kävelyminuutti. Päivittäinen askelmäärä ei kerro vauhtia tai kuormittavuutta. Kirjatut minuutit ovat etusijalla joka päivä; saman päivän askelia ei lasketa lisäksi.",

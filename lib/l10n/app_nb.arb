@@ -3276,7 +3276,7 @@
   "creditsAndLicenses": "Lisenser og takk",
   "bioAgeActivity": "Aktivitet",
   "bioAgeActivityBasis": "Aktivitetsdata · siste 7 dager",
-  "bioAgeActivityReported": "{minutes} rapporterte moderate minutter",
+  "bioAgeActivityReported": "{minutes} minutter utholdenhet (klokke og aktiviteter)",
   "bioAgeActivitySteps": "≈ {minutes} gangminutter beregnet fra skritt",
   "bioAgeActivityCoverage": "Data for {days} av 7 dager",
   "bioAgeActivityEstimateNotice": "Antakelse: 100 skritt ≈ 1 gangminutt. Daglige skrittall viser verken tempo eller intensitet. Rapporterte minutter prioriteres hver dag; skrittene samme dag telles ikke i tillegg.",

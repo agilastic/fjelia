@@ -159,7 +159,7 @@ void main() {
     expect(approximateFactor(), findsOneWidget);
     await tester.ensureVisible(find.text('Bewegungsdaten · letzte 7 Tage'));
     await tester.pumpAndSettle();
-    expect(find.text('72 gemeldete moderate Minuten'), findsOneWidget);
+    expect(find.text('72 Minuten Ausdauer (Uhr und Aktivitäten)'), findsOneWidget);
     expect(
       find.text('≈ 180 Gehminuten aus Schritten geschätzt'),
       findsOneWidget,
@@ -190,7 +190,7 @@ void main() {
     await show(tester, fixture(estimated: false));
     expect(find.text('Aktivität enthält geschätzte Gehzeit.'), findsNothing);
     expect(approximateFactor(), findsNothing);
-    expect(find.text('72 gemeldete moderate Minuten'), findsOneWidget);
+    expect(find.text('72 Minuten Ausdauer (Uhr und Aktivitäten)'), findsOneWidget);
     expect(
       find.textContaining('Gehminuten aus Schritten geschätzt'),
       findsNothing,

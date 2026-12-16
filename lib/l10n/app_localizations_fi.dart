@@ -6063,7 +6063,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String bioAgeActivityReported(String minutes) {
-    return '$minutes kirjattua kohtuukuormitteista minuuttia';
+    return '$minutes minuuttia kestävyysliikuntaa (kello ja harjoitukset)';
   }
 
   @override

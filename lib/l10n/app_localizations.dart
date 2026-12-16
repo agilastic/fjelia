@@ -10640,7 +10640,7 @@ abstract class AppLocalizations {
   /// No description provided for @bioAgeActivityReported.
   ///
   /// In en, this message translates to:
-  /// **'{minutes} reported moderate minutes'**
+  /// **'{minutes} minutes of endurance activity (watch and workouts)'**
   String bioAgeActivityReported(String minutes);
 
   /// No description provided for @bioAgeActivitySteps.

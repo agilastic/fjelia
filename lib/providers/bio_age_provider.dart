@@ -77,14 +77,25 @@ Future<BioAgeResult?> bioAgeAsOf(
         ].reduce((a, b) => a > b ? a : b);
 
   final wellness = await db.getWellnessRange(30, until: asOf);
+  // The recorded endurance activities of the week too, from any source: a
+  // watch's intensity minutes alone missed most of a week's training.
+  final asOfDay = DateTime(asOf.year, asOf.month, asOf.day);
+  final workouts = await db.activitiesWithoutSeries(
+    from: asOfDay.subtract(const Duration(days: bioAgeActivityWindowDays)),
+    before: asOfDay.add(const Duration(days: 1)),
+  );
   final activity = BioAgeActivity.fromDays(
-    wellness.map(
-      (day) => BioAgeActivityDay(
-        date: day.date,
-        reportedMinutes: day.intensityMinutes,
-        steps: day.steps,
-      ),
-    ),
+    [
+      for (final day in wellness)
+        BioAgeActivityDay(
+          date: day.date,
+          reportedMinutes: day.intensityMinutes,
+          steps: day.steps,
+        ),
+      for (final a in workouts)
+        if (bioAgeWorkoutMinutes(a.type, a.durationSeconds) case final m?)
+          BioAgeActivityDay(date: a.startDate.toLocal(), workoutMinutes: m),
+    ],
     today: asOf,
   );
   double? vo2max;

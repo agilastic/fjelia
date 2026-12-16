@@ -3359,7 +3359,7 @@
   "creditsAndLicenses": "Credits & licenses",
   "bioAgeActivity": "Activity",
   "bioAgeActivityBasis": "Activity data · last 7 days",
-  "bioAgeActivityReported": "{minutes} reported moderate minutes",
+  "bioAgeActivityReported": "{minutes} minutes of endurance activity (watch and workouts)",
   "bioAgeActivitySteps": "≈ {minutes} walking minutes estimated from steps",
   "bioAgeActivityCoverage": "Data for {days} of 7 days",
   "bioAgeActivityEstimateNotice": "Assumption: 100 steps ≈ 1 walking minute. Daily step totals do not reveal pace or intensity. Reported minutes take priority each day; that day’s steps are not counted again.",

@@ -6069,7 +6069,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String bioAgeActivityReported(String minutes) {
-    return '$minutes zgłoszonych minut umiarkowanej aktywności';
+    return '$minutes min wytrzymałości (zegarek i aktywności)';
   }
 
   @override
