@@ -32,6 +32,7 @@ import 'health_connect_provider.dart';
 import 'gym_treadmill_provider.dart';
 import 'heat_acclimation_provider.dart';
 import 'hilo_sync_provider.dart';
+import 'package:fjelia_service_api/fjelia_service_api.dart' show HiloSyncStatus;
 import 'ownoop_provider.dart';
 import 'hr_zone_sync_provider.dart';
 import '../services/hr_zone_history.dart';
@@ -568,8 +569,21 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
 
     if (plan.hiloBluetooth) {
-      // Bluetooth: also without a network.
-      unawaited(hilo!.triggerSync());
+      // Bluetooth: also without a network. A sync ending in `done` has its
+      // blood pressure estimated by afterHiloSync (hilo_sync_provider.dart,
+      // the flow is described there); any other end (another sync holds the
+      // bracelet, another isolate's lock, an error) here, as the archive
+      // may hold recordings not estimated yet.
+      unawaited(
+        hilo!.triggerSync().whenComplete(() async {
+          if (hilo.state.status == HiloSyncStatus.done) return;
+          log(
+            '[Sync] bracelet sync ended ${hilo.state.status.name}: '
+            'blood pressure from the archive',
+          );
+          await estimateBpAfterSync(_ref);
+        }),
+      );
     } else if (plan.aktiiaCloud) {
       await _syncAktiiaDirect();
     }

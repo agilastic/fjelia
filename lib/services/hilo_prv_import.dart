@@ -156,16 +156,38 @@ Future<bool> importHiloNights(
 
 /// Runs [import] after each of the bracelet's syncs, whether or not it
 /// uploaded to the cloud: the morning's windows end the night. One run at
-/// a time; a sync done while one runs is covered by it.
+/// a time; a sync done while one runs is covered by it. A run still going
+/// after [stuckAfter] counts as stuck: the next sync starts a new one, so
+/// one run that never ends cannot stop the blood pressure and the nights
+/// of every later sync (it did: 16 Dec 2026, nothing after 22:46).
 StreamSubscription<HiloSyncState> importAfterHiloSync(
   Stream<HiloSyncState> states,
-  Future<void> Function() import,
-) {
+  Future<void> Function() import, {
+  Duration stuckAfter = const Duration(minutes: 5),
+  DateTime Function() clock = DateTime.now,
+}) {
   Future<void>? running;
+  DateTime? started;
   return states.where((s) => s.status == HiloSyncStatus.done).listen((_) {
-    running ??= import()
+    if (running != null) {
+      final age = clock().difference(started!);
+      if (age < stuckAfter) {
+        log('[HiloNights] after-sync work still running: this sync is in it');
+        return;
+      }
+      log(
+        '[HiloNights] after-sync work stuck for ${age.inMinutes} min: '
+        'starting again',
+      );
+    }
+    started = clock();
+    late final Future<void> run;
+    run = import()
         .catchError((Object e) => log('[HiloNights] import failed: $e'))
-        .whenComplete(() => running = null);
+        .whenComplete(() {
+          if (identical(running, run)) running = null;
+        });
+    running = run;
   });
 }
 

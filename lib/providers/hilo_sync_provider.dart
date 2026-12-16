@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_service/fjelia_service.dart';
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,15 +49,70 @@ final hiloBleConnectedProvider = FutureProvider<bool>(
   (ref) async => await ref.read(hiloBleServiceProvider).getPairedMac() != null,
 );
 
-/// What follows each of the bracelet's syncs, cloud or not: its own nights,
-/// then the blood pressure of its new recordings, estimated and stored now,
-/// so the Status card shows it without the blood pressure page opened.
+// ---------------------------------------------------------------------------
+// Blood pressure after a sync: the flow (keep it in mind when changing any
+// part of it).
+//
+// 1. A bracelet sync (HiloBleService.triggerSync, from SyncNotifier._doSync,
+//    the Connections button or the background session) reads the pod's raw
+//    frames into the research archive (hilo_archive.sqlite,
+//    HiloArchiveStore.capture) and ends with HiloSyncStatus.done.
+// 2. importAfterHiloSync (hilo_prv_import.dart), subscribed in
+//    hiloBleServiceProvider below, runs [afterHiloSync] on that `done`.
+//    A sync that does not end in `done` (another sync holds the bracelet,
+//    another isolate's lock, an error) is caught by SyncNotifier._doSync,
+//    which runs [estimateBpAfterSync] itself.
+// 3. [estimateBpAfterSync] refreshes offlineBpProvider
+//    (offline_bp_provider.dart): offlineBpOf (offline_bp_service.dart)
+//    decodes the archive's new recordings and estimates each with the
+//    frozen calibration (fjelia_core's offline BP model);
+//    storeOfflineBpReadings (offline_bp_readings.dart) writes the new ones
+//    to bp_measurements as OFFLINE (source hilo_ble, kind derived).
+// 4. bp_measurements is what the Status card, the blood pressure page, the
+//    sync to the Mac and retention (vitals_retention.dart: hourly means
+//    after a week) read. Nothing reads the archive for the readings shown.
+//
+// The log says each step: "[HiloSync] after sync: …", "[OfflineBp] N
+// recordings …", "[OfflineBp] stored N new readings". Missing lines mean
+// the step never ran.
+// ---------------------------------------------------------------------------
+
+/// How long one step after a sync may take before the next goes on without
+/// it.
+const afterSyncStepLimit = Duration(minutes: 3);
+
+/// What follows each of the bracelet's syncs, cloud or not: first the
+/// blood pressure of its new recordings, estimated and stored now, so the
+/// Status card shows it without the blood pressure page opened; then its
+/// own nights. Each step on its own: one that fails or hangs never keeps
+/// the other from running.
 Future<void> afterHiloSync(Ref ref) async {
-  if (await importHiloNights(
-    ref.read(hiloArchiveProvider),
-    ref.read(databaseProvider),
-  )) {
-    ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
+  log('[HiloSync] after sync: blood pressure, then nights');
+  await estimateBpAfterSync(ref);
+  await _step('nights', () async {
+    if (await importHiloNights(
+      ref.read(hiloArchiveProvider),
+      ref.read(databaseProvider),
+    )) {
+      ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
+    }
+  });
+}
+
+/// Estimates the blood pressure of the archive's recordings and stores the
+/// new readings (step 3 above).
+Future<void> estimateBpAfterSync(Ref ref) =>
+    _step('blood pressure', () => ref.refresh(offlineBpProvider.future));
+
+Future<void> _step(String name, Future<void> Function() body) async {
+  try {
+    await body().timeout(afterSyncStepLimit);
+  } on TimeoutException {
+    log(
+      '[HiloSync] $name still running after '
+      '${afterSyncStepLimit.inMinutes} min: going on without it',
+    );
+  } catch (e) {
+    log('[HiloSync] $name failed: $e');
   }
-  await ref.refresh(offlineBpProvider.future);
 }
