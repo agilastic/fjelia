@@ -9,6 +9,7 @@ export 'package:fjelia_core/models/chart_point.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
+import 'home_sky.dart' show HomeSkyBand;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -137,58 +138,74 @@ class SheetPage extends StatelessWidget {
         body: SafeArea(child: child),
       );
     }
+    final plain = sheet != null && backgroundColor == Colors.transparent;
     return Material(
-      color: sheet != null && backgroundColor == Colors.transparent
-          ? duo(0xFF111111, 0xFFF2F4F7)
-          : backgroundColor,
-      child: Column(
+      color: plain ? duo(0xFF111111, 0xFFF2F4F7) : backgroundColor,
+      // The detail views have Status's sky behind their top, as Status
+      // has: a plain dark page looked unfinished next to it.
+      child: Stack(
         children: [
-          const SizedBox(height: 9),
-          Container(
-            width: 36,
-            height: 4,
-            decoration: BoxDecoration(
-              color: fjInk24,
-              borderRadius: BorderRadius.circular(3),
+          if (plain)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 250,
+              child: const HomeSkyBand(),
             ),
-          ),
-          if (showHeader)
-            SizedBox(
-              height: 52,
-              child: Row(
-                children: [
-                  if (showBack)
-                    IconButton(
-                      tooltip: context.l10n.back,
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.chevron_left, size: 20),
-                    ),
-                  if (!showBack) const SizedBox(width: 20),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: titleSize ?? (showBack ? 14 : 20),
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  ...actions,
-                  IconButton(
-                    tooltip: context.l10n.close,
-                    onPressed: () =>
-                        sheet != null ? sheet.close() : Navigator.pop(context),
-                    icon: const Icon(Icons.close, size: 18),
-                  ),
-                ],
-              ),
-            ),
-          if (headerDivider) Divider(height: 1, color: fjInk12),
-          Expanded(child: child),
+          _body(context, sheet),
         ],
       ),
     );
   }
+
+  Widget _body(BuildContext context, AppSheetNavigatorState? sheet) => Column(
+    children: [
+      const SizedBox(height: 8),
+      // The grab handle: large enough to see and to take hold of.
+      Container(
+        width: 48,
+        height: 5,
+        decoration: BoxDecoration(
+          color: fjInk30,
+          borderRadius: BorderRadius.circular(3),
+        ),
+      ),
+      if (showHeader)
+        SizedBox(
+          height: 52,
+          child: Row(
+            children: [
+              if (showBack)
+                IconButton(
+                  tooltip: context.l10n.back,
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.chevron_left, size: 20),
+                ),
+              if (!showBack) const SizedBox(width: 20),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: titleSize ?? (showBack ? 14 : 20),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              ...actions,
+              IconButton(
+                tooltip: context.l10n.close,
+                onPressed: () =>
+                    sheet != null ? sheet.close() : Navigator.pop(context),
+                icon: const Icon(Icons.close, size: 18),
+              ),
+            ],
+          ),
+        ),
+      if (headerDivider) Divider(height: 1, color: fjInk12),
+      Expanded(child: child),
+    ],
+  );
 }
 
 class SectionCard extends StatelessWidget {
