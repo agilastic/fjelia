@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../config/build_features.dart';
 import '../../providers/ai_coach_provider.dart';
@@ -530,6 +531,16 @@ class _HealthPage extends ConsumerWidget {
           ),
         )
         .valueOrNull;
+    // Today: the newest reading, as the blood pressure page shows it (the
+    // day's mean lagged behind every new reading); other days: the mean.
+    final latest = DateUtils.isSameDay(date, DateTime.now())
+        ? latestBpOf(ref.watch(bpForDateProvider(date)).valueOrNull ?? const [])
+        : null;
+    final shownBp = latest != null
+        ? (sys: latest.systolic.toDouble(), dia: latest.diastolic.toDouble())
+        : bp == null
+        ? null
+        : (sys: bp.avgSystolic, dia: bp.avgDiastolic);
     final last = ref.watch(syncProvider).lastSync;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -551,18 +562,20 @@ class _HealthPage extends ConsumerWidget {
           accent: const [Color(0xFFFF5A7A), Color(0xFFFF9A5A)],
           onTap: () => showAppSheet(context, const BpScreen()),
           child: HeroRow(
-            value: bp == null
+            value: shownBp == null
                 ? '—/—'
-                : '${bp.avgSystolic.round()}/${bp.avgDiastolic.round()}',
+                : '${shownBp.sys.round()}/${shownBp.dia.round()}',
             unit: 'mmHg',
-            status: bp == null
+            status: shownBp == null
                 ? context.l10n.noData2
                 // ESH categories, systolic and diastolic.
-                : bpCategoryLabel(bpCategory(bp.avgSystolic, bp.avgDiastolic)),
-            statusColor: bp == null
+                : bpCategoryLabel(bpCategory(shownBp.sys, shownBp.dia)),
+            statusColor: shownBp == null
                 ? muted
-                : bpCategoryColor(bpCategory(bp.avgSystolic, bp.avgDiastolic)),
-            detail: bp != null && yesterdayBp != null
+                : bpCategoryColor(bpCategory(shownBp.sys, shownBp.dia)),
+            detail: latest != null
+                ? DateFormat.Hm().format(latest.measuredAt.toLocal())
+                : bp != null && yesterdayBp != null
                 ? context.l10n.vsYesterday(
                     bp.avgSystolic < yesterdayBp.avgSystolic
                         ? '↓'

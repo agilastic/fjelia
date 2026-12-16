@@ -149,15 +149,9 @@ class _BpState extends ConsumerState<BpScreen> {
     final isToday = period == BpPeriod.day && DateUtils.isSameDay(d, today);
     // Today: the latest reading, with its time, source and pulse; any other
     // day, week or month: the average.
-    BpMeasurement? latest;
-    for (final b in buckets) {
-      for (final r in b.readings) {
-        if (latest == null || r.measuredAt.isAfter(latest.measuredAt)) {
-          latest = r;
-        }
-      }
-    }
-    final current = isToday ? latest : null;
+    final current = isToday
+        ? latestBpOf([for (final b in buckets) ...b.readings])
+        : null;
     final shown = current != null
         ? (
             systolic: current.systolic.toDouble(),

@@ -175,6 +175,17 @@ final bpForDateProvider = FutureProvider.family<List<BpMeasurement>, DateTime>((
   return ref.watch(databaseProvider).getBpForDate(date);
 });
 
+/// The newest of [readings]; null when there are none. Today's blood
+/// pressure is this one (Status card and the blood pressure page), not the
+/// day's mean, which lags behind every new reading.
+BpMeasurement? latestBpOf(Iterable<BpMeasurement> readings) {
+  BpMeasurement? latest;
+  for (final r in readings) {
+    if (latest == null || r.measuredAt.isAfter(latest.measuredAt)) latest = r;
+  }
+  return latest;
+}
+
 final thresholdHistoryProvider = FutureProvider<List<ThresholdRecord>>(
   (ref) => ref.watch(databaseProvider).getAllThresholdRecords(),
 );

@@ -53,6 +53,16 @@ void main() {
     expect(buildBpSummaryFromRecords(day, [bp(7, 80, 80)]), isNull);
   });
 
+  test('today shows the newest reading, not the mean (Status card)', () {
+    // 16 Dec 2026: the card showed the mean 128/72 while the newest was
+    // 140/82.
+    final readings = [bp(15, 140, 82), bp(3, 116, 62), bp(9, 135, 78)];
+    final latest = latestBpOf(readings)!;
+    expect((latest.systolic, latest.diastolic), (140, 82));
+    expect(buildBpSummaryFromRecords(day, readings)!.avgSystolic, lessThan(140));
+    expect(latestBpOf(const []), isNull);
+  });
+
   group('stored readings', () {
     late AppDatabase db;
     setUp(() => db = AppDatabase(NativeDatabase.memory()));
