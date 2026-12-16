@@ -508,12 +508,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
   /// A moved, skipped or newly planned session changes which evenings need
   /// a reminder.
   void _listenForPlanChanges() {
-    void reconcile() => unawaited(
-      ref
-          .read(missedWorkoutReminderProvider)
-          .reconcile()
-          .catchError((Object _) {}),
-    );
+    // Gathered: each sync refreshes both several times.
+    void reconcile() => ref.read(missedWorkoutReminderProvider).reconcileSoon();
     ref.listenManual(upcomingSessionsProvider, (prev, next) {
       if (next.hasValue) reconcile();
     });

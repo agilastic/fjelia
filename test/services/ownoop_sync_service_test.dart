@@ -111,6 +111,38 @@ OwnoopDevice _device(DeviceFamily family) =>
     OwnoopDevice(id: 'test-strap', name: 'Ownoop', family: family);
 
 void main() {
+  test(
+    'the chunks of a sync are logged as a summary, not line by line',
+    () async {
+      const family = DeviceFamily.ownoop5;
+      final strap = _Strap(family);
+      final service = OwnoopSyncService(
+        strap,
+        _Sink(),
+        clock: () => ownoopTestNow,
+      );
+      final lines = <String>[];
+      await runZoned(
+        () => service.sync(_device(family)),
+        zoneSpecification: ZoneSpecification(
+          print: (_, _, _, line) => lines.add(line),
+        ),
+      );
+      expect(
+        lines.where((l) => l.contains('[Ownoop] history: ')),
+        hasLength(1),
+      );
+      expect(lines.where((l) => l.contains('[Ownoop] chunk ')), isEmpty);
+      expect(lines.where((l) => l.contains('[Ownoop] covers ')), isEmpty);
+      expect(
+        lines.where((l) => l.contains('[Ownoop] done: 1 chunks')),
+        hasLength(1),
+      );
+      await service.dispose();
+      await strap.stream.close();
+    },
+  );
+
   for (final family in DeviceFamily.values) {
     test(
       '$family persists every record before acknowledging its trim block',
@@ -659,7 +691,13 @@ void main() {
           print: (self, parent, zone, line) => lines.add(line),
         ),
       );
-      expect(lines.where((l) => l.contains('[Ownoop] covers')), hasLength(1));
+      // The time covered is in the history's summary line.
+      expect(
+        lines.where(
+          (l) => l.contains('[Ownoop] history: ') && l.contains('covers'),
+        ),
+        hasLength(1),
+      );
       final gaps = lines.where((l) => l.contains('the strap sent none'));
       expect(gaps, hasLength(1));
       expect(gaps.single, contains('(539 min)'));

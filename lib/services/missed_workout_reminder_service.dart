@@ -1,6 +1,6 @@
-import '../l10n/formats.dart';
-
 import 'dart:async';
+
+import '../l10n/formats.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -243,6 +243,22 @@ class MissedWorkoutReminderService {
             : '${i.plannedTitle} (${planDuration(i.plannedMinutes!)})',
     ].join(', ');
     return (title: tr.missedWorkoutTitle, body: tr.missedWorkoutBody(names));
+  }
+
+  /// How long [reconcileSoon] gathers calls before it reconciles once.
+  static const gatherFor = Duration(seconds: 2);
+  Timer? _soon;
+
+  /// [reconcile] once [gatherFor] after the last of a burst of calls: a sync
+  /// refreshes the plan's providers several times (each source's data, the
+  /// loading and the loaded state), and each refresh called it, four times
+  /// at a time and a dozen times a sync.
+  void reconcileSoon() {
+    _soon?.cancel();
+    _soon = Timer(gatherFor, () {
+      _soon = null;
+      unawaited(reconcile().catchError((Object _) {}));
+    });
   }
 
   /// Brings the scheduled reminders in line with the plan and the settings.

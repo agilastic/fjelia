@@ -149,4 +149,25 @@ void main() {
     await service().reconcile();
     expect(gateway.scheduled, isEmpty);
   });
+
+  test('a burst of plan refreshes reconciles once, after it', () async {
+    final counting = _Counting(db, gateway);
+    for (var i = 0; i < 4; i++) {
+      counting.reconcileSoon();
+    }
+    expect(counting.runs, 0);
+    await Future<void>.delayed(
+      MissedWorkoutReminderService.gatherFor +
+          const Duration(milliseconds: 200),
+    );
+    expect(counting.runs, 1);
+  });
+}
+
+class _Counting extends MissedWorkoutReminderService {
+  _Counting(super.db, super.gateway);
+  var runs = 0;
+
+  @override
+  Future<void> reconcile() async => runs++;
 }

@@ -79,6 +79,9 @@ class OwnoopSyncService {
   bool _active = false, _disposed = false, _discard = false;
   bool _memFaultLogged = false, _stored = false;
 
+  /// The chunks since the last summary line ([_logChunks]).
+  var _run = _ChunkSummary();
+
   /// The strap's own log text not yet ended by a newline.
   String _console = '';
 
@@ -290,6 +293,7 @@ class OwnoopSyncService {
     _chunk.clear();
     _chunkBytes = 0;
     _stored = false;
+    _run = _ChunkSummary();
     _complete = Completer<void>();
     _complete!.future.ignore();
     state = const OwnoopSyncState();
@@ -440,6 +444,7 @@ class OwnoopSyncService {
         }
         _emit(phase: OwnoopPhase.complete, lastSync: _clock());
       }
+      _logChunks();
       log(
         '[Ownoop] done: ${state.chunks} chunks, ${state.frames} frames '
         '${discard ? 'discarded' : 'saved, ${state.samples} heart-rate samples'}'
@@ -628,6 +633,12 @@ class OwnoopSyncService {
       final body = p.take(40).map((x) => x.toRadixString(16).padLeft(2, '0'));
       detail = ', body ${body.join(' ')}';
     }
+    // The strap acknowledges each history chunk (23): counted in the chunk
+    // summary, logged only when it did not succeed.
+    if (packet.code == 23 && p[1] == 1) {
+      _run.acks++;
+      return;
+    }
     log('[Ownoop] reply to ${packet.code} (request ${p[0]}): $result$detail');
   }
 
@@ -690,24 +701,25 @@ class OwnoopSyncService {
       }
     }
     _logCoverage(packets);
-    log(
-      '[Ownoop] chunk ${state.chunks + 1}: ${packets.length} frames '
-      '${_discard ? 'discarded' : 'saved, $samples heart-rate samples'} '
-      '(types ${types.entries.map((e) => '${e.key}×${e.value}').join(' ')}'
-      '${opticalCounts.isNotEmpty ? ', R20 scalar values $v20values' : ''})',
+    _run.chunks++;
+    _run.frames += packets.length;
+    _run.samples += samples;
+    _run.v20values += v20values;
+    types.forEach((k, v) => _run.types[k] = (_run.types[k] ?? 0) + v);
+    opticalCounts.forEach(
+      (k, v) => _run.patterns[k] = (_run.patterns[k] ?? 0) + v,
     );
-    if (opticalCounts.isNotEmpty) {
-      String utc(int seconds) => DateTime.fromMillisecondsSinceEpoch(
-        seconds * 1000,
-        isUtc: true,
-      ).toIso8601String();
-      log(
-        '[Ownoop] R20 per-slot counts: '
-        '${opticalCounts.entries.take(4).map((e) => '${e.key}×${e.value}').join(' ')}'
-        '${opticalCounts.length > 4 ? ' (${opticalCounts.length} patterns total)' : ''}'
-        ' · strap UTC ${utc(firstOpticalSecond!)} to ${utc(lastOpticalSecond!)}',
-      );
+    if (firstOpticalSecond case final f?
+        when _run.firstOptical == null || f < _run.firstOptical!) {
+      _run.firstOptical = f;
     }
+    if (lastOpticalSecond case final l?
+        when _run.lastOptical == null || l > _run.lastOptical!) {
+      _run.lastOptical = l;
+    }
+    // One line for every [_ChunkSummary.every] chunks, not three for each
+    // (a night came to 70 chunks and over 200 lines).
+    if (_run.chunks >= _ChunkSummary.every) _logChunks();
     _emit(
       frames: state.frames + packets.length,
       samples: state.samples + samples,
@@ -733,10 +745,9 @@ class OwnoopSyncService {
       return '${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
     }
 
-    log(
-      '[Ownoop] covers ${t(records.first.timestamp)} to '
-      '${t(records.last.timestamp)} (${records.length} records)',
-    );
+    _run.first ??= records.first.timestamp;
+    _run.last = records.last.timestamp;
+    _run.records += records.length;
     final before = _lastRecordAt;
     final all = [
       if (before != null)
@@ -750,6 +761,42 @@ class OwnoopSyncService {
       );
     }
     _lastRecordAt = records.last.timestamp;
+  }
+
+  /// Logs what the chunks since the last line brought, then starts anew:
+  /// their frames and heart-rate samples, the strap time they
+  /// cover, their record types and optical (R20) blocks, and the strap's
+  /// acknowledgements.
+  void _logChunks() {
+    final r = _run;
+    if (r.chunks == 0) return;
+    String t(DateTime d) {
+      final l = d.toLocal();
+      String two(int v) => v.toString().padLeft(2, '0');
+      return '${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
+    }
+
+    String utc(int seconds) => DateTime.fromMillisecondsSinceEpoch(
+      seconds * 1000,
+      isUtc: true,
+    ).toIso8601String();
+    log(
+      '[Ownoop] history: ${r.frames} frames '
+      '${_discard ? 'discarded' : 'saved, ${r.samples} heart-rate samples'}'
+      '${r.first == null ? '' : ', covers ${t(r.first!)} to ${t(r.last!)} (${r.records} records)'}'
+      ', ${r.acks} acknowledged'
+      ' (types ${r.types.entries.map((e) => '${e.key}×${e.value}').join(' ')}'
+      '${r.patterns.isEmpty ? '' : ', R20 scalar values ${r.v20values}'})',
+    );
+    if (r.patterns.isNotEmpty) {
+      log(
+        '[Ownoop] R20 per-slot counts: '
+        '${r.patterns.entries.take(4).map((e) => '${e.key}×${e.value}').join(' ')}'
+        '${r.patterns.length > 4 ? ' (${r.patterns.length} patterns total)' : ''}'
+        ' · strap UTC ${utc(r.firstOptical!)} to ${utc(r.lastOptical!)}',
+      );
+    }
+    _run = _ChunkSummary();
   }
 
   void _fail(Object error) {
@@ -787,4 +834,17 @@ class OwnoopSyncService {
     await cancel();
     await _states.close();
   }
+}
+
+/// What a run of history chunks brought, for one log line.
+class _ChunkSummary {
+  /// Chunks to a line.
+  static const every = 20;
+
+  int chunks = 0, frames = 0, samples = 0, records = 0, acks = 0;
+  int v20values = 0;
+  DateTime? first, last;
+  int? firstOptical, lastOptical;
+  final types = <String, int>{};
+  final patterns = <String, int>{};
 }
