@@ -124,13 +124,12 @@ class _WeekTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final planned = week.plannedMinutes, done = week.doneMinutes;
     final progress = planned == 0 ? 0.0 : (done / planned).clamp(0.0, 1.0);
+    // No box around the week (17 Dec 2026): its rows on the page, lines
+    // between them.
     return Container(
       decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _divider),
+        border: Border(bottom: BorderSide(color: _divider)),
       ),
-      clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           // How far the week is: done against planned, at a glance.
@@ -271,13 +270,20 @@ class _DayRow extends StatelessWidget {
                       color: mint.withValues(alpha: .18),
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: Text(
-                      context.l10n.today2,
-                      style: TextStyle(
-                        fontSize: 8,
-                        color: mint,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: .5,
+                    // One line however large the text: it shrinks to fit
+                    // ("HEUT / E" wrapped before).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l10n.today2,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 8,
+                          color: mint,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: .5,
+                        ),
                       ),
                     ),
                   )

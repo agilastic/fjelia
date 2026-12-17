@@ -15,6 +15,7 @@ import '../../providers/ecg_provider.dart';
 import '../../widgets/ecg_sheet.dart' show EcgHistoryTile;
 
 import 'package:flutter/material.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../db/database.dart';
@@ -311,38 +312,22 @@ class _ActivityHistoryTile extends StatelessWidget {
   /// edge and a filled icon, unlike the dashed outline of what is planned.
   Widget _card(BuildContext context, ActivityRecord a) {
     final color = completedActivityColor(a.type);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withValues(alpha: .45)),
-        gradient: LinearGradient(
-          colors: [color.withValues(alpha: .22), panel, panel],
-          stops: const [0, .55, 1],
+    // A row on the page with a fine line under it (17 Dec 2026); done is
+    // said by the filled sport icon.
+    return Column(
+      children: [
+        Material(
+          type: MaterialType.transparency,
+          child: _tile(context, a, color),
         ),
-        boxShadow: [
-          BoxShadow(color: color.withValues(alpha: .12), blurRadius: 10),
-        ],
-      ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(width: 4, color: color),
-              Expanded(child: _tile(context, a, color)),
-            ],
-          ),
-        ),
-      ),
+        Divider(height: 1, thickness: .5, color: fjInk12),
+      ],
     );
   }
 
   Widget _tile(BuildContext context, ActivityRecord a, Color color) => ListTile(
     dense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+    contentPadding: EdgeInsets.zero,
     leading: Container(
       width: 36,
       height: 36,
@@ -373,7 +358,7 @@ class _ActivityHistoryTile extends StatelessWidget {
           ),
       style: TextStyle(fontSize: 10, color: fjInk70),
     ),
-    trailing: Icon(Icons.check_circle_rounded, size: 20, color: color),
+    trailing: Icon(Icons.chevron_right, size: 20, color: muted),
     onTap: () => showAppSheet(context, ActivityDetailSheet(activity: a)),
   );
 }

@@ -24,43 +24,10 @@ class TimelineSectionHeader extends StatelessWidget {
   final String label;
   final List<Color> colors;
 
+  // As every title (17 Dec 2026): no gradient or line; large, so white.
   @override
-  Widget build(BuildContext context) {
-    final gradient = LinearGradient(
-      colors: [for (final c in colors) fjAccent(c)],
-    );
-    return Row(
-      children: [
-        ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: gradient.createShader,
-          child: Text(
-            label,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.2,
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Container(
-            height: 2,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(1),
-              gradient: LinearGradient(
-                colors: [
-                  colors.last.withValues(alpha: .5),
-                  colors.last.withValues(alpha: 0),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) =>
+      GradientTitle(label, colors: colors, size: 17);
 }
 
 /// A day heading in the plan. Ahead it has a hollow ring, done a filled,

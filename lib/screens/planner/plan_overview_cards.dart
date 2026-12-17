@@ -776,41 +776,52 @@ class _PlannedCard extends StatelessWidget {
   final bool solid;
   final VoidCallback? onTap;
 
+  // A row on the page with a fine line under it (17 Dec 2026): planned
+  // or done says the icon (outline or filled), not a frame.
   @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(14);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: CustomPaint(
-        foregroundPainter: solid
-            ? null
-            : DashedBorderPainter(color: color.withValues(alpha: .75)),
-        child: Material(
-          color: ghostPanel,
-          shape: RoundedRectangleBorder(
-            borderRadius: radius,
-            side: solid
-                ? BorderSide(color: color.withValues(alpha: .55), width: 1.5)
-                : BorderSide.none,
+  Widget build(BuildContext context) => Column(
+    children: [
+      Material(
+        type: MaterialType.transparency,
+        child: InkWell(onTap: onTap, child: child),
+      ),
+      Divider(height: 1, thickness: .5, color: fjInk12),
+    ],
+  );
+}
+
+/// A done entry's sport icon: filled, with a check at its corner.
+class _DoneIcon extends StatelessWidget {
+  const _DoneIcon({required this.icon, required this.color});
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Container(
+        padding: const EdgeInsets.all(9),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: color,
+        ),
+        child: Icon(icon, color: Colors.black87, size: 20),
+      ),
+      Positioned(
+        right: -4,
+        bottom: -4,
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Theme.of(context).scaffoldBackgroundColor,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: Ink(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  planGradient.first.withValues(alpha: solid ? 0 : .10),
-                  planGradient.last.withValues(alpha: 0),
-                ],
-              ),
-            ),
-            child: InkWell(onTap: onTap, child: child),
-          ),
+          padding: const EdgeInsets.all(1),
+          child: Icon(Icons.check_circle, size: 16, color: color),
         ),
       ),
-    );
-  }
+    ],
+  );
 }
 
 /// The sport icon of a planned entry: only outlined, not filled in yet.
@@ -1026,10 +1037,13 @@ class _SessionTile extends StatelessWidget {
       solid: done,
       onTap: () => showAppSheet(context, PlanSessionSheet(session: s)),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
-            _PlannedIcon(icon: workoutSportIcon(s.sport), color: color),
+            if (done)
+              _DoneIcon(icon: workoutSportIcon(s.sport), color: mint)
+            else
+              _PlannedIcon(icon: workoutSportIcon(s.sport), color: color),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -1092,10 +1106,7 @@ class _SessionTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            if (done)
-              const _DoneCheck()
-            else
-              Icon(Icons.chevron_right, size: 20, color: muted),
+            Icon(Icons.chevron_right, size: 20, color: muted),
           ],
         ),
       ),
