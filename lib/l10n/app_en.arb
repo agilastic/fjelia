@@ -6571,5 +6571,10 @@
   "calendarAge": "Calendar age",
   "ageYearsUnit": "years",
   "@bioAgeYoungerShort": {"placeholders": {"years": {"type": "String"}}},
-  "@bioAgeOlderShort": {"placeholders": {"years": {"type": "String"}}}
+  "@bioAgeOlderShort": {"placeholders": {"years": {"type": "String"}}},
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Today instead: {title}",
+  "revisionMoved": "Moved",
+  "@proposalMoveLine": {"placeholders": {"title": {"type": "String"}, "day": {"type": "String"}}},
+  "@proposalSwapInLine": {"placeholders": {"title": {"type": "String"}}}
 }

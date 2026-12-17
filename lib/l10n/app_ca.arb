@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "{years} anys més jove",
   "bioAgeOlderShort": "{years} anys més gran",
   "calendarAge": "Edat cronològica",
-  "ageYearsUnit": "anys"
+  "ageYearsUnit": "anys",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Avui en canvi: {title}",
+  "revisionMoved": "Desplaçat"
 }

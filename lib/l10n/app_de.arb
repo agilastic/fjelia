@@ -4968,5 +4968,8 @@
   "bioAgeYoungerShort": "{years} Jahre jünger",
   "bioAgeOlderShort": "{years} Jahre älter",
   "calendarAge": "Kalenderalter",
-  "ageYearsUnit": "Jahre"
+  "ageYearsUnit": "Jahre",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Heute stattdessen: {title}",
+  "revisionMoved": "Verschoben"
 }

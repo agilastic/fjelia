@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "o {years} roka menej",
   "bioAgeOlderShort": "o {years} roka viac",
   "calendarAge": "Kalendárny vek",
-  "ageYearsUnit": "rokov"
+  "ageYearsUnit": "rokov",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Dnes namiesto toho: {title}",
+  "revisionMoved": "Presunuté"
 }

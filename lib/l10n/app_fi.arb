@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "{years} vuotta nuorempi",
   "bioAgeOlderShort": "{years} vuotta vanhempi",
   "calendarAge": "Kalenteri-ikä",
-  "ageYearsUnit": "vuotta"
+  "ageYearsUnit": "vuotta",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Tänään sen sijaan: {title}",
+  "revisionMoved": "Siirretty"
 }

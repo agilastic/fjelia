@@ -242,12 +242,24 @@ ProposalText readinessProposalText(
       : tr.proposalEasierTitle;
   final lines = [
     for (final c in p.changes)
-      c.rest
-          ? tr.proposalDropsLine(c.session.title)
-          : tr.proposalChangeLine(
-              '${c.session.title} (${planDuration(c.session.plannedDurationMin)})',
-              '${c.title} (${planDuration(c.durationMin)})',
-            ),
+      if (c.moveTo case final to?) ...[
+        // A key session to a day that suits it, the easy one from there to
+        // today.
+        tr.proposalMoveLine(
+          c.session.title,
+          DateFormat.EEEE(tr.localeName).format(to),
+        ),
+        if (c.swapIn case final easy?)
+          tr.proposalSwapInLine(
+            '${easy.title} (${planDuration(easy.plannedDurationMin)})',
+          ),
+      ] else if (c.rest)
+        tr.proposalDropsLine(c.session.title)
+      else
+        tr.proposalChangeLine(
+          '${c.session.title} (${planDuration(c.session.plannedDurationMin)})',
+          '${c.title} (${planDuration(c.durationMin)})',
+        ),
     if (p.replanReason != null) tr.proposalReplanBody,
   ];
   return (day: p.day, title: title, body: lines.join('\n'));

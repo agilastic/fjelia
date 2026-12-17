@@ -12075,4 +12075,17 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ageYearsUnit => 'rokov';
+
+  @override
+  String proposalMoveLine(String title, String day) {
+    return '$title → $day';
+  }
+
+  @override
+  String proposalSwapInLine(String title) {
+    return 'Dnes namiesto toho: $title';
+  }
+
+  @override
+  String get revisionMoved => 'Presunuté';
 }

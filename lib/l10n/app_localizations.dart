@@ -20486,6 +20486,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'years'**
   String get ageYearsUnit;
+
+  /// No description provided for @proposalMoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} → {day}'**
+  String proposalMoveLine(String title, String day);
+
+  /// No description provided for @proposalSwapInLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Today instead: {title}'**
+  String proposalSwapInLine(String title);
+
+  /// No description provided for @revisionMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get revisionMoved;
 }
 
 class _AppLocalizationsDelegate

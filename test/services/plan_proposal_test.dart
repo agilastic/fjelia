@@ -3,8 +3,12 @@ import 'dart:math' as math;
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
+import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/plan_proposal_provider.dart'
-    show parseMorningPush;
+    show parseMorningPush, readinessProposalText;
+import 'package:fjelia/providers/readiness_provider.dart'
+    show ReadinessProposal;
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:fjelia/services/daily_readiness_service.dart';
 import 'package:fjelia/services/missed_workout_reminder_service.dart';
 import 'package:fjelia/services/notifications/local_notification_gateway.dart';
@@ -43,13 +47,22 @@ void main() {
       );
 
   group('readiness preview', () {
-    test('shows the change without making it', () async {
+    test('shows the change without making it: the tempo run moves to '
+        'tomorrow, an easy run stays', () async {
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
+      final tomorrow = today.add(const Duration(days: 1));
       await plan(today);
       await db
           .into(db.trainingSessions)
-          .insert(session('t', today, title: 'Tempo run', minutes: 60));
+          .insert(
+            session(
+              't',
+              today,
+              title: 'Tempo run',
+              minutes: 60,
+            ).copyWith(primaryZone: 3),
+          );
       const yellow = ReadinessResult(
         level: ReadinessLevel.yellow,
         flagCount: 2,
@@ -59,18 +72,70 @@ void main() {
 
       final preview = await service.previewDay(yellow);
       expect(preview, hasLength(1));
-      expect(preview.single.durationMin, 51);
-      expect(preview.single.rest, isFalse);
+      expect(preview.single.moveTo, tomorrow);
+      expect(preview.single.durationMin, 60, reason: 'moved, not cut');
       final stored = await (db.select(
         db.trainingSessions,
       )..where((t) => t.id.equals('t'))).getSingle();
-      expect(stored.status, 'planned');
-      expect(stored.plannedDurationMin, 60);
+      expect(stored.sessionDate, today);
 
       // Agreeing makes exactly the change that was shown.
-      final done = await service.adaptDay(yellow);
-      expect(done.single.session.plannedDurationMin, 51);
-      expect(done.single.session.status, 'adapted');
+      await service.adaptDay(yellow);
+      final moved = await (db.select(
+        db.trainingSessions,
+      )..where((t) => t.id.equals('t'))).getSingle();
+      expect(moved.sessionDate, tomorrow);
+      expect(moved.plannedDurationMin, 60);
+
+      // An easy run on a yellow day stays as it is.
+      await db
+          .into(db.trainingSessions)
+          .insert(session('e', today, title: 'Easy run'));
+      expect(await service.previewDay(yellow), isEmpty);
+    });
+
+    test('the fartlek swaps with the next easy run; the push says so '
+        '(17 Dec 2026: it was cut by one repetition)', () async {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final tomorrow = today.add(const Duration(days: 1));
+      await plan(today);
+      await db
+          .into(db.trainingSessions)
+          .insert(
+            session(
+              'fartlek',
+              today,
+              title: 'Trail Fartlek 6×2min',
+              minutes: 49,
+            ).copyWith(primaryZone: 4),
+          );
+      await db
+          .into(db.trainingSessions)
+          .insert(session('easy', tomorrow, title: 'Easy Run', minutes: 45));
+      const yellow = ReadinessResult(
+        level: ReadinessLevel.yellow,
+        flagCount: 2,
+      );
+      final service = SessionAdaptationService(db);
+      final preview = await service.previewDay(yellow);
+      expect(preview.single.moveTo, tomorrow);
+      expect(preview.single.swapIn?.id, 'easy');
+
+      final text = readinessProposalText(
+        ReadinessProposal(day: today, readiness: yellow, changes: preview),
+        lookupAppLocalizations(const Locale('de')),
+      );
+      expect(text.body, contains('Trail Fartlek 6×2min → '));
+      expect(text.body, contains('Heute stattdessen: Easy Run (45 min)'));
+      expect(text.body, isNot(contains('49 min) → Trail')));
+
+      await service.adaptDay(yellow);
+      Future<DateTime> on(String id) async => (await (db.select(
+        db.trainingSessions,
+      )..where((t) => t.id.equals(id))).getSingle()).sessionDate;
+      expect(await on('fartlek'), tomorrow);
+      expect(await on('easy'), today);
     });
 
     test('a green morning proposes nothing', () async {

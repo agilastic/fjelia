@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "{years} años más joven",
   "bioAgeOlderShort": "{years} años mayor",
   "calendarAge": "Edad cronológica",
-  "ageYearsUnit": "años"
+  "ageYearsUnit": "años",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Hoy en su lugar: {title}",
+  "revisionMoved": "Movido"
 }

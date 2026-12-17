@@ -6098,5 +6098,8 @@
   "bioAgeYoungerShort": "o {years} lat mniej",
   "bioAgeOlderShort": "o {years} lat więcej",
   "calendarAge": "Wiek metrykalny",
-  "ageYearsUnit": "lat"
+  "ageYearsUnit": "lat",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Dziś zamiast tego: {title}",
+  "revisionMoved": "Przeniesiono"
 }

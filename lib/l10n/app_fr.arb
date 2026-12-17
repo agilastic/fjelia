@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "{years} ans de moins",
   "bioAgeOlderShort": "{years} ans de plus",
   "calendarAge": "Âge civil",
-  "ageYearsUnit": "ans"
+  "ageYearsUnit": "ans",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Aujourd’hui à la place : {title}",
+  "revisionMoved": "Déplacé"
 }

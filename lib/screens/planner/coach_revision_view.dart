@@ -1,4 +1,3 @@
-
 import 'package:fjelia_core/models/workout_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -575,6 +574,75 @@ class _SwapRow extends StatelessWidget {
   }
 }
 
+/// A key session moved to a day that suits it; the easy session from there
+/// today, when there is one.
+class _MoveCard extends StatelessWidget {
+  const _MoveCard({required this.session, required this.to, this.swapIn});
+  final TrainingSession session;
+  final DateTime to;
+  final TrainingSession? swapIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    Widget day(String label, TrainingSession s) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FigureLabel(label),
+          const SizedBox(height: 4),
+          Text(
+            s.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: fjInk,
+            ),
+          ),
+          Text(
+            '${s.plannedDurationMin} min',
+            style: TextStyle(fontSize: 12, color: muted),
+          ),
+        ],
+      ),
+    );
+    return SectionCard(
+      title: swapIn == null ? l.revisionMoved : l.revisionSwapped,
+      accent: const [Color(0xFF6FA8FF), Color(0xFF3EE0FF)],
+      child: Row(
+        children: [
+          if (swapIn case final easy?)
+            day(_day(session.sessionDate), easy)
+          else
+            Expanded(
+              child: Text(
+                session.title,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: muted,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Icon(
+              swapIn == null
+                  ? Icons.arrow_forward_rounded
+                  : Icons.swap_horiz_rounded,
+              size: 28,
+              color: fjAccent(const Color(0xFF3EE0FF)),
+            ),
+          ),
+          day(_day(to), session),
+        ],
+      ),
+    );
+  }
+}
+
 class _RestCard extends StatelessWidget {
   const _RestCard({required this.session, this.why});
   final TrainingSession session;
@@ -666,7 +734,9 @@ class _RulesProposalViewState extends ConsumerState<RulesProposalView> {
         for (final (i, c) in p.changes.indexed)
           _Enter(
             index: i,
-            child: c.rest
+            child: c.moveTo != null
+                ? _MoveCard(session: c.session, to: c.moveTo!, swapIn: c.swapIn)
+                : c.rest
                 ? _RestCard(session: c.session)
                 : _MinutesCard(session: c.session, minutes: c.durationMin),
           ),

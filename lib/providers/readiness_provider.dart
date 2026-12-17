@@ -103,7 +103,10 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
       if (!askFirst) {
         adapted = await _apply(today, readiness, replanned: replanned);
       } else if (!decided) {
-        final changes = await adaptation.previewDay(readiness);
+        final changes = await adaptation.previewDay(
+          readiness,
+          restWeekdays: await _restWeekdays(),
+        );
         if (changes.isNotEmpty || replan.pending != null) {
           proposal = ReadinessProposal(
             day: today,
@@ -178,7 +181,7 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
   }) async {
     final adapted = await _ref
         .read(sessionAdaptationServiceProvider)
-        .adaptDay(readiness);
+        .adaptDay(readiness, restWeekdays: await _restWeekdays());
     if (!toWatch) return adapted;
     // A session the readiness released leaves the watch calendar too.
     final actions = _ref.read(planSessionActionsProvider);
@@ -275,6 +278,16 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
       }
     } catch (e) {
       log('[Readiness] push sessions error: $e');
+    }
+  }
+
+  /// The athlete's rest weekdays (1 = Monday), where no session is moved.
+  Future<Set<int>> _restWeekdays() async {
+    try {
+      return (await _ref.read(userProfileProvider.future)).planRestDays
+          .toSet();
+    } catch (_) {
+      return const {};
     }
   }
 

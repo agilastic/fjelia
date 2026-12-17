@@ -12090,4 +12090,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ageYearsUnit => 'jaar';
+
+  @override
+  String proposalMoveLine(String title, String day) {
+    return '$title → $day';
+  }
+
+  @override
+  String proposalSwapInLine(String title) {
+    return 'Vandaag in plaats daarvan: $title';
+  }
+
+  @override
+  String get revisionMoved => 'Verplaatst';
 }

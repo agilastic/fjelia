@@ -12119,4 +12119,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ageYearsUnit => 'ans';
+
+  @override
+  String proposalMoveLine(String title, String day) {
+    return '$title → $day';
+  }
+
+  @override
+  String proposalSwapInLine(String title) {
+    return 'Aujourd’hui à la place : $title';
+  }
+
+  @override
+  String get revisionMoved => 'Déplacé';
 }

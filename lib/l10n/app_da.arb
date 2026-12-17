@@ -4935,5 +4935,8 @@
   "bioAgeYoungerShort": "{years} år yngre",
   "bioAgeOlderShort": "{years} år ældre",
   "calendarAge": "Kalenderalder",
-  "ageYearsUnit": "år"
+  "ageYearsUnit": "år",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "I dag i stedet: {title}",
+  "revisionMoved": "Flyttet"
 }

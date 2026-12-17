@@ -6,8 +6,11 @@ import 'package:uuid/uuid.dart';
 import '../db/database.dart';
 import 'daily_readiness_service.dart';
 
+import 'package:fjelia_core/models/plan_views.dart';
+import 'package:fjelia_core/services/readiness_optimizer.dart';
 import 'package:fjelia_core/services/session_adaptation.dart';
 import 'package:fjelia_core/services/workout_semantics.dart';
+import 'package:fjelia_views/fjelia_views.dart' show PlanEdits;
 
 class AdaptationResult {
   const AdaptationResult({
@@ -28,7 +31,15 @@ class AdaptationPreview {
     required this.title,
     required this.durationMin,
     required this.rest,
+    this.moveTo,
+    this.swapIn,
   });
+
+  /// The day the session moves to, unchanged; null when it stays today.
+  final DateTime? moveTo;
+
+  /// The easy session from [moveTo] that comes to today in its place.
+  final TrainingSession? swapIn;
 
   /// The session as it is now.
   final TrainingSession session;
@@ -49,28 +60,111 @@ class SessionAdaptationService {
 
   final AppDatabase _db;
 
-  Future<List<AdaptationResult>> adaptDay(ReadinessResult readiness) async {
+  /// Applies what [previewDay] showed: a key session moved (an easy one
+  /// from that day to today), others changed or kept.
+  Future<List<AdaptationResult>> adaptDay(
+    ReadinessResult readiness, {
+    Set<int> restWeekdays = const {},
+  }) async {
     if (readiness.level == ReadinessLevel.green) return const [];
-    return [for (final s in await _today()) await adapt(s, readiness)];
+    final day = DateTime.now();
+    final today = DateTime(day.year, day.month, day.day);
+    final results = <AdaptationResult>[];
+    for (final step in await _plan(readiness, today, restWeekdays)) {
+      final s = step.session as TrainingSession;
+      switch (step.move) {
+        case ReadinessMove.keep:
+          results.add(AdaptationResult(session: s));
+        case ReadinessMove.change:
+          results.add(await _write(s, step.change!, readiness));
+        case ReadinessMove.move:
+          final edits = PlanEdits(_db);
+          final moved = await edits.moveToDate(s, step.moveTo!);
+          if (step.swapIn case final TrainingSession easy) {
+            await edits.moveToDate(easy, today);
+          }
+          results.add(
+            AdaptationResult(
+              session: moved,
+              adapted: true,
+              reason: readiness.adaptationReason,
+            ),
+          );
+      }
+    }
+    return results;
   }
 
-  /// What [adaptDay] would change today, without changing anything; empty
-  /// when nothing would.
+  /// What [adaptDay] would change on [day] (today), without changing
+  /// anything; empty when nothing would.
   Future<List<AdaptationPreview>> previewDay(
     ReadinessResult readiness, {
     DateTime? day,
+    Set<int> restWeekdays = const {},
   }) async {
     if (readiness.level == ReadinessLevel.green) return const [];
+    final d = day ?? DateTime.now();
     return [
-      for (final s in await _today(day))
-        if (await _change(s, readiness) case final c?)
+      for (final step in await _plan(
+        readiness,
+        DateTime(d.year, d.month, d.day),
+        restWeekdays,
+      ))
+        if (step.move != ReadinessMove.keep)
           AdaptationPreview(
-            session: s,
-            title: c.title,
-            durationMin: c.rest ? 0 : c.duration,
-            rest: c.rest,
+            session: step.session as TrainingSession,
+            title: step.change?.title ?? step.session.title,
+            durationMin: step.change == null
+                ? step.session.plannedDurationMin
+                : step.change!.rest
+                ? 0
+                : step.change!.duration,
+            rest: step.change?.rest ?? false,
+            moveTo: step.moveTo,
+            swapIn: step.swapIn as TrainingSession?,
           ),
     ];
+  }
+
+  /// The optimizer's steps for [day]: its sessions, the next days' and the
+  /// race days ahead (fjelia_core's optimizeReadinessDay). A session already
+  /// adapted is only changed again by a stronger finding.
+  Future<List<ReadinessStep>> _plan(
+    ReadinessResult readiness,
+    DateTime day,
+    Set<int> restWeekdays,
+  ) async {
+    final today = <PlannedSessionView>[];
+    for (final s in await _today(day)) {
+      if (s.status == 'adapted' && await _change(s, readiness) == null) {
+        continue;
+      }
+      today.add(s);
+    }
+    final end = day.add(const Duration(days: readinessMoveDays + 1));
+    final ahead =
+        await (_db.select(_db.trainingSessions)..where(
+              (t) =>
+                  t.athleteId.equals('self') &
+                  t.sessionDate.isBiggerThanValue(day) &
+                  t.sessionDate.isSmallerThanValue(end) &
+                  t.status.equals('planned'),
+            ))
+            .get();
+    final races = [
+      for (final g in await (_db.select(
+        _db.raceGoals,
+      )..where((g) => g.participation.isNotValue('cancelled'))).get())
+        g.raceDate,
+    ];
+    return optimizeReadinessDay(
+      day: day,
+      readiness: readiness,
+      today: today,
+      ahead: ahead,
+      restWeekdays: restWeekdays,
+      raceDays: races,
+    );
   }
 
   Future<List<TrainingSession>> _today([DateTime? day]) async {
@@ -124,6 +218,15 @@ class SessionAdaptationService {
   ) async {
     final c = await _change(session, readiness);
     if (c == null) return AdaptationResult(session: session);
+    return _write(session, c, readiness);
+  }
+
+  /// Writes the change [c] to [session], with its record.
+  Future<AdaptationResult> _write(
+    TrainingSession session,
+    SessionChange c,
+    ReadinessResult readiness,
+  ) async {
     final rest = c.rest;
     final newLevel = c.level;
     final newDuration = c.duration;

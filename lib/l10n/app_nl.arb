@@ -6098,5 +6098,8 @@
   "bioAgeYoungerShort": "{years} jaar jonger",
   "bioAgeOlderShort": "{years} jaar ouder",
   "calendarAge": "Kalenderleeftijd",
-  "ageYearsUnit": "jaar"
+  "ageYearsUnit": "jaar",
+  "proposalMoveLine": "{title} → {day}",
+  "proposalSwapInLine": "Vandaag in plaats daarvan: {title}",
+  "revisionMoved": "Verplaatst"
 }
