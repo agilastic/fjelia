@@ -10,6 +10,7 @@ import '../../providers/body_measurements_provider.dart';
 import '../../providers/user_profile_provider.dart';
 import '../../providers/waist_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../../l10n/metric_text.dart';
 import '../../widgets/metric_card.dart';
 import '../../widgets/metric_detail_sheet.dart';
 import '../../widgets/waist_sheet.dart';
@@ -98,7 +99,7 @@ class RenphoScreen extends ConsumerWidget {
                     childAspectRatio: 1.7,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    crossAxisSpacing: 8,
+                    crossAxisSpacing: 28,
                     mainAxisSpacing: 8,
                     children: [
                       for (final pair in <(HealthMetric, double?)>[
@@ -113,16 +114,22 @@ class RenphoScreen extends ConsumerWidget {
                         (HealthMetric.waist, waist),
                       ])
                         MetricCard(
-                          label: pair.$1.label,
+                          // In the app's language, each with its own icon
+                          // and colour, as the Health Monitor's tiles.
+                          label: healthMetricLabel(context.l10n, pair.$1),
                           value: valueText(pair.$2, 1),
                           unit: pair.$1.unit,
                           color: fjInk,
+                          icon: _bodyIcon(pair.$1),
+                          accent: _bodyAccent(pair.$1),
                           onTap: pair.$1 == HealthMetric.waist
                               ? () => showAppSheet(context, const WaistSheet())
                               : () => MetricDetailSheet.show(context, pair.$1),
                         ),
                       MetricCard(
                         label: 'WHtR',
+                        icon: Icons.straighten,
+                        accent: const Color(0xFF6FA8FF),
                         value: valueText(whtr, 2),
                         color: whtr == null
                             ? fjInk
@@ -138,3 +145,30 @@ class RenphoScreen extends ConsumerWidget {
         ),
   );
 }
+
+/// The body tiles' icons, one per value.
+IconData _bodyIcon(HealthMetric m) => switch (m) {
+  HealthMetric.bodyFat => Icons.water_drop_outlined,
+  HealthMetric.muscle => Icons.fitness_center,
+  HealthMetric.water => Icons.opacity,
+  HealthMetric.protein => Icons.egg_outlined,
+  HealthMetric.visceralFat => Icons.adjust,
+  HealthMetric.bmr => Icons.local_fire_department_outlined,
+  HealthMetric.bone => Icons.accessibility_new,
+  HealthMetric.bmi => Icons.monitor_weight_outlined,
+  HealthMetric.waist => Icons.straighten,
+  _ => Icons.favorite_border,
+};
+
+/// The body tiles' colours, as the Health Monitor's.
+Color _bodyAccent(HealthMetric m) => switch (m) {
+  HealthMetric.bodyFat => const Color(0xFFFFB13D),
+  HealthMetric.muscle => const Color(0xFFFF5A7A),
+  HealthMetric.water => const Color(0xFF3EE0FF),
+  HealthMetric.protein => const Color(0xFFC6FF4D),
+  HealthMetric.visceralFat => const Color(0xFFFF8A4D),
+  HealthMetric.bmr => const Color(0xFFFF7AD9),
+  HealthMetric.bone => const Color(0xFF9D7BFF),
+  HealthMetric.bmi => mint,
+  _ => const Color(0xFF6FA8FF),
+};

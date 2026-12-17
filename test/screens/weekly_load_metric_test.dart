@@ -58,7 +58,11 @@ void main() {
       // The last bar is this week: one run.
       String lastBar() =>
           tester.widgetList<Tooltip>(find.byType(Tooltip)).last.message!;
-      expect(lastBar(), endsWith('pts (so far)'));
+      final l10n = lookupAppLocalizations(locale);
+      expect(
+        lastBar(),
+        endsWith('${l10n.loadPoints} ${l10n.loadSoFarParen}'),
+      );
       await tester.tap(find.text(time));
       await tester.pumpAndSettle();
       expect(lastBar(), contains('1.5 h'));

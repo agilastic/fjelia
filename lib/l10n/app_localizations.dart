@@ -20504,6 +20504,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moved'**
   String get revisionMoved;
+
+  /// No description provided for @bpCuffShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuff'**
+  String get bpCuffShort;
+
+  /// No description provided for @loadWeekN.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String loadWeekN(String week);
+
+  /// No description provided for @loadWeekDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, day {day} of 7'**
+  String loadWeekDay(String week, String day);
+
+  /// No description provided for @loadNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: no activity on record yet.'**
+  String loadNothingYet(String where);
+
+  /// No description provided for @loadTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}.'**
+  String loadTotal(String where, String amount);
+
+  /// No description provided for @loadSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} so far'**
+  String loadSoFar(String amount);
+
+  /// No description provided for @loadSameSameDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, about the same as the same days last week.'**
+  String loadSameSameDays(String where, String amount);
+
+  /// No description provided for @loadSameWeekBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, about the same as the week before.'**
+  String loadSameWeekBefore(String where, String amount);
+
+  /// No description provided for @loadAboveSameDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, {percent} above the same days last week.'**
+  String loadAboveSameDays(String where, String amount, String percent);
+
+  /// No description provided for @loadAboveWeekBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, {percent} above the week before.'**
+  String loadAboveWeekBefore(String where, String amount, String percent);
+
+  /// No description provided for @loadBelowSameDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, {percent} below the same days last week.'**
+  String loadBelowSameDays(String where, String amount, String percent);
+
+  /// No description provided for @loadBelowWeekBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {amount}, {percent} below the week before.'**
+  String loadBelowWeekBefore(String where, String amount, String percent);
+
+  /// No description provided for @loadPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'pts'**
+  String get loadPoints;
+
+  /// No description provided for @loadRemainingToMax.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} remaining until the recommended maximum'**
+  String loadRemainingToMax(String amount);
+
+  /// No description provided for @loadAboveMax.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} above the recommended maximum'**
+  String loadAboveMax(String amount);
+
+  /// No description provided for @loadLimitLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'10% limit'**
+  String get loadLimitLegend;
+
+  /// No description provided for @loadThisWeekSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'this week (so far)'**
+  String get loadThisWeekSoFar;
+
+  /// No description provided for @loadSelectedWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'selected week'**
+  String get loadSelectedWeek;
+
+  /// No description provided for @loadSoFarParen.
+  ///
+  /// In en, this message translates to:
+  /// **'(so far)'**
+  String get loadSoFarParen;
 }
 
 class _AppLocalizationsDelegate

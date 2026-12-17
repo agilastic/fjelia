@@ -312,7 +312,7 @@ class LoadWeekBars extends StatelessWidget {
                       child: Tooltip(
                         message:
                             '${DateFormat.MMMd().format(dates[i])}: ${valueText(values[i], 1)}$unit'
-                            '${inProgressLast && i == values.length - 1 ? ' (so far)' : ''}',
+                            '${inProgressLast && i == values.length - 1 ? ' ${context.l10n.loadSoFarParen}' : ''}',
                         child: LayoutBuilder(
                           builder: (context, box) => ClipRRect(
                             borderRadius: BorderRadius.circular(3),

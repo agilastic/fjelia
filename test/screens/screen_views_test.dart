@@ -1467,7 +1467,7 @@ void main() {
     );
     expect(find.text('TODAY'), findsOneWidget);
     expect(find.text('NIGHT'), findsOneWidget);
-    expect(find.text('CUFF READING'), findsOneWidget);
+    expect(find.text('CUFF'), findsOneWidget);
     expect(find.text('Night Dipping'), findsNothing);
     await tester.scrollUntilVisible(
       find.text('HOURLY VARIATION'),

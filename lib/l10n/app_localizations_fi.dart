@@ -12065,4 +12065,87 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get revisionMoved => 'Siirretty';
+
+  @override
+  String get bpCuffShort => 'Mansetti';
+
+  @override
+  String loadWeekN(String week) {
+    return 'Viikko $week';
+  }
+
+  @override
+  String loadWeekDay(String week, String day) {
+    return 'Viikko $week, päivä $day/7';
+  }
+
+  @override
+  String loadNothingYet(String where) {
+    return '$where: ei vielä kirjattua aktiivisuutta.';
+  }
+
+  @override
+  String loadTotal(String where, String amount) {
+    return '$where: $amount.';
+  }
+
+  @override
+  String loadSoFar(String amount) {
+    return '$amount tähän mennessä';
+  }
+
+  @override
+  String loadSameSameDays(String where, String amount) {
+    return '$where: $amount, suunnilleen kuin samoina päivinä viime viikolla.';
+  }
+
+  @override
+  String loadSameWeekBefore(String where, String amount) {
+    return '$where: $amount, suunnilleen kuin edellisellä viikolla.';
+  }
+
+  @override
+  String loadAboveSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent enemmän kuin samoina päivinä viime viikolla.';
+  }
+
+  @override
+  String loadAboveWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent enemmän kuin edellisellä viikolla.';
+  }
+
+  @override
+  String loadBelowSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent vähemmän kuin samoina päivinä viime viikolla.';
+  }
+
+  @override
+  String loadBelowWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent vähemmän kuin edellisellä viikolla.';
+  }
+
+  @override
+  String get loadPoints => 'p.';
+
+  @override
+  String loadRemainingToMax(String amount) {
+    return '$amount jäljellä suositeltuun enimmäismäärään';
+  }
+
+  @override
+  String loadAboveMax(String amount) {
+    return '$amount yli suositellun enimmäismäärän';
+  }
+
+  @override
+  String get loadLimitLegend => '10 %:n raja';
+
+  @override
+  String get loadThisWeekSoFar => 'tämä viikko (tähän mennessä)';
+
+  @override
+  String get loadSelectedWeek => 'valittu viikko';
+
+  @override
+  String get loadSoFarParen => '(tähän asti)';
 }

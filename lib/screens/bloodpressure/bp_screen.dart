@@ -253,7 +253,7 @@ class _BpState extends ConsumerState<BpScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _BpTile(
-                    label: context.l10n.bpCuffLegend,
+                    label: context.l10n.bpCuffShort,
                     value: lastCuff == null
                         ? '—'
                         : '${lastCuff.systolic.round()}/${lastCuff.diastolic.round()}',
@@ -397,8 +397,12 @@ class _BpHeader extends StatelessWidget {
                             ? '—/—'
                             : '${v.systolic.round()}/${v.diastolic.round()}',
                         key: const ValueKey('bp-header-value'),
-                        style: const TextStyle(
-                          color: Color(0xFFD3E96D),
+                        // Lime on black; dark on a light page, where lime
+                        // read at 1.2:1 (the category keeps its colour).
+                        style: TextStyle(
+                          color: Fjelia.light
+                              ? fjInk
+                              : const Color(0xFFD3E96D),
                           fontSize: 40,
                           fontWeight: FontWeight.w800,
                           height: 1,

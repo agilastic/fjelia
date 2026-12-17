@@ -12128,4 +12128,87 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get revisionMoved => 'Verschoben';
+
+  @override
+  String get bpCuffShort => 'Manschette';
+
+  @override
+  String loadWeekN(String week) {
+    return 'Woche $week';
+  }
+
+  @override
+  String loadWeekDay(String week, String day) {
+    return 'Woche $week, Tag $day von 7';
+  }
+
+  @override
+  String loadNothingYet(String where) {
+    return '$where: noch keine Aktivität erfasst.';
+  }
+
+  @override
+  String loadTotal(String where, String amount) {
+    return '$where: $amount.';
+  }
+
+  @override
+  String loadSoFar(String amount) {
+    return '$amount bisher';
+  }
+
+  @override
+  String loadSameSameDays(String where, String amount) {
+    return '$where: $amount, etwa wie an denselben Tagen der Vorwoche.';
+  }
+
+  @override
+  String loadSameWeekBefore(String where, String amount) {
+    return '$where: $amount, etwa wie in der Vorwoche.';
+  }
+
+  @override
+  String loadAboveSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent mehr als an denselben Tagen der Vorwoche.';
+  }
+
+  @override
+  String loadAboveWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent mehr als in der Vorwoche.';
+  }
+
+  @override
+  String loadBelowSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent weniger als an denselben Tagen der Vorwoche.';
+  }
+
+  @override
+  String loadBelowWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent weniger als in der Vorwoche.';
+  }
+
+  @override
+  String get loadPoints => 'Pkt.';
+
+  @override
+  String loadRemainingToMax(String amount) {
+    return 'noch $amount bis zum empfohlenen Maximum';
+  }
+
+  @override
+  String loadAboveMax(String amount) {
+    return '$amount über dem empfohlenen Maximum';
+  }
+
+  @override
+  String get loadLimitLegend => '10-%-Grenze';
+
+  @override
+  String get loadThisWeekSoFar => 'diese Woche (bisher)';
+
+  @override
+  String get loadSelectedWeek => 'gewählte Woche';
+
+  @override
+  String get loadSoFarParen => '(bisher)';
 }

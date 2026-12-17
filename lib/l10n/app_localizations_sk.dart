@@ -12088,4 +12088,87 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get revisionMoved => 'Presunuté';
+
+  @override
+  String get bpCuffShort => 'Manžeta';
+
+  @override
+  String loadWeekN(String week) {
+    return 'Týždeň $week';
+  }
+
+  @override
+  String loadWeekDay(String week, String day) {
+    return 'Týždeň $week, deň $day zo 7';
+  }
+
+  @override
+  String loadNothingYet(String where) {
+    return '$where: zatiaľ žiadna zaznamenaná aktivita.';
+  }
+
+  @override
+  String loadTotal(String where, String amount) {
+    return '$where: $amount.';
+  }
+
+  @override
+  String loadSoFar(String amount) {
+    return '$amount zatiaľ';
+  }
+
+  @override
+  String loadSameSameDays(String where, String amount) {
+    return '$where: $amount, približne ako v tie isté dni minulého týždňa.';
+  }
+
+  @override
+  String loadSameWeekBefore(String where, String amount) {
+    return '$where: $amount, približne ako v predchádzajúcom týždni.';
+  }
+
+  @override
+  String loadAboveSameDays(String where, String amount, String percent) {
+    return '$where: $amount, o $percent viac ako v tie isté dni minulého týždňa.';
+  }
+
+  @override
+  String loadAboveWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, o $percent viac ako v predchádzajúcom týždni.';
+  }
+
+  @override
+  String loadBelowSameDays(String where, String amount, String percent) {
+    return '$where: $amount, o $percent menej ako v tie isté dni minulého týždňa.';
+  }
+
+  @override
+  String loadBelowWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, o $percent menej ako v predchádzajúcom týždni.';
+  }
+
+  @override
+  String get loadPoints => 'b.';
+
+  @override
+  String loadRemainingToMax(String amount) {
+    return 'ešte $amount do odporúčaného maxima';
+  }
+
+  @override
+  String loadAboveMax(String amount) {
+    return '$amount nad odporúčaným maximom';
+  }
+
+  @override
+  String get loadLimitLegend => '10 % limit';
+
+  @override
+  String get loadThisWeekSoFar => 'tento týždeň (zatiaľ)';
+
+  @override
+  String get loadSelectedWeek => 'vybraný týždeň';
+
+  @override
+  String get loadSoFarParen => '(zatiaľ)';
 }

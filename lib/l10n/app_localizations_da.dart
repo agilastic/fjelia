@@ -12020,4 +12020,87 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get revisionMoved => 'Flyttet';
+
+  @override
+  String get bpCuffShort => 'Manchet';
+
+  @override
+  String loadWeekN(String week) {
+    return 'Uge $week';
+  }
+
+  @override
+  String loadWeekDay(String week, String day) {
+    return 'Uge $week, dag $day af 7';
+  }
+
+  @override
+  String loadNothingYet(String where) {
+    return '$where: ingen aktivitet registreret endnu.';
+  }
+
+  @override
+  String loadTotal(String where, String amount) {
+    return '$where: $amount.';
+  }
+
+  @override
+  String loadSoFar(String amount) {
+    return '$amount indtil nu';
+  }
+
+  @override
+  String loadSameSameDays(String where, String amount) {
+    return '$where: $amount, omtrent som de samme dage sidste uge.';
+  }
+
+  @override
+  String loadSameWeekBefore(String where, String amount) {
+    return '$where: $amount, omtrent som ugen før.';
+  }
+
+  @override
+  String loadAboveSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent mere end de samme dage sidste uge.';
+  }
+
+  @override
+  String loadAboveWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent mere end ugen før.';
+  }
+
+  @override
+  String loadBelowSameDays(String where, String amount, String percent) {
+    return '$where: $amount, $percent mindre end de samme dage sidste uge.';
+  }
+
+  @override
+  String loadBelowWeekBefore(String where, String amount, String percent) {
+    return '$where: $amount, $percent mindre end ugen før.';
+  }
+
+  @override
+  String get loadPoints => 'pt.';
+
+  @override
+  String loadRemainingToMax(String amount) {
+    return '$amount tilbage til det anbefalede maksimum';
+  }
+
+  @override
+  String loadAboveMax(String amount) {
+    return '$amount over det anbefalede maksimum';
+  }
+
+  @override
+  String get loadLimitLegend => '10 %-grænse';
+
+  @override
+  String get loadThisWeekSoFar => 'denne uge (indtil nu)';
+
+  @override
+  String get loadSelectedWeek => 'valgt uge';
+
+  @override
+  String get loadSoFarParen => '(indtil nu)';
 }

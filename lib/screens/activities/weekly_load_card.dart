@@ -3,6 +3,9 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/activity_history_provider.dart';
 
 import 'package:flutter/material.dart';
+
+import '../../l10n/load_text.dart';
+import '../planner/plan_week_agenda.dart' show sportLabel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/day_data_provider.dart';
@@ -70,11 +73,14 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            weeklyLoadHeadline(
-              weekNumber: loadWeekNumber(monday, mondayFirst: mondayFirst),
-              current: current,
-              previousComparable: previousComparable,
-              progress: progress,
+            weeklyLoadText(
+              context.l10n,
+              weeklyLoadSummary(
+                weekNumber: loadWeekNumber(monday, mondayFirst: mondayFirst),
+                current: current,
+                previousComparable: previousComparable,
+                progress: progress,
+              ),
             ),
             style: TextStyle(fontSize: 12, color: fjInk70),
           ),
@@ -92,7 +98,10 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
                           : context.l10n.week2,
                     ),
                     const SizedBox(height: 4),
-                    KeyFigure.hero(valueText(current), unit: 'pts'),
+                    KeyFigure.hero(
+                      valueText(current),
+                      unit: context.l10n.loadPoints,
+                    ),
                   ],
                 ),
               ),
@@ -136,8 +145,12 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
                 Expanded(
                   child: Text(
                     current <= limit
-                        ? '${valueText(limit - current)} pts remaining until recommended max'
-                        : '${valueText(current - limit)} pts above recommended max',
+                        ? context.l10n.loadRemainingToMax(
+                            '${valueText(limit - current)} ${context.l10n.loadPoints}',
+                          )
+                        : context.l10n.loadAboveMax(
+                            '${valueText(current - limit)} ${context.l10n.loadPoints}',
+                          ),
                     style: TextStyle(
                       fontSize: 10,
                       color: current <= limit ? mint : loadOrange,
@@ -162,7 +175,7 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
                   const SizedBox(width: 7),
                   Expanded(
                     child: Text(
-                      sportName(e.key),
+                      sportLabel(e.key),
                       style: TextStyle(fontSize: 14, color: fjInk),
                     ),
                   ),
@@ -218,9 +231,15 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
           Wrap(
             spacing: 12,
             children: [
-              const LoadLegend('10% limit', Colors.amber, line: true),
               LoadLegend(
-                progress.inProgress ? 'this week (so far)' : 'selected week',
+                context.l10n.loadLimitLegend,
+                Colors.amber,
+                line: true,
+              ),
+              LoadLegend(
+                progress.inProgress
+                    ? context.l10n.loadThisWeekSoFar
+                    : context.l10n.loadSelectedWeek,
                 mint,
               ),
             ],
@@ -236,7 +255,7 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
             unit: switch (metric) {
               'Time' => ' h',
               'Distance' => ' km',
-              _ => ' pts',
+              _ => ' ${context.l10n.loadPoints}',
             },
           ),
           if (current > 0 || previous > 0)
