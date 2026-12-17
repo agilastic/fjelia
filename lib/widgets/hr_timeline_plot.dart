@@ -58,26 +58,50 @@ class HrTimelinePlot extends StatelessWidget {
   );
 }
 
-/// [points] by time, at most the lowest and the highest of each pixel
-/// column ([xOf] gives a point's x): the same line drawn, peaks kept.
-/// A day of a strap's per-second values (66,000) was drawn as as many
-/// lines, and the phone's GPU took over 100 ms a frame to scroll past
-/// them (16 Dec 2026).
-List<ChartPoint> thinToColumns(
-  List<ChartPoint> points,
-  double Function(ChartPoint) xOf,
-) {
-  final lows = <int, ChartPoint>{}, highs = <int, ChartPoint>{};
-  for (final p in points) {
-    final column = xOf(p).floor();
-    final low = lows[column], high = highs[column];
-    if (low == null || p.value < low.value) lows[column] = p;
-    if (high == null || p.value > high.value) highs[column] = p;
-  }
-  final kept = <ChartPoint>{...lows.values, ...highs.values}.toList()
-    ..sort((a, b) => a.at.compareTo(b.at));
-  return kept;
+/// One stretch of [bucketHr]: the mean of its values, at their mean time,
+/// with the lowest and highest.
+class HrBucket {
+  const HrBucket(this.at, this.mean, this.low, this.high);
+  final DateTime at;
+  final double mean, low, high;
 }
+
+/// [points] by time in buckets [px] wide ([xOf] gives a point's x): what
+/// the graph draws. The mean is the line, low and high a faint band, so a
+/// day of per-second values reads as a curve and not as a zigzag of every
+/// beat (17 Dec 2026).
+List<HrBucket> bucketHr(
+  List<ChartPoint> points,
+  double Function(ChartPoint) xOf, {
+  double px = 3,
+}) {
+  final sum = <int, double>{}, time = <int, double>{};
+  final count = <int, int>{};
+  final low = <int, double>{}, high = <int, double>{};
+  for (final p in points) {
+    final k = (xOf(p) / px).floor();
+    sum[k] = (sum[k] ?? 0) + p.value;
+    time[k] = (time[k] ?? 0) + p.at.millisecondsSinceEpoch;
+    count[k] = (count[k] ?? 0) + 1;
+    final l = low[k], h = high[k];
+    if (l == null || p.value < l) low[k] = p.value;
+    if (h == null || p.value > h) high[k] = p.value;
+  }
+  return [
+    for (final k in sum.keys.toList()..sort())
+      HrBucket(
+        DateTime.fromMillisecondsSinceEpoch((time[k]! / count[k]!).round()),
+        sum[k]! / count[k]!,
+        low[k]!,
+        high[k]!,
+      ),
+  ];
+}
+
+/// The buckets of a point list, kept while the list and the width stay the
+/// same: the painter runs on every frame of a sheet's drag, the buckets
+/// are worked out once.
+final _buckets = Expando<({double width, List<HrBucket> buckets})>();
 
 class _HrPainter extends CustomPainter {
   _HrPainter(
@@ -97,12 +121,15 @@ class _HrPainter extends CustomPainter {
   final double? average;
   @override
   void paint(Canvas canvas, Size size) {
-    final all = [...points, ...secondary];
-    final values = all.map((p) => p.value).toList();
-    final lo = math.max(0, (values.reduce(math.min) - 3).floor()).toDouble();
-    final hi = math
-        .max(lo + 8, (values.reduce(math.max) + 3).ceil())
-        .toDouble();
+    var least = double.infinity, most = -double.infinity;
+    for (final list in [points, secondary]) {
+      for (final p in list) {
+        if (p.value < least) least = p.value;
+        if (p.value > most) most = p.value;
+      }
+    }
+    final lo = math.max(0, (least - 3).floor()).toDouble();
+    final hi = math.max(lo + 8, (most + 3).ceil()).toDouble();
     final plot = compact
         ? Rect.fromLTRB(0, 4, size.width, size.height - 4)
         : Rect.fromLTRB(32, 16, size.width - 6, size.height - 30);
@@ -199,32 +226,67 @@ class _HrPainter extends CustomPainter {
       }
     }
     void series(List<ChartPoint> raw, Color color, bool intensity) {
-      final sorted = thinToColumns(raw, (p) => x(p.at));
-      for (var i = 1; i < sorted.length; i++) {
-        final a = sorted[i - 1], b = sorted[i];
-        final c = intensity
-            ? b.value >= 140
-                  ? Colors.orange
-                  : b.value >= 100
-                  ? Colors.amber
-                  : mint
-            : color;
-        canvas.drawLine(
-          Offset(x(a.at), y(a.value)),
-          Offset(x(b.at), y(b.value)),
+      if (raw.isEmpty) return;
+      final kept = _buckets[raw];
+      final buckets = kept != null && kept.width == size.width
+          ? kept.buckets
+          : bucketHr(raw, (p) => x(p.at), px: days == 1 ? 3 : 0.0001);
+      _buckets[raw] = (width: size.width, buckets: buckets);
+      Color colorOf(double v) => !intensity
+          ? color
+          : v >= 140
+          ? Colors.orange
+          : v >= 100
+          ? Colors.amber
+          : mint;
+      // Not worn for a while: a gap, not a line across it.
+      bool apart(HrBucket a, HrBucket b) =>
+          days == 1 && b.at.difference(a.at) > const Duration(minutes: 20);
+      if (days == 1 && !compact) {
+        final band = Paint()..color = color.withValues(alpha: .16);
+        var start = 0;
+        for (var i = 1; i <= buckets.length; i++) {
+          if (i < buckets.length && !apart(buckets[i - 1], buckets[i])) {
+            continue;
+          }
+          if (i - start > 1) {
+            final path = Path()
+              ..moveTo(x(buckets[start].at), y(buckets[start].high));
+            for (var j = start + 1; j < i; j++) {
+              path.lineTo(x(buckets[j].at), y(buckets[j].high));
+            }
+            for (var j = i - 1; j >= start; j--) {
+              path.lineTo(x(buckets[j].at), y(buckets[j].low));
+            }
+            canvas.drawPath(path..close(), band);
+          }
+          start = i;
+        }
+      }
+      // The line in as few paths as it has colours.
+      final paths = <Color, Path>{};
+      for (var i = 1; i < buckets.length; i++) {
+        final a = buckets[i - 1], b = buckets[i];
+        if (apart(a, b)) continue;
+        (paths[colorOf(b.mean)] ??= Path())
+          ..moveTo(x(a.at), y(a.mean))
+          ..lineTo(x(b.at), y(b.mean));
+      }
+      for (final MapEntry(key: c, value: path) in paths.entries) {
+        canvas.drawPath(
+          path,
           Paint()
             ..color = c
+            ..style = PaintingStyle.stroke
             ..strokeWidth = compact ? 1.8 : 2
-            ..strokeCap = StrokeCap.round,
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round,
         );
       }
-      if (days > 1 || sorted.length == 1) {
-        for (final p in sorted) {
-          canvas.drawCircle(
-            Offset(x(p.at), y(p.value)),
-            2.8,
-            Paint()..color = color,
-          );
+      if (days > 1 || buckets.length == 1) {
+        final dot = Paint()..color = color;
+        for (final b in buckets) {
+          canvas.drawCircle(Offset(x(b.at), y(b.mean)), 2.8, dot);
         }
       }
     }

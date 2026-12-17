@@ -1,9 +1,5 @@
 import 'package:fjelia_core/models/heart_rate_summary.dart';
 
-import 'package:health/health.dart';
-
-import 'health_connect_provider.dart';
-
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -150,33 +146,10 @@ final heartTimelineProvider = FutureProvider.family<List<ChartPoint>, DateTime>(
       ...stored,
       for (final a in activities) ...activityHeartPoints(a),
     ];
-    if (!(ref.watch(healthConnectPermissionProvider).valueOrNull ?? false)) {
-      return mergeHeartTimeline(recovered, start, end);
-    }
-    try {
-      final h = Health();
-      await h.configure();
-      final points = await h.getHealthDataFromTypes(
-        types: [HealthDataType.HEART_RATE],
-        startTime: start,
-        endTime: start.add(const Duration(days: 1)),
-      );
-      return mergeHeartTimeline(
-        [
-          ...recovered,
-          for (final p in points)
-            if (p.value is NumericHealthValue)
-              ChartPoint(
-                p.dateFrom,
-                (p.value as NumericHealthValue).numericValue.toDouble(),
-              ),
-        ],
-        start,
-        end,
-      );
-    } catch (_) {
-      return mergeHeartTimeline(recovered, start, end);
-    }
+    // Apple Health's heart rate is stored with the sync, thinned as every
+    // source (17 Dec 2026). Read here again, it came in raw: every value
+    // twice, a day of a strap's seconds drawn on each sync tick.
+    return mergeHeartTimeline(recovered, start, end);
   },
 );
 
