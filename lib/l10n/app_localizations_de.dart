@@ -12223,4 +12223,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Öffnet Details';
+
+  @override
+  String get briefingLocal => 'Lokal';
+
+  @override
+  String get briefingLocalHint =>
+      'Auf diesem Gerät: nichts verlässt das iPhone, keine Tokens.';
+
+  @override
+  String get briefingCloud => 'Cloud';
+
+  @override
+  String get briefingCloudHint =>
+      'Fjelia AI schreibt es (mit FjeliaPro das Pro-Modell). Dafür gehen Readiness, Plan und Gesundheitsübersicht an Fjelia AI; antwortet es nicht, schreibt das Gerät.';
 }

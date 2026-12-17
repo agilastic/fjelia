@@ -12131,4 +12131,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Opens details';
+
+  @override
+  String get briefingLocal => 'Local';
+
+  @override
+  String get briefingLocalHint =>
+      'On this device: nothing leaves the phone, no tokens.';
+
+  @override
+  String get briefingCloud => 'Cloud';
+
+  @override
+  String get briefingCloudHint =>
+      'Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes.';
 }

@@ -279,4 +279,41 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('briefing: local by default, cloud when chosen (with consent)', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final container = await showSettings(tester, appleAvailable: true);
+    final local = find.byKey(const ValueKey('briefing-local'));
+    final cloud = find.byKey(const ValueKey('briefing-cloud'));
+    await tester.scrollUntilVisible(
+      cloud,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    Icon radio(Finder row) => tester.widget<Icon>(
+      find.descendant(of: row, matching: find.byType(Icon)).first,
+    );
+    expect(find.text('Lokal'), findsOneWidget);
+    expect(radio(local).icon, Icons.radio_button_checked);
+    expect(radio(cloud).icon, Icons.radio_button_off);
+    expect(await ProBriefing.enabled(), isFalse);
+
+    await tester.tap(cloud);
+    await tester.pumpAndSettle();
+    expect(await ProBriefing.enabled(), isTrue);
+    expect(
+      await BriefingConsent.given(
+        await container.read(aiCoachSettingsProvider.future),
+      ),
+      isTrue,
+    );
+    expect(radio(cloud).icon, Icons.radio_button_checked);
+
+    await tester.tap(local);
+    await tester.pumpAndSettle();
+    expect(await ProBriefing.enabled(), isFalse);
+  });
 }

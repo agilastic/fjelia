@@ -4961,5 +4961,9 @@
   "a11yRising": "nouseva",
   "a11yFalling": "laskeva",
   "a11ySteady": "tasainen",
-  "a11yOpenDetails": "Avaa tiedot"
+  "a11yOpenDetails": "Avaa tiedot",
+  "briefingLocal": "Paikallinen",
+  "briefingLocalHint": "Tällä laitteella: mitään ei lähde puhelimesta, ei tokeneita.",
+  "briefingCloud": "Pilvi",
+  "briefingCloudHint": "Fjelia AI kirjoittaa sen (Pro-malli FjeliaPron kanssa). Valmius, suunnitelma ja terveyskooste lähetetään sille; jos se ei vastaa, laite kirjoittaa."
 }

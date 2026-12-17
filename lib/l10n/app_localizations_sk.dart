@@ -12183,4 +12183,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Otvorí podrobnosti';
+
+  @override
+  String get briefingLocal => 'Lokálne';
+
+  @override
+  String get briefingLocalHint =>
+      'Na tomto zariadení: nič neopustí telefón, žiadne tokeny.';
+
+  @override
+  String get briefingCloud => 'Cloud';
+
+  @override
+  String get briefingCloudHint =>
+      'Píše ho Fjelia AI (model Pro s FjeliaPro). Posiela sa pripravenosť, plán a prehľad zdravia; ak neodpovie, píše zariadenie.';
 }

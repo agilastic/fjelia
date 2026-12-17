@@ -6612,5 +6612,9 @@
   "a11yRising": "rising",
   "a11yFalling": "falling",
   "a11ySteady": "steady",
-  "a11yOpenDetails": "Opens details"
+  "a11yOpenDetails": "Opens details",
+  "briefingLocal": "Local",
+  "briefingLocalHint": "On this device: nothing leaves the phone, no tokens.",
+  "briefingCloud": "Cloud",
+  "briefingCloudHint": "Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes."
 }

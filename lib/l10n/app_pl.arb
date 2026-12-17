@@ -6124,5 +6124,9 @@
   "a11yRising": "rośnie",
   "a11yFalling": "spada",
   "a11ySteady": "stabilnie",
-  "a11yOpenDetails": "Otwiera szczegóły"
+  "a11yOpenDetails": "Otwiera szczegóły",
+  "briefingLocal": "Lokalnie",
+  "briefingLocalHint": "Na tym urządzeniu: nic nie opuszcza telefonu, bez tokenów.",
+  "briefingCloud": "Chmura",
+  "briefingCloudHint": "Pisze je Fjelia AI (model Pro z FjeliaPro). Wysyłane są gotowość, plan i podsumowanie zdrowia; gdy nie odpowie, pisze urządzenie."
 }

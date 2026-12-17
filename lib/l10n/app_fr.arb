@@ -4961,5 +4961,9 @@
   "a11yRising": "en hausse",
   "a11yFalling": "en baisse",
   "a11ySteady": "stable",
-  "a11yOpenDetails": "Ouvre les détails"
+  "a11yOpenDetails": "Ouvre les détails",
+  "briefingLocal": "Local",
+  "briefingLocalHint": "Sur cet appareil : rien ne quitte le téléphone, aucun jeton.",
+  "briefingCloud": "Cloud",
+  "briefingCloudHint": "Fjelia AI le rédige (le modèle Pro avec FjeliaPro). Forme, plan et résumé santé lui sont envoyés ; s’il ne répond pas, l’appareil le rédige."
 }

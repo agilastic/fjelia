@@ -12160,4 +12160,18 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Avaa tiedot';
+
+  @override
+  String get briefingLocal => 'Paikallinen';
+
+  @override
+  String get briefingLocalHint =>
+      'Tällä laitteella: mitään ei lähde puhelimesta, ei tokeneita.';
+
+  @override
+  String get briefingCloud => 'Pilvi';
+
+  @override
+  String get briefingCloudHint =>
+      'Fjelia AI kirjoittaa sen (Pro-malli FjeliaPron kanssa). Valmius, suunnitelma ja terveyskooste lähetetään sille; jos se ei vastaa, laite kirjoittaa.';
 }

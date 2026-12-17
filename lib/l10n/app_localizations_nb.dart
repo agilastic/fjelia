@@ -12124,4 +12124,18 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Åpner detaljer';
+
+  @override
+  String get briefingLocal => 'Lokal';
+
+  @override
+  String get briefingLocalHint =>
+      'På denne enheten: ingenting forlater telefonen, ingen tokens.';
+
+  @override
+  String get briefingCloud => 'Sky';
+
+  @override
+  String get briefingCloudHint =>
+      'Fjelia AI skriver den (Pro-modellen med FjeliaPro). Beredskap, plan og helseoversikt sendes dit; svarer den ikke, skriver enheten.';
 }

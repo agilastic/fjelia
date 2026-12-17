@@ -6124,5 +6124,9 @@
   "a11yRising": "a subir",
   "a11yFalling": "a descer",
   "a11ySteady": "estável",
-  "a11yOpenDetails": "Abre os detalhes"
+  "a11yOpenDetails": "Abre os detalhes",
+  "briefingLocal": "Local",
+  "briefingLocalHint": "Neste dispositivo: nada sai do telemóvel, sem tokens.",
+  "briefingCloud": "Nuvem",
+  "briefingCloudHint": "A Fjelia AI escreve-o (o modelo Pro com FjeliaPro). Prontidão, plano e resumo de saúde são enviados; se não responder, escreve o dispositivo."
 }

@@ -20642,6 +20642,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opens details'**
   String get a11yOpenDetails;
+
+  /// No description provided for @briefingLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get briefingLocal;
+
+  /// No description provided for @briefingLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device: nothing leaves the phone, no tokens.'**
+  String get briefingLocalHint;
+
+  /// No description provided for @briefingCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get briefingCloud;
+
+  /// No description provided for @briefingCloudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes.'**
+  String get briefingCloudHint;
 }
 
 class _AppLocalizationsDelegate

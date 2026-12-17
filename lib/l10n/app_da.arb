@@ -4961,5 +4961,9 @@
   "a11yRising": "stigende",
   "a11yFalling": "faldende",
   "a11ySteady": "stabil",
-  "a11yOpenDetails": "Åbner detaljer"
+  "a11yOpenDetails": "Åbner detaljer",
+  "briefingLocal": "Lokal",
+  "briefingLocalHint": "På denne enhed: intet forlader telefonen, ingen tokens.",
+  "briefingCloud": "Sky",
+  "briefingCloudHint": "Fjelia AI skriver den (Pro-modellen med FjeliaPro). Parathed, plan og sundhedsoversigt sendes dertil; svarer den ikke, skriver enheden."
 }

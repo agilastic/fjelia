@@ -878,17 +878,16 @@ class AiCoachClient {
     if (!settings.readyForBriefing) {
       throw StateError('AI Coach is not configured.');
     }
-    // FjeliaPro with its briefing switch on: the small Pro model writes it,
-    // Apple Intelligence only when that fails.
+    // Cloud chosen in Settings → AI & more (17 Dec 2026): Fjelia AI writes
+    // it (the Pro model with FjeliaPro), the device only when that fails.
+    // Local, the default: the device writes it.
     final active = await _activePro();
-    final proFirst = active != null && await ProBriefing.enabled()
+    final cloudFirst = await ProBriefing.enabled();
+    final pro = cloudFirst || cloudFallback || !settings.onDeviceAvailable
         ? active
         : null;
-    final pro =
-        proFirst ??
-        (cloudFallback || !settings.onDeviceAvailable ? active : null);
-    final route = proFirst != null
-        ? 'Pro first|$proAiModel'
+    final route = cloudFirst
+        ? 'Cloud first|${active == null ? 'default' : proAiModel}'
         : settings.localModelBriefing
         ? 'Local|${settings.model}'
         : settings.onDeviceAvailable
@@ -935,7 +934,7 @@ class AiCoachClient {
           userPrompt,
           kind,
           cloudFallback: cloudFallback,
-          proFirst: proFirst != null,
+          cloudFirst: cloudFirst,
           onSource: (source) => generatedSource = source,
         );
         return AiCachedAnswer(
@@ -957,7 +956,7 @@ class AiCoachClient {
     String userPrompt,
     String kind, {
     bool cloudFallback = false,
-    bool proFirst = false,
+    bool cloudFirst = false,
     void Function(String source)? onSource,
   }) async {
     if (!settings.readyForBriefing) {
@@ -973,14 +972,13 @@ class AiCoachClient {
         isUser: true,
       ),
     ];
-    if (proFirst) {
+    if (cloudFirst) {
       try {
         final result = await _sendBriefingCloud(
           messages,
           toonContext,
           kind,
           systemPrompt,
-          proOnly: true,
         );
         return _finishBriefing(
           result.text,
@@ -990,7 +988,7 @@ class AiCoachClient {
           onSource: onSource,
         );
       } catch (e) {
-        log('[AiBriefing] Fjelia AI Pro failed; the usual route writes it: $e');
+        log('[AiBriefing] Fjelia AI cloud failed; the device writes it: $e');
       }
     }
     log(
@@ -1096,9 +1094,8 @@ class AiCoachClient {
     List<ChatMessage> messages,
     String toonContext,
     String kind,
-    String systemPrompt, {
-    bool proOnly = false,
-  }) async {
+    String systemPrompt,
+  ) async {
     final refused = RegExp(r'failed \((400|401|403|404|422|429|5\d\d)\)');
     final pro = await _activePro();
     if (pro != null) {
@@ -1121,7 +1118,6 @@ class AiCoachClient {
         }
       }
     }
-    if (proOnly) throw StateError('Fjelia AI Pro did not answer.');
     final key = (await _store.readApiKey(AiProvider.freeAi))?.trim();
     if (key == null || key.isEmpty) {
       throw StateError('Fjelia AI cloud is unavailable.');

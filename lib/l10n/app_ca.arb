@@ -4961,5 +4961,9 @@
   "a11yRising": "en augment",
   "a11yFalling": "en descens",
   "a11ySteady": "estable",
-  "a11yOpenDetails": "Obre els detalls"
+  "a11yOpenDetails": "Obre els detalls",
+  "briefingLocal": "Local",
+  "briefingLocalHint": "En aquest dispositiu: res no surt del telèfon, sense tokens.",
+  "briefingCloud": "Núvol",
+  "briefingCloudHint": "L’escriu Fjelia AI (el model Pro amb FjeliaPro). Hi envia la preparació, el pla i el resum de salut; si no respon, l’escriu el dispositiu."
 }

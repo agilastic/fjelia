@@ -1,8 +1,5 @@
 import 'dart:convert';
 
-import 'package:fjelia_service_api/fjelia_service_api.dart'
-    show FjeliaProEntitlement;
-
 import 'day_data_provider.dart' show dayScoresProvider, trainingMonitorProvider;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,7 +80,8 @@ final aiContextToonBuilderProvider = Provider<AiContextToonBuilder>(
   ),
 );
 
-/// FjeliaPro: Fjelia AI Pro writes the briefings (off by default).
+/// Whether Fjelia AI in the cloud writes the briefings (off: the device,
+/// the default).
 final proBriefingProvider = FutureProvider<bool>(
   (ref) => ProBriefing.enabled(),
 );
@@ -450,11 +448,11 @@ class AiBriefingNotifier extends StateNotifier<AsyncValue<String?>> {
           onSource: recordSource,
         ),
       };
-      // Fjelia AI Pro may write it first (and Apple after a failure).
+      // The cloud may write it first (and the device after a failure).
       final timeout =
           settings.onDeviceAvailable &&
               !cloudConsent &&
-              !(FjeliaProEntitlement.active && await ProBriefing.enabled())
+              !await ProBriefing.enabled()
           ? const Duration(seconds: 30)
           : freeAiGenerationTimeout;
       final text = await future.timeout(timeout);
@@ -630,9 +628,11 @@ class AiCoachSettingsNotifier extends AsyncNotifier<AiCoachSettings> {
     state = AsyncData(_current.copyWith(briefingMode: mode));
   }
 
-  /// FjeliaPro: whether Fjelia AI Pro writes the briefings.
+  /// Whether Fjelia AI in the cloud writes the briefings; choosing it is
+  /// the consent to send the briefing context.
   Future<void> setProBriefing(bool value) async {
     await ProBriefing.set(value);
+    if (value) await BriefingConsent.remember(_current);
     ref.invalidate(proBriefingProvider);
   }
 

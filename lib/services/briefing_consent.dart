@@ -35,9 +35,9 @@ class BriefingConsent {
   }
 }
 
-/// FjeliaPro: Fjelia AI Pro (the small model) writes the briefings instead of
-/// Apple Intelligence. Off until the athlete switches it on in Settings →
-/// Training; switching it on is the consent to send the briefing context.
+/// Briefings by Fjelia AI in the cloud (the Pro model with FjeliaPro) instead
+/// of the device. Off (local) until the athlete chooses Cloud in Settings →
+/// AI & more; choosing it is the consent to send the briefing context.
 class ProBriefing {
   const ProBriefing._();
 

@@ -186,6 +186,34 @@ class AiSettingsTab extends ConsumerWidget {
                     modelId: s.model,
                   ),
                 ],
+                // Who writes the briefing (17 Dec 2026): the device by
+                // default, Fjelia AI in the cloud when chosen.
+                SectionLabel(context.l10n.briefing),
+                for (final cloud in const [false, true])
+                  ListTile(
+                    key: ValueKey(cloud ? 'briefing-cloud' : 'briefing-local'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      (ref.watch(proBriefingProvider).valueOrNull ?? false) ==
+                              cloud
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_off,
+                      color: mint,
+                    ),
+                    title: Text(
+                      cloud
+                          ? context.l10n.briefingCloud
+                          : context.l10n.briefingLocal,
+                    ),
+                    subtitle: Text(
+                      cloud
+                          ? context.l10n.briefingCloudHint
+                          : context.l10n.briefingLocalHint,
+                      style: TextStyle(color: muted, fontSize: 12),
+                    ),
+                    onTap: () =>
+                        runUiAction(context, () => n.setProBriefing(cloud)),
+                  ),
                 if (!s.provider.isLocal) ...[
                   SectionLabel(context.l10n.healthDataSharing),
                   SwitchListTile(

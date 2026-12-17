@@ -9,6 +9,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _store = AiCoachSettingsStore(freeAiApiKey: 'test-free-ai-key');
 
@@ -57,7 +58,11 @@ Future<String> _send(AiCoachClient client) => client.send(
 );
 
 void main() {
-  setUp(() => FlutterSecureStorage.setMockInitialValues({}));
+  setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
+    // The briefing reads the Local/Cloud choice from the preferences.
+    SharedPreferences.setMockInitialValues({});
+  });
 
   for (final status in [502, 503, 504]) {
     testWidgets('Free AI retries HTTP $status with the same approved request', (
@@ -294,4 +299,29 @@ void main() {
       );
     },
   );
+
+  testWidgets('Cloud chosen: Fjelia AI writes the briefing although the '
+      'device could', (tester) async {
+    SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
+    var calls = 0;
+    final client = AiCoachClient(
+      responseCache: _NoCache(),
+      store: _store,
+      client: MockClient((_) async {
+        calls++;
+        return _reply();
+      }),
+    );
+    String? source;
+    final result = client.sendBriefing(
+      _settings.copyWith(hasBriefingCloud: true, onDeviceAvailable: true),
+      '',
+      onSource: (s) => source = s,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(await result, 'Training looks steady.');
+    expect(calls, 1);
+    expect(source, 'Cloud · FreeAI');
+  });
 }

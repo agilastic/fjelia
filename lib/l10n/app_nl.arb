@@ -6124,5 +6124,9 @@
   "a11yRising": "stijgend",
   "a11yFalling": "dalend",
   "a11ySteady": "stabiel",
-  "a11yOpenDetails": "Opent details"
+  "a11yOpenDetails": "Opent details",
+  "briefingLocal": "Lokaal",
+  "briefingLocalHint": "Op dit apparaat: niets verlaat de telefoon, geen tokens.",
+  "briefingCloud": "Cloud",
+  "briefingCloudHint": "Fjelia AI schrijft het (het Pro-model met FjeliaPro). Paraatheid, plan en gezondheidsoverzicht gaan erheen; antwoordt het niet, dan schrijft het apparaat."
 }

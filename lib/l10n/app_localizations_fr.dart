@@ -12227,4 +12227,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Ouvre les détails';
+
+  @override
+  String get briefingLocal => 'Local';
+
+  @override
+  String get briefingLocalHint =>
+      'Sur cet appareil : rien ne quitte le téléphone, aucun jeton.';
+
+  @override
+  String get briefingCloud => 'Cloud';
+
+  @override
+  String get briefingCloudHint =>
+      'Fjelia AI le rédige (le modèle Pro avec FjeliaPro). Forme, plan et résumé santé lui sont envoyés ; s’il ne répond pas, l’appareil le rédige.';
 }

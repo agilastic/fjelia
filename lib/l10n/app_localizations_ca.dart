@@ -12209,4 +12209,18 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get a11yOpenDetails => 'Obre els detalls';
+
+  @override
+  String get briefingLocal => 'Local';
+
+  @override
+  String get briefingLocalHint =>
+      'En aquest dispositiu: res no surt del telèfon, sense tokens.';
+
+  @override
+  String get briefingCloud => 'Núvol';
+
+  @override
+  String get briefingCloudHint =>
+      'L’escriu Fjelia AI (el model Pro amb FjeliaPro). Hi envia la preparació, el pla i el resum de salut; si no respon, l’escriu el dispositiu.';
 }
