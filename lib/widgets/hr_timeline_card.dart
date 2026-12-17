@@ -141,12 +141,15 @@ class HrTimelineCard extends ConsumerWidget {
                 ),
               ),
           ],
+          // On the page like the other figures (17 Dec 2026), no grey box.
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(vertical: 14),
             margin: const EdgeInsets.only(top: 12),
             decoration: BoxDecoration(
-              color: duo(0xFF2A2A2A, 0xFFEEF1F5),
-              borderRadius: BorderRadius.circular(14),
+              border: Border(
+                top: BorderSide(color: fjInk12, width: .5),
+                bottom: BorderSide(color: fjInk12, width: .5),
+              ),
             ),
             child: Row(
               children: [
