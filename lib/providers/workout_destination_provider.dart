@@ -65,7 +65,7 @@ class WorkoutAutoSendNotifier extends AsyncNotifier<bool> {
 Future<List<WorkoutProvider>> _senders(List<WorkoutProvider> connected) async =>
     [
       for (final p in connected)
-        if (p.autoDeliver && await p.mode() == DeliveryMode.push) p,
+        if (await p.mode() == DeliveryMode.push && await p.readyToSend()) p,
     ];
 
 /// The connected platforms Fjelia can send a workout to when asked.

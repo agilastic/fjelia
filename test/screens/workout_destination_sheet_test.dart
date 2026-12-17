@@ -629,15 +629,17 @@ void main() {
         WorkoutDestination.suunto,
       ], corosOn: true);
       expect(t.map((e) => e.route), [WorkoutRoute.push, WorkoutRoute.share]);
-      // Saving a Flow login keeps Polar on explicit upload, without enrolling
-      // it in automatic delivery of all upcoming plan sessions.
+      // Not sent to by itself before the Flow login: uploads need it.
+      expect(await t.first.provider.readyToSend(), isFalse);
+      // With its Flow login saved, Polar is sent to like every platform:
+      // automatically when switched on, the next 7 days on request.
       t = await targets(
         [WorkoutDestination.polar],
         corosOn: false,
         polarFlow: true,
       );
       expect(t.single.route, WorkoutRoute.push);
-      expect(t.single.provider.autoDeliver, isFalse);
+      expect(await t.single.provider.readyToSend(), isTrue);
       // Order follows the athlete's, a single platform stays single.
       t = await targets([WorkoutDestination.suunto], corosOn: false);
       expect(t, hasLength(1));

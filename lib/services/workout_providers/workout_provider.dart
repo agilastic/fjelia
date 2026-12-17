@@ -59,9 +59,10 @@ abstract class WorkoutProvider {
   /// The route is unofficial and may break without notice.
   bool get experimental => false;
 
-  /// Whether plan generation sends upcoming sessions without a button press.
-  /// Some platforms initially offer delivery only for an explicitly chosen workout.
-  bool get autoDeliver => true;
+  /// Whether workouts can go up now without the athlete signing in first:
+  /// then the platform takes part in automatic sending and "send the next
+  /// 7 days" like every other (17 Dec 2026: one behaviour for all).
+  Future<bool> readyToSend() async => true;
 
   /// What to tell the athlete when workouts are shared, not sent.
   String get shareNote =>

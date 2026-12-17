@@ -37,11 +37,12 @@ class PolarWorkoutProvider extends WorkoutProvider {
   String get sourceKey => WorkoutDestination.polar.sourceKey;
   @override
   bool get experimental => true;
-  @override
-  bool get autoDeliver => false;
 
   /// Uploads require the Flow login, even when AccessLink is connected.
   Future<bool> get needsFlowLogin async => !await _service.hasFlowLogin;
+
+  @override
+  Future<bool> readyToSend() async => _service.hasFlowLogin;
 
   @override
   String get pushNote =>

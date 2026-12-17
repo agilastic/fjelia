@@ -60,7 +60,7 @@ class WorkoutProviders {
     List<String> priority = const [],
   ]) async => [
     for (final p in await connected(priority))
-      if (p.autoDeliver && await p.mode() == DeliveryMode.push) p,
+      if (await p.mode() == DeliveryMode.push && await p.readyToSend()) p,
   ];
 
   /// The providers that have this session's workout on their platform.
