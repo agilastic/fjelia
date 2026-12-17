@@ -4957,5 +4957,9 @@
   "loadLimitLegend": "10 %-grense",
   "loadThisWeekSoFar": "denne uken (så langt)",
   "loadSelectedWeek": "valgt uke",
-  "loadSoFarParen": "(så langt)"
+  "loadSoFarParen": "(så langt)",
+  "a11yRising": "stigende",
+  "a11yFalling": "synkende",
+  "a11ySteady": "stabil",
+  "a11yOpenDetails": "Åpner detaljer"
 }

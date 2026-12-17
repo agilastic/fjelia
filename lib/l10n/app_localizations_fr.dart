@@ -12215,4 +12215,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(jusqu’ici)';
+
+  @override
+  String get a11yRising => 'en hausse';
+
+  @override
+  String get a11yFalling => 'en baisse';
+
+  @override
+  String get a11ySteady => 'stable';
+
+  @override
+  String get a11yOpenDetails => 'Ouvre les détails';
 }

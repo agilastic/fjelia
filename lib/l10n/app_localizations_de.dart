@@ -12211,4 +12211,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(bisher)';
+
+  @override
+  String get a11yRising => 'steigend';
+
+  @override
+  String get a11yFalling => 'fallend';
+
+  @override
+  String get a11ySteady => 'gleichbleibend';
+
+  @override
+  String get a11yOpenDetails => 'Öffnet Details';
 }

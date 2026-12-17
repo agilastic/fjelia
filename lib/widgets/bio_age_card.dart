@@ -4,6 +4,7 @@ import '../l10n/l10n_ext.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/readable_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/bio_age_provider.dart';
@@ -337,6 +338,8 @@ class _LinePaint extends CustomPainter {
     final dot = Offset(x(today), y);
     c.drawCircle(dot, 4.5, Paint()..color = fjAccent(mint));
     final label = TextPainter(
+      // Chart labels read as the rest of the text (theme/readable_text.dart).
+      textScaler: const ReadableTextScaler(TextScaler.noScaling),
       text: TextSpan(text: todayLabel, style: labelStyle),
       textDirection: TextDirection.ltr,
     )..layout();

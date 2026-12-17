@@ -4957,5 +4957,9 @@
   "loadLimitLegend": "límit del 10%",
   "loadThisWeekSoFar": "aquesta setmana (fins ara)",
   "loadSelectedWeek": "setmana triada",
-  "loadSoFarParen": "(fins ara)"
+  "loadSoFarParen": "(fins ara)",
+  "a11yRising": "en augment",
+  "a11yFalling": "en descens",
+  "a11ySteady": "estable",
+  "a11yOpenDetails": "Obre els detalls"
 }

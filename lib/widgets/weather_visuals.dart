@@ -7,6 +7,7 @@ import 'weather_glyph.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/readable_text.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../services/open_meteo_client.dart';
@@ -276,9 +277,11 @@ class _WeatherPainter extends CustomPainter {
         plot.bottom - (value - low) / (high - low) * plot.height;
     void label(String text, Offset at, Color color) {
       final painter = TextPainter(
+        // Chart labels read as the rest of the text (theme/readable_text.dart).
+        textScaler: const ReadableTextScaler(TextScaler.noScaling),
         text: TextSpan(
           text: text,
-          style: TextStyle(color: color, fontSize: 12),
+          style: TextStyle(color: color, fontSize: 9),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

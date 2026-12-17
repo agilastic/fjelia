@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../theme/readable_text.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -678,9 +679,11 @@ class _VariationPainter extends CustomPainter {
         plot.bottom - (v - minY) / (maxY - minY) * plot.height;
     void text(String value, Offset offset, Color color) {
       final p = TextPainter(
+        // Chart labels read as the rest of the text (theme/readable_text.dart).
+        textScaler: const ReadableTextScaler(TextScaler.noScaling),
         text: TextSpan(
           text: value,
-          style: TextStyle(fontFamily: 'Roboto', fontSize: 12, color: color),
+          style: TextStyle(fontFamily: 'Roboto', fontSize: 9, color: color),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -737,6 +740,8 @@ class _VariationPainter extends CustomPainter {
             ? Icons.directions_run_rounded
             : Icons.watch_off_outlined;
         final painter = TextPainter(
+          // Chart labels read as the rest of the text (theme/readable_text.dart).
+          textScaler: const ReadableTextScaler(TextScaler.noScaling),
           text: TextSpan(
             text: String.fromCharCode(icon.codePoint),
             style: TextStyle(

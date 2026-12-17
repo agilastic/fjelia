@@ -12112,4 +12112,16 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(så langt)';
+
+  @override
+  String get a11yRising => 'stigende';
+
+  @override
+  String get a11yFalling => 'synkende';
+
+  @override
+  String get a11ySteady => 'stabil';
+
+  @override
+  String get a11yOpenDetails => 'Åpner detaljer';
 }

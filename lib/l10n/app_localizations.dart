@@ -20618,6 +20618,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(so far)'**
   String get loadSoFarParen;
+
+  /// No description provided for @a11yRising.
+  ///
+  /// In en, this message translates to:
+  /// **'rising'**
+  String get a11yRising;
+
+  /// No description provided for @a11yFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'falling'**
+  String get a11yFalling;
+
+  /// No description provided for @a11ySteady.
+  ///
+  /// In en, this message translates to:
+  /// **'steady'**
+  String get a11ySteady;
+
+  /// No description provided for @a11yOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens details'**
+  String get a11yOpenDetails;
 }
 
 class _AppLocalizationsDelegate

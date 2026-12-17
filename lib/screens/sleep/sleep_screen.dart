@@ -82,12 +82,18 @@ class SleepScreen extends ConsumerWidget {
                             ),
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Text(
-                            label,
-                            style: TextStyle(
-                              color: color,
-                              fontSize: 10,
-                              letterSpacing: .8,
+                          // One line: a long word shrinks a little rather
+                          // than break in two ("SCHLAFORIENTIERU / NG").
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              style: TextStyle(
+                                color: color,
+                                fontSize: 10,
+                                letterSpacing: .8,
+                              ),
                             ),
                           ),
                         ),

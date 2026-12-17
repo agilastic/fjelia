@@ -4990,5 +4990,9 @@
   "loadLimitLegend": "10-%-Grenze",
   "loadThisWeekSoFar": "diese Woche (bisher)",
   "loadSelectedWeek": "gewählte Woche",
-  "loadSoFarParen": "(bisher)"
+  "loadSoFarParen": "(bisher)",
+  "a11yRising": "steigend",
+  "a11yFalling": "fallend",
+  "a11ySteady": "gleichbleibend",
+  "a11yOpenDetails": "Öffnet Details"
 }

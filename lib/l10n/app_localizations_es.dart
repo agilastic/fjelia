@@ -12186,4 +12186,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(hasta ahora)';
+
+  @override
+  String get a11yRising => 'en aumento';
+
+  @override
+  String get a11yFalling => 'en descenso';
+
+  @override
+  String get a11ySteady => 'estable';
+
+  @override
+  String get a11yOpenDetails => 'Abre los detalles';
 }

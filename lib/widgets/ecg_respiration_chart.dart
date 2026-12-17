@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/readable_text.dart';
 
 import '../services/ecg_respiration_review.dart';
 import '../theme/fjelia_style.dart';
@@ -101,6 +102,8 @@ class _Painter extends CustomPainter {
 
   void _label(Canvas canvas, String text, Offset at, double size) {
     final painter = TextPainter(
+      // Chart labels read as the rest of the text (theme/readable_text.dart).
+      textScaler: const ReadableTextScaler(TextScaler.noScaling),
       text: TextSpan(
         text: text,
         style: TextStyle(color: fjMuted, fontSize: size),

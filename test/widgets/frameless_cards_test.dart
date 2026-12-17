@@ -1,3 +1,4 @@
+import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/widgets/app_widgets.dart';
 import 'package:fjelia/widgets/metric_card.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   Future<void> show(WidgetTester tester, Widget child) => tester.pumpWidget(
     MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SizedBox(width: 360, child: SingleChildScrollView(child: child)),
       ),
@@ -15,9 +19,7 @@ void main() {
   );
 
   int chevrons() => find
-      .byWidgetPredicate(
-        (w) => w is Icon && w.icon == Icons.chevron_right,
-      )
+      .byWidgetPredicate((w) => w is Icon && w.icon == Icons.chevron_right)
       .evaluate()
       .length;
 
@@ -41,9 +43,7 @@ void main() {
     expect(chevrons(), 0, reason: 'not tappable');
   });
 
-  testWidgets('tappable sections and tiles show their chevron', (
-    tester,
-  ) async {
+  testWidgets('tappable sections and tiles show their chevron', (tester) async {
     await show(
       tester,
       Column(
@@ -63,5 +63,54 @@ void main() {
       ),
     );
     expect(chevrons(), 4);
+  });
+
+  testWidgets('VoiceOver reads a tile as one, with its trend and its tap', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await show(
+      tester,
+      Column(
+        children: [
+          MetricCard(
+            label: 'Ruhepuls',
+            value: '50',
+            unit: 'bpm',
+            onTap: () {},
+            showTrend: true,
+            trendDelta: 2,
+          ),
+          FigureTile(
+            icon: Icons.favorite,
+            name: 'HRV',
+            value: '38',
+            unit: 'ms',
+            color: Colors.green,
+            trend: Icons.arrow_downward,
+            onTap: () {},
+          ),
+        ],
+      ),
+    );
+    expect(
+      tester.getSemantics(find.byType(MetricCard)),
+      matchesSemantics(
+        label: 'Ruhepuls, 50 bpm, steigend',
+        hint: 'Öffnet Details',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    expect(
+      tester.getSemantics(find.byType(FigureTile)),
+      matchesSemantics(
+        label: 'HRV, 38 ms, fallend',
+        hint: 'Öffnet Details',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    handle.dispose();
   });
 }

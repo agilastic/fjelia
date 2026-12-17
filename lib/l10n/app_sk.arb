@@ -4957,5 +4957,9 @@
   "loadLimitLegend": "10 % limit",
   "loadThisWeekSoFar": "tento týždeň (zatiaľ)",
   "loadSelectedWeek": "vybraný týždeň",
-  "loadSoFarParen": "(zatiaľ)"
+  "loadSoFarParen": "(zatiaľ)",
+  "a11yRising": "stúpa",
+  "a11yFalling": "klesá",
+  "a11ySteady": "stabilné",
+  "a11yOpenDetails": "Otvorí podrobnosti"
 }

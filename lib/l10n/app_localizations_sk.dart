@@ -12171,4 +12171,16 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(zatiaľ)';
+
+  @override
+  String get a11yRising => 'stúpa';
+
+  @override
+  String get a11yFalling => 'klesá';
+
+  @override
+  String get a11ySteady => 'stabilné';
+
+  @override
+  String get a11yOpenDetails => 'Otvorí podrobnosti';
 }

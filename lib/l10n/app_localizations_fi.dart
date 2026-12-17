@@ -12148,4 +12148,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(tähän asti)';
+
+  @override
+  String get a11yRising => 'nouseva';
+
+  @override
+  String get a11yFalling => 'laskeva';
+
+  @override
+  String get a11ySteady => 'tasainen';
+
+  @override
+  String get a11yOpenDetails => 'Avaa tiedot';
 }

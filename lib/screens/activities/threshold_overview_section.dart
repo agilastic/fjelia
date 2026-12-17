@@ -1,5 +1,6 @@
 import '../../theme/fjelia_style.dart';
 import 'package:flutter/material.dart';
+import '../../theme/readable_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import '../body/lab_tests_sheet.dart';
@@ -516,9 +517,11 @@ class _RangePainter extends CustomPainter {
     // Lowest and highest value at the ends.
     void label(String text, double at, TextAlign align) {
       final tp = TextPainter(
+        // Chart labels read as the rest of the text (theme/readable_text.dart).
+        textScaler: const ReadableTextScaler(TextScaler.noScaling),
         text: TextSpan(
           text: text,
-          style: TextStyle(color: muted, fontSize: 12),
+          style: TextStyle(color: muted, fontSize: 9),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

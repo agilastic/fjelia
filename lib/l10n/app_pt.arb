@@ -6120,5 +6120,9 @@
   "loadLimitLegend": "limite de 10%",
   "loadThisWeekSoFar": "esta semana (até agora)",
   "loadSelectedWeek": "semana escolhida",
-  "loadSoFarParen": "(até agora)"
+  "loadSoFarParen": "(até agora)",
+  "a11yRising": "a subir",
+  "a11yFalling": "a descer",
+  "a11ySteady": "estável",
+  "a11yOpenDetails": "Abre os detalhes"
 }

@@ -2,6 +2,7 @@ import '../theme/fjelia_style.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
+import '../theme/readable_text.dart';
 
 import 'data_source_label.dart';
 import 'package:fjelia_core/services/data_providers.dart';
@@ -437,6 +438,8 @@ class _SleepStagesPainter extends CustomPainter {
       if (n % stepHours == 0) {
         final x = tick.difference(from).inMilliseconds / span * size.width;
         final label = TextPainter(
+          // Chart labels read as the rest of the text (theme/readable_text.dart).
+          textScaler: const ReadableTextScaler(TextScaler.noScaling),
           text: TextSpan(
             text: DateFormat.j().format(tick).toLowerCase(),
             style: style,

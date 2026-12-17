@@ -4957,5 +4957,9 @@
   "loadLimitLegend": "10 %:n raja",
   "loadThisWeekSoFar": "tämä viikko (tähän mennessä)",
   "loadSelectedWeek": "valittu viikko",
-  "loadSoFarParen": "(tähän asti)"
+  "loadSoFarParen": "(tähän asti)",
+  "a11yRising": "nouseva",
+  "a11yFalling": "laskeva",
+  "a11ySteady": "tasainen",
+  "a11yOpenDetails": "Avaa tiedot"
 }

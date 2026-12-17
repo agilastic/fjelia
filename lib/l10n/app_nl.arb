@@ -6120,5 +6120,9 @@
   "loadLimitLegend": "10%-grens",
   "loadThisWeekSoFar": "deze week (tot nu toe)",
   "loadSelectedWeek": "gekozen week",
-  "loadSoFarParen": "(tot nu toe)"
+  "loadSoFarParen": "(tot nu toe)",
+  "a11yRising": "stijgend",
+  "a11yFalling": "dalend",
+  "a11ySteady": "stabiel",
+  "a11yOpenDetails": "Opent details"
 }

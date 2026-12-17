@@ -1,5 +1,6 @@
 import '../theme/fjelia_style.dart';
 import 'trend_arrow.dart';
+import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
 
@@ -39,6 +40,33 @@ class MetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glow = highlighted ? null : accent;
+    final l = context.l10n;
+    // VoiceOver reads the tile as one: "Resting HR, 50 bpm, rising", and
+    // what a tap does (17 Dec 2026).
+    final trend = !showTrend || trendDelta == null
+        ? null
+        : trendDelta!.abs() < .01
+        ? l.a11ySteady
+        : trendDelta! > 0
+        ? l.a11yRising
+        : l.a11yFalling;
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      label: [
+        label,
+        [value, if (unit.isNotEmpty) unit].join(' '),
+        ?trend,
+        ?helper,
+      ].join(', '),
+      hint: onTap == null ? null : l.a11yOpenDetails,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: _card(context, glow),
+    );
+  }
+
+  Widget _card(BuildContext context, Color? glow) {
     return Material(
       // No frame or tint (16 Dec 2026); a highlighted tile keeps its colour.
       color: highlighted ? const Color(0xFFFF454B) : Colors.transparent,

@@ -12197,4 +12197,16 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(fins ara)';
+
+  @override
+  String get a11yRising => 'en augment';
+
+  @override
+  String get a11yFalling => 'en descens';
+
+  @override
+  String get a11ySteady => 'estable';
+
+  @override
+  String get a11yOpenDetails => 'Obre els detalls';
 }

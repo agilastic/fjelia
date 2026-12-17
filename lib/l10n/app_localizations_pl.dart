@@ -12225,4 +12225,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(do tej pory)';
+
+  @override
+  String get a11yRising => 'rośnie';
+
+  @override
+  String get a11yFalling => 'spada';
+
+  @override
+  String get a11ySteady => 'stabilnie';
+
+  @override
+  String get a11yOpenDetails => 'Otwiera szczegóły';
 }

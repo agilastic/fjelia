@@ -504,7 +504,35 @@ class FigureTile extends StatelessWidget {
   final Color? trendColor;
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Material(
+  // VoiceOver reads the tile as one, with its trend and what a tap does.
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final said = switch (trend) {
+      Icons.arrow_upward ||
+      Icons.north_east ||
+      Icons.trending_up => l.a11yRising,
+      Icons.arrow_downward ||
+      Icons.south_east ||
+      Icons.trending_down => l.a11yFalling,
+      Icons.arrow_forward || Icons.trending_flat => l.a11ySteady,
+      _ => null,
+    };
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      label: [
+        name,
+        [value, ?unit].join(' '),
+        ?said,
+      ].join(', '),
+      hint: onTap == null ? null : l.a11yOpenDetails,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: _tile(context),
+    );
+  }
+
+  Widget _tile(BuildContext context) => Material(
     color: Colors.transparent,
     borderRadius: BorderRadius.circular(8),
     clipBehavior: Clip.antiAlias,

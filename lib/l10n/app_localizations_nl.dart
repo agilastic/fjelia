@@ -12186,4 +12186,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get loadSoFarParen => '(tot nu toe)';
+
+  @override
+  String get a11yRising => 'stijgend';
+
+  @override
+  String get a11yFalling => 'dalend';
+
+  @override
+  String get a11ySteady => 'stabiel';
+
+  @override
+  String get a11yOpenDetails => 'Opent details';
 }

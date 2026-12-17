@@ -4,6 +4,7 @@ import '../l10n/l10n_ext.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/readable_text.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import 'package:fjelia_core/models/heart_rate_summary.dart';
@@ -41,13 +42,13 @@ class HrTimelinePlot extends StatelessWidget {
         : LayoutBuilder(
             builder: (context, c) => RepaintBoundary(
               child: CustomPaint(
-              size: Size(c.maxWidth, height ?? (compact ? 110 : 235)),
-              painter: _HrPainter(
-                points,
-                secondary,
-                activities,
-                date,
-                days,
+                size: Size(c.maxWidth, height ?? (compact ? 110 : 235)),
+                painter: _HrPainter(
+                  points,
+                  secondary,
+                  activities,
+                  date,
+                  days,
                   compact,
                   average,
                 ),
@@ -119,6 +120,8 @@ class _HrPainter extends CustomPainter {
     double y(double v) => plot.bottom - (v - lo) / (hi - lo) * plot.height;
     void text(String value, Offset at, Color color, {double font = 9}) {
       final p = TextPainter(
+        // Chart labels read as the rest of the text (theme/readable_text.dart).
+        textScaler: const ReadableTextScaler(TextScaler.noScaling),
         text: TextSpan(
           text: value,
           style: TextStyle(fontFamily: 'Roboto', fontSize: font, color: color),
