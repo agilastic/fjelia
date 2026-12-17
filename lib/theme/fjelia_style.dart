@@ -101,31 +101,31 @@ BoxDecoration fjGlow(
 BorderSide fjEdge(List<Color> accent) =>
     BorderSide(color: accent.first.withValues(alpha: Fjelia.light ? .35 : .28));
 
-/// A card or section title in its accent gradient.
+/// A section title. All alike (17 Dec 2026): grey, so colour is left to
+/// what means something (rings, status, trends, icons); a large title in
+/// white. [colors] is kept for callers and no longer drawn.
 class GradientTitle extends StatelessWidget {
   const GradientTitle(
     this.text, {
     super.key,
     required this.colors,
-    this.size = 10.5,
+    this.size = sectionTitleSize,
   });
   final String text;
   final List<Color> colors;
   final double size;
 
   @override
-  Widget build(BuildContext context) => ShaderMask(
-    blendMode: BlendMode.srcIn,
-    shaderCallback: LinearGradient(
-      colors: [for (final c in colors) fjAccent(c)],
-    ).createShader,
-    child: Text(
-      text.toUpperCase(),
-      style: TextStyle(
-        fontSize: size,
-        letterSpacing: 1.4,
-        fontWeight: FontWeight.w900,
-      ),
+  Widget build(BuildContext context) => Text(
+    text.toUpperCase(),
+    style: TextStyle(
+      fontSize: size,
+      letterSpacing: 1.1,
+      fontWeight: FontWeight.w800,
+      color: size >= 16 ? fjInk : fjMuted,
     ),
   );
 }
+
+/// The size of a section's title, before readable scaling.
+const sectionTitleSize = 13.0;

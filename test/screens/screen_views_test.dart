@@ -26,6 +26,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fjelia/theme/readable_text.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:fjelia/widgets/activity_route_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -106,6 +107,14 @@ import '../support/blank_tiles.dart';
 /// Scrolls [target] clear of the bottom edge and taps it. A plain
 /// `ensureVisible` leaves a button at the very edge of a short test screen.
 Future<void> tapLow(WidgetTester tester, Finder target) async {
+  // Not built yet, far down a long list: scrolled to first.
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
   await tester.ensureVisible(target);
   await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
   await tester.pumpAndSettle();
@@ -522,7 +531,12 @@ void main() {
             locale: locale,
             debugShowCheckedModeBanner: false,
             theme: light ? AppTheme.light() : AppTheme.dark(),
-            home: Scaffold(body: SafeArea(child: view)),
+            home: Scaffold(
+              body: SafeArea(
+                // As the app shows text (main.dart).
+                child: ReadableText(child: view),
+              ),
+            ),
           ),
         ),
       ),
@@ -1941,8 +1955,9 @@ void main() {
     final lastTileBottom = tester
         .getBottomLeft(find.byType(MetricCard).last)
         .dy;
-    // Section padding (16) plus the card's outer spacing (12).
-    expect(cardBottom - lastTileBottom, closeTo(28, 1));
+    // The section's padding (8), the gap to its line (12), the line (1)
+    // and the space to the next section (14).
+    expect(cardBottom - lastTileBottom, closeTo(35, 1));
     expect(tester.takeException(), isNull);
   });
   testWidgets(
@@ -2959,8 +2974,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Select a race date'), findsOneWidget);
     expect(await db.select(db.raceGoals).get(), isEmpty);
-    await tester.ensureVisible(find.text('Select date'));
-    await tester.tap(find.text('Select date'));
+    // Low in the form with the readable text sizes: scrolled up first.
+    await tapLow(tester, find.text('Select date'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
@@ -3021,8 +3036,8 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(2), '100');
     // A time nobody could run is refused.
     await tester.enterText(find.byType(TextFormField).at(3), '0:40:00');
-    await tester.ensureVisible(find.text('Select date'));
-    await tester.tap(find.text('Select date'));
+    // Low in the form with the readable text sizes: scrolled up first.
+    await tapLow(tester, find.text('Select date'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
@@ -3110,7 +3125,11 @@ void main() {
     await render(tester, RaceGoalEditor(goal: goal), 'race-goal-more');
     // Closed until asked for: the form stays short.
     expect(find.text('PARTICIPATION'), findsNothing);
-    await tester.tap(find.text('More about this event'));
+    // Lower in the form with the readable text sizes.
+    await tapLow(
+      tester,
+      find.text('More about this event', skipOffstage: false),
+    );
     await tester.pumpAndSettle();
     await tapLow(tester, find.text('Flexible', skipOffstage: false));
     await tester.pumpAndSettle();
@@ -3124,6 +3143,11 @@ void main() {
     // Opened again it shows what was chosen, and "Not said" clears it.
     await tester.pumpWidget(const SizedBox());
     await render(tester, RaceGoalEditor(goal: saved), 'race-goal-more-2');
+    await tester.scrollUntilVisible(
+      find.text('PARTICIPATION'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('PARTICIPATION'), findsOneWidget);
     await tapLow(tester, find.text('Not said', skipOffstage: false));
     await tester.pumpAndSettle();
@@ -3146,8 +3170,8 @@ void main() {
     );
     // 422 is what 42,2 became when the separator got lost.
     await tester.enterText(find.byType(TextFormField).at(1), '422');
-    await tester.ensureVisible(find.text('Select date'));
-    await tester.tap(find.text('Select date'));
+    // Low in the form with the readable text sizes: scrolled up first.
+    await tapLow(tester, find.text('Select date'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();

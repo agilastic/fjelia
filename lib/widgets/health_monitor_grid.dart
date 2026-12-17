@@ -60,13 +60,17 @@ class HealthMonitorGrid extends ConsumerWidget {
           final columns = constraints.maxWidth < 240 || textScale >= 1.3
               ? 1
               : 2;
-          final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
+          // Without frames the gap is what parts the columns: a tile's
+          // arrows kept clear of its neighbour (17 Dec 2026).
+          const gap = 28.0;
+          final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
           final height = math.max(
             columns == 2 ? width / 2.05 : 0.0,
-            90.0 * math.max(1.0, textScale),
+            // Room for the readable text sizes (theme/readable_text.dart).
+            98.0 * math.max(1.0, textScale),
           );
           return Wrap(
-            spacing: 8,
+            spacing: gap,
             runSpacing: 8,
             children: [
               for (final e in values.entries)

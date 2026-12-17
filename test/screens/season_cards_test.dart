@@ -70,8 +70,9 @@ void main() {
     expect(find.textContaining('7:30:00'), findsNothing);
     expect(find.textContaining('26.7 km/h'), findsNothing);
     expect(
+      // Slim: its line under it included (13 since 17 Dec 2026).
       tester.getSize(find.byKey(const Key('goals-header'))).height,
-      lessThanOrEqualTo(104),
+      lessThanOrEqualTo(117),
     );
   });
 

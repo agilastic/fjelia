@@ -216,19 +216,10 @@ class SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = this.accent;
     final label = title?.toUpperCase();
+    // Every title alike: grey, the colour left to what means something.
     final heading = label == null
         ? null
-        : accent == null
-        ? Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
-              color: muted,
-              letterSpacing: 1,
-              fontWeight: FontWeight.w700,
-            ),
-          )
-        : GradientTitle(label, colors: accent);
+        : GradientTitle(label, colors: const []);
     // No frame (16 Dec 2026): the content lines up with the page's edge;
     // only the space above and below stays, a little of it.
     final resolved = padding.resolve(Directionality.of(context));
@@ -266,22 +257,28 @@ class SectionCard extends StatelessWidget {
     );
     // No card around it (16 Dec 2026): the page is black, a section is its
     // title and content; a tappable one says so with its chevron.
+    // A fine line under each section: without frames it keeps one apart
+    // from the next (17 Dec 2026).
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Material(
-        color: color ?? Colors.transparent,
-        borderRadius: BorderRadius.circular(color == null ? 8 : 16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: onTap, child: body),
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Material(
+            color: color ?? Colors.transparent,
+            borderRadius: BorderRadius.circular(color == null ? 8 : 16),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(onTap: onTap, child: body),
+          ),
+          const SizedBox(height: 12),
+          Divider(height: 1, thickness: .5, color: fjInk12),
+        ],
       ),
     );
   }
 
-  Widget _chevron(List<Color>? accent) => Icon(
-    Icons.chevron_right,
-    size: 18,
-    color: accent == null ? muted : fjAccent(accent.last).withValues(alpha: .8),
-  );
+  Widget _chevron(List<Color>? accent) =>
+      Icon(Icons.chevron_right, size: 20, color: muted);
 }
 
 class SectionLabel extends StatelessWidget {
@@ -565,7 +562,8 @@ class FigureTile extends StatelessWidget {
   );
 }
 
-/// Tiles two by two, 8 apart (one column with large text).
+/// Tiles two by two, 28 apart side by side and 8 above each other (one
+/// column with large text).
 class FigureGrid extends StatelessWidget {
   const FigureGrid(this.tiles, {super.key});
   final List<Widget> tiles;
@@ -591,7 +589,8 @@ class FigureGrid extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: tiles[i]),
-                const SizedBox(width: 8),
+                // Without frames the gap parts the columns.
+                const SizedBox(width: 28),
                 Expanded(
                   child: i + 1 < tiles.length
                       ? tiles[i + 1]

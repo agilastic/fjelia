@@ -75,6 +75,7 @@ import 'screens/startup_splash.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'widgets/app_restart.dart';
 import 'services/debug_log.dart';
+import 'theme/readable_text.dart';
 import 'services/stall_watch.dart';
 import 'services/health_connect_service.dart';
 import 'services/hrv/hrv_training_service.dart';
@@ -674,8 +675,12 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       ],
       // The colours switch at once with the look, so the theme does too.
       themeAnimationDuration: Duration.zero,
-      builder: (context, child) => FjeliaStyleScope(
-        child: DismissKeyboardOnTapOutside(child: child ?? const SizedBox()),
+      // Small text read larger, the phone's own text size on top
+      // (theme/readable_text.dart).
+      builder: (context, child) => ReadableText(
+        child: FjeliaStyleScope(
+          child: DismissKeyboardOnTapOutside(child: child ?? const SizedBox()),
+        ),
       ),
       home: const _AppRouter(),
     );

@@ -680,7 +680,7 @@ class _VariationPainter extends CustomPainter {
       final p = TextPainter(
         text: TextSpan(
           text: value,
-          style: TextStyle(fontFamily: 'Roboto', fontSize: 9, color: color),
+          style: TextStyle(fontFamily: 'Roboto', fontSize: 12, color: color),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

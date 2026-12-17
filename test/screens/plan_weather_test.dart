@@ -397,8 +397,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
+        // Its line under it included (13 since 17 Dec 2026).
         tester.getSize(find.byType(PlanWeatherStrip)).height,
-        lessThan(100),
+        lessThan(113),
       );
       // The week as small skies, only their temperatures written on them.
       expect(find.text('Today'), findsOneWidget);

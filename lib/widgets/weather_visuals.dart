@@ -278,7 +278,7 @@ class _WeatherPainter extends CustomPainter {
       final painter = TextPainter(
         text: TextSpan(
           text: text,
-          style: TextStyle(color: color, fontSize: 9),
+          style: TextStyle(color: color, fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

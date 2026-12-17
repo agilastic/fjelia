@@ -518,7 +518,7 @@ class _RangePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: text,
-          style: TextStyle(color: muted, fontSize: 9),
+          style: TextStyle(color: muted, fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
