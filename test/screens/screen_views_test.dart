@@ -1548,6 +1548,10 @@ void main() {
       150,
       scrollable: find.byType(Scrollable).first,
     );
+    // Whole on screen: the frameless cards are lower, the last step may
+    // leave it just below the edge.
+    await tester.ensureVisible(title);
+    await tester.pumpAndSettle();
     expect(
       find.ancestor(of: title, matching: find.byType(SectionCard)),
       findsOneWidget,

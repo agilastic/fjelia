@@ -229,8 +229,14 @@ class SectionCard extends StatelessWidget {
             ),
           )
         : GradientTitle(label, colors: accent);
+    // No frame (16 Dec 2026): the content lines up with the page's edge;
+    // only the space above and below stays, a little of it.
+    final resolved = padding.resolve(Directionality.of(context));
     final body = Padding(
-      padding: padding,
+      padding: EdgeInsets.only(
+        top: resolved.top.clamp(0, 8),
+        bottom: resolved.bottom.clamp(0, 8),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -240,38 +246,42 @@ class SectionCard extends StatelessWidget {
                 Expanded(
                   child: Align(alignment: Alignment.centerLeft, child: heading),
                 ),
-                if (onTap != null)
-                  Icon(
-                    Icons.chevron_right,
-                    size: 16,
-                    color: accent == null
-                        ? muted
-                        : fjAccent(accent.last).withValues(alpha: .8),
-                  ),
+                if (onTap != null) _chevron(accent),
               ],
             ),
             const SizedBox(height: 12),
           ],
-          child,
+          if (heading == null && onTap != null)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: child),
+                _chevron(accent),
+              ],
+            )
+          else
+            child,
         ],
       ),
     );
+    // No card around it (16 Dec 2026): the page is black, a section is its
+    // title and content; a tappable one says so with its chevron.
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 20),
       child: Material(
-        color: color ?? panel,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: accent == null ? BorderSide.none : fjEdge(accent),
-        ),
+        color: color ?? Colors.transparent,
+        borderRadius: BorderRadius.circular(color == null ? 8 : 16),
         clipBehavior: Clip.antiAlias,
-        child: Ink(
-          decoration: accent == null ? null : fjGlow(accent, strength: .55),
-          child: InkWell(onTap: onTap, child: body),
-        ),
+        child: InkWell(onTap: onTap, child: body),
       ),
     );
   }
+
+  Widget _chevron(List<Color>? accent) => Icon(
+    Icons.chevron_right,
+    size: 18,
+    color: accent == null ? muted : fjAccent(accent.last).withValues(alpha: .8),
+  );
 }
 
 class SectionLabel extends StatelessWidget {
@@ -499,23 +509,14 @@ class FigureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: color.withValues(alpha: .16)),
-    ),
+    borderRadius: BorderRadius.circular(8),
     clipBehavior: Clip.antiAlias,
     child: Ink(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color.withValues(alpha: .09), Colors.transparent],
-        ),
-      ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          // No frame: in line with the section's title.
+          padding: const EdgeInsets.fromLTRB(0, 8, 4, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -543,6 +544,9 @@ class FigureTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // Tappable: said by the chevron, the frame being gone.
+                  if (onTap != null)
+                    Icon(Icons.chevron_right, size: 16, color: muted),
                 ],
               ),
               const SizedBox(height: 10),

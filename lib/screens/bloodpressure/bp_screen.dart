@@ -374,13 +374,10 @@ class _BpHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final v = value, c = category;
+    // No panel (16 Dec 2026): the reading on the black page.
     return Container(
       key: const ValueKey('bp-header'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: fjInk.withValues(alpha: .06),
-        borderRadius: BorderRadius.circular(18),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -513,11 +510,7 @@ class _BpTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(10),
-    decoration: BoxDecoration(
-      color: fjInk.withValues(alpha: .06),
-      borderRadius: BorderRadius.circular(14),
-    ),
+    padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

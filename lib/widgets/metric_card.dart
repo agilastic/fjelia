@@ -40,32 +40,17 @@ class MetricCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final glow = highlighted ? null : accent;
     return Material(
-      color: highlighted
-          ? const Color(0xFFFF454B)
-          : glow == null
-          ? duo(0xFF2A2A2A, 0xFFEEF1F5)
-          : duo(0xFF1E1F22, 0xFFFFFFFF),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: glow == null
-            ? BorderSide.none
-            : BorderSide(color: glow.withValues(alpha: .16)),
-      ),
+      // No frame or tint (16 Dec 2026); a highlighted tile keeps its colour.
+      color: highlighted ? const Color(0xFFFF454B) : Colors.transparent,
+      borderRadius: BorderRadius.circular(highlighted ? 12 : 8),
       clipBehavior: Clip.antiAlias,
       child: Ink(
-        decoration: glow == null
-            ? null
-            : BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment.topLeft,
-                  radius: 1.3,
-                  colors: [glow.withValues(alpha: .09), Colors.transparent],
-                ),
-              ),
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(10),
+            padding: highlighted
+                ? const EdgeInsets.all(10)
+                : const EdgeInsets.fromLTRB(0, 8, 4, 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -111,10 +96,11 @@ class MetricCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (onTap != null && !showTrend)
+                    // Tappable: always said, beside a trend too.
+                    if (onTap != null)
                       Icon(
                         Icons.chevron_right,
-                        size: 12,
+                        size: 14,
                         color: highlighted ? Colors.black : muted,
                       ),
                   ],
