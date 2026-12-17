@@ -12174,4 +12174,30 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get briefingCloudHint =>
       'Fjelia AI kirjoittaa sen (Pro-malli FjeliaPron kanssa). Valmius, suunnitelma ja terveyskooste lähetetään sille; jos se ei vastaa, laite kirjoittaa.';
+
+  @override
+  String get workoutsToWatch => 'Harjoitukset kelloon';
+
+  @override
+  String get workoutAutoSend => 'Lähetä suunnitelma automaattisesti';
+
+  @override
+  String workoutAutoSendHint(String names) {
+    return 'Uudet ja synkronoidut harjoitukset menevät itse palveluun $names. Pois: lähetät harjoituksen kun haluat; kellossa jo oleva päivittyy edelleen muutoksissa.';
+  }
+
+  @override
+  String get workoutSendWeek => 'Lähetä seuraavat 7 päivää nyt';
+
+  @override
+  String workoutSendWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count harjoitusta lähetetty',
+      one: '1 harjoitus lähetetty',
+      zero: 'Ei mitään uutta lähetettävää',
+    );
+    return '$_temp0';
+  }
 }

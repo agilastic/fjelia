@@ -4998,5 +4998,10 @@
   "briefingLocal": "Lokal",
   "briefingLocalHint": "Auf diesem Gerät: nichts verlässt das iPhone, keine Tokens.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Fjelia AI schreibt es (mit FjeliaPro das Pro-Modell). Dafür gehen Readiness, Plan und Gesundheitsübersicht an Fjelia AI; antwortet es nicht, schreibt das Gerät."
+  "briefingCloudHint": "Fjelia AI schreibt es (mit FjeliaPro das Pro-Modell). Dafür gehen Readiness, Plan und Gesundheitsübersicht an Fjelia AI; antwortet es nicht, schreibt das Gerät.",
+  "workoutsToWatch": "Workouts auf die Uhr",
+  "workoutAutoSend": "Plan automatisch senden",
+  "workoutAutoSendHint": "Neue und synchronisierte Einheiten gehen von selbst an {names}. Aus: Du sendest ein Workout, wenn du es willst; eines, das schon auf der Uhr ist, wird bei Änderungen weiter aktualisiert.",
+  "workoutSendWeek": "Nächste 7 Tage jetzt senden",
+  "workoutSendWeekDone": "{count, plural, =0{Nichts Neues zu senden} =1{1 Workout gesendet} other{{count} Workouts gesendet}}"
 }

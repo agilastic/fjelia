@@ -12138,4 +12138,30 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get briefingCloudHint =>
       'Fjelia AI skriver den (Pro-modellen med FjeliaPro). Beredskap, plan og helseoversikt sendes dit; svarer den ikke, skriver enheten.';
+
+  @override
+  String get workoutsToWatch => 'Økter til klokken';
+
+  @override
+  String get workoutAutoSend => 'Send planen automatisk';
+
+  @override
+  String workoutAutoSendHint(String names) {
+    return 'Nye og synkroniserte økter går selv til $names. Av: du sender en økt når du vil; en som allerede er på klokken, oppdateres fortsatt ved endringer.';
+  }
+
+  @override
+  String get workoutSendWeek => 'Send de neste 7 dagene nå';
+
+  @override
+  String workoutSendWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count økter sendt',
+      one: '1 økt sendt',
+      zero: 'Ingenting nytt å sende',
+    );
+    return '$_temp0';
+  }
 }

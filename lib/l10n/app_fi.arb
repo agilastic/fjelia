@@ -4965,5 +4965,10 @@
   "briefingLocal": "Paikallinen",
   "briefingLocalHint": "Tällä laitteella: mitään ei lähde puhelimesta, ei tokeneita.",
   "briefingCloud": "Pilvi",
-  "briefingCloudHint": "Fjelia AI kirjoittaa sen (Pro-malli FjeliaPron kanssa). Valmius, suunnitelma ja terveyskooste lähetetään sille; jos se ei vastaa, laite kirjoittaa."
+  "briefingCloudHint": "Fjelia AI kirjoittaa sen (Pro-malli FjeliaPron kanssa). Valmius, suunnitelma ja terveyskooste lähetetään sille; jos se ei vastaa, laite kirjoittaa.",
+  "workoutsToWatch": "Harjoitukset kelloon",
+  "workoutAutoSend": "Lähetä suunnitelma automaattisesti",
+  "workoutAutoSendHint": "Uudet ja synkronoidut harjoitukset menevät itse palveluun {names}. Pois: lähetät harjoituksen kun haluat; kellossa jo oleva päivittyy edelleen muutoksissa.",
+  "workoutSendWeek": "Lähetä seuraavat 7 päivää nyt",
+  "workoutSendWeekDone": "{count, plural, =0{Ei mitään uutta lähetettävää} =1{1 harjoitus lähetetty} other{{count} harjoitusta lähetetty}}"
 }

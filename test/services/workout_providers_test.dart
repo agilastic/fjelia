@@ -1,3 +1,5 @@
+import 'package:fjelia/services/workout_providers/workout_auto_send.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
@@ -32,6 +34,8 @@ void main() {
   final clock = DateTime(2026, 10, 25, 9);
 
   setUp(() async {
+    // These test how workouts go up: with automatic sending on.
+    SharedPreferences.setMockInitialValues({WorkoutAutoSend.key: true});
     db = AppDatabase(NativeDatabase.memory());
     await WorkoutTemplateLibrary(db).seedIfEmpty();
     garmin = FakeWorkoutGarmin();
@@ -143,6 +147,29 @@ void main() {
         'garmin',
         'acme',
       ]);
+    });
+
+    test('automatic sending off (the default): nothing goes up by itself; '
+        'the next 7 days on request', () async {
+      SharedPreferences.setMockInitialValues({});
+      final planId = await plan();
+      expect(await service.deliverPlan('self'), 0);
+      expect(garmin.creates, 0);
+      expect(acme.delivered, isEmpty);
+      final week = DateTime(clock.year, clock.month, clock.day + 7);
+      final sent = await service.deliverPlan(
+        'self',
+        to: [acme],
+        until: week,
+      );
+      final inWeek = [
+        for (final s in await sessions(planId))
+          if (s.sessionDate.isBefore(week)) s,
+      ];
+      expect(inWeek.length, lessThan((await sessions(planId)).length));
+      expect(sent, inWeek.length);
+      expect(acme.delivered, hasLength(inWeek.length));
+      expect(garmin.creates, 0);
     });
 
     test('a platform that is off or only shares gets nothing', () async {

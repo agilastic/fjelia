@@ -4965,5 +4965,10 @@
   "briefingLocal": "Lokal",
   "briefingLocalHint": "På denne enhed: intet forlader telefonen, ingen tokens.",
   "briefingCloud": "Sky",
-  "briefingCloudHint": "Fjelia AI skriver den (Pro-modellen med FjeliaPro). Parathed, plan og sundhedsoversigt sendes dertil; svarer den ikke, skriver enheden."
+  "briefingCloudHint": "Fjelia AI skriver den (Pro-modellen med FjeliaPro). Parathed, plan og sundhedsoversigt sendes dertil; svarer den ikke, skriver enheden.",
+  "workoutsToWatch": "Træninger til uret",
+  "workoutAutoSend": "Send planen automatisk",
+  "workoutAutoSendHint": "Nye og synkroniserede pas går selv til {names}. Fra: du sender en træning, når du vil; en, der allerede er på uret, opdateres stadig ved ændringer.",
+  "workoutSendWeek": "Send de næste 7 dage nu",
+  "workoutSendWeekDone": "{count, plural, =0{Intet nyt at sende} =1{1 træning sendt} other{{count} træninger sendt}}"
 }

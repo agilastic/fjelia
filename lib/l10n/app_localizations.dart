@@ -20666,6 +20666,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes.'**
   String get briefingCloudHint;
+
+  /// No description provided for @workoutsToWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts to the watch'**
+  String get workoutsToWatch;
+
+  /// No description provided for @workoutAutoSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the plan automatically'**
+  String get workoutAutoSend;
+
+  /// No description provided for @workoutAutoSendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New and synced sessions go to {names} by themselves. Off: you send a workout when you want it; one already on the watch is still updated when it changes.'**
+  String workoutAutoSendHint(String names);
+
+  /// No description provided for @workoutSendWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the next 7 days now'**
+  String get workoutSendWeek;
+
+  /// No description provided for @workoutSendWeekDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing new to send} =1{1 workout sent} other{{count} workouts sent}}'**
+  String workoutSendWeekDone(int count);
 }
 
 class _AppLocalizationsDelegate

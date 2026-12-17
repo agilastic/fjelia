@@ -4965,5 +4965,10 @@
   "briefingLocal": "Locale",
   "briefingLocalHint": "Su questo dispositivo: nulla lascia il telefono, nessun token.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Lo scrive Fjelia AI (il modello Pro con FjeliaPro). Prontezza, piano e riepilogo salute vengono inviati; se non risponde, lo scrive il dispositivo."
+  "briefingCloudHint": "Lo scrive Fjelia AI (il modello Pro con FjeliaPro). Prontezza, piano e riepilogo salute vengono inviati; se non risponde, lo scrive il dispositivo.",
+  "workoutsToWatch": "Allenamenti sull’orologio",
+  "workoutAutoSend": "Invia il piano automaticamente",
+  "workoutAutoSendHint": "Le sessioni nuove e sincronizzate vanno da sole a {names}. Disattivato: invii un allenamento quando vuoi; quello già sull’orologio viene comunque aggiornato se cambia.",
+  "workoutSendWeek": "Invia ora i prossimi 7 giorni",
+  "workoutSendWeekDone": "{count, plural, =0{Niente di nuovo da inviare} =1{1 allenamento inviato} other{{count} allenamenti inviati}}"
 }

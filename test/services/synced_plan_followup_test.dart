@@ -1,3 +1,5 @@
+import 'package:fjelia/services/workout_providers/workout_auto_send.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
@@ -21,6 +23,8 @@ void main() {
   final clock = DateTime(2026, 10, 25, 9);
 
   setUp(() async {
+    // These test how workouts go up: with automatic sending on.
+    SharedPreferences.setMockInitialValues({WorkoutAutoSend.key: true});
     db = AppDatabase(NativeDatabase.memory());
     await WorkoutTemplateLibrary(db).seedIfEmpty();
     acme = RecordingProvider(db, 'acme');

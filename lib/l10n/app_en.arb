@@ -6616,5 +6616,12 @@
   "briefingLocal": "Local",
   "briefingLocalHint": "On this device: nothing leaves the phone, no tokens.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes."
+  "briefingCloudHint": "Fjelia AI writes it (the Pro model with FjeliaPro). Readiness, plan and health summary are sent to it; if it does not answer, the device writes.",
+  "workoutsToWatch": "Workouts to the watch",
+  "workoutAutoSend": "Send the plan automatically",
+  "workoutAutoSendHint": "New and synced sessions go to {names} by themselves. Off: you send a workout when you want it; one already on the watch is still updated when it changes.",
+  "workoutSendWeek": "Send the next 7 days now",
+  "workoutSendWeekDone": "{count, plural, =0{Nothing new to send} =1{1 workout sent} other{{count} workouts sent}}",
+  "@workoutAutoSendHint": {"placeholders": {"names": {"type": "String"}}},
+  "@workoutSendWeekDone": {"placeholders": {"count": {"type": "int"}}}
 }

@@ -6128,5 +6128,10 @@
   "briefingLocal": "Lokaal",
   "briefingLocalHint": "Op dit apparaat: niets verlaat de telefoon, geen tokens.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Fjelia AI schrijft het (het Pro-model met FjeliaPro). Paraatheid, plan en gezondheidsoverzicht gaan erheen; antwoordt het niet, dan schrijft het apparaat."
+  "briefingCloudHint": "Fjelia AI schrijft het (het Pro-model met FjeliaPro). Paraatheid, plan en gezondheidsoverzicht gaan erheen; antwoordt het niet, dan schrijft het apparaat.",
+  "workoutsToWatch": "Trainingen naar het horloge",
+  "workoutAutoSend": "Plan automatisch versturen",
+  "workoutAutoSendHint": "Nieuwe en gesynchroniseerde sessies gaan vanzelf naar {names}. Uit: je verstuurt een training wanneer je wilt; een die al op het horloge staat, wordt bij wijzigingen nog bijgewerkt.",
+  "workoutSendWeek": "Volgende 7 dagen nu versturen",
+  "workoutSendWeekDone": "{count, plural, =0{Niets nieuws te versturen} =1{1 training verstuurd} other{{count} trainingen verstuurd}}"
 }

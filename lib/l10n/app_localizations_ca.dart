@@ -12223,4 +12223,30 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get briefingCloudHint =>
       'L’escriu Fjelia AI (el model Pro amb FjeliaPro). Hi envia la preparació, el pla i el resum de salut; si no respon, l’escriu el dispositiu.';
+
+  @override
+  String get workoutsToWatch => 'Entrenaments al rellotge';
+
+  @override
+  String get workoutAutoSend => 'Envia el pla automàticament';
+
+  @override
+  String workoutAutoSendHint(String names) {
+    return 'Les sessions noves i sincronitzades van soles a $names. Desactivat: envies un entrenament quan el vols; el que ja és al rellotge s’actualitza si canvia.';
+  }
+
+  @override
+  String get workoutSendWeek => 'Envia ara els propers 7 dies';
+
+  @override
+  String workoutSendWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entrenaments enviats',
+      one: '1 entrenament enviat',
+      zero: 'Res de nou per enviar',
+    );
+    return '$_temp0';
+  }
 }

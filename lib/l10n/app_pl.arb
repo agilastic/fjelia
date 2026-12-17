@@ -6128,5 +6128,10 @@
   "briefingLocal": "Lokalnie",
   "briefingLocalHint": "Na tym urządzeniu: nic nie opuszcza telefonu, bez tokenów.",
   "briefingCloud": "Chmura",
-  "briefingCloudHint": "Pisze je Fjelia AI (model Pro z FjeliaPro). Wysyłane są gotowość, plan i podsumowanie zdrowia; gdy nie odpowie, pisze urządzenie."
+  "briefingCloudHint": "Pisze je Fjelia AI (model Pro z FjeliaPro). Wysyłane są gotowość, plan i podsumowanie zdrowia; gdy nie odpowie, pisze urządzenie.",
+  "workoutsToWatch": "Treningi na zegarek",
+  "workoutAutoSend": "Wysyłaj plan automatycznie",
+  "workoutAutoSendHint": "Nowe i zsynchronizowane sesje trafiają same do {names}. Wyłączone: wysyłasz trening, kiedy chcesz; ten już na zegarku jest nadal aktualizowany przy zmianach.",
+  "workoutSendWeek": "Wyślij teraz najbliższe 7 dni",
+  "workoutSendWeekDone": "{count, plural, =0{Nic nowego do wysłania} =1{Wysłano 1 trening} few{Wysłano {count} treningi} other{Wysłano {count} treningów}}"
 }

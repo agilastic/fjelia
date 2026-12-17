@@ -1,6 +1,7 @@
 import '../../db/database.dart';
 import 'package:fjelia_core/models/prepared_workout.dart';
 import 'package:fjelia_core/utils/log.dart';
+import 'workout_auto_send.dart';
 import 'workout_provider.dart';
 
 export 'workout_provider.dart';
@@ -47,8 +48,15 @@ class WorkoutProviders {
     return [for (final e in indexed) e.$2];
   }
 
-  /// Connected providers that receive upcoming plan workouts automatically.
+  /// Connected providers that receive upcoming plan workouts automatically;
+  /// none unless the athlete switched automatic sending on.
   Future<List<WorkoutProvider>> pushTargets([
+    List<String> priority = const [],
+  ]) async =>
+      !await WorkoutAutoSend.enabled() ? const [] : await sendTargets(priority);
+
+  /// Connected providers Fjelia can send a workout to, asked or not.
+  Future<List<WorkoutProvider>> sendTargets([
     List<String> priority = const [],
   ]) async => [
     for (final p in await connected(priority))

@@ -4965,5 +4965,10 @@
   "briefingLocal": "Lokálne",
   "briefingLocalHint": "Na tomto zariadení: nič neopustí telefón, žiadne tokeny.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Píše ho Fjelia AI (model Pro s FjeliaPro). Posiela sa pripravenosť, plán a prehľad zdravia; ak neodpovie, píše zariadenie."
+  "briefingCloudHint": "Píše ho Fjelia AI (model Pro s FjeliaPro). Posiela sa pripravenosť, plán a prehľad zdravia; ak neodpovie, píše zariadenie.",
+  "workoutsToWatch": "Tréningy do hodiniek",
+  "workoutAutoSend": "Posielať plán automaticky",
+  "workoutAutoSendHint": "Nové a synchronizované tréningy idú samy do {names}. Vypnuté: tréning pošleš, keď chceš; ten, ktorý už je v hodinkách, sa pri zmenách stále aktualizuje.",
+  "workoutSendWeek": "Poslať teraz najbližších 7 dní",
+  "workoutSendWeekDone": "{count, plural, =0{Nič nové na poslanie} =1{Poslaný 1 tréning} few{Poslané {count} tréningy} other{Poslaných {count} tréningov}}"
 }

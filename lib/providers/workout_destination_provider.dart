@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../db/database.dart' show TrainingSession;
+import '../services/workout_providers/workout_auto_send.dart';
 import '../services/workout_providers/workout_providers.dart';
 import 'auth_provider.dart';
 import 'coros_provider.dart';
@@ -42,14 +44,55 @@ final connectedProvidersProvider = FutureProvider<List<WorkoutProvider>>((
   return connectedProvidersNow(ref);
 });
 
-/// The connected platforms that take a workout straight onto their calendar:
-/// where plans go by themselves, without being asked.
-final pushProvidersProvider = FutureProvider<List<WorkoutProvider>>(
-  (ref) async => [
-    for (final p in await ref.watch(connectedProvidersProvider.future))
-      if (p.autoDeliver && await p.mode() == DeliveryMode.push) p,
-  ],
+/// Whether planned workouts go onto the watch by themselves (off by
+/// default; Settings → Connections).
+final workoutAutoSendProvider =
+    AsyncNotifierProvider<WorkoutAutoSendNotifier, bool>(
+      WorkoutAutoSendNotifier.new,
+    );
+
+class WorkoutAutoSendNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => WorkoutAutoSend.enabled();
+
+  Future<void> set(bool value) async {
+    await WorkoutAutoSend.set(value);
+    state = AsyncData(value);
+  }
+}
+
+/// The connected platforms that take a workout straight onto their calendar.
+Future<List<WorkoutProvider>> _senders(List<WorkoutProvider> connected) async =>
+    [
+      for (final p in connected)
+        if (p.autoDeliver && await p.mode() == DeliveryMode.push) p,
+    ];
+
+/// The connected platforms Fjelia can send a workout to when asked.
+final sendProvidersProvider = FutureProvider<List<WorkoutProvider>>(
+  (ref) async => _senders(await ref.watch(connectedProvidersProvider.future)),
 );
+
+/// Where plans go by themselves, without being asked: the platforms that
+/// take workouts, when the athlete switched automatic sending on; none
+/// otherwise.
+final pushProvidersProvider = FutureProvider<List<WorkoutProvider>>(
+  (ref) async => await ref.watch(workoutAutoSendProvider.future)
+      ? _senders(await ref.watch(connectedProvidersProvider.future))
+      : const [],
+);
+
+/// Where a changed [s] goes: the platforms that send by themselves, and
+/// every platform that has it already, so a watch never keeps an outdated
+/// workout.
+Future<List<WorkoutProvider>> updateTargets(Ref ref, TrainingSession s) async {
+  final auto = await ref.read(pushProvidersProvider.future);
+  return [
+    ...auto,
+    for (final p in await ref.read(workoutProvidersProvider).deliveredTo(s))
+      if (!auto.contains(p) && await p.mode() == DeliveryMode.push) p,
+  ];
+}
 
 /// How a workout reaches the watch platform.
 enum WorkoutRoute {

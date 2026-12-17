@@ -187,7 +187,15 @@ void main() {
         'health_permissions_granted': true,
       });
       await show(tester, const ConnectionsTab(), overrides: [noOwnoop]);
-      expect(find.byType(SwitchListTile), findsNothing);
+      // The one switch here is whether workouts go to the watch by themselves.
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is SwitchListTile &&
+              w.key != const ValueKey('workout-auto-send'),
+        ),
+        findsNothing,
+      );
     });
 
     testWidgets('Connected services has no offline blood-pressure tile', (

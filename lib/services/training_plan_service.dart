@@ -1172,9 +1172,12 @@ class TrainingPlanService {
   /// each platform that takes workouts (all connected push providers, or
   /// [to]). An identical workout already on a calendar is adopted, not sent
   /// again. A platform that fails does not stop the others.
-  Future<void> deliverPlan(
+  /// With [until], only the sessions before that day. Returns how many
+  /// workouts went up.
+  Future<int> deliverPlan(
     String athleteId, {
     Iterable<WorkoutProvider>? to,
+    DateTime? until,
   }) async {
     final today = _day(_now());
     // Only the active plan goes to a watch, never an ended or replaced one.
@@ -1194,11 +1197,15 @@ class TrainingPlanService {
                     t.athleteId.equals(athleteId) &
                     t.planId.isIn(activePlans) &
                     t.sessionDate.isBiggerOrEqualValue(today) &
+                    (until == null
+                        ? const Constant(true)
+                        : t.sessionDate.isSmallerThanValue(until)) &
                     t.status.equals('planned'),
               )
               ..orderBy([(t) => OrderingTerm.asc(t.sessionDate)]))
             .get();
     final targets = to ?? await _providers.pushTargets();
+    var sent = 0;
     for (final provider in targets) {
       var open = [
         for (final s in sessions)
@@ -1219,11 +1226,13 @@ class TrainingPlanService {
       for (final s in open) {
         try {
           await deliver(s.id, provider);
+          sent++;
         } catch (e) {
           log('[Planner] ${provider.label} push failed for ${s.id}: $e');
         }
       }
     }
+    return sent;
   }
 
   /// New heart-rate zones of [sports] (zone families: running, cycling,

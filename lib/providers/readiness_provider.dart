@@ -214,8 +214,8 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
       final plan = await _activePlan();
       if (plan != null) replanned = await _replanNow(plan.id, reason);
     }
-    // The athlete sends the changed sessions to the watch.
-    await _apply(p.day, p.readiness, replanned: replanned, toWatch: false);
+    // Agreed (17 Dec 2026): now the watch follows, never before.
+    await _apply(p.day, p.readiness, replanned: replanned);
     _ref.invalidate(upcomingSessionsProvider);
     log('[Readiness] proposal accepted');
   }
@@ -253,10 +253,8 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
     List<AdaptationResult> adapted,
   ) async {
     try {
-      // Changed sessions go to a watch by themselves only where Fjelia can
-      // send them.
-      final pushers = await _ref.read(pushProvidersProvider.future);
-      if (pushers.isEmpty) return;
+      // A changed session goes where it is already, and by itself only
+      // with automatic sending on.
       final db = _ref.read(databaseProvider);
       final sessions =
           await (db.select(db.trainingSessions)
@@ -267,7 +265,7 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
               .get();
       final plans = _ref.read(trainingPlanServiceProvider);
       for (final s in sessions) {
-        for (final p in pushers) {
+        for (final p in await updateTargets(_ref, s)) {
           if (s.status != 'adapted' && await p.hasDelivered(s)) continue;
           try {
             await plans.deliver(s.id, p);
@@ -284,8 +282,7 @@ class MorningAdaptationNotifier extends StateNotifier<MorningAdaptationState> {
   /// The athlete's rest weekdays (1 = Monday), where no session is moved.
   Future<Set<int>> _restWeekdays() async {
     try {
-      return (await _ref.read(userProfileProvider.future)).planRestDays
-          .toSet();
+      return (await _ref.read(userProfileProvider.future)).planRestDays.toSet();
     } catch (_) {
       return const {};
     }

@@ -4965,5 +4965,10 @@
   "briefingLocal": "Local",
   "briefingLocalHint": "Sur cet appareil : rien ne quitte le téléphone, aucun jeton.",
   "briefingCloud": "Cloud",
-  "briefingCloudHint": "Fjelia AI le rédige (le modèle Pro avec FjeliaPro). Forme, plan et résumé santé lui sont envoyés ; s’il ne répond pas, l’appareil le rédige."
+  "briefingCloudHint": "Fjelia AI le rédige (le modèle Pro avec FjeliaPro). Forme, plan et résumé santé lui sont envoyés ; s’il ne répond pas, l’appareil le rédige.",
+  "workoutsToWatch": "Séances vers la montre",
+  "workoutAutoSend": "Envoyer le plan automatiquement",
+  "workoutAutoSendHint": "Les séances nouvelles et synchronisées partent seules vers {names}. Désactivé : tu envoies une séance quand tu veux ; celle déjà sur la montre reste mise à jour si elle change.",
+  "workoutSendWeek": "Envoyer les 7 prochains jours",
+  "workoutSendWeekDone": "{count, plural, =0{Rien de nouveau à envoyer} =1{1 séance envoyée} other{{count} séances envoyées}}"
 }

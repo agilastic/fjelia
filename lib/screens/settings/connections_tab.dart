@@ -16,6 +16,10 @@ import '../../providers/suunto_provider.dart';
 import '../../providers/mywhoosh_provider.dart';
 import '../../providers/polar_h10_provider.dart';
 import '../../providers/polar_provider.dart';
+import '../../providers/planner_providers.dart'
+    show trainingPlanServiceProvider;
+import '../../providers/workout_destination_provider.dart'
+    show sendProvidersProvider, workoutAutoSendProvider;
 import '../../widgets/app_widgets.dart';
 import '../../widgets/connection_card.dart';
 import '../../widgets/garmin_push_status.dart';
@@ -70,6 +74,7 @@ class ConnectionsTab extends ConsumerWidget {
             title: context.l10n.dataSourcePriority,
             page: const SourcePriorityPage(),
           ),
+          const _WorkoutAutoSend(),
           const SizedBox(height: 12),
           ConnectionCard(
             label: context.l10n.syncComputers,
@@ -355,6 +360,64 @@ class SourcePriorityPage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Whether the plan goes onto the watch by itself (off by default), and
+/// the coming week sent on request (17 Dec 2026). Shown with a platform
+/// connected that takes workouts (Garmin, COROS).
+class _WorkoutAutoSend extends ConsumerWidget {
+  const _WorkoutAutoSend();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final senders = ref.watch(sendProvidersProvider).valueOrNull ?? const [];
+    if (senders.isEmpty) return const SizedBox.shrink();
+    final l = context.l10n;
+    final names = senders.map((p) => p.label).join(', ');
+    final auto = ref.watch(workoutAutoSendProvider).valueOrNull ?? false;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionLabel(l.workoutsToWatch),
+        SwitchListTile(
+          key: const ValueKey('workout-auto-send'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.workoutAutoSend),
+          subtitle: Text(
+            l.workoutAutoSendHint(names),
+            style: TextStyle(fontSize: 12, color: muted),
+          ),
+          value: auto,
+          onChanged: (v) => runUiAction(
+            context,
+            () => ref.read(workoutAutoSendProvider.notifier).set(v),
+          ),
+        ),
+        if (!auto)
+          ListTile(
+            key: const ValueKey('workout-send-week'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.watch_outlined),
+            title: Text(l.workoutSendWeek),
+            trailing: Icon(Icons.chevron_right, size: 20, color: muted),
+            onTap: () => runUiAction(context, () async {
+              final now = DateTime.now();
+              final sent = await ref
+                  .read(trainingPlanServiceProvider)
+                  .deliverPlan(
+                    'self',
+                    to: senders,
+                    until: DateTime(now.year, now.month, now.day + 7),
+                  );
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l.workoutSendWeekDone(sent))),
+              );
+            }),
+          ),
+      ],
     );
   }
 }

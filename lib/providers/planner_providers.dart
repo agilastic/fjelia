@@ -185,10 +185,12 @@ final applyPlanChangesProvider = Provider<Future<void> Function(PlanChanges)>(
       }
     }
     try {
-      final pushers = await ref.read(pushProvidersProvider.future);
       final plans = ref.read(trainingPlanServiceProvider);
       for (final id in changes.deliver) {
-        for (final p in pushers) {
+        final s = await read(id);
+        if (s == null) continue;
+        // Where it is already, and by itself only with automatic sending on.
+        for (final p in await updateTargets(ref, s)) {
           try {
             await plans.deliver(id, p);
           } catch (e) {

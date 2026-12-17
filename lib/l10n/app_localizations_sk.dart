@@ -12197,4 +12197,31 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get briefingCloudHint =>
       'Píše ho Fjelia AI (model Pro s FjeliaPro). Posiela sa pripravenosť, plán a prehľad zdravia; ak neodpovie, píše zariadenie.';
+
+  @override
+  String get workoutsToWatch => 'Tréningy do hodiniek';
+
+  @override
+  String get workoutAutoSend => 'Posielať plán automaticky';
+
+  @override
+  String workoutAutoSendHint(String names) {
+    return 'Nové a synchronizované tréningy idú samy do $names. Vypnuté: tréning pošleš, keď chceš; ten, ktorý už je v hodinkách, sa pri zmenách stále aktualizuje.';
+  }
+
+  @override
+  String get workoutSendWeek => 'Poslať teraz najbližších 7 dní';
+
+  @override
+  String workoutSendWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Poslaných $count tréningov',
+      few: 'Poslané $count tréningy',
+      one: 'Poslaný 1 tréning',
+      zero: 'Nič nové na poslanie',
+    );
+    return '$_temp0';
+  }
 }

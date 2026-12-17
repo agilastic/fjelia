@@ -12237,4 +12237,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get briefingCloudHint =>
       'Fjelia AI schreibt es (mit FjeliaPro das Pro-Modell). Dafür gehen Readiness, Plan und Gesundheitsübersicht an Fjelia AI; antwortet es nicht, schreibt das Gerät.';
+
+  @override
+  String get workoutsToWatch => 'Workouts auf die Uhr';
+
+  @override
+  String get workoutAutoSend => 'Plan automatisch senden';
+
+  @override
+  String workoutAutoSendHint(String names) {
+    return 'Neue und synchronisierte Einheiten gehen von selbst an $names. Aus: Du sendest ein Workout, wenn du es willst; eines, das schon auf der Uhr ist, wird bei Änderungen weiter aktualisiert.';
+  }
+
+  @override
+  String get workoutSendWeek => 'Nächste 7 Tage jetzt senden';
+
+  @override
+  String workoutSendWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Workouts gesendet',
+      one: '1 Workout gesendet',
+      zero: 'Nichts Neues zu senden',
+    );
+    return '$_temp0';
+  }
 }
