@@ -883,6 +883,9 @@ class AiCoachClient {
     // Local, the default: the device writes it.
     final active = await _activePro();
     final cloudFirst = await ProBriefing.enabled();
+    // Local is strict (17 Dec 2026): nothing goes to the cloud, not even
+    // when the device cannot write; the card then shows Fjelia's own text.
+    if (!cloudFirst) cloudFallback = false;
     final pro = cloudFirst || cloudFallback || !settings.onDeviceAvailable
         ? active
         : null;

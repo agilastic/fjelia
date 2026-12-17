@@ -223,7 +223,8 @@ void main() {
   testWidgets('Free AI briefing needs confirmation for the displayed service', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    // Cloud chosen for the briefing (Local never sends).
+    SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
     late _Briefing briefing;
     await tester.pumpWidget(
       ProviderScope(

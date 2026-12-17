@@ -63,7 +63,10 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
         : AiBriefingPeriod.evening;
     final briefing = ref.watch(aiBriefingProvider(period));
     final source = ref.watch(aiBriefingSourceProvider(period));
-    if (settings.readyForBriefing &&
+    // Cloud consent is asked only with Cloud chosen; Local never sends.
+    final cloud = ref.watch(proBriefingProvider).valueOrNull ?? false;
+    if (cloud &&
+        settings.readyForBriefing &&
         (!settings.onDeviceAvailable || briefing.hasError) &&
         !_initialCloudConsentPromptStarted) {
       _initialCloudConsentPromptStarted = true;
@@ -148,7 +151,8 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
                 var cloudConsent = await BriefingConsent.given(settings);
                 // Apple is always attempted first. Ask for cloud use only if
                 // Apple is unavailable or its on-device generation failed.
-                if (!cloudConsent &&
+                if (cloud &&
+                    !cloudConsent &&
                     (!settings.onDeviceAvailable || briefing.hasError)) {
                   if (!context.mounted) return;
                   final message = context.l10n.shareBriefingContextWithName(

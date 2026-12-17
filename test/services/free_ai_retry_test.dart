@@ -232,6 +232,8 @@ void main() {
   testWidgets('all four Free AI briefings retry transient proxy errors', (
     tester,
   ) async {
+    // Cloud chosen for the briefing (Local never sends).
+    SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
     var calls = 0;
     final client = AiCoachClient(
       responseCache: _NoCache(),

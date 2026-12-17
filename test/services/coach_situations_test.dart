@@ -5,6 +5,7 @@ import 'package:fjelia/services/ai_coach_settings.dart';
 import 'package:fjelia/services/apple_coach_request.dart';
 import 'package:fjelia/services/coach_tasks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -308,6 +309,8 @@ void main() {
 
   test('the briefing keeps its own format, not the chat style', () async {
     FlutterSecureStorage.setMockInitialValues({});
+    // Cloud chosen for the briefing (Local never sends).
+    SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
     late String body;
     final client = AiCoachClient(
       store: const AiCoachSettingsStore(freeAiApiKey: 'test-free-ai-key'),

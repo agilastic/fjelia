@@ -381,6 +381,8 @@ void main() {
     );
 
     test('all four briefings use Free AI without a personal API key', () async {
+      // Cloud chosen for the briefing (Local never sends).
+      SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
       final sent = <http.Request>[];
       final client = AiCoachClient(
         store: _store,
@@ -407,10 +409,16 @@ void main() {
         client.sendAfternoonBriefing,
         client.sendEveningBriefing,
       ]) {
-        // Without Apple Intelligence a briefing goes out only with consent.
-        await expectLater(send(settings, ''), throwsStateError);
+        // Local (the default) never sends, consent or not.
+        SharedPreferences.setMockInitialValues({});
+        await expectLater(
+          send(settings, '', cloudFallback: true),
+          throwsStateError,
+        );
+        // Cloud chosen: Fjelia AI writes it.
+        SharedPreferences.setMockInitialValues({'ai_briefing_pro_v1': true});
         expect(
-          await send(settings, '', cloudFallback: true),
+          await send(settings, ''),
           'Your training summary is ready.',
         );
       }
