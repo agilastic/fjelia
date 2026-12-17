@@ -94,7 +94,8 @@ void main() {
       expect(find.byType(SwitchListTile), findsWidgets);
     },
   );
-  testWidgets('read more expands the briefing and reveals the chat button', (
+  testWidgets('a tap on the briefing opens it (no "read more": "…" and a '
+      'chevron) and reveals the chat button', (
     tester,
   ) async {
     var opened = 0;
@@ -122,13 +123,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Chat with AI about this briefing'), findsNothing);
 
-    await tester.tap(find.text('read more'));
+    expect(find.text('read more'), findsNothing);
+    final preview = find.text('Line one. Line two. Line three. Line four.');
+    expect(tester.widget<Text>(preview).maxLines, 3);
+    expect(tester.widget<Text>(preview).overflow, TextOverflow.ellipsis);
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    await tester.tap(preview);
     await tester.pumpAndSettle();
-    expect(find.text('show less'), findsOneWidget);
-    final text = tester.widget<Text>(
-      find.text('Line one. Line two. Line three. Line four.'),
-    );
-    expect(text.maxLines, isNull);
+    expect(tester.widget<Text>(preview).maxLines, isNull);
 
     await tester.tap(find.text('Chat with AI about this briefing'));
     expect(opened, 1);

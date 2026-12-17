@@ -450,6 +450,14 @@ void main() {
     bool light = false,
     List<Override> extra = const [],
   }) async {
+    // Previews in another language or the light look:
+    // FJELIA_PREVIEW_LOCALE=de, FJELIA_PREVIEW_LIGHT=1.
+    final env = Platform.environment;
+    locale ??= switch (env['FJELIA_PREVIEW_LOCALE']) {
+      final code? => Locale(code),
+      null => null,
+    };
+    light = light || env['FJELIA_PREVIEW_LIGHT'] != null;
     // LightFjelia for a check of both looks; the getters read it directly.
     Fjelia.style = light ? FjeliaStyle.light : FjeliaStyle.dark;
     addTearDown(() => Fjelia.style = FjeliaStyle.dark);

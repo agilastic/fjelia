@@ -92,42 +92,46 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // The title row of the card, with who wrote the briefing small in
-          // its right corner.
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              // The title keeps its one line; the source takes what is left
-              // and is cut short before it pushes the title onto two.
-              GradientTitle(title.toUpperCase(), colors: accent),
-              if (source != null) ...[
+          // Title and text open and close the briefing: three lines ending
+          // in "…" and a chevron, no "read more" (17 Dec 2026). Without a
+          // briefing to open (the fallback) they do nothing.
+          _Opens(
+            expanded: _expanded,
+            onTap: fallback
+                ? null
+                : () => setState(() => _expanded = !_expanded),
+            title: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                // The title keeps its one line; the source takes what is
+                // left and is cut short before it pushes the title onto two.
+                GradientTitle(title.toUpperCase(), colors: accent),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    briefingSourceLabel(context.l10n, source),
-                    key: const ValueKey('briefing-source'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 9,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
+                  child: source == null
+                      ? const SizedBox.shrink()
+                      : Text(
+                          briefingSourceLabel(context.l10n, source),
+                          key: const ValueKey('briefing-source'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: 9,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
                 ),
               ],
-            ],
-          ),
-          const SizedBox(height: 12),
-          // A preview of three lines: the briefing opens with its main point
-          // and today's action, the rest follows under "read more".
-          Text(
-            text,
-            maxLines: _expanded ? null : 3,
-            overflow: _expanded ? null : TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 14, height: 1.55),
+            ),
+            text: Text(
+              text,
+              maxLines: _expanded ? null : 3,
+              overflow: _expanded ? null : TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 14, height: 1.55),
+            ),
           ),
           const CoachDayMessageLine(),
           if (briefing.isLoading) const LinearProgressIndicator(),
@@ -175,24 +179,9 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
                     : context.l10n.generateBriefing,
               ),
             ),
-          if (!fallback)
-            TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: mint,
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(0, 30),
-                alignment: Alignment.centerLeft,
-              ),
-              onPressed: () => setState(() => _expanded = !_expanded),
-              child: Text(
-                _expanded
-                    ? context.l10n.briefingShowLess
-                    : context.l10n.briefingReadMore,
-              ),
-            ),
           if (_expanded && !fallback)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: 10),
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: mint,
@@ -253,51 +242,42 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              GradientTitle(title.toUpperCase(), colors: coachDayAccent),
-              if (last != null)
+          _Opens(
+            expanded: _expanded,
+            onTap: last == null
+                ? null
+                : () => setState(() => _expanded = !_expanded),
+            title: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                GradientTitle(title.toUpperCase(), colors: coachDayAccent),
                 Expanded(
-                  child: Text(
-                    DateFormat.Hm().format(last.createdAt),
-                    textAlign: TextAlign.right,
-                    style: TextStyle(color: muted, fontSize: 10),
-                  ),
+                  child: last == null
+                      ? const SizedBox.shrink()
+                      : Text(
+                          DateFormat.Hm().format(last.createdAt),
+                          textAlign: TextAlign.right,
+                          style: TextStyle(color: muted, fontSize: 10),
+                        ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            last == null ? l.coachDayEmpty : flattenBriefing(last.body),
-            maxLines: _expanded ? null : 3,
-            overflow: _expanded ? null : TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.55,
-              color: last == null ? muted : null,
+              ],
+            ),
+            text: Text(
+              last == null ? l.coachDayEmpty : flattenBriefing(last.body),
+              maxLines: _expanded ? null : 3,
+              overflow: _expanded ? null : TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.55,
+                color: last == null ? muted : null,
+              ),
             ),
           ),
           if (last != null)
-            // Wraps on narrow phones and large text.
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                    foregroundColor: mint,
-                    padding: EdgeInsets.zero,
-                    minimumSize: const Size(0, 30),
-                  ),
-                  onPressed: () => setState(() => _expanded = !_expanded),
-                  child: Text(
-                    _expanded ? l.briefingShowLess : l.briefingReadMore,
-                  ),
-                ),
-                _overviewButton(context, day, kept),
-              ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _overviewButton(context, day, kept),
             ),
         ],
       ),
@@ -395,4 +375,43 @@ String briefingSourceLabel(AppLocalizations l, String source) {
   final what = source.substring(local.length);
   return '${l.briefingSourceOnDevice} · '
       '${what == 'Fjelia-Regeln' ? l.briefingSourceRules : what}';
+}
+
+/// A briefing's title and text that open and close it: the title row ends
+/// in a chevron (right while closed, down while open), the closed text in
+/// "…". Without [onTap] there is nothing to open and no chevron.
+class _Opens extends StatelessWidget {
+  const _Opens({
+    required this.expanded,
+    required this.onTap,
+    required this.title,
+    required this.text,
+  });
+  final bool expanded;
+  final VoidCallback? onTap;
+  final Widget title, text;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: title),
+            if (onTap != null)
+              AnimatedRotation(
+                turns: expanded ? .25 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: Icon(Icons.chevron_right, size: 20, color: muted),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        text,
+      ],
+    ),
+  );
 }
