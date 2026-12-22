@@ -1,0 +1,11 @@
+"NSBluetoothAlwaysUsageDescription" = "Fjelia kobler til helse- og treningsenheter for å ta opp EKG, puls og treningsdata, også med låst skjerm.";
+"NSBluetoothPeripheralUsageDescription" = "Fjelia bruker Bluetooth for å koble til helseenhetene dine.";
+"NSHealthShareUsageDescription" = "Fjelia leser helsedataene dine (søvn, puls, HRV, skritt, SpO2) fra Apple Helse for å gi deg personlig tilpassede treningsinnsikter.";
+"NSHealthUpdateUsageDescription" = "Fjelia skriver de synkroniserte dataene dine for HRV, puls, søvn, skritt og økter til Apple Helse, slik at du ikke mister dem hvis du bytter app.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Med GPS aktivert tar Fjelia opp ruten, også i en annen app eller med låst skjerm. Pause eller Stopp avslutter posisjonsopptaket.";
+"NSLocationWhenInUseUsageDescription" = "Fjelia bruker posisjon til ruter med GPS aktivert og til å vurdere varmerisiko ved planlagte treninger.";
+"NSPhotoLibraryUsageDescription" = "Fjelia lar deg legge til bilder og videoer fra biblioteket ditt på økter, løpsmål, planlagte økter og bildet treneren og utøverne dine ser.";
+"NSCameraUsageDescription" = "Fjelia bruker kameraet når du tar et bilde eller en video til en økt, et løpsmål eller en planlagt økt, og for å skanne koden som kobler den til en datamaskin.";
+"NSLocalNetworkUsageDescription" = "Fjelia sender aktivitetene, planene og helsedataene dine til den tilkoblede datamaskinen over det lokale nettverket.";
+"NSMicrophoneUsageDescription" = "Fjelia bruker mikrofonen til lyden i videoer du tar opp til en økt.";
+"NSPhotoLibraryAddUsageDescription" = "Fjelia kan lagre bilder fra chatter i biblioteket ditt.";

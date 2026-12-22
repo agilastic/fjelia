@@ -1,0 +1,38 @@
+Smarter trainieren. Besser erholen. Das große Ganze sehen.
+
+Fjelia bringt deine Trainings-, Schlaf-, Erholungs- und Gesundheitsdaten an einem Ort zusammen. So verstehst du deinen Fortschritt und planst, was als Nächstes kommt.
+
+Die wichtigsten Trainings- und Gesundheitsfunktionen sind kostenlos, ebenso ein Basiszugang zu Free AI. Du kannst auch ein verfügbares KI-Modell direkt auf deinem Gerät nutzen. Manche Modelle und Funktionen erfordern ein kompatibles Gerät.
+
+PLANE DEINE SAISON
+
+Erstelle einen adaptiven Multisport-Trainingsplan, der zu deinen Sportarten, deiner Erfahrung, deinem Alltag und deinen Zielen passt. Plane mehrere Wettkämpfe in einer Saison, verfolge deine Trainingsbelastung, werte Aktivitäten aus und entdecke deine Herzfrequenzzonen. Deine bisherigen Daten und absolvierten Einheiten helfen, den Plan im Lauf der Zeit anzupassen.
+
+VERSTEHE DEINE ERHOLUNG
+
+Behalte Herzfrequenzvariabilität (HRV), Ruhepuls, Schlaf- und Erholungstrends neben deinem Training im Blick. Erkenne, wie dein Körper langfristig auf Belastung reagiert – über die einzelne Einheit hinaus.
+
+FÜHRE DEINE DATEN ZUSAMMEN
+
+Verbinde Apple Health und unterstützte Dienste wie Garmin, Polar, Suunto, COROS und MyWhoosh. Importiere ein Strava-ZIP-Archiv oder einzelne FIT-, GPX- und TCX-Dateien. Zeichne Rudern und SkiErg-Einheiten mit Concept2-PM5-Monitoren auf. Sieh Aktivität, Schlaf, Blutdruck, Körperzusammensetzung und Fitnessentwicklung an einem Ort.
+
+WÄHLE DEINEN KI-COACH
+
+Stelle Fragen zu Training und Erholung und ordne deine Trends ein. Nutze den Basiszugang zu Free AI, ein verfügbares Modell auf deinem Gerät oder deinen eigenen unterstützten KI-Anbieter. KI auf dem Gerät erfordert kompatible Hardware und eine passende Konfiguration.
+
+FJELIAPRO (OPTIONALES ABO)
+
+Erweitertes Coaching und tiefere Analysen mit einem eigenen Pro-Modell und eigenem Nutzungsbudget:
+• Tägliche Trainingsvorschläge, die geplante Einheiten anpassen können
+• Wochenrückblicke und Saisonanalyse
+• Wettkampfpläne für Tapering, Pacing und Verpflegung
+• Trainingsstatistiken, Bestleistungen und aktueller Fortschritt
+• Memory Cards mit wichtigen Infos für deinen Coach
+• Ausführliche EKG-Analyse
+
+Funktionen und Messwerte hängen von deinen verbundenen Geräten, Datenquellen und Gerätefunktionen ab. Die Verfügbarkeit von KI-Anbietern kann variieren.
+
+Fjelia bietet allgemeine Informationen zu Fitness und Wohlbefinden. Die App ist kein Medizinprodukt und bietet keine medizinische Beratung, Diagnose oder Behandlung. Wende dich bei gesundheitlichen Fragen an qualifiziertes medizinisches Fachpersonal.
+
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://www.fjelia.com/privacy.html

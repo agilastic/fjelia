@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+/* GitHub Pages copy: the site lives at www.fjelia.com. Same path, fixed host,
+   so the redirect cannot be pointed anywhere else. */
+(function () {
+  if (location.hostname !== 'agilastic.github.io') return;
+  var path = location.pathname.replace(/^\/fjelia(\/|$)/, '/');
+  location.replace('https://www.fjelia.com' + path + location.search + location.hash);
+})();
+</script>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Privacy policy — Fjelia</title>
+<meta content="Your health database stays on your device. No Fjelia account is required. You choose connected services and AI options. Data you approve for cloud AI, reports you send to support, and requests to weather or map providers are handled as described below." name="description"/>
+<meta content="#000a28" name="theme-color"/>
+<link href="https://www.fjelia.com/privacy.html" rel="canonical"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="style.css?v=20261117copy" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" data-i18n="t000" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a aria-label="Fjelia home" class="brand" href="./">
+<img alt="" height="34" src="img/logo-96.png" width="34"/>
+        FJELIA
+      </a>
+<nav aria-label="Main" class="main">
+<a data-i18n="t154" href="./">Home</a>
+<a class="btn primary" href="https://github.com/agilastic/fjelia">GitHub</a>
+</nav>
+<div class="language-picker" hidden=""><label class="sr-only" data-i18n="language" for="site-language">Language</label><select aria-label="Language" id="site-language"><option lang="en" value="en">English</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option></select></div></div>
+</header>
+<main class="page" id="main">
+<div class="wrap">
+<h1 data-i18n="t155">Privacy policy</h1>
+<p class="updated" data-i18n="t156">Last updated: 4 December 2026</p>
+<div class="callout">
+<p data-i18n="t157"><strong>Your health database stays on your device.</strong> No Fjelia account is required. You choose connected services and AI options. Data you approve for cloud AI, reports you send to support, and requests to weather or map providers are handled as described below.</p>
+</div>
+<h2 data-i18n="t158">1. Who is responsible</h2>
+<p data-i18n="t159">Fjelia is a free, open-source hobby project by Alexander Ebeling-Hoppe. Questions about privacy: <a href="./#support">use the contact form</a>.</p>
+<h2 data-i18n="t160">2. What data Fjelia handles</h2>
+<ul>
+<li data-i18n="t161"><strong>Health and fitness data</strong> from the devices and services you connect and from Apple Health: activities, heart rate, heart-rate variability, resting heart rate, sleep, steps, blood oxygen, energy, blood pressure, weight and body composition.</li>
+<li data-i18n="t162"><strong>Things you enter:</strong> a profile (for example sex, birth year, height, training preferences), race goals, manual measurements, notes and settings.</li>
+<li data-i18n="t163"><strong>Location</strong>, only while the app is in use and only if you allow it, to find the weather for heat-acclimation and planned workouts. You can use a fixed location instead or switch the feature off.</li>
+<li data-i18n="t164"><strong>AI chat messages</strong> that you send to the coach.</li>
+</ul>
+<h2 data-i18n="t165">3. Where your data is stored</h2>
+<p data-i18n="t166">Your health database is kept in the app’s private storage on your device. Passwords, tokens and personal API keys use the system keychain. Widgets read a small summary on the same device. Backups and exports are created when you choose. The developer cannot access this local database. Cloud AI requests and support reports are handled separately, as described below.</p>
+<h2 data-i18n="t167">4. Services you connect</h2>
+<p data-i18n="t168">Your device connects <em>directly</em> to each service to download your data. For Garmin, it can also send planned workouts to your calendar. Sign-in details or tokens are stored on your device. Each service handles your data according to its own privacy policy.</p>
+<table>
+<thead><tr><th data-i18n="t169">Service</th><th data-i18n="t170">Used for</th></tr></thead>
+<tbody>
+<tr><td>Garmin Connect</td><td data-i18n="t171">Activities, sleep, HRV, heart rate, zones, body battery; sending planned workouts</td></tr>
+<tr><td>Polar</td><td data-i18n="t172">Activities, sleep, recovery; optionally older sessions through your Polar Flow login</td></tr>
+<tr><td>Suunto</td><td data-i18n="t173">Activities, sleep, recovery</td></tr>
+<tr><td>COROS</td><td data-i18n="t173">Activities, sleep, recovery</td></tr>
+<tr><td>Hilo</td><td data-i18n="t174">Blood-pressure measurements, also imported from a Hilo PDF report</td></tr>
+<tr><td>Renpho</td><td data-i18n="t175">Weight and body composition (cloud, optional)</td></tr>
+<tr><td>Apple Health</td><td data-i18n="t176">Reading sleep, heart rate, HRV and more; optionally writing synced values back</td></tr>
+</tbody>
+</table>
+<p data-i18n="t177"><strong>Polar Flow login (optional).</strong> Polar's official interface only shares the last 30 days. If you enter your Polar Flow e-mail and password in the Polar settings, Fjelia signs in to Polar's website once during the first history import or a full sync, reads your own training diary and imports older sessions. The login is kept in the system keychain on your device, is sent only to Polar and can be removed at any time in the same place.</p>
+<p data-i18n="t178">Bluetooth devices (Hilo, Renpho scales, Garmin watches) connect directly to your phone. Fjelia asks for Bluetooth permission for this.</p>
+<h2 data-i18n="t179">5. Weather, radar and maps</h2>
+<p data-i18n="t180">To show weather and heat information, Fjelia sends coordinates to <strong>Open-Meteo</strong> and <strong>Bright Sky</strong> (Germany). Builds with the optional keys can also use <strong>Pirate Weather</strong> and <strong>WeatherAPI</strong>. Radar images come from <strong>RainViewer</strong> and map tiles from <strong>OpenStreetMap</strong>. These servers can see your IP address and the map area you view. They are contacted when you use these features.</p>
+<p data-i18n="privacy_races"><strong>Race library:</strong> when you type a race name while adding a race goal, Fjelia sends the typed text (from three characters on) to races.fjelia.com and loads the date, distances and climb of the race you pick. No location, account, installation ID or health data is sent. Like any web server, races.fjelia.com records requests with the IP address in its access log.</p>
+<p data-i18n="privacy_races_app"><strong>The Fjelia Races app</strong> has no account, no ads and no tracking. It loads the race calendar from races.fjelia.com and the map from <strong>OpenFreeMap</strong> (tiles.openfreemap.org, built from OpenStreetMap data); both servers can see your IP address, OpenFreeMap also the map area you view. Your location is used only when you tap a location button: to find races near you it is sent to races.fjelia.com rounded to about 11 km; on the map it only moves the view. Saved races and whether you registered stay on your device. Races, corrections and courses you send go to races.fjelia.com, with an e-mail address only if you enter one.</p>
+<h2 data-i18n="t181">6. The AI coach</h2>
+<ul><li data-i18n="privacy_free_ai"><strong>Free AI:</strong> the included cloud service at ai.fjelia.com needs no personal API key or separate AI account. After your confirmation, your message and a health/training summary are sent to this service for processing.</li>
+<li data-i18n="t182"><strong>Apple Intelligence:</strong> runs on compatible devices with Apple Intelligence enabled and a supported language. Fjelia does not send these requests to a cloud AI provider.</li>
+<li data-i18n="t183"><strong>Your own cloud provider:</strong> optionally configure OpenAI, Anthropic, Google Gemini, Mistral or DeepSeek with your personal API key. Approved requests go directly to that provider and are subject to its privacy policy.</li>
+<li data-i18n="privacy_qwen"><strong>Local Qwen:</strong> optional models are downloaded from their model host after you choose a download. On supported hardware, inference then runs on your device.</li></ul><p data-i18n="privacy_free_ai_id">To keep Free AI reliably available for everyone, requests include a random installation ID. It helps identify unusual use and block abusive requests. The ID contains neither your name nor account details. The service can process technical connection and request-usage data to operate and protect the service.</p><p data-i18n="privacy_ai_consent">Cloud chat asks for confirmation once per session by default. You can choose confirmation before every message in Settings. Cloud briefings ask for confirmation on first use and after a change of AI provider or model. The context summary leaves out names and GPS tracks; anything you type in a message is sent with that message. Notes you add to an activity (for example why it was shorter) are part of the summary.</p>
+<h2 data-i18n="privacy_pro_h">6a. FjeliaPro subscription</h2>
+<p data-i18n="privacy_pro_buy">FjeliaPro is an auto-renewing subscription sold by Apple. Apple handles payment; Fjelia never sees your payment details. To unlock Pro, the app sends the purchase's transaction ID to push.fjelia.com. The service asks Apple's App Store Server API for the subscription status and keeps the transaction ID, product, expiry date, status and a generated access key for Fjelia AI Pro. Apple also notifies this service of renewals, cancellations and refunds. You manage or cancel the subscription in your Apple account settings.</p>
+<p data-i18n="privacy_pro_ai">With Pro, Fjelia AI answers with the Pro models on your subscription's own access key, without the installation ID: ProAI for the chat and the daily proposals, the larger ProAI-deep for the race plan and the season analysis. After your confirmation, chat messages and the health and training summary are sent as described in section 6. The Pro analyses (plan check, week review, race plan, season) also send your plan by weeks, the last days as they went, race goals without their names and your sport statistics. Pro reports and your Memory Cards are stored on your device; Memory Cards are sent with chat messages so the coach can use them.</p>
+<p data-i18n="privacy_pro_morning">Morning proposal: when the readiness check suggests changing the day's training and "FjeliaAI writes the morning push" is on (Settings → Training; off until you allow it when Fjelia asks once after your subscription starts), Fjelia sends that day's and the next day's sessions, the rest of the week, your training settings, the weather forecast, race goals without names and the health summary to Fjelia AI Pro without asking each time. Turn the switch off to keep these proposals on your device; they are then made by fixed rules.</p>
+<p data-i18n="privacy_pro_day">FjeliaAI messages during the day: when &quot;FjeliaAI messages during the day&quot; is on (Settings → Training; off until you turn it on) and your stress is clearly above your usual level, your energy runs low before the evening, or stress eases again, Fjelia sends today's stress and energy values, your usual stress level, the time and the health and training summary to Fjelia AI Pro, which writes one short message for the Home screen. At most three a day, between 09:00 and 20:00, no notifications. The messages and your briefings are kept on your device for 400 days.</p>
+<p data-i18n="privacy_pro_provider">Fjelia AI Pro sends requests to Mistral servers in the EU by default. If Mistral is unavailable, the service may use OpenAI as a fallback. Neither the service nor the AI providers receive your name, e-mail address or GPS tracks from Fjelia. Without an active subscription no Pro request is sent.</p>
+<h2 data-i18n="t184">7. What Fjelia does not do</h2>
+<ul>
+<li data-i18n="t185">No advertising libraries, marketing trackers or automatic crash-reporting libraries. Free AI request-usage data is described in section 6.</li>
+<li data-i18n="t186">No Fjelia account and no server storing your health database.</li>
+<li data-i18n="t187">No selling of your data. The developer cannot access your local health database. Approved Free AI requests and support reports are processed as described above.</li>
+</ul>
+<h2 data-i18n="t188">7a. TestFlight</h2>
+<p data-i18n="t189">If you install a beta through TestFlight, Apple manages the installation. Apple may collect tester information, including your Apple ID, crash reports and feedback you submit, as described in its privacy policy. The developer only sees the information Apple provides in App Store Connect, such as installation counts and submitted feedback. Your health and training database is not included.</p>
+<h2 data-i18n="t190">8. Keeping and deleting your data</h2>
+<p data-i18n="t191">Your data stays on your device until you delete it. Deleting the app removes its local database. You can disconnect services in Fjelia and revoke access in each service’s settings or in Apple Health. This does not delete data held by other services, such as Garmin Connect. Manage that data directly with those services.</p>
+<h2 data-i18n="t192">9. Your rights</h2>
+<p data-i18n="t193">You manage your local health database on your device. To access, correct or delete a support report you sent, use the contact form. For data held by a connected service or AI provider, contact that provider. You can also use the form above to ask about this policy.</p>
+<h2 data-i18n="t194">10. Children</h2>
+<p data-i18n="t195">Fjelia is not aimed at children.</p>
+<h2 data-i18n="t196">11. This website</h2>
+<p data-i18n="t197">This static website is hosted on GitHub Pages (GitHub, Inc.). It uses no cookies and loads no third-party scripts, fonts or trackers. Your language choice is saved locally in your browser. GitHub may process technical logs, including your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<h2 data-i18n="t198" id="website-contact">Contacting support</h2>
+<p data-i18n="t199">If you send a website message or an in-app bug report, your email address, subject and message are sent to www.fjelia.com. They are used to handle your request and are separate from your local health database. Diagnostics are excluded by default. They are only sent if you enable them. You can review the log first, as it may contain account or health details. Please do not include passwords, API keys or personal health readings. You can also send feedback through TestFlight or post an issue publicly on GitHub.</p>
+<h2 data-i18n="t200">12. Changes</h2>
+<p data-i18n="t201">This page and its date are updated when Fjelia’s data handling changes. You can view the full history in the <a href="https://github.com/agilastic/fjelia">source repository</a>.</p>
+<p data-i18n="t202" style="margin-top:2.6rem"><a href="./">← Back to Fjelia</a></p>
+</div>
+</main>
+<footer class="site">
+<div class="wrap cols">
+<div><p data-i18n="t203">© 2026 Alexander Ebeling-Hoppe. Free software under the GPL-3.0-or-later.</p></div>
+<nav aria-label="Footer">
+<a data-i18n="t154" href="./">Home</a>
+<a data-i18n="imprint_link" href="impressum.html">Legal notice</a>
+<a href="https://github.com/agilastic/fjelia">GitHub</a>
+</nav>
+</div>
+</footer>
+<script defer="" src="i18n.js?v=20261204shots"></script></body>
+</html>

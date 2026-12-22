@@ -1,0 +1,19 @@
+name: fjelia_service
+description: >
+  Stub of the optional Fjelia service package. Builds that use this stub have
+  no Aktiia / Hilo support or shared Free AI access.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.1.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  fjelia_service_api:
+    git:
+      url: https://github.com/agilastic/fjelia-core.git
+      ref: f937eff49d10bae2bb16222961e476f14c6bb407 # v0.22.54
+      path: packages/fjelia_service_api
+  flutter_secure_storage: ^11.2.0
