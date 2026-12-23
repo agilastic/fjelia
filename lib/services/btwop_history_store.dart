@@ -283,9 +283,16 @@ Future<int> _importNights(
       if (f.firstAt case final t? when t.isBefore(from!)) from = _noonBefore(t);
     }
   }
+  // A day's own values (steps, stress) need that whole day: they are read
+  // from the midnight before [from]. From noon on, each import after the
+  // morning's night was final read today from 12:00 and kept today's steps
+  // and stress as they were at noon (23 Dec 2026: 458 steps after a run).
+  final dayFrom = from == null
+      ? null
+      : DateTime(from.toLocal().year, from.toLocal().month, from.toLocal().day);
   final paths = [
     for (final f in index.files)
-      if (f.lastAt != null && (from == null || !f.lastAt!.isBefore(from)))
+      if (f.lastAt != null && (dayFrom == null || !f.lastAt!.isBefore(dayFrom)))
         p.join(directory.path, f.name),
   ];
   final open = from == null
@@ -317,7 +324,8 @@ Future<int> _importNights(
           pruned.toLocal().day,
         );
   bool dayCovered(DateTime day) =>
-      inOpen(day) && (prunedDay == null || day.isAfter(prunedDay));
+      (dayFrom == null || !day.isBefore(dayFrom)) &&
+      (prunedDay == null || day.isAfter(prunedDay));
   final prior = open == null
       ? const <double>[]
       : [
@@ -333,7 +341,27 @@ Future<int> _importNights(
                   .get())
             r.skinTempC!,
         ];
-  final read = await _readNights(paths, clock, from, prior);
+  final read = await _readNights(
+    paths,
+    clock,
+    from,
+    prior,
+    dayFrom: dayFrom,
+    // The night into that day, as saved: where its calm blocks were sleep.
+    knownSleeps: dayFrom == null
+        ? const []
+        : [
+            for (final n
+                in await (db.select(db.deviceSleepNights)..where(
+                      (t) =>
+                          t.source.equals(_source) &
+                          t.sleepEnd.isBiggerOrEqualValue(dayFrom) &
+                          t.sleepStart.isNotNull(),
+                    ))
+                    .get())
+              (n.sleepStart!, n.sleepEnd!),
+          ],
+  );
   final nights = [
     for (final n in read.nights)
       if (inOpen(n.day)) n,
@@ -600,7 +628,9 @@ _Indexed _spanOf(String root, String name) {
 }
 
 /// The strap's nights and staged sleep from the files at [paths], records
-/// from [from] on, decoded off the main isolate.
+/// from [from] on, and its steps and calm blocks from [dayFrom] on (whole
+/// days; [knownSleeps] are the saved nights before [from]), decoded off the
+/// main isolate.
 Future<
   ({
     List<BtwopNight> nights,
@@ -614,9 +644,11 @@ _readNights(
   List<String> paths,
   DateTime clock,
   DateTime? from,
-  List<double> priorSkins,
-) => Isolate.run(() {
-  final records = <BtwopSensorRecord>[];
+  List<double> priorSkins, {
+  DateTime? dayFrom,
+  List<(DateTime, DateTime)> knownSleeps = const [],
+}) => Isolate.run(() {
+  final dayRecords = <BtwopSensorRecord>[];
   for (final path in paths) {
     final json =
         jsonDecode(utf8.decode(gzip.decode(File(path).readAsBytesSync())))
@@ -631,10 +663,16 @@ _readNights(
       }
       final packet = BtwopPacket.decode(bytes, family);
       if (packet.sensor(now: clock) case final r?) {
-        if (from == null || !r.timestamp.isBefore(from)) records.add(r);
+        if (dayFrom == null || !r.timestamp.isBefore(dayFrom)) {
+          dayRecords.add(r);
+        }
       }
     }
   }
+  final records = [
+    for (final r in dayRecords)
+      if (from == null || !r.timestamp.isBefore(from)) r,
+  ];
   final sleeps = btwopSleep(records, now: clock);
   // A strap with no sleep state (the 4.0) has nights where its movement
   // says it slept.
@@ -653,11 +691,12 @@ _readNights(
           : priorSkins,
     ),
     sleeps: sleeps,
-    steps: btwopDailySteps(records),
+    steps: btwopDailySteps(dayRecords),
     // Awake is outside the staged nights, not the strap's own state.
     calm: btwopCalmBlocks(
-      records,
+      dayRecords,
       sleeps: [
+        ...knownSleeps,
         for (final s in sleeps)
           (s.data.sleepStart ?? s.start, s.data.sleepEnd ?? s.end),
       ],

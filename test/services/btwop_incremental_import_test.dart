@@ -77,16 +77,17 @@ void main() {
     () async {
       addNight(0);
       addNight(1);
-      expect(await importBtwopNights(db, folder, now: after(1)), 2);
-      // The first night is final and before the open range: its file is not
-      // read for the third night.
-      spoil(0);
       addNight(2);
+      expect(await importBtwopNights(db, folder, now: after(2)), 3);
+      // The first night is final and before the open range (and the day it
+      // ends in): its file is not read for the fourth night.
+      spoil(0);
+      addNight(3);
       expect(
-        await importBtwopNights(db, folder, now: after(2)),
+        await importBtwopNights(db, folder, now: after(3)),
         greaterThan(0),
       );
-      expect(await strapDays(), hasLength(3));
+      expect(await strapDays(), hasLength(4));
     },
   );
 
@@ -181,8 +182,9 @@ void main() {
           r.date: r.skinTempC,
       };
       expect(whole.values, everyElement(isNotNull));
-      // A fifth night, read alone: its shift is against the saved four.
-      for (var n = 0; n < 3; n++) {
+      // A fifth night, read with only the night into the open day (its
+      // steps need the whole day): its shift is against the saved four.
+      for (var n = 0; n < 2; n++) {
         spoil(n);
       }
       addNight(4);
@@ -263,6 +265,47 @@ void main() {
     expect((await db.getWellnessForDate(DateTime(2026, 12, 11)))?.steps, 14400);
   });
 
+  test("a day's steps keep counting after the morning's night is final: "
+      'an afternoon import reads the whole day', () async {
+    addNight(0);
+    // Ten steps a minute: an hour before noon's end, an hour in the afternoon.
+    void addSteps(String name, DateTime from, int counter) =>
+        File('${device.path}/$name.json.gz').writeAsBytesSync(
+          gzip.encode(
+            utf8.encode(
+              jsonEncode({
+                'family': 'whoop5',
+                'frames': [
+                  for (var m = 0; m <= 60; m++)
+                    base64Encode(
+                      btwopTestHistory(
+                        btwopArchiveFamily,
+                        at: from.add(Duration(minutes: m)).toUtc(),
+                        steps: counter + 10 * m,
+                      ),
+                    ),
+                ],
+              }),
+            ),
+          ),
+        );
+    final day = DateTime(2026, 12, 10);
+    // Until 12:30: the day so far is final from noon on (23 Dec 2026: the
+    // imports after it kept 458 steps from before a run).
+    addSteps('morning', DateTime(2026, 12, 10, 11, 30), 1000);
+    await importBtwopNights(db, folder, now: DateTime(2026, 12, 10, 12, 45));
+    Future<double?> steps() async =>
+        (await (db.select(db.deviceDayValues)
+                  ..where((t) => t.date.equals(day) & t.metric.equals('steps')))
+                .getSingleOrNull())
+            ?.value;
+    final morning = (await steps())!;
+    // The run in the afternoon: the counter goes on from the morning's.
+    addSteps('run', DateTime(2026, 12, 10, 16), 1600);
+    await importBtwopNights(db, folder, now: DateTime(2026, 12, 10, 21));
+    expect(await steps(), morning + 600);
+  });
+
   test("the strap's blood oxygen of a night: the geometric mean of its spot "
       'measurements and the lowest, as its own night', () async {
     final bed = DateTime.utc(2026, 12, 10, 22);
@@ -315,11 +358,7 @@ void main() {
         ),
       ),
     );
-    await importBtwopNights(
-      db,
-      folder,
-      now: bed.add(const Duration(hours: 9)),
-    );
+    await importBtwopNights(db, folder, now: bed.add(const Duration(hours: 9)));
     final [night] = await (db.select(
       db.hrvNightSources,
     )..where((t) => t.source.equals('whoop'))).get();
