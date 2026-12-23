@@ -15,6 +15,7 @@ import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/heart_rate.dart';
 import '../services/device_threshold_store.dart';
 import 'package:fjelia_core/utils/log.dart';
+import 'package:fjelia_core/services/wear_timeline.dart' show wearSlotOf;
 
 class GarminApiException implements Exception {
   GarminApiException(this.message);
@@ -1202,6 +1203,45 @@ class GarminClient {
       params: {'date': _dateStr(date)},
     );
     return parseTimedHeartRates(json['heartRateValues'], 'garmin_api');
+  }
+
+  String? _displayName;
+
+  /// The account's display name, which some wellness paths carry.
+  Future<String?> _getDisplayName() async {
+    if (_displayName case final name?) return name;
+    final json = await _get('/userprofile-service/socialProfile');
+    return _displayName = json['displayName'] as String?;
+  }
+
+  /// The day's steps in 15-minute slots ([wearSlot]) by slot of the local
+  /// day, from Garmin Connect's step chart; null when it cannot be read. A
+  /// day is stitched from the devices worn in it ([stitchDaySteps]).
+  Future<Map<int, int>?> getStepSlots(DateTime date) async {
+    try {
+      final name = await _getDisplayName();
+      if (name == null || name.isEmpty) return null;
+      final list = await _getList(
+        '/wellness-service/wellness/dailySummaryChart/${Uri.encodeComponent(name)}',
+        {'date': _dateStr(date)},
+      );
+      final dayStart = DateTime(date.year, date.month, date.day);
+      final slots = <int, int>{};
+      for (final item in list) {
+        if (item is! Map) continue;
+        final start = DateTime.tryParse('${item['startGMT']}Z')?.toLocal();
+        final steps = (item['steps'] as num?)?.toInt() ?? 0;
+        if (start == null || steps <= 0) continue;
+        if (DateTime(start.year, start.month, start.day) != dayStart) continue;
+        final slot = wearSlotOf(start, dayStart);
+        slots[slot] = (slots[slot] ?? 0) + steps;
+      }
+      log('[Garmin] getStepSlots: ${slots.length} slots');
+      return slots;
+    } catch (e) {
+      log('[Garmin] getStepSlots ERROR: $e');
+      return null;
+    }
   }
 
   Future<WellnessData?> getWellness(DateTime date) async {

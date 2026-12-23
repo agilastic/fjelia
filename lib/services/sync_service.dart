@@ -1,3 +1,4 @@
+import 'package:fjelia_core/services/wear_timeline.dart' show stepsSlotMetric;
 import 'dart:convert';
 import 'dart:isolate';
 import 'dart:math' as math;
@@ -524,6 +525,19 @@ class SyncService {
             source: const Value('garmin_api'),
           ),
         );
+      }
+
+      // Where in the day the watch counted its steps: the day is stitched
+      // from the devices worn in it (a watch worn for a run only).
+      if (wellness != null) {
+        final slots = await _garmin.getStepSlots(day);
+        if (slots != null && slots.isNotEmpty) {
+          await _db.saveDeviceDay(day, 'garmin_api', {
+            for (final e in slots.entries)
+              stepsSlotMetric(e.key): e.value.toDouble(),
+          });
+          await _db.deriveWellnessDay(day);
+        }
       }
 
       // VO2max and fitness age only change slowly — fetch for today only.

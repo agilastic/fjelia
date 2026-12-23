@@ -11,6 +11,7 @@ import 'package:fjelia_core/services/btwop_framing.dart';
 import 'package:fjelia_core/services/btwop_night_hrv.dart';
 import 'package:fjelia_core/services/btwop_sleep.dart';
 import 'package:fjelia_core/services/btwop_steps.dart';
+import 'package:fjelia_core/services/wear_timeline.dart' show stepsSlotMetric;
 import 'package:fjelia_core/services/btwop_stress.dart';
 import 'package:fjelia_core/services/btwop_protocol.dart';
 import 'package:fjelia_core/utils/log.dart';
@@ -523,7 +524,13 @@ Future<int> _importNights(
       : DateTime(first.year, first.month, first.day);
   for (final e in read.steps.entries) {
     if (!dayCovered(e.key) || e.key == firstDay) continue;
-    await db.saveDeviceDay(e.key, _source, {'steps': e.value.toDouble()});
+    // With the steps of each slot: the day is stitched from the devices
+    // worn in it ([stitchDaySteps]).
+    await db.saveDeviceDay(e.key, _source, {
+      'steps': e.value.toDouble(),
+      for (final s in (read.slotSteps[e.key] ?? const <int, int>{}).entries)
+        stepsSlotMetric(s.key): s.value.toDouble(),
+    });
     await db.deriveWellnessDay(e.key);
   }
   if (read.steps.isNotEmpty) {
@@ -636,6 +643,7 @@ Future<
     List<BtwopNight> nights,
     List<BtwopSleep> sleeps,
     Map<DateTime, int> steps,
+    Map<DateTime, Map<int, int>> slotSteps,
     List<({DateTime start, double heartRate})> calm,
     DateTime? firstAt,
   })
@@ -692,6 +700,7 @@ _readNights(
     ),
     sleeps: sleeps,
     steps: btwopDailySteps(dayRecords),
+    slotSteps: btwopSlotSteps(dayRecords),
     // Awake is outside the staged nights, not the strap's own state.
     calm: btwopCalmBlocks(
       dayRecords,

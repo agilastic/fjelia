@@ -256,8 +256,15 @@ void main() {
     await importBtwopNights(db, folder, now: DateTime(2026, 12, 12, 2, 1));
     final own = {
       for (final r in await db.select(db.deviceDayValues).get())
-        r.date: (r.source, r.metric, r.value),
+        if (r.metric == 'steps') r.date: (r.source, r.metric, r.value),
     };
+    // Each day's steps also per slot of the day, adding up to the day.
+    final slots = [
+      for (final r in await db.select(db.deviceDayValues).get())
+        if (r.metric.startsWith('steps@') && r.date == DateTime(2026, 12, 11))
+          r.value,
+    ];
+    expect(slots.fold(0.0, (a, b) => a + b), 14400);
     expect(own, {
       DateTime(2026, 12, 11): ('whoop', 'steps', 14400.0),
       DateTime(2026, 12, 12): ('whoop', 'steps', 1210.0),
