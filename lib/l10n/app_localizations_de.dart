@@ -11142,7 +11142,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      '8 h als Orientierung, wenn die Historie keinen längeren Vergleichswert stützt.';
+      '8 h als Orientierung, solange weniger als 14 Nächte erfasst sind.';
 
   @override
   String get sleepReferenceCaution =>

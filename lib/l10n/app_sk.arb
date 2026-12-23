@@ -4688,7 +4688,7 @@
   "sleepReference": "REFERENČNÝ SPÁNOK",
   "sleepDeviceEstimate": "ODHAD ZARIADENIA",
   "sleepReferenceHistory": "Automatické porovnanie z {nights} predchádzajúcich nocí; nejde o nameranú osobnú potrebu spánku.",
-  "sleepReferenceDefault": "Referencia 8 h, keď história nepodporuje dlhšie porovnávacie trvanie.",
+  "sleepReferenceDefault": "Referencia 8 h, kým je zaznamenaných menej ako 14 nocí.",
   "sleepReferenceCaution": "Dlhšia noc nedokazuje úplné zotavenie po opakovane krátkom spánku.",
   "sleepOwnModel": "Spánková orientácia Fjelia",
   "sleepModelMissingTime": "Chýba začiatok spánku; používa sa historická referencia.",

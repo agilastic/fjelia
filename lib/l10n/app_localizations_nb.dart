@@ -11048,7 +11048,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      '8 t som referanse når historikken ikke støtter en lengre sammenligningsvarighet.';
+      '8 t som referanse så lenge færre enn 14 netter er registrert.';
 
   @override
   String get sleepReferenceCaution =>

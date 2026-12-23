@@ -5851,7 +5851,7 @@
   "sleepReference": "SLAAPREFERENTIE",
   "sleepDeviceEstimate": "SCHATTING VAN APPARAAT",
   "sleepReferenceHistory": "Automatische vergelijking uit {nights} eerdere nachten; geen gemeten persoonlijke slaapbehoefte.",
-  "sleepReferenceDefault": "Referentie van 8 uur als de geschiedenis geen langere vergelijkingsduur ondersteunt.",
+  "sleepReferenceDefault": "Referentie van 8 uur zolang er minder dan 14 nachten zijn vastgelegd.",
   "sleepReferenceCaution": "Een langere nacht bewijst geen volledig herstel na herhaaldelijk korte slaap.",
   "sleepOwnModel": "Fjelia-slaaporiëntatie",
   "sleepModelMissingTime": "Het inslaaptijdstip ontbreekt; de historische referentie wordt gebruikt.",

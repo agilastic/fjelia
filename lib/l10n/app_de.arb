@@ -4721,7 +4721,7 @@
   "sleepReference": "SCHLAFORIENTIERUNG",
   "sleepDeviceEstimate": "GERÄTESCHÄTZUNG",
   "sleepReferenceHistory": "Automatischer Vergleich aus {nights} vorherigen Nächten; kein gemessener persönlicher Schlafbedarf.",
-  "sleepReferenceDefault": "8 h als Orientierung, wenn die Historie keinen längeren Vergleichswert stützt.",
+  "sleepReferenceDefault": "8 h als Orientierung, solange weniger als 14 Nächte erfasst sind.",
   "sleepReferenceCaution": "Eine längere Nacht belegt nach wiederholt kurzem Schlaf keine vollständige Erholung.",
   "sleepOwnModel": "Fjelia-Schlaforientierung",
   "sleepModelMissingTime": "Der Schlafbeginn fehlt; es gilt die historische Referenz.",

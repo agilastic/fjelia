@@ -11109,7 +11109,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      'Riferimento di 8 ore quando la cronologia non sostiene una durata di confronto maggiore.';
+      'Riferimento di 8 ore finché sono registrate meno di 14 notti.';
 
   @override
   String get sleepReferenceCaution =>

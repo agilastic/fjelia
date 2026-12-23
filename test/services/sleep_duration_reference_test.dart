@@ -46,15 +46,25 @@ void main() {
   test(
     'sparse and repeatedly short sleep do not redefine sufficient sleep',
     () {
-      for (final nights in [
-        history(0, 0),
-        history(13, 540),
-        history(28, 360),
-      ]) {
+      for (final nights in [history(0, 0), history(13, 540)]) {
         final r = SleepDurationReference.estimate(date: date, history: nights);
         expect(r.duration, const Duration(hours: 8));
         expect(r.source, SleepNeedSource.defaultReference);
       }
+      // Six hours a night: the reference stays at the 7 h floor.
+      final short = SleepDurationReference.estimate(
+        date: date,
+        history: history(28, 360),
+      );
+      expect(short.duration, const Duration(hours: 7));
+      // Longer nights of 7 h 35 min: their own, not 8 h (23 Dec 2026).
+      expect(
+        SleepDurationReference.estimate(
+          date: date,
+          history: history(28, 455),
+        ).duration,
+        const Duration(minutes: 450),
+      );
     },
   );
 

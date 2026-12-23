@@ -4688,7 +4688,7 @@
   "sleepReference": "REPÈRE DE SOMMEIL",
   "sleepDeviceEstimate": "ESTIMATION DE L’APPAREIL",
   "sleepReferenceHistory": "Comparaison automatique à partir de {nights} nuits précédentes ; ce n’est pas un besoin personnel de sommeil mesuré.",
-  "sleepReferenceDefault": "Repère de 8 h lorsque l’historique ne justifie pas une durée de comparaison plus longue.",
+  "sleepReferenceDefault": "Repère de 8 h tant que moins de 14 nuits sont enregistrées.",
   "sleepReferenceCaution": "Une nuit plus longue ne prouve pas une récupération complète après des nuits courtes répétées.",
   "sleepOwnModel": "Repère de sommeil Fjelia",
   "sleepModelMissingTime": "Le début du sommeil manque ; le repère historique est utilisé.",

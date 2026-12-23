@@ -4688,7 +4688,7 @@
   "sleepReference": "REFERÈNCIA DE SON",
   "sleepDeviceEstimate": "ESTIMACIÓ DEL DISPOSITIU",
   "sleepReferenceHistory": "Comparació automàtica de {nights} nits anteriors; no és una necessitat personal de son mesurada.",
-  "sleepReferenceDefault": "Referència de 8 h si l’historial no avala una durada de comparació més llarga.",
+  "sleepReferenceDefault": "Referència de 8 h mentre hi hagi menys de 14 nits registrades.",
   "sleepReferenceCaution": "Una nit més llarga no demostra una recuperació completa després de dormir poc repetidament.",
   "sleepOwnModel": "Orientació de son Fjelia",
   "sleepModelMissingTime": "Falta l’inici del son; s’utilitza la referència històrica.",

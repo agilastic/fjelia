@@ -4688,7 +4688,7 @@
   "sleepReference": "SØVNREFERANSE",
   "sleepDeviceEstimate": "ENHETENS ESTIMAT",
   "sleepReferenceHistory": "Automatisk sammenligning fra {nights} tidligere netter; ikke et målt personlig søvnbehov.",
-  "sleepReferenceDefault": "8 t som referanse når historikken ikke støtter en lengre sammenligningsvarighet.",
+  "sleepReferenceDefault": "8 t som referanse så lenge færre enn 14 netter er registrert.",
   "sleepReferenceCaution": "En lengre natt dokumenterer ikke full restitusjon etter gjentatt kort søvn.",
   "sleepOwnModel": "Fjelias søvnveiledning",
   "sleepModelMissingTime": "Søvnstart mangler; den historiske referansen brukes.",

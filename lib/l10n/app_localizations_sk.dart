@@ -11095,7 +11095,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      'Referencia 8 h, keď história nepodporuje dlhšie porovnávacie trvanie.';
+      'Referencia 8 h, kým je zaznamenaných menej ako 14 nocí.';
 
   @override
   String get sleepReferenceCaution =>

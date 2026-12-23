@@ -11085,7 +11085,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      '8 tunnin vertailuarvo, kun historia ei tue pidempää vertailukestoa.';
+      '8 tunnin vertailuarvo, kunnes tallennettuja öitä on 14.';
 
   @override
   String get sleepReferenceCaution =>

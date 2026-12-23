@@ -5851,7 +5851,7 @@
   "sleepReference": "PUNKT ODNIESIENIA SNU",
   "sleepDeviceEstimate": "SZACUNEK URZĄDZENIA",
   "sleepReferenceHistory": "Automatyczne porównanie z {nights} poprzednich nocy; nie jest to zmierzona indywidualna potrzeba snu.",
-  "sleepReferenceDefault": "8 godz. jako punkt odniesienia, gdy historia nie uzasadnia dłuższego czasu porównania.",
+  "sleepReferenceDefault": "8 godz. jako punkt odniesienia, dopóki zapisano mniej niż 14 nocy.",
   "sleepReferenceCaution": "Dłuższa noc nie dowodzi pełnej regeneracji po wielokrotnie zbyt krótkim śnie.",
   "sleepOwnModel": "Wskazówka snu Fjelia",
   "sleepModelMissingTime": "Brakuje początku snu; używana jest historyczna wartość odniesienia.",

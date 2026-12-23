@@ -11120,7 +11120,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      'Referentie van 8 uur als de geschiedenis geen langere vergelijkingsduur ondersteunt.';
+      'Referentie van 8 uur zolang er minder dan 14 nachten zijn vastgelegd.';
 
   @override
   String get sleepReferenceCaution =>

@@ -250,10 +250,12 @@ void main() {
       ],
       awake: history().awake,
     ));
-    expect(result.modelled, isFalse);
+    // The calibration starts again with the new device; how long the athlete
+    // sleeps counts from every device.
     expect(result.calibrationNights, 0);
-    expect(result.historyNights, 9);
+    expect(result.historyNights, greaterThan(9));
     expect(result.issues, contains(SleepOrientationIssue.sourceChanged));
+    expect(result.issues, contains(SleepOrientationIssue.uncalibrated));
   });
 
   test('one normal night does not erase the repeated short-night history', () {

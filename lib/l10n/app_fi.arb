@@ -4688,7 +4688,7 @@
   "sleepReference": "UNEN VERTAILUARVO",
   "sleepDeviceEstimate": "LAITTEEN ARVIO",
   "sleepReferenceHistory": "Automaattinen vertailu {nights} aiemmasta yöstä; ei mitattu henkilökohtainen unentarve.",
-  "sleepReferenceDefault": "8 tunnin vertailuarvo, kun historia ei tue pidempää vertailukestoa.",
+  "sleepReferenceDefault": "8 tunnin vertailuarvo, kunnes tallennettuja öitä on 14.",
   "sleepReferenceCaution": "Pidempi yö ei osoita täydellistä palautumista toistuvasti lyhyiden unien jälkeen.",
   "sleepOwnModel": "Fjelian uniohjaus",
   "sleepModelMissingTime": "Nukahtamisaika puuttuu; käytössä on historiallinen vertailuarvo.",

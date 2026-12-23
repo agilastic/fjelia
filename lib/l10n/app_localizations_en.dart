@@ -11054,7 +11054,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      '8 h reference when the history does not support a longer comparison duration.';
+      '8 h reference while fewer than 14 nights are recorded.';
 
   @override
   String get sleepReferenceCaution =>

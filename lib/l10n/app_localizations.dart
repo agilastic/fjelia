@@ -19002,7 +19002,7 @@ abstract class AppLocalizations {
   /// No description provided for @sleepReferenceDefault.
   ///
   /// In en, this message translates to:
-  /// **'8 h reference when the history does not support a longer comparison duration.'**
+  /// **'8 h reference while fewer than 14 nights are recorded.'**
   String get sleepReferenceDefault;
 
   /// No description provided for @sleepReferenceCaution.

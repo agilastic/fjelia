@@ -11143,7 +11143,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      'Repère de 8 h lorsque l’historique ne justifie pas une durée de comparaison plus longue.';
+      'Repère de 8 h tant que moins de 14 nuits sont enregistrées.';
 
   @override
   String get sleepReferenceCaution =>

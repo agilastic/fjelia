@@ -11128,7 +11128,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      'Referència de 8 h si l’historial no avala una durada de comparació més llarga.';
+      'Referència de 8 h mentre hi hagi menys de 14 nits registrades.';
 
   @override
   String get sleepReferenceCaution =>

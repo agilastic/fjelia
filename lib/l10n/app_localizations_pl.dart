@@ -11151,7 +11151,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sleepReferenceDefault =>
-      '8 godz. jako punkt odniesienia, gdy historia nie uzasadnia dłuższego czasu porównania.';
+      '8 godz. jako punkt odniesienia, dopóki zapisano mniej niż 14 nocy.';
 
   @override
   String get sleepReferenceCaution =>

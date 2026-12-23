@@ -6048,7 +6048,7 @@
   "sleepReference": "SLEEP REFERENCE",
   "sleepDeviceEstimate": "DEVICE ESTIMATE",
   "sleepReferenceHistory": "Automatic comparison from {nights} previous nights; not a measured personal sleep need.",
-  "sleepReferenceDefault": "8 h reference when the history does not support a longer comparison duration.",
+  "sleepReferenceDefault": "8 h reference while fewer than 14 nights are recorded.",
   "sleepReferenceCaution": "A longer night does not establish full recovery after repeated short sleep.",
   "@sleepReferenceHistory": {
     "placeholders": {

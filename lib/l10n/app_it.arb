@@ -4688,7 +4688,7 @@
   "sleepReference": "RIFERIMENTO DEL SONNO",
   "sleepDeviceEstimate": "STIMA DEL DISPOSITIVO",
   "sleepReferenceHistory": "Confronto automatico da {nights} notti precedenti; non è un fabbisogno personale di sonno misurato.",
-  "sleepReferenceDefault": "Riferimento di 8 ore quando la cronologia non sostiene una durata di confronto maggiore.",
+  "sleepReferenceDefault": "Riferimento di 8 ore finché sono registrate meno di 14 notti.",
   "sleepReferenceCaution": "Una notte più lunga non dimostra un recupero completo dopo ripetute notti brevi.",
   "sleepOwnModel": "Orientamento del sonno Fjelia",
   "sleepModelMissingTime": "Manca l’inizio del sonno; viene usato il riferimento storico.",
