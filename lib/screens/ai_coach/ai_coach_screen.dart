@@ -64,6 +64,11 @@ class _CoachState extends ConsumerState<AiCoachScreen> {
   final input = TextEditingController();
   final scroll = ScrollController();
   final messages = <ChatMessage>[];
+
+  /// The latest answer, so the chat can show it from its first line
+  /// rather than from its end (23 Dec 2026).
+  final _answerKey = GlobalKey();
+  int? _answerIndex;
   bool sending = false;
   String? error;
 
@@ -206,11 +211,12 @@ class _CoachState extends ConsumerState<AiCoachScreen> {
             (source) => responseSource = source,
           );
       if (mounted) {
-        setState(
-          () => messages.add(
+        setState(() {
+          messages.add(
             ChatMessage(text: reply, isUser: false, source: responseSource),
-          ),
-        );
+          );
+          _answerIndex = messages.length - 1;
+        });
       }
       final recordingId = widget.contextCard?.ecgRecordingId;
       if (_saveInitialEcgSummary && recordingId != null && ecgClinicalMode) {
@@ -234,9 +240,12 @@ class _CoachState extends ConsumerState<AiCoachScreen> {
       _tick?.cancel();
       _watch.stop();
       if (mounted) {
+        final answered = error == null && _answerIndex == messages.length - 1;
         setState(() => sending = false);
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (scroll.hasClients) {
+          if (answered) {
+            _showAnswerStart();
+          } else if (scroll.hasClients) {
             scroll.animateTo(
               scroll.position.maxScrollExtent,
               duration: const Duration(milliseconds: 250),
@@ -246,6 +255,28 @@ class _CoachState extends ConsumerState<AiCoachScreen> {
         });
       }
     }
+  }
+
+  /// Scrolls so the latest answer begins at the top of the chat: a long
+  /// answer is read from its first line, not found at its end. An answer
+  /// below the built part of the list is brought in first.
+  void _showAnswerStart({bool retried = false}) {
+    if (!mounted) return;
+    final target = _answerKey.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+      return;
+    }
+    if (retried || !scroll.hasClients) return;
+    scroll.jumpTo(scroll.position.maxScrollExtent);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _showAnswerStart(retried: true),
+    );
   }
 
   /// The ECG lines for [question]: which recordings exist and, once the
@@ -486,83 +517,89 @@ class _CoachState extends ConsumerState<AiCoachScreen> {
                       );
                     }
                     final m = messages[i];
-                    return Align(
-                      alignment: m.isUser
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(14),
-                        decoration: m.isUser
-                            // Yours in the coach's gradient, the coach's
-                            // answer on a panel with its glow.
-                            ? BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    for (final c in coachGradient)
-                                      c.withValues(alpha: .2),
-                                  ],
-                                ),
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(18),
-                                  topRight: Radius.circular(18),
-                                  bottomLeft: Radius.circular(18),
-                                  bottomRight: Radius.circular(6),
-                                ),
-                                border: Border.all(
-                                  color: coachGradient.last.withValues(
-                                    alpha: .3,
+                    return KeyedSubtree(
+                      key: i == _answerIndex ? _answerKey : null,
+                      child: Align(
+                        alignment: m.isUser
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.all(14),
+                          decoration: m.isUser
+                              // Yours in the coach's gradient, the coach's
+                              // answer on a panel with its glow.
+                              ? BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      for (final c in coachGradient)
+                                        c.withValues(alpha: .2),
+                                    ],
+                                  ),
+                                  borderRadius: const BorderRadius.only(
+                                    topLeft: Radius.circular(18),
+                                    topRight: Radius.circular(18),
+                                    bottomLeft: Radius.circular(18),
+                                    bottomRight: Radius.circular(6),
+                                  ),
+                                  border: Border.all(
+                                    color: coachGradient.last.withValues(
+                                      alpha: .3,
+                                    ),
+                                  ),
+                                )
+                              : BoxDecoration(
+                                  // The glow laid onto the panel, as a
+                                  // gradient replaces the colour.
+                                  gradient: RadialGradient(
+                                    center: Alignment.topLeft,
+                                    radius: 1.6,
+                                    colors: [
+                                      Color.alphaBlend(
+                                        mint.withValues(alpha: .1),
+                                        panel,
+                                      ),
+                                      panel,
+                                    ],
+                                  ),
+                                  borderRadius: const BorderRadius.only(
+                                    topLeft: Radius.circular(18),
+                                    topRight: Radius.circular(18),
+                                    bottomLeft: Radius.circular(6),
+                                    bottomRight: Radius.circular(18),
+                                  ),
+                                  border: Border.fromBorderSide(
+                                    fjEdge(const [mint, Color(0xFF3EE0FF)]),
                                   ),
                                 ),
-                              )
-                            : BoxDecoration(
-                                // The glow laid onto the panel, as a
-                                // gradient replaces the colour.
-                                gradient: RadialGradient(
-                                  center: Alignment.topLeft,
-                                  radius: 1.6,
-                                  colors: [
-                                    Color.alphaBlend(
-                                      mint.withValues(alpha: .1),
-                                      panel,
+                          child: m.isUser
+                              ? MarkdownBody(data: m.text, selectable: true)
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MarkdownBody(
+                                      data: m.text,
+                                      selectable: true,
                                     ),
-                                    panel,
-                                  ],
-                                ),
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(18),
-                                  topRight: Radius.circular(18),
-                                  bottomLeft: Radius.circular(6),
-                                  bottomRight: Radius.circular(18),
-                                ),
-                                border: Border.fromBorderSide(
-                                  fjEdge(const [mint, Color(0xFF3EE0FF)]),
-                                ),
-                              ),
-                        child: m.isUser
-                            ? MarkdownBody(data: m.text, selectable: true)
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MarkdownBody(data: m.text, selectable: true),
-                                  if (m.source != null) ...[
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      m.source!,
-                                      style: TextStyle(
-                                        color: muted,
-                                        fontSize: 10,
-                                        fontStyle: FontStyle.italic,
+                                    if (m.source != null) ...[
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        m.source!,
+                                        style: TextStyle(
+                                          color: muted,
+                                          fontSize: 10,
+                                          fontStyle: FontStyle.italic,
+                                        ),
                                       ),
-                                    ),
+                                    ],
+                                    if (pro)
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: _CopyButton(text: m.text),
+                                      ),
                                   ],
-                                  if (pro)
-                                    Align(
-                                      alignment: Alignment.centerRight,
-                                      child: _CopyButton(text: m.text),
-                                    ),
-                                ],
-                              ),
+                                ),
+                        ),
                       ),
                     );
                   },
