@@ -770,6 +770,8 @@ class AiCoachClient {
       languageCode: activeLocale.languageCode,
       // A cloud model weaves the figures into its sentences.
       maxFigures: cloud ? briefingCloudMaxFigures : briefingMaxFigures,
+      // Each figure from the data sent along, or ordinary wording.
+      context: toonContext,
     );
     // Sessions are planned and no proposal drops one: a reply that calls the
     // day a rest day contradicts the plan, whatever else it says.
@@ -945,8 +947,8 @@ class AiCoachClient {
       // Raised when what makes an answer acceptable changes, so an answer
       // cached before is not shown again: 2, capital letters required; 3,
       // "zur Erholung" no longer denies training; 4, a cloud briefing may
-      // hold twelve figures.
-      'acceptance': 4,
+      // hold more figures; 5, each figure checked against the context.
+      'acceptance': 5,
       'cloudCredentialFingerprint': await _credentialFingerprint(
         AiProvider.freeAi,
         pro: pro,
