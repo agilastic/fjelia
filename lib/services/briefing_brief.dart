@@ -15,7 +15,7 @@ extension BriefingBriefText on BriefingBrief {
     final first = BriefingBrief.orderItem(order[0]),
         second = BriefingBrief.orderItem(order[1]);
     String name(({String sport, String minutes, int? start, int? end}) i) =>
-        '${_sportName(l, i.sport)} ${i.minutes} min';
+        '${briefSportName(l, i.sport)} ${i.minutes} min';
     String hm(int m) =>
         '${(m ~/ 60).toString().padLeft(2, '0')}:'
         '${(m % 60).toString().padLeft(2, '0')}';
@@ -131,7 +131,8 @@ extension BriefingBriefText on BriefingBrief {
   }
 }
 
-String _sportName(AppLocalizations l, String sport) =>
+/// A sport in the app language, for the briefing.
+String briefSportName(AppLocalizations l, String sport) =>
     switch (activityKind(sport)) {
       ActivityKind.running => l.running,
       ActivityKind.cycling => l.cycling,

@@ -12305,4 +12305,164 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get blIllness =>
+      'La température cutanée, la fréquence cardiaque au repos et la fréquence respiratoire ont augmenté ensemble.';
+
+  @override
+  String get blOne => 'Une valeur est en dehors de ta plage habituelle.';
+
+  @override
+  String get blOneClearly =>
+      'Une valeur est nettement en dehors de ta plage habituelle.';
+
+  @override
+  String get blTwo => 'Deux valeurs sont en dehors de ta plage habituelle.';
+
+  @override
+  String get blTwoClearly =>
+      'Deux valeurs sont nettement en dehors de ta plage habituelle.';
+
+  @override
+  String get blCombination =>
+      'Deux valeurs s\'écartent légèrement en même temps.';
+
+  @override
+  String get blTrend =>
+      'Une valeur s\'éloigne de ta plage habituelle depuis une semaine.';
+
+  @override
+  String get blTrendTwo =>
+      'Deux valeurs s\'éloignent de ta plage habituelle depuis une semaine.';
+
+  @override
+  String get blMissed => 'La séance prévue aujourd\'hui n\'a pas eu lieu.';
+
+  @override
+  String get blHarder => 'Aujourd\'hui a été nettement plus dur que prévu.';
+
+  @override
+  String blMarkerRange(
+    String marker,
+    String value,
+    String unit,
+    String low,
+    String high,
+  ) {
+    return '$marker $value $unit (normal $low–$high)';
+  }
+
+  @override
+  String blMarkerUsual(String marker, String value, String unit, String usual) {
+    return '$marker $value $unit (habituellement $usual)';
+  }
+
+  @override
+  String blMarkerWeek(String marker, String value, String unit, String usual) {
+    return '$marker moyenne sur 7 jours $value $unit (habituellement $usual)';
+  }
+
+  @override
+  String blPlanned(String sessions) {
+    return 'Prévu : $sessions.';
+  }
+
+  @override
+  String blDone(String sessions) {
+    return 'Fait : $sessions.';
+  }
+
+  @override
+  String blToday(String sessions) {
+    return 'Aujourd\'hui : $sessions';
+  }
+
+  @override
+  String get blTodayRest => 'Aujourd\'hui : jour de repos prévu';
+
+  @override
+  String get blTodayNothing => 'Aujourd\'hui : plus rien de prévu';
+
+  @override
+  String blTodayAway(String kind) {
+    return 'Aujourd\'hui : $kind, pas d\'entraînement';
+  }
+
+  @override
+  String blTodaySwap(String done, String planned) {
+    return 'Aujourd\'hui : $done au lieu de $planned';
+  }
+
+  @override
+  String blTodayDone(String sessions) {
+    return 'Aujourd\'hui : $sessions fait';
+  }
+
+  @override
+  String blTomorrow(String sessions) {
+    return 'Demain : $sessions';
+  }
+
+  @override
+  String get blTomorrowRest => 'Demain : jour de repos';
+
+  @override
+  String get blTomorrowNothing => 'Demain : rien de prévu';
+
+  @override
+  String blTomorrowAway(String kind) {
+    return 'Demain : $kind, pas d\'entraînement';
+  }
+
+  @override
+  String get blHrv => 'VFC';
+
+  @override
+  String get blRhr => 'Fréquence cardiaque au repos';
+
+  @override
+  String get blSleep => 'Sommeil';
+
+  @override
+  String get blResp => 'Fréquence respiratoire';
+
+  @override
+  String get blSkinTemp => 'Température cutanée';
+
+  @override
+  String get blSpo2 => 'Oxygène sanguin';
+
+  @override
+  String get blStress => 'Stress d\'hier';
+
+  @override
+  String get blSystolic => 'Tension artérielle';
+
+  @override
+  String get blTipIllness =>
+      'Repose-toi bien, bois suffisamment et surveille un mal de gorge ou de la fièvre.';
+
+  @override
+  String blTipBedEarlier(String minutes) {
+    return 'Couche-toi environ $minutes min plus tôt ce soir.';
+  }
+
+  @override
+  String get blTipRefuel =>
+      'Mange des glucides et des protéines dans les prochaines heures.';
+
+  @override
+  String get blTipNoCatchUp => 'Inutile de rattraper la séance.';
+
+  @override
+  String get blTipSleepRoutine => 'Couche-toi à ton heure habituelle.';
+
+  @override
+  String get blTipListenToBody =>
+      'Sois attentif à ce que tu ressens aujourd\'hui.';
+
+  @override
+  String get blTipCalmDay =>
+      'Prévois des pauses aujourd\'hui, mange et bois suffisamment.';
 }

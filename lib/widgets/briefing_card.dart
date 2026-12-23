@@ -3,6 +3,7 @@ import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
 
+import '../services/briefing_facts_text.dart' show briefingLinesOf;
 import '../services/briefing_text.dart';
 import '../config/free_ai.dart';
 
@@ -63,6 +64,15 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
         : AiBriefingPeriod.evening;
     final briefing = ref.watch(aiBriefingProvider(period));
     final source = ref.watch(aiBriefingSourceProvider(period));
+    // Everything in the normal range: no briefing, no card (the Debug tab
+    // shows the check).
+    final decision = ref.watch(briefingDecisionProvider(period));
+    if (decision != null &&
+        !decision.show &&
+        briefing.valueOrNull == null &&
+        !briefing.isLoading) {
+      return const SizedBox.shrink(key: ValueKey('briefing-hidden'));
+    }
     // Cloud consent is asked only with Cloud chosen; Local never sends.
     final cloud = ref.watch(proBriefingProvider).valueOrNull ?? false;
     if (cloud &&
@@ -81,8 +91,9 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
     final fallback = briefing.hasError;
     final raw = fallback ? summary : briefing.valueOrNull ?? summary;
     final canGenerate = briefing.valueOrNull == null || fallback;
-    // Never markdown or line breaks, also for a briefing saved earlier.
-    final text = flattenBriefing(raw);
+    // The four lines keep their breaks; anything else is one paragraph,
+    // never markdown.
+    final text = _shown(raw);
     final title = switch (period) {
       AiBriefingPeriod.morning => context.l10n.morningBriefing,
       AiBriefingPeriod.lunch => context.l10n.lunchBriefing,
@@ -131,7 +142,7 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
             ),
             text: Text(
               text,
-              maxLines: _expanded ? null : 3,
+              maxLines: _expanded ? null : (text.contains('\n') ? 6 : 3),
               overflow: _expanded ? null : TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 14, height: 1.55),
             ),
@@ -268,7 +279,7 @@ class _BriefingCardState extends ConsumerState<BriefingCard> {
               ],
             ),
             text: Text(
-              last == null ? l.coachDayEmpty : flattenBriefing(last.body),
+              last == null ? l.coachDayEmpty : _shown(last.body),
               maxLines: _expanded ? null : 3,
               overflow: _expanded ? null : TextOverflow.ellipsis,
               style: TextStyle(
@@ -418,4 +429,13 @@ class _Opens extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A briefing as shown: the four lines keep their breaks; anything else is
+/// one paragraph, never markdown.
+String _shown(String raw) {
+  final lines = briefingLinesOf(raw);
+  return lines.length == 4 || lines.length == 3
+      ? lines.join('\n')
+      : flattenBriefing(raw);
 }

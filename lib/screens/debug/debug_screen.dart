@@ -7,6 +7,7 @@ import '../../services/debug_log.dart';
 import '../../services/missed_workout_reminder_service.dart';
 import '../../widgets/app_widgets.dart';
 import '../planner/missed_workout_sheet.dart';
+import 'briefing_check_sheet.dart';
 
 class DebugScreen extends ConsumerWidget {
   const DebugScreen({super.key});
@@ -57,6 +58,13 @@ class DebugScreen extends ConsumerWidget {
               PopupMenuItem(value: 'move', child: Text('Open Move sheet')),
               PopupMenuItem(value: 'skip', child: Text('Open Skip sheet')),
             ],
+          ),
+          IconButton(
+            key: const ValueKey('debug-briefing-check'),
+            tooltip: 'Briefing check',
+            onPressed: () =>
+                showAppSheet<void>(context, const BriefingCheckSheet()),
+            icon: const Icon(Icons.rule, size: 18),
           ),
           IconButton(
             tooltip: 'Copy log',

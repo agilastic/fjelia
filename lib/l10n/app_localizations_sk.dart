@@ -12263,4 +12263,162 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get blIllness =>
+      'Teplota pokožky, pokojová tepová frekvencia a dychová frekvencia stúpli súčasne.';
+
+  @override
+  String get blOne => 'Jedna hodnota je mimo tvojho normálneho rozsahu.';
+
+  @override
+  String get blOneClearly =>
+      'Jedna hodnota je výrazne mimo tvojho normálneho rozsahu.';
+
+  @override
+  String get blTwo => 'Dve hodnoty sú mimo tvojho normálneho rozsahu.';
+
+  @override
+  String get blTwoClearly =>
+      'Dve hodnoty sú výrazne mimo tvojho normálneho rozsahu.';
+
+  @override
+  String get blCombination => 'Dve hodnoty sa súčasne mierne odchyľujú.';
+
+  @override
+  String get blTrend =>
+      'Jedna hodnota sa už týždeň vzďaľuje od tvojho normálneho rozsahu.';
+
+  @override
+  String get blTrendTwo =>
+      'Dve hodnoty sa už týždeň vzďaľujú od tvojho normálneho rozsahu.';
+
+  @override
+  String get blMissed => 'Dnešný plánovaný tréning sa neuskutočnil.';
+
+  @override
+  String get blHarder => 'Dnes to bolo výrazne náročnejšie, než bolo v pláne.';
+
+  @override
+  String blMarkerRange(
+    String marker,
+    String value,
+    String unit,
+    String low,
+    String high,
+  ) {
+    return '$marker $value $unit (normál $low–$high)';
+  }
+
+  @override
+  String blMarkerUsual(String marker, String value, String unit, String usual) {
+    return '$marker $value $unit (zvyčajne $usual)';
+  }
+
+  @override
+  String blMarkerWeek(String marker, String value, String unit, String usual) {
+    return '$marker 7-dňový priemer $value $unit (zvyčajne $usual)';
+  }
+
+  @override
+  String blPlanned(String sessions) {
+    return 'Plánované: $sessions.';
+  }
+
+  @override
+  String blDone(String sessions) {
+    return 'Hotové: $sessions.';
+  }
+
+  @override
+  String blToday(String sessions) {
+    return 'Dnes: $sessions';
+  }
+
+  @override
+  String get blTodayRest => 'Dnes: deň voľna podľa plánu';
+
+  @override
+  String get blTodayNothing => 'Dnes: už nič naplánované';
+
+  @override
+  String blTodayAway(String kind) {
+    return 'Dnes: $kind, bez tréningu';
+  }
+
+  @override
+  String blTodaySwap(String done, String planned) {
+    return 'Dnes: $done namiesto $planned';
+  }
+
+  @override
+  String blTodayDone(String sessions) {
+    return 'Dnes: $sessions hotové';
+  }
+
+  @override
+  String blTomorrow(String sessions) {
+    return 'Zajtra: $sessions';
+  }
+
+  @override
+  String get blTomorrowRest => 'Zajtra: deň voľna';
+
+  @override
+  String get blTomorrowNothing => 'Zajtra: nič naplánované';
+
+  @override
+  String blTomorrowAway(String kind) {
+    return 'Zajtra: $kind, bez tréningu';
+  }
+
+  @override
+  String get blHrv => 'HRV';
+
+  @override
+  String get blRhr => 'Pokojová tepová frekvencia';
+
+  @override
+  String get blSleep => 'Spánok';
+
+  @override
+  String get blResp => 'Dychová frekvencia';
+
+  @override
+  String get blSkinTemp => 'Teplota pokožky';
+
+  @override
+  String get blSpo2 => 'Kyslík v krvi';
+
+  @override
+  String get blStress => 'Včerajší stres';
+
+  @override
+  String get blSystolic => 'Krvný tlak';
+
+  @override
+  String get blTipIllness =>
+      'Dobre si oddýchni, dostatočne pi a sleduj bolesť hrdla alebo horúčku.';
+
+  @override
+  String blTipBedEarlier(String minutes) {
+    return 'Dnes večer choď spať asi o $minutes min skôr.';
+  }
+
+  @override
+  String get blTipRefuel =>
+      'V najbližších hodinách jedz sacharidy a bielkoviny.';
+
+  @override
+  String get blTipNoCatchUp => 'Tréning netreba nahrádzať.';
+
+  @override
+  String get blTipSleepRoutine => 'Choď spať v obvyklom čase.';
+
+  @override
+  String get blTipListenToBody => 'Dnes si všímaj, ako sa cítiš.';
+
+  @override
+  String get blTipCalmDay =>
+      'Naplánuj si dnes prestávky a dostatočne jedz a pi.';
 }

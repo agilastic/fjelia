@@ -12277,4 +12277,162 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get blIllness =>
+      'La temperatura de la piel, la frecuencia cardíaca en reposo y la frecuencia respiratoria han subido a la vez.';
+
+  @override
+  String get blOne => 'Un valor está fuera de tu rango normal.';
+
+  @override
+  String get blOneClearly =>
+      'Un valor está claramente fuera de tu rango normal.';
+
+  @override
+  String get blTwo => 'Dos valores están fuera de tu rango normal.';
+
+  @override
+  String get blTwoClearly =>
+      'Dos valores están claramente fuera de tu rango normal.';
+
+  @override
+  String get blCombination => 'Dos valores se desvían ligeramente a la vez.';
+
+  @override
+  String get blTrend =>
+      'Desde hace una semana un valor se aleja de tu rango normal.';
+
+  @override
+  String get blTrendTwo =>
+      'Desde hace una semana dos valores se alejan de tu rango normal.';
+
+  @override
+  String get blMissed => 'La sesión prevista hoy no se ha hecho.';
+
+  @override
+  String get blHarder => 'Hoy ha sido claramente más duro de lo previsto.';
+
+  @override
+  String blMarkerRange(
+    String marker,
+    String value,
+    String unit,
+    String low,
+    String high,
+  ) {
+    return '$marker $value $unit (normal $low–$high)';
+  }
+
+  @override
+  String blMarkerUsual(String marker, String value, String unit, String usual) {
+    return '$marker $value $unit (normalmente $usual)';
+  }
+
+  @override
+  String blMarkerWeek(String marker, String value, String unit, String usual) {
+    return '$marker media de 7 días $value $unit (normalmente $usual)';
+  }
+
+  @override
+  String blPlanned(String sessions) {
+    return 'Previsto: $sessions.';
+  }
+
+  @override
+  String blDone(String sessions) {
+    return 'Hecho: $sessions.';
+  }
+
+  @override
+  String blToday(String sessions) {
+    return 'Hoy: $sessions';
+  }
+
+  @override
+  String get blTodayRest => 'Hoy: día de descanso en el plan';
+
+  @override
+  String get blTodayNothing => 'Hoy: nada más previsto';
+
+  @override
+  String blTodayAway(String kind) {
+    return 'Hoy: $kind, sin entrenamiento';
+  }
+
+  @override
+  String blTodaySwap(String done, String planned) {
+    return 'Hoy: $done en lugar de $planned';
+  }
+
+  @override
+  String blTodayDone(String sessions) {
+    return 'Hoy: $sessions hecho';
+  }
+
+  @override
+  String blTomorrow(String sessions) {
+    return 'Mañana: $sessions';
+  }
+
+  @override
+  String get blTomorrowRest => 'Mañana: día de descanso';
+
+  @override
+  String get blTomorrowNothing => 'Mañana: nada previsto';
+
+  @override
+  String blTomorrowAway(String kind) {
+    return 'Mañana: $kind, sin entrenamiento';
+  }
+
+  @override
+  String get blHrv => 'VFC';
+
+  @override
+  String get blRhr => 'Frecuencia cardíaca en reposo';
+
+  @override
+  String get blSleep => 'Sueño';
+
+  @override
+  String get blResp => 'Frecuencia respiratoria';
+
+  @override
+  String get blSkinTemp => 'Temperatura de la piel';
+
+  @override
+  String get blSpo2 => 'Oxígeno en sangre';
+
+  @override
+  String get blStress => 'Estrés de ayer';
+
+  @override
+  String get blSystolic => 'Presión arterial';
+
+  @override
+  String get blTipIllness =>
+      'Descansa bien, bebe lo suficiente y vigila si aparece dolor de garganta o fiebre.';
+
+  @override
+  String blTipBedEarlier(String minutes) {
+    return 'Esta noche acuéstate unos $minutes min antes.';
+  }
+
+  @override
+  String get blTipRefuel =>
+      'Come hidratos de carbono y proteínas en las próximas horas.';
+
+  @override
+  String get blTipNoCatchUp => 'No hace falta recuperar la sesión.';
+
+  @override
+  String get blTipSleepRoutine => 'Acuéstate a tu hora habitual.';
+
+  @override
+  String get blTipListenToBody => 'Presta atención hoy a cómo te sientes.';
+
+  @override
+  String get blTipCalmDay =>
+      'Planifica pausas hoy y come y bebe lo suficiente.';
 }

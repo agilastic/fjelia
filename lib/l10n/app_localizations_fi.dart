@@ -12239,4 +12239,162 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get blIllness =>
+      'Ihon lämpötila, leposyke ja hengitystiheys ovat nousseet yhdessä.';
+
+  @override
+  String get blOne => 'Yksi arvo on normaalialueesi ulkopuolella.';
+
+  @override
+  String get blOneClearly =>
+      'Yksi arvo on selvästi normaalialueesi ulkopuolella.';
+
+  @override
+  String get blTwo => 'Kaksi arvoa on normaalialueesi ulkopuolella.';
+
+  @override
+  String get blTwoClearly =>
+      'Kaksi arvoa on selvästi normaalialueesi ulkopuolella.';
+
+  @override
+  String get blCombination => 'Kaksi arvoa poikkeaa samaan aikaan hieman.';
+
+  @override
+  String get blTrend =>
+      'Yksi arvo on viikon ajan loitonnut normaalialueeltasi.';
+
+  @override
+  String get blTrendTwo =>
+      'Kaksi arvoa on viikon ajan loitonnut normaalialueeltasi.';
+
+  @override
+  String get blMissed => 'Tämän päivän suunniteltu harjoitus jäi tekemättä.';
+
+  @override
+  String get blHarder => 'Tänään oli selvästi suunniteltua raskaampaa.';
+
+  @override
+  String blMarkerRange(
+    String marker,
+    String value,
+    String unit,
+    String low,
+    String high,
+  ) {
+    return '$marker $value $unit (normaali $low–$high)';
+  }
+
+  @override
+  String blMarkerUsual(String marker, String value, String unit, String usual) {
+    return '$marker $value $unit (yleensä $usual)';
+  }
+
+  @override
+  String blMarkerWeek(String marker, String value, String unit, String usual) {
+    return '$marker 7 päivän keskiarvo $value $unit (yleensä $usual)';
+  }
+
+  @override
+  String blPlanned(String sessions) {
+    return 'Suunniteltu: $sessions.';
+  }
+
+  @override
+  String blDone(String sessions) {
+    return 'Tehty: $sessions.';
+  }
+
+  @override
+  String blToday(String sessions) {
+    return 'Tänään: $sessions';
+  }
+
+  @override
+  String get blTodayRest => 'Tänään: lepopäivä suunnitelmassa';
+
+  @override
+  String get blTodayNothing => 'Tänään: ei enää mitään suunniteltu';
+
+  @override
+  String blTodayAway(String kind) {
+    return 'Tänään: $kind, ei harjoittelua';
+  }
+
+  @override
+  String blTodaySwap(String done, String planned) {
+    return 'Tänään: $done (suunniteltu $planned)';
+  }
+
+  @override
+  String blTodayDone(String sessions) {
+    return 'Tänään: $sessions tehty';
+  }
+
+  @override
+  String blTomorrow(String sessions) {
+    return 'Huomenna: $sessions';
+  }
+
+  @override
+  String get blTomorrowRest => 'Huomenna: lepopäivä';
+
+  @override
+  String get blTomorrowNothing => 'Huomenna: ei mitään suunniteltu';
+
+  @override
+  String blTomorrowAway(String kind) {
+    return 'Huomenna: $kind, ei harjoittelua';
+  }
+
+  @override
+  String get blHrv => 'HRV';
+
+  @override
+  String get blRhr => 'Leposyke';
+
+  @override
+  String get blSleep => 'Uni';
+
+  @override
+  String get blResp => 'Hengitystiheys';
+
+  @override
+  String get blSkinTemp => 'Ihon lämpötila';
+
+  @override
+  String get blSpo2 => 'Veren happi';
+
+  @override
+  String get blStress => 'Eilinen stressi';
+
+  @override
+  String get blSystolic => 'Verenpaine';
+
+  @override
+  String get blTipIllness =>
+      'Lepää hyvin, juo riittävästi ja seuraa kurkkukipua tai kuumetta.';
+
+  @override
+  String blTipBedEarlier(String minutes) {
+    return 'Mene tänä iltana noin $minutes min aiemmin nukkumaan.';
+  }
+
+  @override
+  String get blTipRefuel =>
+      'Syö hiilihydraatteja ja proteiinia seuraavien tuntien aikana.';
+
+  @override
+  String get blTipNoCatchUp => 'Harjoitusta ei tarvitse korvata.';
+
+  @override
+  String get blTipSleepRoutine => 'Mene nukkumaan tavalliseen aikaan.';
+
+  @override
+  String get blTipListenToBody =>
+      'Kiinnitä tänään huomiota siihen, miltä sinusta tuntuu.';
+
+  @override
+  String get blTipCalmDay => 'Pidä tänään taukoja ja syö ja juo riittävästi.';
 }

@@ -19,6 +19,7 @@ import 'ai_coach_settings.dart';
 import 'apple_coach_request.dart';
 import 'briefing_brief.dart';
 import 'briefing_consent.dart' show ProBriefing;
+import 'briefing_facts_text.dart';
 import 'briefing_text.dart';
 import 'coach_language.dart';
 import 'package:fjelia_core/services/coach_memory_context.dart';
@@ -58,6 +59,22 @@ const _afternoonUserPrompt =
 
 const _eveningUserPrompt =
     'Give me my evening briefing. Reflect on today\'s training and recovery. Check tomorrow\'s scheduled workout and tell me whether to do it as planned or adjust — based on today\'s fatigue and HRV trend. Give one sleep/recovery tip for tonight. Plain text only, no markdown, no bullet points.';
+
+/// What a model gets to phrase the four-line briefing: the facts are
+/// decided, it only words them. Raw: no other rules are added to it.
+String checkedBriefingPrompt(String language, String addressRule) =>
+    'You write the daily briefing of a training app for an endurance athlete, '
+    'in $language. $addressRule'
+    'Write exactly four lines, one short sentence each, in this order: '
+    'the verdict, why (the values exactly as given, with their normal or usual '
+    'value), the plan as given, the tip. No headings, no labels such as '
+    '"Line 1", no numbering, no bullet points, no markdown. '
+    'Use only the FACTS: no other numbers, no other values, no guesses about '
+    'causes. The plan is context only: never suggest changing, shortening, '
+    'moving, skipping or adding training. Make no diagnosis and name no '
+    'condition. Do not mention colours, scores, or abbreviations such as TSB, '
+    'ATL or CTL. Tone: neutral, clear and calm, no exclamation marks, no '
+    'praise and no warnings beyond the facts.';
 
 /// Sends one prepared prompt to the on-device model and returns its reply.
 typedef AppleSender = Future<String> Function(AppleCoachRequest request);
@@ -712,6 +729,189 @@ class AiCoachClient {
     cloudFallback: cloudFallback,
     onSource: onSource,
   );
+
+  /// The four-line briefing for [facts], which [BriefingCheck] decided: a
+  /// model phrases them in the app language, and the app writes the same
+  /// lines itself when no model can or its lines say more than the facts.
+  /// The routes are the same as for the other briefings: Fjelia AI in the
+  /// cloud when chosen, else the local model, else Apple Intelligence, the
+  /// cloud only with [cloudFallback].
+  Future<String> sendCheckedBriefing(
+    AiCoachSettings settings,
+    BriefingFacts facts, {
+    bool cloudFallback = false,
+    void Function(String source)? onSource,
+  }) async {
+    final kind = 'briefing.${facts.period}';
+    final cloudFirst = await ProBriefing.enabled();
+    if (!cloudFirst) cloudFallback = false;
+    final active = await _activePro();
+    final pro = cloudFirst || cloudFallback || !settings.onDeviceAvailable
+        ? active
+        : null;
+    final route = cloudFirst
+        ? 'Cloud first|${active == null ? 'default' : proAiModel}'
+        : settings.localModelBriefing
+        ? 'Local|${settings.model}'
+        : settings.onDeviceAvailable
+        ? 'Apple Intelligence${cloudFallback ? '|cloud' : ''}'
+        : 'rules';
+    final context = facts.toModelText();
+    final system = checkedBriefingPrompt(
+      coachLanguageName(),
+      coachAddressRule(),
+    );
+    String? generatedSource;
+    final answer = await _cachedAnswer(
+      provider: 'briefing',
+      model: route,
+      kind: kind,
+      request: {
+        'systemPrompt': system,
+        'facts': facts.toLine(),
+        'language': coachLanguageName(),
+        'cloudFallback': cloudFallback,
+        'onDeviceAvailable': settings.onDeviceAvailable,
+        // 6: four lines from the briefing check (23 Dec 2026).
+        'acceptance': 6,
+        'cloudCredentialFingerprint': await _credentialFingerprint(
+          AiProvider.freeAi,
+          pro: pro,
+        ),
+      },
+      generate: () async {
+        final text = await _writeCheckedBriefing(
+          settings,
+          facts,
+          system,
+          context,
+          kind,
+          cloudFirst: cloudFirst,
+          cloudFallback: cloudFallback,
+          onSource: (s) => generatedSource = s,
+        );
+        return AiCachedAnswer(
+          text: text,
+          source: generatedSource,
+          model: route,
+          cacheable: generatedSource != 'Cloud · FreeAI',
+        );
+      },
+    );
+    onSource?.call(answer.source ?? 'Cache · ${answer.model ?? route}');
+    return answer.text;
+  }
+
+  Future<String> _writeCheckedBriefing(
+    AiCoachSettings settings,
+    BriefingFacts facts,
+    String system,
+    String context,
+    String kind, {
+    required bool cloudFirst,
+    required bool cloudFallback,
+    required void Function(String source) onSource,
+  }) async {
+    final question =
+        'FACTS:\n$context\n\nWrite the four lines now in '
+        '${coachLanguageName()}.';
+    // Each route's lines, kept when they say what the facts say.
+    String? accept(String raw, String source) {
+      final lines = briefingLinesOf(raw);
+      final why = briefingLinesRejection(
+        raw,
+        facts,
+        languageCode: activeLocale.languageCode,
+      );
+      if (why == null) {
+        onSource(source);
+        return lines.join('\n');
+      }
+      log(
+        '[AiGeneration] briefing lines rejected kind=$kind from=$source '
+        'rule=$why lines=${lines.length}',
+      );
+      return null;
+    }
+
+    Future<String?> cloud() async {
+      try {
+        final r = await _sendBriefingCloud(
+          [ChatMessage(text: question, isUser: true)],
+          '',
+          kind,
+          '$_rawTask$system',
+        );
+        return accept(r.text, r.source);
+      } catch (e) {
+        log('[AiBriefing] cloud failed: $e');
+        return null;
+      }
+    }
+
+    if (cloudFirst) {
+      if (await cloud() case final text?) return text;
+    }
+    if (settings.localModelBriefing) {
+      try {
+        _logGeneration(AiProvider.localQwen, settings.model, kind);
+        final reply = await _localModelFor(settings.model).generate([
+          {'role': 'system', 'content': system},
+          {'role': 'user', 'content': question},
+        ], maxTokens: 220);
+        if (accept(reply, 'Lokal · ${localModelSpec(settings.model).label}')
+            case final text?) {
+          return text;
+        }
+      } catch (e) {
+        log('[AiBriefing] local model failed: $e');
+      }
+    }
+    if (settings.onDeviceAvailable) {
+      try {
+        final request = AppleCoachRequest(
+          '$system\n${coachTodayLine()}',
+          question,
+        );
+        _logGeneration(
+          AiProvider.appleIntelligence,
+          AiProvider.appleIntelligence.defaultModel,
+          kind,
+        );
+        final String reply;
+        if (_appleSender != null) {
+          reply = await _appleSender(request);
+        } else {
+          final fm = FoundationModelsFramework.instance;
+          if (!(await fm.checkAvailability()).isAvailable) {
+            throw StateError(tr.appleNotAvailableOnDevice);
+          }
+          reply = (await fm.sendPrompt(
+            request.prompt,
+            instructions: request.instructions,
+            options: GenerationOptionsRequest(
+              temperature: 0.2,
+              maximumResponseTokens: 220,
+            ),
+          )).content;
+        }
+        if (accept(reply, 'Lokal · Apple Intelligence') case final text?) {
+          return text;
+        }
+      } catch (e) {
+        log('[AiBriefing] Apple Intelligence failed: $e');
+      }
+    }
+    if (cloudFallback && !cloudFirst) {
+      if (await cloud() case final text?) return text;
+    }
+    log(
+      '[AiGeneration] fallback kind=$kind provider=fjelia '
+      'service=BriefingFacts.localText model=none verdict=${facts.verdict}',
+    );
+    onSource(briefingRulesSource);
+    return facts.localText(tr);
+  }
 
   /// One plain paragraph, or the app's own short text when the model's answer
   /// is too long, in the wrong language or just a copy of the facts.

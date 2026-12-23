@@ -95,9 +95,7 @@ void main() {
     },
   );
   testWidgets('a tap on the briefing opens it (no "read more": "…" and a '
-      'chevron) and reveals the chat button', (
-    tester,
-  ) async {
+      'chevron) and reveals the chat button', (tester) async {
     var opened = 0;
     late ProviderContainer container;
     await tester.pumpWidget(
@@ -154,4 +152,56 @@ void main() {
     );
     expect(briefingSourceLabel(en, 'Fjelia AI'), 'Fjelia AI');
   });
+
+  testWidgets('a day with everything in the normal range shows no card, '
+      'a briefing in four lines keeps its lines', (tester) async {
+    Widget app(List<Override> overrides) => ProviderScope(
+      overrides: [
+        aiCoachSettingsProvider.overrideWith(_Settings.new),
+        briefingSummaryProvider.overrideWith((ref, date) => 'Recovery 70.'),
+        ...overrides,
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: BriefingCard(openCoach: () {})),
+      ),
+    );
+    await tester.pumpWidget(
+      app([
+        aiBriefingProvider.overrideWith(
+          (ref, period) => _EmptyBriefing(ref, period),
+        ),
+        briefingDecisionProvider.overrideWith(
+          (ref, period) => (show: false, verdict: 'normal'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('briefing-hidden')), findsOneWidget);
+    expect(find.text('Recovery 70.'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      app([
+        aiBriefingProvider.overrideWith(
+          (ref, period) => _FourLines(ref, period),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('One.\nTwo.\nThree.\nFour.'), findsOneWidget);
+  });
+}
+
+class _EmptyBriefing extends _ReadyBriefing {
+  _EmptyBriefing(super.ref, super.period) {
+    state = const AsyncData(null);
+  }
+}
+
+class _FourLines extends _ReadyBriefing {
+  _FourLines(super.ref, super.period) {
+    state = const AsyncData('One.\nTwo.\nThree.\nFour.');
+  }
 }

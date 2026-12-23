@@ -20762,6 +20762,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nothing new to send} =1{1 workout sent} other{{count} workouts sent}}'**
   String workoutSendWeekDone(int count);
+
+  /// No description provided for @blIllness.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin temperature, resting heart rate and breathing rate have risen together.'**
+  String get blIllness;
+
+  /// No description provided for @blOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One value is outside your normal range.'**
+  String get blOne;
+
+  /// No description provided for @blOneClearly.
+  ///
+  /// In en, this message translates to:
+  /// **'One value is clearly outside your normal range.'**
+  String get blOneClearly;
+
+  /// No description provided for @blTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two values are outside your normal range.'**
+  String get blTwo;
+
+  /// No description provided for @blTwoClearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Two values are clearly outside your normal range.'**
+  String get blTwoClearly;
+
+  /// No description provided for @blCombination.
+  ///
+  /// In en, this message translates to:
+  /// **'Two values are slightly off at the same time.'**
+  String get blCombination;
+
+  /// No description provided for @blTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'One value has been drifting from your normal range for a week.'**
+  String get blTrend;
+
+  /// No description provided for @blTrendTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two values have been drifting from your normal range for a week.'**
+  String get blTrendTwo;
+
+  /// No description provided for @blMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s planned session did not happen.'**
+  String get blMissed;
+
+  /// No description provided for @blHarder.
+  ///
+  /// In en, this message translates to:
+  /// **'Today was clearly harder than planned.'**
+  String get blHarder;
+
+  /// No description provided for @blMarkerRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{marker} {value} {unit} (normal {low}–{high})'**
+  String blMarkerRange(
+    String marker,
+    String value,
+    String unit,
+    String low,
+    String high,
+  );
+
+  /// No description provided for @blMarkerUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'{marker} {value} {unit} (usually {usual})'**
+  String blMarkerUsual(String marker, String value, String unit, String usual);
+
+  /// No description provided for @blMarkerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{marker} 7-day mean {value} {unit} (usually {usual})'**
+  String blMarkerWeek(String marker, String value, String unit, String usual);
+
+  /// No description provided for @blPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned: {sessions}.'**
+  String blPlanned(String sessions);
+
+  /// No description provided for @blDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {sessions}.'**
+  String blDone(String sessions);
+
+  /// No description provided for @blToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {sessions}'**
+  String blToday(String sessions);
+
+  /// No description provided for @blTodayRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: rest day in the plan'**
+  String get blTodayRest;
+
+  /// No description provided for @blTodayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: nothing more planned'**
+  String get blTodayNothing;
+
+  /// No description provided for @blTodayAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {kind}, no training'**
+  String blTodayAway(String kind);
+
+  /// No description provided for @blTodaySwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {done} instead of {planned}'**
+  String blTodaySwap(String done, String planned);
+
+  /// No description provided for @blTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {sessions} done'**
+  String blTodayDone(String sessions);
+
+  /// No description provided for @blTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {sessions}'**
+  String blTomorrow(String sessions);
+
+  /// No description provided for @blTomorrowRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: rest day'**
+  String get blTomorrowRest;
+
+  /// No description provided for @blTomorrowNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: nothing planned'**
+  String get blTomorrowNothing;
+
+  /// No description provided for @blTomorrowAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {kind}, no training'**
+  String blTomorrowAway(String kind);
+
+  /// No description provided for @blHrv.
+  ///
+  /// In en, this message translates to:
+  /// **'HRV'**
+  String get blHrv;
+
+  /// No description provided for @blRhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting heart rate'**
+  String get blRhr;
+
+  /// No description provided for @blSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get blSleep;
+
+  /// No description provided for @blResp.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing rate'**
+  String get blResp;
+
+  /// No description provided for @blSkinTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin temperature'**
+  String get blSkinTemp;
+
+  /// No description provided for @blSpo2.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood oxygen'**
+  String get blSpo2;
+
+  /// No description provided for @blStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday\'s stress'**
+  String get blStress;
+
+  /// No description provided for @blSystolic.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure'**
+  String get blSystolic;
+
+  /// No description provided for @blTipIllness.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest well, drink enough and watch for a sore throat or fever.'**
+  String get blTipIllness;
+
+  /// No description provided for @blTipBedEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed about {minutes} min earlier tonight.'**
+  String blTipBedEarlier(String minutes);
+
+  /// No description provided for @blTipRefuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat carbohydrates and protein in the next few hours.'**
+  String get blTipRefuel;
+
+  /// No description provided for @blTipNoCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'No need to make up the session.'**
+  String get blTipNoCatchUp;
+
+  /// No description provided for @blTipSleepRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed at your usual time.'**
+  String get blTipSleepRoutine;
+
+  /// No description provided for @blTipListenToBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay attention to how you feel today.'**
+  String get blTipListenToBody;
+
+  /// No description provided for @blTipCalmDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan breaks today and eat and drink enough.'**
+  String get blTipCalmDay;
 }
 
 class _AppLocalizationsDelegate

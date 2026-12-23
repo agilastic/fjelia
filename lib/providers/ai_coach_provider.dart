@@ -25,6 +25,7 @@ import 'database_provider.dart';
 import 'local_model_provider.dart';
 import 'readiness_provider.dart' show morningAdaptationProvider;
 import 'sync_provider.dart' show waitForSyncToSettle;
+import '../services/briefing_check_log.dart';
 import '../services/briefing_consent.dart';
 import 'user_profile_provider.dart';
 
@@ -140,6 +141,19 @@ enum AiBriefingPeriod { morning, lunch, afternoon, evening }
 final aiBriefingSourceProvider =
     StateProvider.family<String?, AiBriefingPeriod>((ref, period) => null);
 
+/// The briefing check's results, kept 30 days for the Debug tab.
+final briefingCheckLogProvider = Provider<BriefingCheckLog>(
+  (ref) => BriefingCheckLog(),
+);
+
+/// Whether today's briefing for a period is shown, and the verdict: null
+/// until the check ran. A day with every marker in the normal range shows
+/// no briefing at all.
+final briefingDecisionProvider =
+    StateProvider.family<({bool show, String verdict})?, AiBriefingPeriod>(
+      (ref, period) => null,
+    );
+
 final aiBriefingProvider =
     StateNotifierProvider.family<
       AiBriefingNotifier,
@@ -182,7 +196,7 @@ String _briefingKey(AiBriefingPeriod period) {
       '${now.day.toString().padLeft(2, '0')}';
   // The language is part of the key: a briefing is written in one language.
   // Bump the version when prompts or deterministic readiness rules change.
-  return 'ai_briefing_${period.name}_${day}_${activeLocale.languageCode}_v12';
+  return 'ai_briefing_${period.name}_${day}_${activeLocale.languageCode}_v13';
 }
 
 String _briefingInputHashKey(AiBriefingPeriod period) =>
@@ -190,6 +204,9 @@ String _briefingInputHashKey(AiBriefingPeriod period) =>
 
 String _briefingSourceKey(AiBriefingPeriod period) =>
     '${_briefingKey(period)}_source';
+
+String _briefingDecisionKey(AiBriefingPeriod period) =>
+    '${_briefingKey(period)}_decision';
 
 /// Values that move with every sync during the day without changing what the
 /// briefing should say: the clock, today's running totals (steps, calories,
@@ -271,6 +288,16 @@ class AiBriefingNotifier extends StateNotifier<AsyncValue<String?>> {
     final source = await _storage.read(key: _briefingSourceKey(period));
     if (mounted && source != null) {
       _ref.read(aiBriefingSourceProvider(period).notifier).state = source;
+    }
+    // Today's last decision, so a normal day shows no card before the
+    // check runs again.
+    final decision = await _storage.read(key: _briefingDecisionKey(period));
+    if (mounted && decision != null && cached == null) {
+      final p = decision.split(':');
+      _ref.read(briefingDecisionProvider(period).notifier).state ??= (
+        show: p.first == 'show',
+        verdict: p.length > 1 ? p[1] : '',
+      );
     }
     if (mounted &&
         cached != null &&
@@ -396,16 +423,44 @@ class AiBriefingNotifier extends StateNotifier<AsyncValue<String?>> {
       await waitForSyncToSettle(_ref, stillWanted: () => mounted);
       if (!mounted) return;
       monitor ??= await _currentMonitor();
-      final toon = await _ref
+      final built = await _ref
           .read(aiContextToonBuilderProvider)
-          .build(
+          .buildWithCheck(
             monitor,
             raceGoals,
             weatherSummary,
             bioAge: bioAge,
             planInfo: planInfo,
           );
-      final inputHash = briefingInputHash(toon);
+      if (!mounted) return;
+      // The check decides whether there is a briefing at all, and what it
+      // says; a model only phrases it.
+      final checkPeriod = BriefingCheckPeriod.values.byName(period.name);
+      final check = built.check;
+      final decision = check.decide(checkPeriod);
+      final facts = check.facts(checkPeriod);
+      log(
+        '[BriefingCheck] ${period.name} show=${decision.show} '
+        'verdict=${decision.verdict} body=${check.bodyVerdict} '
+        'day=${check.dayVerdict} '
+        'markers=${check.markers.map((m) => '${m.id}:${m.status}${m.z == null ? '' : '(${m.z!.toStringAsFixed(1)})'}').join(',')}',
+      );
+      await _ref
+          .read(briefingCheckLogProvider)
+          .record(period.name, check, decision, facts);
+      if (!mounted) return;
+      _ref.read(briefingDecisionProvider(period).notifier).state = decision;
+      await _storage.write(
+        key: _briefingDecisionKey(period),
+        value: '${decision.show ? 'show' : 'hide'}:${decision.verdict}',
+      );
+      if (facts == null) {
+        // Everything in the normal range: no briefing. One shown earlier in
+        // this period stays until the next one.
+        state = AsyncData(previousText);
+        return;
+      }
+      final inputHash = sha256.convert(utf8.encode(facts.substance)).toString();
       final savedHash = await _storage.read(key: _briefingInputHashKey(period));
       if (!mounted) return;
       if (previousText != null && checkDataChanges && savedHash == inputHash) {
@@ -421,33 +476,12 @@ class AiBriefingNotifier extends StateNotifier<AsyncValue<String?>> {
             );
       final client = _ref.read(aiCoachClientProvider);
       String? generatedSource;
-      void recordSource(String source) => generatedSource = source;
-      final future = switch (period) {
-        AiBriefingPeriod.morning => client.sendBriefing(
-          settings,
-          toon,
-          cloudFallback: cloudConsent,
-          onSource: recordSource,
-        ),
-        AiBriefingPeriod.lunch => client.sendLunchBriefing(
-          settings,
-          toon,
-          cloudFallback: cloudConsent,
-          onSource: recordSource,
-        ),
-        AiBriefingPeriod.afternoon => client.sendAfternoonBriefing(
-          settings,
-          toon,
-          cloudFallback: cloudConsent,
-          onSource: recordSource,
-        ),
-        AiBriefingPeriod.evening => client.sendEveningBriefing(
-          settings,
-          toon,
-          cloudFallback: cloudConsent,
-          onSource: recordSource,
-        ),
-      };
+      final future = client.sendCheckedBriefing(
+        settings,
+        facts,
+        cloudFallback: cloudConsent,
+        onSource: (source) => generatedSource = source,
+      );
       // The cloud may write it first (and the device after a failure).
       final timeout =
           settings.onDeviceAvailable &&
