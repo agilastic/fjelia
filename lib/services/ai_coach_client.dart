@@ -722,7 +722,12 @@ class AiCoachClient {
     required String source,
     void Function(String source)? onSource,
   }) {
-    final (text: accepted, why: why) = _acceptBriefing(raw, toonContext, kind);
+    final (text: accepted, why: why) = _acceptBriefing(
+      raw,
+      toonContext,
+      kind,
+      cloud: source.startsWith('Cloud'),
+    );
     if (accepted != null) {
       onSource?.call(source);
       return accepted;
@@ -752,8 +757,9 @@ class AiCoachClient {
   ({String? text, String? why}) _acceptBriefing(
     String raw,
     String toonContext,
-    String kind,
-  ) {
+    String kind, {
+    bool cloud = false,
+  }) {
     final text = flattenBriefing(raw);
     final brief = BriefingBrief.parse(toonContext);
     final schedule = brief?.plannedTodaySentence(tr);
@@ -762,6 +768,8 @@ class AiCoachClient {
     final rejection = briefingRejection(
       text,
       languageCode: activeLocale.languageCode,
+      // A cloud model weaves the figures into its sentences.
+      maxFigures: cloud ? briefingCloudMaxFigures : briefingMaxFigures,
     );
     // Sessions are planned and no proposal drops one: a reply that calls the
     // day a rest day contradicts the plan, whatever else it says.
@@ -936,8 +944,9 @@ class AiCoachClient {
       'onDeviceAvailable': settings.onDeviceAvailable,
       // Raised when what makes an answer acceptable changes, so an answer
       // cached before is not shown again: 2, capital letters required; 3,
-      // "zur Erholung" no longer denies training.
-      'acceptance': 3,
+      // "zur Erholung" no longer denies training; 4, a cloud briefing may
+      // hold twelve figures.
+      'acceptance': 4,
       'cloudCredentialFingerprint': await _credentialFingerprint(
         AiProvider.freeAi,
         pro: pro,
