@@ -146,8 +146,10 @@ Future<int> deleteBtwopDataBefore(
 /// Raised whenever how the strap's nights are worked out changes: a new
 /// version computes every night once more. 2: the strap's steps per day.
 /// 3: its blood oxygen per night. 4: its stress per day. 5: its breathing
-/// rate per night, and a night ends 10 min after the staged wake-up.
-const btwopNightsAlgoVersion = 5;
+/// rate per night, and a night ends 10 min after the staged wake-up. 6: a
+/// day's stress and steps from that day's records, calm outside the staged
+/// sleep.
+const btwopNightsAlgoVersion = 6;
 
 const _source = 'whoop';
 const _derivation = 'nights';
@@ -303,6 +305,19 @@ Future<int> _importNights(
         );
   bool inCovered(DateTime day) =>
       inOpen(day) && (kept == null || day.isAfter(kept));
+  // A day's own values (stress, steps) need only that day's records: only
+  // the day of the last removed record is partly gone. The night rule above
+  // also kept out the day after, so today, every day anew as the removal
+  // moved on, had no stress and no steps from the strap (23 Dec 2026).
+  final prunedDay = pruned == null
+      ? null
+      : DateTime(
+          pruned.toLocal().year,
+          pruned.toLocal().month,
+          pruned.toLocal().day,
+        );
+  bool dayCovered(DateTime day) =>
+      inOpen(day) && (prunedDay == null || day.isAfter(prunedDay));
   final prior = open == null
       ? const <double>[]
       : [
@@ -436,7 +451,7 @@ Future<int> _importNights(
     (calmByDay[DateTime(local.year, local.month, local.day)] ??= []).add(b);
   }
   for (final e in calmByDay.entries) {
-    if (!inCovered(e.key)) continue;
+    if (!dayCovered(e.key)) continue;
     final day = e.key, next = DateTime(day.year, day.month, day.day + 1);
     final nights =
         await (db.select(db.hrvNightSources)
@@ -479,7 +494,7 @@ Future<int> _importNights(
       ? null
       : DateTime(first.year, first.month, first.day);
   for (final e in read.steps.entries) {
-    if (!inCovered(e.key) || e.key == firstDay) continue;
+    if (!dayCovered(e.key) || e.key == firstDay) continue;
     await db.saveDeviceDay(e.key, _source, {'steps': e.value.toDouble()});
     await db.deriveWellnessDay(e.key);
   }
@@ -639,7 +654,14 @@ _readNights(
     ),
     sleeps: sleeps,
     steps: btwopDailySteps(records),
-    calm: btwopCalmBlocks(records),
+    // Awake is outside the staged nights, not the strap's own state.
+    calm: btwopCalmBlocks(
+      records,
+      sleeps: [
+        for (final s in sleeps)
+          (s.data.sleepStart ?? s.start, s.data.sleepEnd ?? s.end),
+      ],
+    ),
     firstAt: records.isEmpty
         ? null
         : records
