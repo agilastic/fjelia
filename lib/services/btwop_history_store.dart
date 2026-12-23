@@ -25,11 +25,7 @@ Future<Directory> btwopHistoryDirectory() async => Directory(
 
 abstract class BtwopHistorySink {
   /// Completion means raw bytes and decoded samples are durable, so an ACK is safe.
-  Future<int> save(
-    BtwopDevice device,
-    List<BtwopPacket> packets,
-    DateTime now,
-  );
+  Future<int> save(BtwopDevice device, List<BtwopPacket> packets, DateTime now);
 }
 
 /// Raw history is kept losslessly in app-private storage, including unknown
@@ -627,6 +623,8 @@ _readNights(
       records,
       now: clock,
       windows: windows,
+      // The staged wake-ups end a night the strap's state still holds.
+      wakes: [for (final s in sleeps) s.data.sleepEnd ?? s.end],
       priorSkins: priorSkins.length > btwopSkinBaselineNights
           ? priorSkins.sublist(priorSkins.length - btwopSkinBaselineNights)
           : priorSkins,
