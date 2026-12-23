@@ -8,6 +8,7 @@ import '../providers/day_data_provider.dart';
 
 import 'app_widgets.dart';
 import '../providers/heart_rate_provider.dart';
+import 'hr_day_sparkline.dart';
 import 'hr_timeline_plot.dart';
 
 import 'package:intl/intl.dart';
@@ -57,13 +58,10 @@ class HrTimelineCard extends ConsumerWidget {
                           style: TextStyle(fontSize: 10, color: muted),
                         ),
                       )
-                    : HrTimelinePlot(
+                    : HrDaySparkline(
                         points: points,
                         date: shownDate,
                         activities: activities,
-                        average: avg,
-                        compact: true,
-                        height: 44,
                       ),
               ),
               const SizedBox(width: 14),
