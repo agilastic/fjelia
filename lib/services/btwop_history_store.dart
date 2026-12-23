@@ -145,8 +145,9 @@ Future<int> deleteBtwopDataBefore(
 
 /// Raised whenever how the strap's nights are worked out changes: a new
 /// version computes every night once more. 2: the strap's steps per day.
-/// 3: its blood oxygen per night. 4: its stress per day.
-const btwopNightsAlgoVersion = 4;
+/// 3: its blood oxygen per night. 4: its stress per day. 5: its breathing
+/// rate per night, and a night ends 10 min after the staged wake-up.
+const btwopNightsAlgoVersion = 5;
 
 const _source = 'whoop';
 const _derivation = 'nights';
@@ -350,7 +351,8 @@ Future<int> _importNights(
     if (hrv == null &&
         n.restingHr == null &&
         n.skinTempDelta == null &&
-        n.spo2 == null) {
+        n.spo2 == null &&
+        n.respiration == null) {
       continue;
     }
     await db.upsertHrv(
@@ -360,6 +362,7 @@ Future<int> _importNights(
         restingHeartRate: Value.absentIfNull(n.restingHr?.round()),
         skinTempDelta: Value.absentIfNull(n.skinTempDelta),
         spo2: Value.absentIfNull(n.spo2),
+        respirationRate: Value.absentIfNull(n.respiration),
         source: const Value(_source),
       ),
     );
@@ -372,13 +375,18 @@ Future<int> _importNights(
     if (n.spo2Min case final low?) {
       await db.saveDeviceNight(n.day, _source, {'spo2_min': low});
     }
+    // Breathing rate from the beat intervals (rsa_respiration.dart).
+    if (n.respiration case final breaths?) {
+      await db.saveDeviceNight(n.day, _source, {'respiration_rate': breaths});
+    }
     log(
       '[Btwop] night ${n.day.toIso8601String().substring(0, 10)}: '
       'HRV ${hrv?.rmssd.toStringAsFixed(0) ?? '–'} ms, resting '
       '${n.restingHr?.toStringAsFixed(0) ?? '–'} bpm, skin '
       '${n.skinTempC?.toStringAsFixed(2) ?? '–'} °C, SpO2 '
       '${n.spo2?.toStringAsFixed(1) ?? '–'} % (lowest '
-      '${n.spo2Min?.toStringAsFixed(0) ?? '–'})'
+      '${n.spo2Min?.toStringAsFixed(0) ?? '–'}), breathing '
+      '${n.respiration?.toStringAsFixed(1) ?? '–'}/min'
       '${n.skinTempDelta == null ? '' : ' (${n.skinTempDelta! >= 0 ? '+' : ''}${n.skinTempDelta!.toStringAsFixed(2)})'}',
     );
     saved++;
