@@ -4868,6 +4868,8 @@
   "myWhooshCredentialsInfo": "As credenciais da MyWhoosh são guardadas encriptadas no teu dispositivo. A Fjelia lê as tuas saídas diretamente da MyWhoosh, através da interface da app MyWhoosh. A Fjelia não tem ligação à MyWhoosh.",
   "myWhooshTile": "Saídas indoor",
   "myWhooshSignedInElsewhere": "A MyWhoosh permite uma sessão por conta e tens sessão iniciada noutro dispositivo. Fecha lá a MyWhoosh (termina sessão se for preciso) e tenta novamente.",
+  "syncSignInAgain": "{platform}: inicia sessão novamente em Definições → Ligações.",
+  "syncPlatformFailed": "{platform}: não foi possível carregar nada. A Fjelia tenta novamente na próxima sincronização.",
   "openActivity": "Abrir atividade",
   "shareWorkout": "Partilhar treino",
   "shareFitFile": "Partilhar como ficheiro FIT",

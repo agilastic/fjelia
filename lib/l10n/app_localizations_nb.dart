@@ -8241,6 +8241,16 @@ class AppLocalizationsNb extends AppLocalizations {
       'MyWhoosh tillater bare én økt per konto, og du er logget inn på en annen enhet. Lukk MyWhoosh der (logg ut om nødvendig), og prøv igjen.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: logg inn på nytt under Innstillinger → Tilkoblinger.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: ingenting kunne lastes inn. Fjelia prøver igjen ved neste synkronisering.';
+  }
+
+  @override
   String get openActivity => 'Åpne aktivitet';
 
   @override

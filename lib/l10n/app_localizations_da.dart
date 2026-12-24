@@ -8239,6 +8239,16 @@ class AppLocalizationsDa extends AppLocalizations {
       'MyWhoosh tillader kun én session pr. konto, og du er logget ind på en anden enhed. Luk MyWhoosh der (log ud om nødvendigt), og prøv igen.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: log ind igen under Indstillinger → Forbindelser.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: intet kunne hentes. Fjelia prøver igen ved næste synkronisering.';
+  }
+
+  @override
   String get openActivity => 'Åbn aktivitet';
 
   @override

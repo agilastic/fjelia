@@ -8,8 +8,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import 'source_priority_service.dart';
 
 class _DayActivity {
@@ -28,6 +30,9 @@ class SuuntoSyncResult {
   int recovery = 0;
   int workouts = 0;
   String? error;
+
+  /// Suunto no longer accepts the session.
+  bool authError = false;
 }
 
 class _SuuntoAuth {
@@ -83,6 +88,15 @@ class SuuntoService {
     return auth != null && !auth.isExpired;
   }
 
+  /// The session ran out in the last week: said until the athlete signs in
+  /// again, then left alone; they may not want Suunto any more.
+  Future<bool> get expiredLately async {
+    final auth = await _loadAuth();
+    if (auth == null || !auth.isExpired) return false;
+    final since = DateTime.now().millisecondsSinceEpoch - auth.timestampMs;
+    return since < const Duration(days: 37).inMilliseconds;
+  }
+
   Future<String?> get connectedEmail async {
     final auth = await _loadAuth();
     return auth?.email ?? auth?.phoneNumber;
@@ -123,10 +137,10 @@ class SuuntoService {
           json is Map &&
           (json['result'] == 'ok' || (json['status'] as num? ?? 400) < 400);
       if (!ok) {
-        log('[Suunto] SMS request failed: ${response.body}');
+        log('[Suunto] SMS request failed: HTTP ${response.statusCode}');
         return false;
       }
-      log('[Suunto] SMS sent to $phone');
+      log('[Suunto] SMS sent');
       return true;
     } catch (e) {
       log('[Suunto] SMS request exception: $e');
@@ -142,7 +156,8 @@ class SuuntoService {
         headers: _preAuthHeaders(phone),
         body: jsonEncode({'phonenumber': phone, 'pin': pin}),
       );
-      log('[Suunto] PIN verify HTTP ${response.statusCode}: ${response.body}');
+      // The answer is the session key itself: never logged.
+      log('[Suunto] PIN verify HTTP ${response.statusCode}');
       final body = response.body.trim();
       String? key;
       if (body.startsWith('{')) {
@@ -223,11 +238,12 @@ class SuuntoService {
     _SuuntoAuth auth,
     String kind,
     DateTime since,
+    SuuntoSyncResult r,
   ) async {
-    final uri = Uri.parse(
-      'https://247.sports-tracker.com/v1/$kind/export',
-    ).replace(queryParameters: {'since': '${since.millisecondsSinceEpoch}'});
+    final uri = Uri.parse('https://247.sports-tracker.com/v1/$kind/export')
+        .replace(queryParameters: {'since': '${since.millisecondsSinceEpoch}'});
     final response = await _http.get(uri, headers: _headers(auth));
+    if (response.statusCode == 401) r.authError = true;
     if (response.statusCode != 200) {
       throw Exception('$kind HTTP ${response.statusCode}');
     }
@@ -251,6 +267,8 @@ class SuuntoService {
       final response = await _http.get(uri, headers: _headers(auth));
       if (response.statusCode != 200) {
         log('[Suunto] workouts HTTP ${response.statusCode}');
+        if (response.statusCode == 401) r.authError = true;
+        r.error ??= 'workouts HTTP ${response.statusCode}';
         return;
       }
       final decoded = jsonDecode(response.body);
@@ -350,7 +368,7 @@ class SuuntoService {
     DateTime since,
   ) async {
     try {
-      final entries = await _export(auth, 'recovery', since);
+      final entries = await _export(auth, 'recovery', since, r);
       // Keep the latest entry per day.
       final latest = <DateTime, Map<String, dynamic>>{};
       for (final e in entries) {
@@ -395,7 +413,7 @@ class SuuntoService {
     DateTime since,
   ) async {
     try {
-      final entries = await _export(auth, 'activity', since);
+      final entries = await _export(auth, 'activity', since, r);
       final days = <DateTime, _DayActivity>{};
       final timedHr = <TimedHeartRate>[];
       for (final e in entries) {
@@ -467,7 +485,7 @@ class SuuntoService {
     DateTime since,
   ) async {
     try {
-      final entries = await _export(auth, 'sleep', since);
+      final entries = await _export(auth, 'sleep', since, r);
       // Longest sleep per day.
       final best = <DateTime, Map<String, dynamic>>{};
       for (final e in entries) {

@@ -8271,6 +8271,16 @@ class AppLocalizationsSk extends AppLocalizations {
       'MyWhoosh povoľuje len jednu reláciu na účet a si prihlásený na inom zariadení. Zatvor tam MyWhoosh (v prípade potreby sa odhlás) a skús to znova.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: prihláste sa znova v časti Nastavenia → Pripojenia.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: nepodarilo sa nič načítať. Fjelia to skúsi znova pri ďalšej synchronizácii.';
+  }
+
+  @override
   String get openActivity => 'Otvoriť aktivitu';
 
   @override

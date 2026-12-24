@@ -8316,6 +8316,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'MyWhoosh n\'autorise qu\'une session par compte et tu es connecté sur un autre appareil. Ferme MyWhoosh là-bas (déconnecte-toi si besoin), puis réessaie.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform : reconnectez-vous dans Réglages → Connexions.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform : rien n\'a pu être chargé. Fjelia réessaiera à la prochaine synchronisation.';
+  }
+
+  @override
   String get openActivity => 'Ouvrir l\'activité';
 
   @override

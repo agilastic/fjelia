@@ -13,10 +13,23 @@ abstract class DebugLog {
   static List<String> get lines => List<String>.unmodifiable(_lines);
 
   static void add(String message) {
-    _lines.add('${_timestamp()}  $message');
+    _lines.add('${_timestamp()}  ${withoutSecrets(message)}');
     if (_lines.length > _maxLines) _lines.removeAt(0);
     _controller.add(List<String>.unmodifiable(_lines));
   }
+
+  static final _email = RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+');
+  static final _secret = RegExp(
+    r'''\b((?:access|refresh|id)?_?token|session_?key|password|authorization)(["']?\s*[:=]\s*["']?)(?:(?:Bearer|Basic)\s+)?[^\s"',}&]+''',
+    caseSensitive: false,
+  );
+
+  /// The last guard for a log that can go out with a bug report: mail
+  /// addresses, tokens and passwords a line holds after all are blanked.
+  /// What is known to hold them is not logged in the first place.
+  static String withoutSecrets(String line) => line
+      .replaceAll(_email, '<email>')
+      .replaceAllMapped(_secret, (m) => '${m[1]}${m[2]}<hidden>');
 
   static void clear() {
     _lines.clear();

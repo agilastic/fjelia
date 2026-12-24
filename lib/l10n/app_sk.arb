@@ -3896,6 +3896,8 @@
   "myWhooshCredentialsInfo": "Prihlasovacie údaje MyWhoosh sú uložené šifrovane v tvojom zariadení. Fjelia číta jazdy priamo z MyWhoosh cez rozhranie aplikácie MyWhoosh. Fjelia nie je prepojená so spoločnosťou MyWhoosh.",
   "myWhooshTile": "Indoor jazdy",
   "myWhooshSignedInElsewhere": "MyWhoosh povoľuje len jednu reláciu na účet a si prihlásený na inom zariadení. Zatvor tam MyWhoosh (v prípade potreby sa odhlás) a skús to znova.",
+  "syncSignInAgain": "{platform}: prihláste sa znova v časti Nastavenia → Pripojenia.",
+  "syncPlatformFailed": "{platform}: nepodarilo sa nič načítať. Fjelia to skúsi znova pri ďalšej synchronizácii.",
   "openActivity": "Otvoriť aktivitu",
   "shareWorkout": "Zdieľať tréning",
   "shareFitFile": "Zdieľať ako súbor FIT",

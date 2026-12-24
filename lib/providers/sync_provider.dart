@@ -6,15 +6,18 @@ import 'weather_radar_provider.dart';
 
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:io';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../services/ai_context_toon_builder.dart';
+import '../l10n/l10n_ext.dart' show tr;
 import '../services/briefing_consent.dart';
 import '../services/health_connect_service.dart' show HealthAccess;
+import '../services/online_check.dart';
+import '../services/platform_problem.dart';
 import '../services/sync_service.dart';
 import '../services/workout_background.dart';
 import '../services/widget_data_service.dart';
@@ -103,20 +106,6 @@ SyncPlan syncPlan({required bool online, required bool hiloPaired}) => (
   historyDownload: online,
   onPhone: true,
 );
-
-Future<bool> _hasInternet() async {
-  try {
-    final socket = await Socket.connect(
-      '8.8.8.8',
-      53,
-      timeout: const Duration(seconds: 3),
-    );
-    socket.destroy();
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
 
 /// Starts the history import (a year of activities from every connected
 /// platform). Onboarding calls it once the accounts are connected, so the
@@ -437,7 +426,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // Without a network (flight mode) only what needs one is skipped: the
     // Bluetooth devices, Apple Health and everything worked out on the phone
     // go on as usual.
-    final online = await _hasInternet();
+    final online = await hasInternet();
     log('[Sync] internet: $online');
     final hilo = activeHiloBleService;
     final plan = syncPlan(
@@ -459,15 +448,29 @@ class SyncNotifier extends StateNotifier<SyncState> {
 
     final sleepPriority = await priorityForGroup(SourceGroup.sleep);
 
+    // What the athlete has to know about a platform joins the errors shown.
+    void tell(String? problem) {
+      if (problem != null) result.errors.add(problem);
+    }
+
+    // The keychain of a locked phone is no failure of the platform.
+    void failed(String platform, Object e) {
+      log('[Sync] $platform error: $e');
+      if (e is! PlatformException) {
+        tell(platformProblem(tr, platform, error: '$e'));
+      }
+    }
+
     Future<void> polar() async {
       final s = _ref.read(polarServiceProvider);
       try {
         // Inside: with the phone locked the keychain may refuse, which
         // must cost this platform only, not the whole sync.
         if (!await s.isConnected) return;
-        await s.sync(days: 7);
+        final r = await s.sync(days: 7);
+        tell(polarProblem(tr, r));
       } catch (e) {
-        log('[Sync] Polar error: $e');
+        failed('Polar', e);
       }
       // Keeps this iPhone registered for "new Polar workout" pushes.
       unawaited(_ref.read(polarPushServiceProvider).register());
@@ -476,10 +479,14 @@ class SyncNotifier extends StateNotifier<SyncState> {
     Future<void> suunto() async {
       final s = _ref.read(suuntoServiceProvider);
       try {
-        if (!await s.isConnected) return;
-        await s.sync(days: 7);
+        if (!await s.isConnected) {
+          tell(platformProblem(tr, 'Suunto', signIn: await s.expiredLately));
+          return;
+        }
+        final r = await s.sync(days: 7);
+        tell(suuntoProblem(tr, r));
       } catch (e) {
-        log('[Sync] Suunto error: $e');
+        failed('Suunto', e);
       }
     }
 
@@ -489,8 +496,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
         if (!await s.isConnected) return;
         final r = await s.sync(days: 7);
         state = state.copyWith(myWhooshAuthError: r.authError);
+        tell(myWhooshProblem(tr, r));
       } catch (e) {
-        log('[Sync] MyWhoosh error: $e');
+        failed('MyWhoosh', e);
       }
     }
 
@@ -498,9 +506,10 @@ class SyncNotifier extends StateNotifier<SyncState> {
       final s = _ref.read(corosServiceProvider);
       try {
         if (!await s.isConnected && !await s.healthConnected) return;
-        await s.sync(days: 7);
+        final r = await s.sync(days: 7);
+        tell(corosProblem(tr, r));
       } catch (e) {
-        log('[Sync] Coros error: $e');
+        failed('COROS', e);
       }
     }
 
@@ -750,7 +759,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       log('[Sync] Aktiia BLE refresh already in progress — skipping');
       return false;
     }
-    if (!await _hasInternet()) {
+    if (!await hasInternet()) {
       log('[Sync] offline — skipping Aktiia refresh after BLE upload');
       return false;
     }
@@ -1022,7 +1031,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
     } else if (force) {
       log('[HistoricSync] manual force — bypassing date guard');
     }
-    if (!await _hasInternet()) {
+    if (!await hasInternet()) {
       log('[HistoricSync] offline — skipped');
       return;
     }
@@ -1092,14 +1101,15 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       Future<void> integration(
         String name,
         Future<bool> connected,
-        Future<void> Function() run,
+        // Returns what went wrong, null when all is well.
+        Future<String?> Function() run,
       ) async {
         if (!await connected) return;
         log('[HistoricSync] $name ${days}d sync');
         _phase('$name: activities and health data…');
         try {
-          await run();
-          _completed('$name: activities and health data');
+          final problem = await run();
+          _completed(problem ?? '$name: activities and health data');
         } catch (e) {
           log('[HistoricSync] $name error: $e');
           _completed('$name: failed — $e');
@@ -1112,10 +1122,10 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       final myWhoosh = _ref.read(myWhooshServiceProvider);
       await Future.wait([
         integration('Polar', polar.isConnected, () async {
-          await polar.sync(days: days);
+          final problem = polarProblem(tr, await polar.sync(days: days));
           // AccessLink only reaches back 30 days; an optional Flow login reads
           // the older sessions during this one-time history import.
-          if (!await polar.hasFlowLogin) return;
+          if (!await polar.hasFlowLogin) return problem;
           _phase('Polar: older sessions from Flow…');
           try {
             final n = await polar.importFlowHistory(
@@ -1127,17 +1137,22 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
             log('[HistoricSync] Polar Flow error: $e');
             _completed('Polar Flow: older sessions failed — $e');
           }
+          return problem;
         }),
         integration(
           'Suunto',
           suunto.isConnected,
-          () => suunto.sync(days: days),
+          () async => suuntoProblem(tr, await suunto.sync(days: days)),
         ),
-        integration('Coros', coros.isConnected, () => coros.sync(days: days)),
+        integration(
+          'COROS',
+          coros.isConnected,
+          () async => corosProblem(tr, await coros.sync(days: days)),
+        ),
         integration(
           'MyWhoosh',
           myWhoosh.isConnected,
-          () => myWhoosh.sync(days: days),
+          () async => myWhooshProblem(tr, await myWhoosh.sync(days: days)),
         ),
       ]);
       log('[HistoricSync] done — garmin=$garmin bp=$bp');

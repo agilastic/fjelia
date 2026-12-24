@@ -8308,6 +8308,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'A MyWhoosh permite uma sessão por conta e tens sessão iniciada noutro dispositivo. Fecha lá a MyWhoosh (termina sessão se for preciso) e tenta novamente.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: inicia sessão novamente em Definições → Ligações.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: não foi possível carregar nada. A Fjelia tenta novamente na próxima sincronização.';
+  }
+
+  @override
   String get openActivity => 'Abrir atividade';
 
   @override

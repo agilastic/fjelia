@@ -8319,6 +8319,16 @@ class AppLocalizationsPl extends AppLocalizations {
       'MyWhoosh pozwala na jedną sesję na konto, a Ty jesteś zalogowany na innym urządzeniu. Zamknij tam MyWhoosh (w razie potrzeby się wyloguj) i spróbuj ponownie.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: zaloguj się ponownie w Ustawienia → Połączenia.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: nie udało się nic pobrać. Fjelia spróbuje ponownie przy następnej synchronizacji.';
+  }
+
+  @override
   String get openActivity => 'Otwórz aktywność';
 
   @override

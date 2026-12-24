@@ -14321,6 +14321,18 @@ abstract class AppLocalizations {
   /// **'MyWhoosh allows one session per account and you are signed in on another device. Close MyWhoosh there (sign out if needed), then try again.'**
   String get myWhooshSignedInElsewhere;
 
+  /// No description provided for @syncSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'{platform}: please sign in again under Settings → Connections.'**
+  String syncSignInAgain(String platform);
+
+  /// No description provided for @syncPlatformFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{platform}: nothing could be loaded. Fjelia tries again with the next sync.'**
+  String syncPlatformFailed(String platform);
+
   /// No description provided for @openActivity.
   ///
   /// In en, this message translates to:

@@ -41,6 +41,9 @@ class PolarSyncResult {
   int hrv;
   int daily;
   String? error;
+
+  /// Polar no longer accepts the login.
+  bool authError = false;
 }
 
 class _PolarUser {
@@ -507,7 +510,7 @@ class PolarService {
       } catch (e) {
         log('[Polar] user registration error: $e');
       }
-      log('[Polar] auth OK — userId=$userId');
+      log('[Polar] auth OK');
       return true;
     } catch (e) {
       log('[Polar] token exchange error: $e');
@@ -530,10 +533,11 @@ class PolarService {
       log('[Polar] not connected — skipping sync');
       return result;
     }
+    _refused = _renewalFailed = false;
     await _refreshIfNeeded();
     final to = DateTime.now();
     final from = to.subtract(Duration(days: days));
-    log('[Polar] sync ${dayKey(from)} → ${dayKey(to)} userId=${user.userId}');
+    log('[Polar] sync ${dayKey(from)} → ${dayKey(to)}');
     await Future.wait([
       _syncExercises(result),
       _syncSleep(result, from, to),
@@ -541,12 +545,23 @@ class PolarService {
       _syncDailyActivity(result, from, to),
       _syncPhysicalInfo(),
     ]);
+    if (_refused) {
+      // A renewal that did not get through (no network, Polar down) is not
+      // a login to repeat.
+      result.authError = !_renewalFailed;
+      result.error ??= 'Polar refused the login.';
+    }
     log(
       '[Polar] done — exercises=${result.exercises} sleep=${result.sleep} '
       'hrv=${result.hrv} daily=${result.daily}',
     );
     return result;
   }
+
+  /// In the running sync: Polar refused the access token (401; a 403 is
+  /// about one kind of data the athlete did not share), and the renewal
+  /// failed for another reason than being refused.
+  bool _refused = false, _renewalFailed = false;
 
   Future<Map<String, String>> _headers() async {
     final token = await oauthTokenStore.load(_source);
@@ -571,6 +586,7 @@ class PolarService {
       );
       if (response.statusCode != 200) {
         log('[Polar] token refresh failed: ${response.statusCode}');
+        _renewalFailed = !{400, 401}.contains(response.statusCode);
         return false;
       }
       final json = jsonDecode(response.body) as Map<String, dynamic>;
@@ -588,6 +604,7 @@ class PolarService {
       return true;
     } catch (e) {
       log('[Polar] token refresh error: $e');
+      _renewalFailed = true;
       return false;
     }
   }
@@ -602,11 +619,12 @@ class PolarService {
         .get(uri, headers: await _headers())
         .timeout(_timeout);
     if (response.statusCode == 401 || response.statusCode == 403) {
-      log('[Polar] $path auth error ${response.statusCode}: ${response.body}');
+      if (response.statusCode == 401) _refused = true;
+      log('[Polar] $path auth error ${response.statusCode}');
       return null;
     }
     if (response.statusCode != 200) {
-      log('[Polar] $path HTTP ${response.statusCode}: ${response.body}');
+      log('[Polar] $path HTTP ${response.statusCode}');
       return null;
     }
     final decoded = jsonDecode(response.body);
@@ -660,9 +678,8 @@ class PolarService {
           .get(uri, headers: await _headers())
           .timeout(_timeout);
       if (response.statusCode == 401 || response.statusCode == 403) {
-        log(
-          '[Polar] /exercises auth error ${response.statusCode}: ${response.body}',
-        );
+        if (response.statusCode == 401) _refused = true;
+        log('[Polar] /exercises auth error ${response.statusCode}');
         return;
       }
       if (response.statusCode == 404) {
@@ -675,9 +692,6 @@ class PolarService {
         return;
       }
       final body = response.body;
-      log(
-        '[Polar] /exercises raw: ${body.length > 1000 ? body.substring(0, 1000) : body}',
-      );
       final items = _listFrom(jsonDecode(body), 'exercises');
       log('[Polar] /exercises parsed: ${items.length} items');
       for (final e in items) {
@@ -1161,15 +1175,12 @@ class PolarService {
       final response = await _http
           .get(uri, headers: await _headers())
           .timeout(_timeout);
+      if (response.statusCode == 401) _refused = true;
       if (response.statusCode != 200) {
         result.error = '/users/activities HTTP ${response.statusCode}';
         return;
       }
       final body = response.body;
-      log(
-        '[Polar] /users/activities raw: '
-        '${body.length > 600 ? body.substring(0, 600) : body}',
-      );
       final items = _listFrom(jsonDecode(body), 'activities');
       log('[Polar] /users/activities parsed: ${items.length} items');
       for (final a in items) {

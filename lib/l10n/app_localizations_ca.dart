@@ -8298,6 +8298,16 @@ class AppLocalizationsCa extends AppLocalizations {
       'MyWhoosh només permet una sessió per compte i has iniciat sessió en un altre dispositiu. Tanca MyWhoosh allà (tanca la sessió si cal) i torna-ho a provar.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: torna a iniciar la sessió a Configuració → Connexions.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: no s\'ha pogut carregar res. Fjelia ho tornarà a provar a la pròxima sincronització.';
+  }
+
+  @override
   String get openActivity => 'Obre l\'activitat';
 
   @override

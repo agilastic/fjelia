@@ -6,7 +6,9 @@ import 'package:http/http.dart' as http;
 
 import '../api/mywhoosh_client.dart';
 import '../db/database.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'activity_file_import_service.dart';
 import 'dfa_alpha1_service.dart';
 import 'source_priority_service.dart';
@@ -91,6 +93,8 @@ class MyWhooshService {
       await _saveAuth(session, email);
       log('[MyWhoosh] silent relogin OK');
       return session;
+    } on MyWhooshSignedInElsewhere {
+      rethrow;
     } catch (e) {
       log('[MyWhoosh] silent relogin failed: $e');
       return null;
@@ -117,6 +121,10 @@ class MyWhooshService {
         if (session == null) rethrow;
         await _syncRides(session, since, r);
       }
+    } on MyWhooshSignedInElsewhere {
+      // One device at a time, as while riding on the computer: nothing is
+      // wrong, the ride comes with a later sync.
+      log('[MyWhoosh] signed in on another device — later');
     } catch (e) {
       log('[MyWhoosh] sync error: $e');
       r.error = '$e';

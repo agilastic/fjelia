@@ -79,7 +79,7 @@ class RenphoClient {
   }
 
   Future<void> login(String email, String password) async {
-    log('[Renpho] login: $email');
+    log('[Renpho] login');
     final payload = {
       'questionnaire': <String, dynamic>{},
       'login': {
@@ -116,7 +116,7 @@ class RenphoClient {
       _storage.write(key: _kEmail, value: email),
       _storage.write(key: _kPassword, value: password),
     ]);
-    log('[Renpho] login: success userId=${userId ?? '—'}');
+    log('[Renpho] login: success');
   }
 
   /// All measurements of the logged-in user across every bound scale,

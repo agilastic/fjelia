@@ -3896,6 +3896,8 @@
   "myWhooshCredentialsInfo": "MyWhoosh-tunnukset tallennetaan salattuina laitteellesi. Fjelia lukee ajosi suoraan MyWhooshista MyWhoosh-sovelluksen rajapinnan kautta. Fjelia ei ole MyWhooshin yhteistyökumppani.",
   "myWhooshTile": "Sisäajot",
   "myWhooshSignedInElsewhere": "MyWhoosh sallii vain yhden istunnon tiliä kohden, ja olet kirjautuneena toisella laitteella. Sulje MyWhoosh siellä (kirjaudu tarvittaessa ulos) ja yritä uudelleen.",
+  "syncSignInAgain": "{platform}: kirjaudu uudelleen kohdassa Asetukset → Yhteydet.",
+  "syncPlatformFailed": "{platform}: mitään ei voitu ladata. Fjelia yrittää uudelleen seuraavassa synkronoinnissa.",
   "openActivity": "Avaa suoritus",
   "shareWorkout": "Jaa harjoitus",
   "shareFitFile": "Jaa FIT-tiedostona",

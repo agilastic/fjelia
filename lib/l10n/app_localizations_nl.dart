@@ -8302,6 +8302,16 @@ class AppLocalizationsNl extends AppLocalizations {
       'MyWhoosh staat één sessie per account toe en je bent op een ander apparaat ingelogd. Sluit MyWhoosh daar (log zo nodig uit) en probeer het opnieuw.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: log opnieuw in via Instellingen → Koppelingen.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: er kon niets worden geladen. Fjelia probeert het bij de volgende synchronisatie opnieuw.';
+  }
+
+  @override
   String get openActivity => 'Activiteit openen';
 
   @override

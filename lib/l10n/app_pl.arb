@@ -4868,6 +4868,8 @@
   "myWhooshCredentialsInfo": "Dane logowania MyWhoosh są przechowywane w postaci zaszyfrowanej na Twoim urządzeniu. Fjelia odczytuje jazdy bezpośrednio z MyWhoosh przez interfejs aplikacji MyWhoosh. Fjelia nie jest powiązana z MyWhoosh.",
   "myWhooshTile": "Jazdy w pomieszczeniu",
   "myWhooshSignedInElsewhere": "MyWhoosh pozwala na jedną sesję na konto, a Ty jesteś zalogowany na innym urządzeniu. Zamknij tam MyWhoosh (w razie potrzeby się wyloguj) i spróbuj ponownie.",
+  "syncSignInAgain": "{platform}: zaloguj się ponownie w Ustawienia → Połączenia.",
+  "syncPlatformFailed": "{platform}: nie udało się nic pobrać. Fjelia spróbuje ponownie przy następnej synchronizacji.",
   "openActivity": "Otwórz aktywność",
   "shareWorkout": "Udostępnij trening",
   "shareFitFile": "Udostępnij jako plik FIT",

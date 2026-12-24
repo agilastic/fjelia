@@ -8270,6 +8270,16 @@ class AppLocalizationsFi extends AppLocalizations {
       'MyWhoosh sallii vain yhden istunnon tiliä kohden, ja olet kirjautuneena toisella laitteella. Sulje MyWhoosh siellä (kirjaudu tarvittaessa ulos) ja yritä uudelleen.';
 
   @override
+  String syncSignInAgain(String platform) {
+    return '$platform: kirjaudu uudelleen kohdassa Asetukset → Yhteydet.';
+  }
+
+  @override
+  String syncPlatformFailed(String platform) {
+    return '$platform: mitään ei voitu ladata. Fjelia yrittää uudelleen seuraavassa synkronoinnissa.';
+  }
+
+  @override
   String get openActivity => 'Avaa suoritus';
 
   @override

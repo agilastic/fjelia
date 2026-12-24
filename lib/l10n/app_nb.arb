@@ -3896,6 +3896,8 @@
   "myWhooshCredentialsInfo": "MyWhoosh-innloggingen lagres kryptert på enheten din. Fjelia leser turene direkte fra MyWhoosh, via grensesnittet til MyWhoosh-appen. Fjelia er ikke tilknyttet MyWhoosh.",
   "myWhooshTile": "Innendørsturer",
   "myWhooshSignedInElsewhere": "MyWhoosh tillater bare én økt per konto, og du er logget inn på en annen enhet. Lukk MyWhoosh der (logg ut om nødvendig), og prøv igjen.",
+  "syncSignInAgain": "{platform}: logg inn på nytt under Innstillinger → Tilkoblinger.",
+  "syncPlatformFailed": "{platform}: ingenting kunne lastes inn. Fjelia prøver igjen ved neste synkronisering.",
   "openActivity": "Åpne aktivitet",
   "shareWorkout": "Del økten",
   "shareFitFile": "Del som FIT-fil",
