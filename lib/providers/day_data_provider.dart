@@ -401,9 +401,8 @@ final hrvIntradayProvider =
 /// recording done is not read again.
 final savedEcgSleepSummaryBackfillProvider = FutureProvider<void>((ref) async {
   try {
-    await EcgStorageService(
-      ref.read(databaseProvider),
-    ).reprocessSavedSleepStageSummaries();
+    await EcgStorageService(ref.read(databaseProvider))
+        .reprocessSavedSleepStageSummaries();
   } catch (e) {
     // A failed run (the device busy or locked) never blocks the sleep and
     // HRV views; it is tried again in a minute.
@@ -698,10 +697,15 @@ final trainingMonitorProvider =
         day,
         mondayFirst: ref.watch(weekStartsOnMondayProvider),
       );
-      final prevMonday = monday.subtract(const Duration(days: 7));
-      final nextMonday = monday.add(const Duration(days: 7));
+      // By the calendar, not by hours: a week in which the clock changes
+      // has an hour more or less. Loaded for the week shown, not from today
+      // back, else older weeks are empty.
+      DateTime weeks(int n) =>
+          DateTime(monday.year, monday.month, monday.day + 7 * n);
+      final prevMonday = weeks(-1), nextMonday = weeks(1);
       final activities = await db.activitiesWithoutSeries(
-        from: DateTime.now().subtract(const Duration(days: 28)),
+        from: prevMonday,
+        before: nextMonday,
       );
       var weekSec = 0.0,
           prevSec = 0.0,
