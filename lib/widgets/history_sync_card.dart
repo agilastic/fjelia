@@ -98,13 +98,16 @@ class HistorySyncCard extends ConsumerWidget {
                 child: Row(
                   children: [
                     Icon(
-                      step.contains('failed') ? Icons.close : Icons.check,
+                      step.ok ? Icons.check : Icons.close,
                       size: 14,
-                      color: step.contains('failed') ? Colors.orange : mint,
+                      color: step.ok ? mint : Colors.orange,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(step, style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        step.text,
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
                   ],
                 ),

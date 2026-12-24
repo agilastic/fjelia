@@ -2,18 +2,23 @@ import '../theme/fjelia_style.dart';
 
 import 'dart:async';
 
+import 'package:fjelia_core/utils/target_time.dart'
+    show formatPace, formatTargetTime;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../db/database.dart' show TrainingSession;
+import '../l10n/error_text.dart';
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart';
 import 'heart_rate_picker.dart';
 import '../screens/settings/fjelia_pro_sheet.dart';
 
 import 'package:fjelia_core/models/gym_workout.dart';
+import 'package:fjelia_core/services/activity_splits.dart';
 
 import '../providers/ecg_provider.dart';
 import '../providers/belt_speed_provider.dart';
@@ -31,6 +36,7 @@ import 'package:fjelia_core/utils/decimal.dart';
 import 'app_widgets.dart';
 import 'ecg_sheet.dart';
 import 'activity_blood_pressure_card.dart';
+import 'activity_splits_card.dart';
 import 'indoor_recording_widgets.dart';
 import 'live_publish.dart';
 import 'rowing_recording_dashboard.dart';
@@ -89,14 +95,6 @@ String _clock(int ms) {
   return '${two(s ~/ 3600)}:${two(s ~/ 60 % 60)}:${two(s % 60)}';
 }
 
-/// Minutes and seconds per [per] metres, or --:-- when standing still.
-String _pace(num? metersPerSecond, {double per = 1000}) {
-  if (metersPerSecond == null || metersPerSecond < .3) return '--:--';
-  final s = (per / metersPerSecond).round();
-  if (s >= 3600) return '--:--';
-  return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
-}
-
 /// One place to record any activity: outdoors with the phone, on a Bluetooth
 /// machine, or a planned indoor session with its intervals. ECG, heart rate
 /// and blood pressure work with all of them.
@@ -114,7 +112,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   late String type = widget.session == null
       ? 'running'
       : _sessionSport(widget.session!);
-  bool busy = false, showMap = false, withBp = true;
+  bool busy = false, showMap = false, withBp = true, autoPause = false;
 
   /// ECG and heart rate as switched here; null: as the sport was last
   /// recorded, and only with a device for it. Without an H10 the ECG used to
@@ -179,6 +177,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     withGps = !_machines.containsKey(type) && (last?.gps ?? true);
     if (last == null) return;
     withBp = last.bp;
+    autoPause = last.autoPause;
     ecgChoice = hrChoice = null;
   }
 
@@ -194,6 +193,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           ecg: ecgChoice ?? last?.ecg,
           hr: hrChoice ?? last?.hr,
           bp: withBp,
+          autoPause: autoPause,
         ),
       },
     );
@@ -439,6 +439,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           heartRateDevice: withHr && !withEcg ? hrDevice : null,
           recordGps: withGps,
           includeBloodPressure: withBp,
+          autoPause: autoPause && withGps,
           cameraSpeed:
               withCamera && type == 'treadmill_running' && session == null,
         );
@@ -572,6 +573,17 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                   ? null
                   : (v) => setState(() => withGps = v),
             ),
+            if (withGps && !indoor)
+              _OptionRow(
+                key: const ValueKey('record-autopause'),
+                icon: Icons.traffic_rounded,
+                title: l.recAutoPause,
+                subtitle: l.recAutoPauseHelp,
+                value: autoPause,
+                onChanged: waiting
+                    ? null
+                    : (v) => setState(() => autoPause = v),
+              ),
             // Live tracking reads the recording's GPS: outdoors only.
             if (withGps && !indoor) ?_liveRow(context, waiting),
             _OptionRow(
@@ -717,6 +729,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   ) {
     final l = context.l10n;
     final ecg = ref.watch(ecgRecorderProvider);
+    // Paused by hand (with its own buttons), or standing still.
     final paused = state.phase == IndoorPhase.paused;
     final sport = capture.activityType;
     final kind = activityKind(sport);
@@ -739,14 +752,17 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
         speed == null ? '0' : (speed * 3.6).fixed(1),
         l.recSpeedKmh,
       ),
-      ActivityKind.rowing ||
-      ActivityKind.other when skiErg => (_pace(speed, per: 500), l.recPace500),
-      ActivityKind.rowing => (_pace(speed, per: 500), l.recPace500),
+      ActivityKind.rowing || ActivityKind.other when skiErg => (
+        paceText(speed, per: 500),
+        l.recPace500,
+      ),
+      ActivityKind.rowing => (paceText(speed, per: 500), l.recPace500),
       ActivityKind.running || ActivityKind.walking when showKmh => (
         speed == null ? '0.0' : (speed * 3.6).fixed(1),
         l.recSpeedKmh,
       ),
-      ActivityKind.running || ActivityKind.walking => (_pace(speed), l.recPace),
+      ActivityKind.running ||
+      ActivityKind.walking => (paceText(speed), l.recPace),
       _ when power != null => ('${power.round()}', l.recPowerW),
       _ => (
         state.live['hr'] == null ? '--' : '${state.live['hr']!.round()}',
@@ -754,7 +770,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       ),
     };
     final avgPace = distanceKm >= .01
-        ? _pace(capture.distanceMeters / (capture.elapsedMs / 1000))
+        ? paceText(capture.distanceMeters / (capture.elapsedMs / 1000))
         : null;
     final stats = <(IconData, String, String, Color)>[
       if (state.live['hr'] != null && primary.$2 != l.recHeartRate)
@@ -800,9 +816,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       children: [
         if (!strokeErg)
           _ClockBand(
-            paused: paused,
+            paused: paused || state.autoPaused,
             time: _clock(capture.elapsedMs),
-            status: paused
+            status: state.autoPaused
+                ? l.recAutoPaused
+                : paused
                 ? l.recordingPaused
                 : state.camera != null
                 ? switch (state.camera!) {
@@ -892,6 +910,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                       ],
                     ),
                   ],
+                  if (!strokeErg) _LapLine(capture: capture),
                   if (handIncline) ...[
                     const SizedBox(height: 12),
                     _InclineControl(
@@ -1067,15 +1086,42 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                       ),
                     ],
                   )
-                : _PillButton(
-                    key: const ValueKey('record-pause'),
-                    icon: Icons.pause_rounded,
-                    label: l.indoorPause,
-                    background: mint,
-                    foreground: Colors.black,
-                    onTap: waiting || state.phase != IndoorPhase.recording
-                        ? null
-                        : () => run(recorder.pause),
+                : Row(
+                    children: [
+                      // A planned session has its intervals instead.
+                      if (capture.steps.isEmpty) ...[
+                        Expanded(
+                          child: _PillButton(
+                            key: const ValueKey('record-lap'),
+                            icon: Icons.flag_rounded,
+                            label: l.recLap,
+                            background: panel,
+                            foreground: fjInk,
+                            onTap:
+                                waiting || state.phase != IndoorPhase.recording
+                                ? null
+                                : () {
+                                    HapticFeedback.mediumImpact();
+                                    recorder.lap();
+                                  },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        flex: 2,
+                        child: _PillButton(
+                          key: const ValueKey('record-pause'),
+                          icon: Icons.pause_rounded,
+                          label: l.indoorPause,
+                          background: mint,
+                          foreground: Colors.black,
+                          onTap: waiting || state.phase != IndoorPhase.recording
+                              ? null
+                              : () => run(recorder.pause),
+                        ),
+                      ),
+                    ],
                   ),
           ),
         ),
@@ -1121,6 +1167,10 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
         ),
         const SizedBox(height: 20),
         _GlassCard(child: IndoorMetrics(state: state, saved: true)),
+        ActivitySplitsView(
+          splits: activitySplits(splitPointsOfRecording(capture.samples)),
+          laps: capture.laps,
+        ),
         const SizedBox(height: 12),
         if (capture.includeBloodPressure)
           ActivityBloodPressureCard(capture: capture),
@@ -1223,7 +1273,10 @@ class _ErrorLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Text(text, style: const TextStyle(color: Colors.orangeAccent)),
+    child: Text(
+      errorText(text),
+      style: const TextStyle(color: Colors.orangeAccent),
+    ),
   );
 }
 
@@ -1534,6 +1587,7 @@ class _BigFigure extends StatelessWidget {
 
 class _StatPill extends StatelessWidget {
   const _StatPill({
+    super.key,
     required this.icon,
     required this.value,
     required this.unit,
@@ -1666,6 +1720,71 @@ class _InclineDialogState extends State<_InclineDialog> {
           child: Text(l.ok),
         ),
       ],
+    );
+  }
+}
+
+/// The running lap and the last full kilometre, once there is either.
+class _LapLine extends StatefulWidget {
+  const _LapLine({required this.capture});
+  final IndoorCapture capture;
+  @override
+  State<_LapLine> createState() => _LapLineState();
+}
+
+class _LapLineState extends State<_LapLine> {
+  /// The splits are worked out once a kilometre, not every second over all
+  /// samples of a long run.
+  int _km = 0;
+  ActivitySplit? _last;
+
+  ActivitySplit? get _lastKm {
+    final capture = widget.capture;
+    final km = capture.distanceMeters ~/ 1000;
+    if (km != _km) {
+      _km = km;
+      _last = activitySplits(
+        splitPointsOfRecording(capture.samples),
+        minRest: double.infinity,
+      ).lastOrNull;
+    }
+    return _last;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final laps = widget.capture.laps, km = _lastKm;
+    if (laps.isEmpty && km == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          if (km != null)
+            _StatPill(
+              icon: Icons.straighten_rounded,
+              value: formatPace(km.secondsPerKm),
+              unit: l.recLastKm,
+              color: mint,
+            ),
+          if (laps.isNotEmpty)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: _StatPill(
+                key: const ValueKey('record-lap-now'),
+                icon: Icons.flag_rounded,
+                value:
+                    '${formatTargetTime(laps.last.seconds.round())}'
+                    '${laps.last.meters > 0 ? ' · ${(laps.last.meters / 1000).fixed(2)} km' : ''}',
+                unit: '${l.recLap} ${laps.length}',
+                color: const Color(0xFF38BDF8),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

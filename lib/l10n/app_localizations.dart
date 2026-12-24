@@ -14333,6 +14333,246 @@ abstract class AppLocalizations {
   /// **'{platform}: nothing could be loaded. Fjelia tries again with the next sync.'**
   String syncPlatformFailed(String platform);
 
+  /// No description provided for @recAutoPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pause'**
+  String get recAutoPause;
+
+  /// No description provided for @recAutoPauseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops the time while you stand still, for example at a traffic light.'**
+  String get recAutoPauseHelp;
+
+  /// No description provided for @recAutoPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-paused'**
+  String get recAutoPaused;
+
+  /// No description provided for @recLap.
+  ///
+  /// In en, this message translates to:
+  /// **'Lap'**
+  String get recLap;
+
+  /// No description provided for @recLastKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Last km'**
+  String get recLastKm;
+
+  /// No description provided for @splitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Splits'**
+  String get splitsTitle;
+
+  /// No description provided for @lapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Laps'**
+  String get lapsTitle;
+
+  /// No description provided for @errOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get errOffline;
+
+  /// No description provided for @errSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your login is no longer valid. Please sign in again under Settings → Connections.'**
+  String get errSignInAgain;
+
+  /// No description provided for @errWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'The login or password is not right. Please check both.'**
+  String get errWrongLogin;
+
+  /// No description provided for @errLoginBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many sign-in attempts. Please try again in 30 minutes.'**
+  String get errLoginBlocked;
+
+  /// No description provided for @errWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code did not work. Enter the newest one again.'**
+  String get errWrongCode;
+
+  /// No description provided for @errService.
+  ///
+  /// In en, this message translates to:
+  /// **'The service could not do this right now. Please try again later.'**
+  String get errService;
+
+  /// No description provided for @errBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off or not allowed. Switch it on and allow it for Fjelia.'**
+  String get errBluetoothOff;
+
+  /// No description provided for @errScanBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Bluetooth search is running. Try again in a moment.'**
+  String get errScanBusy;
+
+  /// No description provided for @errOtherRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the other recording or measurement first.'**
+  String get errOtherRecording;
+
+  /// No description provided for @errKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Fjelia open until the recording runs.'**
+  String get errKeepOpen;
+
+  /// No description provided for @errSensorLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The sensor lost its connection. Connect it again and repeat.'**
+  String get errSensorLost;
+
+  /// No description provided for @errSensorUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device does not provide the data needed for this.'**
+  String get errSensorUnsupported;
+
+  /// No description provided for @errMachineReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Fjelia is reconnecting; the time keeps running.'**
+  String get errMachineReconnecting;
+
+  /// No description provided for @errMachineLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the machine again, or finish and save what is there.'**
+  String get errMachineLost;
+
+  /// No description provided for @errMachineRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine did not accept this. Please use its own controls.'**
+  String get errMachineRefused;
+
+  /// No description provided for @errLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off or not allowed. Allow it in the settings, or record without GPS.'**
+  String get errLocationOff;
+
+  /// No description provided for @errGpsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS right now. Time and sensors go on.'**
+  String get errGpsGone;
+
+  /// No description provided for @errCheckValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the values you entered.'**
+  String get errCheckValues;
+
+  /// No description provided for @errGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry no longer exists.'**
+  String get errGone;
+
+  /// No description provided for @errNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not available in this version of Fjelia.'**
+  String get errNotInBuild;
+
+  /// No description provided for @errFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read.'**
+  String get errFile;
+
+  /// No description provided for @errMatchEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect equipment that fits the planned sport.'**
+  String get errMatchEquipment;
+
+  /// No description provided for @errNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving did not work. Pause and try again.'**
+  String get errNotSaved;
+
+  /// No description provided for @errAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia AI could not answer. Please try again later.'**
+  String get errAi;
+
+  /// No description provided for @errMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'The blood pressure monitor sent nothing. Start its transfer or pairing again and keep it close.'**
+  String get errMonitor;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errUnknown;
+
+  /// No description provided for @histConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to your accounts…'**
+  String get histConnecting;
+
+  /// No description provided for @histLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: loading activities and health data…'**
+  String histLoading(String name);
+
+  /// No description provided for @histDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: activities and health data loaded'**
+  String histDone(String name);
+
+  /// No description provided for @histOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: loading older sessions…'**
+  String histOlder(String name);
+
+  /// No description provided for @histZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying heart rate zones…'**
+  String get histZones;
+
+  /// No description provided for @histPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting your training plan…'**
+  String get histPlan;
+
+  /// No description provided for @histStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The history import stopped. You can start it again with the sync button.'**
+  String get histStopped;
+
   /// No description provided for @openActivity.
   ///
   /// In en, this message translates to:

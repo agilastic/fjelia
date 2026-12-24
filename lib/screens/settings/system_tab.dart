@@ -5,6 +5,7 @@ import '../../providers/btwop_provider.dart';
 import '../../providers/activity_history_provider.dart';
 import '../../widgets/recently_deleted_sheet.dart';
 import '../../l10n/formats.dart';
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/data_export_provider.dart';
 
@@ -173,9 +174,8 @@ class _WipeTile extends ConsumerWidget {
     );
     if (!context.mounted || sure != true) return;
     if (ref.read(deviceRecordingOwnerProvider) != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
       return;
     }
     showDialog<void>(
@@ -237,9 +237,8 @@ class DeveloperPage extends ConsumerWidget {
                   .read(planProposalLifecycleProvider)
                   .testMorning();
               if (!context.mounted) return;
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(result)));
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(result)));
             }),
           ),
           ListTile(
@@ -280,8 +279,7 @@ class DeveloperPage extends ConsumerWidget {
             ),
             subtitle: const Text('Once, cannot be undone. Not needed.'),
             value: ref.watch(btwopDeepDataProvider),
-            onChanged: (_) =>
-                ref.read(btwopDeepDataProvider.notifier).toggle(),
+            onChanged: (_) => ref.read(btwopDeepDataProvider.notifier).toggle(),
           ),
           SwitchListTile(
             secondary: const Icon(Icons.science_outlined),
@@ -544,7 +542,7 @@ class _ExportState extends ConsumerState<DataExportPage> {
                       : await backup.restoreFile(path!, onProgress: onProgress);
                   if (mounted) setState(() => restoreResult = result);
                 } catch (error) {
-                  if (mounted) setState(() => restoreError = error.toString());
+                  if (mounted) setState(() => restoreError = errorText(error));
                   rethrow;
                 }
                 ref.read(syncStatusListenerProvider.notifier).state++;

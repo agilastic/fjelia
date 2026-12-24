@@ -34,6 +34,7 @@ import 'package:fjelia_core/services/activity_decoder.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/activity_performance_chart.dart';
 import '../../widgets/activity_route_map.dart';
+import '../../widgets/activity_splits_card.dart';
 import '../../widgets/activity_heat_card.dart';
 import '../../widgets/dfa_alpha1_card.dart';
 import '../../widgets/media_gallery.dart';
@@ -434,6 +435,8 @@ class ActivityDetailSheet extends ConsumerWidget {
                 activity: a,
                 showStrokeRate: strokeSport,
               ),
+            if (!strength)
+              ActivitySplitsCard(activity: a, source: activity.source),
             // Blood pressure on its own, below heart rate, pace and elevation.
             if ({'ftms', 'manual_recording'}.contains(activity.source))
               RecordedActivityBloodPressureCard(

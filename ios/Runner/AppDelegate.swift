@@ -39,6 +39,9 @@ import shared_preferences_foundation
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ActivityRecordingChannel") {
       ActivityRecordingChannel.shared.attach(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RecordingActivityChannel") {
+      RecordingActivityChannel.register(messenger: registrar.messenger())
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LocalModelChannel") {
       LocalModelChannel.register(messenger: registrar.messenger())
     }
@@ -272,7 +275,10 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
         }
         // A workout's route wants every metre; staying awake wants none.
         self.manager.desiredAccuracy = gps ? kCLLocationAccuracyBest : kCLLocationAccuracyThreeKilometers
-        self.manager.distanceFilter = gps ? 3 : CLLocationDistanceMax
+        // The auto-pause needs a fix each second also when standing still.
+        let everyFix = args["everyFix"] as? Bool == true
+        self.manager.distanceFilter =
+          !gps ? CLLocationDistanceMax : everyFix ? kCLDistanceFilterNone : 3
         self.manager.allowsBackgroundLocationUpdates = true
         if self.session == nil { self.session = CLBackgroundActivitySession() }
         self.recordingGPS = gps

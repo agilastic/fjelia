@@ -8249,6 +8249,150 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Autopause';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Stopper tiden, mens du står stille, for eksempel ved et lyskryds.';
+
+  @override
+  String get recAutoPaused => 'Automatisk på pause';
+
+  @override
+  String get recLap => 'Omgang';
+
+  @override
+  String get recLastKm => 'Seneste km';
+
+  @override
+  String get splitsTitle => 'Kilometertider';
+
+  @override
+  String get lapsTitle => 'Omgange';
+
+  @override
+  String get errOffline => 'Ingen forbindelse. Tjek internettet, og prøv igen.';
+
+  @override
+  String get errSignInAgain =>
+      'Dit login gælder ikke længere. Log ind igen under Indstillinger → Forbindelser.';
+
+  @override
+  String get errWrongLogin =>
+      'Login eller adgangskode er forkert. Tjek begge dele.';
+
+  @override
+  String get errLoginBlocked =>
+      'For mange loginforsøg. Prøv igen om 30 minutter.';
+
+  @override
+  String get errWrongCode => 'Koden virkede ikke. Indtast den nyeste igen.';
+
+  @override
+  String get errService =>
+      'Tjenesten kunne ikke gøre det lige nu. Prøv igen senere.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth er slået fra eller ikke tilladt. Slå det til, og tillad det for Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'En anden Bluetooth-søgning er i gang. Prøv igen om lidt.';
+
+  @override
+  String get errOtherRecording =>
+      'Afslut først den anden optagelse eller måling.';
+
+  @override
+  String get errKeepOpen => 'Hold Fjelia åben, indtil optagelsen kører.';
+
+  @override
+  String get errSensorLost =>
+      'Sensoren mistede forbindelsen. Tilslut den igen, og gentag.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Denne enhed leverer ikke de nødvendige data.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Forbindelsen blev afbrudt. Fjelia opretter forbindelse igen; tiden kører videre.';
+
+  @override
+  String get errMachineLost =>
+      'Tilslut maskinen igen, eller afslut og gem det, der er.';
+
+  @override
+  String get errMachineRefused =>
+      'Maskinen accepterede det ikke. Brug dens egen betjening.';
+
+  @override
+  String get errLocationOff =>
+      'Placering er slået fra eller ikke tilladt. Tillad den i indstillingerne, eller optag uden GPS.';
+
+  @override
+  String get errGpsGone => 'Ingen GPS lige nu. Tid og sensorer kører videre.';
+
+  @override
+  String get errCheckValues => 'Tjek de indtastede værdier.';
+
+  @override
+  String get errGone => 'Denne post findes ikke længere.';
+
+  @override
+  String get errNotInBuild => 'Dette findes ikke i denne version af Fjelia.';
+
+  @override
+  String get errFile => 'Filen kunne ikke læses.';
+
+  @override
+  String get errMatchEquipment =>
+      'Tilslut udstyr, der passer til den planlagte sport.';
+
+  @override
+  String get errNotSaved =>
+      'Det kunne ikke gemmes. Sæt på pause, og prøv igen.';
+
+  @override
+  String get errAi => 'Fjelia AI kunne ikke svare. Prøv igen senere.';
+
+  @override
+  String get errMonitor =>
+      'Blodtryksmåleren sendte intet. Start overførslen eller parringen igen, og hold den tæt på.';
+
+  @override
+  String get errUnknown => 'Noget gik galt. Prøv igen.';
+
+  @override
+  String get histConnecting => 'Opretter forbindelse til dine konti…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: henter aktiviteter og sundhedsdata…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: aktiviteter og sundhedsdata hentet';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: henter ældre træninger…';
+  }
+
+  @override
+  String get histZones => 'Anvender pulszoner…';
+
+  @override
+  String get histPlan => 'Tilpasser din træningsplan…';
+
+  @override
+  String get histStopped =>
+      'Importen af historikken stoppede. Du kan starte den igen med synkroniseringsknappen.';
+
+  @override
   String get openActivity => 'Åbn aktivitet';
 
   @override

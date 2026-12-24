@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n/formats.dart';
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/activity_file_import_provider.dart';
 import '../screens/planner/plan_week_agenda.dart' show sportLabel;
@@ -47,7 +48,7 @@ class _State extends ConsumerState<ActivityFileImportSheet> {
       final result = await _actions.previews(picked);
       if (mounted) setState(() => previews = result);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -62,7 +63,7 @@ class _State extends ConsumerState<ActivityFileImportSheet> {
       final count = await _actions.import(all);
       if (mounted) setState(() => added = count);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }

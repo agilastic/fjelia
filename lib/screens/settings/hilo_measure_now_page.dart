@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/bp_monitor_provider.dart';
 import '../../providers/device_actions_provider.dart';
@@ -310,7 +311,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       entry?.complete((r.systolic, r.diastolic));
     } catch (e) {
       if (mounted) {
-        setState(() => _fetchError = '$e'.replaceFirst('Exception: ', ''));
+        setState(() => _fetchError = errorText(e));
       }
     } finally {
       if (mounted) setState(() => _fetching = false);

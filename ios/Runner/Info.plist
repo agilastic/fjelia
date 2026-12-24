@@ -100,6 +100,8 @@
 	<string>Fjelia records your workout route when you enable GPS, including while you use another app or lock the screen. Location recording ends when you pause or stop.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Fjelia uses location for workout routes when you enable GPS and to evaluate heat risk for planned workouts.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>

@@ -24,6 +24,11 @@
 		A2F100000000000000000010 /* BeltSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F200000000000000000010 /* BeltSpeed.swift */; };
 		D71BA4D6F8F474CB15F3E8F2 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 812CEC8A7D04C562AB6D9DA6 /* Pods_RunnerTests.framework */; };
 		F78710A26F0B4F95191FA461 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8CAE21C5D26616BFA3AF4BD /* Pods_Runner.framework */; };
+		A3F100000000000000000001 /* FjeliaLiveBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000001 /* FjeliaLiveBundle.swift */; };
+		A3F100000000000000000002 /* RecordingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000002 /* RecordingAttributes.swift */; };
+		A3F100000000000000000003 /* RecordingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000002 /* RecordingAttributes.swift */; };
+		A3F100000000000000000004 /* RecordingActivityChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000004 /* RecordingActivityChannel.swift */; };
+		A3F100000000000000000006 /* FjeliaLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000006 /* FjeliaLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -33,6 +38,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		A3F900000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A3F500000000000000000001;
+			remoteInfo = FjeliaLive;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -45,6 +57,17 @@
 			files = (
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3F400000000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A3F100000000000000000006 /* FjeliaLive.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -104,6 +127,12 @@
 		C7E2AB8B4ABE7A1BC0C53312 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		F54F3E28DD126AB291FE32E7 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		F8CAE21C5D26616BFA3AF4BD /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3F200000000000000000001 /* FjeliaLiveBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FjeliaLiveBundle.swift; sourceTree = "<group>"; };
+		A3F200000000000000000002 /* RecordingAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingAttributes.swift; sourceTree = "<group>"; };
+		A3F200000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A3F200000000000000000004 /* RecordingActivityChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingActivityChannel.swift; sourceTree = "<group>"; };
+		A3F200000000000000000005 /* FjeliaLive.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FjeliaLive.xcconfig; sourceTree = "<group>"; };
+		A3F200000000000000000006 /* FjeliaLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FjeliaLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,9 +154,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A3F400000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A3F600000000000000000001 /* FjeliaLive */ = {
+			isa = PBXGroup;
+			children = (
+				A3F200000000000000000001 /* FjeliaLiveBundle.swift */,
+				A3F200000000000000000002 /* RecordingAttributes.swift */,
+				A3F200000000000000000003 /* Info.plist */,
+				A3F200000000000000000005 /* FjeliaLive.xcconfig */,
+			);
+			path = FjeliaLive;
+			sourceTree = "<group>";
+		};
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -153,6 +200,7 @@
 			children = (
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
+				A3F600000000000000000001 /* FjeliaLive */,
 				97C146EF1CF9000F007C117D /* Products */,
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				E80B0CA996D6C5A0BFE9833F /* Pods */,
@@ -164,6 +212,7 @@
 			isa = PBXGroup;
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
+				A3F200000000000000000006 /* FjeliaLive.appex */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 			);
 			name = Products;
@@ -172,6 +221,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				A3F200000000000000000004 /* RecordingActivityChannel.swift */,
 				A2F200000000000000000001 /* LocalModelChannel.swift */,
 				A2F200000000000000000011 /* BeltSpeedChannel.swift */,
 				A2F200000000000000000010 /* BeltSpeed.swift */,
@@ -245,12 +295,14 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				A3F400000000000000000001 /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				E292794C4FD7CFB99CA34EB7 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A3F800000000000000000001 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -260,6 +312,22 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A3F500000000000000000001 /* FjeliaLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3F700000000000000000009 /* Build configuration list for PBXNativeTarget "FjeliaLive" */;
+			buildPhases = (
+				A3F400000000000000000002 /* Sources */,
+				A3F400000000000000000003 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FjeliaLive;
+			productName = FjeliaLive;
+			productReference = A3F200000000000000000006 /* FjeliaLive.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -274,6 +342,9 @@
 					331C8080294A63A400263BE5 = {
 						CreatedOnToolsVersion = 14.0;
 						TestTargetID = 97C146ED1CF9000F007C117D;
+					};
+					A3F500000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
 					};
 					97C146ED1CF9000F007C117D = {
 						CreatedOnToolsVersion = 7.3.1;
@@ -311,6 +382,7 @@
 			projectRoot = "";
 			targets = (
 				97C146ED1CF9000F007C117D /* Runner */,
+				A3F500000000000000000001 /* FjeliaLive */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 			);
 		};
@@ -447,12 +519,23 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A3F100000000000000000003 /* RecordingAttributes.swift in Sources */,
+				A3F100000000000000000004 /* RecordingActivityChannel.swift in Sources */,
 				A2F100000000000000000002 /* LocalModelChannel.swift in Sources */,
 				A2F100000000000000000011 /* BeltSpeedChannel.swift in Sources */,
 				A2F100000000000000000010 /* BeltSpeed.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3F400000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3F100000000000000000001 /* FjeliaLiveBundle.swift in Sources */,
+				A3F100000000000000000002 /* RecordingAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -463,6 +546,11 @@
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		A3F800000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A3F500000000000000000001 /* FjeliaLive */;
+			targetProxy = A3F900000000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -809,6 +897,79 @@
 			};
 			name = Release;
 		};
+		A3F700000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A3F200000000000000000005 /* FjeliaLive.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FjeliaLive/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "de.ebeling-hoppe.fjelia.live";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3F700000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A3F200000000000000000005 /* FjeliaLive.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FjeliaLive/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "de.ebeling-hoppe.fjelia.live";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A3F700000000000000000003 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A3F200000000000000000005 /* FjeliaLive.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FjeliaLive/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "de.ebeling-hoppe.fjelia.live";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -838,6 +999,16 @@
 				97C147061CF9000F007C117D /* Debug */,
 				97C147071CF9000F007C117D /* Release */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3F700000000000000000009 /* Build configuration list for PBXNativeTarget "FjeliaLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3F700000000000000000001 /* Debug */,
+				A3F700000000000000000002 /* Release */,
+				A3F700000000000000000003 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

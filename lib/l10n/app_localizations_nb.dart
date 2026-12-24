@@ -8251,6 +8251,147 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Autopause';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Stopper tiden mens du står stille, for eksempel ved et lyskryss.';
+
+  @override
+  String get recAutoPaused => 'Automatisk pause';
+
+  @override
+  String get recLap => 'Runde';
+
+  @override
+  String get recLastKm => 'Siste km';
+
+  @override
+  String get splitsTitle => 'Kilometertider';
+
+  @override
+  String get lapsTitle => 'Runder';
+
+  @override
+  String get errOffline => 'Ingen tilkobling. Sjekk internett og prøv igjen.';
+
+  @override
+  String get errSignInAgain =>
+      'Innloggingen din gjelder ikke lenger. Logg inn på nytt under Innstillinger → Tilkoblinger.';
+
+  @override
+  String get errWrongLogin => 'Brukernavn eller passord er feil. Sjekk begge.';
+
+  @override
+  String get errLoginBlocked =>
+      'For mange innloggingsforsøk. Prøv igjen om 30 minutter.';
+
+  @override
+  String get errWrongCode => 'Koden virket ikke. Skriv inn den nyeste på nytt.';
+
+  @override
+  String get errService =>
+      'Tjenesten kunne ikke gjøre dette nå. Prøv igjen senere.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth er av eller ikke tillatt. Slå det på og tillat det for Fjelia.';
+
+  @override
+  String get errScanBusy => 'Et annet Bluetooth-søk pågår. Prøv igjen om litt.';
+
+  @override
+  String get errOtherRecording =>
+      'Avslutt det andre opptaket eller målingen først.';
+
+  @override
+  String get errKeepOpen => 'Hold Fjelia åpen til opptaket er i gang.';
+
+  @override
+  String get errSensorLost =>
+      'Sensoren mistet tilkoblingen. Koble den til igjen og gjenta.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Denne enheten gir ikke de nødvendige dataene.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Tilkoblingen ble brutt. Fjelia kobler til igjen; tiden går videre.';
+
+  @override
+  String get errMachineLost =>
+      'Koble til apparatet igjen, eller avslutt og lagre det som finnes.';
+
+  @override
+  String get errMachineRefused =>
+      'Apparatet godtok ikke dette. Bruk dets egne kontroller.';
+
+  @override
+  String get errLocationOff =>
+      'Posisjon er av eller ikke tillatt. Tillat den i innstillingene, eller ta opp uten GPS.';
+
+  @override
+  String get errGpsGone => 'Ingen GPS akkurat nå. Tid og sensorer går videre.';
+
+  @override
+  String get errCheckValues => 'Sjekk verdiene du skrev inn.';
+
+  @override
+  String get errGone => 'Denne oppføringen finnes ikke lenger.';
+
+  @override
+  String get errNotInBuild => 'Dette finnes ikke i denne versjonen av Fjelia.';
+
+  @override
+  String get errFile => 'Filen kunne ikke leses.';
+
+  @override
+  String get errMatchEquipment =>
+      'Koble til utstyr som passer til den planlagte sporten.';
+
+  @override
+  String get errNotSaved => 'Lagringen mislyktes. Ta pause og prøv igjen.';
+
+  @override
+  String get errAi => 'Fjelia AI kunne ikke svare. Prøv igjen senere.';
+
+  @override
+  String get errMonitor =>
+      'Blodtrykksmåleren sendte ingenting. Start overføringen eller paringen på nytt og hold den i nærheten.';
+
+  @override
+  String get errUnknown => 'Noe gikk galt. Prøv igjen.';
+
+  @override
+  String get histConnecting => 'Kobler til kontoene dine…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: laster inn aktiviteter og helsedata…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: aktiviteter og helsedata lastet inn';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: laster inn eldre økter…';
+  }
+
+  @override
+  String get histZones => 'Bruker pulssoner…';
+
+  @override
+  String get histPlan => 'Tilpasser treningsplanen din…';
+
+  @override
+  String get histStopped =>
+      'Importen av historikken stoppet. Du kan starte den igjen med synkroniseringsknappen.';
+
+  @override
   String get openActivity => 'Åpne aktivitet';
 
   @override

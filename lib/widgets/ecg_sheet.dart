@@ -5,21 +5,27 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../theme/fjelia_style.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../db/database.dart' show EcgRecording;
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/coach_context_card.dart';
+
 import 'package:fjelia_core/models/ecg_sleep_staging.dart';
+
 import '../providers/ecg_provider.dart';
 import '../providers/day_data_provider.dart' show syncStatusListenerProvider;
 import '../providers/polar_h10_provider.dart';
 import '../screens/ai_coach/ai_coach_screen.dart' show openCoachTab;
 import '../services/coach_tasks.dart' show ecgClinicalMode;
 import '../services/ecg_sleep_staging_service.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'app_widgets.dart';
 import 'swipe_action_tile.dart';
 import 'sleep_stages.dart'
@@ -186,7 +192,7 @@ class _EcgSheetState extends ConsumerState<EcgSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                state.error!,
+                errorText(state.error!),
                 style: const TextStyle(color: Colors.orangeAccent),
               ),
             ),
@@ -290,7 +296,7 @@ class _EcgSheetState extends ConsumerState<EcgSheet> {
               .watch(ecgHistoryProvider)
               .when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Text('$e'),
+                error: (e, _) => Text(errorText(e)),
                 data: (rows) => Column(
                   children: [
                     if (rows.isEmpty)
@@ -349,12 +355,10 @@ String _sleepRespirationLabel(BuildContext context, String key) {
   final isGerman = Localizations.localeOf(context).languageCode == 'de';
   return switch ((isGerman, key)) {
     (true, 'title') => 'Atembezogenes Signal · experimentell',
-    (true, 'description') =>
-      'Relative Änderungen der EKG-Schlagamplitude und Bewegung des Brustgurts im Zeitverlauf. Das ist weder Atemfluss noch eine kalibrierte Atemmessung. Niedrige oder wechselnde Signale können andere Ursachen haben; Fjelia erkennt oder diagnostiziert hier keine Apnoe.',
+    (true, 'description') => 'Relative Änderungen der EKG-Schlagamplitude und Bewegung des Brustgurts im Zeitverlauf. Das ist weder Atemfluss noch eine kalibrierte Atemmessung. Niedrige oder wechselnde Signale können andere Ursachen haben; Fjelia erkennt oder diagnostiziert hier keine Apnoe.',
     (true, 'working') => 'Signalübersicht wird erstellt …',
     (false, 'title') => 'Breathing-related signal · exploratory',
-    (false, 'description') =>
-      'Relative ECG beat-amplitude changes and chest-strap movement over time. This is not airflow or a calibrated breathing measurement. Low or changing signals can have other causes; Fjelia does not detect or diagnose apnea from this view.',
+    (false, 'description') => 'Relative ECG beat-amplitude changes and chest-strap movement over time. This is not airflow or a calibrated breathing measurement. Low or changing signals can have other causes; Fjelia does not detect or diagnose apnea from this view.',
     _ => 'Preparing signal overview…',
   };
 }
@@ -449,9 +453,8 @@ class _EcgDetailSheetState extends ConsumerState<EcgDetailSheet> {
       if (mounted) setState(() => _noteEdited = false);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('$e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(errorText(e))));
       }
     } finally {
       if (mounted) setState(() => _savingNote = false);
@@ -630,7 +633,7 @@ class _EcgDetailSheetState extends ConsumerState<EcgDetailSheet> {
                     height: 220,
                     child: Center(child: CircularProgressIndicator()),
                   ),
-                  error: (e, _) => Text('$e'),
+                  error: (e, _) => Text(errorText(e)),
                   data: (chunks) => EcgWaveform(
                     chunks: chunks,
                     hz: row.sampleRateHz!,
@@ -1292,7 +1295,7 @@ class ActivityEcgCard extends ConsumerWidget {
                     height: 200,
                     child: Center(child: CircularProgressIndicator()),
                   ),
-                  error: (e, _) => Text('$e'),
+                  error: (e, _) => Text(errorText(e)),
                   data: (chunks) => EcgWaveform(
                     chunks: chunks,
                     hz: first.sampleRateHz!,
@@ -1399,7 +1402,7 @@ void deleteEcgWithUndo(BuildContext context, EcgRecording r) {
       log('[Ecg] delete failed: $e');
       show();
       messenger?.showSnackBar(
-        SnackBar(content: Text(l.deletingFailedFailure('$e'))),
+        SnackBar(content: Text(l.deletingFailedFailure(errorText(e)))),
       );
     }
   }

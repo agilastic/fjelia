@@ -6,6 +6,7 @@ import 'package:fit_sdk/fit_sdk.dart' as fit;
 
 import 'package:fjelia_core/models/ftms.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
+
 import '../db/database.dart' show BpMeasurement;
 import 'activity_blood_pressure.dart';
 
@@ -255,7 +256,7 @@ Uint8List indoorFit(
   timer(end, fit.EventType.stopAll);
   final lapEnds = [
     for (final e in capture.events)
-      if (e['type'] == 'interval')
+      if (e['type'] == 'interval' || e['type'] == 'lap')
         (
           at: timestamp(DateTime.parse(e['ended_at'] as String)),
           timer: (e['timer_seconds'] as num).toDouble(),

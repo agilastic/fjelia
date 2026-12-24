@@ -1,15 +1,21 @@
 import '../theme/fjelia_style.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../db/database.dart';
 import '../l10n/formats.dart';
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
+
 import 'package:fjelia_core/models/waist_ratios.dart';
+
 import '../providers/user_profile_provider.dart';
 import '../providers/waist_provider.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import 'app_widgets.dart';
 
 const _hipColor = Colors.orange;
@@ -87,7 +93,7 @@ class _WaistState extends ConsumerState<WaistSheet> {
       FocusScope.of(context).unfocus();
       setState(() => at = DateTime.now());
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => saving = false);
     }

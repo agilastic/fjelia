@@ -1,4 +1,5 @@
 import '../../theme/fjelia_style.dart';
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 
 import 'dart:async';
@@ -15,7 +16,9 @@ import '../../services/strength/strength_records.dart';
 import '../../services/strength/strength_repository.dart';
 import '../../services/strength/strength_rest_alert.dart';
 import '../../theme/activity_colors.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import '../../widgets/app_widgets.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
@@ -291,7 +294,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
       if (mounted) {
         setState(() {
           saving = false;
-          error = '$e';
+          error = errorText(e);
         });
       }
       return false;
@@ -413,7 +416,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         sessionId: complete ? widget.sessionId : null,
       );
     } on Object catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
       return;
     }
     if (mounted) Navigator.pop(context, true);

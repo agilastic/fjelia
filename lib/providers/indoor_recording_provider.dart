@@ -16,7 +16,9 @@ import 'package:fjelia_core/models/concept2.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/models/ftms.dart';
 import 'package:fjelia_core/models/indoor_recording.dart';
+import 'package:fjelia_core/models/activity_location.dart';
 import 'package:fjelia_core/models/rowing_stroke_average.dart';
+import 'package:fjelia_core/services/auto_pause.dart';
 
 import '../services/belt_speed_camera.dart';
 import '../services/ftms_device_service.dart';
@@ -88,6 +90,14 @@ final indoorHeartRatePairedProvider = FutureProvider((ref) async {
     return null;
   }
 });
+
+/// The laps taken while Fjelia recorded the activity; they stay with the
+/// recording.
+final recordedLapsProvider = FutureProvider.autoDispose
+    .family<List<RecordedLap>, String>(
+      (ref, id) async =>
+          (await ref.watch(indoorStorageProvider).load(id))?.laps ?? const [],
+    );
 
 class IndoorActions {
   IndoorActions(this.ref);
@@ -175,6 +185,7 @@ class IndoorRecorderState {
     this.ranges = const {},
     this.reconnecting = false,
     this.camera,
+    this.autoPaused = false,
   });
   final IndoorPhase phase;
   final TrainingDevice? device, heartRateDevice;
@@ -186,6 +197,9 @@ class IndoorRecorderState {
       automaticPower,
       reconnecting;
   final IndoorCapture? capture;
+
+  /// Still recording, but the athlete stands still: time and distance wait.
+  final bool autoPaused;
   final Map<String, num> live;
 
   /// The iPhone camera's last reading, when it measures the treadmill's
@@ -211,10 +225,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   IndoorRecorder(this.ref) : super(const IndoorRecorderState()) {
     _background = ref.read(activityBackgroundProvider);
     _locations = _background.locations.listen((fix) {
+      if (state.phase == IndoorPhase.recording) _observeStanding(fix);
       if (_capture?.ingestLocation(
             fix,
             DateTime.now().toUtc(),
-            recording: state.phase == IndoorPhase.recording,
+            recording: state.phase == IndoorPhase.recording && !_autoPaused,
           ) ??
           false) {
         unawaited(_tick());
@@ -254,6 +269,16 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   Future<void> _writes = Future.value();
   Future<void>? _pausing;
   Future<String?>? _finishing;
+
+  /// The auto-pause of an outdoor recording; null without it.
+  AutoPause? _auto;
+  bool _autoPaused = false;
+  Future<void> _autoChange = Future.value();
+
+  /// How long a paused recording keeps the app running with the phone
+  /// locked: a long rest in an ultra, not a pause forgotten for days.
+  static const _awakeFor = Duration(hours: 4);
+  Timer? _awake;
   bool _reconnecting = false, _autoBusy = false;
   int? _lastPowerStep;
   Object? _writeError;
@@ -353,6 +378,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       ranges: Map.unmodifiable(_machine?.ranges ?? {}),
       automaticPower: automaticPower ?? state.automaticPower,
       reconnecting: _reconnecting,
+      autoPaused: _autoPaused,
     );
   }
 
@@ -567,6 +593,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     bool recordGps = false,
     bool includeBloodPressure = false,
     bool cameraSpeed = false,
+    bool autoPause = false,
   }) async {
     if (state.active || !_foreground) return;
     if (!{
@@ -609,6 +636,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       await _background.start(
         'activity',
         gps: recordGps,
+        everyFix: recordGps && autoPause,
         bluetooth: ecgDevice != null || heartRateDevice != null,
         name: name,
       );
@@ -638,6 +666,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
               name: name,
               gpsEnabled: recordGps,
               includeBloodPressure: includeBloodPressure,
+              autoPause: recordGps && autoPause,
             )
             ..ecgDevice = ecgDevice
             ..heartRateDevice = ecgDevice ?? heartRateDevice
@@ -842,7 +871,61 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     _checkpoint('paused');
   }
 
+  /// Standing still pauses an outdoor recording and moving goes on with it;
+  /// GPS and sensors stay on, unlike a pause by hand.
+  void _observeStanding(ActivityLocation fix) {
+    final change = _auto?.observe(fix);
+    if (change == null || _pausing != null) return;
+    final generation = _generation;
+    _autoChange = _autoChange
+        .then((_) => _setAutoPaused(change, generation))
+        .catchError((Object e) => log('[Record] auto-pause: $e'));
+  }
+
+  Future<void> _setAutoPaused(bool on, int generation) async {
+    bool gone() =>
+        !mounted ||
+        generation != _generation ||
+        state.phase != IndoorPhase.recording ||
+        _capture == null;
+    if (gone() || on == _autoPaused) return;
+    final now = DateTime.now().toUtc();
+    if (on) {
+      final elapsed = await _activeMilliseconds();
+      if (gone()) return;
+      _autoPaused = true;
+      _baseMs = elapsed;
+      _nativeStartedMs = null;
+      _clock
+        ..stop()
+        ..reset();
+      _capture!
+        ..snapshot(now, elapsed)
+        ..event('pause', now)
+        ..clearContinuity();
+    } else {
+      if (!await _startClock(generation) || gone()) return;
+      _capture!.event('resume', now);
+      _autoPaused = false;
+    }
+    _publish();
+    _checkpoint('recording');
+  }
+
+  /// Ends the lap here.
+  void lap() {
+    if (state.phase != IndoorPhase.recording ||
+        !(_capture?.lap(DateTime.now().toUtc()) ?? false)) {
+      return;
+    }
+    _publish();
+    _checkpoint('recording');
+  }
+
   Future<bool> _startClock(int generation) async {
+    _auto = _capture?.autoPause == true
+        ? _auto ?? AutoPause(_capture!.activityType)
+        : null;
     final origin = await _background.monotonicMilliseconds();
     if (!mounted || generation != _generation) return false;
     _nativeStartedMs = origin;
@@ -854,11 +937,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   }
 
   Future<int> _activeMilliseconds() async {
-    final fallback = _baseMs + _clock.elapsedMilliseconds;
-    final origin = _nativeStartedMs;
+    final base = _baseMs, origin = _nativeStartedMs;
+    final fallback = base + _clock.elapsedMilliseconds;
     if (origin == null) return fallback;
     final now = await _background.monotonicMilliseconds();
-    return now == null || now < origin ? fallback : _baseMs + now - origin;
+    return now == null || now < origin ? fallback : base + now - origin;
   }
 
   Future<void> _tick({bool force = false}) async {
@@ -873,10 +956,13 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     final generation = _generation;
     try {
       final capture = _capture;
-      if (state.phase == IndoorPhase.recording && capture != null) {
+      if (state.phase == IndoorPhase.recording &&
+          capture != null &&
+          !_autoPaused) {
         final elapsed = await _activeMilliseconds();
         if (!mounted ||
             generation != _generation ||
+            _autoPaused ||
             state.phase != IndoorPhase.recording) {
           return;
         }
@@ -966,16 +1052,24 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
 
   Future<void> _pause() async {
     if (state.phase != IndoorPhase.recording) return;
+    // An auto-pause on its way ends first: both set the time.
+    await _autoChange;
+    if (state.phase != IndoorPhase.recording) return;
     _clock.stop();
     _baseMs = await _activeMilliseconds();
     _nativeStartedMs = null;
     _clock.reset();
-    _capture!.snapshot(DateTime.now().toUtc(), _baseMs);
-    _capture!.event('pause', DateTime.now().toUtc());
-    _capture!.clearContinuity();
+    // Paused by itself already: the pause goes on.
+    if (!_autoPaused) {
+      _capture!.snapshot(DateTime.now().toUtc(), _baseMs);
+      _capture!.event('pause', DateTime.now().toUtc());
+      _capture!.clearContinuity();
+    }
+    _autoPaused = false;
+    _auto = null;
     manualOverride();
     _publish(phase: IndoorPhase.paused);
-    await _background.stop('activity');
+    await _rest();
     await _stopActivityEcg();
     if (_capture!.isManual) {
       await _hrPackets?.cancel();
@@ -989,6 +1083,40 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     await _writes;
   }
 
+  /// The background session of a paused recording. With the phone locked iOS
+  /// suspended the app at the pause, and the live page stood still until it
+  /// was opened again (24 Dec 2026). An outdoor recording now stays awake on
+  /// a coarse location whose fixes nobody gets, for [_awakeFor].
+  Future<void> _rest() async {
+    final capture = _capture;
+    if (capture != null &&
+        capture.gpsEnabled &&
+        _background.canRestAwake &&
+        _finishing == null &&
+        !_discarding) {
+      try {
+        await _background.start(
+          'activity',
+          gps: false,
+          bluetooth: false,
+          keepAlive: true,
+          name: capture.name,
+        );
+        _awake?.cancel();
+        _awake = Timer(
+          _awakeFor,
+          () => unawaited(_background.stop('activity')),
+        );
+        return;
+      } catch (e) {
+        log('[Record] not awake while paused: ${e.runtimeType}');
+      }
+    }
+    await _background.stop('activity');
+  }
+
+  bool _discarding = false;
+
   Future<void> resume() async {
     if (state.phase != IndoorPhase.paused || !_foreground) return;
     var generation = _generation;
@@ -1001,9 +1129,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     await _background.start(
       'activity',
       gps: _capture!.gpsEnabled,
+      everyFix: _capture!.autoPause,
       bluetooth: !_capture!.isManual || _capture!.heartRateDevice != null,
       name: _capture!.name,
     );
+    _awake?.cancel();
     if (generation != _generation || _capture != capture) return;
     try {
       if (_capture!.isManual) {
@@ -1285,7 +1415,12 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
 
   Future<void> discard() async {
     if (state.phase == IndoorPhase.saving) return;
-    await pause();
+    _discarding = true;
+    try {
+      await pause();
+    } finally {
+      _discarding = false;
+    }
     ++_generation;
     if (_capture != null) {
       await _writes;
@@ -1301,6 +1436,9 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   }
 
   Future<void> _closeDevices({bool stopEcg = true}) async {
+    _awake?.cancel();
+    _auto = null;
+    _autoPaused = false;
     await _background.stop('activity');
     await _stopCamera();
     if (stopEcg) await _stopActivityEcg();

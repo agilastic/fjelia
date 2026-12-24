@@ -529,6 +529,128 @@ void main() {
       expect((await db.getActivityById(id!))!.gpxJson, contains('52.00005'));
     },
   );
+
+  /// A fix [second]s into the run, [metres] north of its start.
+  void fix(IndoorCapture capture, int second, double metres, double speed) =>
+      background.fixes.add(
+        ActivityLocation(
+          at: capture.startedAt.add(Duration(seconds: second)),
+          latitude: 52 + metres / 111195,
+          longitude: 9,
+          accuracy: 5,
+          speed: speed,
+        ),
+      );
+
+  test('auto-pause: standing still stops time, distance and samples, moving '
+      'goes on; a pause by hand on top is one pause', () async {
+    background.clock = 10000;
+    await recorder.startManual(
+      type: 'running',
+      name: 'Run',
+      recordGps: true,
+      autoPause: true,
+    );
+    IndoorRecorderState now() => container.read(indoorRecorderProvider);
+    final capture = now().capture!;
+    for (var s = 0; s < 5; s++) {
+      fix(capture, s, s * 3, 3);
+      await pumpEventQueue();
+    }
+    background.clock = 20000;
+    for (var s = 5; s < 11; s++) {
+      fix(capture, s, 12, 0);
+      await pumpEventQueue();
+    }
+    expect(now().autoPaused, isTrue);
+    expect(now().phase, IndoorPhase.recording, reason: 'GPS stays on');
+    expect(background.owners['activity']!.gps, isTrue);
+    expect(capture.elapsedMs, 10000);
+    final distance = capture.distanceMeters, samples = capture.samples.length;
+    background.clock = 80000;
+    recorder.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await pumpEventQueue();
+    expect(capture.elapsedMs, 10000);
+    expect(capture.samples, hasLength(samples));
+    // The first steps.
+    for (final (i, m) in [16.0, 19.0, 22.0].indexed) {
+      fix(capture, 11 + i, m, 3);
+      await pumpEventQueue();
+    }
+    expect(now().autoPaused, isFalse);
+    expect(capture.distanceMeters, closeTo(distance, 4));
+    background.clock = 85000;
+    await recorder.pause();
+    expect(capture.elapsedMs, 15000);
+    expect(
+      [for (final e in capture.events) e['type']],
+      ['start', 'pause', 'resume', 'pause'],
+    );
+    // Standing, then paused by hand: still one pause.
+    background.clock = 90000;
+    await recorder.resume();
+    for (var s = 20; s < 27; s++) {
+      fix(capture, s, 22, 0);
+      await pumpEventQueue();
+    }
+    expect(now().autoPaused, isTrue);
+    await recorder.pause();
+    expect(now().phase, IndoorPhase.paused);
+    expect(now().autoPaused, isFalse);
+    expect(capture.events.where((e) => e['type'] == 'pause'), hasLength(3));
+  });
+
+  test('without the auto-pause a stop at the lights counts', () async {
+    background.clock = 10000;
+    await recorder.startManual(type: 'running', name: 'Run', recordGps: true);
+    final capture = container.read(indoorRecorderProvider).capture!;
+    for (var s = 0; s < 12; s++) {
+      fix(capture, s, 0, 0);
+      await pumpEventQueue();
+    }
+    expect(container.read(indoorRecorderProvider).autoPaused, isFalse);
+  });
+
+  test('laps are kept with the activity', () async {
+    background.clock = 10000;
+    await recorder.startManual(type: 'running', name: 'Run');
+    recorder.lap();
+    background.clock = 70000;
+    recorder.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await pumpEventQueue();
+    recorder
+      ..lap()
+      ..lap();
+    background.clock = 100000;
+    await recorder.pause();
+    recorder.lap();
+    final id = await recorder.finish();
+    final laps = await container.read(recordedLapsProvider(id!).future);
+    expect([for (final l in laps) l.seconds], [60, 30]);
+  });
+
+  test('a paused outdoor recording stays awake with the phone locked, until '
+      'it goes on or ends', () async {
+    background.canRestAwake = true;
+    background.clock = 10000;
+    await recorder.startManual(type: 'running', name: 'Run', recordGps: true);
+    background.clock = 20000;
+    await recorder.pause();
+    expect(background.awake, {'activity'});
+    expect(background.owners['activity']!.gps, isFalse);
+    await recorder.resume();
+    expect(background.awake, isEmpty);
+    expect(background.owners['activity']!.gps, isTrue);
+    background.clock = 30000;
+    await recorder.finish();
+    expect(background.owners, isEmpty);
+    // Indoors nothing needs it, and the location may not be allowed.
+    recorder.newRecording();
+    await recorder.startManual(type: 'treadmill_running', name: 'Run');
+    await recorder.pause();
+    expect(background.owners, isEmpty);
+  });
+
   test(
     'failure to start native background recording releases the capture lease',
     () async {
@@ -625,18 +747,15 @@ void main() {
       expect(background.owners, isEmpty);
     },
   );
-  test(
-    'Android notification Stop saves the activity and releases background resources',
-    () async {
-      background.clock = 10000;
-      await recorder.startManual(type: 'running', name: 'Run');
-      background.clock = 20000;
-      background.commands.add('stop');
-      await Future<void>.delayed(const Duration(milliseconds: 80));
-      expect(container.read(indoorRecorderProvider).phase, IndoorPhase.saved);
-      expect(await db.select(db.activityRecords).get(), hasLength(1));
-      expect(background.owners, isEmpty);
-      expect(container.read(deviceRecordingOwnerProvider), isNull);
-    },
-  );
+  test('Android notification Stop saves the activity and releases background resources', () async {
+    background.clock = 10000;
+    await recorder.startManual(type: 'running', name: 'Run');
+    background.clock = 20000;
+    background.commands.add('stop');
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    expect(container.read(indoorRecorderProvider).phase, IndoorPhase.saved);
+    expect(await db.select(db.activityRecords).get(), hasLength(1));
+    expect(background.owners, isEmpty);
+    expect(container.read(deviceRecordingOwnerProvider), isNull);
+  });
 }

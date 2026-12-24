@@ -8251,6 +8251,151 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Auto-pause';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Stops the time while you stand still, for example at a traffic light.';
+
+  @override
+  String get recAutoPaused => 'Auto-paused';
+
+  @override
+  String get recLap => 'Lap';
+
+  @override
+  String get recLastKm => 'Last km';
+
+  @override
+  String get splitsTitle => 'Splits';
+
+  @override
+  String get lapsTitle => 'Laps';
+
+  @override
+  String get errOffline => 'No connection. Check your internet and try again.';
+
+  @override
+  String get errSignInAgain =>
+      'Your login is no longer valid. Please sign in again under Settings → Connections.';
+
+  @override
+  String get errWrongLogin =>
+      'The login or password is not right. Please check both.';
+
+  @override
+  String get errLoginBlocked =>
+      'Too many sign-in attempts. Please try again in 30 minutes.';
+
+  @override
+  String get errWrongCode =>
+      'The code did not work. Enter the newest one again.';
+
+  @override
+  String get errService =>
+      'The service could not do this right now. Please try again later.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth is off or not allowed. Switch it on and allow it for Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'Another Bluetooth search is running. Try again in a moment.';
+
+  @override
+  String get errOtherRecording =>
+      'Finish the other recording or measurement first.';
+
+  @override
+  String get errKeepOpen => 'Keep Fjelia open until the recording runs.';
+
+  @override
+  String get errSensorLost =>
+      'The sensor lost its connection. Connect it again and repeat.';
+
+  @override
+  String get errSensorUnsupported =>
+      'This device does not provide the data needed for this.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Connection lost. Fjelia is reconnecting; the time keeps running.';
+
+  @override
+  String get errMachineLost =>
+      'Connect the machine again, or finish and save what is there.';
+
+  @override
+  String get errMachineRefused =>
+      'The machine did not accept this. Please use its own controls.';
+
+  @override
+  String get errLocationOff =>
+      'Location is off or not allowed. Allow it in the settings, or record without GPS.';
+
+  @override
+  String get errGpsGone => 'No GPS right now. Time and sensors go on.';
+
+  @override
+  String get errCheckValues => 'Please check the values you entered.';
+
+  @override
+  String get errGone => 'This entry no longer exists.';
+
+  @override
+  String get errNotInBuild =>
+      'This is not available in this version of Fjelia.';
+
+  @override
+  String get errFile => 'This file could not be read.';
+
+  @override
+  String get errMatchEquipment =>
+      'Connect equipment that fits the planned sport.';
+
+  @override
+  String get errNotSaved => 'Saving did not work. Pause and try again.';
+
+  @override
+  String get errAi => 'Fjelia AI could not answer. Please try again later.';
+
+  @override
+  String get errMonitor =>
+      'The blood pressure monitor sent nothing. Start its transfer or pairing again and keep it close.';
+
+  @override
+  String get errUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get histConnecting => 'Connecting to your accounts…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: loading activities and health data…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: activities and health data loaded';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: loading older sessions…';
+  }
+
+  @override
+  String get histZones => 'Applying heart rate zones…';
+
+  @override
+  String get histPlan => 'Fitting your training plan…';
+
+  @override
+  String get histStopped =>
+      'The history import stopped. You can start it again with the sync button.';
+
+  @override
   String get openActivity => 'Open activity';
 
   @override

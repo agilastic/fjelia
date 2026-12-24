@@ -8312,6 +8312,153 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Automatisch pauzeren';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Stopt de tijd zolang je stilstaat, bijvoorbeeld bij een stoplicht.';
+
+  @override
+  String get recAutoPaused => 'Automatisch gepauzeerd';
+
+  @override
+  String get recLap => 'Ronde';
+
+  @override
+  String get recLastKm => 'Laatste km';
+
+  @override
+  String get splitsTitle => 'Kilometertijden';
+
+  @override
+  String get lapsTitle => 'Rondes';
+
+  @override
+  String get errOffline =>
+      'Geen verbinding. Controleer je internet en probeer het opnieuw.';
+
+  @override
+  String get errSignInAgain =>
+      'Je aanmelding is niet meer geldig. Log opnieuw in via Instellingen → Koppelingen.';
+
+  @override
+  String get errWrongLogin =>
+      'De gebruikersnaam of het wachtwoord klopt niet. Controleer beide.';
+
+  @override
+  String get errLoginBlocked =>
+      'Te veel inlogpogingen. Probeer het over 30 minuten opnieuw.';
+
+  @override
+  String get errWrongCode =>
+      'De code werkte niet. Voer de nieuwste opnieuw in.';
+
+  @override
+  String get errService =>
+      'De dienst kon dit nu niet doen. Probeer het later opnieuw.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth staat uit of is niet toegestaan. Zet het aan en sta het toe voor Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'Er loopt al een Bluetooth-zoekopdracht. Probeer het zo opnieuw.';
+
+  @override
+  String get errOtherRecording => 'Rond eerst de andere opname of meting af.';
+
+  @override
+  String get errKeepOpen => 'Houd Fjelia open tot de opname loopt.';
+
+  @override
+  String get errSensorLost =>
+      'De sensor heeft de verbinding verloren. Verbind hem opnieuw en herhaal.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Dit apparaat levert de benodigde gegevens niet.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Verbinding verbroken. Fjelia maakt opnieuw verbinding; de tijd loopt door.';
+
+  @override
+  String get errMachineLost =>
+      'Verbind het apparaat opnieuw, of rond af en bewaar wat er is.';
+
+  @override
+  String get errMachineRefused =>
+      'Het apparaat accepteerde dit niet. Gebruik de eigen bediening.';
+
+  @override
+  String get errLocationOff =>
+      'Locatie staat uit of is niet toegestaan. Sta het toe in de instellingen of neem op zonder GPS.';
+
+  @override
+  String get errGpsGone => 'Nu geen GPS. Tijd en sensoren lopen door.';
+
+  @override
+  String get errCheckValues => 'Controleer de ingevoerde waarden.';
+
+  @override
+  String get errGone => 'Dit item bestaat niet meer.';
+
+  @override
+  String get errNotInBuild =>
+      'Dit is niet beschikbaar in deze versie van Fjelia.';
+
+  @override
+  String get errFile => 'Dit bestand kon niet worden gelezen.';
+
+  @override
+  String get errMatchEquipment =>
+      'Verbind een apparaat dat bij de geplande sport past.';
+
+  @override
+  String get errNotSaved =>
+      'Opslaan is niet gelukt. Pauzeer en probeer het opnieuw.';
+
+  @override
+  String get errAi =>
+      'Fjelia AI kon niet antwoorden. Probeer het later opnieuw.';
+
+  @override
+  String get errMonitor =>
+      'De bloeddrukmeter heeft niets gestuurd. Start de overdracht of koppeling opnieuw en houd hem dichtbij.';
+
+  @override
+  String get errUnknown => 'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get histConnecting => 'Verbinden met je accounts…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: activiteiten en gezondheidsgegevens laden…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: activiteiten en gezondheidsgegevens geladen';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: oudere trainingen laden…';
+  }
+
+  @override
+  String get histZones => 'Hartslagzones toepassen…';
+
+  @override
+  String get histPlan => 'Je trainingsplan aanpassen…';
+
+  @override
+  String get histStopped =>
+      'De import van de geschiedenis is gestopt. Je kunt hem opnieuw starten met de synchronisatieknop.';
+
+  @override
   String get openActivity => 'Activiteit openen';
 
   @override

@@ -6,8 +6,10 @@ import '../l10n/formats.dart';
 import 'package:fjelia_core/models/chart_point.dart';
 export 'package:fjelia_core/models/chart_point.dart';
 
+import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter/material.dart';
 
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:fl_chart/fl_chart.dart';
@@ -881,8 +883,10 @@ Future<void> runUiAction(
   try {
     await action();
   } catch (e) {
+    log('[UI] action failed: $e');
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorText(e))));
     }
   }
 }

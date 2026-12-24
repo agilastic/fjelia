@@ -8329,6 +8329,151 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Autopauza';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Zatrzymuje czas, gdy stoisz, na przykład na światłach.';
+
+  @override
+  String get recAutoPaused => 'Automatyczna pauza';
+
+  @override
+  String get recLap => 'Okrążenie';
+
+  @override
+  String get recLastKm => 'Ostatni km';
+
+  @override
+  String get splitsTitle => 'Międzyczasy';
+
+  @override
+  String get lapsTitle => 'Okrążenia';
+
+  @override
+  String get errOffline =>
+      'Brak połączenia. Sprawdź internet i spróbuj ponownie.';
+
+  @override
+  String get errSignInAgain =>
+      'Twoje logowanie wygasło. Zaloguj się ponownie w Ustawienia → Połączenia.';
+
+  @override
+  String get errWrongLogin =>
+      'Login lub hasło jest nieprawidłowe. Sprawdź oba.';
+
+  @override
+  String get errLoginBlocked =>
+      'Zbyt wiele prób logowania. Spróbuj ponownie za 30 minut.';
+
+  @override
+  String get errWrongCode => 'Kod nie zadziałał. Wpisz ponownie najnowszy.';
+
+  @override
+  String get errService =>
+      'Usługa nie mogła tego teraz wykonać. Spróbuj później.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth jest wyłączony lub niedozwolony. Włącz go i zezwól na niego aplikacji Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'Trwa inne wyszukiwanie Bluetooth. Spróbuj za chwilę.';
+
+  @override
+  String get errOtherRecording => 'Najpierw zakończ inne nagranie lub pomiar.';
+
+  @override
+  String get errKeepOpen =>
+      'Nie zamykaj aplikacji Fjelia, dopóki nagranie się nie zacznie.';
+
+  @override
+  String get errSensorLost =>
+      'Czujnik utracił połączenie. Połącz go ponownie i powtórz.';
+
+  @override
+  String get errSensorUnsupported =>
+      'To urządzenie nie udostępnia potrzebnych danych.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Utracono połączenie. Fjelia łączy się ponownie, czas płynie dalej.';
+
+  @override
+  String get errMachineLost =>
+      'Połącz maszynę ponownie albo zakończ i zapisz to, co jest.';
+
+  @override
+  String get errMachineRefused =>
+      'Maszyna tego nie przyjęła. Użyj jej własnych przycisków.';
+
+  @override
+  String get errLocationOff =>
+      'Lokalizacja jest wyłączona lub niedozwolona. Zezwól na nią w ustawieniach albo nagrywaj bez GPS.';
+
+  @override
+  String get errGpsGone => 'Chwilowo brak GPS. Czas i czujniki działają dalej.';
+
+  @override
+  String get errCheckValues => 'Sprawdź wpisane wartości.';
+
+  @override
+  String get errGone => 'Ten wpis już nie istnieje.';
+
+  @override
+  String get errNotInBuild =>
+      'To nie jest dostępne w tej wersji aplikacji Fjelia.';
+
+  @override
+  String get errFile => 'Nie udało się odczytać tego pliku.';
+
+  @override
+  String get errMatchEquipment =>
+      'Połącz sprzęt pasujący do zaplanowanego sportu.';
+
+  @override
+  String get errNotSaved => 'Zapis się nie udał. Wstrzymaj i spróbuj ponownie.';
+
+  @override
+  String get errAi => 'Fjelia AI nie mogła odpowiedzieć. Spróbuj później.';
+
+  @override
+  String get errMonitor =>
+      'Ciśnieniomierz nic nie wysłał. Uruchom ponownie przesyłanie lub parowanie i trzymaj go blisko.';
+
+  @override
+  String get errUnknown => 'Coś poszło nie tak. Spróbuj ponownie.';
+
+  @override
+  String get histConnecting => 'Łączenie z Twoimi kontami…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: wczytywanie aktywności i danych zdrowotnych…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: wczytano aktywności i dane zdrowotne';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: wczytywanie starszych treningów…';
+  }
+
+  @override
+  String get histZones => 'Stosowanie stref tętna…';
+
+  @override
+  String get histPlan => 'Dopasowywanie planu treningowego…';
+
+  @override
+  String get histStopped =>
+      'Import historii został przerwany. Możesz uruchomić go ponownie przyciskiem synchronizacji.';
+
+  @override
   String get openActivity => 'Otwórz aktywność';
 
   @override

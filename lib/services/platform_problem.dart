@@ -1,4 +1,5 @@
 import '../l10n/app_localizations.dart';
+import '../l10n/error_text.dart';
 import 'coros_service.dart' show CorosSyncResult;
 import 'mywhoosh_service.dart' show MyWhooshSyncResult;
 import 'polar_service.dart' show PolarSyncResult;
@@ -19,6 +20,26 @@ String? platformProblem(
     : error != null && got == 0
     ? l.syncPlatformFailed(platform)
     : null;
+
+/// An error the sync collected, in words and with its platform's name.
+String syncErrorText(AppLocalizations l, String error) {
+  final m = RegExp(
+    r'^(Garmin|Aktiia|Renpho|Activity|Score)\b(.*?) error: (.*)$',
+    dotAll: true,
+  ).firstMatch(error);
+  if (m == null) return errorText(error, l);
+  // The activities are Garmin's here; the other platforms have their own.
+  final platform = switch (m[1]!) {
+    'Activity' => 'Garmin',
+    final p => p,
+  };
+  if (m[2]!.contains('auth')) return l.syncSignInAgain(platform);
+  final text = errorText(m[3]!, l);
+  if (platform == 'Score') return text;
+  return text == l.errSignInAgain
+      ? l.syncSignInAgain(platform)
+      : '$platform: $text';
+}
 
 String? polarProblem(AppLocalizations l, PolarSyncResult r) => platformProblem(
   l,

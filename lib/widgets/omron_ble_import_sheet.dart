@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/omron_ble_provider.dart';
 import '../services/omron_ble_service.dart';
@@ -91,7 +92,7 @@ class _OmronBleImportState extends ConsumerState<OmronBleImportSheet> {
             : '';
       });
     } catch (e) {
-      if (mounted) setState(() => error = '$e'.replaceFirst('Exception: ', ''));
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -163,7 +164,7 @@ class _OmronBleImportState extends ConsumerState<OmronBleImportSheet> {
             : '${records.length} readings found. Choose which ones to import.';
       });
     } catch (e) {
-      if (mounted) setState(() => error = '$e'.replaceFirst('Exception: ', ''));
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -192,7 +193,7 @@ class _OmronBleImportState extends ConsumerState<OmronBleImportSheet> {
             : '$count new readings saved';
       });
     } catch (e) {
-      if (mounted) setState(() => error = '$e'.replaceFirst('Exception: ', ''));
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }

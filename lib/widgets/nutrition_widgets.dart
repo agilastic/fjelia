@@ -1,4 +1,5 @@
 import '../theme/fjelia_style.dart';
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
@@ -11,7 +12,9 @@ import '../providers/nutrition_provider.dart';
 import '../providers/hrv_reminder_provider.dart';
 import '../services/nutrition_service.dart';
 import '../theme/activity_colors.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import 'app_widgets.dart';
 import 'drink_mix_sheet.dart';
 
@@ -571,7 +574,7 @@ class _IntakeState extends ConsumerState<NutritionIntakeSheet> {
       if (mounted) {
         setState(() {
           loaded = true;
-          loadError = '$e';
+          loadError = errorText(e);
         });
       }
     }

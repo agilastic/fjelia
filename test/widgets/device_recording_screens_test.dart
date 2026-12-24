@@ -8,6 +8,7 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/widgets/activity_blood_pressure_card.dart';
+import 'package:fjelia/widgets/activity_splits_card.dart';
 import 'package:fjelia/providers/activity_blood_pressure_provider.dart';
 import 'package:fjelia/providers/ecg_provider.dart';
 import 'package:fjelia/providers/belt_speed_provider.dart';
@@ -17,6 +18,7 @@ import 'package:fjelia/services/ftms_device_service.dart'
     show IndoorHeartRateService;
 import 'package:fjelia_core/models/spot_hrv.dart' show H10HeartRatePacket;
 import 'package:fjelia_core/models/training_device.dart';
+import 'package:fjelia_core/services/activity_splits.dart';
 import 'package:fjelia/providers/polar_h10_provider.dart';
 import 'package:fjelia/screens/activities/activities_screen.dart';
 import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
@@ -305,6 +307,61 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('kilometre times and laps of a run', (tester) async {
+    tester.view.physicalSize = const Size(390, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      app(
+        const SingleChildScrollView(
+          child: ActivitySplitsView(
+            splits: [
+              ActivitySplit(
+                index: 0,
+                meters: 1000,
+                seconds: 312,
+                heartRate: 141,
+                climb: 12,
+              ),
+              ActivitySplit(
+                index: 1,
+                meters: 1000,
+                seconds: 298,
+                heartRate: 152,
+                climb: -8,
+              ),
+              ActivitySplit(
+                index: 2,
+                meters: 420,
+                seconds: 130,
+                heartRate: 158,
+                climb: 0,
+              ),
+            ],
+            laps: [
+              RecordedLap(index: 0, seconds: 610, meters: 2000),
+              RecordedLap(index: 1, seconds: 130, meters: 420),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await screenshot(tester, 'splits');
+    for (final text in [
+      '5:12/km',
+      '4:58/km',
+      '2.4',
+      '+12 m',
+      '10:10',
+      '2.00 km',
+    ]) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('light: the options are a light card', (tester) async {
     Fjelia.style = FjeliaStyle.light;
     addTearDown(() => Fjelia.style = FjeliaStyle.dark);
@@ -410,6 +467,15 @@ void main() {
     );
     c.totals['d'] = 3420;
     c.elapsedMs = 1143000;
+    c.events.add({
+      'type': 'lap',
+      'ended_at': '2026-11-05T00:10:00Z',
+      'timer_seconds': 600,
+      'distance_m': 1800,
+    });
+    c.samples.addAll([
+      for (var t = 0; t <= 1143; t++) {'timer': t, 'd': t * 3420 / 1143},
+    ]);
     await tester.pumpWidget(
       app(
         const ManualActivitySheet(),
@@ -428,6 +494,10 @@ void main() {
     expect(find.text('3.42'), findsOneWidget);
     expect(find.text('142'), findsOneWidget);
     expect(find.byKey(const ValueKey('record-pause')), findsOneWidget);
+    expect(find.byKey(const ValueKey('record-lap')), findsOneWidget);
+    expect(find.text('Lap 2'), findsOneWidget);
+    expect(find.text('9:03 · 1.62 km'), findsOneWidget);
+    expect(find.text('5:34/km'), findsOneWidget);
     expect(find.byKey(const ValueKey('record-map')), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

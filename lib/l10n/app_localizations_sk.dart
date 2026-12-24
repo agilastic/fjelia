@@ -8281,6 +8281,151 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Automatická pauza';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Zastaví čas, kým stojíte, napríklad na semafore.';
+
+  @override
+  String get recAutoPaused => 'Automaticky pozastavené';
+
+  @override
+  String get recLap => 'Kolo';
+
+  @override
+  String get recLastKm => 'Posledný km';
+
+  @override
+  String get splitsTitle => 'Medzičasy';
+
+  @override
+  String get lapsTitle => 'Kolá';
+
+  @override
+  String get errOffline =>
+      'Žiadne pripojenie. Skontrolujte internet a skúste to znova.';
+
+  @override
+  String get errSignInAgain =>
+      'Vaše prihlásenie už neplatí. Prihláste sa znova v časti Nastavenia → Pripojenia.';
+
+  @override
+  String get errWrongLogin =>
+      'Prihlasovacie meno alebo heslo nie je správne. Skontrolujte oboje.';
+
+  @override
+  String get errLoginBlocked =>
+      'Príliš veľa pokusov o prihlásenie. Skúste to znova o 30 minút.';
+
+  @override
+  String get errWrongCode => 'Kód nefungoval. Zadajte znova ten najnovší.';
+
+  @override
+  String get errService =>
+      'Služba to teraz nedokázala vykonať. Skúste to neskôr.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth je vypnutý alebo nie je povolený. Zapnite ho a povoľte ho pre Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'Prebieha iné vyhľadávanie cez Bluetooth. Skúste to o chvíľu.';
+
+  @override
+  String get errOtherRecording =>
+      'Najprv dokončite druhý záznam alebo meranie.';
+
+  @override
+  String get errKeepOpen => 'Nechajte Fjelia otvorenú, kým sa záznam nespustí.';
+
+  @override
+  String get errSensorLost =>
+      'Senzor stratil spojenie. Pripojte ho znova a zopakujte to.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Toto zariadenie neposkytuje potrebné údaje.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Spojenie sa prerušilo. Fjelia sa znova pripája, čas beží ďalej.';
+
+  @override
+  String get errMachineLost =>
+      'Pripojte stroj znova alebo dokončite a uložte, čo je k dispozícii.';
+
+  @override
+  String get errMachineRefused =>
+      'Stroj to neprijal. Použite jeho vlastné ovládanie.';
+
+  @override
+  String get errLocationOff =>
+      'Poloha je vypnutá alebo nie je povolená. Povoľte ju v nastaveniach alebo zaznamenávajte bez GPS.';
+
+  @override
+  String get errGpsGone => 'Momentálne bez GPS. Čas a senzory bežia ďalej.';
+
+  @override
+  String get errCheckValues => 'Skontrolujte zadané hodnoty.';
+
+  @override
+  String get errGone => 'Tento záznam už neexistuje.';
+
+  @override
+  String get errNotInBuild => 'Toto nie je v tejto verzii Fjelia dostupné.';
+
+  @override
+  String get errFile => 'Tento súbor sa nepodarilo prečítať.';
+
+  @override
+  String get errMatchEquipment =>
+      'Pripojte zariadenie vhodné pre plánovaný šport.';
+
+  @override
+  String get errNotSaved =>
+      'Uloženie sa nepodarilo. Pozastavte a skúste to znova.';
+
+  @override
+  String get errAi => 'Fjelia AI nedokázala odpovedať. Skúste to neskôr.';
+
+  @override
+  String get errMonitor =>
+      'Tlakomer nič neodoslal. Spustite prenos alebo párovanie znova a majte ho nablízku.';
+
+  @override
+  String get errUnknown => 'Niečo sa pokazilo. Skúste to znova.';
+
+  @override
+  String get histConnecting => 'Pripájanie k vašim účtom…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: načítavajú sa aktivity a zdravotné údaje…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: aktivity a zdravotné údaje načítané';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: načítavajú sa staršie tréningy…';
+  }
+
+  @override
+  String get histZones => 'Používajú sa zóny srdcového tepu…';
+
+  @override
+  String get histPlan => 'Upravuje sa váš tréningový plán…';
+
+  @override
+  String get histStopped =>
+      'Import histórie sa zastavil. Znova ho spustíte tlačidlom synchronizácie.';
+
+  @override
   String get openActivity => 'Otvoriť aktivitu';
 
   @override

@@ -6,18 +6,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// What an activity of one sport was last recorded with. [ecg] and [hr] are
 /// null until the athlete chose: then they follow the paired devices.
 class RecordSetup {
-  const RecordSetup({this.gps = true, this.ecg, this.hr, this.bp = true});
+  const RecordSetup({
+    this.gps = true,
+    this.ecg,
+    this.hr,
+    this.bp = true,
+    this.autoPause = false,
+  });
 
   RecordSetup.fromJson(Map<String, dynamic> j)
     : gps = j['gps'] as bool? ?? true,
       ecg = j['ecg'] as bool?,
       hr = j['hr'] as bool?,
-      bp = j['bp'] as bool? ?? true;
+      bp = j['bp'] as bool? ?? true,
+      autoPause = j['auto_pause'] as bool? ?? false;
 
-  final bool gps, bp;
+  final bool gps, bp, autoPause;
   final bool? ecg, hr;
 
-  Map<String, dynamic> toJson() => {'gps': gps, 'ecg': ecg, 'hr': hr, 'bp': bp};
+  Map<String, dynamic> toJson() => {
+    'gps': gps,
+    'ecg': ecg,
+    'hr': hr,
+    'bp': bp,
+    'auto_pause': autoPause,
+  };
 }
 
 /// The last recording's sport, and each sport's last setup.

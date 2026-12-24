@@ -19,3 +19,11 @@ extension LocalizedNumber on num {
         ).format(this)
       : '—';
 }
+
+/// Minutes and seconds per [per] metres, or --:-- when standing still.
+String paceText(num? metersPerSecond, {double per = 1000}) {
+  if (metersPerSecond == null || metersPerSecond < .3) return '--:--';
+  final s = (per / metersPerSecond).round();
+  if (s >= 3600) return '--:--';
+  return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+}

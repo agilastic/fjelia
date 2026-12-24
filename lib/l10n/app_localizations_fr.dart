@@ -8326,6 +8326,155 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Pause automatique';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Arrête le chrono tant que vous êtes à l\'arrêt, par exemple à un feu.';
+
+  @override
+  String get recAutoPaused => 'En pause automatique';
+
+  @override
+  String get recLap => 'Tour';
+
+  @override
+  String get recLastKm => 'Dernier km';
+
+  @override
+  String get splitsTitle => 'Temps par km';
+
+  @override
+  String get lapsTitle => 'Tours';
+
+  @override
+  String get errOffline =>
+      'Pas de connexion. Vérifiez votre accès Internet et réessayez.';
+
+  @override
+  String get errSignInAgain =>
+      'Votre connexion n\'est plus valable. Reconnectez-vous dans Réglages → Connexions.';
+
+  @override
+  String get errWrongLogin =>
+      'L\'identifiant ou le mot de passe est incorrect. Vérifiez les deux.';
+
+  @override
+  String get errLoginBlocked =>
+      'Trop de tentatives de connexion. Réessayez dans 30 minutes.';
+
+  @override
+  String get errWrongCode =>
+      'Le code n\'a pas fonctionné. Saisissez à nouveau le plus récent.';
+
+  @override
+  String get errService =>
+      'Le service n\'a pas pu le faire pour l\'instant. Réessayez plus tard.';
+
+  @override
+  String get errBluetoothOff =>
+      'Le Bluetooth est désactivé ou non autorisé. Activez-le et autorisez-le pour Fjelia.';
+
+  @override
+  String get errScanBusy =>
+      'Une autre recherche Bluetooth est en cours. Réessayez dans un instant.';
+
+  @override
+  String get errOtherRecording =>
+      'Terminez d\'abord l\'autre enregistrement ou mesure.';
+
+  @override
+  String get errKeepOpen =>
+      'Gardez Fjelia ouvert jusqu\'au début de l\'enregistrement.';
+
+  @override
+  String get errSensorLost =>
+      'Le capteur a perdu la connexion. Reconnectez-le et recommencez.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Cet appareil ne fournit pas les données nécessaires.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Connexion perdue. Fjelia se reconnecte, le chrono continue.';
+
+  @override
+  String get errMachineLost =>
+      'Reconnectez la machine, ou terminez et enregistrez ce qui existe.';
+
+  @override
+  String get errMachineRefused =>
+      'La machine n\'a pas accepté. Utilisez ses propres commandes.';
+
+  @override
+  String get errLocationOff =>
+      'La position est désactivée ou non autorisée. Autorisez-la dans les réglages ou enregistrez sans GPS.';
+
+  @override
+  String get errGpsGone =>
+      'Pas de GPS pour l\'instant. Le chrono et les capteurs continuent.';
+
+  @override
+  String get errCheckValues => 'Vérifiez les valeurs saisies.';
+
+  @override
+  String get errGone => 'Cette entrée n\'existe plus.';
+
+  @override
+  String get errNotInBuild =>
+      'Ceci n\'est pas disponible dans cette version de Fjelia.';
+
+  @override
+  String get errFile => 'Ce fichier n\'a pas pu être lu.';
+
+  @override
+  String get errMatchEquipment =>
+      'Connectez un appareil adapté au sport prévu.';
+
+  @override
+  String get errNotSaved =>
+      'L\'enregistrement a échoué. Mettez en pause et réessayez.';
+
+  @override
+  String get errAi => 'Fjelia AI n\'a pas pu répondre. Réessayez plus tard.';
+
+  @override
+  String get errMonitor =>
+      'Le tensiomètre n\'a rien envoyé. Relancez le transfert ou l\'association et gardez-le à proximité.';
+
+  @override
+  String get errUnknown => 'Un problème est survenu. Réessayez.';
+
+  @override
+  String get histConnecting => 'Connexion à vos comptes…';
+
+  @override
+  String histLoading(String name) {
+    return '$name : chargement des activités et données de santé…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name : activités et données de santé chargées';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name : chargement des séances plus anciennes…';
+  }
+
+  @override
+  String get histZones => 'Application des zones de fréquence cardiaque…';
+
+  @override
+  String get histPlan => 'Ajustement de votre plan d\'entraînement…';
+
+  @override
+  String get histStopped =>
+      'L\'import de l\'historique s\'est arrêté. Relancez-le avec le bouton de synchronisation.';
+
+  @override
   String get openActivity => 'Ouvrir l\'activité';
 
   @override

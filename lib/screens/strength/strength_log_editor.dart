@@ -1,3 +1,4 @@
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _LogEditorState extends ConsumerState<StrengthLogEditor> {
       if (mounted) {
         setState(() {
           state = _SaveState.failed;
-          error = '$e';
+          error = errorText(e);
         });
       }
       return false;

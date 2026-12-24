@@ -43,6 +43,7 @@ class ActivityRecordingService : Service(), LocationListener {
             }
             val intent = Intent(context, ActivityRecordingService::class.java)
                 .putExtra("gps", args["gps"] == true)
+                .putExtra("everyFix", args["everyFix"] == true)
                 .putExtra("bluetooth", args["bluetooth"] == true)
                 .putExtra("name", args["name"] as? String ?: "Fjelia")
                 .putExtra("notification", args["notification"] as? String ?: "")
@@ -62,6 +63,7 @@ class ActivityRecordingService : Service(), LocationListener {
     private val handler = Handler(Looper.getMainLooper())
     private var wakeLock: PowerManager.WakeLock? = null
     private var gps = false
+    private var everyFix = false
     private lateinit var locations: LocationManager
     private val renew = object : Runnable {
         override fun run() {
@@ -106,6 +108,8 @@ class ActivityRecordingService : Service(), LocationListener {
             if (wantsGPS != gps) {
                 locations.removeUpdates(this)
                 gps = wantsGPS
+                // The auto-pause needs a fix each second also when standing still.
+                everyFix = intent.getBooleanExtra("everyFix", false)
                 if (gps) startLocations()
             }
             handler.removeCallbacks(renew)
@@ -126,7 +130,7 @@ class ActivityRecordingService : Service(), LocationListener {
         var available = false
         for (provider in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) {
             if (locations.isProviderEnabled(provider)) {
-                locations.requestLocationUpdates(provider, 1000L, 2f, this, Looper.getMainLooper())
+                locations.requestLocationUpdates(provider, 1000L, if (everyFix) 0f else 2f, this, Looper.getMainLooper())
                 available = true
             }
         }

@@ -1,4 +1,5 @@
 import '../../theme/fjelia_style.dart';
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
@@ -79,7 +80,7 @@ class _PlanEditorState extends ConsumerState<StrengthPlanEditor> {
       if (mounted) Navigator.pop(context, true);
     } on Object catch (e) {
       // The draft stays on screen for a retry or a deliberate reload.
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => saving = false);
     }

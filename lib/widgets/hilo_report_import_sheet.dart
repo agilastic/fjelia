@@ -1,3 +1,4 @@
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class _State extends ConsumerState<HiloReportImportSheet> {
           .pickAndPreview();
       if (mounted && p != null) setState(() => preview = p);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -47,7 +48,7 @@ class _State extends ConsumerState<HiloReportImportSheet> {
       final r = await ref.read(hiloReportImportActionsProvider).import(p);
       if (mounted) setState(() => done = r);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }

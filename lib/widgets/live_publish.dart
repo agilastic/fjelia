@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/live_tracking_provider.dart';
 import 'app_widgets.dart';
@@ -380,7 +381,7 @@ class LiveTrackingStrip extends ConsumerWidget {
         if (live.nextSync != null) l.liveNextSync(time.format(live.nextSync!)),
       ].join(' · '),
       LiveSync.offline => l.liveStatusOffline,
-      LiveSync.failed => l.liveStatusFailed(live.error ?? ''),
+      LiveSync.failed => l.liveStatusFailed(errorText(live.error ?? '')),
     };
     return Card(
       key: const ValueKey('live-strip'),

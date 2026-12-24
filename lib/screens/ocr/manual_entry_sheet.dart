@@ -1,6 +1,7 @@
 import '../../config/build_features.dart';
 import '../../widgets/strava_import_sheet.dart';
 import '../../l10n/formats.dart';
+import '../../l10n/error_text.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/manual_measurement_provider.dart';
 
@@ -70,7 +71,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
       });
       if (mounted) Navigator.pop(context);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -125,7 +126,7 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => error = '$e'.replaceFirst('Exception: ', ''));
+        setState(() => error = errorText(e));
       }
     } finally {
       if (mounted) setState(() => saving = false);

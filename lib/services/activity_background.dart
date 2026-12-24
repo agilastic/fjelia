@@ -20,7 +20,10 @@ class ActivityBackground {
   }
   final MethodChannel _channel;
   final _owners =
-      <String, ({bool gps, bool bluetooth, bool keepAlive, String name})>{};
+      <
+        String,
+        ({bool gps, bool bluetooth, bool keepAlive, bool everyFix, String name})
+      >{};
   final _locations = StreamController<ActivityLocation>.broadcast();
   final _actions = StreamController<String>.broadcast();
   final _errors = StreamController<String>.broadcast();
@@ -62,18 +65,24 @@ class ActivityBackground {
     }
   }
 
+  /// Whether a pause can keep the app running with the phone locked (iOS,
+  /// by a coarse location session).
+  bool get canRestAwake => Platform.isIOS;
+
   Future<void> start(
     String owner, {
     required bool gps,
     required bool bluetooth,
     required String name,
     bool keepAlive = false,
+    bool everyFix = false,
   }) => _serial(() async {
     final previous = _owners[owner];
     _owners[owner] = (
       gps: gps,
       bluetooth: bluetooth,
       keepAlive: keepAlive,
+      everyFix: everyFix,
       name: name,
     );
     try {
@@ -115,6 +124,9 @@ class ActivityBackground {
       await _channel.invokeMethod<void>('configure', {
         'active': _owners.isNotEmpty,
         'gps': _owners.values.any((v) => v.gps),
+        // Also those of an athlete standing still, for the auto-pause; else
+        // only every few metres.
+        'everyFix': _owners.values.any((v) => v.everyFix),
         'bluetooth': _owners.values.any((v) => v.bluetooth),
         // Only to keep running while locked: iOS keeps a coarse location
         // session whose fixes are not passed on.

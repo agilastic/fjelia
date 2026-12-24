@@ -8280,6 +8280,152 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get recAutoPause => 'Automaattinen tauko';
+
+  @override
+  String get recAutoPauseHelp =>
+      'Pysäyttää ajan, kun seisot paikallasi, esimerkiksi liikennevaloissa.';
+
+  @override
+  String get recAutoPaused => 'Automaattisesti tauolla';
+
+  @override
+  String get recLap => 'Kierros';
+
+  @override
+  String get recLastKm => 'Viimeisin km';
+
+  @override
+  String get splitsTitle => 'Väliajat';
+
+  @override
+  String get lapsTitle => 'Kierrokset';
+
+  @override
+  String get errOffline =>
+      'Ei yhteyttä. Tarkista internetyhteys ja yritä uudelleen.';
+
+  @override
+  String get errSignInAgain =>
+      'Kirjautumisesi ei ole enää voimassa. Kirjaudu uudelleen kohdassa Asetukset → Yhteydet.';
+
+  @override
+  String get errWrongLogin =>
+      'Tunnus tai salasana on väärin. Tarkista molemmat.';
+
+  @override
+  String get errLoginBlocked =>
+      'Liian monta kirjautumisyritystä. Yritä uudelleen 30 minuutin kuluttua.';
+
+  @override
+  String get errWrongCode => 'Koodi ei toiminut. Syötä uusin koodi uudelleen.';
+
+  @override
+  String get errService =>
+      'Palvelu ei pystynyt tähän juuri nyt. Yritä myöhemmin uudelleen.';
+
+  @override
+  String get errBluetoothOff =>
+      'Bluetooth on pois päältä tai sitä ei ole sallittu. Kytke se päälle ja salli se Fjelialle.';
+
+  @override
+  String get errScanBusy =>
+      'Toinen Bluetooth-haku on käynnissä. Yritä hetken kuluttua uudelleen.';
+
+  @override
+  String get errOtherRecording => 'Lopeta ensin toinen tallennus tai mittaus.';
+
+  @override
+  String get errKeepOpen => 'Pidä Fjelia auki, kunnes tallennus on käynnissä.';
+
+  @override
+  String get errSensorLost =>
+      'Anturin yhteys katkesi. Yhdistä se uudelleen ja toista.';
+
+  @override
+  String get errSensorUnsupported =>
+      'Tämä laite ei tarjoa tarvittavia tietoja.';
+
+  @override
+  String get errMachineReconnecting =>
+      'Yhteys katkesi. Fjelia yhdistää uudelleen, aika jatkuu.';
+
+  @override
+  String get errMachineLost =>
+      'Yhdistä laite uudelleen tai lopeta ja tallenna kertynyt osuus.';
+
+  @override
+  String get errMachineRefused =>
+      'Laite ei hyväksynyt tätä. Käytä sen omia säätimiä.';
+
+  @override
+  String get errLocationOff =>
+      'Sijainti on pois päältä tai sitä ei ole sallittu. Salli se asetuksissa tai tallenna ilman GPS:ää.';
+
+  @override
+  String get errGpsGone =>
+      'Ei GPS-signaalia juuri nyt. Aika ja anturit jatkavat.';
+
+  @override
+  String get errCheckValues => 'Tarkista syöttämäsi arvot.';
+
+  @override
+  String get errGone => 'Tätä merkintää ei enää ole.';
+
+  @override
+  String get errNotInBuild =>
+      'Tämä ei ole käytettävissä tässä Fjelian versiossa.';
+
+  @override
+  String get errFile => 'Tiedostoa ei voitu lukea.';
+
+  @override
+  String get errMatchEquipment => 'Yhdistä suunniteltuun lajiin sopiva laite.';
+
+  @override
+  String get errNotSaved =>
+      'Tallennus epäonnistui. Pidä tauko ja yritä uudelleen.';
+
+  @override
+  String get errAi =>
+      'Fjelia AI ei pystynyt vastaamaan. Yritä myöhemmin uudelleen.';
+
+  @override
+  String get errMonitor =>
+      'Verenpainemittari ei lähettänyt mitään. Aloita siirto tai pariliitos uudelleen ja pidä se lähellä.';
+
+  @override
+  String get errUnknown => 'Jokin meni vikaan. Yritä uudelleen.';
+
+  @override
+  String get histConnecting => 'Yhdistetään tileihisi…';
+
+  @override
+  String histLoading(String name) {
+    return '$name: ladataan harjoituksia ja terveystietoja…';
+  }
+
+  @override
+  String histDone(String name) {
+    return '$name: harjoitukset ja terveystiedot ladattu';
+  }
+
+  @override
+  String histOlder(String name) {
+    return '$name: ladataan vanhempia harjoituksia…';
+  }
+
+  @override
+  String get histZones => 'Otetaan sykealueet käyttöön…';
+
+  @override
+  String get histPlan => 'Sovitetaan harjoitussuunnitelmaasi…';
+
+  @override
+  String get histStopped =>
+      'Historian tuonti keskeytyi. Voit aloittaa sen uudelleen synkronointipainikkeesta.';
+
+  @override
   String get openActivity => 'Avaa suoritus';
 
   @override

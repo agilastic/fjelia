@@ -1,0 +1,3 @@
+// Version and team as the app's; none of its Pods settings.
+#include "../Flutter/Generated.xcconfig"
+#include? "../Flutter/Local.xcconfig"

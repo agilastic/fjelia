@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/ecg_provider.dart';
 import '../providers/polar_h10_provider.dart';
@@ -39,9 +40,8 @@ class _SleepEcgRecordingSheetState
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$error'.replaceFirst('Exception: ', ''))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(errorText(error))));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -56,15 +56,13 @@ class _SleepEcgRecordingSheetState
           .start(device, withAcceleration: true, purpose: 'sleep');
       final state = ref.read(ecgRecorderProvider);
       if (mounted && state.phase == EcgPhase.failed && state.error != null) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(state.error!)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(errorText(state.error!))));
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$error'.replaceFirst('Exception: ', ''))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(errorText(error))));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -125,7 +123,7 @@ class _SleepEcgRecordingSheetState
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                capture.error!,
+                errorText(capture.error!),
                 style: const TextStyle(color: Colors.orangeAccent),
               ),
             ),

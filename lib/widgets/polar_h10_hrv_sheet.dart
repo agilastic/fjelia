@@ -1,4 +1,5 @@
 import '../l10n/formats.dart';
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
 
 import 'dart:async';
@@ -9,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:fjelia_core/models/hrv_training_episode.dart';
+
 import '../models/spot_hrv.dart';
 import '../db/database.dart';
 import '../providers/hrv_reminder_provider.dart';
@@ -99,7 +101,7 @@ class _HrvState extends ConsumerState<PolarH10HrvSheet>
         }
         if (running) capture?.add(packet, clock.elapsed);
       });
-    }, onError: (Object e) => _fail(e.toString()));
+    }, onError: (Object e) => _fail(errorText(e)));
   }
 
   @override
@@ -162,7 +164,7 @@ class _HrvState extends ConsumerState<PolarH10HrvSheet>
         }
       });
     } catch (e) {
-      if (mounted) setState(() => error = e.toString());
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -192,7 +194,7 @@ class _HrvState extends ConsumerState<PolarH10HrvSheet>
         );
       }
     } catch (e) {
-      if (mounted) setState(() => error = e.toString());
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -285,7 +287,7 @@ class _HrvState extends ConsumerState<PolarH10HrvSheet>
           );
       if (mounted) setState(() => saved = true);
     } catch (e) {
-      if (mounted) setState(() => error = e.toString());
+      if (mounted) setState(() => error = errorText(e));
     } finally {
       if (mounted) setState(() => busy = false);
     }

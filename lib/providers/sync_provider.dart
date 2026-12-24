@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../services/ai_context_toon_builder.dart';
+import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart' show tr;
 import '../services/briefing_consent.dart';
 import '../services/health_connect_service.dart' show HealthAccess;
@@ -397,10 +398,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
     } catch (e) {
       log('[Sync] EXCEPTION — $e');
       _bump(syncStatusListenerProvider);
-      final msg = e.toString();
       state = state.copyWith(
         status: SyncStatus.error,
-        errorMessage: msg.length > 60 ? msg.substring(0, 60) : msg,
+        errorMessage: errorText(e),
       );
     }
     if (_syncQueued && mounted) {
@@ -842,14 +842,14 @@ class SyncNotifier extends StateNotifier<SyncState> {
     unawaited(_prewarmBriefingAfterSync());
     // The paired computers get what this sync brought in.
     unawaited(_ref.read(nearbySyncProvider.notifier).syncAfterOtherSyncs());
-    final errors = result.errors.join('\n');
+    // Each problem once, in words: Garmin's calls all fail together.
+    final errors = {for (final e in result.errors) syncErrorText(tr, e)}
+        .join('\n');
     state = state.copyWith(
       status: result.hasErrors ? SyncStatus.error : SyncStatus.done,
       lastSync: DateTime.now(),
       progress: 100,
-      errorMessage: result.hasErrors
-          ? (errors.length > 200 ? errors.substring(0, 200) : errors)
-          : null,
+      errorMessage: result.hasErrors ? errors : null,
       clearError: !result.hasErrors,
       garminAuthError: result.garminAuthError,
       aktiiaAuthError: result.aktiiaAuthError,
@@ -921,6 +921,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
 // Historic backfill
 // ---------------------------------------------------------------------------
 
+/// A finished step of the import, and whether it went well.
+typedef HistoryStep = ({String text, bool ok});
+
 class HistoricSyncState {
   const HistoricSyncState({
     this.running = false,
@@ -940,7 +943,7 @@ class HistoricSyncState {
   final String? phase;
 
   /// Finished steps, shown as a checklist.
-  final List<String> completed;
+  final List<HistoryStep> completed;
 
   /// The run finished; the summary stays visible until dismissed.
   final bool done;
@@ -950,7 +953,7 @@ class HistoricSyncState {
     int? progress,
     int? total,
     String? phase,
-    List<String>? completed,
+    List<HistoryStep>? completed,
   }) => HistoricSyncState(
     running: running,
     progress: progress ?? this.progress,
@@ -1009,9 +1012,11 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
     );
   }
 
-  void _completed(String step) {
+  void _completed(String text, {bool ok = true}) {
     if (!mounted || _cancelled) return;
-    state = state.copyWith(completed: [...state.completed, step]);
+    state = state.copyWith(
+      completed: [...state.completed, (text: text, ok: ok)],
+    );
   }
 
   /// Downloads history: a year of activities by default (365), with
@@ -1038,10 +1043,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
 
     final auth = _ref.read(authProvider);
     _cancelled = false;
-    state = const HistoricSyncState(
-      running: true,
-      phase: 'Connecting to your accounts…',
-    );
+    state = HistoricSyncState(running: true, phase: tr.histConnecting);
     log(
       '[HistoricSync] starting — aktiia=${auth.aktiiaConnected} '
       'garmin=${auth.garminConnected} days=$days',
@@ -1049,7 +1051,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
 
     try {
       void progress(int done, int total) => _phase(
-        'Garmin: daily health data — day $done of $total',
+        '${tr.histLoading('Garmin')} $done/$total',
         progress: done,
         total: total,
       );
@@ -1064,7 +1066,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
             onProgress: auth.garminConnected
                 ? null
                 : (d, t) => _phase(
-                    'Aktiia: blood pressure — day $d of $t',
+                    '${tr.histLoading('Aktiia')} $d/$t',
                     progress: d,
                     total: t,
                   ),
@@ -1078,7 +1080,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
           _service.syncGarminHistoric(
             days,
             onProgress: progress,
-            onStatus: (s) => _phase('Garmin: $s'),
+            onStatus: (_) => _phase(tr.histLoading('Garmin')),
             isCancelled: isCancelled,
           ),
         );
@@ -1088,13 +1090,13 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       final bp = results.fold<int>(0, (s, r) => s + r.bp);
       final activities = results.fold<int>(0, (s, r) => s + r.activities);
       if (auth.garminConnected) {
-        _completed('Garmin: $activities activities, health data');
+        _completed('${tr.histDone('Garmin')} ($activities)');
       }
       if (auth.aktiiaConnected) {
-        _completed('Aktiia: $bp blood pressure readings');
+        _completed('${tr.histDone('Aktiia')} ($bp)');
       }
 
-      _phase('Apple Health…');
+      _phase(tr.histLoading('Apple Health'));
       final sleepPriority = await priorityForGroup(SourceGroup.sleep);
       await _syncHealth(sleepPriority);
 
@@ -1106,13 +1108,13 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       ) async {
         if (!await connected) return;
         log('[HistoricSync] $name ${days}d sync');
-        _phase('$name: activities and health data…');
+        _phase(tr.histLoading(name));
         try {
           final problem = await run();
-          _completed(problem ?? '$name: activities and health data');
+          _completed(problem ?? tr.histDone(name), ok: problem == null);
         } catch (e) {
           log('[HistoricSync] $name error: $e');
-          _completed('$name: failed — $e');
+          _completed(tr.syncPlatformFailed(name), ok: false);
         }
       }
 
@@ -1126,16 +1128,16 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
           // AccessLink only reaches back 30 days; an optional Flow login reads
           // the older sessions during this one-time history import.
           if (!await polar.hasFlowLogin) return problem;
-          _phase('Polar: older sessions from Flow…');
+          _phase(tr.histOlder('Polar Flow'));
           try {
             final n = await polar.importFlowHistory(
               days: days,
-              onProgress: _phase,
+              onProgress: (_) => _phase(tr.histOlder('Polar Flow')),
             );
-            _completed('Polar Flow: $n older sessions');
+            _completed('${tr.histDone('Polar Flow')} ($n)');
           } catch (e) {
             log('[HistoricSync] Polar Flow error: $e');
-            _completed('Polar Flow: older sessions failed — $e');
+            _completed(tr.syncPlatformFailed('Polar Flow'), ok: false);
           }
           return problem;
         }),
@@ -1164,11 +1166,10 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       );
       await Future<void>.delayed(Duration.zero);
 
-      _phase('Heart-rate zones and time in zone…');
+      _phase(tr.histZones);
       try {
         await _ref.read(hrZoneSyncProvider)();
         await _ref.read(zoneRecalculationProvider)();
-        _completed('Heart-rate zones applied');
       } catch (e) {
         log('[HistoricSync] HR zone sync error: $e');
       }
@@ -1186,10 +1187,9 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
       } catch (e) {
         log('[HistoricSync] template seed error: $e');
       }
-      _phase('Calibrating your training plan…');
+      _phase(tr.histPlan);
       try {
         await _autoGeneratePlanIfNeeded(_ref, afterHistory: true);
-        _completed('Training plan calibrated on your history');
       } catch (e) {
         log('[HistoricSync] auto-plan error: $e');
       }
@@ -1205,7 +1205,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
         state = HistoricSyncState(
           done: true,
           failed: true,
-          phase: 'History import stopped: $e',
+          phase: tr.histStopped,
           completed: state.completed,
         );
       }
