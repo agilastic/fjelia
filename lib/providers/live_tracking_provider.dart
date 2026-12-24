@@ -8,10 +8,10 @@ import 'package:fjelia_service/fjelia_service.dart' show createLiveTracking;
 import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/background_keychain.dart';
 import 'activity_background_provider.dart';
 import 'database_provider.dart';
 import 'indoor_recording_provider.dart';
@@ -69,7 +69,9 @@ final liveSettingsProvider =
 class LiveSettingsNotifier extends AsyncNotifier<LiveTrackingSettings> {
   static const _key = 'live_tracking_settings';
   static const _tokenKey = 'live_tracking_token';
-  static const _storage = FlutterSecureStorage();
+
+  /// Read for every send, also with the phone locked.
+  static const _storage = BackgroundKeychain();
 
   @override
   Future<LiveTrackingSettings> build() async {

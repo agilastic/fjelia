@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:fjelia_core/utils/log.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -37,6 +41,7 @@ class AuthState {
     this.garminEmail,
     this.renphoEmail,
     this.status = LoginStatus.loading,
+    this.unreadable = false,
   });
 
   final bool aktiiaConnected;
@@ -47,6 +52,10 @@ class AuthState {
   final String? renphoEmail;
   final LoginStatus status;
 
+  /// The keychain refused the logins (the phone is locked): still loading,
+  /// and no reason to show setup.
+  final bool unreadable;
+
   AuthState copyWith({
     bool? aktiiaConnected,
     String? aktiiaEmail,
@@ -55,6 +64,7 @@ class AuthState {
     bool? renphoConnected,
     String? renphoEmail,
     LoginStatus? status,
+    bool? unreadable,
   }) => AuthState(
     aktiiaConnected: aktiiaConnected ?? this.aktiiaConnected,
     aktiiaEmail: aktiiaEmail ?? this.aktiiaEmail,
@@ -63,14 +73,26 @@ class AuthState {
     renphoConnected: renphoConnected ?? this.renphoConnected,
     renphoEmail: renphoEmail ?? this.renphoEmail,
     status: status ?? this.status,
+    unreadable: unreadable ?? this.unreadable,
   );
 }
 
 class AuthNotifier extends StateNotifier<AuthState> {
-  AuthNotifier(this._aktiia, this._garmin, this._renpho)
-    : super(const AuthState()) {
-    _checkExistingLogin();
+  AuthNotifier(
+    this._aktiia,
+    this._garmin,
+    this._renpho, {
+    this._inFront = _appInFront,
+    this._retryAfter = const Duration(seconds: 1),
+  }) : super(const AuthState()) {
+    unawaited(recheck());
   }
+
+  final bool Function() _inFront;
+  final Duration _retryAfter;
+
+  static bool _appInFront() =>
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
   final AktiiaClient _aktiia;
   final GarminClient _garmin;
@@ -82,6 +104,32 @@ class AuthNotifier extends StateNotifier<AuthState> {
   /// imports): the app then opens on Home, not in setup, at every start.
   static const _setupDoneKey = 'setup_finished_v1';
   bool _setupDone = false;
+
+  bool _checking = false;
+
+  /// Reads the logins unless that is done. Started by iOS with the phone
+  /// locked, the keychain refuses: it is read again when the app comes to
+  /// the front, there a few times, before setup is shown.
+  Future<void> recheck() async {
+    if (_checking || state.status != LoginStatus.loading) return;
+    _checking = true;
+    try {
+      for (var tries = 1; mounted; tries++) {
+        try {
+          return await _checkExistingLogin();
+        } catch (e) {
+          log('[Auth] logins not readable: ${e.runtimeType}');
+        }
+        if (!mounted || state.status != LoginStatus.loading) return;
+        final front = _inFront();
+        state = state.copyWith(unreadable: !front || tries < 5);
+        if (!front || tries >= 5) return;
+        await Future<void>.delayed(_retryAfter);
+      }
+    } finally {
+      _checking = false;
+    }
+  }
 
   Future<void> _checkExistingLogin() async {
     _setupDone = await _storage.read(key: _setupDoneKey) == 'true';
@@ -95,6 +143,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     final polar = await oauthTokenStore.isConnected('polar');
     final suunto = await oauthTokenStore.isConnected('suunto');
     final coros = await oauthTokenStore.isConnected('coros');
+    if (!mounted) return;
 
     final anyConnected =
         aktiia || garmin || renpho || hilo || polar || suunto || coros;

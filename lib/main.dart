@@ -25,6 +25,7 @@ import 'providers/auth_provider.dart';
 import 'providers/fjelia_pro_provider.dart';
 import 'providers/nearby_sync_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/locked_start_provider.dart';
 import 'providers/style_provider.dart';
 import 'theme/fjelia_style.dart';
 import 'providers/day_data_provider.dart';
@@ -57,7 +58,9 @@ import 'services/pro_analysis.dart' show ProAnalysisRef;
 import 'providers/pro_analysis_provider.dart'
     show weeklyReviewSchedulerProvider;
 import 'screens/planner/pro_analysis_sheet.dart' show ProAnalysisSheet;
+
 import 'package:fjelia_core/services/control/execution.dart' show shortReasons;
+
 import 'providers/short_session_provider.dart';
 import 'screens/planner/short_session_sheet.dart';
 import 'widgets/nutrition_widgets.dart';
@@ -87,6 +90,7 @@ import 'services/nutrition_reminder_service.dart';
 import 'services/nutrition_service.dart';
 import 'services/workout_background.dart';
 import 'providers/database_provider.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 
 import 'package:fjelia_service_api/fjelia_service_api.dart';
@@ -224,6 +228,9 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
     // For debugging what runs while locked (the 24 h blood pressure series).
     log('[App] lifecycle ${state.name}');
     if (state == AppLifecycleState.resumed) {
+      // Started with the phone locked: what the keychain refused, now.
+      unawaited(ref.read(authProvider.notifier).recheck());
+      ref.read(rereadAfterLockProvider)();
       unawaited(ref.read(planProposalLifecycleProvider).foreground());
       unawaited(ref.read(fjeliaProProvider.notifier).refresh());
       _onResume();
@@ -295,9 +302,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       ]);
       await router.markReady();
       unawaited(
-        cancelOldHiloReminders(
-          ref.read(localNotificationGatewayProvider),
-        ).catchError((Object _) {}),
+        cancelOldHiloReminders(ref.read(localNotificationGatewayProvider))
+            .catchError((Object _) {}),
       );
       unawaited(_askNotificationsOnce());
       _weeklyReview();
@@ -715,8 +721,9 @@ class _AppRouterState extends ConsumerState<_AppRouter> {
 
   @override
   Widget build(BuildContext context) {
-    final status = ref.watch(authProvider).status;
-    if (!_splashFinished || (status == LoginStatus.loading && !_timedOut)) {
+    final auth = ref.watch(authProvider), status = auth.status;
+    if (!_splashFinished ||
+        (status == LoginStatus.loading && (!_timedOut || auth.unreadable))) {
       return StartupSplash(
         onMinimumElapsed: () {
           if (mounted) setState(() => _splashFinished = true);

@@ -7,12 +7,12 @@ import 'dart:typed_data';
 
 import 'package:cupertino_http/cupertino_http.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:fjelia_core/models/device_hr_zones.dart';
 import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/heart_rate.dart';
+import '../services/background_keychain.dart';
 import '../services/device_threshold_store.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/services/wear_timeline.dart' show wearSlotOf;
@@ -165,7 +165,7 @@ class GarminClient {
     'GARMIN_CONNECT_MOBILE_IOS_DI',
   ];
 
-  static const _storage = FlutterSecureStorage();
+  static const _storage = BackgroundKeychain();
   static const _kAccessToken = 'garmin_access_token';
   static const _kRefreshToken = 'garmin_refresh_token';
   static const _kClientId = 'garmin_di_client_id';

@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_activity_background.dart';
+import '../support/fake_keychain.dart';
 
 /// races.fjelia.com as the app sees it: every request, and a switch for a
 /// dead spot.
@@ -210,6 +211,45 @@ void main() {
         expect(container.read(liveTrackerProvider).activityId, isNull);
       },
     );
+
+    test('sends go on with the phone locked, the token from before the '
+        'update included', () async {
+      final keychain = FakeKeychain()
+        ..entries['live_tracking_token'] = const Entry(
+          'tok',
+          'unlocked',
+          legacy: true,
+        )
+        ..install();
+      addTearDown(keychain.remove);
+      await container
+          .read(liveSettingsProvider.notifier)
+          .save(
+            const LiveTrackingSettings(
+              displayName: 'Anna Berg',
+              consented: true,
+              profileId: 'p1',
+            ),
+          );
+      await container
+          .read(liveTrackerProvider.notifier)
+          .publish(
+            const LivePublishRequest(
+              name: 'Run',
+              visibility: LiveVisibility.unlisted,
+            ),
+          );
+      await recorder.startManual(type: 'running', name: 'Run', recordGps: true);
+      await settle();
+      final before = server.tracks.length;
+      keychain.locked = true;
+      await move(1, 30);
+      await recorder.pause();
+      await settle();
+      expect(server.tracks.length, greaterThan(before));
+      expect(server.tracks.last.body['points'], isNotEmpty);
+      expect(container.read(liveTrackerProvider).sync, LiveSync.synced);
+    });
 
     test('stopping hides the page at once and the recording goes on', () async {
       final tracker = container.read(liveTrackerProvider.notifier);

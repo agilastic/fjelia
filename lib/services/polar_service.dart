@@ -7,16 +7,23 @@ import 'package:http/http.dart' as http;
 import '../api/polar_flow_web_client.dart';
 import '../config/secrets.dart';
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/models/device_hr_zones.dart';
+
 import 'device_zone_store.dart';
 import 'source_priority_service.dart';
+
 import 'package:fjelia_core/services/tcx_parser.dart';
+
 import 'device_threshold_store.dart';
 import 'dfa_alpha1_service.dart';
+
 import 'package:fjelia_core/services/fit_activity_data.dart';
 import 'package:fjelia_core/services/polar_exercise_data.dart';
 import 'package:fjelia_core/utils/log.dart';
+
+import 'background_keychain.dart';
 import 'oauth_token_store.dart';
 import 'open_meteo_client.dart' show dayKey;
 
@@ -82,6 +89,9 @@ class PolarService {
   static const _flowPasswordKey = 'polar_flow_password';
   static const _timeout = Duration(seconds: 20);
   static const _storage = FlutterSecureStorage();
+
+  /// Read by the syncs a push starts, also with the phone locked.
+  static const _userStorage = BackgroundKeychain();
 
   /// Asks for tokens with Polar's [grant]: directly with the user's own
   /// client (Fjelia CE), otherwise through push.fjelia.com, which answers
@@ -508,7 +518,7 @@ class PolarService {
   Future<void> disconnect() async {
     await Future.wait([
       oauthTokenStore.clear(_source),
-      _storage.delete(key: _userKey),
+      _userStorage.delete(key: _userKey),
       clearFlowLogin(),
     ]);
   }
@@ -643,9 +653,8 @@ class PolarService {
   Future<void> _syncExercises(PolarSyncResult result) async {
     try {
       // samples/zones: HR samples and the user's Polar HR zones per exercise.
-      final uri = Uri.parse(
-        '$_api/exercises',
-      ).replace(queryParameters: {'samples': 'true', 'zones': 'true'});
+      final uri = Uri.parse('$_api/exercises')
+          .replace(queryParameters: {'samples': 'true', 'zones': 'true'});
       log('[Polar] GET $uri');
       final response = await _http
           .get(uri, headers: await _headers())
@@ -1001,9 +1010,8 @@ class PolarService {
     if (hrSamples is Map && start != null) {
       final timed = <TimedHeartRate>[];
       for (final e in hrSamples.entries) {
-        final clock = RegExp(
-          r'^(\d{2}):(\d{2})(?::(\d{2}))?$',
-        ).firstMatch('${e.key}');
+        final clock = RegExp(r'^(\d{2}):(\d{2})(?::(\d{2}))?$')
+            .firstMatch('${e.key}');
         var timestamp = heartRateTimestamp(e.key);
         if (timestamp == null && clock != null) {
           timestamp = DateTime(
@@ -1147,9 +1155,8 @@ class PolarService {
     DateTime to,
   ) async {
     try {
-      final uri = Uri.parse(
-        '$_api/users/activities',
-      ).replace(queryParameters: {'from': dayKey(from), 'to': dayKey(to)});
+      final uri = Uri.parse('$_api/users/activities')
+          .replace(queryParameters: {'from': dayKey(from), 'to': dayKey(to)});
       log('[Polar] GET $uri');
       final response = await _http
           .get(uri, headers: await _headers())
@@ -1210,11 +1217,11 @@ class PolarService {
   }
 
   Future<_PolarUser?> _loadUser() async {
-    final raw = await _storage.read(key: _userKey);
+    final raw = await _userStorage.read(key: _userKey);
     if (raw == null) return null;
     return _PolarUser.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
 
   Future<void> _saveUser(_PolarUser user) =>
-      _storage.write(key: _userKey, value: jsonEncode(user.toJson()));
+      _userStorage.write(key: _userKey, value: jsonEncode(user.toJson()));
 }

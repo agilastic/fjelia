@@ -7,8 +7,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../db/database.dart';
 import '../services/hr_zone_change_notice.dart';
 import '../services/hr_zone_history.dart';
+
 import 'package:fjelia_core/services/hr_zone_model.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import 'database_provider.dart';
 import 'user_profile_provider.dart';
 
@@ -88,16 +90,14 @@ class HrZonesState {
     }
     final zones = forSport(sport).bounds;
     if (sport == 'cycling' &&
-        [
-          for (var i = 1; i < 4; i++) zones[i] >= running.bounds[i],
-        ].every((above) => above)) {
+        [for (var i = 1; i < 4; i++) zones[i] >= running.bounds[i]]
+            .every((above) => above)) {
       return 'cyclingAboveRunning';
     }
     final e = estimateFor(sport);
     if (e != null &&
-        [
-          for (var i = 1; i < 4; i++) (zones[i] - e[i]).abs() > 10,
-        ].any((far) => far)) {
+        [for (var i = 1; i < 4; i++) (zones[i] - e[i]).abs() > 10]
+            .any((far) => far)) {
       return 'estimate';
     }
     return null;
@@ -174,7 +174,12 @@ class HrZonesNotifier extends StateNotifier<HrZonesState> {
     final history = _history;
     if (history == null) return;
     try {
-      await _migrateLegacy(history);
+      try {
+        await _migrateLegacy(history);
+      } catch (e) {
+        // The phone is locked: next start. The zones are in the database.
+        log('[HrZones] older settings later: ${e.runtimeType}');
+      }
       try {
         _age = await _ageEstimate?.call();
       } catch (_) {}
@@ -188,7 +193,12 @@ class HrZonesNotifier extends StateNotifier<HrZonesState> {
   Future<void> _reload() async {
     final history = _history;
     if (history == null || !mounted) return;
-    final conflicts = await _conflicts();
+    var conflicts = state.conflicts;
+    try {
+      conflicts = await _conflicts();
+    } catch (e) {
+      log('[HrZones] conflicts not readable: ${e.runtimeType}');
+    }
     final book = await history.book();
     List<int>? estimate;
     try {

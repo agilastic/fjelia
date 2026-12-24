@@ -1,4 +1,5 @@
 import '../config/secrets.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -8,6 +9,8 @@ import 'package:http/http.dart' as http;
 
 import 'package:fjelia_core/models/renpho_data.dart';
 import 'package:fjelia_core/utils/log.dart';
+
+import '../services/background_keychain.dart';
 
 class RenphoApiException implements Exception {
   const RenphoApiException(this.operation, this.message, {this.code});
@@ -43,6 +46,9 @@ class RenphoClient {
   static const _appVersion = '6.6.0';
   static const _pageSize = 50;
 
+  /// Syncs run with the phone locked too; the login itself stays unlocked
+  /// only.
+  static const _tokens = BackgroundKeychain();
   static const _storage = FlutterSecureStorage();
   static const _kToken = 'renpho_token';
   static const _kUserId = 'renpho_user_id';
@@ -61,13 +67,12 @@ class RenphoClient {
     );
   }
 
-  Future<bool> get isLoggedIn async =>
-      await _storage.read(key: _kToken) != null;
+  Future<bool> get isLoggedIn async => await _tokens.read(key: _kToken) != null;
 
   Future<void> logout() async {
     await Future.wait([
-      _storage.delete(key: _kToken),
-      _storage.delete(key: _kUserId),
+      _tokens.delete(key: _kToken),
+      _tokens.delete(key: _kUserId),
       _storage.delete(key: _kEmail),
       _storage.delete(key: _kPassword),
     ]);
@@ -106,8 +111,8 @@ class RenphoClient {
     }
     final userId = login['id'];
     await Future.wait([
-      _storage.write(key: _kToken, value: token),
-      if (userId != null) _storage.write(key: _kUserId, value: '$userId'),
+      _tokens.write(key: _kToken, value: token),
+      if (userId != null) _tokens.write(key: _kUserId, value: '$userId'),
       _storage.write(key: _kEmail, value: email),
       _storage.write(key: _kPassword, value: password),
     ]);
@@ -133,7 +138,7 @@ class RenphoClient {
 
     final scales =
         (info['scale'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
-    final storedUid = await _storage.read(key: _kUserId);
+    final storedUid = await _tokens.read(key: _kUserId);
     final uid = int.tryParse(storedUid ?? '');
 
     final all = <RenphoMeasurement>[];
@@ -285,8 +290,8 @@ class RenphoClient {
     final uri = Uri.parse('$_baseUrl/$path');
     final headers = {'Content-Type': 'application/json'};
     if (auth) {
-      final token = await _storage.read(key: _kToken);
-      final userId = await _storage.read(key: _kUserId);
+      final token = await _tokens.read(key: _kToken);
+      final userId = await _tokens.read(key: _kUserId);
       headers['token'] = token ?? 'None';
       if (userId != null) headers['userId'] = userId;
     }

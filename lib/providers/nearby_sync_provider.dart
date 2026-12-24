@@ -6,8 +6,8 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:fjelia_data/sync_debug.dart';
 import 'package:fjelia_sync/fjelia_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../services/background_keychain.dart';
 import '../services/bonjour_peer_locator.dart';
 import 'computer_changes.dart';
 import 'database_provider.dart';
@@ -20,12 +20,12 @@ import 'sync_provider.dart' show waitForSyncToSettle;
 /// PC by its QR code and sends it its changes over the local network.
 
 /// The keychain (iOS) or keystore (Android): this phone's sync identity
-/// and its person.
+/// and its person. The relay's push wakes the app with the phone locked.
 const secureSecrets = _SecureSecrets();
 
 class _SecureSecrets implements SecretStore {
   const _SecureSecrets();
-  static const _storage = FlutterSecureStorage();
+  static const _storage = BackgroundKeychain();
   @override
   Future<String?> read(String key) => _storage.read(key: key);
   @override

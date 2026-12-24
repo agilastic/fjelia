@@ -1,4 +1,4 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'background_keychain.dart';
 
 class OAuthToken {
   const OAuthToken({
@@ -17,7 +17,7 @@ class OAuthToken {
 class OAuthTokenStore {
   const OAuthTokenStore();
 
-  static const _storage = FlutterSecureStorage();
+  static const _storage = BackgroundKeychain();
 
   String _key(String provider, String field) => 'oauth_${provider}_$field';
 

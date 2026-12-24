@@ -32,7 +32,9 @@ import 'health_connect_provider.dart';
 import 'gym_treadmill_provider.dart';
 import 'heat_acclimation_provider.dart';
 import 'hilo_sync_provider.dart';
+
 import 'package:fjelia_service_api/fjelia_service_api.dart' show HiloSyncStatus;
+
 import 'btwop_provider.dart';
 import 'hr_zone_sync_provider.dart';
 import '../services/hr_zone_history.dart';
@@ -459,8 +461,10 @@ class SyncNotifier extends StateNotifier<SyncState> {
 
     Future<void> polar() async {
       final s = _ref.read(polarServiceProvider);
-      if (!await s.isConnected) return;
       try {
+        // Inside: with the phone locked the keychain may refuse, which
+        // must cost this platform only, not the whole sync.
+        if (!await s.isConnected) return;
         await s.sync(days: 7);
       } catch (e) {
         log('[Sync] Polar error: $e');
@@ -471,8 +475,8 @@ class SyncNotifier extends StateNotifier<SyncState> {
 
     Future<void> suunto() async {
       final s = _ref.read(suuntoServiceProvider);
-      if (!await s.isConnected) return;
       try {
+        if (!await s.isConnected) return;
         await s.sync(days: 7);
       } catch (e) {
         log('[Sync] Suunto error: $e');
@@ -481,15 +485,19 @@ class SyncNotifier extends StateNotifier<SyncState> {
 
     Future<void> myWhoosh() async {
       final s = _ref.read(myWhooshServiceProvider);
-      if (!await s.isConnected) return;
-      final r = await s.sync(days: 7);
-      state = state.copyWith(myWhooshAuthError: r.authError);
+      try {
+        if (!await s.isConnected) return;
+        final r = await s.sync(days: 7);
+        state = state.copyWith(myWhooshAuthError: r.authError);
+      } catch (e) {
+        log('[Sync] MyWhoosh error: $e');
+      }
     }
 
     Future<void> coros() async {
       final s = _ref.read(corosServiceProvider);
-      if (!await s.isConnected && !await s.healthConnected) return;
       try {
+        if (!await s.isConnected && !await s.healthConnected) return;
         await s.sync(days: 7);
       } catch (e) {
         log('[Sync] Coros error: $e');
@@ -637,11 +645,15 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
     // First run: download the training history in the background; the plan
     // is generated (or recalibrated) when it completes.
-    if (plan.historyDownload &&
-        !await _historyDownloaded() &&
-        !await _importAttemptedToday()) {
-      log('[Sync] no year of history yet — starting historic sync');
-      unawaited(_ref.read(historicSyncProvider.notifier).start(force: true));
+    try {
+      if (plan.historyDownload &&
+          !await _historyDownloaded() &&
+          !await _importAttemptedToday()) {
+        log('[Sync] no year of history yet — starting historic sync');
+        unawaited(_ref.read(historicSyncProvider.notifier).start(force: true));
+      }
+    } catch (e) {
+      log('[Sync] history check later: $e');
     }
     _finish(result);
   }
@@ -791,12 +803,12 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // Heart rate and blood pressure older than two days keep one value per
     // 15 minutes. Never blocks the sync.
     unawaited(
-      VitalsRetentionService(_ref.read(databaseProvider)).run().catchError((
-        Object e,
-      ) {
-        log('[Retention] $e');
-        return (bpRemoved: 0, hrRemoved: 0);
-      }),
+      VitalsRetentionService(_ref.read(databaseProvider))
+          .run()
+          .catchError((Object e) {
+            log('[Retention] $e');
+            return (bpRemoved: 0, hrRemoved: 0);
+          }),
     );
     // The week's training is in: last week's review, if a new week began.
     unawaited(_ref.read(weeklyReviewSchedulerProvider).runIfDue());
