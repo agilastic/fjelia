@@ -8270,6 +8270,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'MyWhoosh sallii vain yhden istunnon tiliä kohden, ja olet kirjautuneena toisella laitteella. Sulje MyWhoosh siellä (kirjaudu tarvittaessa ulos) ja yritä uudelleen.';
 
   @override
+  String get openActivity => 'Avaa suoritus';
+
+  @override
   String get shareWorkout => 'Jaa harjoitus';
 
   @override

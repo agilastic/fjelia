@@ -17,6 +17,10 @@ class IndoorMetrics extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n, capture = state.capture;
+    // Saved: the average only. A sensor still live may have none, as when it
+    // connected at the very end.
+    num? value(String key) => saved ? capture?.average(key) : state.live[key];
+    final speed = value('spd'), power = value('w'), hr = value('hr');
     return Wrap(
       spacing: 20,
       runSpacing: 16,
@@ -28,24 +32,10 @@ class IndoorMetrics extends StatelessWidget {
               ? '—'
               : '${(capture!.distanceMeters / 1000).toStringAsFixed(2)} km',
         ),
-        if (state.live.containsKey('spd') ||
-            saved && capture?.average('spd') != null)
-          _metric(
-            l.recordingSpeed,
-            '${((saved ? capture!.average('spd')! : state.live['spd']!) * 3.6).toStringAsFixed(1)} km/h',
-          ),
-        if (state.live.containsKey('w') ||
-            saved && capture?.average('w') != null)
-          _metric(
-            l.recordingPower,
-            '${(saved ? capture!.average('w')! : state.live['w']!).round()} W',
-          ),
-        if (state.live.containsKey('hr') ||
-            saved && capture?.average('hr') != null)
-          _metric(
-            l.heartRate,
-            '${(saved ? capture!.average('hr')! : state.live['hr']!).round()} bpm',
-          ),
+        if (speed != null)
+          _metric(l.recordingSpeed, '${(speed * 3.6).toStringAsFixed(1)} km/h'),
+        if (power != null) _metric(l.recordingPower, '${power.round()} W'),
+        if (hr != null) _metric(l.heartRate, '${hr.round()} bpm'),
         if (state.live.containsKey('cad'))
           _metric(
             l.recordingCadence,

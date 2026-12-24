@@ -8319,6 +8319,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'MyWhoosh pozwala na jedną sesję na konto, a Ty jesteś zalogowany na innym urządzeniu. Zamknij tam MyWhoosh (w razie potrzeby się wyloguj) i spróbuj ponownie.';
 
   @override
+  String get openActivity => 'Otwórz aktywność';
+
+  @override
   String get shareWorkout => 'Udostępnij trening';
 
   @override

@@ -8302,6 +8302,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'MyWhoosh staat één sessie per account toe en je bent op een ander apparaat ingelogd. Sluit MyWhoosh daar (log zo nodig uit) en probeer het opnieuw.';
 
   @override
+  String get openActivity => 'Activiteit openen';
+
+  @override
   String get shareWorkout => 'Training delen';
 
   @override

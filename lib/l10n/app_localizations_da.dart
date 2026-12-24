@@ -8239,6 +8239,9 @@ class AppLocalizationsDa extends AppLocalizations {
       'MyWhoosh tillader kun én session pr. konto, og du er logget ind på en anden enhed. Luk MyWhoosh der (log ud om nødvendigt), og prøv igen.';
 
   @override
+  String get openActivity => 'Åbn aktivitet';
+
+  @override
   String get shareWorkout => 'Del træning';
 
   @override

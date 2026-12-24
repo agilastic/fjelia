@@ -37,7 +37,6 @@ import '../../widgets/activity_route_map.dart';
 import '../../widgets/activity_heat_card.dart';
 import '../../widgets/dfa_alpha1_card.dart';
 import '../../widgets/media_gallery.dart';
-import '../../widgets/media_share_card.dart';
 import '../../services/media_route.dart';
 import '../../providers/media_provider.dart';
 import '../../widgets/workout_hrv_card.dart';
@@ -187,22 +186,7 @@ class ActivityDetailSheet extends ConsumerWidget {
     final media =
         ref.watch(mediaItemsProvider(mediaOwner)).valueOrNull ?? const [];
     final routePoints = [for (final p in a.route) (lat: p.lat, lng: p.lng)];
-    final shareInfo = ActivityShareInfo(
-      title: a.name,
-      date: a.startTime,
-      duration: a.duration,
-      distanceMeters: a.distanceMeters,
-      paceSecPerKm: running && pace != null ? pace.round() : null,
-      watts: running ? null : a.avgPower,
-      ascentMeters: a.elevationGain,
-      avgHeartRate: a.avgHeartRate,
-      sport: a.type,
-      indoor:
-          RegExp('indoor|treadmill|virtual').hasMatch(a.type.toLowerCase()) ||
-          ({'ftms', 'manual_recording'}.contains(activity.source) &&
-              a.route.isEmpty),
-      route: strength ? const [] : routePoints,
-    );
+    final shareInfo = activityShareInfo(activity, a);
     void openMedia(int index) => Navigator.of(context).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
@@ -337,29 +321,7 @@ class ActivityDetailSheet extends ConsumerWidget {
                 ),
                 IconButton(
                   tooltip: context.l10n.shareWorkout,
-                  onPressed: () => showActivityShareMenu(
-                    context,
-                    ref,
-                    activity: activity,
-                    shareCard: () async {
-                      // Indoor rowing also offers the bundled gym background.
-                      final service = ref.read(mediaServiceProvider);
-                      final photos = [
-                        for (final item in media)
-                          if (item.kind == 'photo')
-                            await service.file(item.fileName),
-                      ];
-                      if (!context.mounted) return;
-                      await Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => MediaShareCardPage(
-                            info: shareInfo,
-                            photos: photos,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  onPressed: () => shareActivity(context, ref, activity),
                   icon: Icon(Icons.ios_share, color: fjInk70, size: 22),
                 ),
                 IconButton(

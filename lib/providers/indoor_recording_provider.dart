@@ -1,4 +1,5 @@
 import 'package:fjelia_core/services/btwop_protocol.dart' show BtwopDevice;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -9,7 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../db/database.dart' show TrainingSession;
+import '../db/database.dart' show ActivityRecord, TrainingSession;
 
 import 'package:fjelia_core/models/concept2.dart';
 import 'package:fjelia_core/utils/log.dart';
@@ -127,6 +128,10 @@ class IndoorActions {
     ref.invalidate(indoorPairedProvider);
   }
 
+  /// The activity a recording was saved as; null once deleted.
+  Future<ActivityRecord?> savedActivity(String id) =>
+      ref.read(databaseProvider).getActivityById(id);
+
   Future<String> exportFit(String id) async {
     final capture = await ref.read(indoorStorageProvider).load(id);
     if (capture == null) {
@@ -135,9 +140,8 @@ class IndoorActions {
     final bp = await ref.read(indoorStorageProvider).bloodPressure(capture);
     final bytes = indoorFit(capture, bloodPressure: bp);
     final dir = await getTemporaryDirectory();
-    final file = await File(
-      '${dir.path}/fjelia_$id.fit',
-    ).writeAsBytes(bytes, flush: true);
+    final file = await File('${dir.path}/fjelia_$id.fit')
+        .writeAsBytes(bytes, flush: true);
     return file.path;
   }
 }
@@ -890,9 +894,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         }
       }
       _publish(
-        error: _writeError == null
-            ? state.error
-            : 'Could not save a recording checkpoint. Pause and try saving again.',
+        error: _writeError == null ? state.error : 'Could not save a recording checkpoint. Pause and try saving again.',
       );
     } finally {
       _tickBusy = false;

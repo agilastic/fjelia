@@ -4906,6 +4906,7 @@
   "myWhooshCredentialsInfo": "MyWhoosh credentials are stored encrypted on your device. Fjelia reads your rides directly from MyWhoosh, through the interface of the MyWhoosh app. Fjelia is not affiliated with MyWhoosh.",
   "myWhooshTile": "Indoor rides",
   "myWhooshSignedInElsewhere": "MyWhoosh allows one session per account and you are signed in on another device. Close MyWhoosh there (sign out if needed), then try again.",
+  "openActivity": "Open activity",
   "shareWorkout": "Share workout",
   "shareFitFile": "Share as FIT file",
   "shareFitFileHint": "For Strava, COROS, TrainingPeaks and other apps",

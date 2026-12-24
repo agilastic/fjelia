@@ -8298,6 +8298,9 @@ class AppLocalizationsCa extends AppLocalizations {
       'MyWhoosh només permet una sessió per compte i has iniciat sessió en un altre dispositiu. Tanca MyWhoosh allà (tanca la sessió si cal) i torna-ho a provar.';
 
   @override
+  String get openActivity => 'Obre l\'activitat';
+
+  @override
   String get shareWorkout => 'Comparteix l\'entrenament';
 
   @override

@@ -3896,6 +3896,7 @@
   "myWhooshCredentialsInfo": "MyWhoosh-tunnukset tallennetaan salattuina laitteellesi. Fjelia lukee ajosi suoraan MyWhooshista MyWhoosh-sovelluksen rajapinnan kautta. Fjelia ei ole MyWhooshin yhteistyökumppani.",
   "myWhooshTile": "Sisäajot",
   "myWhooshSignedInElsewhere": "MyWhoosh sallii vain yhden istunnon tiliä kohden, ja olet kirjautuneena toisella laitteella. Sulje MyWhoosh siellä (kirjaudu tarvittaessa ulos) ja yritä uudelleen.",
+  "openActivity": "Avaa suoritus",
   "shareWorkout": "Jaa harjoitus",
   "shareFitFile": "Jaa FIT-tiedostona",
   "shareFitFileHint": "Stravaan, COROSiin, TrainingPeaksiin ja muihin sovelluksiin",

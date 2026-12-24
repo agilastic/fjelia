@@ -8308,6 +8308,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'A MyWhoosh permite uma sessão por conta e tens sessão iniciada noutro dispositivo. Fecha lá a MyWhoosh (termina sessão se for preciso) e tenta novamente.';
 
   @override
+  String get openActivity => 'Abrir atividade';
+
+  @override
   String get shareWorkout => 'Partilhar treino';
 
   @override

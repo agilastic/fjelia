@@ -8241,6 +8241,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'MyWhoosh allows one session per account and you are signed in on another device. Close MyWhoosh there (sign out if needed), then try again.';
 
   @override
+  String get openActivity => 'Open activity';
+
+  @override
   String get shareWorkout => 'Share workout';
 
   @override

@@ -20,8 +20,11 @@ import 'package:fjelia_core/models/training_device.dart';
 import 'package:fjelia/providers/polar_h10_provider.dart';
 import 'package:fjelia/screens/activities/activities_screen.dart';
 import 'package:fjelia/screens/ocr/manual_entry_sheet.dart';
+import 'package:fjelia/screens/strain/activity_detail_sheet.dart';
 import 'package:fjelia/services/ecg_storage_service.dart';
+import 'package:fjelia/services/record_setup_store.dart';
 import 'package:fjelia/theme/app_theme.dart';
+import 'package:fjelia/theme/fjelia_style.dart';
 import 'package:fjelia/widgets/ecg_sheet.dart';
 import 'package:fjelia/widgets/manual_activity_sheet.dart';
 import 'package:flutter/material.dart';
@@ -102,16 +105,18 @@ void main() {
     Widget child, {
     List<Override> overrides = const [],
     Locale locale = const Locale('en'),
+    H10Device? h10,
+    bool light = false,
   }) => ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
-      polarH10PairedProvider.overrideWith((ref) async => null),
+      polarH10PairedProvider.overrideWith((ref) async => h10),
       indoorPairedProvider.overrideWith((ref) async => null),
       indoorHeartRatePairedProvider.overrideWith((ref) async => null),
       ...overrides,
     ],
     child: MaterialApp(
-      theme: AppTheme.dark(),
+      theme: light ? AppTheme.light() : AppTheme.dark(),
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -136,9 +141,8 @@ void main() {
       final png = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
       final dir = await Directory(output).create(recursive: true);
-      await File(
-        '${dir.path}/$name.png',
-      ).writeAsBytes(png!.buffer.asUint8List());
+      await File('${dir.path}/$name.png')
+          .writeAsBytes(png!.buffer.asUint8List());
     });
   }
 
@@ -220,13 +224,9 @@ void main() {
     expect(find.text('ECG'), findsOneWidget);
     expect(find.text('Heart rate'), findsOneWidget);
     expect(find.text('GPS'), findsNWidgets(2));
-    // ECG is on, but no H10 is chosen yet.
-    expect(startAction(tester), isNull);
-    await tester.tap(switchOf('record-ecg'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(switchOf('record-hr'));
-    await tester.tap(switchOf('record-hr'));
-    await tester.pumpAndSettle();
+    // Without an H10 or any sensor both are off, and the start is free.
+    expect(tester.widget<Switch>(switchOf('record-ecg')).value, isFalse);
+    expect(tester.widget<Switch>(switchOf('record-hr')).value, isFalse);
     expect(startAction(tester), isNotNull);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
@@ -242,6 +242,7 @@ void main() {
     await tester.pumpWidget(
       app(
         const ManualActivitySheet(),
+        h10: const H10Device('h10', 'Polar H10 1C4BC83B', 0),
         overrides: [
           indoorActionsProvider.overrideWith(_HrActions.new),
           indoorHeartRateFactoryProvider.overrideWithValue(_LiveHr.new),
@@ -265,6 +266,129 @@ void main() {
     await tester.pumpAndSettle();
     expect(ecgOn(), isFalse);
     expect(find.text('WHOOP 5.0'), findsOneWidget, reason: 'the row says it');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('starts as last recorded: the sport, and each sport its own '
+      'switches', (tester) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await saveRecordSetups((
+      sport: 'walking',
+      bySport: const {
+        'walking': RecordSetup(gps: false, ecg: false, bp: false),
+        'running': RecordSetup(),
+      },
+    ));
+    await tester.pumpWidget(
+      app(
+        const ManualActivitySheet(),
+        h10: const H10Device('h10', 'Polar H10', 0),
+      ),
+    );
+    await tester.pumpAndSettle();
+    bool on(String key) => tester.widget<Switch>(switchOf(key)).value;
+    expect(find.text('Walking'), findsOneWidget);
+    expect(
+      (on('record-gps'), on('record-ecg'), on('record-hr'), on('record-bp')),
+      (false, false, true, false),
+    );
+    await pickSport(tester, 'Running');
+    expect(
+      (on('record-gps'), on('record-ecg'), on('record-hr'), on('record-bp')),
+      (true, true, true, true),
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('light: the options are a light card', (tester) async {
+    Fjelia.style = FjeliaStyle.light;
+    addTearDown(() => Fjelia.style = FjeliaStyle.dark);
+    await tester.pumpWidget(app(const ManualActivitySheet(), light: true));
+    await tester.pumpAndSettle();
+    await screenshot(tester, 'record-setup-light');
+    final cards = tester.widgetList<Container>(
+      find.ancestor(
+        of: find.byKey(const ValueKey('record-gps')),
+        matching: find.byType(Container),
+      ),
+    );
+    expect(
+      cards.any(
+        (c) =>
+            c.decoration is BoxDecoration &&
+            (c.decoration! as BoxDecoration).color == const Color(0xFFFFFFFF),
+      ),
+      isTrue,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('a saved recording opens its activity and its share menu', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final start = DateTime.utc(2026, 12, 24, 9);
+    final c = IndoorCapture(
+      id: 'manual_saved',
+      startedAt: start,
+      device: const TrainingDevice(id: 'phone', name: 'Fjelia'),
+      machine: FtmsMachine.treadmill,
+      dataProtocol: 'manual',
+      activityTypeOverride: 'running',
+      name: 'Running',
+    );
+    c.elapsedMs = 600000;
+    await tester.runAsync(
+      () => db
+          .into(db.activityRecords)
+          .insert(
+            ActivityRecordsCompanion.insert(
+              activityId: c.id,
+              name: c.name,
+              type: 'running',
+              startDate: start,
+              durationSeconds: 600,
+            ),
+          ),
+    );
+    await tester.pumpWidget(
+      app(
+        const ManualActivitySheet(),
+        overrides: [
+          indoorRecorderProvider.overrideWith(
+            (ref) => _PreviewIndoor(ref, c, phase: IndoorPhase.saved),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await screenshot(tester, 'record-saved');
+    Future<void> tap(String key) async {
+      await tester.tap(find.byKey(ValueKey(key)));
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await tap('record-share');
+    expect(find.text('Share as FIT file'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await tap('record-open');
+    expect(find.byType(ActivityDetailSheet), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
@@ -517,13 +641,8 @@ void main() {
     await tester.pumpAndSettle();
     await pickSport(tester, 'Indoor cycling');
     expect(find.text('Choose equipment'), findsOneWidget);
-    // Without ECG and heart rate only the machine is missing.
-    await tester.ensureVisible(switchOf('record-ecg'));
-    await tester.tap(switchOf('record-ecg'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(switchOf('record-hr'));
-    await tester.tap(switchOf('record-hr'));
-    await tester.pumpAndSettle();
+    // ECG and heart rate are off without a sensor: only the machine is
+    // missing.
     expect(startAction(tester), isNull);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

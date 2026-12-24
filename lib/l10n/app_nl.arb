@@ -4868,6 +4868,7 @@
   "myWhooshCredentialsInfo": "MyWhoosh-inloggegevens worden versleuteld op je apparaat opgeslagen. Fjelia leest je ritten rechtstreeks uit MyWhoosh, via de interface van de MyWhoosh-app. Fjelia is niet verbonden aan MyWhoosh.",
   "myWhooshTile": "Indoorritten",
   "myWhooshSignedInElsewhere": "MyWhoosh staat één sessie per account toe en je bent op een ander apparaat ingelogd. Sluit MyWhoosh daar (log zo nodig uit) en probeer het opnieuw.",
+  "openActivity": "Activiteit openen",
   "shareWorkout": "Training delen",
   "shareFitFile": "Delen als FIT-bestand",
   "shareFitFileHint": "Voor Strava, COROS, TrainingPeaks en andere apps",

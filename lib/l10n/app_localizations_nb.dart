@@ -8241,6 +8241,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'MyWhoosh tillater bare én økt per konto, og du er logget inn på en annen enhet. Lukk MyWhoosh der (logg ut om nødvendig), og prøv igjen.';
 
   @override
+  String get openActivity => 'Åpne aktivitet';
+
+  @override
   String get shareWorkout => 'Del økten';
 
   @override

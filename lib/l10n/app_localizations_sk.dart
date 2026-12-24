@@ -8271,6 +8271,9 @@ class AppLocalizationsSk extends AppLocalizations {
       'MyWhoosh povoľuje len jednu reláciu na účet a si prihlásený na inom zariadení. Zatvor tam MyWhoosh (v prípade potreby sa odhlás) a skús to znova.';
 
   @override
+  String get openActivity => 'Otvoriť aktivitu';
+
+  @override
   String get shareWorkout => 'Zdieľať tréning';
 
   @override

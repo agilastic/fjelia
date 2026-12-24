@@ -21,6 +21,9 @@ import '../providers/fjelia_edition_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../providers/live_tracking_provider.dart';
 import '../providers/polar_h10_provider.dart';
+import '../screens/strain/activity_detail_sheet.dart';
+import '../screens/strain/activity_share_menu.dart' show shareActivity;
+import '../services/record_setup_store.dart';
 import '../theme/activity_colors.dart';
 
 import 'package:fjelia_core/utils/decimal.dart';
@@ -111,8 +114,32 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   late String type = widget.session == null
       ? 'running'
       : _sessionSport(widget.session!);
-  bool withEcg = true, busy = false, showMap = false;
-  bool withHr = true, withBp = true;
+  bool busy = false, showMap = false, withBp = true;
+
+  /// ECG and heart rate as switched here; null: as the sport was last
+  /// recorded, and only with a device for it. Without an H10 the ECG used to
+  /// be on and the start blocked (24 Dec 2026).
+  bool? ecgChoice, hrChoice;
+  RecordSetups setups = (sport: null, bySport: const {});
+
+  TrainingDevice? get h10 {
+    final paired = ref.read(polarH10PairedProvider).valueOrNull;
+    return chosen ??
+        (paired == null
+            ? null
+            : TrainingDevice(id: paired.id, name: paired.name));
+  }
+
+  TrainingDevice? get hrDevice =>
+      chosenHr ?? ref.read(indoorHeartRatePairedProvider).valueOrNull ?? h10;
+
+  bool get withEcg =>
+      ecgChoice ?? ((setups.bySport[type]?.ecg ?? true) && h10 != null);
+
+  /// The ECG brings the heart rate along.
+  bool get withHr =>
+      withEcg ||
+      (hrChoice ?? ((setups.bySport[type]?.hr ?? true) && hrDevice != null));
 
   /// A treadmill run's speed from the iPhone camera, and a run's live
   /// figure in km/h instead of pace (a tap on it switches).
@@ -123,17 +150,68 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   void initState() {
     super.initState();
     recorder = ref.read(indoorRecorderProvider.notifier);
-    // "Publish by default" switches live tracking on for an outdoor start.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted &&
-          withGps &&
-          ref.read(fjeliaEditionProvider).isPro &&
-          liveTracking.isAvailable &&
-          !ref.read(indoorRecorderProvider).active) {
-        unawaited(publishByDefault(ref, label(context, type), sport: type));
-      }
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_restore()));
   }
+
+  /// The last recording's sport and setup; a planned session has its sport.
+  Future<void> _restore() async {
+    final last = await loadRecordSetups();
+    if (!mounted) return;
+    setState(() {
+      setups = last;
+      final sport = last.sport;
+      if (widget.session == null && _sports.contains(sport)) type = sport!;
+      _useSetup();
+    });
+    // "Publish by default" switches live tracking on for an outdoor start.
+    if (withGps &&
+        ref.read(fjeliaEditionProvider).isPro &&
+        liveTracking.isAvailable &&
+        !ref.read(indoorRecorderProvider).active) {
+      unawaited(publishByDefault(ref, label(context, type), sport: type));
+    }
+  }
+
+  /// The sport as it was last recorded; one never recorded keeps what is
+  /// switched now.
+  void _useSetup() {
+    final last = setups.bySport[type];
+    withGps = !_machines.containsKey(type) && (last?.gps ?? true);
+    if (last == null) return;
+    withBp = last.bp;
+    ecgChoice = hrChoice = null;
+  }
+
+  /// Kept once a recording runs, so the next one starts the same way.
+  void _remember() {
+    final last = setups.bySport[type];
+    setups = (
+      sport: widget.session == null ? type : setups.sport,
+      bySport: {
+        ...setups.bySport,
+        type: RecordSetup(
+          gps: withGps,
+          ecg: ecgChoice ?? last?.ecg,
+          hr: hrChoice ?? last?.hr,
+          bp: withBp,
+        ),
+      },
+    );
+    unawaited(saveRecordSetups(setups));
+  }
+
+  /// Opens the activity just saved ([share]: its share menu). Deleted from
+  /// its details meanwhile, there is nothing left to show.
+  Future<void> _openSaved(String id, {bool share = false}) => run(() async {
+    final activity = await ref.read(indoorActionsProvider).savedActivity(id);
+    if (!mounted) return;
+    if (activity == null) return recorder.newRecording();
+    if (share) {
+      await shareActivity(context, ref, activity);
+    } else {
+      await showAppSheet(context, ActivityDetailSheet(activity: activity));
+    }
+  });
 
   @override
   void dispose() {
@@ -170,7 +248,10 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       empty: context.l10n.noDevicesFoundTapTo,
     );
     if (device == null || !mounted) return;
-    setState(() => chosen = device);
+    setState(() {
+      chosen = device;
+      ecgChoice = true;
+    });
     await ref.read(ecgActionsProvider).remember(device);
   });
 
@@ -215,7 +296,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     if (device == null || !mounted) return;
     setState(() {
       chosenHr = device;
-      if (withEcg && !device.name.contains('H10')) withEcg = false;
+      if (withEcg && !device.name.contains('H10')) ecgChoice = false;
+      hrChoice = true;
     });
   }
 
@@ -253,7 +335,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     }
     setState(() {
       type = picked;
-      withGps = !_machines.containsKey(type);
+      _useSetup();
     });
   }
 
@@ -321,15 +403,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   ) {
     final l = context.l10n;
     final session = widget.session;
-    final paired = ref.watch(polarH10PairedProvider).valueOrNull;
+    // Read by [h10] and [hrDevice].
+    ref.watch(polarH10PairedProvider);
+    ref.watch(indoorHeartRatePairedProvider);
     final pairedMachine = ref.watch(indoorPairedProvider).valueOrNull;
-    final device =
-        chosen ??
-        (paired == null
-            ? null
-            : TrainingDevice(id: paired.id, name: paired.name));
-    final pairedHr = ref.watch(indoorHeartRatePairedProvider).valueOrNull;
-    final hrDevice = chosenHr ?? pairedHr ?? device;
+    final device = h10, hrDevice = this.hrDevice;
     final indoor = _machines.containsKey(type);
     final machineReady =
         indoor &&
@@ -365,6 +443,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               withCamera && type == 'treadmill_running' && session == null,
         );
       }
+      if (mounted && ref.read(indoorRecorderProvider).active) _remember();
     });
     final pending = [
       ...?ref.watch(manualRecordingPendingProvider).valueOrNull,
@@ -505,10 +584,13 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               value: withEcg,
               onChanged: waiting
                   ? null
-                  : (v) => setState(() {
-                      withEcg = v;
-                      if (v) withHr = true;
-                    }),
+                  // On without an H10: choose one, else it stays off.
+                  : (v) => v && device == null
+                        ? chooseH10()
+                        : setState(() {
+                            ecgChoice = v;
+                            if (v) hrChoice = true;
+                          }),
               onTap: withEcg && !waiting ? chooseH10 : null,
             ),
             _OptionRow(
@@ -523,7 +605,9 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               value: withHr,
               onChanged: waiting || withEcg
                   ? null
-                  : (v) => setState(() => withHr = v),
+                  : (v) => v && hrDevice == null
+                        ? chooseHeartRate()
+                        : setState(() => hrChoice = v),
               onTap: withHr && !waiting ? chooseHeartRate : null,
             ),
             _OptionRow(
@@ -966,7 +1050,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                               icon: Icons.sports_score_rounded,
                               label: l.recFinish,
                               background: fjInk,
-                              foreground: Colors.black,
+                              foreground: duo(0xFF000000, 0xFFFFFFFF),
                               onTap: waiting || capture.elapsedMs < 1000
                                   ? null
                                   : () => finish(capture),
@@ -1048,6 +1132,23 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
             label: Text(l.ecgTitle),
           ),
         ],
+        const SizedBox(height: 16),
+        _PillButton(
+          key: const ValueKey('record-open'),
+          icon: Icons.insights_rounded,
+          label: l.openActivity,
+          background: mint,
+          foreground: Colors.black,
+          onTap: busy ? null : () => _openSaved(capture.id),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          key: const ValueKey('record-share'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+          onPressed: busy ? null : () => _openSaved(capture.id, share: true),
+          icon: const Icon(Icons.ios_share_rounded),
+          label: Text(l.shareWorkout),
+        ),
         const SizedBox(height: 8),
         TextButton(onPressed: recorder.newRecording, child: Text(l.recNew)),
       ],
@@ -1243,16 +1344,16 @@ class _OptionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: Colors.black,
+      color: duo(0xFF000000, 0xFFFFFFFF),
       borderRadius: BorderRadius.circular(22),
-      border: Border.all(color: const Color(0x14FFFFFF)),
+      border: Border.all(color: duo(0x14FFFFFF, 0x1415171A)),
     ),
     clipBehavior: Clip.antiAlias,
     child: Column(
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0)
-            const Divider(height: 1, indent: 60, color: Color(0x1FFFFFFF)),
+            Divider(height: 1, indent: 60, color: duo(0x1FFFFFFF, 0x1F15171A)),
           children[i],
         ],
       ],
@@ -1578,7 +1679,7 @@ class _GlassCard extends StatelessWidget {
     decoration: BoxDecoration(
       color: panel,
       borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: const Color(0x14FFFFFF)),
+      border: Border.all(color: duo(0x14FFFFFF, 0x1415171A)),
     ),
     child: child,
   );
@@ -1637,10 +1738,8 @@ class _PillButton extends StatelessWidget {
         foregroundColor: foreground,
         disabledBackgroundColor: background.withValues(alpha: .35),
         shape: const StadiumBorder(),
-        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-        ),
+        textStyle: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
       ),
       onPressed: onTap,
       icon: Icon(icon, size: 28),

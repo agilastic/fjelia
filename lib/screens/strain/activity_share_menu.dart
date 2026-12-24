@@ -1,14 +1,77 @@
+import 'package:fjelia_core/models/garmin_data.dart' show GarminActivity;
+import 'package:fjelia_core/services/activity_decoder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../db/database.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../models/strength_workout.dart' show isStrengthSport;
 import '../../providers/activity_share_provider.dart';
+import '../../providers/media_provider.dart';
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/ecg_sheet.dart' show shareRecordingFile;
+import '../../widgets/media_share_card.dart';
 
 enum _ShareChoice { card, fitFile, garmin }
+
+/// The figures on [activity]'s share card; [a] is the activity decoded.
+ActivityShareInfo activityShareInfo(ActivityRecord activity, GarminActivity a) {
+  final running = a.type.toLowerCase().contains('run');
+  final km = (a.distanceMeters ?? 0) / 1000;
+  return ActivityShareInfo(
+    title: a.name,
+    date: a.startTime,
+    duration: a.duration,
+    distanceMeters: a.distanceMeters,
+    paceSecPerKm: running && km > 0
+        ? (a.duration.inSeconds / km).round()
+        : null,
+    watts: running ? null : a.avgPower,
+    ascentMeters: a.elevationGain,
+    avgHeartRate: a.avgHeartRate,
+    sport: a.type,
+    indoor:
+        RegExp('indoor|treadmill|virtual').hasMatch(a.type.toLowerCase()) ||
+        ({'ftms', 'manual_recording'}.contains(activity.source) &&
+            a.route.isEmpty),
+    route: isStrengthSport(a.type)
+        ? const []
+        : [for (final p in a.route) (lat: p.lat, lng: p.lng)],
+  );
+}
+
+/// The share menu of [activity] with its picture card, from its details and
+/// right after recording it.
+Future<void> shareActivity(
+  BuildContext context,
+  WidgetRef ref,
+  ActivityRecord activity,
+) => showActivityShareMenu(
+  context,
+  ref,
+  activity: activity,
+  shareCard: () async {
+    // Indoor rowing also offers the bundled gym background.
+    final service = ref.read(mediaServiceProvider);
+    final media = await service
+        .watch(MediaOwner.activity(activity.activityId))
+        .first;
+    final photos = [
+      for (final item in media)
+        if (item.kind == 'photo') await service.file(item.fileName),
+    ];
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MediaShareCardPage(
+          info: activityShareInfo(activity, decodeActivityRecord(activity)),
+          photos: photos,
+        ),
+      ),
+    );
+  },
+);
 
 /// The share button of a workout: the picture card, the FIT file for any
 /// other app, or straight to a connected platform.

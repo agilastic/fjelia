@@ -8316,6 +8316,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'MyWhoosh n\'autorise qu\'une session par compte et tu es connecté sur un autre appareil. Ferme MyWhoosh là-bas (déconnecte-toi si besoin), puis réessaie.';
 
   @override
+  String get openActivity => 'Ouvrir l\'activité';
+
+  @override
   String get shareWorkout => 'Partager la séance';
 
   @override

@@ -14321,6 +14321,12 @@ abstract class AppLocalizations {
   /// **'MyWhoosh allows one session per account and you are signed in on another device. Close MyWhoosh there (sign out if needed), then try again.'**
   String get myWhooshSignedInElsewhere;
 
+  /// No description provided for @openActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Open activity'**
+  String get openActivity;
+
   /// No description provided for @shareWorkout.
   ///
   /// In en, this message translates to:

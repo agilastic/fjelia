@@ -3903,6 +3903,7 @@
   "myWhooshCredentialsInfo": "MyWhoosh-Zugangsdaten werden verschlüsselt auf deinem Gerät gespeichert. Fjelia liest deine Fahrten direkt bei MyWhoosh, über die Schnittstelle der MyWhoosh-App. Fjelia gehört nicht zu MyWhoosh.",
   "myWhooshTile": "Indoor-Fahrten",
   "myWhooshSignedInElsewhere": "MyWhoosh erlaubt nur eine Sitzung pro Konto, und du bist auf einem anderen Gerät angemeldet. Schließe MyWhoosh dort (melde dich bei Bedarf ab) und versuche es erneut.",
+  "openActivity": "Aktivität öffnen",
   "shareWorkout": "Workout teilen",
   "shareFitFile": "Als FIT-Datei teilen",
   "shareFitFileHint": "Für Strava, COROS, TrainingPeaks und andere Apps",
