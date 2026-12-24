@@ -11695,7 +11695,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Position und Strecke gehen alle 10 bis 30 Minuten raus, beim Start, bei Pause und Ziel sofort. Ohne Verbindung warten sie auf dem Handy. Puls und andere Gesundheitsdaten werden nie gesendet.';
+      'Position und Strecke gehen etwa jede Minute raus, beim Start, bei Pause und Ziel sofort. Ohne Verbindung warten sie auf dem Handy. Puls und andere Gesundheitsdaten werden nie gesendet.';
 
   @override
   String get liveTitle => 'Live-Aktivität';

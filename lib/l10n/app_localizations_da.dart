@@ -11591,7 +11591,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Din position og rute sendes hvert 10. til 30. minut og straks ved start, pause og mål. Uden forbindelse venter de på telefonen. Puls og andre helbredsdata sendes aldrig.';
+      'Din position og rute sendes cirka hvert minut og straks ved start, pause og mål. Uden forbindelse venter de på telefonen. Puls og andre helbredsdata sendes aldrig.';
 
   @override
   String get liveTitle => 'Live-aktivitet';

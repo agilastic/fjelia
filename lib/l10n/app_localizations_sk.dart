@@ -11653,7 +11653,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Vaša poloha a trasa sa odosielajú každých 10 až 30 minút a hneď pri štarte, prestávke a v cieli. Bez pripojenia čakajú v telefóne. Tep a iné zdravotné údaje sa nikdy neodosielajú.';
+      'Vaša poloha a trasa sa odosielajú približne každú minútu a hneď pri štarte, prestávke a v cieli. Bez pripojenia čakajú v telefóne. Tep a iné zdravotné údaje sa nikdy neodosielajú.';
 
   @override
   String get liveTitle => 'Aktivita naživo';

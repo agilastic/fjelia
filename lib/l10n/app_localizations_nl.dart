@@ -11670,7 +11670,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Je positie en route gaan elke 10 tot 30 minuten mee, direct bij start, pauze en finish. Zonder verbinding wachten ze op de telefoon. Hartslag en andere gezondheidsgegevens worden nooit verstuurd.';
+      'Je positie en route gaan ongeveer elke minuut mee, direct bij start, pauze en finish. Zonder verbinding wachten ze op de telefoon. Hartslag en andere gezondheidsgegevens worden nooit verstuurd.';
 
   @override
   String get liveTitle => 'Live-activiteit';

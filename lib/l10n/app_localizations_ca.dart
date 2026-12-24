@@ -11678,7 +11678,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'La teva posició i el recorregut s\'envien cada 10 a 30 minuts, i a l\'instant en començar, fer pausa i acabar. Sense connexió esperen al telèfon. La freqüència cardíaca i altres dades de salut no s\'envien mai.';
+      'La teva posició i el recorregut s\'envien aproximadament cada minut, i a l\'instant en començar, fer pausa i acabar. Sense connexió esperen al telèfon. La freqüència cardíaca i altres dades de salut no s\'envien mai.';
 
   @override
   String get liveTitle => 'Activitat en directe';

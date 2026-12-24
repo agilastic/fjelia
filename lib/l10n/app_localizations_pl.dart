@@ -11710,7 +11710,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Twoja pozycja i trasa są wysyłane co 10–30 minut oraz od razu przy starcie, pauzie i mecie. Bez połączenia czekają w telefonie. Tętno i inne dane zdrowotne nigdy nie są wysyłane.';
+      'Twoja pozycja i trasa są wysyłane mniej więcej co minutę oraz od razu przy starcie, pauzie i mecie. Bez połączenia czekają w telefonie. Tętno i inne dane zdrowotne nigdy nie są wysyłane.';
 
   @override
   String get liveTitle => 'Aktywność na żywo';

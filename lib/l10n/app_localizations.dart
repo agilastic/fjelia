@@ -19818,7 +19818,7 @@ abstract class AppLocalizations {
   /// No description provided for @livePublishNote.
   ///
   /// In en, this message translates to:
-  /// **'Your position and track go out every 10 to 30 minutes, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.'**
+  /// **'Your position and track go out about every minute, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.'**
   String get livePublishNote;
 
   /// No description provided for @liveTitle.

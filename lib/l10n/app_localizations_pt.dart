@@ -11681,7 +11681,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'A tua posição e o percurso são enviados a cada 10 a 30 minutos, e de imediato no início, na pausa e na chegada. Sem ligação ficam no telemóvel. A frequência cardíaca e outros dados de saúde nunca são enviados.';
+      'A tua posição e o percurso são enviados mais ou menos a cada minuto, e de imediato no início, na pausa e na chegada. Sem ligação ficam no telemóvel. A frequência cardíaca e outros dados de saúde nunca são enviados.';
 
   @override
   String get liveTitle => 'Atividade ao vivo';

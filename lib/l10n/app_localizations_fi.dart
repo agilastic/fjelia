@@ -11635,7 +11635,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Sijaintisi ja reittisi lähetetään 10–30 minuutin välein ja heti alussa, tauolla ja maalissa. Ilman yhteyttä ne odottavat puhelimessa. Sykettä ja muita terveystietoja ei koskaan lähetetä.';
+      'Sijaintisi ja reittisi lähetetään noin minuutin välein ja heti alussa, tauolla ja maalissa. Ilman yhteyttä ne odottavat puhelimessa. Sykettä ja muita terveystietoja ei koskaan lähetetä.';
 
   @override
   String get liveTitle => 'Live-suoritus';

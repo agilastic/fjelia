@@ -11669,7 +11669,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Tu posición y tu recorrido se envían cada 10 a 30 minutos, y al instante al empezar, pausar y terminar. Sin conexión esperan en el teléfono. La frecuencia cardíaca y otros datos de salud nunca se envían.';
+      'Tu posición y tu recorrido se envían aproximadamente cada minuto, y al instante al empezar, pausar y terminar. Sin conexión esperan en el teléfono. La frecuencia cardíaca y otros datos de salud nunca se envían.';
 
   @override
   String get liveTitle => 'Actividad en directo';

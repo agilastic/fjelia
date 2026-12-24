@@ -11659,7 +11659,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Posizione e traccia partono ogni 10-30 minuti, subito alla partenza, in pausa e all\'arrivo. Senza connessione restano sul telefono. Frequenza cardiaca e altri dati sanitari non vengono mai inviati.';
+      'Posizione e traccia partono circa ogni minuto, subito alla partenza, in pausa e all\'arrivo. Senza connessione restano sul telefono. Frequenza cardiaca e altri dati sanitari non vengono mai inviati.';
 
   @override
   String get liveTitle => 'Attività dal vivo';

@@ -388,8 +388,12 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     _schedule = liveTracking.schedule(sport: sport, route: route)
       ..event(LiveEvent.started);
     _timer?.cancel();
+    // Checks often, sends when the schedule says (every minute or 30 s):
+    // a check that just missed the due time would otherwise add a period.
+    // The recording keeps the app running in the background, so this fires
+    // with the phone locked too.
     _timer = Timer.periodic(
-      const Duration(seconds: 30),
+      const Duration(seconds: 10),
       (_) => unawaited(_tick(ref.read(indoorRecorderProvider).capture)),
     );
   }
@@ -444,6 +448,10 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
       } while (true);
       final now = DateTime.now();
       schedule.sent(now);
+      debugPrint(
+        '[Live] sent up to $_sentUpTo (${_ended?.name ?? status.name}, '
+        '${WidgetsBinding.instance.lifecycleState?.name})',
+      );
       state = _copy(
         sync: LiveSync.synced,
         lastSync: now,
@@ -474,6 +482,7 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
 
   void _failed(LiveSchedule schedule, Object e) {
     if (!mounted) return;
+    debugPrint('[Live] send failed: $e');
     final now = DateTime.now();
     schedule.failed(now);
     state = _copy(
