@@ -4824,7 +4824,7 @@
   "garminPushUnsupported": "Aktivitetsvarsler: ikke tilgjengelig i denne versjonen",
   "livePublish": "Publiser live-aktivitet",
   "livePublishHelp": "Av: ingenting sendes. På: andre følger deg på et kart på races.fjelia.com.",
-  "livePublishNote": "Posisjonen og ruten din sendes omtrent hvert minutt og straks ved start, pause og mål. Uten forbindelse venter de på telefonen. Puls og andre helsedata sendes aldri.",
+  "livePublishNote": "Posisjonen og ruten din sendes for hver 300 m, minst hvert 5. minutt, og straks ved start, pause og mål. Uten forbindelse venter de på telefonen. Puls og andre helsedata sendes aldri.",
   "liveTitle": "Live-aktivitet",
   "liveRaceToday": "Løp i dag",
   "liveWithRoute": "med løype",

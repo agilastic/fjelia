@@ -6366,7 +6366,7 @@
   "garminPushUnsupported": "Activity notifications: not available in this build",
   "livePublish": "Publish live activity",
   "livePublishHelp": "Off: nothing is sent. On: people follow you on a map at races.fjelia.com.",
-  "livePublishNote": "Your position and track go out about every minute, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.",
+  "livePublishNote": "Your position and track go out every 300 m, at least every 5 minutes, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.",
   "liveTitle": "Live activity",
   "liveRaceToday": "Race today",
   "liveWithRoute": "with course",

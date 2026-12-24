@@ -4857,7 +4857,7 @@
   "garminPushUnsupported": "Aktivitäts-Mitteilungen: in dieser Version nicht verfügbar",
   "livePublish": "Live-Aktivität veröffentlichen",
   "livePublishHelp": "Aus: Es wird nichts gesendet. An: Andere verfolgen dich auf einer Karte bei races.fjelia.com.",
-  "livePublishNote": "Position und Strecke gehen etwa jede Minute raus, beim Start, bei Pause und Ziel sofort. Ohne Verbindung warten sie auf dem Handy. Puls und andere Gesundheitsdaten werden nie gesendet.",
+  "livePublishNote": "Position und Strecke gehen alle 300 m raus, mindestens alle 5 Minuten, beim Start, bei Pause und Ziel sofort. Ohne Verbindung warten sie auf dem Handy. Puls und andere Gesundheitsdaten werden nie gesendet.",
   "liveTitle": "Live-Aktivität",
   "liveRaceToday": "Rennen heute",
   "liveWithRoute": "mit Strecke",

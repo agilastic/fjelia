@@ -4824,7 +4824,7 @@
   "garminPushUnsupported": "Notifications d’activité : indisponibles dans cette version",
   "livePublish": "Publier l'activité en direct",
   "livePublishHelp": "Désactivé : rien n'est envoyé. Activé : on vous suit sur une carte sur races.fjelia.com.",
-  "livePublishNote": "Votre position et votre trace partent environ toutes les minutes, immédiatement au départ, à la pause et à l'arrivée. Sans connexion, elles attendent sur le téléphone. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées.",
+  "livePublishNote": "Votre position et votre trace partent tous les 300 m, au moins toutes les 5 minutes, immédiatement au départ, à la pause et à l'arrivée. Sans connexion, elles attendent sur le téléphone. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées.",
   "liveTitle": "Activité en direct",
   "liveRaceToday": "Course du jour",
   "liveWithRoute": "avec parcours",

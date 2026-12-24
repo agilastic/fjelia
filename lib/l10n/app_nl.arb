@@ -5987,7 +5987,7 @@
   "garminPushUnsupported": "Activiteitsmeldingen: niet beschikbaar in deze versie",
   "livePublish": "Live-activiteit publiceren",
   "livePublishHelp": "Uit: er wordt niets verstuurd. Aan: anderen volgen je op een kaart op races.fjelia.com.",
-  "livePublishNote": "Je positie en route gaan ongeveer elke minuut mee, direct bij start, pauze en finish. Zonder verbinding wachten ze op de telefoon. Hartslag en andere gezondheidsgegevens worden nooit verstuurd.",
+  "livePublishNote": "Je positie en route gaan elke 300 m mee, minstens elke 5 minuten, direct bij start, pauze en finish. Zonder verbinding wachten ze op de telefoon. Hartslag en andere gezondheidsgegevens worden nooit verstuurd.",
   "liveTitle": "Live-activiteit",
   "liveRaceToday": "Wedstrijd vandaag",
   "liveWithRoute": "met parcours",

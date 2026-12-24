@@ -11693,7 +11693,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Votre position et votre trace partent environ toutes les minutes, immédiatement au départ, à la pause et à l\'arrivée. Sans connexion, elles attendent sur le téléphone. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées.';
+      'Votre position et votre trace partent tous les 300 m, au moins toutes les 5 minutes, immédiatement au départ, à la pause et à l\'arrivée. Sans connexion, elles attendent sur le téléphone. La fréquence cardiaque et les autres données de santé ne sont jamais envoyées.';
 
   @override
   String get liveTitle => 'Activité en direct';

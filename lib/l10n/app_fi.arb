@@ -4824,7 +4824,7 @@
   "garminPushUnsupported": "Suoritusilmoitukset: eivät käytettävissä tässä versiossa",
   "livePublish": "Julkaise live-suoritus",
   "livePublishHelp": "Pois: mitään ei lähetetä. Päällä: muut seuraavat sinua kartalla osoitteessa races.fjelia.com.",
-  "livePublishNote": "Sijaintisi ja reittisi lähetetään noin minuutin välein ja heti alussa, tauolla ja maalissa. Ilman yhteyttä ne odottavat puhelimessa. Sykettä ja muita terveystietoja ei koskaan lähetetä.",
+  "livePublishNote": "Sijaintisi ja reittisi lähetetään 300 metrin välein, vähintään 5 minuutin välein, ja heti alussa, tauolla ja maalissa. Ilman yhteyttä ne odottavat puhelimessa. Sykettä ja muita terveystietoja ei koskaan lähetetä.",
   "liveTitle": "Live-suoritus",
   "liveRaceToday": "Tämän päivän kisa",
   "liveWithRoute": "reitin kanssa",

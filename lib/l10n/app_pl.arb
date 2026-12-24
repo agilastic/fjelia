@@ -5987,7 +5987,7 @@
   "garminPushUnsupported": "Powiadomienia o aktywności: niedostępne w tej wersji",
   "livePublish": "Publikuj aktywność na żywo",
   "livePublishHelp": "Wył.: nic nie jest wysyłane. Wł.: inni śledzą cię na mapie na races.fjelia.com.",
-  "livePublishNote": "Twoja pozycja i trasa są wysyłane mniej więcej co minutę oraz od razu przy starcie, pauzie i mecie. Bez połączenia czekają w telefonie. Tętno i inne dane zdrowotne nigdy nie są wysyłane.",
+  "livePublishNote": "Twoja pozycja i trasa są wysyłane co 300 m, najrzadziej co 5 minut, oraz od razu przy starcie, pauzie i mecie. Bez połączenia czekają w telefonie. Tętno i inne dane zdrowotne nigdy nie są wysyłane.",
   "liveTitle": "Aktywność na żywo",
   "liveRaceToday": "Dzisiejszy bieg",
   "liveWithRoute": "z trasą",

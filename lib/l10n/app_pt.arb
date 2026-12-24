@@ -5987,7 +5987,7 @@
   "garminPushUnsupported": "Notificações de atividade: indisponíveis nesta versão",
   "livePublish": "Publicar atividade ao vivo",
   "livePublishHelp": "Desligado: nada é enviado. Ligado: seguem-te num mapa em races.fjelia.com.",
-  "livePublishNote": "A tua posição e o percurso são enviados mais ou menos a cada minuto, e de imediato no início, na pausa e na chegada. Sem ligação ficam no telemóvel. A frequência cardíaca e outros dados de saúde nunca são enviados.",
+  "livePublishNote": "A tua posição e o percurso são enviados a cada 300 m, pelo menos a cada 5 minutos, e de imediato no início, na pausa e na chegada. Sem ligação ficam no telemóvel. A frequência cardíaca e outros dados de saúde nunca são enviados.",
   "liveTitle": "Atividade ao vivo",
   "liveRaceToday": "Prova de hoje",
   "liveWithRoute": "com percurso",

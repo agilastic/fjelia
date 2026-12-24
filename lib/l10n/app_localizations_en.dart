@@ -11604,7 +11604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get livePublishNote =>
-      'Your position and track go out about every minute, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.';
+      'Your position and track go out every 300 m, at least every 5 minutes, at once on start, pause and finish. Without a connection they wait on the phone. Heart rate and other health data are never sent.';
 
   @override
   String get liveTitle => 'Live activity';

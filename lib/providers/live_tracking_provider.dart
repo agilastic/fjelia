@@ -388,8 +388,8 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     _schedule = liveTracking.schedule(sport: sport, route: route)
       ..event(LiveEvent.started);
     _timer?.cancel();
-    // Checks often, sends when the schedule says (every minute or 30 s):
-    // a check that just missed the due time would otherwise add a period.
+    // Checks often, sends when the schedule says (every 300 m, 30 s to
+    // 5 min apart): a check that just missed the due time would add a wait.
     // The recording keeps the app running in the background, so this fires
     // with the phone locked too.
     _timer = Timer.periodic(
