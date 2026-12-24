@@ -16,7 +16,8 @@ import '../../providers/plan_view_provider.dart';
 import '../../providers/day_data_provider.dart';
 import '../../providers/user_profile_provider.dart';
 import '../../widgets/absence_sheet.dart' show OpenAbsenceCard, absenceColor;
-import '../../l10n/plan_text.dart' show absenceKindLabel;
+import '../../l10n/plan_text.dart' show absenceKindLabel, planPhaseLabel;
+import '../../l10n/sport_text.dart' show activitySportLabel;
 import '../../theme/fjelia_style.dart' show fjAccent;
 import '../../widgets/app_widgets.dart';
 import '../../widgets/plan_timeline.dart';
@@ -123,13 +124,12 @@ class _PlanState extends ConsumerState<PlanScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                for (final d
-                    in (mondayFirst
-                        ? ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-                        : ['S', 'M', 'T', 'W', 'T', 'F', 'S']))
+                // Sunday first in the localizations, as DateTime.sunday % 7.
+                for (var i = 0; i < 7; i++)
                   Center(
                     child: Text(
-                      d,
+                      MaterialLocalizations.of(context)
+                          .narrowWeekdays[(i + (mondayFirst ? 1 : 0)) % 7],
                       style: TextStyle(fontSize: 10, color: muted),
                     ),
                   ),
@@ -260,18 +260,20 @@ class _PlanState extends ConsumerState<PlanScreen> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${entry.sport.replaceAll('_', ' ')}${entry.completed
-                              ? ''
-                              : entry.skipped
-                              ? ' · skipped'
-                              : ' · ${entry.phase ?? 'planned'}'}',
-                          style: TextStyle(fontSize: 9, color: muted),
+                          [
+                            activitySportLabel(context.l10n, entry.sport),
+                            if (!entry.completed)
+                              entry.skipped || entry.phase == null
+                                  ? entry.statusLabel
+                                  : planPhaseLabel(context.l10n, entry.phase!),
+                          ].join(' · '),
+                          style: TextStyle(fontSize: 11, color: muted),
                         ),
                       ],
                     ),
                   Text(
                     context.l10n.plannedCompletedSkipped,
-                    style: TextStyle(fontSize: 9, color: muted),
+                    style: TextStyle(fontSize: 11, color: muted),
                   ),
                 ],
               ),

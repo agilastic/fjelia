@@ -158,6 +158,7 @@ class SuuntoService {
       );
       // The answer is the session key itself: never logged.
       log('[Suunto] PIN verify HTTP ${response.statusCode}');
+      if (response.statusCode != 200) return false;
       final body = response.body.trim();
       String? key;
       if (body.startsWith('{')) {
@@ -170,8 +171,10 @@ class SuuntoService {
       } else {
         key = body.replaceAll('"', '');
       }
-      if (key == null || key.isEmpty) {
-        log('[Suunto] empty session key');
+      // An error page is no key: saved as one, the login looked fine and
+      // every sync failed.
+      if (key == null || key.isEmpty || key.contains(RegExp(r'[\s<>{}]'))) {
+        log('[Suunto] no session key in the answer');
         return false;
       }
       await _saveAuth(
