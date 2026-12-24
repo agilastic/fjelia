@@ -172,6 +172,7 @@ class LivePublishRequest {
   const LivePublishRequest({
     required this.name,
     required this.visibility,
+    this.sport,
     this.description,
     this.race,
     this.route = const [],
@@ -179,12 +180,31 @@ class LivePublishRequest {
     this.expectedFinish,
   });
   final String name;
+
+  /// The sport chosen on the record sheet, for a page made before the
+  /// start; a race's own sport goes first.
+  final String? sport;
   final String? description;
   final LiveVisibility visibility;
   final LiveRaceOption? race;
   final List<(double, double)> route;
   final double? plannedM;
   final DateTime? expectedFinish;
+
+  /// The same with the record sheet's [sport], when it has none yet.
+  LivePublishRequest withSport(String? sport) =>
+      sport == null || this.sport != null
+      ? this
+      : LivePublishRequest(
+          name: name,
+          sport: sport,
+          description: description,
+          visibility: visibility,
+          race: race,
+          route: route,
+          plannedM: plannedM,
+          expectedFinish: expectedFinish,
+        );
 }
 
 /// How sending goes, for the line under the switch.
@@ -247,6 +267,16 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
   StreamSubscription<ActivityLocation>? _locations;
   Timer? _timer;
   LiveSchedule? _schedule;
+
+  /// The page was made before the start; until the recording begins it has
+  /// no capture.
+  bool _ahead = false;
+  Future<void>? _pending;
+  bool _startBusy = false;
+  DateTime? _startFailedAt, _madeAt;
+
+  /// A page made ahead and not started in this long is taken down.
+  static const _aheadFor = Duration(hours: 24);
   ActivityLocation? _lastFix;
   bool _sending = false;
 
@@ -258,7 +288,11 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
 
   // ── What the athlete does ──
 
-  /// Publishes the recording: now when it runs, else when it starts.
+  /// Publishes the recording. While it runs, the page shows it at once.
+  /// Before the start, the page is made now, "not started yet", so its link
+  /// can go out to spectators ahead (24 Dec 2026: the link came only with
+  /// the start); the next GPS recording then fills it. Without a connection
+  /// the page is made at the start instead.
   Future<void> publish(LivePublishRequest request) async {
     state = LiveTrackerState(request: request, sync: LiveSync.waiting);
     final rec = ref.read(indoorRecorderProvider);
@@ -266,6 +300,88 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
         rec.active &&
         rec.phase != IndoorPhase.starting) {
       await _create(rec.capture!, rec.phase);
+      return;
+    }
+    final ahead = _createAhead(request);
+    _pending = ahead;
+    try {
+      await ahead;
+    } on Object catch (e) {
+      if (state.request == request) {
+        state = _copy(
+          sync: e is LiveApiException ? LiveSync.failed : LiveSync.offline,
+          error: '$e',
+        );
+      }
+    } finally {
+      if (_pending == ahead) _pending = null;
+    }
+  }
+
+  Future<void> _createAhead(LivePublishRequest request) async {
+    final settings = await ref.read(liveSettingsProvider.future);
+    final token = await ref.read(liveSettingsProvider.notifier).ensureProfile();
+    state = _copy(sync: LiveSync.sending);
+    final id = await ref
+        .read(liveApiProvider)
+        .createActivity(token, _draft(request, settings, LiveStatus.created));
+    if (!mounted) return;
+    if (state.request != request) {
+      // Switched off while it was being made.
+      await _deleteQuietly(token, id);
+      return;
+    }
+    _captureId = null;
+    _ahead = true;
+    _madeAt = DateTime.now();
+    state = LiveTrackerState(
+      request: request,
+      activityId: id,
+      url: ref.read(liveApiProvider).pageOf(id),
+      visibility: request.visibility,
+      sync: LiveSync.waiting,
+    );
+    await _persist();
+  }
+
+  LiveActivityDraft _draft(
+    LivePublishRequest request,
+    LiveTrackingSettings settings,
+    LiveStatus status, {
+    IndoorCapture? capture,
+  }) => LiveActivityDraft(
+    name: request.name,
+    sport: request.race?.sport ?? capture?.activityType ?? request.sport ?? '',
+    description: request.description,
+    visibility: request.visibility,
+    raceId: request.race?.libraryRaceId,
+    raceName: request.race?.name,
+    route: request.route,
+    plannedM: request.plannedM,
+    expectedFinish: request.expectedFinish,
+    startedAt: capture?.startedAt,
+    status: status,
+    hideEndsM: settings.hideEndsM,
+    retainDays: settings.retainDays,
+  );
+
+  /// Switches publishing off before the start: a page made ahead goes
+  /// away, since nothing was ever on it.
+  Future<void> cancel() async {
+    final id = state.activityId;
+    if (id != null && _ahead) {
+      final token = await _token();
+      if (token != null) await _deleteQuietly(token, id);
+    }
+    await _end();
+  }
+
+  Future<void> _deleteQuietly(String token, String id) async {
+    try {
+      await ref.read(liveApiProvider).deleteActivity(token, id);
+    } on Object catch (e) {
+      // Offline: the server ends an untouched page by itself.
+      debugPrint('[Live] could not delete the page made ahead: $e');
     }
   }
 
@@ -302,18 +418,50 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
   void _recorderChanged(IndoorRecorderState? before, IndoorRecorderState now) {
     final capture = now.capture;
     final was = before?.phase;
-    if (state.activityId == null) {
+    if (state.activityId == null || (_ahead && _captureId == null)) {
+      if (_ahead &&
+          state.activityId != null &&
+          capture != null &&
+          !capture.gpsEnabled &&
+          now.phase == IndoorPhase.recording &&
+          !_startBusy) {
+        // Started without GPS after all: there is nothing to show.
+        _startBusy = true;
+        unawaited(cancel().whenComplete(() => _startBusy = false));
+        return;
+      }
+      final failedAt = _startFailedAt;
       if (state.request != null &&
           capture != null &&
           capture.gpsEnabled &&
-          (now.phase == IndoorPhase.recording)) {
-        unawaited(
-          _create(capture, now.phase).catchError((Object e) {
-            state = _copy(sync: LiveSync.failed, error: '$e');
-          }),
-        );
+          now.phase == IndoorPhase.recording &&
+          !_startBusy &&
+          (failedAt == null ||
+              DateTime.now().difference(failedAt) >=
+                  const Duration(seconds: 30))) {
+        _startBusy = true;
+        unawaited(() async {
+          try {
+            // A page still being made ahead is waited for, not made twice.
+            await _pending?.catchError((Object _) {});
+            await _started(capture, now.phase);
+            _startFailedAt = null;
+          } on Object catch (e) {
+            // Tried again with the recording's next change, 30 s on.
+            _startFailedAt = DateTime.now();
+            state = _copy(
+              sync: e is LiveApiException ? LiveSync.failed : LiveSync.offline,
+              error: '$e',
+            );
+          } finally {
+            _startBusy = false;
+          }
+        }());
       }
+      // Closing the record sheet forgets a choice not sent yet; a page made
+      // ahead stays, its link may be out already.
       if (state.request != null &&
+          state.activityId == null &&
           now.phase == IndoorPhase.idle &&
           was != null &&
           was != IndoorPhase.idle) {
@@ -340,6 +488,27 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     unawaited(_tick(capture));
   }
 
+  /// The recording began: it fills the page made ahead, or a new one.
+  Future<void> _started(IndoorCapture capture, IndoorPhase phase) async {
+    if (!mounted || state.request == null) return;
+    if (state.activityId != null && _ahead && _captureId == null) {
+      _attach(capture, state.request!.route);
+      state = _copy(sync: LiveSync.waiting);
+      await _persist();
+      await _tick(capture);
+      return;
+    }
+    if (state.activityId == null) await _create(capture, phase);
+  }
+
+  void _attach(IndoorCapture capture, List<(double, double)> route) {
+    _captureId = capture.id;
+    _sentUpTo = null;
+    _lastSent = null;
+    _ended = null;
+    _startSchedule(capture.activityType, route);
+  }
+
   Future<void> _create(IndoorCapture capture, IndoorPhase phase) async {
     final request = state.request;
     if (request == null || _captureId == capture.id) return;
@@ -350,25 +519,15 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
         .read(liveApiProvider)
         .createActivity(
           token,
-          LiveActivityDraft(
-            name: request.name,
-            sport: request.race?.sport ?? capture.activityType,
-            description: request.description,
-            visibility: request.visibility,
-            raceId: request.race?.libraryRaceId,
-            raceName: request.race?.name,
-            route: request.route,
-            plannedM: request.plannedM,
-            expectedFinish: request.expectedFinish,
-            startedAt: capture.startedAt,
-            status: phase == IndoorPhase.paused
-                ? LiveStatus.paused
-                : LiveStatus.live,
-            hideEndsM: settings.hideEndsM,
-            retainDays: settings.retainDays,
+          _draft(
+            request,
+            settings,
+            phase == IndoorPhase.paused ? LiveStatus.paused : LiveStatus.live,
+            capture: capture,
           ),
         );
     if (!mounted) return;
+    _ahead = false;
     _captureId = capture.id;
     _sentUpTo = null;
     _lastSent = null;
@@ -513,6 +672,8 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
     _timer = null;
     _schedule = null;
     _captureId = null;
+    _ahead = false;
+    _madeAt = null;
     _sentUpTo = null;
     _lastSent = null;
     _ended = null;
@@ -539,6 +700,16 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
         'visibility': state.visibility?.name,
         'sent_up_to': _sentUpTo,
         'last_sent': _lastSent,
+        if (_ahead && _captureId == null) ...{
+          'ahead': true,
+          'made_at': _madeAt?.millisecondsSinceEpoch,
+          'name': state.request?.name,
+          'sport': state.request?.sport ?? state.request?.race?.sport,
+          'route': [
+            for (final (lat, lng) in state.request?.route ?? const [])
+              [lat, lng],
+          ],
+        },
       }),
     );
   }
@@ -552,6 +723,36 @@ class LiveTracker extends StateNotifier<LiveTrackerState>
       _captureId = j['capture_id'] as String?;
       _sentUpTo = j['sent_up_to'] as int?;
       _lastSent = (j['last_sent'] as List?)?.cast<num?>();
+      if (j['ahead'] == true && _captureId == null) {
+        // Made ahead, not started: waits for the recording again, for a
+        // day.
+        final visibility = LiveVisibility.parse(j['visibility']);
+        _ahead = true;
+        final made = j['made_at'] as int?;
+        _madeAt = made == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(made);
+        state = LiveTrackerState(
+          request: LivePublishRequest(
+            name: j['name'] as String? ?? '',
+            sport: j['sport'] as String?,
+            visibility: visibility,
+            route: [
+              for (final p in (j['route'] as List? ?? const []))
+                (((p as List)[0] as num).toDouble(), (p[1] as num).toDouble()),
+            ],
+          ),
+          activityId: id,
+          url: ref.read(liveApiProvider).pageOf(id),
+          visibility: visibility,
+          sync: LiveSync.waiting,
+        );
+        if (_madeAt == null ||
+            DateTime.now().difference(_madeAt!) > _aheadFor) {
+          await cancel();
+        }
+        return;
+      }
       state = LiveTrackerState(
         activityId: id,
         url: ref.read(liveApiProvider).pageOf(id),

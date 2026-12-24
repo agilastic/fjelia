@@ -123,11 +123,23 @@ void main() {
         await tracker.publish(
           const LivePublishRequest(
             name: 'Morning run',
+            sport: 'running',
             visibility: LiveVisibility.public,
           ),
         );
-        expect(container.read(liveTrackerProvider).sync, LiveSync.waiting);
-        expect(server.requests, isEmpty);
+        // The page is there before the start, its link can go out.
+        final ahead = container.read(liveTrackerProvider);
+        expect(ahead.url.toString(), 'https://races.fjelia.com/activity/a1');
+        expect(ahead.sync, LiveSync.waiting);
+        final create = server.requests.singleWhere(
+          (r) => r.path == '/v1/live/activities',
+        );
+        expect(create.body['name'], 'Morning run');
+        expect(create.body['visibility'], 'public');
+        expect(create.body['sport'], 'running');
+        expect(create.body['status'], 'created');
+        expect(create.body['started_at'], isNull);
+        expect(server.tracks, isEmpty);
 
         background.clock = 10000;
         await recorder.startManual(
@@ -136,14 +148,11 @@ void main() {
           recordGps: true,
         );
         await settle();
-        final start = container.read(indoorRecorderProvider).capture!.startedAt;
-        final create = server.requests.firstWhere(
-          (r) => r.path == '/v1/live/activities',
+        // The start fills that page: no second one, live at once.
+        expect(
+          server.requests.where((r) => r.path == '/v1/live/activities'),
+          hasLength(1),
         );
-        expect(create.body['name'], 'Morning run');
-        expect(create.body['visibility'], 'public');
-        expect(create.body['sport'], 'running');
-        expect(create.body['started_at'], start.millisecondsSinceEpoch ~/ 1000);
         expect(server.tracks, hasLength(1));
         expect(server.tracks.single.body['status'], 'live');
         final live = container.read(liveTrackerProvider);
@@ -224,7 +233,8 @@ void main() {
       );
     });
 
-    test('an indoor recording is never published', () async {
+    test('an indoor recording is never published; the page made ahead '
+        'goes away', () async {
       final tracker = container.read(liveTrackerProvider.notifier);
       await tracker.publish(
         const LivePublishRequest(
@@ -234,10 +244,95 @@ void main() {
       );
       await recorder.startManual(type: 'running', name: 'Run');
       await settle();
-      expect(server.requests, isEmpty);
+      expect(server.tracks, isEmpty);
+      expect(server.requests.last.method, 'DELETE');
+      expect(server.requests.last.path, '/v1/live/activities/a1');
+      expect(container.read(liveTrackerProvider).on, isFalse);
       await recorder.discard();
       await settle();
       expect(container.read(liveTrackerProvider).on, isFalse);
     });
+
+    test(
+      'switched off before the start: the page made ahead is deleted',
+      () async {
+        final tracker = container.read(liveTrackerProvider.notifier);
+        await tracker.publish(
+          const LivePublishRequest(
+            name: 'Run',
+            visibility: LiveVisibility.unlisted,
+          ),
+        );
+        expect(container.read(liveTrackerProvider).url, isNotNull);
+        await tracker.cancel();
+        expect(server.requests.last.method, 'DELETE');
+        expect(container.read(liveTrackerProvider).on, isFalse);
+      },
+    );
+
+    test('offline when publishing: the page is made at the start', () async {
+      final tracker = container.read(liveTrackerProvider.notifier);
+      server.offline = true;
+      await tracker.publish(
+        const LivePublishRequest(
+          name: 'Run',
+          visibility: LiveVisibility.public,
+        ),
+      );
+      final waiting = container.read(liveTrackerProvider);
+      expect(
+        (waiting.on, waiting.url, waiting.sync),
+        (true, null, LiveSync.offline),
+      );
+      server.offline = false;
+      await recorder.startManual(type: 'running', name: 'Run', recordGps: true);
+      await settle();
+      final create = server.requests.singleWhere(
+        (r) => r.path == '/v1/live/activities',
+      );
+      expect(create.body['status'], 'live');
+      expect(create.body['sport'], 'running');
+      expect(container.read(liveTrackerProvider).url, isNotNull);
+    });
+
+    test(
+      'a page made ahead survives a restart and is filled at the start',
+      () async {
+        await container
+            .read(liveTrackerProvider.notifier)
+            .publish(
+              const LivePublishRequest(
+                name: 'Race',
+                sport: 'running',
+                visibility: LiveVisibility.public,
+              ),
+            );
+        container.dispose();
+        container = ProviderContainer(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            activityBackgroundProvider.overrideWithValue(background),
+            liveApiProvider.overrideWithValue(liveTracking.client(server.call)),
+          ],
+        );
+        recorder = container.read(indoorRecorderProvider.notifier);
+        container.read(liveTrackerProvider);
+        await settle();
+        final restored = container.read(liveTrackerProvider);
+        expect(restored.activityId, 'a1');
+        expect(restored.request?.name, 'Race');
+        await recorder.startManual(
+          type: 'running',
+          name: 'Run',
+          recordGps: true,
+        );
+        await settle();
+        expect(
+          server.requests.where((r) => r.path == '/v1/live/activities'),
+          hasLength(1),
+        );
+        expect(server.tracks.single.body['status'], 'live');
+      },
+    );
   });
 }

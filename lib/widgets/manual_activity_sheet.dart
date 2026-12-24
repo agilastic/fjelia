@@ -130,7 +130,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           ref.read(fjeliaEditionProvider).isPro &&
           liveTracking.isAvailable &&
           !ref.read(indoorRecorderProvider).active) {
-        unawaited(publishByDefault(ref, label(context, type)));
+        unawaited(publishByDefault(ref, label(context, type), sport: type));
       }
     });
   }
@@ -605,6 +605,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           ? l.livePublishHelp
           : '${liveVisibilityLabel(context, request.visibility)} · ${request.name}',
       value: live.on,
+      // The page is made at once; its link can go out before the start.
+      trailing: live.url == null ? null : LiveShareButton(url: live.url!),
       onChanged: waiting
           ? null
           : (on) => runUiAction(
@@ -614,8 +616,9 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                       context,
                       ref,
                       defaultName: label(context, type),
+                      sport: type,
                     )
-                  : ref.read(liveTrackerProvider.notifier).forget(),
+                  : ref.read(liveTrackerProvider.notifier).cancel(),
             ),
     );
   }
@@ -1267,6 +1270,7 @@ class _OptionRow extends StatelessWidget {
     this.value,
     this.onChanged,
     this.onTap,
+    this.trailing,
   });
   final IconData icon;
   final String title;
@@ -1274,6 +1278,9 @@ class _OptionRow extends StatelessWidget {
   final bool? value;
   final ValueChanged<bool>? onChanged;
   final VoidCallback? onTap;
+
+  /// Before the switch, such as a share button.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => InkWell(
@@ -1307,6 +1314,7 @@ class _OptionRow extends StatelessWidget {
               ],
             ),
           ),
+          ?trailing,
           if (value != null)
             Switch(value: value!, onChanged: onChanged, activeThumbColor: mint)
           else

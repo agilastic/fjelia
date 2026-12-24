@@ -50,6 +50,7 @@ Future<void> openLivePublish(
   BuildContext context,
   WidgetRef ref, {
   required String defaultName,
+  String? sport,
 }) async {
   if (!await ensureLiveConsent(context, ref) || !context.mounted) return;
   final settings = await ref.read(liveSettingsProvider.future);
@@ -59,13 +60,19 @@ Future<void> openLivePublish(
     _PublishSheet(defaultName: defaultName, visibility: settings.visibility),
   );
   if (request == null) return;
-  await ref.read(liveTrackerProvider.notifier).publish(request);
+  await ref
+      .read(liveTrackerProvider.notifier)
+      .publish(request.withSport(sport));
 }
 
 /// "Publish by default": the race of today when there is one, else an own
 /// activity named [defaultName], with the default visibility. Only after
 /// consent; null otherwise.
-Future<void> publishByDefault(WidgetRef ref, String defaultName) async {
+Future<void> publishByDefault(
+  WidgetRef ref,
+  String defaultName, {
+  String? sport,
+}) async {
   final settings = await ref.read(liveSettingsProvider.future);
   if (!settings.publishByDefault ||
       !settings.consented ||
@@ -79,6 +86,7 @@ Future<void> publishByDefault(WidgetRef ref, String defaultName) async {
       .publish(
         LivePublishRequest(
           name: race?.name ?? defaultName,
+          sport: sport,
           visibility: settings.visibility,
           race: race,
           route: race?.course == null ? const [] : liveRoute(race!.course!),
@@ -402,23 +410,7 @@ class LiveTrackingStrip extends ConsumerWidget {
                 ],
               ),
             ),
-            if (live.url != null)
-              IconButton(
-                key: const ValueKey('live-share'),
-                tooltip: l.liveShare,
-                icon: const Icon(Icons.ios_share_rounded),
-                onPressed: () {
-                  final box = context.findRenderObject() as RenderBox?;
-                  SharePlus.instance.share(
-                    ShareParams(
-                      uri: live.url,
-                      sharePositionOrigin: box == null
-                          ? null
-                          : box.localToGlobal(Offset.zero) & box.size,
-                    ),
-                  );
-                },
-              ),
+            if (live.url != null) LiveShareButton(url: live.url!),
             Switch(
               key: const ValueKey('live-switch'),
               value: live.on,
@@ -441,4 +433,29 @@ class LiveTrackingStrip extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Shares the page's link; before the start as well, so spectators have it
+/// ahead.
+class LiveShareButton extends StatelessWidget {
+  const LiveShareButton({super.key, required this.url});
+  final Uri url;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    key: const ValueKey('live-share'),
+    tooltip: context.l10n.liveShare,
+    icon: const Icon(Icons.ios_share_rounded),
+    onPressed: () {
+      final box = context.findRenderObject() as RenderBox?;
+      SharePlus.instance.share(
+        ShareParams(
+          uri: url,
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
+    },
+  );
 }
