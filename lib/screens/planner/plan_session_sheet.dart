@@ -208,8 +208,10 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           InfoPanel(
             content: Text(
-              '${DateFormat.MMMMEEEEd().format(day)} belongs to '
-              '${event.name}. Pick another day.',
+              context.l10n.txDayBelongsTo(
+                DateFormat.MMMMEEEEd().format(day),
+                event.name,
+              ),
             ),
           ),
         );
@@ -233,10 +235,12 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
       final warning = target == null
           ? null
           : target.isRestDay
-          ? '${DateFormat.EEEE().format(day)} is a rest day in your plan.'
+          ? context.l10n.txDayIsRest(DateFormat.EEEE().format(day))
           : target.isFull
-          ? '${DateFormat.MMMMEEEEd().format(day)} already has '
-                '${target.sessions} ${target.sessions == 1 ? 'session' : 'sessions'}.'
+          ? context.l10n.txDayHas(
+              DateFormat.MMMMEEEEd().format(day),
+              target.sessions,
+            )
           : null;
       if (warning != null &&
           !await confirmAction(context, context.l10n.moveAnyway, warning)) {

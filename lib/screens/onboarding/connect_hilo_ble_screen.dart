@@ -53,9 +53,7 @@ class _ConnectHiloBleScreenState extends ConsumerState<ConnectHiloBleScreen> {
       accent: _accent,
       icon: Icons.monitor_heart_outlined,
       title: l.pairHiloPod,
-      subtitle:
-          'Connect your Hilo / Aktiia wristband via Bluetooth '
-          'to sync raw blood pressure data directly from the pod.',
+      subtitle: l.txPairHiloIntro,
       info: l.wearTheHiloBandDuring,
       scanLabel: l.scanForPod,
       notFound: l.noHiloPodFoundMake,

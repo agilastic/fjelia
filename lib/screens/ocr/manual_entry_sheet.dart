@@ -201,17 +201,12 @@ class _EntryState extends ConsumerState<ManualEntrySheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.bluetooth, color: mint, size: 18),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'Step on your RENPHO scale and stay on until the '
-                      'reading appears.',
-                    ),
-                  ),
+                  const Icon(Icons.bluetooth, color: mint, size: 18),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(context.l10n.txStepOnScale)),
                 ],
               ),
               const SizedBox(height: 12),

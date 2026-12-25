@@ -165,7 +165,7 @@ class _NutritionFieldsState extends State<_NutritionFields> {
                       decoration: InputDecoration(
                         labelText: e.value.$1,
                         hintText: widget.optional.contains(e.key)
-                            ? 'Unknown'
+                            ? context.l10n.unknown
                             : null,
                       ),
                       validator: (text) {
@@ -396,9 +396,7 @@ class PlannedNutritionCard extends ConsumerWidget {
                     children: [
                       Text(
                         '${plan.conditions.forecast ? context.l10n.dayForecast : context.l10n.enteredConditions}: '
-                        '${_v(plan.conditions.temperature)} °C · ${_v(plan.conditions.humidity)}% humidity · '
-                        '${_v(plan.conditions.wind)} km/h wind. '
-                        '${plan.conditions.surface} · ascent ${_v(plan.conditions.ascent)} m · altitude ${_v(plan.conditions.altitude)} m.',
+                        '${context.l10n.txConditions(_v(plan.conditions.temperature), _v(plan.conditions.humidity), _v(plan.conditions.wind), _choiceLabel(context, plan.conditions.surface), _v(plan.conditions.ascent), _v(plan.conditions.altitude))}',
                         style: TextStyle(fontSize: 11, color: muted),
                       ),
                       for (final note in plan.guidance)
@@ -482,9 +480,9 @@ class ActivityNutritionCard extends ConsumerWidget {
                 ? context.l10n.loggingDeclinedIntakeUnknown
                 : log.noIntake
                 ? context.l10n.confirmedNoIntake
-                : '${log.status == 'draft' ? context.l10n.draft : ''}During: '
-                      '${total('carbs', (e) => e.carbs, 'g carbs')} · ${total('fluid', (e) => e.fluid, 'ml')} · '
-                      '${total('sodium', (e) => e.sodium, 'mg sodium')}',
+                : '${log.status == 'draft' ? context.l10n.draft : ''}${context.l10n.during}: '
+                      '${total('carbs', (e) => e.carbs, context.l10n.txGCarbs)} · ${total('fluid', (e) => e.fluid, 'ml')} · '
+                      '${total('sodium', (e) => e.sodium, context.l10n.txMgSodium)}',
           ),
           if (log != null && log.entries.any((e) => e.unknown.isNotEmpty))
             Text(
@@ -493,9 +491,9 @@ class ActivityNutritionCard extends ConsumerWidget {
             ),
           if (log != null && log.entries.isNotEmpty)
             Text(
-              'All phases: '
-              '${total('caffeine', (e) => e.caffeine, 'mg caffeine', during: false)} · '
-              '${total('protein', (e) => e.protein, 'g protein', during: false)}',
+              '${context.l10n.txAllPhases}: '
+              '${total('caffeine', (e) => e.caffeine, context.l10n.txMgCaffeine, during: false)} · '
+              '${total('protein', (e) => e.protein, context.l10n.txGProtein, during: false)}',
               style: TextStyle(fontSize: 11, color: muted),
             ),
           if (log != null &&
@@ -506,8 +504,8 @@ class ActivityNutritionCard extends ConsumerWidget {
                 (e) => e.phase == 'during' && e.unknown.contains('carbs'),
               ))
             Text(
-              'During: ${_v(log.total((e) => e.carbs, during: true) / (elapsed / 60))} g/h '
-              '· saved plan ${_v(plan.carbs)} g/h',
+              '${context.l10n.during}: ${_v(log.total((e) => e.carbs, during: true) / (elapsed / 60))} g/h '
+              '· ${context.l10n.txSavedPlan(_v(plan.carbs))}',
               style: TextStyle(fontSize: 11, color: muted),
             ),
           TextButton.icon(
@@ -640,7 +638,7 @@ class _IntakeState extends ConsumerState<NutritionIntakeSheet> {
           (context.l10n.bar, '30', '0', '0'),
         ])
           p.$1: {
-            'name': '${p.$1} (edit label values)',
+            'name': '${p.$1} (${context.l10n.txEditLabelValues})',
             'carbs': p.$2,
             'fluid': p.$3,
             'sodium': p.$4,
@@ -915,7 +913,12 @@ class _IntakeState extends ConsumerState<NutritionIntakeSheet> {
                           e.quantity == e.quantity.roundToDouble()
                               ? e.quantity.round().toString()
                               : e.quantity.toString(),
-                          e.name.replaceAll(' (edit label values)', ''),
+                          e.name
+                              .replaceAll(' (edit label values)', '')
+                              .replaceAll(
+                                ' (${context.l10n.txEditLabelValues})',
+                                '',
+                              ),
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -1360,21 +1363,18 @@ class NutritionPreferencesTile extends ConsumerWidget {
                   context.l10n.practisedCarbohydrateToleranceGH,
                   '${prefs.trainedCarbs}',
                 ),
-                'gelCarbs': (
-                  'Your gel carbohydrate g / serving',
-                  '${prefs.gelCarbs}',
-                ),
-                'bottleMl': ('Bottle / flask size ml', '${prefs.bottleMl}'),
+                'gelCarbs': (context.l10n.txGelCarbs, '${prefs.gelCarbs}'),
+                'bottleMl': (context.l10n.txBottleSize, '${prefs.bottleMl}'),
                 'drinkCarbs': (
-                  'Drink carbohydrate g / full bottle (0 for water)',
+                  context.l10n.txDrinkCarbs,
                   '${prefs.drinkCarbs}',
                 ),
                 'sweatMl': (
-                  'Measured sweat ml/h in comparable conditions',
+                  context.l10n.txSweatRate,
                   prefs.sweatMl?.toString() ?? '',
                 ),
                 'sweatSodium': (
-                  'Measured sweat sodium mg/L',
+                  context.l10n.txSweatSodium,
                   prefs.sweatSodium?.toString() ?? '',
                 ),
               },

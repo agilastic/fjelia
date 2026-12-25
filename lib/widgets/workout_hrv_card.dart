@@ -8,9 +8,12 @@ import 'package:intl/intl.dart';
 
 import 'package:fjelia_core/models/hrv_pair_assessment.dart';
 import 'package:fjelia_core/models/hrv_training_episode.dart';
+
 import '../providers/hrv_training_provider.dart';
+
 import 'package:fjelia_core/services/hrv/hrv_comparison_service.dart';
 import 'package:fjelia_core/services/hrv/hrv_post_reminder_policy.dart';
+
 import '../services/hrv/hrv_texts.dart';
 import '../theme/activity_colors.dart';
 import '../theme/hrv_colors.dart';
@@ -119,7 +122,9 @@ class _BodyState extends ConsumerState<_Body> {
     if (a.post != null) {
       b.write(context.l10n.afterFixedMilliseconds(a.post!.rmssdMs.fixed(1)));
       if (a.postDelay != null) {
-        b.write(', ${a.postDelay!.inMinutes} minutes after the workout ended');
+        b.write(
+          ', ${context.l10n.txMinutesAfterEnd('${a.postDelay!.inMinutes}')}',
+        );
       }
       b.write('. ');
     }
@@ -274,7 +279,11 @@ class _BodyState extends ConsumerState<_Body> {
                           : Icons.expand_more_rounded,
                       size: 18,
                     ),
-                    label: Text(details ? 'Hide details' : 'Details'),
+                    label: Text(
+                      details
+                          ? context.l10n.txHideDetails
+                          : context.l10n.txDetails,
+                    ),
                   ),
               ],
             ),
@@ -321,13 +330,13 @@ class _BodyState extends ConsumerState<_Body> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Association: ${switch (a.association) {
-              Association.unambiguous => 'found automatically',
-              Association.corrected => 'set by you',
-              Association.partial => 'one side only',
-              Association.ambiguous => 'unclear (overlapping workouts)',
-              Association.none => 'none',
-            }}',
+            context.l10n.txAssociation(switch (a.association) {
+              Association.unambiguous => context.l10n.txAssocAuto,
+              Association.corrected => context.l10n.txAssocByYou,
+              Association.partial => context.l10n.txAssocOneSide,
+              Association.ambiguous => context.l10n.txAssocUnclear,
+              Association.none => context.l10n.txAssocNone,
+            }),
             style: small(),
           ),
           if (a.preGap != null)
@@ -360,7 +369,7 @@ class _BodyState extends ConsumerState<_Body> {
           for (final m in loose)
             _DetailRow(
               text:
-                  '${m.isPre ? context.l10n.before : context.l10n.after}-reading ${_time.format(m.startedAt.toLocal())}, not assigned',
+                  '${m.isPre ? context.l10n.before : context.l10n.after} · ${_time.format(m.startedAt.toLocal())} · ${context.l10n.txNotAssigned}',
               action: m.isPre
                   ? context.l10n.useAsBefore
                   : context.l10n.useAsAfter,
@@ -794,7 +803,10 @@ class _ReadingTile extends StatelessWidget {
               TextSpan(
                 children: [
                   if (delay != null)
-                    TextSpan(text: '+${hrvMinutes(delay!)} after · '),
+                    TextSpan(
+                      text:
+                          '${context.l10n.txTimeAfter(hrvMinutes(delay!))} · ',
+                    ),
                   TextSpan(
                     text: m.posture == 'supine'
                         ? context.l10n.lying
@@ -1115,7 +1127,7 @@ class _Rpe extends StatelessWidget {
         Text(
           f.rpe == null
               ? context.l10n.howHardDidItFeel
-              : 'RPE ${f.rpe}${f.fromSession ? ' · from your plan session' : ''}',
+              : 'RPE ${f.rpe}${f.fromSession ? ' · ${context.l10n.txFromPlanSession}' : ''}',
           style: TextStyle(color: muted, fontSize: 12),
         ),
         const SizedBox(height: 8),

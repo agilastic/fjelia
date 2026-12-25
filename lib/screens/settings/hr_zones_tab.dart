@@ -193,7 +193,7 @@ class _SportZones extends ConsumerWidget {
                       ),
                       Text(
                         [
-                          'Recovery / Easy',
+                          l.txRecoveryEasy,
                           l.aerobicBase,
                           l.tempo,
                           l.lactateThreshold,

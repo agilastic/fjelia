@@ -25,13 +25,13 @@ class TrainingMetricsSheet extends ConsumerWidget {
                   'CTL (Fitness)': m.ctl,
                   'ATL (Fatigue)': m.atl,
                   'TSB (Form)': m.ctl - m.atl,
-                  'Daily load': m.dayLoad,
-                  'Week hours': m.weekHours,
-                  'Previous week hours': m.previousWeekHours,
-                  'Week distance (km)': m.weekKm,
-                  'Previous week distance (km)': m.previousWeekKm,
-                  'VO₂max Run': m.vo2max,
-                  'VO₂max Cycle': m.vo2maxCycling,
+                  context.l10n.txDailyLoad: m.dayLoad,
+                  context.l10n.txWeekHours: m.weekHours,
+                  context.l10n.txPrevWeekHours: m.previousWeekHours,
+                  context.l10n.txWeekKm: m.weekKm,
+                  context.l10n.txPrevWeekKm: m.previousWeekKm,
+                  context.l10n.vo2maxRunning: m.vo2max,
+                  context.l10n.vo2maxCycling: m.vo2maxCycling,
                 }.entries)
                   SectionCard(
                     child: Row(

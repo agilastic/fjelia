@@ -7,7 +7,9 @@ import 'weather_glyph.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
 import '../theme/readable_text.dart';
+
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../services/open_meteo_client.dart';
@@ -462,7 +464,7 @@ class WeatherChartFullscreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'WEATHER · ${primarySource ?? 'FORECAST'}',
+                        '${context.l10n.weather.toUpperCase()} · ${primarySource ?? context.l10n.forecast.toUpperCase()}',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

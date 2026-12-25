@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../../models/strength_workout.dart';
 import '../../theme/activity_colors.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
+
 import '../../widgets/app_widgets.dart';
 import '../../widgets/strength_widgets.dart';
 
@@ -28,7 +30,7 @@ int? _int(String text, String what) {
   final t = text.trim();
   if (t.isEmpty) return null;
   final v = int.tryParse(t);
-  if (v == null) throw FormatException('$what must be a whole number.');
+  if (v == null) throw FormatException(tr.txWholeNumber(what));
   return v;
 }
 
@@ -962,7 +964,8 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                         [
                           if (v.equipment.isNotEmpty) v.equipment,
                           v.convention.text,
-                          if (widget.recent.any((r) => r.id == v.id)) 'Recent',
+                          if (widget.recent.any((r) => r.id == v.id))
+                            context.l10n.txRecent,
                         ].join(' · '),
                       ),
                       onTap: () => Navigator.pop(context, (

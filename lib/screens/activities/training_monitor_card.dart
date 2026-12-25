@@ -367,7 +367,7 @@ class LoadZonesSheet extends ConsumerWidget {
                 ),
                 title: Text(
                   [
-                    'Active recovery',
+                    context.l10n.txActiveRecovery,
                     context.l10n.endurance,
                     context.l10n.tempo,
                     context.l10n.threshold,

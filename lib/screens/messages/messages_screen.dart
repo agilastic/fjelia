@@ -67,9 +67,8 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   }
 
   Future<void> _push(Widget screen) async {
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => screen));
     await _load();
   }
 
@@ -92,7 +91,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
       appBar: widget.embedded
           ? null
           : AppBar(
-              title: Text(widget.archive ? 'Archive' : l10n.messagesTitle),
+              title: Text(widget.archive ? l10n.txArchive : l10n.messagesTitle),
             ),
       body: RefreshIndicator(
         onRefresh: () => ref.read(messagesProvider.notifier).relay(data: true),
@@ -123,7 +122,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                       ),
                 trailing: widget.archive
                     ? IconButton(
-                        tooltip: 'Restore',
+                        tooltip: l10n.restore,
                         icon: const Icon(Icons.unarchive_outlined),
                         onPressed: () => ref
                             .read(messagesProvider.notifier)
@@ -168,7 +167,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
             if (!widget.archive)
               ListTile(
                 leading: const Icon(Icons.archive_outlined),
-                title: const Text('Archive'),
+                title: Text(l10n.txArchive),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _push(const MessagesScreen(archive: true)),
               ),

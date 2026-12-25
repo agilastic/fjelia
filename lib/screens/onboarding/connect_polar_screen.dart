@@ -77,9 +77,7 @@ class _ConnectPolarScreenState extends ConsumerState<ConnectPolarScreen> {
                 icon: Icons.watch_rounded,
                 color: _accent,
                 title: context.l10n.connectPolar,
-                subtitle:
-                    'Sign in with your Polar Flow account to sync sleep '
-                    'stages, nightly HRV, resting HR and workout data.',
+                subtitle: context.l10n.txSignInPolar,
               ),
               const SizedBox(height: 36),
               if (_error != null) OnboardingErrorBanner(_error!),

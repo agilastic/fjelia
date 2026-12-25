@@ -17,7 +17,7 @@ Color get _tile => duo(0xFF282828, 0xFFEEF1F5);
 const _tabular = [FontFeature.tabularFigures()];
 
 String _repsText(int reps, StrengthConvention c) =>
-    c.side == StrengthSide.unilateral ? '$reps/side' : '$reps';
+    c.side == StrengthSide.unilateral ? tr.txPerSide('$reps') : '$reps';
 
 /// "70 kg", "20 kg each", "+10 kg", "Assist 20 kg", "Red band", "Bodyweight".
 String strengthLoadText(
@@ -33,7 +33,7 @@ String strengthLoadText(
       return resistance ?? tr.resistance2;
     case StrengthLoadKind.assisted:
       return load == null
-          ? 'Assist —'
+          ? tr.assistUnit('—')
           : tr.assistUnit(formatStrengthLoad(load.kg, unit));
     case StrengthLoadKind.added:
       return load == null
@@ -41,8 +41,8 @@ String strengthLoadText(
           : '+${formatStrengthLoad(load.kg, unit)}';
     case StrengthLoadKind.external:
       if (load == null) return '— ${unit.name}';
-      final each = c.basis == StrengthLoadBasis.perImplement ? ' each' : '';
-      return '${formatStrengthLoad(load.kg, unit)}$each';
+      final text = formatStrengthLoad(load.kg, unit);
+      return c.basis == StrengthLoadBasis.perImplement ? tr.txEach(text) : text;
   }
 }
 
@@ -55,9 +55,13 @@ String strengthTargetText(
   final work = t.timed
       ? formatStrengthSeconds(t.durationSeconds!)
       : t.reps != null
-      ? '${_repsText(t.reps!, c)} reps'
+      ? tr.txReps(_repsText(t.reps!, c))
       : t.isRange
-      ? '${t.repMin}–${t.repMax}${c.side == StrengthSide.unilateral ? '/side' : ''} reps'
+      ? tr.txReps(
+          c.side == StrengthSide.unilateral
+              ? tr.txPerSide('${t.repMin}–${t.repMax}')
+              : '${t.repMin}–${t.repMax}',
+        )
       : tr.reps2;
   // No load set yet: the target is the work; a history hint may follow.
   if (c.loadKind == StrengthLoadKind.bodyweight ||
@@ -83,7 +87,7 @@ String strengthResultText(
       ? _repsText(r.reps!, c)
       : '—';
   if (c.loadKind == StrengthLoadKind.bodyweight) {
-    return r.durationSeconds != null ? work : '$work reps';
+    return r.durationSeconds != null ? work : tr.txReps(work);
   }
   return '$work × ${strengthLoadText(c, unit, load: r.load, resistance: r.resistance)}';
 }
@@ -385,7 +389,7 @@ class StrengthTargetRow extends StatelessWidget {
     final extra = [
       if (t.kind != StrengthSetKind.working) t.kind.label,
       if (t.restSeconds != null)
-        'Rest ${formatStrengthSeconds(t.restSeconds!)}',
+        '${context.l10n.stepRest} ${formatStrengthSeconds(t.restSeconds!)}',
       if (t.effort != null) t.effort!.text,
       if (t.tempo != null) 'Tempo ${t.tempo}',
       if (t.notes != null) t.notes!,
@@ -394,8 +398,8 @@ class StrengthTargetRow extends StatelessWidget {
       container: true,
       button: onTap != null,
       label:
-          'Set $index${t.kind == StrengthSetKind.working ? '' : ', ${t.kind.label}'}: '
-          'target $value${extra.isEmpty ? '' : ', ${extra.join(', ')}'}',
+          '${context.l10n.setLabel} $index${t.kind == StrengthSetKind.working ? '' : ', ${t.kind.label}'}: '
+          '${context.l10n.txTarget(value)}${extra.isEmpty ? '' : ', ${extra.join(', ')}'}',
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -474,7 +478,7 @@ class StrengthResultRow extends StatelessWidget {
       if (r.kind != StrengthSetKind.working) r.kind.label,
       ?planned,
       if (r.restSeconds != null)
-        'Rest ${formatStrengthSeconds(r.restSeconds!)}',
+        '${context.l10n.stepRest} ${formatStrengthSeconds(r.restSeconds!)}',
       if (r.effort != null) r.effort!.text,
       if (r.notes != null) r.notes!,
     ];
@@ -482,7 +486,7 @@ class StrengthResultRow extends StatelessWidget {
       container: true,
       button: onTap != null,
       label:
-          'Set $index: ${r.status.label}, $value'
+          '${context.l10n.setLabel} $index: ${r.status.label}, $value'
           '${extra.isEmpty ? '' : ', ${extra.join(', ')}'}',
       excludeSemantics: true,
       child: InkWell(
@@ -575,9 +579,13 @@ class StrengthGroupHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final rests = [
       if (block.restBetweenExercisesSeconds != null)
-        '${formatStrengthSeconds(block.restBetweenExercisesSeconds!)} between exercises',
+        context.l10n.txBetweenExercises(
+          formatStrengthSeconds(block.restBetweenExercisesSeconds!),
+        ),
       if (block.restBetweenRoundsSeconds != null)
-        '${formatStrengthSeconds(block.restBetweenRoundsSeconds!)} between rounds',
+        context.l10n.txBetweenRounds(
+          formatStrengthSeconds(block.restBetweenRoundsSeconds!),
+        ),
     ];
     return Semantics(
       header: true,
@@ -592,7 +600,7 @@ class StrengthGroupHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${block.kind.label.toUpperCase()} · ${block.rounds} ${block.rounds == 1 ? 'round' : 'rounds'}',
+                    '${block.kind.label.toUpperCase()} · ${context.l10n.txRounds(block.rounds)}',
                     style: const TextStyle(
                       color: strengthColor,
                       fontSize: 11,
@@ -602,7 +610,7 @@ class StrengthGroupHeader extends StatelessWidget {
                   ),
                   if (rests.isNotEmpty)
                     Text(
-                      'Rest ${rests.join(', ')}',
+                      '${context.l10n.stepRest} ${rests.join(', ')}',
                       style: TextStyle(fontSize: 11, color: muted),
                     ),
                 ],
@@ -644,9 +652,9 @@ class StrengthHistoryHint extends StatelessWidget {
         : entry.sets.any((s) => s.load != null)
         ? context.l10n.variableLoads
         : null;
-    final text = 'Last time: ${[?loads, reps].join(' · ')}';
+    final text = context.l10n.txLastTime([?loads, reps].join(' · '));
     final when =
-        '${DateFormat.MMMd().format(entry.date)}${strengthSourceLabel(entry.source) == null ? '' : ' · ${strengthSourceLabel(entry.source)}'}${entry.stale ? ' · older than ${strengthHistoryStaleAfter.inDays ~/ 7} weeks' : ''}';
+        '${DateFormat.MMMd().format(entry.date)}${strengthSourceLabel(entry.source) == null ? '' : ' · ${strengthSourceLabel(entry.source)}'}${entry.stale ? ' · ${context.l10n.txOlderThan('${strengthHistoryStaleAfter.inDays ~/ 7}')}' : ''}';
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
       decoration: BoxDecoration(
@@ -682,7 +690,10 @@ class StrengthHistoryHint extends StatelessWidget {
                 foregroundColor: strengthColor,
                 minimumSize: const Size(48, 48),
               ),
-              child: Text(context.l10n.use, semanticsLabel: 'Use $text'),
+              child: Text(
+                context.l10n.use,
+                semanticsLabel: '${context.l10n.use} $text',
+              ),
             ),
         ],
       ),
@@ -885,7 +896,7 @@ Future<void> showStrengthSupportingSets(
             ),
             for (final (r, n) in numberedSets(s.sets))
               Text(
-                'Set $n: ${strengthResultText(r, convention, unit)}'
+                '${context.l10n.setLabel} $n: ${strengthResultText(r, convention, unit)}'
                 '${r.effort == null ? '' : ' · ${r.effort!.text}'}'
                 '${r.status == StrengthSetStatus.completed ? '' : ' · ${r.status.label}'}',
                 style: const TextStyle(fontSize: 13, fontFeatures: _tabular),

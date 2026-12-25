@@ -100,6 +100,57 @@ void main() {
     });
   }
 
+  for (final undo in [true, false]) {
+    for (final field in [true, false]) {
+      testWidgets(
+        'tapped (${field ? 'a field' : 'the panel'}), button: $undo',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => Column(
+                    children: [
+                      const TextField(),
+                      TextButton(
+                        onPressed: () =>
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              InfoPanel(
+                                content: const Text('Not saved'),
+                                action: undo
+                                    ? SnackBarAction(
+                                        label: 'Undo',
+                                        onPressed: () {},
+                                      )
+                                    : null,
+                              ),
+                            ),
+                        child: const Text('Save'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('Save'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          await tester.tap(
+            field ? find.byType(TextField) : find.text('Not saved'),
+          );
+          for (var i = 0; i < 10; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          // Only the message without a button goes early.
+          expect(find.text('Not saved'), undo ? findsOneWidget : findsNothing);
+          await tester.pump(const Duration(seconds: 8));
+          await tester.pumpAndSettle();
+        },
+      );
+    }
+  }
+
   test('every message at the bottom is an InfoPanel', () {
     final own = RegExp(r'(?<![A-Za-z])SnackBar\(');
     expect([

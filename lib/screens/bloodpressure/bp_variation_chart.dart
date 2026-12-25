@@ -8,7 +8,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
 import '../../theme/readable_text.dart';
+
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -75,11 +77,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
     widget.reference,
   );
   late var _cuff = bpPointBuckets(widget.buckets, widget.period, widget.cuff);
-  late var _btwop = bpPointBuckets(
-    widget.buckets,
-    widget.period,
-    widget.btwop,
-  );
+  late var _btwop = bpPointBuckets(widget.buckets, widget.period, widget.btwop);
 
   @override
   void didUpdateWidget(covariant BpVariationChart oldWidget) {
@@ -217,8 +215,7 @@ class _BpVariationChartState extends State<BpVariationChart> {
             children: [
               Positioned.fill(
                 child: Semantics(
-                  label:
-                      'Blood pressure minimum, maximum and average by ${widget.period == BpPeriod.day ? 'hour' : 'day'}',
+                  label: context.l10n.txBpRange,
                   child: CustomPaint(
                     painter: _VariationPainter(
                       buckets,

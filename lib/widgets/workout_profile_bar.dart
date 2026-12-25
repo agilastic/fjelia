@@ -4,6 +4,7 @@ import '../l10n/l10n_ext.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fjelia_core/models/workout_profile.dart';
+
 import 'app_widgets.dart';
 
 /// Colour of intensity zone 1 to 5.
@@ -49,7 +50,7 @@ class _State extends State<WorkoutProfileBar> {
     final block = selected == null ? null : blocks[selected!];
     final description = [
       for (final b in blocks)
-        '${b.label} ${b.duration} zone ${b.zone}${b.estimated ? ' estimated' : ''}',
+        '${b.label} ${b.duration} Z${b.zone}${b.estimated ? ' ${context.l10n.estimated.toLowerCase()}' : ''}',
     ].join(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

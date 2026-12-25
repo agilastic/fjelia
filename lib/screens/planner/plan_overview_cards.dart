@@ -13,8 +13,10 @@ import '../../widgets/weather_glyph.dart';
 import '../../widgets/weather_sky.dart';
 import '../weather/weather_screen.dart';
 import '../../providers/upcoming_plan_provider.dart';
+
 import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/workout_presentation.dart';
+
 import '../activities/workout_detail_sheet.dart';
 import '../../theme/activity_colors.dart'
     show plannedActivityColor, completedActivityColor, activitySportIcon;
@@ -30,6 +32,7 @@ import '../../widgets/app_widgets.dart';
 import '../../widgets/plan_timeline.dart';
 import '../settings/training_tab.dart';
 import 'plan_session_sheet.dart';
+
 import 'package:fjelia_core/utils/target_time.dart';
 import 'package:fjelia_core/models/race_profile.dart';
 
@@ -251,7 +254,7 @@ String _goalPace(RaceGoal goal) {
 String _ambition(RaceGoal goal, int estimate) {
   final ahead = _profileOf(goal).aheadOfPrediction(estimate);
   if (ahead == null || ahead < 0.05) return '';
-  return ' · goal ${(ahead * 100).round()}% faster';
+  return ' · ${tr.txGoalFaster('${(ahead * 100).round()}')}';
 }
 
 /// Every goal of the season, the plan's own first, and what the plan makes of

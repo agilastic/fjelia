@@ -374,7 +374,7 @@ class _Lt2TestState extends ConsumerState<Lt2TestSheet> {
                         height: 145,
                       ),
                       const SizedBox(height: 12),
-                      const LoadLegend('LT2 pace', loadOrange),
+                      LoadLegend(context.l10n.txLt2Pace, loadOrange),
                     ],
                   ),
                 ],

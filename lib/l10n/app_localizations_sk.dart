@@ -12579,4 +12579,501 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get blTipCalmDay =>
       'Naplánuj si dnes prestávky a dostatočne jedz a pi.';
+
+  @override
+  String txAvgSpeed(String speed) {
+    return '$speed km/h v priemere';
+  }
+
+  @override
+  String txAvgPace(String pace) {
+    return '$pace v priemere';
+  }
+
+  @override
+  String txAvgPaceFlat(String pace, String flat) {
+    return '$pace v priemere, $flat po rovine';
+  }
+
+  @override
+  String txExample(String value) {
+    return 'napr. $value';
+  }
+
+  @override
+  String txExampleOptional(String value) {
+    return 'napr. $value (nepovinné)';
+  }
+
+  @override
+  String get txGoalATime => 'Čas';
+
+  @override
+  String txRestored(String activities, String sessions, String workouts) {
+    return 'Aktivity: $activities · plánované jednotky: $sessions · naplánované tréningy: $workouts';
+  }
+
+  @override
+  String get txSingleSession => '1 — Jedna jednotka';
+
+  @override
+  String get txDoubleDay => '2 — Dvojitý deň možný';
+
+  @override
+  String txLast12Weeks(String average, String peak) {
+    return 'Vašich posledných 12 týždňov: v priemere $average h, najnabitejší týždeň $peak h.';
+  }
+
+  @override
+  String txFarAbove(String hours) {
+    return '$hours h je výrazne viac; plán vychádza z toho, čo robíte, a zostane pod touto hodnotou.';
+  }
+
+  @override
+  String get txGenerating => 'Vytvárajú sa tréningy…';
+
+  @override
+  String get txRebuildSchedule =>
+      'Nahradiť budúce tréningy a zostaviť ich nanovo podľa vášho aktuálneho rozvrhu?';
+
+  @override
+  String txRebuildGoal(String goal) {
+    return 'Nahradiť budúce tréningy a zostaviť ich nanovo s cieľom $goal podľa vášho aktuálneho rozvrhu?';
+  }
+
+  @override
+  String txRebuildGoals(String goal, String count) {
+    return 'Nahradiť budúce tréningy a zostaviť ich nanovo s cieľom $goal a vašimi ďalšími cieľmi ($count) podľa vášho aktuálneho rozvrhu?';
+  }
+
+  @override
+  String get txRecoveryEasy => 'Regenerácia / Voľne';
+
+  @override
+  String get txDeleteChatQ => 'Odstrániť čet?';
+
+  @override
+  String get txDeleteChatBody =>
+      'Tento čet a jeho správy sa odstránia iba v tomto zariadení.';
+
+  @override
+  String get txDeleteChat => 'Odstrániť čet';
+
+  @override
+  String get txArchiveChat => 'Archivovať čet';
+
+  @override
+  String get txRestoreChat => 'Obnoviť čet';
+
+  @override
+  String get txArchive => 'Archív';
+
+  @override
+  String txGoalFaster(String percent) {
+    return 'cieľ o $percent % rýchlejší';
+  }
+
+  @override
+  String txDayBelongsTo(String day, String event) {
+    return '$day patrí podujatiu $event. Vyberte iný deň.';
+  }
+
+  @override
+  String txDayIsRest(String day) {
+    return '$day je vo vašom pláne deň voľna.';
+  }
+
+  @override
+  String txDayHas(String day, int count) {
+    return '$day: už naplánované jednotky: $count.';
+  }
+
+  @override
+  String get txStepOnScale =>
+      'Postavte sa na váhu RENPHO a zostaňte stáť, kým sa nezobrazí hodnota.';
+
+  @override
+  String get txBpRange => 'Krvný tlak: minimum, maximum a priemer';
+
+  @override
+  String get txDailyLoad => 'Denná záťaž';
+
+  @override
+  String get txWeekHours => 'Hodiny tento týždeň';
+
+  @override
+  String get txPrevWeekHours => 'Hodiny minulý týždeň';
+
+  @override
+  String get txWeekKm => 'Vzdialenosť tento týždeň (km)';
+
+  @override
+  String get txPrevWeekKm => 'Vzdialenosť minulý týždeň (km)';
+
+  @override
+  String get txActiveRecovery => 'Aktívna regenerácia';
+
+  @override
+  String txHistorySince(String date) {
+    return 'História od $date';
+  }
+
+  @override
+  String get txBuildingBaseline => 'základ sa ešte tvorí';
+
+  @override
+  String txLoadPrompt(
+    String current,
+    String change,
+    String previous,
+    String question,
+  ) {
+    return 'Moja tréningová záťaž je tento týždeň $current bodov$change, minulý týždeň bola $previous. $question a ktoré jednotky to spôsobili?';
+  }
+
+  @override
+  String txSamePoint(String percent) {
+    return '$percent % oproti rovnakému bodu minulého týždňa';
+  }
+
+  @override
+  String get tx5MinMax => '5 minút naplno';
+
+  @override
+  String get tx5MinTitle => '5-MIN MAXIMÁLNY TEST — TEMPO VO2MAX';
+
+  @override
+  String get txLowDrift =>
+      'Nízky drift znamená, že toto rovnomerné úsilie je na vašom aeróbnom prahu alebo pod ním.';
+
+  @override
+  String get txLt2Pace => 'Tempo LT2';
+
+  @override
+  String txDaysAvg(String days) {
+    return '$days-dňový priemer';
+  }
+
+  @override
+  String txWholeNumber(String what) {
+    return '$what: zadajte celé číslo.';
+  }
+
+  @override
+  String get txRecent => 'Nedávne';
+
+  @override
+  String get txTrendAfterTwo =>
+      'Trend sa zobrazí po dvoch zaznamenaných jednotkách s týmto cvikom, náradím a typom záťaže.';
+
+  @override
+  String txSetsCompleted(int count) {
+    return 'dokončené série: $count';
+  }
+
+  @override
+  String txTopLoad(String load) {
+    return 'najviac $load';
+  }
+
+  @override
+  String txWarmups(String count) {
+    return '$count na rozcvičenie';
+  }
+
+  @override
+  String get txDetailsUnaffected => 'Údajov o tréningu vyššie sa to netýka.';
+
+  @override
+  String get txActivityUnaffected => 'Samotnej aktivity sa to netýka.';
+
+  @override
+  String txReps(String reps) {
+    return '$reps opak.';
+  }
+
+  @override
+  String txRepsKnown(String reps, String count) {
+    return '$reps opak. známych (neznáme série: $count)';
+  }
+
+  @override
+  String txTimedWork(String time) {
+    return '$time cvičenia na čas';
+  }
+
+  @override
+  String txAvgRest(String time, String count) {
+    return 'Priemerný odpočinok $time (zaznamenané: $count)';
+  }
+
+  @override
+  String txComparedWith(String plan) {
+    return 'Porovnané s „$plan“, vybrané po tréningu.';
+  }
+
+  @override
+  String get txASavedWorkout => 'uloženým tréningom';
+
+  @override
+  String get txAdded => 'Pridané';
+
+  @override
+  String txPlanSummary(String exercises, String sets) {
+    return 'Cviky: $exercises · pracovné série: $sets';
+  }
+
+  @override
+  String txSetsOpen(int count) {
+    return 'Nezaznamenané série: $count. Zostanú tak; ukončením sa neoznačia ako dokončené.';
+  }
+
+  @override
+  String txSetsRecorded(String done, String total) {
+    return 'Zaznamenané série: $done z $total';
+  }
+
+  @override
+  String txExerciseSetOf(String exercise, String set, String total) {
+    return 'CVIK $exercise · SÉRIA $set Z $total';
+  }
+
+  @override
+  String get txDontTimeRest => 'Tento odpočinok nemerať';
+
+  @override
+  String txTarget(String value) {
+    return 'cieľ $value';
+  }
+
+  @override
+  String txPerSide(String reps) {
+    return '$reps/strana';
+  }
+
+  @override
+  String txEach(String load) {
+    return 'po $load';
+  }
+
+  @override
+  String txBetweenExercises(String time) {
+    return '$time medzi cvikmi';
+  }
+
+  @override
+  String txBetweenRounds(String time) {
+    return '$time medzi kolami';
+  }
+
+  @override
+  String txRounds(int count) {
+    return 'kolá: $count';
+  }
+
+  @override
+  String txLastTime(String result) {
+    return 'Naposledy: $result';
+  }
+
+  @override
+  String txOlderThan(String weeks) {
+    return 'staršie ako $weeks týždňov';
+  }
+
+  @override
+  String get txSignInCoros =>
+      'Prihláste sa účtom Coros a synchronizujte nočnú HRV, pokojový pulz, VO₂max a fázy spánku.';
+
+  @override
+  String get txPairHiloIntro =>
+      'Pripojte náramok Hilo / Aktiia cez Bluetooth a synchronizujte surové údaje o tlaku priamo z podu.';
+
+  @override
+  String get txPairH10Intro =>
+      'Hrudným pásom Polar H10 zmeriate HRV pred tréningom a po ňom, popri nočnej HRV.';
+
+  @override
+  String get txPairRenphoIntro =>
+      'Pripojte váhu RENPHO cez Bluetooth a získajte hmotnosť a zloženie tela priamo z váhy.';
+
+  @override
+  String get txSignInGarmin =>
+      'Prihláste sa účtom Garmin Connect a importujte HRV, spánok a aktivity.';
+
+  @override
+  String get txGarminMfa =>
+      'Garmin vyžaduje dvojfaktorové overenie. Kód nájdete v aplikácii Garmin Connect alebo v e-maile.';
+
+  @override
+  String get txSignInSuunto =>
+      'Prihláste sa účtom Suunto a synchronizujte spánok, regeneráciu, HRV a aktivity.';
+
+  @override
+  String get txSignInHealth =>
+      'Pripojte Apple Zdravie a automaticky synchronizujte spánok, pulz, HRV, kroky a SpO₂.';
+
+  @override
+  String get txSignInPolar =>
+      'Prihláste sa účtom Polar Flow a synchronizujte fázy spánku, nočnú HRV, pokojový pulz a tréningy.';
+
+  @override
+  String get txSignInRenpho =>
+      'Prihláste sa účtom Renpho a importujte hmotnosť a zloženie tela.';
+
+  @override
+  String get txSignInHilo =>
+      'Prihláste sa účtom Hilo a importujte priebežné údaje o krvnom tlaku.';
+
+  @override
+  String get txSleepStages => 'Fázy spánku';
+
+  @override
+  String get txSleepStagesList => 'Hlboký, REM, ľahký, bdenie';
+
+  @override
+  String get txDailySteps => 'Počet krokov za deň';
+
+  @override
+  String get txSpo2Breathing => 'SpO₂ a dýchanie';
+
+  @override
+  String get txSpo2BreathingSub => 'Kyslík v krvi a frekvencia dýchania';
+
+  @override
+  String get txBodyTemp => 'Telesná teplota';
+
+  @override
+  String get txSkinTempDelta => 'Nočná odchýlka teploty kože';
+
+  @override
+  String txConditions(
+    String temperature,
+    String humidity,
+    String wind,
+    String surface,
+    String ascent,
+    String altitude,
+  ) {
+    return '$temperature °C · vlhkosť $humidity % · vietor $wind km/h. $surface · stúpanie $ascent m · nadmorská výška $altitude m.';
+  }
+
+  @override
+  String get txGCarbs => 'g sacharidov';
+
+  @override
+  String get txMgSodium => 'mg sodíka';
+
+  @override
+  String get txMgCaffeine => 'mg kofeínu';
+
+  @override
+  String get txGProtein => 'g bielkovín';
+
+  @override
+  String get txAllPhases => 'Všetky fázy';
+
+  @override
+  String txSavedPlan(String rate) {
+    return 'uložený plán $rate g/h';
+  }
+
+  @override
+  String get txEditLabelValues => 'zadajte hodnoty z etikety';
+
+  @override
+  String get txGelCarbs => 'Sacharidy vo vašom géli, g / porcia';
+
+  @override
+  String get txBottleSize => 'Objem fľaše, ml';
+
+  @override
+  String get txDrinkCarbs => 'Sacharidy v nápoji, g / plná fľaša (0 pre vodu)';
+
+  @override
+  String get txSweatRate => 'Nameraný pot, ml/h za porovnateľných podmienok';
+
+  @override
+  String get txSweatSodium => 'Nameraný sodík v pote, mg/l';
+
+  @override
+  String txMinutesAfterEnd(String minutes) {
+    return '$minutes minút po skončení tréningu';
+  }
+
+  @override
+  String get txHideDetails => 'Skryť podrobnosti';
+
+  @override
+  String get txDetails => 'Podrobnosti';
+
+  @override
+  String txAssociation(String how) {
+    return 'Priradenie: $how';
+  }
+
+  @override
+  String get txAssocAuto => 'nájdené automaticky';
+
+  @override
+  String get txAssocByYou => 'nastavené vami';
+
+  @override
+  String get txAssocOneSide => 'iba jedno meranie';
+
+  @override
+  String get txAssocUnclear => 'nejasné (prekrývajúce sa tréningy)';
+
+  @override
+  String get txAssocNone => 'žiadne';
+
+  @override
+  String get txNotAssigned => 'nepriradené';
+
+  @override
+  String txTimeAfter(String time) {
+    return '+$time po';
+  }
+
+  @override
+  String get txFromPlanSession => 'z vašej plánovanej jednotky';
+
+  @override
+  String get tx14Days => '14 DNÍ';
+
+  @override
+  String txReadingsAdded(int count) {
+    return 'Pridané merania: $count';
+  }
+
+  @override
+  String txWrittenToHealth(String count) {
+    return 'zapísané do Apple Zdravie: $count';
+  }
+
+  @override
+  String txReadingsRange(int count, String from, String to) {
+    return 'Merania: $count, $from až $to';
+  }
+
+  @override
+  String txNewStored(String added, String stored) {
+    return 'nové: $added, už uložené: $stored';
+  }
+
+  @override
+  String txSkippedImplausible(String count) {
+    return 'vynechané: $count (nepravdepodobné)';
+  }
+
+  @override
+  String get txWeekView => 'Týždenné zobrazenie';
+
+  @override
+  String get txListView => 'Zobrazenie zoznamu';
+
+  @override
+  String txSamples(String count) {
+    return '$count vzoriek';
+  }
 }

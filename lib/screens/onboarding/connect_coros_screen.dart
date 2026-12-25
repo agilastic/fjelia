@@ -31,9 +31,7 @@ class _ConnectCorosScreenState extends ConsumerState<ConnectCorosScreen> {
       accent: _accent,
       icon: Icons.watch_rounded,
       title: l.connectCoros,
-      subtitle:
-          'Sign in with your Coros account to sync nightly '
-          'HRV, resting HR, VO₂max and sleep stages.',
+      subtitle: l.txSignInCoros,
       info: l.corosCredentialsAreStoredEncrypted,
       connectLabel: l.connectCoros,
       step: 4,

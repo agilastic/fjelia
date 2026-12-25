@@ -12556,4 +12556,503 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get blTipCalmDay => 'Pidä tänään taukoja ja syö ja juo riittävästi.';
+
+  @override
+  String txAvgSpeed(String speed) {
+    return 'keskimäärin $speed km/h';
+  }
+
+  @override
+  String txAvgPace(String pace) {
+    return 'keskimäärin $pace';
+  }
+
+  @override
+  String txAvgPaceFlat(String pace, String flat) {
+    return 'keskimäärin $pace, tasaisella $flat';
+  }
+
+  @override
+  String txExample(String value) {
+    return 'esim. $value';
+  }
+
+  @override
+  String txExampleOptional(String value) {
+    return 'esim. $value (valinnainen)';
+  }
+
+  @override
+  String get txGoalATime => 'Aika';
+
+  @override
+  String txRestored(String activities, String sessions, String workouts) {
+    return 'Aktiviteetit: $activities · suunnitellut harjoitukset: $sessions · ajoitetut treenit: $workouts';
+  }
+
+  @override
+  String get txSingleSession => '1 — Yksi harjoitus';
+
+  @override
+  String get txDoubleDay => '2 — Tuplapäivä mahdollinen';
+
+  @override
+  String txLast12Weeks(String average, String peak) {
+    return 'Viimeiset 12 viikkoasi: keskimäärin $average h, kiireisin viikko $peak h.';
+  }
+
+  @override
+  String txFarAbove(String hours) {
+    return '$hours h on selvästi enemmän; suunnitelma lähtee siitä, mitä teet, ja pysyy sen alapuolella.';
+  }
+
+  @override
+  String get txGenerating => 'Luodaan harjoituksia…';
+
+  @override
+  String get txRebuildSchedule =>
+      'Korvataanko tulevat harjoitukset ja rakennetaan ne uudelleen nykyisen aikataulusi mukaan?';
+
+  @override
+  String txRebuildGoal(String goal) {
+    return 'Korvataanko tulevat harjoitukset ja rakennetaan ne uudelleen tavoitteeseen $goal nykyisen aikataulusi mukaan?';
+  }
+
+  @override
+  String txRebuildGoals(String goal, String count) {
+    return 'Korvataanko tulevat harjoitukset ja rakennetaan ne uudelleen tavoitteeseen $goal ja muihin tavoitteisiisi ($count) nykyisen aikataulusi mukaan?';
+  }
+
+  @override
+  String get txRecoveryEasy => 'Palautus / Kevyt';
+
+  @override
+  String get txDeleteChatQ => 'Poistetaanko keskustelu?';
+
+  @override
+  String get txDeleteChatBody =>
+      'Tämä keskustelu ja sen viestit poistetaan vain tältä laitteelta.';
+
+  @override
+  String get txDeleteChat => 'Poista keskustelu';
+
+  @override
+  String get txArchiveChat => 'Arkistoi keskustelu';
+
+  @override
+  String get txRestoreChat => 'Palauta keskustelu';
+
+  @override
+  String get txArchive => 'Arkisto';
+
+  @override
+  String txGoalFaster(String percent) {
+    return 'tavoite $percent % nopeampi';
+  }
+
+  @override
+  String txDayBelongsTo(String day, String event) {
+    return '$day on varattu: $event. Valitse toinen päivä.';
+  }
+
+  @override
+  String txDayIsRest(String day) {
+    return '$day on suunnitelmassasi lepopäivä.';
+  }
+
+  @override
+  String txDayHas(String day, int count) {
+    return '$day: harjoituksia jo $count.';
+  }
+
+  @override
+  String get txStepOnScale =>
+      'Astu RENPHO-vaa\'alle ja pysy siinä, kunnes lukema näkyy.';
+
+  @override
+  String get txBpRange => 'Verenpaine: pienin, suurin ja keskiarvo';
+
+  @override
+  String get txDailyLoad => 'Päivän kuormitus';
+
+  @override
+  String get txWeekHours => 'Tunnit tällä viikolla';
+
+  @override
+  String get txPrevWeekHours => 'Tunnit viime viikolla';
+
+  @override
+  String get txWeekKm => 'Matka tällä viikolla (km)';
+
+  @override
+  String get txPrevWeekKm => 'Matka viime viikolla (km)';
+
+  @override
+  String get txActiveRecovery => 'Aktiivinen palautus';
+
+  @override
+  String txHistorySince(String date) {
+    return 'Historia alkaen $date';
+  }
+
+  @override
+  String get txBuildingBaseline => 'vertailutaso muodostuu';
+
+  @override
+  String txLoadPrompt(
+    String current,
+    String change,
+    String previous,
+    String question,
+  ) {
+    return 'Harjoituskuormitukseni on tällä viikolla $current pistettä$change, viime viikolla se oli $previous. $question, ja mitkä harjoitukset vaikuttivat siihen?';
+  }
+
+  @override
+  String txSamePoint(String percent) {
+    return '$percent % verrattuna samaan kohtaan viime viikolla';
+  }
+
+  @override
+  String get tx5MinMax => '5 minuutin maksimi';
+
+  @override
+  String get tx5MinTitle => '5 MIN MAKSIMITESTI — VO2MAX-VAUHTI';
+
+  @override
+  String get txLowDrift =>
+      'Pieni ajautuma kertoo, että tämä tasainen teho on aerobisella kynnykselläsi tai sen alla.';
+
+  @override
+  String get txLt2Pace => 'LT2-vauhti';
+
+  @override
+  String txDaysAvg(String days) {
+    return '$days pv keskiarvo';
+  }
+
+  @override
+  String txWholeNumber(String what) {
+    return '$what: anna kokonaisluku.';
+  }
+
+  @override
+  String get txRecent => 'Äskettäinen';
+
+  @override
+  String get txTrendAfterTwo =>
+      'Kehitys näkyy kahden kirjatun harjoituksen jälkeen samalla liikkeellä, välineellä ja kuormatyypillä.';
+
+  @override
+  String txSetsCompleted(int count) {
+    return 'valmiit sarjat: $count';
+  }
+
+  @override
+  String txTopLoad(String load) {
+    return 'suurin $load';
+  }
+
+  @override
+  String txWarmups(String count) {
+    return '$count lämmittelyyn';
+  }
+
+  @override
+  String get txDetailsUnaffected =>
+      'Tämä ei vaikuta yllä oleviin harjoituksen tietoihin.';
+
+  @override
+  String get txActivityUnaffected => 'Tämä ei vaikuta itse aktiviteettiin.';
+
+  @override
+  String txReps(String reps) {
+    return '$reps toistoa';
+  }
+
+  @override
+  String txRepsKnown(String reps, String count) {
+    return '$reps toistoa tiedossa (tuntemattomia sarjoja: $count)';
+  }
+
+  @override
+  String txTimedWork(String time) {
+    return '$time aikaan perustuvaa työtä';
+  }
+
+  @override
+  String txAvgRest(String time, String count) {
+    return 'Lepo keskimäärin $time (kirjattu $count)';
+  }
+
+  @override
+  String txComparedWith(String plan) {
+    return 'Verrattu harjoitukseen ”$plan”, joka valittiin jälkikäteen.';
+  }
+
+  @override
+  String get txASavedWorkout => 'tallennettu harjoitus';
+
+  @override
+  String get txAdded => 'Lisätty';
+
+  @override
+  String txPlanSummary(String exercises, String sets) {
+    return 'Liikkeitä $exercises · työsarjoja $sets';
+  }
+
+  @override
+  String txSetsOpen(int count) {
+    return 'Kirjaamattomia sarjoja: $count. Ne jäävät kirjaamatta; lopettaminen ei merkitse niitä tehdyiksi.';
+  }
+
+  @override
+  String txSetsRecorded(String done, String total) {
+    return '$done/$total sarjaa kirjattu';
+  }
+
+  @override
+  String txExerciseSetOf(String exercise, String set, String total) {
+    return 'LIIKE $exercise · SARJA $set/$total';
+  }
+
+  @override
+  String get txDontTimeRest => 'Älä mittaa tätä lepoa';
+
+  @override
+  String txTarget(String value) {
+    return 'tavoite $value';
+  }
+
+  @override
+  String txPerSide(String reps) {
+    return '$reps/puoli';
+  }
+
+  @override
+  String txEach(String load) {
+    return '$load kukin';
+  }
+
+  @override
+  String txBetweenExercises(String time) {
+    return '$time liikkeiden välissä';
+  }
+
+  @override
+  String txBetweenRounds(String time) {
+    return '$time kierrosten välissä';
+  }
+
+  @override
+  String txRounds(int count) {
+    return 'kierroksia $count';
+  }
+
+  @override
+  String txLastTime(String result) {
+    return 'Viimeksi: $result';
+  }
+
+  @override
+  String txOlderThan(String weeks) {
+    return 'yli $weeks viikkoa vanha';
+  }
+
+  @override
+  String get txSignInCoros =>
+      'Kirjaudu Coros-tililläsi ja synkronoi yön HRV, leposyke, VO₂max ja univaiheet.';
+
+  @override
+  String get txPairHiloIntro =>
+      'Yhdistä Hilo / Aktiia -ranneke Bluetoothilla ja synkronoi verenpaineen raakadata suoraan podista.';
+
+  @override
+  String get txPairH10Intro =>
+      'Mittaa HRV Polar H10 -sykevyöllä ennen harjoitusta ja sen jälkeen yön HRV:n lisäksi.';
+
+  @override
+  String get txPairRenphoIntro =>
+      'Yhdistä RENPHO-vaaka Bluetoothilla ja saat painon ja kehonkoostumuksen suoraan vaa\'alta.';
+
+  @override
+  String get txSignInGarmin =>
+      'Kirjaudu Garmin Connect -tililläsi ja tuo HRV, uni ja aktiviteetit.';
+
+  @override
+  String get txGarminMfa =>
+      'Garmin vaatii kaksivaiheisen tunnistautumisen. Koodi on Garmin Connect -sovelluksessa tai sähköpostissasi.';
+
+  @override
+  String get txSignInSuunto =>
+      'Kirjaudu Suunto-tililläsi ja synkronoi uni, palautuminen, HRV ja aktiviteetit.';
+
+  @override
+  String get txSignInHealth =>
+      'Yhdistä Apple Terveys, niin uni, syke, HRV, askeleet ja SpO₂ synkronoituvat automaattisesti.';
+
+  @override
+  String get txSignInPolar =>
+      'Kirjaudu Polar Flow -tililläsi ja synkronoi univaiheet, yön HRV, leposyke ja harjoitukset.';
+
+  @override
+  String get txSignInRenpho =>
+      'Kirjaudu Renpho-tililläsi ja tuo paino ja kehonkoostumus.';
+
+  @override
+  String get txSignInHilo =>
+      'Kirjaudu Hilo-tililläsi ja tuo jatkuvat verenpainetiedot.';
+
+  @override
+  String get txSleepStages => 'Univaiheet';
+
+  @override
+  String get txSleepStagesList => 'Syvä, REM, kevyt, hereillä';
+
+  @override
+  String get txDailySteps => 'Askeleet päivässä';
+
+  @override
+  String get txSpo2Breathing => 'SpO₂ ja hengitys';
+
+  @override
+  String get txSpo2BreathingSub => 'Veren happi ja hengitystiheys';
+
+  @override
+  String get txBodyTemp => 'Kehon lämpötila';
+
+  @override
+  String get txSkinTempDelta => 'Ihon lämpötilan poikkeama yöllä';
+
+  @override
+  String txConditions(
+    String temperature,
+    String humidity,
+    String wind,
+    String surface,
+    String ascent,
+    String altitude,
+  ) {
+    return '$temperature °C · kosteus $humidity % · tuuli $wind km/h. $surface · nousu $ascent m · korkeus $altitude m.';
+  }
+
+  @override
+  String get txGCarbs => 'g hiilihydraattia';
+
+  @override
+  String get txMgSodium => 'mg natriumia';
+
+  @override
+  String get txMgCaffeine => 'mg kofeiinia';
+
+  @override
+  String get txGProtein => 'g proteiinia';
+
+  @override
+  String get txAllPhases => 'Kaikki vaiheet';
+
+  @override
+  String txSavedPlan(String rate) {
+    return 'tallennettu suunnitelma $rate g/h';
+  }
+
+  @override
+  String get txEditLabelValues => 'täytä etiketin arvot';
+
+  @override
+  String get txGelCarbs => 'Geelisi hiilihydraatit, g / annos';
+
+  @override
+  String get txBottleSize => 'Pullon koko, ml';
+
+  @override
+  String get txDrinkCarbs =>
+      'Juoman hiilihydraatit, g / täysi pullo (0 = vesi)';
+
+  @override
+  String get txSweatRate => 'Mitattu hikoilu, ml/h vastaavissa oloissa';
+
+  @override
+  String get txSweatSodium => 'Mitattu hien natrium, mg/l';
+
+  @override
+  String txMinutesAfterEnd(String minutes) {
+    return '$minutes minuuttia harjoituksen päättymisen jälkeen';
+  }
+
+  @override
+  String get txHideDetails => 'Piilota tiedot';
+
+  @override
+  String get txDetails => 'Tiedot';
+
+  @override
+  String txAssociation(String how) {
+    return 'Yhdistäminen: $how';
+  }
+
+  @override
+  String get txAssocAuto => 'löydetty automaattisesti';
+
+  @override
+  String get txAssocByYou => 'sinun asettamasi';
+
+  @override
+  String get txAssocOneSide => 'vain yksi mittaus';
+
+  @override
+  String get txAssocUnclear => 'epäselvä (päällekkäisiä harjoituksia)';
+
+  @override
+  String get txAssocNone => 'ei ole';
+
+  @override
+  String get txNotAssigned => 'ei yhdistetty';
+
+  @override
+  String txTimeAfter(String time) {
+    return '+$time jälkeen';
+  }
+
+  @override
+  String get txFromPlanSession => 'suunnitellusta harjoituksestasi';
+
+  @override
+  String get tx14Days => '14 PÄIVÄÄ';
+
+  @override
+  String txReadingsAdded(int count) {
+    return 'Lisättyjä mittauksia: $count';
+  }
+
+  @override
+  String txWrittenToHealth(String count) {
+    return '$count tallennettu Apple Terveyteen';
+  }
+
+  @override
+  String txReadingsRange(int count, String from, String to) {
+    return 'Mittauksia $count, $from – $to';
+  }
+
+  @override
+  String txNewStored(String added, String stored) {
+    return 'uusia $added, jo tallennettuja $stored';
+  }
+
+  @override
+  String txSkippedImplausible(String count) {
+    return 'ohitettu $count (epäuskottavia)';
+  }
+
+  @override
+  String get txWeekView => 'Viikkonäkymä';
+
+  @override
+  String get txListView => 'Luettelonäkymä';
+
+  @override
+  String txSamples(String count) {
+    return '$count näytettä';
+  }
 }

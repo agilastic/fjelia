@@ -11,7 +11,9 @@ import '../../providers/lt2_tt_provider.dart';
 import '../../providers/vo2max_provider.dart';
 import '../../providers/ftp_provider.dart';
 import '../../widgets/app_widgets.dart';
+
 import 'package:fjelia_core/services/activity_power_estimator.dart';
+
 import 'load_visuals.dart';
 import 'training_monitor_card.dart' show LoadZonesSheet;
 import 'lt2_test_sheet.dart';
@@ -66,7 +68,7 @@ class ThresholdSheets extends ConsumerWidget {
           ),
           SectionCard(
             title: context.l10n.voPace,
-            child: StatPair('5-minute max', vo2?.pace ?? '—'),
+            child: StatPair(context.l10n.tx5MinMax, vo2?.pace ?? '—'),
           ),
           SectionLabel(context.l10n.calculateFromAnActivity),
           ref
@@ -87,7 +89,14 @@ class ThresholdSheets extends ConsumerWidget {
                               'LT2 30-minute TT',
                               'VO₂ 5-minute max',
                             ])
-                              PopupMenuItem(value: test, child: Text(test)),
+                              PopupMenuItem(
+                                value: test,
+                                child: Text(
+                                  test.startsWith('VO₂')
+                                      ? 'VO₂ · ${context.l10n.tx5MinMax}'
+                                      : test,
+                                ),
+                              ),
                           ],
                           onSelected: (test) => runUiAction(context, () async {
                             final error = await switch (test) {
@@ -397,7 +406,7 @@ class _ThresholdTestState extends ConsumerState<ThresholdTestSheet> {
       length: 3,
       child: LoadSheet(
         title: widget.vo2
-            ? '5-MIN MAX TEST — VO2MAX PACE'
+            ? context.l10n.tx5MinTitle
             : context.l10n.hrDriftTestLt1,
         centerTitle: true,
         child: Column(
@@ -428,7 +437,7 @@ class _ThresholdTestState extends ConsumerState<ThresholdTestSheet> {
                       Text(
                         widget.vo2
                             ? context.l10n.theFastestFiveMinuteWindow
-                            : 'A low drift indicates that this steady effort is at or below your aerobic threshold.',
+                            : context.l10n.txLowDrift,
                         style: loadCaption,
                       ),
                     ],
@@ -438,7 +447,7 @@ class _ThresholdTestState extends ConsumerState<ThresholdTestSheet> {
                     children: [
                       Text(
                         widget.vo2
-                            ? vo2?.pace ?? 'No result yet'
+                            ? vo2?.pace ?? context.l10n.noResultYet
                             : drift == null
                             ? context.l10n.noResultYet
                             : '${drift.lt1} bpm · Drift ${valueText(drift.drift, 1)}%',

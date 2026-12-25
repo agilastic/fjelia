@@ -23,9 +23,7 @@ class ConnectAktiiaScreen extends ConsumerWidget {
       accent: const Color(0xFFFF8C00),
       icon: Icons.monitor_heart_outlined,
       title: l.connectHiloService,
-      subtitle:
-          'Sign in with your Hilo account to import '
-          'continuous blood pressure data.',
+      subtitle: l.txSignInHilo,
       info: l.theseCredentialsAreStoredEncrypted,
       connectLabel: l.connectHilo,
       step: 2,

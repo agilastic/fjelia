@@ -393,8 +393,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
       if (!await confirmAction(
         context,
         context.l10n.finishWithSetsOpen,
-        '$open ${open == 1 ? 'set is' : 'sets are'} not recorded. They stay '
-        'unrecorded; finishing does not mark them as done.',
+        context.l10n.txSetsOpen(open),
       )) {
         return;
       }
@@ -808,7 +807,10 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                           ? context.l10n.saving
                           : error != null
                           ? context.l10n.couldNotSave
-                          : '$done of ${order.length} sets recorded',
+                          : context.l10n.txSetsRecorded(
+                              '$done',
+                              '${order.length}',
+                            ),
                       textAlign: TextAlign.end,
                       style: TextStyle(
                         fontSize: 12,
@@ -846,7 +848,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                     const SizedBox(height: 4),
                     Text(
                       [
-                        '${log.sets.where((x) => x.status == StrengthSetStatus.completed).length} done',
+                        '${log.sets.where((x) => x.status == StrengthSetStatus.completed).length} ${context.l10n.done.toLowerCase()}',
                         for (final st in const [
                           StrengthSetStatus.partial,
                           StrengthSetStatus.failed,
@@ -901,7 +903,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
             if (showSet) ...[
               const SizedBox(height: 14),
               Text(
-                'EXERCISE $exerciseNo · SET $setNo OF ${setsOfExercise.length}'
+                '${context.l10n.txExerciseSetOf('$exerciseNo', '$setNo', '${setsOfExercise.length}')}'
                 '${s.set.kind == StrengthSetKind.working ? '' : ' · ${s.set.kind.label.toUpperCase()}'}',
                 style: const TextStyle(
                   color: strengthColor,
@@ -973,7 +975,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    'Planned ${strengthTargetText(s.target!, c, unit)}'
+                    '${context.l10n.plannedUnit(strengthTargetText(s.target!, c, unit))}'
                     '${s.target!.effort == null ? '' : ' · ${s.target!.effort!.text}'}',
                     style: TextStyle(fontSize: 15, color: fjInk70),
                   ),
@@ -1055,8 +1057,8 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 Semantics(
                   liveRegion: true,
                   label:
-                      'Rest ${_clock(rest)}'
-                      '${restTarget == null ? '' : ' of ${formatStrengthSeconds(restTarget)} planned'}',
+                      '${context.l10n.stepRest} ${_clock(rest)}'
+                      '${restTarget == null ? '' : ' / ${formatStrengthSeconds(restTarget)}'}',
                   child: Column(
                     children: [
                       Text(
@@ -1139,7 +1141,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: () => setState(_stopRest),
-                  child: const Text("Don't time this rest"),
+                  child: Text(context.l10n.txDontTimeRest),
                 ),
                 const SizedBox(height: 12),
               ],

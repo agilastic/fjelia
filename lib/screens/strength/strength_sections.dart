@@ -101,7 +101,12 @@ Widget _exerciseButtons(
         0,
         '${context.l10n.exerciseAbout}: $name',
       ),
-      button(Icons.show_chart, context.l10n.history, 1, 'History of $name'),
+      button(
+        Icons.show_chart,
+        context.l10n.history,
+        1,
+        '${context.l10n.history}: $name',
+      ),
     ],
   );
 }
@@ -121,7 +126,7 @@ List<StrengthTile> plannedStrengthTiles(StrengthPlanSummary s, MassUnit unit) {
     StrengthTile(
       tr.workingSets,
       '${s.workingSets}',
-      caption: s.warmupSets > 0 ? '+ ${s.warmupSets} warm-up' : null,
+      caption: s.warmupSets > 0 ? '+ ${tr.txWarmups('${s.warmupSets}')}' : null,
     ),
     if (s.volume.known > 0)
       StrengthTile(
@@ -224,7 +229,7 @@ class PlannedStrengthSection extends ConsumerWidget {
         title: context.l10n.exercises,
         child: Text(
           e is StrengthUnreadableException
-              ? '${e.message} The workout details above are unaffected.'
+              ? '${e.message} ${context.l10n.txDetailsUnaffected}'
               : context.l10n.theExercisesCouldNotBe,
           style: TextStyle(color: fjInk70, fontSize: 13),
         ),
@@ -336,7 +341,7 @@ class PlannedStrengthSection extends ConsumerWidget {
             icon: const Icon(Icons.fitness_center, size: 20),
             label: Text(
               ref.watch(strengthLiveSessionProvider(owner)).valueOrNull == null
-                  ? 'Start workout'
+                  ? context.l10n.plusStartWorkout
                   : context.l10n.resumeWorkout,
             ),
           ),
@@ -673,7 +678,7 @@ class CompletedStrengthSection extends ConsumerWidget {
         title: context.l10n.exercises,
         child: Text(
           e is StrengthUnreadableException
-              ? '${e.message} The activity itself is unaffected.'
+              ? '${e.message} ${context.l10n.txActivityUnaffected}'
               : context.l10n.theRecordedExercisesCouldNot,
           style: TextStyle(color: fjInk70, fontSize: 13),
         ),
@@ -720,19 +725,27 @@ class CompletedStrengthSection extends ConsumerWidget {
     };
     final missing = comparison.where((c) => c.missing).toList();
     final other = [
-      if (s.partialSets > 0) '${s.partialSets} partial',
-      if (s.failedSets > 0) '${s.failedSets} failed',
-      if (s.skippedSets > 0) '${s.skippedSets} skipped',
-      if (s.unrecordedSets > 0) '${s.unrecordedSets} not recorded',
+      if (s.partialSets > 0)
+        '${s.partialSets} ${context.l10n.enumPartial.toLowerCase()}',
+      if (s.failedSets > 0)
+        '${s.failedSets} ${context.l10n.enumFailed.toLowerCase()}',
+      if (s.skippedSets > 0)
+        '${s.skippedSets} ${context.l10n.skipped.toLowerCase()}',
+      if (s.unrecordedSets > 0)
+        '${s.unrecordedSets} ${context.l10n.notRecorded.toLowerCase()}',
     ];
     final work = [
       if (s.reps > 0 || s.repsUnknownSets > 0)
-        '${s.reps} reps${s.repsUnknownSets > 0 ? ' known (${s.repsUnknownSets} sets unknown)' : ''}',
+        s.repsUnknownSets > 0
+            ? context.l10n.txRepsKnown('${s.reps}', '${s.repsUnknownSets}')
+            : context.l10n.txReps('${s.reps}'),
       if (s.holdSeconds > 0)
-        '${formatStrengthSeconds(s.holdSeconds)} timed work',
+        context.l10n.txTimedWork(formatStrengthSeconds(s.holdSeconds)),
       if (s.restSeconds != null)
-        'Average rest ${formatStrengthSeconds(s.restSeconds!.round())} '
-            '(${s.restIntervals} recorded)',
+        context.l10n.txAvgRest(
+          formatStrengthSeconds(s.restSeconds!.round()),
+          '${s.restIntervals}',
+        ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -776,7 +789,9 @@ class CompletedStrengthSection extends ConsumerWidget {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               log.baseline!.retrospective
-                  ? 'Compared with “${log.baseline!.plan.title ?? 'a saved workout'}”, chosen after the workout.'
+                  ? context.l10n.txComparedWith(
+                      log.baseline!.plan.title ?? context.l10n.txASavedWorkout,
+                    )
                   : context.l10n.comparedWithThePlanAs,
               style: TextStyle(fontSize: 11, color: muted),
             ),
@@ -803,10 +818,10 @@ class CompletedStrengthSection extends ConsumerWidget {
                 if (e.equipment.isNotEmpty) e.equipment,
                 e.convention.text,
                 if (log.baseline != null && e.plannedExerciseId == null)
-                  'Added',
+                  context.l10n.txAdded,
               ].join(' · '),
               summary: [
-                '$done completed ${done == 1 ? 'set' : 'sets'}',
+                context.l10n.txSetsCompleted(done),
                 ?pattern,
               ].join(' · '),
               rows: [

@@ -25,8 +25,8 @@ class WeatherRangeSwitcher extends StatelessWidget {
       children: [
         for (final item in [
           (1, context.l10n.day2, Icons.today_outlined),
-          (7, 'WEEK', Icons.view_week_outlined),
-          (14, '14 DAYS', Icons.date_range_outlined),
+          (7, context.l10n.week2, Icons.view_week_outlined),
+          (14, context.l10n.tx14Days, Icons.date_range_outlined),
         ])
           Expanded(
             child: Semantics(

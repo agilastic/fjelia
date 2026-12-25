@@ -1,4 +1,5 @@
 import '../../theme/fjelia_style.dart';
+import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/connection_actions_provider.dart';
 import '../../providers/health_connect_provider.dart';
@@ -81,9 +82,7 @@ class _ConnectHealthScreenState extends ConsumerState<ConnectHealthScreen> {
                 icon: Icons.favorite_rounded,
                 color: _accent,
                 title: context.l10n.appleHealth,
-                subtitle:
-                    'Connect Apple Health to automatically sync sleep, '
-                    'heart rate, HRV, steps, and SpO2.',
+                subtitle: context.l10n.txSignInHealth,
               ),
               const SizedBox(height: 28),
               const _DataPointsBox(),
@@ -154,16 +153,12 @@ class _ConnectHealthScreenState extends ConsumerState<ConnectHealthScreen> {
 class _DataPointsBox extends StatelessWidget {
   const _DataPointsBox();
 
-  static const _items = [
-    (Icons.bedtime_outlined, 'Sleep stages', 'Deep, REM, light, awake'),
-    (Icons.favorite_border, 'Heart rate & HRV', 'Resting HR + SDNN'),
-    (Icons.directions_walk_outlined, 'Steps', 'Daily step count'),
-    (Icons.air_outlined, 'SpO2 & respiration', 'Blood oxygen & breathing rate'),
-    (
-      Icons.thermostat_outlined,
-      'Body temperature',
-      'Overnight skin temp delta',
-    ),
+  static List<(IconData, String, String)> _items(AppLocalizations l) => [
+    (Icons.bedtime_outlined, l.txSleepStages, l.txSleepStagesList),
+    (Icons.favorite_border, '${l.heartRate3} & HRV', '${l.restingHr} + SDNN'),
+    (Icons.directions_walk_outlined, l.steps, l.txDailySteps),
+    (Icons.air_outlined, l.txSpo2Breathing, l.txSpo2BreathingSub),
+    (Icons.thermostat_outlined, l.txBodyTemp, l.txSkinTempDelta),
   ];
 
   @override
@@ -188,7 +183,7 @@ class _DataPointsBox extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          for (final (icon, title, sub) in _items)
+          for (final (icon, title, sub) in _items(context.l10n))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(

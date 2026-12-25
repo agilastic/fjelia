@@ -158,16 +158,16 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (d) => AlertDialog(
-        title: const Text('Delete chat?'),
-        content: const Text('Delete this chat and its messages locally.'),
+        title: Text(d.l10n.txDeleteChatQ),
+        content: Text(d.l10n.txDeleteChatBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(d, false),
-            child: const Text('Cancel'),
+            child: Text(d.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(d, true),
-            child: const Text('Delete'),
+            child: Text(d.l10n.delete),
           ),
         ],
       ),
@@ -265,10 +265,12 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               PopupMenuItem(
                 onTap: _archive,
                 child: Text(
-                  row?.archived == true ? 'Restore chat' : 'Archive chat',
+                  row?.archived == true
+                      ? l10n.txRestoreChat
+                      : l10n.txArchiveChat,
                 ),
               ),
-              PopupMenuItem(onTap: _delete, child: const Text('Delete chat')),
+              PopupMenuItem(onTap: _delete, child: Text(l10n.txDeleteChat)),
             ],
           ),
         ],

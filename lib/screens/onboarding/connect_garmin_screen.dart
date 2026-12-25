@@ -115,9 +115,7 @@ class _ConnectGarminScreenState extends ConsumerState<ConnectGarminScreen> {
                     icon: Icons.watch_outlined,
                     color: _accent,
                     title: context.l10n.connectGarmin,
-                    subtitle:
-                        'Sign in with your Garmin Connect account to '
-                        'import HRV, sleep, and activity data.',
+                    subtitle: context.l10n.txSignInGarmin,
                   ),
                   const SizedBox(height: 36),
                   if (_mfaRequired)
@@ -249,11 +247,9 @@ class _MfaSection extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Garmin requires two-factor authentication. Check your '
-                  'Garmin Connect app or email for the verification code.',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: _accent, height: 1.4),
+                  context.l10n.txGarminMfa,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: _accent, height: 1.4),
                 ),
               ),
             ],

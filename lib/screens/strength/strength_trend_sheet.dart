@@ -108,8 +108,7 @@ class StrengthTrendView extends ConsumerWidget {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'A trend appears after two logged sessions with this '
-                  'exercise, equipment and load setup.',
+                  context.l10n.txTrendAfterTwo,
                   style: TextStyle(color: fjInk70, fontSize: 13),
                 ),
               )
@@ -156,9 +155,11 @@ class StrengthTrendView extends ConsumerWidget {
                   title: Text(DateFormat.yMMMEd().format(p.date)),
                   subtitle: Text(
                     [
-                      '${p.completedSets} completed ${p.completedSets == 1 ? 'set' : 'sets'}',
+                      context.l10n.txSetsCompleted(p.completedSets),
                       if (p.topLoadKg != null)
-                        'top ${formatStrengthLoad(p.topLoadKg!, unit)}',
+                        context.l10n.txTopLoad(
+                          formatStrengthLoad(p.topLoadKg!, unit),
+                        ),
                       if (p.oneRm != null) '1RM ${oneRmText(p.oneRm!, unit)}',
                     ].join(' · '),
                     style: const TextStyle(

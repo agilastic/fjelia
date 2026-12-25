@@ -81,7 +81,7 @@ class _EcgSheetState extends ConsumerState<EcgSheet> {
                   Text(
                     file.preview.kind == 'report'
                         ? context.l10n.ecgReport
-                        : '${file.preview.sampleRateHz!.toStringAsFixed(1)} Hz · ${file.preview.sampleCount} samples',
+                        : '${file.preview.sampleRateHz!.toStringAsFixed(1)} Hz · ${context.l10n.txSamples('${file.preview.sampleCount}')}',
                   ),
                   const SizedBox(height: 12),
                   if (file.preview.source == null)
@@ -92,7 +92,10 @@ class _EcgSheetState extends ConsumerState<EcgSheet> {
                       ),
                       items: [
                         for (final s in ['Garmin', 'Apple Watch', 'Other'])
-                          DropdownMenuItem(value: s, child: Text(s)),
+                          DropdownMenuItem(
+                            value: s,
+                            child: Text(s == 'Other' ? context.l10n.other : s),
+                          ),
                       ],
                       onChanged: (value) =>
                           update(() => source = value ?? source),

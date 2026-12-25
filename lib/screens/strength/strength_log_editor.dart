@@ -99,7 +99,7 @@ class _LogEditorState extends ConsumerState<StrengthLogEditor> with UndoPanel {
       convention: e.convention,
       unit: unit,
       timed: variant?.timed ?? false,
-      title: '${e.name} · Set ${n == 0 ? 'W' : n}',
+      title: '${e.name} · ${context.l10n.setLabel} ${n == 0 ? 'W' : n}',
     );
     if (next != null) await persist(withSet(e.id, next));
   }
@@ -184,8 +184,7 @@ class _LogEditorState extends ConsumerState<StrengthLogEditor> with UndoPanel {
       final ok = await confirmAction(
         context,
         context.l10n.finishWithIncompleteData,
-        '$open ${open == 1 ? 'set is' : 'sets are'} not recorded. '
-        'They stay unrecorded; finishing does not mark them as done.',
+        context.l10n.txSetsOpen(open),
       );
       if (!ok) return;
       next = next.copyWith(incompleteAcknowledged: true);

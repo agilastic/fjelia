@@ -366,9 +366,11 @@ class _ExportState extends ConsumerState<DataExportPage> {
                 if (restoreResult != null) ...[
                   const SizedBox(height: 8),
                   Text(
-                    '${restoreResult!.activities} activities · '
-                    '${restoreResult!.plannedSessions} planned sessions · '
-                    '${restoreResult!.scheduledWorkouts} scheduled workouts',
+                    context.l10n.txRestored(
+                      '${restoreResult!.activities}',
+                      '${restoreResult!.plannedSessions}',
+                      '${restoreResult!.scheduledWorkouts}',
+                    ),
                   ),
                   if (restoreResult!.activities == 0 &&
                       restoreResult!.plannedSessions == 0 &&

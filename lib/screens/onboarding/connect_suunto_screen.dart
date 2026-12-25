@@ -135,9 +135,7 @@ class _ConnectSuuntoScreenState extends ConsumerState<ConnectSuuntoScreen> {
                 icon: Icons.watch_rounded,
                 color: _accent,
                 title: context.l10n.connectSuunto,
-                subtitle:
-                    'Sign in with your Suunto account to sync sleep, '
-                    'recovery, HRV and activity data.',
+                subtitle: context.l10n.txSignInSuunto,
               ),
               const SizedBox(height: 36),
               if (!_smsSent) ...[

@@ -269,7 +269,7 @@ class _FormState extends ConsumerState<TrainingFormCard> {
             Tooltip(
               message: context.l10n.calculatedFromTheFirstAvailable,
               child: Text(
-                'History since ${DateFormat.yMMMd().format(last!.historyStart!)}${last.historyDays! < 42 ? ' · building baseline' : ''}',
+                '${context.l10n.txHistorySince(DateFormat.yMMMd().format(last!.historyStart!))}${last.historyDays! < 42 ? ' · ${context.l10n.txBuildingBaseline}' : ''}',
                 style: loadCaption,
               ),
             ),

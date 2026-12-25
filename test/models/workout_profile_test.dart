@@ -211,7 +211,7 @@ void main() {
     testWidgets('the profile is described for screen readers', (tester) async {
       await pump(tester, blocks);
       expect(
-        find.bySemanticsLabel(RegExp('Workout profile: Warm-up 8 min zone 1')),
+        find.bySemanticsLabel(RegExp('Workout profile: Warm-up 8 min Z1')),
         findsOneWidget,
       );
     });

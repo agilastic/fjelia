@@ -93,8 +93,8 @@ class _State extends ConsumerState<HiloReportImportSheet> {
               Text(
                 r.added == 0
                     ? context.l10n.nothingNewAllReadingsWere
-                    : '${r.added} readings added'
-                          '${r.exported > 0 ? ', ${r.exported} written to Apple Health' : ''}.',
+                    : '${context.l10n.txReadingsAdded(r.added)}'
+                          '${r.exported > 0 ? ', ${context.l10n.txWrittenToHealth('${r.exported}')}' : ''}.',
               ),
               const SizedBox(height: 12),
               FilledButton(
@@ -103,12 +103,15 @@ class _State extends ConsumerState<HiloReportImportSheet> {
               ),
             ] else if (p != null) ...[
               Text(
-                '${p.report.readings.length} readings, '
-                '${day(p.report.first)} to ${day(p.report.last)}',
+                context.l10n.txReadingsRange(
+                  p.report.readings.length,
+                  day(p.report.first),
+                  day(p.report.last),
+                ),
               ),
               Text(
-                '${p.newReadings} new, ${p.alreadyStored} already stored'
-                '${p.report.rejected > 0 ? ', ${p.report.rejected} skipped (implausible)' : ''}',
+                '${context.l10n.txNewStored('${p.newReadings}', '${p.alreadyStored}')}'
+                '${p.report.rejected > 0 ? ', ${context.l10n.txSkippedImplausible('${p.report.rejected}')}' : ''}',
                 style: TextStyle(color: muted, fontSize: 12),
               ),
               const SizedBox(height: 12),

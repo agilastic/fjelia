@@ -21266,6 +21266,756 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan breaks today and eat and drink enough.'**
   String get blTipCalmDay;
+
+  /// No description provided for @txAvgSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} km/h on average'**
+  String txAvgSpeed(String speed);
+
+  /// No description provided for @txAvgPace.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} on average'**
+  String txAvgPace(String pace);
+
+  /// No description provided for @txAvgPaceFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} on average, {flat} on the flat'**
+  String txAvgPaceFlat(String pace, String flat);
+
+  /// No description provided for @txExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {value}'**
+  String txExample(String value);
+
+  /// No description provided for @txExampleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {value} (optional)'**
+  String txExampleOptional(String value);
+
+  /// No description provided for @txGoalATime.
+  ///
+  /// In en, this message translates to:
+  /// **'A time'**
+  String get txGoalATime;
+
+  /// No description provided for @txRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{activities} activities · {sessions} planned sessions · {workouts} scheduled workouts'**
+  String txRestored(String activities, String sessions, String workouts);
+
+  /// No description provided for @txSingleSession.
+  ///
+  /// In en, this message translates to:
+  /// **'1 — Single session'**
+  String get txSingleSession;
+
+  /// No description provided for @txDoubleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'2 — Double day possible'**
+  String get txDoubleDay;
+
+  /// No description provided for @txLast12Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last 12 weeks: {average} h on average, busiest week {peak} h.'**
+  String txLast12Weeks(String average, String peak);
+
+  /// No description provided for @txFarAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h is far above that; the plan builds up from what you do and will stay below it.'**
+  String txFarAbove(String hours);
+
+  /// No description provided for @txGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating workouts…'**
+  String get txGenerating;
+
+  /// No description provided for @txRebuildSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace future workouts and rebuild them using your current schedule?'**
+  String get txRebuildSchedule;
+
+  /// No description provided for @txRebuildGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace future workouts and rebuild toward {goal} using your current schedule?'**
+  String txRebuildGoal(String goal);
+
+  /// No description provided for @txRebuildGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace future workouts and rebuild toward {goal} and your other goals ({count}) using your current schedule?'**
+  String txRebuildGoals(String goal, String count);
+
+  /// No description provided for @txRecoveryEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery / Easy'**
+  String get txRecoveryEasy;
+
+  /// No description provided for @txDeleteChatQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat?'**
+  String get txDeleteChatQ;
+
+  /// No description provided for @txDeleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat and its messages locally.'**
+  String get txDeleteChatBody;
+
+  /// No description provided for @txDeleteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat'**
+  String get txDeleteChat;
+
+  /// No description provided for @txArchiveChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive chat'**
+  String get txArchiveChat;
+
+  /// No description provided for @txRestoreChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore chat'**
+  String get txRestoreChat;
+
+  /// No description provided for @txArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get txArchive;
+
+  /// No description provided for @txGoalFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'goal {percent}% faster'**
+  String txGoalFaster(String percent);
+
+  /// No description provided for @txDayBelongsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} belongs to {event}. Pick another day.'**
+  String txDayBelongsTo(String day, String event);
+
+  /// No description provided for @txDayIsRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is a rest day in your plan.'**
+  String txDayIsRest(String day);
+
+  /// No description provided for @txDayHas.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} already has {count, plural, =1{1 session} other{{count} sessions}}.'**
+  String txDayHas(String day, int count);
+
+  /// No description provided for @txStepOnScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Step on your RENPHO scale and stay on until the reading appears.'**
+  String get txStepOnScale;
+
+  /// No description provided for @txBpRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure: minimum, maximum and average'**
+  String get txBpRange;
+
+  /// No description provided for @txDailyLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily load'**
+  String get txDailyLoad;
+
+  /// No description provided for @txWeekHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Week hours'**
+  String get txWeekHours;
+
+  /// No description provided for @txPrevWeekHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week hours'**
+  String get txPrevWeekHours;
+
+  /// No description provided for @txWeekKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Week distance (km)'**
+  String get txWeekKm;
+
+  /// No description provided for @txPrevWeekKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week distance (km)'**
+  String get txPrevWeekKm;
+
+  /// No description provided for @txActiveRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Active recovery'**
+  String get txActiveRecovery;
+
+  /// No description provided for @txHistorySince.
+  ///
+  /// In en, this message translates to:
+  /// **'History since {date}'**
+  String txHistorySince(String date);
+
+  /// No description provided for @txBuildingBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'building baseline'**
+  String get txBuildingBaseline;
+
+  /// No description provided for @txLoadPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My training load this week is {current} points{change}, last week it was {previous}. {question}, and which sessions drove it?'**
+  String txLoadPrompt(
+    String current,
+    String change,
+    String previous,
+    String question,
+  );
+
+  /// No description provided for @txSamePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% against the same point of last week'**
+  String txSamePoint(String percent);
+
+  /// No description provided for @tx5MinMax.
+  ///
+  /// In en, this message translates to:
+  /// **'5-minute max'**
+  String get tx5MinMax;
+
+  /// No description provided for @tx5MinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5-MIN MAX TEST — VO2MAX PACE'**
+  String get tx5MinTitle;
+
+  /// No description provided for @txLowDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'A low drift indicates that this steady effort is at or below your aerobic threshold.'**
+  String get txLowDrift;
+
+  /// No description provided for @txLt2Pace.
+  ///
+  /// In en, this message translates to:
+  /// **'LT2 pace'**
+  String get txLt2Pace;
+
+  /// No description provided for @txDaysAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day avg'**
+  String txDaysAvg(String days);
+
+  /// No description provided for @txWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} must be a whole number.'**
+  String txWholeNumber(String what);
+
+  /// No description provided for @txRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get txRecent;
+
+  /// No description provided for @txTrendAfterTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'A trend appears after two logged sessions with this exercise, equipment and load setup.'**
+  String get txTrendAfterTwo;
+
+  /// No description provided for @txSetsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 completed set} other{{count} completed sets}}'**
+  String txSetsCompleted(int count);
+
+  /// No description provided for @txTopLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'top {load}'**
+  String txTopLoad(String load);
+
+  /// No description provided for @txWarmups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} warm-up'**
+  String txWarmups(String count);
+
+  /// No description provided for @txDetailsUnaffected.
+  ///
+  /// In en, this message translates to:
+  /// **'The workout details above are unaffected.'**
+  String get txDetailsUnaffected;
+
+  /// No description provided for @txActivityUnaffected.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity itself is unaffected.'**
+  String get txActivityUnaffected;
+
+  /// No description provided for @txReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} reps'**
+  String txReps(String reps);
+
+  /// No description provided for @txRepsKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} reps known ({count} sets unknown)'**
+  String txRepsKnown(String reps, String count);
+
+  /// No description provided for @txTimedWork.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} timed work'**
+  String txTimedWork(String time);
+
+  /// No description provided for @txAvgRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Average rest {time} ({count} recorded)'**
+  String txAvgRest(String time, String count);
+
+  /// No description provided for @txComparedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with “{plan}”, chosen after the workout.'**
+  String txComparedWith(String plan);
+
+  /// No description provided for @txASavedWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'a saved workout'**
+  String get txASavedWorkout;
+
+  /// No description provided for @txAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get txAdded;
+
+  /// No description provided for @txPlanSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercises} exercises · {sets} working sets'**
+  String txPlanSummary(String exercises, String sets);
+
+  /// No description provided for @txSetsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 set is} other{{count} sets are}} not recorded. They stay unrecorded; finishing does not mark them as done.'**
+  String txSetsOpen(int count);
+
+  /// No description provided for @txSetsRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets recorded'**
+  String txSetsRecorded(String done, String total);
+
+  /// No description provided for @txExerciseSetOf.
+  ///
+  /// In en, this message translates to:
+  /// **'EXERCISE {exercise} · SET {set} OF {total}'**
+  String txExerciseSetOf(String exercise, String set, String total);
+
+  /// No description provided for @txDontTimeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t time this rest'**
+  String get txDontTimeRest;
+
+  /// No description provided for @txTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'target {value}'**
+  String txTarget(String value);
+
+  /// No description provided for @txPerSide.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps}/side'**
+  String txPerSide(String reps);
+
+  /// No description provided for @txEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{load} each'**
+  String txEach(String load);
+
+  /// No description provided for @txBetweenExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} between exercises'**
+  String txBetweenExercises(String time);
+
+  /// No description provided for @txBetweenRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} between rounds'**
+  String txBetweenRounds(String time);
+
+  /// No description provided for @txRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String txRounds(int count);
+
+  /// No description provided for @txLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time: {result}'**
+  String txLastTime(String result);
+
+  /// No description provided for @txOlderThan.
+  ///
+  /// In en, this message translates to:
+  /// **'older than {weeks} weeks'**
+  String txOlderThan(String weeks);
+
+  /// No description provided for @txSignInCoros.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Coros account to sync nightly HRV, resting HR, VO₂max and sleep stages.'**
+  String get txSignInCoros;
+
+  /// No description provided for @txPairHiloIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Hilo / Aktiia wristband via Bluetooth to sync raw blood pressure data directly from the pod.'**
+  String get txPairHiloIntro;
+
+  /// No description provided for @txPairH10Intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your Polar H10 chest strap for spot HRV readings before and after training, next to your overnight HRV.'**
+  String get txPairH10Intro;
+
+  /// No description provided for @txPairRenphoIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your RENPHO smart scale over Bluetooth to measure weight and body composition straight from the scale.'**
+  String get txPairRenphoIntro;
+
+  /// No description provided for @txSignInGarmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Garmin Connect account to import HRV, sleep, and activity data.'**
+  String get txSignInGarmin;
+
+  /// No description provided for @txGarminMfa.
+  ///
+  /// In en, this message translates to:
+  /// **'Garmin requires two-factor authentication. Check your Garmin Connect app or email for the verification code.'**
+  String get txGarminMfa;
+
+  /// No description provided for @txSignInSuunto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Suunto account to sync sleep, recovery, HRV and activity data.'**
+  String get txSignInSuunto;
+
+  /// No description provided for @txSignInHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Apple Health to automatically sync sleep, heart rate, HRV, steps, and SpO2.'**
+  String get txSignInHealth;
+
+  /// No description provided for @txSignInPolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Polar Flow account to sync sleep stages, nightly HRV, resting HR and workout data.'**
+  String get txSignInPolar;
+
+  /// No description provided for @txSignInRenpho.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Renpho account to import body weight and composition data.'**
+  String get txSignInRenpho;
+
+  /// No description provided for @txSignInHilo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your Hilo account to import continuous blood pressure data.'**
+  String get txSignInHilo;
+
+  /// No description provided for @txSleepStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep stages'**
+  String get txSleepStages;
+
+  /// No description provided for @txSleepStagesList.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep, REM, light, awake'**
+  String get txSleepStagesList;
+
+  /// No description provided for @txDailySteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily step count'**
+  String get txDailySteps;
+
+  /// No description provided for @txSpo2Breathing.
+  ///
+  /// In en, this message translates to:
+  /// **'SpO₂ & respiration'**
+  String get txSpo2Breathing;
+
+  /// No description provided for @txSpo2BreathingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood oxygen & breathing rate'**
+  String get txSpo2BreathingSub;
+
+  /// No description provided for @txBodyTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Body temperature'**
+  String get txBodyTemp;
+
+  /// No description provided for @txSkinTempDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Overnight skin temp delta'**
+  String get txSkinTempDelta;
+
+  /// No description provided for @txConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'{temperature} °C · {humidity}% humidity · {wind} km/h wind. {surface} · ascent {ascent} m · altitude {altitude} m.'**
+  String txConditions(
+    String temperature,
+    String humidity,
+    String wind,
+    String surface,
+    String ascent,
+    String altitude,
+  );
+
+  /// No description provided for @txGCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'g carbs'**
+  String get txGCarbs;
+
+  /// No description provided for @txMgSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'mg sodium'**
+  String get txMgSodium;
+
+  /// No description provided for @txMgCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'mg caffeine'**
+  String get txMgCaffeine;
+
+  /// No description provided for @txGProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'g protein'**
+  String get txGProtein;
+
+  /// No description provided for @txAllPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'All phases'**
+  String get txAllPhases;
+
+  /// No description provided for @txSavedPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'saved plan {rate} g/h'**
+  String txSavedPlan(String rate);
+
+  /// No description provided for @txEditLabelValues.
+  ///
+  /// In en, this message translates to:
+  /// **'edit label values'**
+  String get txEditLabelValues;
+
+  /// No description provided for @txGelCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gel carbohydrate g / serving'**
+  String get txGelCarbs;
+
+  /// No description provided for @txBottleSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle / flask size ml'**
+  String get txBottleSize;
+
+  /// No description provided for @txDrinkCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink carbohydrate g / full bottle (0 for water)'**
+  String get txDrinkCarbs;
+
+  /// No description provided for @txSweatRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured sweat ml/h in comparable conditions'**
+  String get txSweatRate;
+
+  /// No description provided for @txSweatSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured sweat sodium mg/L'**
+  String get txSweatSodium;
+
+  /// No description provided for @txMinutesAfterEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes after the workout ended'**
+  String txMinutesAfterEnd(String minutes);
+
+  /// No description provided for @txHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get txHideDetails;
+
+  /// No description provided for @txDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get txDetails;
+
+  /// No description provided for @txAssociation.
+  ///
+  /// In en, this message translates to:
+  /// **'Association: {how}'**
+  String txAssociation(String how);
+
+  /// No description provided for @txAssocAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'found automatically'**
+  String get txAssocAuto;
+
+  /// No description provided for @txAssocByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'set by you'**
+  String get txAssocByYou;
+
+  /// No description provided for @txAssocOneSide.
+  ///
+  /// In en, this message translates to:
+  /// **'one side only'**
+  String get txAssocOneSide;
+
+  /// No description provided for @txAssocUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'unclear (overlapping workouts)'**
+  String get txAssocUnclear;
+
+  /// No description provided for @txAssocNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get txAssocNone;
+
+  /// No description provided for @txNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'not assigned'**
+  String get txNotAssigned;
+
+  /// No description provided for @txTimeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'+{time} after'**
+  String txTimeAfter(String time);
+
+  /// No description provided for @txFromPlanSession.
+  ///
+  /// In en, this message translates to:
+  /// **'from your plan session'**
+  String get txFromPlanSession;
+
+  /// No description provided for @tx14Days.
+  ///
+  /// In en, this message translates to:
+  /// **'14 DAYS'**
+  String get tx14Days;
+
+  /// No description provided for @txReadingsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reading added} other{{count} readings added}}'**
+  String txReadingsAdded(int count);
+
+  /// No description provided for @txWrittenToHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} written to Apple Health'**
+  String txWrittenToHealth(String count);
+
+  /// No description provided for @txReadingsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reading} other{{count} readings}}, {from} to {to}'**
+  String txReadingsRange(int count, String from, String to);
+
+  /// No description provided for @txNewStored.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} new, {stored} already stored'**
+  String txNewStored(String added, String stored);
+
+  /// No description provided for @txSkippedImplausible.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped (implausible)'**
+  String txSkippedImplausible(String count);
+
+  /// No description provided for @txWeekView.
+  ///
+  /// In en, this message translates to:
+  /// **'Week view'**
+  String get txWeekView;
+
+  /// No description provided for @txListView.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get txListView;
+
+  /// No description provided for @txSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} samples'**
+  String txSamples(String count);
 }
 
 class _AppLocalizationsDelegate

@@ -43,10 +43,7 @@ class _ConnectRenphoBleScreenState
       accent: const Color(0xFF9C27B0),
       icon: Icons.monitor_weight_rounded,
       title: l.pairRenphoScale,
-      subtitle:
-          'Connect your RENPHO smart scale over Bluetooth to '
-          'measure weight and body composition straight from the '
-          'scale.',
+      subtitle: l.txPairRenphoIntro,
       info: l.stepOnTheScaleBefore,
       scanLabel: l.scanForScale,
       notFound: l.noScaleFoundStepOn,

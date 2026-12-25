@@ -105,7 +105,7 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
           ),
           const SizedBox(height: 10),
           LoadLegend(
-            '$days-day avg  ${valueText(average, 1)} $unit',
+            '${context.l10n.txDaysAvg('$days')}  ${valueText(average, 1)} $unit',
             mint.withValues(alpha: .65),
             line: true,
           ),

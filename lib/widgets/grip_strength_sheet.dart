@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/grip_strength_provider.dart';
 import 'app_widgets.dart';
+
 import 'package:fjelia_core/utils/decimal.dart';
 
 class GripStrengthSheet extends ConsumerStatefulWidget {
@@ -113,7 +114,7 @@ class _GripState extends ConsumerState<GripStrengthSheet> {
                         onPressed: () async {
                           if (await confirmAction(
                             context,
-                            'Delete measurement?',
+                            '${context.l10n.deleteMeasurement}?',
                             context.l10n.thisRemovesTheSelectedGrip,
                           )) {
                             if (context.mounted) {

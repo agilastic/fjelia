@@ -12609,4 +12609,540 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get blTipCalmDay => 'Planeia pausas hoje e come e bebe o suficiente.';
+
+  @override
+  String txAvgSpeed(String speed) {
+    return '$speed km/h em média';
+  }
+
+  @override
+  String txAvgPace(String pace) {
+    return '$pace em média';
+  }
+
+  @override
+  String txAvgPaceFlat(String pace, String flat) {
+    return '$pace em média, $flat em plano';
+  }
+
+  @override
+  String txExample(String value) {
+    return 'p. ex. $value';
+  }
+
+  @override
+  String txExampleOptional(String value) {
+    return 'p. ex. $value (opcional)';
+  }
+
+  @override
+  String get txGoalATime => 'Um tempo';
+
+  @override
+  String txRestored(String activities, String sessions, String workouts) {
+    return '$activities atividades · $sessions sessões planeadas · $workouts treinos agendados';
+  }
+
+  @override
+  String get txSingleSession => '1 — Uma sessão';
+
+  @override
+  String get txDoubleDay => '2 — Dia duplo possível';
+
+  @override
+  String txLast12Weeks(String average, String peak) {
+    return 'As tuas últimas 12 semanas: $average h em média, semana mais intensa $peak h.';
+  }
+
+  @override
+  String txFarAbove(String hours) {
+    return '$hours h está muito acima disso; o plano parte do que fazes e ficará abaixo.';
+  }
+
+  @override
+  String get txGenerating => 'A gerar treinos…';
+
+  @override
+  String get txRebuildSchedule =>
+      'Substituir os treinos futuros e refazê-los com o teu horário atual?';
+
+  @override
+  String txRebuildGoal(String goal) {
+    return 'Substituir os treinos futuros e refazê-los para $goal com o teu horário atual?';
+  }
+
+  @override
+  String txRebuildGoals(String goal, String count) {
+    return 'Substituir os treinos futuros e refazê-los para $goal e os teus outros objetivos ($count) com o teu horário atual?';
+  }
+
+  @override
+  String get txRecoveryEasy => 'Recuperação / Leve';
+
+  @override
+  String get txDeleteChatQ => 'Eliminar a conversa?';
+
+  @override
+  String get txDeleteChatBody =>
+      'Esta conversa e as suas mensagens são eliminadas apenas neste dispositivo.';
+
+  @override
+  String get txDeleteChat => 'Eliminar conversa';
+
+  @override
+  String get txArchiveChat => 'Arquivar conversa';
+
+  @override
+  String get txRestoreChat => 'Restaurar conversa';
+
+  @override
+  String get txArchive => 'Arquivo';
+
+  @override
+  String txGoalFaster(String percent) {
+    return 'objetivo $percent% mais rápido';
+  }
+
+  @override
+  String txDayBelongsTo(String day, String event) {
+    return '$day está reservado para $event. Escolhe outro dia.';
+  }
+
+  @override
+  String txDayIsRest(String day) {
+    return '$day é um dia de descanso no teu plano.';
+  }
+
+  @override
+  String txDayHas(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessões',
+      one: '1 sessão',
+    );
+    return '$day já tem $_temp0.';
+  }
+
+  @override
+  String get txStepOnScale =>
+      'Sobe para a balança RENPHO e fica até o valor aparecer.';
+
+  @override
+  String get txBpRange => 'Pressão arterial: mínimo, máximo e média';
+
+  @override
+  String get txDailyLoad => 'Carga diária';
+
+  @override
+  String get txWeekHours => 'Horas esta semana';
+
+  @override
+  String get txPrevWeekHours => 'Horas na semana passada';
+
+  @override
+  String get txWeekKm => 'Distância esta semana (km)';
+
+  @override
+  String get txPrevWeekKm => 'Distância na semana passada (km)';
+
+  @override
+  String get txActiveRecovery => 'Recuperação ativa';
+
+  @override
+  String txHistorySince(String date) {
+    return 'Histórico desde $date';
+  }
+
+  @override
+  String get txBuildingBaseline => 'a criar a base';
+
+  @override
+  String txLoadPrompt(
+    String current,
+    String change,
+    String previous,
+    String question,
+  ) {
+    return 'A minha carga de treino esta semana é de $current pontos$change, na semana passada foi de $previous. $question, e que sessões a causaram?';
+  }
+
+  @override
+  String txSamePoint(String percent) {
+    return '$percent% face ao mesmo momento da semana passada';
+  }
+
+  @override
+  String get tx5MinMax => '5 minutos no máximo';
+
+  @override
+  String get tx5MinTitle => 'TESTE MÁX. 5 MIN — RITMO VO2MAX';
+
+  @override
+  String get txLowDrift =>
+      'Uma deriva baixa indica que este esforço constante está no teu limiar aeróbio ou abaixo.';
+
+  @override
+  String get txLt2Pace => 'Ritmo LT2';
+
+  @override
+  String txDaysAvg(String days) {
+    return 'média de $days dias';
+  }
+
+  @override
+  String txWholeNumber(String what) {
+    return '$what: introduz um número inteiro.';
+  }
+
+  @override
+  String get txRecent => 'Recente';
+
+  @override
+  String get txTrendAfterTwo =>
+      'A tendência aparece após duas sessões registadas com este exercício, equipamento e tipo de carga.';
+
+  @override
+  String txSetsCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séries concluídas',
+      one: '1 série concluída',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String txTopLoad(String load) {
+    return 'máx. $load';
+  }
+
+  @override
+  String txWarmups(String count) {
+    return '$count de aquecimento';
+  }
+
+  @override
+  String get txDetailsUnaffected =>
+      'Os detalhes do treino acima não são afetados.';
+
+  @override
+  String get txActivityUnaffected => 'A atividade em si não é afetada.';
+
+  @override
+  String txReps(String reps) {
+    return '$reps reps';
+  }
+
+  @override
+  String txRepsKnown(String reps, String count) {
+    return '$reps reps conhecidas ($count séries desconhecidas)';
+  }
+
+  @override
+  String txTimedWork(String time) {
+    return '$time de trabalho por tempo';
+  }
+
+  @override
+  String txAvgRest(String time, String count) {
+    return 'Descanso médio $time ($count registados)';
+  }
+
+  @override
+  String txComparedWith(String plan) {
+    return 'Comparado com “$plan”, escolhido após o treino.';
+  }
+
+  @override
+  String get txASavedWorkout => 'um treino guardado';
+
+  @override
+  String get txAdded => 'Adicionado';
+
+  @override
+  String txPlanSummary(String exercises, String sets) {
+    return '$exercises exercícios · $sets séries de trabalho';
+  }
+
+  @override
+  String txSetsOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séries não estão registadas',
+      one: '1 série não está registada',
+    );
+    return '$_temp0. Continuam assim; terminar não as marca como feitas.';
+  }
+
+  @override
+  String txSetsRecorded(String done, String total) {
+    return '$done de $total séries registadas';
+  }
+
+  @override
+  String txExerciseSetOf(String exercise, String set, String total) {
+    return 'EXERCÍCIO $exercise · SÉRIE $set DE $total';
+  }
+
+  @override
+  String get txDontTimeRest => 'Não cronometrar este descanso';
+
+  @override
+  String txTarget(String value) {
+    return 'objetivo $value';
+  }
+
+  @override
+  String txPerSide(String reps) {
+    return '$reps/lado';
+  }
+
+  @override
+  String txEach(String load) {
+    return '$load cada';
+  }
+
+  @override
+  String txBetweenExercises(String time) {
+    return '$time entre exercícios';
+  }
+
+  @override
+  String txBetweenRounds(String time) {
+    return '$time entre rondas';
+  }
+
+  @override
+  String txRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rondas',
+      one: '1 ronda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String txLastTime(String result) {
+    return 'Última vez: $result';
+  }
+
+  @override
+  String txOlderThan(String weeks) {
+    return 'há mais de $weeks semanas';
+  }
+
+  @override
+  String get txSignInCoros =>
+      'Inicia sessão com a tua conta Coros para sincronizar a VFC noturna, a FC em repouso, o VO₂max e as fases do sono.';
+
+  @override
+  String get txPairHiloIntro =>
+      'Liga a tua pulseira Hilo / Aktiia por Bluetooth para sincronizar os dados brutos da pressão arterial diretamente do pod.';
+
+  @override
+  String get txPairH10Intro =>
+      'Usa a tua banda Polar H10 para medir a VFC antes e depois do treino, além da VFC noturna.';
+
+  @override
+  String get txPairRenphoIntro =>
+      'Liga a tua balança RENPHO por Bluetooth para obter o peso e a composição corporal diretamente da balança.';
+
+  @override
+  String get txSignInGarmin =>
+      'Inicia sessão com a tua conta Garmin Connect para importar a VFC, o sono e as atividades.';
+
+  @override
+  String get txGarminMfa =>
+      'A Garmin exige autenticação de dois fatores. Encontras o código na app Garmin Connect ou no teu e-mail.';
+
+  @override
+  String get txSignInSuunto =>
+      'Inicia sessão com a tua conta Suunto para sincronizar o sono, a recuperação, a VFC e as atividades.';
+
+  @override
+  String get txSignInHealth =>
+      'Liga a Saúde da Apple para sincronizar automaticamente o sono, a frequência cardíaca, a VFC, os passos e a SpO₂.';
+
+  @override
+  String get txSignInPolar =>
+      'Inicia sessão com a tua conta Polar Flow para sincronizar as fases do sono, a VFC noturna, a FC em repouso e os treinos.';
+
+  @override
+  String get txSignInRenpho =>
+      'Inicia sessão com a tua conta Renpho para importar o peso e a composição corporal.';
+
+  @override
+  String get txSignInHilo =>
+      'Inicia sessão com a tua conta Hilo para importar os dados contínuos da pressão arterial.';
+
+  @override
+  String get txSleepStages => 'Fases do sono';
+
+  @override
+  String get txSleepStagesList => 'Profundo, REM, leve, acordado';
+
+  @override
+  String get txDailySteps => 'Passos por dia';
+
+  @override
+  String get txSpo2Breathing => 'SpO₂ e respiração';
+
+  @override
+  String get txSpo2BreathingSub =>
+      'Oxigénio no sangue e frequência respiratória';
+
+  @override
+  String get txBodyTemp => 'Temperatura corporal';
+
+  @override
+  String get txSkinTempDelta => 'Variação noturna da temperatura da pele';
+
+  @override
+  String txConditions(
+    String temperature,
+    String humidity,
+    String wind,
+    String surface,
+    String ascent,
+    String altitude,
+  ) {
+    return '$temperature °C · humidade $humidity% · vento $wind km/h. $surface · subida $ascent m · altitude $altitude m.';
+  }
+
+  @override
+  String get txGCarbs => 'g de hidratos';
+
+  @override
+  String get txMgSodium => 'mg de sódio';
+
+  @override
+  String get txMgCaffeine => 'mg de cafeína';
+
+  @override
+  String get txGProtein => 'g de proteína';
+
+  @override
+  String get txAllPhases => 'Todas as fases';
+
+  @override
+  String txSavedPlan(String rate) {
+    return 'plano guardado $rate g/h';
+  }
+
+  @override
+  String get txEditLabelValues => 'introduz os valores do rótulo';
+
+  @override
+  String get txGelCarbs => 'Hidratos do teu gel, g / dose';
+
+  @override
+  String get txBottleSize => 'Tamanho da garrafa, ml';
+
+  @override
+  String get txDrinkCarbs =>
+      'Hidratos da bebida, g / garrafa cheia (0 para água)';
+
+  @override
+  String get txSweatRate => 'Suor medido, ml/h em condições comparáveis';
+
+  @override
+  String get txSweatSodium => 'Sódio medido no suor, mg/l';
+
+  @override
+  String txMinutesAfterEnd(String minutes) {
+    return '$minutes minutos depois do fim do treino';
+  }
+
+  @override
+  String get txHideDetails => 'Ocultar detalhes';
+
+  @override
+  String get txDetails => 'Detalhes';
+
+  @override
+  String txAssociation(String how) {
+    return 'Associação: $how';
+  }
+
+  @override
+  String get txAssocAuto => 'encontrada automaticamente';
+
+  @override
+  String get txAssocByYou => 'definida por ti';
+
+  @override
+  String get txAssocOneSide => 'só uma medição';
+
+  @override
+  String get txAssocUnclear => 'pouco clara (treinos sobrepostos)';
+
+  @override
+  String get txAssocNone => 'nenhuma';
+
+  @override
+  String get txNotAssigned => 'não associada';
+
+  @override
+  String txTimeAfter(String time) {
+    return '+$time depois';
+  }
+
+  @override
+  String get txFromPlanSession => 'da tua sessão planeada';
+
+  @override
+  String get tx14Days => '14 DIAS';
+
+  @override
+  String txReadingsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medições adicionadas',
+      one: '1 medição adicionada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String txWrittenToHealth(String count) {
+    return '$count escritas na Saúde da Apple';
+  }
+
+  @override
+  String txReadingsRange(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medições',
+      one: '1 medição',
+    );
+    return '$_temp0, de $from a $to';
+  }
+
+  @override
+  String txNewStored(String added, String stored) {
+    return '$added novas, $stored já guardadas';
+  }
+
+  @override
+  String txSkippedImplausible(String count) {
+    return '$count ignoradas (implausíveis)';
+  }
+
+  @override
+  String get txWeekView => 'Vista de semana';
+
+  @override
+  String get txListView => 'Vista de lista';
+
+  @override
+  String txSamples(String count) {
+    return '$count amostras';
+  }
 }

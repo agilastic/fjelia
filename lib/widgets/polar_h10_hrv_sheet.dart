@@ -512,7 +512,7 @@ class _HrvState extends ConsumerState<PolarH10HrvSheet>
           ],
           if (connected || running)
             Text(
-              'Heart rate: ${lastPacket?.bpm ?? '—'} bpm',
+              '${context.l10n.heartRate3}: ${lastPacket?.bpm ?? '—'} bpm',
               style: const TextStyle(fontSize: 20),
             ),
           if (running)

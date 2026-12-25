@@ -13,9 +13,11 @@ import '../../providers/week_start_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../services/race_goal_service.dart';
 import '../../db/database.dart' show RaceGoal;
+
 import 'package:fjelia_core/models/race_profile.dart';
 import 'package:fjelia_core/utils/decimal.dart';
 import 'package:fjelia_core/utils/target_time.dart';
+
 import '../../providers/media_provider.dart';
 import '../../providers/race_library_provider.dart';
 import '../../services/race_library.dart';
@@ -202,14 +204,14 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
       targetSeconds: seconds,
     );
     if (profile.isRide) {
-      return '${profile.goalSpeedKmh!.fixed(1)} km/h on average';
+      return context.l10n.txAvgSpeed(profile.goalSpeedKmh!.fixed(1));
     }
     final pace = formatPace(profile.goalPaceSecPerKm!);
     final flat = profile.flatEquivalentPaceSecPerKm!;
     return profile.climbPerKm == null ||
             (profile.goalPaceSecPerKm! - flat).abs() < 3
-        ? '$pace on average'
-        : '$pace on average, ${formatPace(flat)} on the flat';
+        ? context.l10n.txAvgPace(pace)
+        : context.l10n.txAvgPaceFlat(pace, formatPace(flat));
   }
 
   @override
@@ -305,7 +307,7 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
                   label(context.l10n.raceName),
                   _RaceNameField(
                     controller: name,
-                    decoration: decoration('e.g. UTMB 2027'),
+                    decoration: decoration(context.l10n.txExample('UTMB 2027')),
                     enabled: !saving,
                     onPicked: _fillFromLibrary,
                   ),
@@ -428,7 +430,11 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
                       style: TextStyle(fontSize: 12, color: fjInk70),
                     ),
                   ),
-                  number(elevation, 'e.g. 2400 (optional)', optional: true),
+                  number(
+                    elevation,
+                    context.l10n.txExampleOptional('2400'),
+                    optional: true,
+                  ),
                   label(context.l10n.targetTime),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -441,7 +447,9 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
                     controller: target,
                     keyboardType: TextInputType.text,
                     onChanged: (_) => setState(() {}),
-                    decoration: decoration('e.g. 3:30:00 (optional)'),
+                    decoration: decoration(
+                      context.l10n.txExampleOptional('3:30:00'),
+                    ),
                     style: const TextStyle(fontSize: 14),
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) return null;
@@ -553,7 +561,7 @@ class _RaceEditorState extends ConsumerState<RaceGoalEditor> {
                       {
                         null: context.l10n.notSaid,
                         'finish': context.l10n.finish,
-                        'performance': 'A time',
+                        'performance': context.l10n.txGoalATime,
                       },
                       ambition,
                       (v) => setState(() => ambition = v),

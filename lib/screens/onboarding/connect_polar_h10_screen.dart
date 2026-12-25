@@ -21,9 +21,7 @@ class ConnectPolarH10Screen extends ConsumerWidget {
       accent: const Color(0xFFFF5A5F),
       icon: Icons.monitor_heart_outlined,
       title: l.pairPolarH10,
-      subtitle:
-          'Use your Polar H10 chest strap for spot HRV readings '
-          'before and after training, next to your overnight HRV.',
+      subtitle: l.txPairH10Intro,
       info: l.wearTheStrapWithMoist2,
       scanLabel: l.scanForPolarH10,
       notFound: l.noPolarH10FoundWear2,

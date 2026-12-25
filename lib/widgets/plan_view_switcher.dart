@@ -25,8 +25,12 @@ class PlanViewSwitcher extends ConsumerWidget {
         children: [
           for (final item in [
             ('month', context.l10n.monthView, Icons.calendar_month_rounded),
-            ('week', 'Week view', Icons.view_week_rounded),
-            ('list', 'List view', Icons.format_list_bulleted_rounded),
+            ('week', context.l10n.txWeekView, Icons.view_week_rounded),
+            (
+              'list',
+              context.l10n.txListView,
+              Icons.format_list_bulleted_rounded,
+            ),
           ])
             Semantics(
               selected: view == item.$1,

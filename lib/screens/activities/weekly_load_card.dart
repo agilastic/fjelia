@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/load_text.dart';
 import '../planner/plan_week_agenda.dart' show sportLabel;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/day_data_provider.dart';
@@ -15,8 +16,10 @@ import '../ai_coach/ai_coach_screen.dart';
 import 'activities_screen.dart';
 import 'load_visuals.dart';
 import '../../theme/activity_colors.dart' show activitySportIcon;
+
 import 'package:fjelia_core/models/week_progress.dart';
 import 'package:fjelia_core/utils/week.dart';
+
 import '../../providers/week_start_provider.dart';
 
 class WeeklyLoadCard extends ConsumerStatefulWidget {
@@ -269,18 +272,19 @@ class _WeeklyLoadState extends ConsumerState<WeeklyLoadCard> {
                 icon: const Icon(Icons.chat_bubble_outline, size: 16),
                 label: Text(
                   change != null && change < 0
-                      ? 'What explains this drop?'
+                      ? '${context.l10n.whatExplainsThisDrop}?'
                       : context.l10n.whatExplainsThisRise,
                 ),
                 onPressed: () => openCoachTab(
                   context,
-                  prompt:
-                      'My training load this week is ${valueText(current)} points'
-                      '${progress.inProgress ? ' so far' : ''}, last week it was '
-                      '${valueText(previous)}'
-                      '${change == null ? '' : ' (${change.round()}% against the same point of last week)'}. '
-                      '${change != null && change < 0 ? context.l10n.whatExplainsThisDrop : context.l10n.whatExplainsThisRise2}, '
-                      'and which sessions drove it?',
+                  prompt: context.l10n.txLoadPrompt(
+                    valueText(current),
+                    '${progress.inProgress ? ' ${context.l10n.loadSoFarParen}' : ''}${change == null ? '' : ' (${context.l10n.txSamePoint('${change.round()}')})'}',
+                    valueText(previous),
+                    change != null && change < 0
+                        ? context.l10n.whatExplainsThisDrop
+                        : context.l10n.whatExplainsThisRise2,
+                  ),
                 ),
               ),
             ),

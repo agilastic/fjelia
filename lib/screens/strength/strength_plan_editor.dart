@@ -472,8 +472,8 @@ class _PlanEditorState extends ConsumerState<StrengthPlanEditor>
             const SizedBox(height: 12),
             if (!plan.isEmpty) ...[
               Text(
-                '${summary.exercises} exercises · ${summary.workingSets} working sets'
-                '${summary.warmupSets > 0 ? ' · ${summary.warmupSets} warm-up' : ''}',
+                '${context.l10n.txPlanSummary('${summary.exercises}', '${summary.workingSets}')}'
+                '${summary.warmupSets > 0 ? ' · ${context.l10n.txWarmups('${summary.warmupSets}')}' : ''}',
                 style: TextStyle(fontSize: 12, color: fjInk70),
               ),
               const SizedBox(height: 12),

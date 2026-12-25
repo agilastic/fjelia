@@ -442,9 +442,9 @@ class TrainingTab extends ConsumerWidget {
                 ),
               ),
               SettingsSegments(
-                values: const {
-                  '1': '1 — Single session',
-                  '2': '2 — Double day possible',
+                values: {
+                  '1': context.l10n.txSingleSession,
+                  '2': context.l10n.txDoubleDay,
                 },
                 selected: '${p.maxSessionsPerDay}',
                 color: Colors.orange,
@@ -528,9 +528,14 @@ class TrainingTab extends ConsumerWidget {
                   return Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
-                      'Your last 12 weeks: ${valueText(recent.average)} h on average, '
-                      'busiest week ${valueText(recent.peak)} h.'
-                      '${far ? ' ${valueText(p.hoursPerWeek)} h is far above that; the plan builds up from what you do and will stay below it.' : ''}',
+                      [
+                        context.l10n.txLast12Weeks(
+                          valueText(recent.average),
+                          valueText(recent.peak),
+                        ),
+                        if (far)
+                          context.l10n.txFarAbove(valueText(p.hoursPerWeek)),
+                      ].join(' '),
                       style: TextStyle(
                         fontSize: 11,
                         color: far ? Colors.orangeAccent : muted,
@@ -618,7 +623,7 @@ class TrainingTab extends ConsumerWidget {
                   : const Icon(Icons.refresh, size: 20),
               label: Text(
                 generation.isLoading
-                    ? 'Generating workouts…'
+                    ? context.l10n.txGenerating
                     : context.l10n.regenerateWorkouts,
               ),
             ),
@@ -688,11 +693,10 @@ Future<void> generateTrainingPlan(BuildContext context, WidgetRef ref) async {
         context,
         context.l10n.regenerateWorkouts2,
         goal == null
-            ? 'Replace future workouts and rebuild them using your current '
-                  'schedule?'
-            : 'Replace future workouts and rebuild toward ${goal.name}'
-                  '${others > 0 ? ' and your $others other goal${others == 1 ? '' : 's'}' : ''}'
-                  ' using your current schedule?',
+            ? context.l10n.txRebuildSchedule
+            : others > 0
+            ? context.l10n.txRebuildGoals(goal.name, '$others')
+            : context.l10n.txRebuildGoal(goal.name),
       )) {
     return;
   }

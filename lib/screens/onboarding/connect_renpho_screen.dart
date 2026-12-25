@@ -20,9 +20,7 @@ class ConnectRenphoScreen extends ConsumerWidget {
       accent: const Color(0xFF9C27B0),
       icon: Icons.monitor_weight_rounded,
       title: l.connectRenpho,
-      subtitle:
-          'Sign in with your Renpho account to import body '
-          'weight and composition data.',
+      subtitle: l.txSignInRenpho,
       info: l.renphoCredentialsAreStoredEncrypted,
       connectLabel: l.connectRenpho,
       step: 6,

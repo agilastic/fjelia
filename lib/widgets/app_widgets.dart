@@ -699,7 +699,7 @@ class HistoryChart extends StatelessWidget {
     final clean = points.where((p) => p.value.isFinite).toList()
       ..sort((a, b) => a.at.compareTo(b.at));
     if (clean.isEmpty) {
-      return const EmptyState('No measurements in this period');
+      return EmptyState(context.l10n.noMeasurementsInThisPeriod);
     }
     final axisSpan = minY != null && maxY != null ? maxY! - minY! : null;
     final axisDigits = axisSpan == null
