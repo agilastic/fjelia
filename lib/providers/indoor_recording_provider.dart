@@ -353,6 +353,11 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     bool? preferExternal,
     bool? automaticPower,
   }) {
+    _publishLater?.cancel();
+    _publishLater = null;
+    _sincePublished
+      ..reset()
+      ..start();
     final at = DateTime.now().toUtc();
     final live = _capture?.live(at) ?? _freshEquipment(at);
     if (_capture == null && (preferExternal ?? state.preferExternal)) {
@@ -387,6 +392,24 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       reconnecting: _reconnecting,
       autoPaused: _autoPaused,
     );
+  }
+
+  final _sincePublished = Stopwatch();
+  Timer? _publishLater;
+
+  /// A machine's packet: shown at most twice a second. A rowing monitor
+  /// sends many, and each redrew the whole recording screen, for an hour on
+  /// end. The newest of those in between follows.
+  void _publishLive() {
+    const every = Duration(milliseconds: 500);
+    final wait = every - _sincePublished.elapsed;
+    if (!_sincePublished.isRunning || wait <= Duration.zero) {
+      _publish();
+    } else {
+      _publishLater ??= Timer(wait, () {
+        if (mounted) _publish();
+      });
+    }
   }
 
   Map<String, num> _freshEquipment(DateTime at) => {
@@ -430,7 +453,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
           recording: state.phase == IndoorPhase.recording,
         );
         unawaited(_tick());
-        _publish();
+        _publishLive();
       });
       _status = service.status.listen((status) {
         if (status == 'disconnected') {
@@ -1533,6 +1556,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   }
 
   Future<void> _closeDevices({bool stopEcg = true}) async {
+    _publishLater?.cancel();
+    _publishLater = null;
     _awake?.cancel();
     _sensorRetry?.cancel();
     _sensorRetry = null;

@@ -78,33 +78,33 @@ dependencies:
   fjelia_core:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_core
   fjelia_data:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_data
   fjelia_sync:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_sync
   # Flutter widgets and platform actions shared with the desktop app.
   fjelia_ui:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_ui
   fjelia_views:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_views
   fjelia_service_api:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_service_api
   # Stub without Aktiia / Hilo. Private builds override this with the real
   # package, see pubspec_overrides.yaml (git-ignored) and the README.
@@ -193,6 +193,10 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 dependency_overrides:
+  # 1.34.5 looking for a new packet size only just after a connection (iOS):
+  # its timer woke the processor 40 times a second for as long as the app ran.
+  flutter_blue_plus:
+    path: third_party/flutter_blue_plus
   # Patched for the Xcode 27 SDK (non-exhaustive Transcript switches).
   foundation_models_framework:
     path: third_party/foundation_models_framework

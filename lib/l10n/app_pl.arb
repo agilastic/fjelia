@@ -6376,5 +6376,9 @@
   "gymCorrectDuration": "Popraw czas trwania",
   "gymCorrectDurationHint": "Trening zakończył się o {time}. To się nie zmienia; przesuwa się początek.",
   "gymMinutes": "Minuty",
-  "gymMinutesRange": "Wpisz od 1 do 600 minut."
+  "gymMinutesRange": "Wpisz od 1 do 600 minut.",
+  "vo2maxWatch": "Zegarek {value}",
+  "vo2maxOwnRuns": "Fjelia sama oblicza tę wartość z tętna i prędkości podczas {count} równych biegów z ostatnich czterech miesięcy. Prawdopodobny zakres: {low}–{high}. Użyte tętno maksymalne: {hr} bpm.",
+  "vo2maxOwnRides": "Fjelia sama oblicza tę wartość z tętna i zmierzonej mocy podczas {count} równych jazd z ostatnich czterech miesięcy. Prawdopodobny zakres: {low}–{high}. Użyte tętno maksymalne: {hr} bpm.",
+  "vo2maxFromWatch": "Ta wartość pochodzi z Twojego zegarka. Fjelia obliczy własną, gdy będzie mieć pięć równych treningów z tętnem, a na rowerze także z miernikiem mocy."
 }

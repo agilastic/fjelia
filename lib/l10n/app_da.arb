@@ -5213,5 +5213,9 @@
   "gymCorrectDuration": "Ret varighed",
   "gymCorrectDurationHint": "Træningen sluttede kl. {time}. Det står fast; starten flyttes.",
   "gymMinutes": "Minutter",
-  "gymMinutesRange": "Indtast 1 til 600 minutter."
+  "gymMinutesRange": "Indtast 1 til 600 minutter.",
+  "vo2maxWatch": "Ur {value}",
+  "vo2maxOwnRuns": "Fjelia beregner selv værdien ud fra puls og fart på {count} jævne løbeture i de seneste fire måneder. Sandsynligt område: {low}–{high}. Anvendt makspuls: {hr} bpm.",
+  "vo2maxOwnRides": "Fjelia beregner selv værdien ud fra puls og målt effekt på {count} jævne cykelture i de seneste fire måneder. Sandsynligt område: {low}–{high}. Anvendt makspuls: {hr} bpm.",
+  "vo2maxFromWatch": "Denne værdi kommer fra dit ur. Fjelia beregner sin egen, når den har fem jævne træninger med puls, for cykling også med wattmåler."
 }

@@ -65,15 +65,10 @@ Future<void> _refreshDayStrain(AppDatabase db, DateTime start) async {
   final day = DateTime(local.year, local.month, local.day);
   final score = await db.getScoreForDate(day);
   if (score == null) return;
-  final remaining =
-      await (db.select(db.activityRecords)..where(
-            (t) =>
-                t.startDate.isBiggerOrEqualValue(day) &
-                t.startDate.isSmallerThanValue(
-                  DateTime(day.year, day.month, day.day + 1),
-                ),
-          ))
-          .get();
+  final remaining = await db.activitiesWithoutSeries(
+    from: day,
+    before: DateTime(day.year, day.month, day.day + 1),
+  );
   await (db.update(
     db.dayScoreRecords,
   )..where((t) => t.date.equals(score.date))).write(
@@ -136,11 +131,10 @@ final activityWithSeriesProvider = FutureProvider.autoDispose
 final oldestActivityProvider = FutureProvider<DateTime?>((ref) async {
   ref.watch(syncStatusListenerProvider);
   final db = ref.watch(databaseProvider);
-  return (await (db.select(db.activityRecords)
-            ..orderBy([(t) => OrderingTerm(expression: t.startDate)])
-            ..limit(1))
-          .getSingleOrNull())
-      ?.startDate;
+  final t = db.activityRecords;
+  final first = t.startDate.min();
+  final row = await (db.selectOnly(t)..addColumns([first])).getSingle();
+  return row.read(first);
 });
 
 void _activitiesChanged(Ref ref) {

@@ -37,6 +37,7 @@ import 'providers/hrv_reminder_provider.dart';
 import 'providers/hrv_training_provider.dart';
 import 'providers/missed_workout_provider.dart';
 import 'providers/plan_proposal_provider.dart';
+import 'providers/load_log_provider.dart';
 import 'providers/recording_live_activity.dart';
 import 'providers/spoken_splits.dart';
 import 'providers/polar_provider.dart' show polarPushServiceProvider;
@@ -220,6 +221,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       ref.read(recordingLiveActivityProvider);
       // Its kilometre times, read aloud.
       ref.read(spokenSplitsProvider);
+      // What the app costs, minute by minute, kept on the phone.
+      ref.read(loadLogProvider);
     });
   }
 

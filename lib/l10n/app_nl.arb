@@ -6376,5 +6376,9 @@
   "gymCorrectDuration": "Duur corrigeren",
   "gymCorrectDurationHint": "De training eindigde om {time}. Dat blijft zo; het begin verschuift.",
   "gymMinutes": "Minuten",
-  "gymMinutesRange": "Voer 1 tot 600 minuten in."
+  "gymMinutesRange": "Voer 1 tot 600 minuten in.",
+  "vo2maxWatch": "Horloge {value}",
+  "vo2maxOwnRuns": "Fjelia berekent deze waarde zelf uit hartslag en snelheid van {count} gelijkmatige loopsessies in de laatste vier maanden. Waarschijnlijk bereik: {low}–{high}. Gebruikte maximale hartslag: {hr} bpm.",
+  "vo2maxOwnRides": "Fjelia berekent deze waarde zelf uit hartslag en gemeten vermogen van {count} gelijkmatige ritten in de laatste vier maanden. Waarschijnlijk bereik: {low}–{high}. Gebruikte maximale hartslag: {hr} bpm.",
+  "vo2maxFromWatch": "Deze waarde komt van je horloge. Fjelia berekent een eigen waarde zodra er vijf gelijkmatige sessies met hartslag zijn, voor fietsen ook met vermogensmeter."
 }

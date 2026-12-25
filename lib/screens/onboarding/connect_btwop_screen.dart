@@ -213,7 +213,9 @@ class _ConnectBtwopScreenState extends ConsumerState<ConnectBtwopScreen> {
                           )
                         : l10n.bpBtwop247Hint,
                   ),
-                  value: pulse.active,
+                  value:
+                      ref.watch(btwopPulseWantedProvider).valueOrNull ??
+                      pulse.active,
                   onChanged: (on) => on
                       ? ref.read(btwopPulseProvider.notifier).start()
                       : ref.read(btwopPulseProvider.notifier).stop(),

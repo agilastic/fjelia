@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/hrv_pair_assessment.dart';
 import 'package:fjelia_core/models/hrv_training_episode.dart';
 import 'package:fjelia_core/services/hrv/hrv_comparison_service.dart';
 import 'package:fjelia_core/services/hrv/hrv_timing_policy.dart';
+
 import '../services/hrv/hrv_training_service.dart';
 import 'database_provider.dart';
 import 'spot_hrv_provider.dart';
@@ -169,7 +171,7 @@ final episodeActivityProvider = FutureProvider.family<ActivityRecord?, String>((
     episodeActivityIdProvider(episodeId).future,
   );
   if (activityId == null) return null;
-  return ref.watch(databaseProvider).getActivityById(activityId);
+  return ref.watch(databaseProvider).activityWithoutSeries(activityId);
 });
 
 /// How to open the capture sheet for the post measurement of an episode: the

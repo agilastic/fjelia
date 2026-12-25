@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../db/database.dart';
 import 'hr_zone_history.dart';
+
 import 'package:fjelia_core/services/hr_zone_model.dart';
 
 /// Recomputes activities' time-in-zone from HR samples with the zones in
@@ -22,23 +23,24 @@ class ZoneRecalculationService {
     required HrZoneBook book,
     required DateTime since,
   }) async {
-    final rows = await (_db.select(
-      _db.activityRecords,
-    )..where((t) => t.startDate.isBiggerOrEqualValue(since))).get();
+    final rows = await _db.activitiesWithoutSeries(from: since);
     var updated = 0;
     for (final a in rows) {
       final t = a.type.toLowerCase();
       if (t.contains('swim')) continue; // wrist HR in water is unreliable
       final floors = book.forActivity(a.type, a.startDate);
       if (floors == null) continue;
+      // One workout's samples at a time: after a zone change this goes over
+      // more than a year.
+      final samples = await _db.activitySamples(a.activityId);
       final activeSamples = {'ftms', 'manual_recording'}.contains(a.source);
       var zones = activeSamples
           ? zonePercentFromActiveSamples(
-              a.metricsJson,
+              samples,
               floors,
               a.durationSeconds.toDouble(),
             )
-          : zonePercentFromSamples(a.metricsJson, floors);
+          : zonePercentFromSamples(samples, floors);
       if (zones == null && !activeSamples) {
         final hr = await _db.getHeartRateSamples(
           a.startDate,

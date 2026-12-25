@@ -6,7 +6,9 @@ import 'package:intl/intl.dart';
 import '../db/database.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/plan_text.dart';
+
 import 'package:fjelia_core/services/season/season_report.dart';
+
 import '../theme/activity_colors.dart';
 
 /// The season by weeks, for the Pro season analysis and race plan: what was
@@ -57,13 +59,10 @@ Future<List<String>> seasonWeekLines(
     monday.day + 7 * planWeeks,
   );
 
-  final activities =
-      await (db.select(db.activityRecords)..where(
-            (t) =>
-                t.startDate.isBiggerOrEqualValue(historyFrom) &
-                t.startDate.isSmallerThanValue(monday),
-          ))
-          .get();
+  final activities = await db.activitiesWithoutSeries(
+    from: historyFrom,
+    before: monday,
+  );
   final sessions =
       await (db.select(db.trainingSessions)..where(
             (t) =>
@@ -76,9 +75,9 @@ Future<List<String>> seasonWeekLines(
   /// The week of [d] counted from this week's Monday (negative: before).
   int weekOf(DateTime d) =>
       (DateTime(d.year, d.month, d.day).difference(monday).inDays / 7).floor();
-  String start(int w) => DateFormat(
-    'yyyy-MM-dd',
-  ).format(DateTime(monday.year, monday.month, monday.day + 7 * w));
+  String start(int w) =>
+      DateFormat('yyyy-MM-dd')
+          .format(DateTime(monday.year, monday.month, monday.day + 7 * w));
   String sport(String type) => switch (activityKind(type)) {
     ActivityKind.other => type.replaceAll(RegExp(r'[,\[\]]'), ' '),
     final k => k.name,

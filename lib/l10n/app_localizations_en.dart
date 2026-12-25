@@ -13207,4 +13207,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Enter 1 to 600 minutes.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Watch $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia works this out itself from heart rate and speed on $count steady runs of the last four months. Likely range: $low–$high. Maximum heart rate used: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia works this out itself from heart rate and measured power on $count steady rides of the last four months. Likely range: $low–$high. Maximum heart rate used: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter.';
 }

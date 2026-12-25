@@ -44,10 +44,13 @@ final shortSessionProvider = FutureProvider.autoDispose
 final activityNoteProvider = StreamProvider.autoDispose.family<String?, String>(
   (ref, activityId) {
     final db = ref.watch(databaseProvider);
-    return (db.select(db.activityRecords)
-          ..where((t) => t.activityId.equals(activityId)))
+    final t = db.activityRecords;
+    // The note alone: the row brings route and samples with every change.
+    return (db.selectOnly(t)
+          ..addColumns([t.athleteNote])
+          ..where(t.activityId.equals(activityId)))
         .watchSingleOrNull()
-        .map((a) => a?.athleteNote);
+        .map((r) => r?.read(t.athleteNote));
   },
 );
 

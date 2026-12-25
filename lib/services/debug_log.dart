@@ -15,7 +15,10 @@ abstract class DebugLog {
   static void add(String message) {
     _lines.add('${_timestamp()}  ${withoutSecrets(message)}');
     if (_lines.length > _maxLines) _lines.removeAt(0);
-    _controller.add(List<String>.unmodifiable(_lines));
+    // A copy of all lines for each one, only while someone reads them.
+    if (_controller.hasListener) {
+      _controller.add(List<String>.unmodifiable(_lines));
+    }
   }
 
   static final _email = RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+');

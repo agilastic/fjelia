@@ -13298,4 +13298,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Introduz de 1 a 600 minutos.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Relógio $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'A Fjelia calcula este valor a partir do pulso e da velocidade de $count corridas regulares dos últimos quatro meses. Intervalo provável: $low–$high. Pulso máximo usado: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'A Fjelia calcula este valor a partir do pulso e da potência medida de $count voltas regulares dos últimos quatro meses. Intervalo provável: $low–$high. Pulso máximo usado: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Este valor vem do teu relógio. A Fjelia calcula o seu quando tiver cinco sessões regulares com pulso, no ciclismo também com medidor de potência.';
 }

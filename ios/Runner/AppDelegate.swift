@@ -42,6 +42,9 @@ import shared_preferences_foundation
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RecordingActivityChannel") {
       RecordingActivityChannel.register(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "FjeliaLoad") {
+      LoadChannel.register(messenger: registrar.messenger())
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SpeechChannel") {
       SpeechChannel.shared.register(messenger: registrar.messenger())
     }
@@ -911,5 +914,63 @@ final class MediaChannel {
     session.exportAsynchronously {
       reply(result, session.status == .completed)
     }
+  }
+}
+
+/// What the app has cost so far, for the record of its own load
+/// (`load_log.dart`): processor time, wake-ups and memory as iOS counts them,
+/// and how warm and charged the phone is.
+enum LoadChannel {
+  static func register(messenger: FlutterBinaryMessenger) {
+    UIDevice.current.isBatteryMonitoringEnabled = true
+    let channel = FlutterMethodChannel(name: "fjelia/load", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "read", let values = read() else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(values)
+    }
+  }
+
+  private static func read() -> [String: Any]? {
+    var power = task_power_info_data_t()
+    var powerCount = mach_msg_type_number_t(
+      MemoryLayout<task_power_info_data_t>.size / MemoryLayout<natural_t>.size)
+    let powerRead = withUnsafeMutablePointer(to: &power) {
+      $0.withMemoryRebound(to: integer_t.self, capacity: Int(powerCount)) {
+        task_info(mach_task_self_, task_flavor_t(TASK_POWER_INFO), $0, &powerCount)
+      }
+    }
+    var memory = task_vm_info_data_t()
+    var memoryCount = mach_msg_type_number_t(
+      MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+    let memoryRead = withUnsafeMutablePointer(to: &memory) {
+      $0.withMemoryRebound(to: integer_t.self, capacity: Int(memoryCount)) {
+        task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &memoryCount)
+      }
+    }
+    guard powerRead == KERN_SUCCESS, memoryRead == KERN_SUCCESS else { return nil }
+    // Counted in the processor's own ticks.
+    var base = mach_timebase_info_data_t()
+    mach_timebase_info(&base)
+    let ticks = Double(power.total_user + power.total_system)
+    let device = UIDevice.current
+    let thermal: String
+    switch ProcessInfo.processInfo.thermalState {
+    case .nominal: thermal = "nominal"
+    case .fair: thermal = "fair"
+    case .serious: thermal = "serious"
+    case .critical: thermal = "critical"
+    @unknown default: thermal = "unknown"
+    }
+    return [
+      "cpu": ticks * Double(base.numer) / Double(base.denom) / 1e9,
+      "wakeups": Int(power.task_platform_idle_wakeups + power.task_interrupt_wakeups),
+      "memory": Int(memory.phys_footprint),
+      "thermal": thermal,
+      "battery": Double(device.batteryLevel),
+      "charging": device.batteryState == .charging || device.batteryState == .full,
+    ]
   }
 }

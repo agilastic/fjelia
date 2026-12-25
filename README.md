@@ -146,6 +146,9 @@ Without it everything else works as described above.
 `third_party/foundation_models_framework` is a vendored copy of the
 `foundation_models_framework` Flutter plugin with local patches for newer
 Xcode SDKs; see its [LICENSE](third_party/foundation_models_framework/LICENSE).
+`third_party/flutter_blue_plus` is version 1.34.5 of that plugin with a patch
+for iOS that ends its constant timer; see its
+[LICENSE](third_party/flutter_blue_plus/LICENSE) (BSD).
 Other dependencies are listed in `pubspec.yaml` under their own licenses.
 
 ## License

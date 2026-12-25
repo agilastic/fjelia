@@ -6968,5 +6968,12 @@
   "gymCorrectDurationHint": "The workout ended at {time}. That stays; the start moves.",
   "@gymCorrectDurationHint": {"placeholders": {"time": {"type": "String"}}},
   "gymMinutes": "Minutes",
-  "gymMinutesRange": "Enter 1 to 600 minutes."
+  "gymMinutesRange": "Enter 1 to 600 minutes.",
+  "vo2maxWatch": "Watch {value}",
+  "@vo2maxWatch": {"placeholders": {"value": {"type": "String"}}},
+  "vo2maxOwnRuns": "Fjelia works this out itself from heart rate and speed on {count} steady runs of the last four months. Likely range: {low}–{high}. Maximum heart rate used: {hr} bpm.",
+  "@vo2maxOwnRuns": {"placeholders": {"count": {"type": "String"}, "low": {"type": "String"}, "high": {"type": "String"}, "hr": {"type": "String"}}},
+  "vo2maxOwnRides": "Fjelia works this out itself from heart rate and measured power on {count} steady rides of the last four months. Likely range: {low}–{high}. Maximum heart rate used: {hr} bpm.",
+  "@vo2maxOwnRides": {"placeholders": {"count": {"type": "String"}, "low": {"type": "String"}, "high": {"type": "String"}, "hr": {"type": "String"}}},
+  "vo2maxFromWatch": "This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter."
 }

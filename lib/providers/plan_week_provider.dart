@@ -246,9 +246,7 @@ Future<PlanWeek> loadPlanWeek(AppDatabase db, DateTime start) async {
   final loadedIds = activities.map((a) => a.activityId).toSet();
   if (linkedIds.difference(loadedIds).isNotEmpty) {
     activities.addAll(
-      await (db.select(db.activityRecords)
-            ..where((t) => t.activityId.isIn(linkedIds.difference(loadedIds))))
-          .get(),
+      await db.activitiesWithoutSeries(ids: linkedIds.difference(loadedIds)),
     );
   }
   final scheduled =

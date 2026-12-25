@@ -10,8 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/btwop_ble_transport.dart';
-import 'btwop_bp_provider.dart'
-    show btwopBpProvider, btwopBpStatusProvider;
+import 'btwop_bp_provider.dart' show btwopBpProvider, btwopBpStatusProvider;
 import '../services/btwop_bp_service.dart'
     show btwopBpDays, btwopPulseWindowsThrough, updateBtwopPulseWindows;
 import '../services/btwop_history_store.dart';
@@ -76,9 +75,7 @@ final btwopTransportProvider = Provider<BtwopTransport>((ref) {
   return transport;
 });
 
-final btwopHistoryStoreProvider = FutureProvider<BtwopHistorySink>((
-  ref,
-) async {
+final btwopHistoryStoreProvider = FutureProvider<BtwopHistorySink>((ref) async {
   final db = ref.watch(databaseProvider);
   return BtwopHistoryStore(db, await ref.read(btwopDirectoryProvider)());
 });
@@ -352,6 +349,12 @@ class BtwopActions {
     }
     await _remember(_lastSyncKey, DateTime.now().toIso8601String());
     ref.invalidate(btwopLastSyncProvider);
+    // A window opens: the sync that closes it follows in minutes and works
+    // out both. Two days of raw history were read twice for each window.
+    if (checkFirst && service.windowCheck == BtwopWindowCheck.go) {
+      ref.read(btwopStoredRefreshProvider).flush();
+      return;
+    }
     // The morning's sync ends the night.
     final nights = await importBtwopNights(
       ref.read(databaseProvider),

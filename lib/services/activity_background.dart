@@ -103,6 +103,9 @@ class ActivityBackground {
     }
   });
 
+  /// Who keeps the app running in the background now.
+  Iterable<String> get activeOwners => _owners.keys;
+
   Future<void> stop(String owner) => _serial(() async {
     _owners.remove(owner);
     await _configure();

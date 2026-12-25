@@ -1,4 +1,5 @@
 import 'package:fjelia_core/services/wear_timeline.dart' show stepsSlotMetric;
+
 import 'dart:convert';
 import 'dart:isolate';
 import 'dart:math' as math;
@@ -203,7 +204,10 @@ class SyncService {
           await _db.getSleepForDate(day) ??
           await _db.getSleepForDate(day.subtract(const Duration(days: 1)));
       final wellness = await _db.getWellnessForDate(day);
-      final activities = await _db.getActivitiesForDate(day);
+      final activities = await _db.activitiesWithoutSeries(
+        from: day,
+        before: DateTime(day.year, day.month, day.day + 1),
+      );
       final bp = await _loadBpSummary(day);
 
       final scores = _scores.calculateAll(
@@ -637,6 +641,9 @@ class SyncService {
 
   /// Imports the latest Garmin activities. New ones get their details
   /// (zones, samples, route) fetched; known ones get missing GPS patched.
+  /// Activities seen with timed samples since the app started.
+  final _timed = <String>{};
+
   Future<int> _syncAllActivities(
     SyncResult result, {
     int limit = 20,
@@ -658,18 +665,30 @@ class SyncService {
       ];
       final cutoff = DateTime.now().subtract(const Duration(days: 1));
       final ids = activities.map((a) => a.id).toSet();
-      final existing = {
-        for (final r in await (_db.select(
-          _db.activityRecords,
-        )..where((t) => t.activityId.isIn(ids))).get())
-          r.activityId: r,
+      // Every sync looks at the same latest activities: those known to have
+      // timed samples, and too old for a missing route to be asked again,
+      // need their summary only. Unpacking all of them held up the UI.
+      final whole = {
+        for (final a in activities)
+          if (!_timed.contains(a.id) || !a.startTime.isBefore(cutoff)) a.id,
       };
+      final existing = {
+        for (final r in await _db.activitiesWithoutSeries(
+          ids: ids.difference(whole),
+        ))
+          r.activityId: r,
+        for (final id in whole)
+          if (await _db.getActivityById(id) case final r?) id: r,
+      };
+      for (final r in existing.values) {
+        if (r.metricsJson?.contains('"t"') ?? false) _timed.add(r.activityId);
+      }
 
       final needDetails = activities
           .where(
             (a) =>
                 existing[a.id] == null ||
-                !(existing[a.id]!.metricsJson?.contains('"t"') ?? false) ||
+                !_timed.contains(a.id) ||
                 (existing[a.id]!.gpxJson == null &&
                     _isGpsActivity(a.type) &&
                     !a.startTime.isBefore(cutoff)),
@@ -1029,7 +1048,10 @@ class SyncService {
     var patched = 0;
     for (final s in await _db.getAllScores()) {
       final day = DateTime(s.date.year, s.date.month, s.date.day);
-      final activities = await _db.getActivitiesForDate(day);
+      final activities = await _db.activitiesWithoutSeries(
+        from: day,
+        before: DateTime(day.year, day.month, day.day + 1),
+      );
       final load = activities
           .map((a) => a.trainingLoad ?? 0.0)
           .fold<double>(0.0, (a, b) => a + b);
@@ -1122,7 +1144,9 @@ class SyncService {
     }
 
     try {
-      final activities = await _db.getActivitiesInRange(detailDays);
+      final activities = await _db.activitiesWithoutSeries(
+        from: DateTime.now().subtract(Duration(days: detailDays)),
+      );
       await _heat.prefetchWeatherForActivities(activities);
     } catch (e) {
       log('[Sync] heat/weather skipped: $e');
@@ -1160,16 +1184,21 @@ class SyncService {
 
   Future<void> _backfillMetrics(int days) async {
     try {
-      final rows =
-          (await _db.getActivitiesInRange(days))
-              .where(
-                (a) =>
-                    a.source == 'garmin_api' &&
-                    (a.metricsJson == null || !a.metricsJson!.contains('"t"')),
-              )
-              .toList()
-            ..sort((a, b) => b.startDate.compareTo(a.startDate));
-      final todo = rows.take(100).toList();
+      final all = await _db.activitiesWithoutSeries(
+        from: DateTime.now().subtract(Duration(days: days)),
+      );
+      final todo = <ActivityRecord>[];
+      for (final a in all.reversed) {
+        if (todo.length == 100) break;
+        if (a.source != 'garmin_api' || _timed.contains(a.activityId)) continue;
+        // One at a time: a year of samples at once is a hundred megabytes.
+        final samples = await _db.activitySamples(a.activityId);
+        if (samples?.contains('"t"') ?? false) {
+          _timed.add(a.activityId);
+        } else {
+          todo.add(a);
+        }
+      }
       log('[Garmin] metrics backfill: ${todo.length} activities need metrics');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       var patched = 0;
@@ -1201,9 +1230,13 @@ class SyncService {
 
   Future<void> _backfillGps(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(
-        days,
-      )).where((a) => a.gpxJson == null && _isGpsActivity(a.type)).toList();
+      final without = await _db.activityIdsWithoutRoute();
+      final todo = [
+        for (final a in await _db.activitiesWithoutSeries(
+          from: DateTime.now().subtract(Duration(days: days)),
+        ))
+          if (without.contains(a.activityId) && _isGpsActivity(a.type)) a,
+      ];
       log('[Garmin] GPS backfill: ${todo.length} activities need GPS');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       var patched = 0;
@@ -1234,9 +1267,12 @@ class SyncService {
 
   Future<void> _backfillTrainingLoad(int days) async {
     try {
-      final todo = (await _db.getActivitiesInRange(
-        days,
-      )).where((a) => a.trainingLoad == null).toList();
+      final todo = [
+        for (final a in await _db.activitiesWithoutSeries(
+          from: DateTime.now().subtract(Duration(days: days)),
+        ))
+          if (a.trainingLoad == null) a,
+      ];
       log('[Garmin] backfill: ${todo.length} activities need trainingLoad');
       if (todo.isEmpty || !await _garmin.isLoggedIn) return;
       final garmin = {

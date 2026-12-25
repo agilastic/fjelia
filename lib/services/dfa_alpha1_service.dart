@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/services/dfa_alpha1.dart';
 import 'package:fjelia_core/services/fit_activity_data.dart';
@@ -71,7 +72,13 @@ class DfaAlpha1Service {
               _db.activityRecords.activityId.equalsExp(
                 _db.dfaAlpha1Results.activityId,
               ),
+              // Not the activity's route and samples.
+              useColumns: false,
             ),
+          ])
+          ..addColumns([
+            _db.activityRecords.type,
+            _db.activityRecords.startDate,
           ])
           ..where(
             _db.activityRecords.startDate.isBiggerOrEqualValue(since) &
@@ -81,11 +88,11 @@ class DfaAlpha1Service {
           ..orderBy([OrderingTerm.desc(_db.activityRecords.startDate)]);
     return [
       for (final row in await query.get())
-        if (_isCycling(row.readTable(_db.activityRecords).type) == cycling)
+        if (_isCycling(row.read(_db.activityRecords.type)!) == cycling)
           if (_analysis(row.readTable(_db.dfaAlpha1Results)) case final a
               when a.hrvt1 != null || a.hrvt2 != null)
             (
-              date: row.readTable(_db.activityRecords).startDate,
+              date: row.read(_db.activityRecords.startDate)!,
               hrvt1: a.hrvt1?.heartRate,
               hrvt2: a.hrvt2?.heartRate,
             ),
@@ -108,7 +115,13 @@ class DfaAlpha1Service {
               _db.activityRecords.activityId.equalsExp(
                 _db.dfaAlpha1Results.activityId,
               ),
+              // Not the activity's route and samples.
+              useColumns: false,
             ),
+          ])
+          ..addColumns([
+            _db.activityRecords.type,
+            _db.activityRecords.startDate,
           ])
           ..where(
             _db.activityRecords.startDate.isBiggerOrEqualValue(since) &
@@ -117,11 +130,13 @@ class DfaAlpha1Service {
           ..orderBy([OrderingTerm.desc(_db.activityRecords.startDate)]);
     var strap = false;
     for (final row in await query.get()) {
-      final activity = row.readTable(_db.activityRecords);
-      if (_isCycling(activity.type) != cycling) continue;
+      if (_isCycling(row.read(_db.activityRecords.type)!) != cycling) continue;
       strap = true;
       if (_analysis(row.readTable(_db.dfaAlpha1Results)).progression) {
-        return (strap: true, lastProgression: activity.startDate);
+        return (
+          strap: true,
+          lastProgression: row.read(_db.activityRecords.startDate),
+        );
       }
     }
     return (strap: strap, lastProgression: null);

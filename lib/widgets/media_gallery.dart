@@ -459,7 +459,9 @@ class _MediaViewerState extends ConsumerState<MediaViewer> {
               ? _VideoPage(file: file, active: i == index)
               : InteractiveViewer(
                   maxScale: 5,
-                  child: Center(child: Image.file(file)),
+                  // Imported photos may be the camera's full size: decoded
+                  // whole, one takes up to 190 MB.
+                  child: Center(child: Image.file(file, cacheWidth: 2400)),
                 ),
         );
       },

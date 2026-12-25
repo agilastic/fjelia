@@ -13294,4 +13294,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Introdueix d\'1 a 600 minuts.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Rellotge $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia calcula aquest valor amb el pols i la velocitat de $count curses a ritme constant dels últims quatre mesos. Interval probable: $low–$high. Pols màxim utilitzat: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia calcula aquest valor amb el pols i la potència mesurada de $count sortides a ritme constant dels últims quatre mesos. Interval probable: $low–$high. Pols màxim utilitzat: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Aquest valor ve del teu rellotge. Fjelia calcula el seu quan té cinc sessions a ritme constant amb pols, i en bici també amb mesurador de potència.';
 }

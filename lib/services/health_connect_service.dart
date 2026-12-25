@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../db/database.dart';
 import 'vitals_retention.dart' show bpForExport;
+
 import 'package:fjelia_core/models/heart_rate.dart';
 import 'package:fjelia_core/utils/log.dart';
 
@@ -748,7 +749,14 @@ class HealthConnectService {
               .getSingleOrNull();
 
       if (existing == null) {
-        final sameDay = await db.getActivitiesForDate(p.dateFrom);
+        final sameDay = await db.activitiesWithoutSeries(
+          from: DateTime(p.dateFrom.year, p.dateFrom.month, p.dateFrom.day),
+          before: DateTime(
+            p.dateFrom.year,
+            p.dateFrom.month,
+            p.dateFrom.day + 1,
+          ),
+        );
         final type = _workoutTypeToString(value.workoutActivityType);
         final dupes = sameDay.where(
           (a) => isSameWorkout(

@@ -350,6 +350,7 @@ class StrengthRepository {
 
   /// Source of an activity recorded live in Fjelia's gym mode.
   static const liveSource = 'fjelia_live';
+  static const _liveIdPrefix = 'fjelia-live:';
 
   /// Starts gym mode: a local activity, and its log with [stored] frozen as
   /// the baseline and every set unrecorded.
@@ -382,7 +383,7 @@ class StrengthRepository {
     StrengthPlanBaseline? baseline,
     List<StrengthPerformedExercise> exercises = const [],
   }) => db.transaction(() async {
-    final id = 'fjelia-live:${newStrengthId('act')}';
+    final id = '$_liveIdPrefix${newStrengthId('act')}';
     await db
         .into(db.activityRecords)
         .insert(
@@ -572,6 +573,71 @@ class StrengthRepository {
         dateModified: Value(end),
       ),
     );
+    await settleEarlySessions();
+  });
+
+  /// A planned strength session done in gym mode before its day belongs to
+  /// the day it was done; the strength session still open there takes its
+  /// place in the plan. Else the day's own session counted as missed and the
+  /// later day showed a finished one (25 Dec 2026). Returns how many moved.
+  Future<int> settleEarlySessions() => db.transaction(() async {
+    final sessions = db.trainingSessions, actuals = db.sessionActuals;
+    DateTime day(DateTime d) => DateTime(d.year, d.month, d.day);
+    final rows =
+        await (db.select(sessions).join([
+                innerJoin(actuals, actuals.sessionId.equalsExp(sessions.id)),
+              ])
+              ..where(
+                sessions.athleteId.equals('self') &
+                    sessions.status.equals('completed') &
+                    actuals.activityId.like('$_liveIdPrefix%') &
+                    actuals.startedAt.isSmallerThan(sessions.sessionDate),
+              )
+              ..orderBy([OrderingTerm.asc(actuals.startedAt)]))
+            .get();
+    Future<void> move(TrainingSession s, DateTime to, TrainingSession? place) =>
+        (db.update(sessions)..where((t) => t.id.equals(s.id))).write(
+          TrainingSessionsCompanion(
+            sessionDate: Value(to),
+            sessionDateOriginal: Value(
+              s.sessionDateOriginal ?? s.sessionDate.toIso8601String(),
+            ),
+            priorSessionDate: Value(s.sessionDate.toIso8601String()),
+            weekNumber: place == null
+                ? const Value.absent()
+                : Value(place.weekNumber),
+            isMovedFromDifferentWeek: Value(
+              place != null && place.weekNumber != s.weekNumber,
+            ),
+            dateModified: Value(DateTime.now()),
+          ),
+        );
+    var moved = 0;
+    for (final row in rows) {
+      final done = row.readTable(sessions);
+      final on = day(row.readTable(actuals).startedAt!.toLocal());
+      if (!on.isBefore(day(done.sessionDate))) continue;
+      final open = [
+        for (final s
+            in await (db.select(sessions)..where(
+                  (t) =>
+                      t.athleteId.equals('self') &
+                      t.planId.equals(done.planId) &
+                      t.status.isIn(const ['planned', 'adapted']) &
+                      t.locked.equals(false) &
+                      t.sessionDate.isBiggerOrEqualValue(on) &
+                      t.sessionDate.isSmallerThanValue(
+                        DateTime(on.year, on.month, on.day + 1),
+                      ),
+                ))
+                .get())
+          if (isStrengthSport(s.sport)) s,
+      ].firstOrNull;
+      if (open != null) await move(open, day(done.sessionDate), done);
+      await move(done, on, open);
+      moved++;
+    }
+    return moved;
   });
 
   /// Removes a live workout that was started by mistake.
@@ -600,16 +666,13 @@ class StrengthRepository {
       final liveEnd = live.startDate.add(
         Duration(seconds: live.durationSeconds),
       );
-      final near =
-          await (db.select(db.activityRecords)..where(
-                (t) =>
-                    t.activityId.equals(live.activityId).not() &
-                    t.startDate.isBiggerThanValue(
-                      live.startDate.subtract(const Duration(hours: 6)),
-                    ) &
-                    t.startDate.isSmallerThanValue(liveEnd),
-              ))
-              .get();
+      final near = [
+        for (final a in await db.activitiesWithoutSeries(
+          from: live.startDate.subtract(const Duration(hours: 6)),
+          before: liveEnd,
+        ))
+          if (a.activityId != live.activityId) a,
+      ];
       ActivityRecord? best;
       var bestOverlap = 0;
       for (final a in near) {

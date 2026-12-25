@@ -319,7 +319,13 @@ class PostWorkoutScorer {
       activity.hrZonesJson,
       activity.durationSeconds.toDouble(),
     );
-    if (split == null && activity.metricsJson != null) {
+    // Callers with a list hand over summaries: the samples are read here,
+    // for the one that needs them.
+    final samples = split != null
+        ? null
+        : activity.metricsJson ??
+              await _db.activitySamples(activity.activityId);
+    if (split == null && samples != null) {
       floors = (await HrZoneHistory(
         _db,
       ).book()).forActivity(sport, activity.startDate);
@@ -330,7 +336,10 @@ class PostWorkoutScorer {
             : _thresholds.hrZoneFloorsFor(thresholds, sport);
       }
     }
-    return ExecutionScoring.zoneSeconds(activity, floors);
+    return ExecutionScoring.zoneSeconds(
+      activity.copyWith(metricsJson: Value(samples)),
+      floors,
+    );
   }
 
   /// The morning readiness level of [at]'s day, if it was scored.
@@ -429,13 +438,10 @@ class PostWorkoutScorer {
       }
     }
 
-    final activities =
-        await (_db.select(_db.activityRecords)..where(
-              (t) =>
-                  t.startDate.isBiggerOrEqualValue(weekStart) &
-                  t.startDate.isSmallerThanValue(weekEnd),
-            ))
-            .get();
+    final activities = await _db.activitiesWithoutSeries(
+      from: weekStart,
+      before: weekEnd,
+    );
     final seen = <String>{};
     var actualTrimp = 0.0;
     for (final a in activities) {
@@ -511,19 +517,10 @@ class PostWorkoutScorer {
         .map((a) => a.activityId)
         .whereType<String>()
         .toSet();
-    final activities =
-        (await (_db.select(_db.activityRecords)
-                  ..where(
-                    (t) =>
-                        t.startDate.isBiggerOrEqualValue(day) &
-                        t.startDate.isSmallerThanValue(
-                          DateTime(day.year, day.month, day.day + 1),
-                        ),
-                  )
-                  ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-                .get())
-            .where((a) => !linked.contains(a.activityId))
-            .toList();
+    final activities = (await _db.activitiesWithoutSeries(
+      from: day,
+      before: DateTime(day.year, day.month, day.day + 1),
+    )).where((a) => !linked.contains(a.activityId)).toList();
     int rank(ActivityRecord a) =>
         sportFamilyMatches(session.sport, a.type) ? 0 : 1;
     return [...activities]..sort((a, b) => rank(a).compareTo(rank(b)));
@@ -678,11 +675,10 @@ class PostWorkoutScorer {
           .map((s) => _day(s.sessionDate))
           .reduce((a, b) => a.isBefore(b) ? a : b);
       final to = _day(now ?? DateTime.now()).add(const Duration(days: 1));
-      final activities =
-          await (_db.select(_db.activityRecords)
-                ..where((t) => t.startDate.isBetweenValues(from, to))
-                ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-              .get();
+      final activities = await _db.activitiesWithoutSeries(
+        from: from,
+        before: to,
+      );
       final scored = (await _db.select(_db.sessionActuals).get())
           .map((a) => a.sessionId)
           .toSet();

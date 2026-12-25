@@ -103,9 +103,13 @@ void main() {
         expect(loaded.plan.exercises.single.sets.first.load?.kg, 70);
         // The earlier revision stays readable for comparisons.
         expect(
-          (await repo.revision(
-            first.revisionId,
-          ))!.plan.exercises.single.sets.first.load,
+          (await repo.revision(first.revisionId))!
+              .plan
+              .exercises
+              .single
+              .sets
+              .first
+              .load,
           isNull,
         );
       },
@@ -385,6 +389,16 @@ void main() {
           reason: 'no invented athlete kilograms',
         );
       }
+    });
+
+    test('made easier for the day, a session keeps its exercises', () {
+      expect(
+        bundledStrengthPlanFor(
+          subType: 'strengthFull',
+          sessionNotes: easierTodayNotes,
+        )?.title,
+        'Full Body Strength — Base',
+      );
     });
 
     test('a title or subtype alone does not upgrade a session', () {

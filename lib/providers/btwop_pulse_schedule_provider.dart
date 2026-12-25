@@ -27,9 +27,19 @@ const btwopPodCheckLimit = Duration(seconds: 20);
 Future<void> btwopKeepRunning(bool on, ActivityBackground? background) =>
     hiloKeepRunning(on, background, owner: _owner, screen: (_) async {});
 
+/// Whether the windows are switched on, running or not: with the strap's
+/// pairing unreadable (the phone locked) they do not run, and the switch said
+/// "off" while the next start of the app brought them, and the location
+/// arrow, back (25 Dec 2026).
+final btwopPulseWantedProvider = FutureProvider<bool>(
+  (ref) async =>
+      (await SharedPreferences.getInstance()).getBool(btwopPulseKey) ?? false,
+);
+
 /// The strap's pulse wave around the clock in short windows
-/// ([BtwopPulseSchedule]): on by default while a strap is paired, and on
-/// again across app starts unless switched off; each window
+/// ([BtwopPulseSchedule]): off until switched on, then on again across app
+/// starts; it keeps a location session open all day, and an app update during
+/// one leaves iOS's arrow standing until the phone restarts. Each window
 /// switches the strap's optical data on, has the pod record along when it
 /// is paired, and switches them off after [BtwopPulseSchedule.window], each
 /// with a strap sync. What the windows bring calibrates the strap's blood
@@ -55,13 +65,13 @@ class BtwopPulseNotifier extends StateNotifier<BtwopPulseState> {
   final Ref ref;
   late final BtwopPulseSchedule schedule;
 
-  /// On by default, and on again at every app start, as long as a strap is
-  /// paired; a strap paired later starts it too. Switched off, it stays off.
+  /// Once switched on, on again at every app start, as long as a strap is
+  /// paired; a strap paired later starts it too.
   Future<void> _resume() async {
     Future<void> startIfOn() async {
-      final prefs = await SharedPreferences.getInstance();
-      if (!(prefs.getBool(btwopPulseKey) ?? true)) return;
       if (await ref.read(btwopPairedProvider.future) == null) return;
+      // After the strap was read: it may be switched off meanwhile.
+      if (!await ref.read(btwopPulseWantedProvider.future)) return;
       unawaited(schedule.start());
     }
 
@@ -73,14 +83,13 @@ class BtwopPulseNotifier extends StateNotifier<BtwopPulseState> {
 
   Future<void> start() async {
     await (await SharedPreferences.getInstance()).setBool(btwopPulseKey, true);
+    ref.invalidate(btwopPulseWantedProvider);
     unawaited(schedule.start());
   }
 
   Future<void> stop() async {
-    await (await SharedPreferences.getInstance()).setBool(
-      btwopPulseKey,
-      false,
-    );
+    await (await SharedPreferences.getInstance()).setBool(btwopPulseKey, false);
+    ref.invalidate(btwopPulseWantedProvider);
     await schedule.stop();
   }
 

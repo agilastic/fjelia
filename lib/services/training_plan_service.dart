@@ -1,3 +1,5 @@
+import 'package:fjelia_views/fjelia_views.dart' show loadVo2max;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -156,43 +158,8 @@ class TrainingPlanService {
               ..limit(1))
             .getSingleOrNull();
 
-    double? vo2max;
-    if (cycling) {
-      final rides =
-          await (_db.select(_db.activityRecords)
-                ..where(
-                  (t) => t.type.like('%cycl%') & t.metricsJson.isNotNull(),
-                )
-                ..orderBy([(t) => OrderingTerm.desc(t.startDate)])
-                ..limit(5))
-              .get();
-      for (final r in rides) {
-        try {
-          final m = jsonDecode(r.metricsJson!);
-          if (m is Map<String, dynamic>) {
-            final v = m['vo2MaxCycling'] ?? m['maxMetValue'];
-            if (v is num) {
-              vo2max = v.toDouble();
-              break;
-            }
-          }
-        } catch (_) {}
-      }
-      vo2max ??=
-          (await (_db.select(_db.wellnessRecords)
-                    ..where((t) => t.vo2maxCycling.isNotNull())
-                    ..orderBy([(t) => OrderingTerm.desc(t.date)])
-                    ..limit(1))
-                  .getSingleOrNull())
-              ?.vo2maxCycling;
-    }
-    vo2max ??=
-        (await (_db.select(_db.wellnessRecords)
-                  ..where((t) => t.vo2max.isNotNull())
-                  ..orderBy([(t) => OrderingTerm.desc(t.date)])
-                  ..limit(1))
-                .getSingleOrNull())
-            ?.vo2max;
+    final vo2 = await loadVo2max(_db, day: _now());
+    final vo2max = ((cycling ? vo2.cycling : null) ?? vo2.running)?.value;
 
     // CTL/ATL (42/7-day EWMA) over a year of daily strain, every calendar
     // day: a day without training decays both, as on the Form screen and in
@@ -224,11 +191,7 @@ class TrainingPlanService {
 
     // Average weekly load over the last 6 weeks.
     final sixWeeks = _now().subtract(const Duration(days: 42));
-    final recent =
-        await (_db.select(_db.activityRecords)
-              ..where((t) => t.startDate.isBiggerOrEqualValue(sixWeeks))
-              ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-            .get();
+    final recent = await _db.activitiesWithoutSeries(from: sixWeeks);
     final perWeek = <int, double>{};
     for (final a in recent) {
       final week = a.startDate.millisecondsSinceEpoch ~/ 604800000;
@@ -413,12 +376,9 @@ class TrainingPlanService {
       fitness = fitness.withHrZones(athlete.estimatedHrZones);
     }
     final history = PlanTrainingHistory.fromActivities(
-      await (_db.select(_db.activityRecords)..where(
-            (t) => t.startDate.isBiggerOrEqualValue(
-              today.subtract(const Duration(days: 365)),
-            ),
-          ))
-          .get(),
+      await _db.activitiesWithoutSeries(
+        from: today.subtract(const Duration(days: 365)),
+      ),
       _now(),
     );
     // The data decides once there is enough of it; the questionnaire answer
@@ -717,9 +677,8 @@ class TrainingPlanService {
           in mainSport == 'triathlon'
               ? const ['running', 'cycling']
               : [?rampFamilyOf(mainSport)]) {
-        final state = await DfaAlpha1Service(
-          _db,
-        ).rampState(cycling: family == 'cycling', now: _now());
+        final state = await DfaAlpha1Service(_db)
+            .rampState(cycling: family == 'cycling', now: _now());
         if (!state.strap) continue;
         var last = state.lastProgression == null
             ? null
@@ -751,13 +710,10 @@ class TrainingPlanService {
     final doneToday = <({DateTime day, int minutes})>[];
     {
       final dayEnd = _addDays(today, 1);
-      final rows =
-          await (_db.select(_db.activityRecords)..where(
-                (t) =>
-                    t.startDate.isBiggerOrEqualValue(today) &
-                    t.startDate.isSmallerThanValue(dayEnd),
-              ))
-              .get();
+      final rows = await _db.activitiesWithoutSeries(
+        from: today,
+        before: dayEnd,
+      );
       if (rows.isNotEmpty) {
         final linked = {
           for (final a
@@ -1088,9 +1044,8 @@ class TrainingPlanService {
     );
 
     // The whole season: every goal that is still on, not only the next A.
-    final goalSet = await RaceGoalService(
-      _db,
-    ).resolveGoalSet(athleteId: plan.athleteId, today: today);
+    final goalSet = await RaceGoalService(_db)
+        .resolveGoalSet(athleteId: plan.athleteId, today: today);
     final goal = goalSet.display;
     final rotation = planGadSportRotation(preferredSports);
     // No race to prepare for: the athlete's own aim, four weeks at a time.

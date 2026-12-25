@@ -143,6 +143,21 @@ void main() {
     await db.close();
   });
 
+  test('many packets of a machine redraw the screen a few times only, the '
+      'newest value soon after', () async {
+    await container.read(indoorRecorderProvider.notifier).connect(equipment);
+    var changes = 0;
+    final sub = container.listen(indoorRecorderProvider, (_, _) => changes++);
+    for (var i = 1; i <= 40; i++) {
+      machine.data.add({'w': 100 + i});
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(changes, lessThanOrEqualTo(3));
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    expect(container.read(indoorRecorderProvider).live['w'], 140);
+    sub.close();
+  });
+
   test(
     'an open HRV measurement prevents a competing ECG or indoor capture',
     () async {
@@ -159,30 +174,27 @@ void main() {
     },
   );
 
-  test(
-    'ECG disconnection commits partial samples once and releases capture ownership',
-    () async {
-      final recorder = container.read(ecgRecorderProvider.notifier);
-      await recorder.start(strap);
-      await recorder.start(strap);
-      expect(ecg.starts, 1);
-      ecg.data.add(const EcgFrame(1000000000, [10, 20, 30]));
-      await Future<void>.delayed(Duration.zero);
-      ecg.data.addError(StateError('Sensor disconnected'));
-      await Future<void>.delayed(Duration.zero);
-      await recorder.stop(interrupted: true);
-      final row = await db.select(db.ecgRecordings).getSingle();
-      expect(row.status, 'interrupted');
-      expect(row.sampleCount, 3);
-      expect(await db.select(db.ecgSampleChunks).get(), hasLength(1));
-      expect(container.read(deviceRecordingOwnerProvider), isNull);
-      expect(container.read(ecgRecorderProvider).phase, EcgPhase.saved);
-      expect(
-        container.read(ecgRecorderProvider).error,
-        contains('Sensor disconnected'),
-      );
-    },
-  );
+  test('ECG disconnection commits partial samples once and releases capture ownership', () async {
+    final recorder = container.read(ecgRecorderProvider.notifier);
+    await recorder.start(strap);
+    await recorder.start(strap);
+    expect(ecg.starts, 1);
+    ecg.data.add(const EcgFrame(1000000000, [10, 20, 30]));
+    await Future<void>.delayed(Duration.zero);
+    ecg.data.addError(StateError('Sensor disconnected'));
+    await Future<void>.delayed(Duration.zero);
+    await recorder.stop(interrupted: true);
+    final row = await db.select(db.ecgRecordings).getSingle();
+    expect(row.status, 'interrupted');
+    expect(row.sampleCount, 3);
+    expect(await db.select(db.ecgSampleChunks).get(), hasLength(1));
+    expect(container.read(deviceRecordingOwnerProvider), isNull);
+    expect(container.read(ecgRecorderProvider).phase, EcgPhase.saved);
+    expect(
+      container.read(ecgRecorderProvider).error,
+      contains('Sensor disconnected'),
+    );
+  });
 
   test(
     'cancelling during ECG connection cannot start a hidden recording',

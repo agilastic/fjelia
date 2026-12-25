@@ -1,3 +1,7 @@
+import '../../providers/vo2max_estimate_provider.dart';
+
+import 'package:fjelia_views/fjelia_views.dart' show Vo2Sport;
+
 import '../../theme/fjelia_style.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/activity_history_provider.dart';
@@ -18,7 +22,7 @@ class LoadMetricSheet extends ConsumerStatefulWidget {
 }
 
 class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
-  int days = 14;
+  late int days = widget.metric.startsWith('VO₂max') ? 90 : 14;
   @override
   Widget build(BuildContext context) {
     final date = ref.watch(selectedDateProvider);
@@ -26,6 +30,13 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
     final start = DateTime(date.year, date.month, date.day - days + 1);
     final distance = widget.metric == 'Activity km';
     final activity = distance || widget.metric == 'Activity hours';
+    final vo2Sport = widget.metric == 'VO₂max cycling'
+        ? Vo2Sport.cycling
+        : Vo2Sport.running;
+    final vo2 = activity
+        ? null
+        : ref.watch(trainingMonitorProvider(date)).valueOrNull?.vo2;
+    final now = vo2Sport == Vo2Sport.cycling ? vo2?.cycling : vo2?.running;
     final points = <ChartPoint>[];
     if (activity) {
       final totals = <DateTime, double>{
@@ -47,13 +58,23 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
       }
       points.addAll(totals.entries.map((e) => ChartPoint(e.key, e.value)));
     } else {
-      for (final row
-          in ref.watch(wellnessRangeProvider(90)).valueOrNull ?? []) {
-        if (row.date.isBefore(start) || !row.date.isBefore(end)) continue;
-        final value = widget.metric == 'VO₂max cycling'
-            ? row.vo2maxCycling
-            : row.vo2max;
-        if (value != null) points.add(ChartPoint(row.date, value));
+      final own =
+          ref.watch(vo2maxHistoryProvider(vo2Sport)).valueOrNull ?? const [];
+      if (now?.estimate != null) {
+        points.addAll([
+          for (final p in own)
+            if (!p.date.isBefore(start) && p.date.isBefore(end))
+              ChartPoint(p.date, p.value),
+        ]);
+      } else {
+        for (final row
+            in ref.watch(wellnessRangeProvider(365)).valueOrNull ?? []) {
+          if (row.date.isBefore(start) || !row.date.isBefore(end)) continue;
+          final value = vo2Sport == Vo2Sport.cycling
+              ? row.vo2maxCycling
+              : row.vo2max;
+          if (value != null) points.add(ChartPoint(row.date, value));
+        }
       }
     }
     final measured = activity
@@ -72,7 +93,9 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
         children: [
           LoadRange(
-            labels: const ['14D', '30D', '90D'],
+            labels: activity
+                ? const ['14D', '30D', '90D']
+                : const ['90D', '180D', '365D'],
             selected: '${days}D',
             onChanged: (v) =>
                 setState(() => days = int.parse(v.replaceAll('D', ''))),
@@ -99,7 +122,7 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
           const SizedBox(height: 14),
           LoadTrendChart(
             points: points,
-            bars: true,
+            bars: activity,
             average: average,
             height: 150,
           ),
@@ -109,6 +132,21 @@ class _LoadMetricState extends ConsumerState<LoadMetricSheet> {
             mint.withValues(alpha: .65),
             line: true,
           ),
+          if (now != null) ...[
+            const SizedBox(height: 16),
+            Text(switch (now.estimate) {
+              final e? =>
+                (vo2Sport == Vo2Sport.cycling
+                    ? context.l10n.vo2maxOwnRides
+                    : context.l10n.vo2maxOwnRuns)(
+                  '${e.sessions}',
+                  '${e.low.round()}',
+                  '${e.high.round()}',
+                  '${now.maxHr}',
+                ),
+              null => context.l10n.vo2maxFromWatch,
+            }, style: TextStyle(color: muted, fontSize: 12, height: 1.4)),
+          ],
         ],
       ),
     );

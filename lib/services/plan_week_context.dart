@@ -35,15 +35,7 @@ Future<List<String>> planWeekLines(
     )..where((t) => t.sessionId.isIn(sessions.map((s) => s.id)))).get())
       a.sessionId: a,
   };
-  final activities =
-      await (db.select(db.activityRecords)
-            ..where(
-              (t) =>
-                  t.startDate.isBiggerOrEqualValue(from) &
-                  t.startDate.isSmallerThanValue(to),
-            )
-            ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-          .get();
+  final activities = await db.activitiesWithoutSeries(from: from, before: to);
   final byId = {for (final a in activities) a.activityId: a};
   final changes =
       await (db.select(db.planAdjustments)

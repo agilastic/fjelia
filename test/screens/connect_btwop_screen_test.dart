@@ -1,4 +1,5 @@
 import 'package:fjelia/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:fjelia/providers/btwop_provider.dart';
@@ -67,9 +68,8 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: const ConnectBtwopScreen(),
@@ -78,9 +78,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     return ProviderScope.containerOf(
-          tester.element(find.byType(ConnectBtwopScreen)),
-        ).read(btwopActionsProvider)
-        as _Actions;
+      tester.element(find.byType(ConnectBtwopScreen)),
+    ).read(btwopActionsProvider) as _Actions;
   }
 
   testWidgets('a paired strap shows only what is needed', (tester) async {
@@ -102,29 +101,42 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the strap around the clock is on by default and can be '
-      'switched off for good', (tester) async {
+  testWidgets('the strap around the clock is off until switched on, on again '
+      'at the next start, and off for good', (tester) async {
     final windows = <String>[];
-    await open(tester, windows: windows);
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pump();
-    expect(windows, ['window'], reason: 'started with the strap paired');
+    Future<void> settle() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+
+    Future<bool?> stored() async =>
+        (await SharedPreferences.getInstance()).getBool(btwopPulseKey);
     final tile = find.byKey(const ValueKey('ownoop-247'));
+    await open(tester, windows: windows);
+    await settle();
+    expect(windows, isEmpty, reason: 'a paired strap alone starts nothing');
+    await tester.scrollUntilVisible(tile, 120);
+    await tester.tap(tile);
+    await settle();
+    expect(windows, ['window']);
+    expect(await stored(), isTrue);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, windows: windows);
+    await settle();
+    expect(windows, ['window', 'window'], reason: 'the next start');
     await tester.scrollUntilVisible(tile, 120);
     expect(find.textContaining('next window at'), findsOneWidget);
     await tester.tap(tile);
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pump();
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool(btwopPulseKey), isFalse);
+    await settle();
+    expect(await stored(), isFalse);
     expect(find.textContaining('next window at'), findsNothing);
   });
 
   testWidgets('without a strap the windows do not start', (tester) async {
+    SharedPreferences.setMockInitialValues({btwopPulseKey: true});
     final windows = <String>[];
     await open(tester, paired: false, windows: windows);
     await tester.runAsync(

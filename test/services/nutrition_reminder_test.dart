@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fjelia/db/database.dart';
+import 'package:fjelia_data/series_pack.dart' show onSeriesUnpacked;
 import 'package:fjelia/models/workout_nutrition.dart';
 import 'package:fjelia/services/plan_proposal_notifications.dart';
 import 'package:fjelia/services/nutrition_service.dart';
@@ -64,6 +65,33 @@ void main() {
       expect(payloads, {'a', 'b'});
     },
   );
+  test('reminders long done do not have their workouts read again', () async {
+    for (var i = 0; i < 5; i++) {
+      final id = 'done$i';
+      await add(id, start: now.subtract(Duration(days: 10 + i)));
+      await (db.update(
+        db.activityRecords,
+      )..where((t) => t.activityId.equals(id))).write(
+        ActivityRecordsCompanion(metricsJson: Value('[{"t":$i,"hr":100}]')),
+      );
+      await db
+          .into(db.nutritionReminderRecords)
+          .insert(
+            NutritionReminderRecord(
+              activityId: id,
+              token: id,
+              notificationId: nutritionNotificationBase + i,
+              dueAt: now.subtract(Duration(days: 10 + i)),
+              state: 'done',
+            ),
+          );
+    }
+    var read = 0;
+    onSeriesUnpacked = (_) => read++;
+    addTearDown(() => onSeriesUnpacked = null);
+    await reminders.reconcile();
+    expect(read, 0);
+  });
   test(
     'completed/no-intake/declined logs cancel; a draft stays pending',
     () async {

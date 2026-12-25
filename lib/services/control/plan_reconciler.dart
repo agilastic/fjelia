@@ -5,12 +5,15 @@ import 'package:uuid/uuid.dart';
 
 import '../../db/database.dart';
 import '../../models/strength_workout.dart' show isStrengthSport;
+
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/services/missed_workout_planner.dart'
     show SessionWeight, weightOf;
+
 import '../plan_session_actions.dart';
 import '../post_workout_scorer.dart';
 import '../session_adaptation_service.dart';
+
 import 'package:fjelia_core/services/control/stimulus.dart';
 
 /// Sessions whose watch entries must follow a change: [release] were done
@@ -57,16 +60,10 @@ class PlanReconciler {
     int maxPerDay = 1,
   }) async {
     final today = _day(now ?? DateTime.now());
-    final activities =
-        await (db.select(db.activityRecords)
-              ..where(
-                (t) => t.startDate.isBetweenValues(
-                  today.subtract(Duration(days: days)),
-                  today.add(const Duration(days: 1)),
-                ),
-              )
-              ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-            .get();
+    final activities = await db.activitiesWithoutSeries(
+      from: today.subtract(Duration(days: days)),
+      before: today.add(const Duration(days: 1)),
+    );
     var changes = const PlanChanges();
     for (final a in activities) {
       if (a.durationSeconds <= 0) continue;

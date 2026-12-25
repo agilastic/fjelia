@@ -5,8 +5,10 @@ import 'package:uuid/uuid.dart';
 
 import '../db/database.dart';
 import 'daily_readiness_service.dart';
+import 'strength/strength_repository.dart';
 
 import 'package:fjelia_core/models/plan_views.dart';
+import 'package:fjelia_core/models/strength_workout.dart' show isStrengthSport;
 import 'package:fjelia_core/services/readiness_optimizer.dart';
 import 'package:fjelia_core/services/session_adaptation.dart';
 import 'package:fjelia_core/services/workout_semantics.dart';
@@ -237,6 +239,11 @@ class SessionAdaptationService {
     final notes = c.notes;
     final shift = c.shift;
     await _db.transaction(() async {
+      // The exercises are found by the description, which is replaced below:
+      // saved with the session first, they stay.
+      if (shift != 0 && isStrengthSport(session.sport)) {
+        await StrengthRepository(_db).sessionBaseline(session.id);
+      }
       await (_db.update(
         _db.trainingSessions,
       )..where((t) => t.id.equals(session.id))).write(

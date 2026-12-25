@@ -1,3 +1,4 @@
+import 'vo2max_estimate_provider.dart';
 import 'chest_strap_reminder_provider.dart';
 import '../config/build_features.dart';
 import 'pro_analysis_provider.dart' show weeklyReviewSchedulerProvider;
@@ -366,6 +367,16 @@ class SyncState {
   );
 }
 
+Future<void> _refreshVo2max(Ref ref) async {
+  try {
+    if (await ref.read(vo2maxRefreshProvider)()) {
+      ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
+    }
+  } catch (e) {
+    log('[Sync] VO2max not worked out: ${e.runtimeType}');
+  }
+}
+
 class SyncNotifier extends StateNotifier<SyncState> {
   SyncNotifier(this._ref, this._service) : super(const SyncState());
 
@@ -640,6 +651,8 @@ class SyncNotifier extends StateNotifier<SyncState> {
         return 0;
       }),
     );
+    // The plan below reads it.
+    await _refreshVo2max(_ref);
     await _reconcilePlan();
     try {
       await _autoGeneratePlanIfNeeded(_ref);
@@ -690,6 +703,10 @@ class SyncNotifier extends StateNotifier<SyncState> {
           .read(strengthRepositoryProvider)
           .reconcileLiveSessions();
       if (merged > 0) log('[Sync] gym-mode workouts merged: $merged');
+      final early = await _ref
+          .read(strengthRepositoryProvider)
+          .settleEarlySessions();
+      if (early > 0) log('[Sync] strength done early, plan settled: $early');
     } catch (e) {
       log('[Sync] gym-mode merge error: $e');
     }
@@ -719,11 +736,10 @@ class SyncNotifier extends StateNotifier<SyncState> {
       final today = DateTime(now.year, now.month, now.day);
       final from = today.subtract(const Duration(days: 7));
       final to = today.add(const Duration(days: 1));
-      final activities =
-          await (db.select(db.activityRecords)
-                ..where((t) => t.startDate.isBetweenValues(from, to))
-                ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-              .get();
+      final activities = await db.activitiesWithoutSeries(
+        from: from,
+        before: to,
+      );
       final scored = (await db.select(db.sessionActuals).get())
           .map((a) => a.sessionId)
           .toSet();
@@ -1188,6 +1204,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
         log('[HistoricSync] template seed error: $e');
       }
       _phase(tr.histPlan);
+      await _refreshVo2max(_ref);
       try {
         await _autoGeneratePlanIfNeeded(_ref, afterHistory: true);
       } catch (e) {

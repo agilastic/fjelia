@@ -13289,4 +13289,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Wpisz od 1 do 600 minut.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Zegarek $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia sama oblicza tę wartość z tętna i prędkości podczas $count równych biegów z ostatnich czterech miesięcy. Prawdopodobny zakres: $low–$high. Użyte tętno maksymalne: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia sama oblicza tę wartość z tętna i zmierzonej mocy podczas $count równych jazd z ostatnich czterech miesięcy. Prawdopodobny zakres: $low–$high. Użyte tętno maksymalne: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Ta wartość pochodzi z Twojego zegarka. Fjelia obliczy własną, gdy będzie mieć pięć równych treningów z tętnem, a na rowerze także z miernikiem mocy.';
 }

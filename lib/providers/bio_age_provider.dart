@@ -1,11 +1,14 @@
+import 'package:fjelia_views/fjelia_views.dart' show loadVo2max;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fjelia_core/services/bio_age_service.dart';
 import 'package:fjelia_core/services/bio_age_activity.dart';
+
 import '../db/database.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 import 'user_profile_provider.dart';
+
 import 'package:fjelia_core/utils/stats.dart';
 
 /// Biological age from the latest wearable, scale, BP and lab data.
@@ -95,13 +98,7 @@ Future<BioAgeResult?> bioAgeAsOf(
       if (bioAgeWorkoutMinutes(a.type, a.durationSeconds) case final m?)
         BioAgeActivityDay(date: a.startDate.toLocal(), workoutMinutes: m),
   ], today: asOf);
-  double? vo2max;
-  for (final w in wellness.reversed) {
-    if (w.vo2max != null) {
-      vo2max = w.vo2max;
-      break;
-    }
-  }
+  final vo2max = (await loadVo2max(db, day: asOf)).running?.value;
 
   var bmi = latestScale?.bmi;
   if (bmi == null && latestScale?.weight != null) {

@@ -7,13 +7,18 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/heart_rate.dart';
+
 import 'database_provider.dart';
 import 'day_data_provider.dart';
+
 import 'package:fjelia_core/models/chart_point.dart';
 
-final hrActivitiesProvider =
-    FutureProvider.family<List<ActivityRecord>, DateTime>((ref, date) {
+/// The providers here let go of a day once it is left: each holds its curve
+/// second by second, and every day looked at stayed in memory.
+final hrActivitiesProvider = FutureProvider.autoDispose
+    .family<List<ActivityRecord>, DateTime>((ref, date) {
       ref.watch(syncStatusListenerProvider);
       return ref.watch(databaseProvider).getActivitiesForDate(date);
     });
@@ -54,8 +59,8 @@ List<ChartPoint> mergeHeartTimeline(
   return byTime.values.toList()..sort((a, b) => a.at.compareTo(b.at));
 }
 
-final timedHeartRateProvider =
-    FutureProvider.family<List<ChartPoint>, ({DateTime start, DateTime end})>((
+final timedHeartRateProvider = FutureProvider.autoDispose
+    .family<List<ChartPoint>, ({DateTime start, DateTime end})>((
       ref,
       range,
     ) async {
@@ -70,28 +75,35 @@ final timedHeartRateProvider =
       );
     });
 
-final hrAverageHistoryProvider =
-    FutureProvider.family<List<ChartPoint>, ({DateTime start, DateTime end})>((
+final hrAverageHistoryProvider = FutureProvider.autoDispose
+    .family<List<ChartPoint>, ({DateTime start, DateTime end})>((
       ref,
       range,
     ) async {
       final rows = await ref.watch(bpPeriodReadingsProvider(range).future);
       final timed = await ref.watch(timedHeartRateProvider(range).future);
       final db = ref.watch(databaseProvider);
-      final activities =
-          await (db.select(db.activityRecords)..where(
-                (t) =>
-                    t.startDate.isBiggerOrEqualValue(range.start) &
-                    t.startDate.isSmallerThanValue(range.end),
-              ))
-              .get();
+      final activityPoints = <ChartPoint>[];
+      for (final a in await db.activitiesWithoutSeries(
+        from: range.start,
+        before: range.end,
+      )) {
+        // One activity at a time, the screen in between.
+        activityPoints.addAll(
+          activityHeartPoints(
+            a.copyWith(
+              metricsJson: Value(await db.activitySamples(a.activityId)),
+            ),
+          ),
+        );
+      }
       final points = mergeHeartTimeline(
         [
           for (final r in rows)
             if (r.heartRate > 0)
               ChartPoint(r.measuredAt.toLocal(), r.heartRate.toDouble()),
           ...timed,
-          for (final activity in activities) ...activityHeartPoints(activity),
+          ...activityPoints,
         ],
         range.start,
         range.end,
@@ -109,8 +121,8 @@ final hrAverageHistoryProvider =
       ]..sort((a, b) => a.at.compareTo(b.at));
     });
 
-final hrRestingHistoryProvider =
-    FutureProvider.family<List<ChartPoint>, ({DateTime start, DateTime end})>((
+final hrRestingHistoryProvider = FutureProvider.autoDispose
+    .family<List<ChartPoint>, ({DateTime start, DateTime end})>((
       ref,
       range,
     ) async {
@@ -129,32 +141,31 @@ final hrRestingHistoryProvider =
             ChartPoint(r.date, r.restingHeartRate!.toDouble()),
       ]..sort((a, b) => a.at.compareTo(b.at));
     });
-final heartTimelineProvider = FutureProvider.family<List<ChartPoint>, DateTime>(
-  (ref, date) async {
-    ref.watch(syncStatusListenerProvider);
-    final bp = await ref.watch(bpForDateProvider(date).future);
-    final activities = await ref.watch(hrActivitiesProvider(date).future);
-    final start = DateTime(date.year, date.month, date.day);
-    final end = DateTime(date.year, date.month, date.day + 1);
-    final stored = await ref.watch(
-      timedHeartRateProvider((start: start, end: end)).future,
-    );
-    final recovered = <ChartPoint>[
-      for (final r in bp)
-        if (r.heartRate > 0)
-          ChartPoint(r.measuredAt.toLocal(), r.heartRate.toDouble()),
-      ...stored,
-      for (final a in activities) ...activityHeartPoints(a),
-    ];
-    // Apple Health's heart rate is stored with the sync, thinned as every
-    // source (17 Dec 2026). Read here again, it came in raw: every value
-    // twice, a day of a strap's seconds drawn on each sync tick.
-    return mergeHeartTimeline(recovered, start, end);
-  },
-);
+final heartTimelineProvider = FutureProvider.autoDispose
+    .family<List<ChartPoint>, DateTime>((ref, date) async {
+      ref.watch(syncStatusListenerProvider);
+      final bp = await ref.watch(bpForDateProvider(date).future);
+      final activities = await ref.watch(hrActivitiesProvider(date).future);
+      final start = DateTime(date.year, date.month, date.day);
+      final end = DateTime(date.year, date.month, date.day + 1);
+      final stored = await ref.watch(
+        timedHeartRateProvider((start: start, end: end)).future,
+      );
+      final recovered = <ChartPoint>[
+        for (final r in bp)
+          if (r.heartRate > 0)
+            ChartPoint(r.measuredAt.toLocal(), r.heartRate.toDouble()),
+        ...stored,
+        for (final a in activities) ...activityHeartPoints(a),
+      ];
+      // Apple Health's heart rate is stored with the sync, thinned as every
+      // source (17 Dec 2026). Read here again, it came in raw: every value
+      // twice, a day of a strap's seconds drawn on each sync tick.
+      return mergeHeartTimeline(recovered, start, end);
+    });
 
-final heartRateDaySummaryProvider =
-    FutureProvider.family<HeartRateDaySummary, DateTime>((ref, date) async {
+final heartRateDaySummaryProvider = FutureProvider.autoDispose
+    .family<HeartRateDaySummary, DateTime>((ref, date) async {
       final points = await ref.watch(heartTimelineProvider(date).future);
       final activities = await ref.watch(hrActivitiesProvider(date).future);
       final hrv = await ref.watch(hrvForDateProvider(date).future);

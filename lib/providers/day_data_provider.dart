@@ -1,3 +1,4 @@
+import 'package:fjelia_views/fjelia_views.dart' show Vo2maxBoth, loadVo2max;
 import 'package:fjelia_views/coach/plan_records.dart';
 
 import 'dart:async';
@@ -653,8 +654,7 @@ class TrainingMonitorSummary {
     required this.atl,
     required this.optimalLow,
     required this.optimalHigh,
-    this.vo2max,
-    this.vo2maxCycling,
+    this.vo2,
     required this.weekHours,
     required this.previousWeekHours,
     required this.weekKm,
@@ -667,8 +667,11 @@ class TrainingMonitorSummary {
   final double atl;
   final double optimalLow;
   final double optimalHigh;
-  final double? vo2max;
-  final double? vo2maxCycling;
+
+  /// Fjelia's own estimate where there is one, else the watch's.
+  final Vo2maxBoth? vo2;
+  double? get vo2max => vo2?.running?.value;
+  double? get vo2maxCycling => vo2?.cycling?.value;
   final double weekHours;
   final double previousWeekHours;
   final double weekKm;
@@ -686,11 +689,7 @@ final trainingMonitorProvider =
       final scores = await ref.watch(dayScoresProvider(date).future);
       final load = await ref.watch(trainingLoadProvider.future);
 
-      double? vo2, vo2Bike;
-      for (final w in (await db.getWellnessRange(30)).reversed) {
-        vo2 ??= w.vo2max;
-        vo2Bike ??= w.vo2maxCycling;
-      }
+      final vo2 = await loadVo2max(db, day: date);
 
       final day = dayOf(date);
       final monday = weekStartOf(
@@ -730,8 +729,7 @@ final trainingMonitorProvider =
         atl: load.atl,
         optimalLow: load.optimalLow,
         optimalHigh: load.optimalHigh,
-        vo2max: vo2,
-        vo2maxCycling: vo2Bike,
+        vo2: vo2,
         weekHours: weekSec / 3600,
         previousWeekHours: prevSec / 3600,
         weekKm: weekM / 1000,

@@ -141,15 +141,17 @@ class NutritionReminderService {
     // Pending reminders whose text may need refreshing, and new ones.
     final due = <(NutritionReminderRecord, ActivityRecord, bool)>[];
     for (final row in rows) {
-      final activity = await (db.select(
-        db.activityRecords,
-      )..where((t) => t.activityId.equals(row.activityId))).getSingleOrNull();
-      final finished = (await store.log(row.activityId)).finished;
+      // Before anything is read: there is a row for every workout there ever
+      // was, and this runs each time the app comes to the front.
       if (!_active(row) &&
           !native.contains(row.notificationId) &&
           !delivered.contains(row.notificationId)) {
         continue;
       }
+      final activity = await (db.select(
+        db.activityRecords,
+      )..where((t) => t.activityId.equals(row.activityId))).getSingleOrNull();
+      final finished = (await store.log(row.activityId)).finished;
       if (activity == null ||
           finished ||
           !eligible(activity, at) ||
@@ -193,13 +195,14 @@ class NutritionReminderService {
     List<NutritionReminderRecord> rows,
     List<(NutritionReminderRecord, ActivityRecord, bool)> out,
   ) async {
-    final activities =
-        await (db.select(db.activityRecords)..where(
-              (t) => t.startDate.isBiggerOrEqualValue(
-                at.subtract(const Duration(days: 3)),
-              ),
-            ))
-            .get();
+    final activities = [
+      for (final a in await db.activitiesWithoutSeries(
+        from: at.subtract(const Duration(days: 3)),
+      ))
+        // The samples only of those long enough for a reminder.
+        if (a.durationSeconds >= 45 * 60)
+          if (await db.getActivityById(a.activityId) case final whole?) whole,
+    ];
     var nextId =
         rows.fold<int>(
           nutritionNotificationBase - 1,

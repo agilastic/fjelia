@@ -219,7 +219,9 @@ class PolarService {
       final end = DateTime(today.year, today.month, today.day);
       final begin = end.subtract(Duration(days: days));
       final existing = {
-        for (final a in await _db.getActivitiesInRange(days + 7))
+        for (final a in await _db.activitiesWithoutSeries(
+          from: today.subtract(Duration(days: days + 7)),
+        ))
           if (a.source == _source) a.activityId: a,
       };
       final processed = <String>{};
@@ -241,8 +243,9 @@ class PolarService {
           // Old Flow imports stored neither speed nor altitude samples. Refill
           // those rows once, without requiring the user to delete a workout.
           final stored = existing[id];
-          if (stored?.metricsJson != null &&
-              _mapSport(stored!.type) != 'other') {
+          if (stored != null &&
+              _mapSport(stored.type) != 'other' &&
+              await _db.activitySamples(id) != null) {
             continue;
           }
           if ((w.durationSeconds ?? 120) < 60) continue; // recording noise

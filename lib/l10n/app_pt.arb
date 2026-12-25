@@ -6376,5 +6376,9 @@
   "gymCorrectDuration": "Corrigir duração",
   "gymCorrectDurationHint": "O treino terminou às {time}. Isso mantém-se; o início é ajustado.",
   "gymMinutes": "Minutos",
-  "gymMinutesRange": "Introduz de 1 a 600 minutos."
+  "gymMinutesRange": "Introduz de 1 a 600 minutos.",
+  "vo2maxWatch": "Relógio {value}",
+  "vo2maxOwnRuns": "A Fjelia calcula este valor a partir do pulso e da velocidade de {count} corridas regulares dos últimos quatro meses. Intervalo provável: {low}–{high}. Pulso máximo usado: {hr} bpm.",
+  "vo2maxOwnRides": "A Fjelia calcula este valor a partir do pulso e da potência medida de {count} voltas regulares dos últimos quatro meses. Intervalo provável: {low}–{high}. Pulso máximo usado: {hr} bpm.",
+  "vo2maxFromWatch": "Este valor vem do teu relógio. A Fjelia calcula o seu quando tiver cinco sessões regulares com pulso, no ciclismo também com medidor de potência."
 }

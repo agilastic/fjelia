@@ -1,3 +1,5 @@
+import 'package:fjelia_views/fjelia_views.dart' show Vo2maxNow;
+
 import '../../theme/fjelia_style.dart';
 import '../../l10n/l10n_ext.dart';
 
@@ -24,6 +26,18 @@ import '../../services/hr_zone_history.dart' show zoneSports, ZoneMethod;
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../settings/hr_zones_tab.dart';
+
+/// The likely range of Fjelia's own value and what the watch says; null while
+/// the value is the watch's.
+String? _vo2Caption(BuildContext context, Vo2maxNow? v) {
+  final e = v?.estimate;
+  if (e == null) return null;
+  return [
+    '${e.low.round()}–${e.high.round()}',
+    if (v!.platform case final p?)
+      context.l10n.vo2maxWatch(valueText(p, p == p.roundToDouble() ? 0 : 1)),
+  ].join(' · ');
+}
 
 class TrainingMonitorCard extends ConsumerWidget {
   const TrainingMonitorCard({super.key});
@@ -71,12 +85,14 @@ class TrainingMonitorCard extends ConsumerWidget {
       (
         'VO₂max running',
         '${valueText(m?.vo2max, 1)} ml/kg/min',
-        context.l10n.garminRunningVo2max,
+        _vo2Caption(context, m?.vo2?.running) ??
+            context.l10n.garminRunningVo2max,
       ),
       (
         'VO₂max cycling',
         '${valueText(m?.vo2maxCycling, 1)} ml/kg/min',
-        context.l10n.garminCyclingVo2max,
+        _vo2Caption(context, m?.vo2?.cycling) ??
+            context.l10n.garminCyclingVo2max,
       ),
       (
         'LT1 threshold',

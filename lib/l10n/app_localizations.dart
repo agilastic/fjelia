@@ -22172,6 +22172,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter 1 to 600 minutes.'**
   String get gymMinutesRange;
+
+  /// No description provided for @vo2maxWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {value}'**
+  String vo2maxWatch(String value);
+
+  /// No description provided for @vo2maxOwnRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia works this out itself from heart rate and speed on {count} steady runs of the last four months. Likely range: {low}–{high}. Maximum heart rate used: {hr} bpm.'**
+  String vo2maxOwnRuns(String count, String low, String high, String hr);
+
+  /// No description provided for @vo2maxOwnRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjelia works this out itself from heart rate and measured power on {count} steady rides of the last four months. Likely range: {low}–{high}. Maximum heart rate used: {hr} bpm.'**
+  String vo2maxOwnRides(String count, String low, String high, String hr);
+
+  /// No description provided for @vo2maxFromWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter.'**
+  String get vo2maxFromWatch;
 }
 
 class _AppLocalizationsDelegate

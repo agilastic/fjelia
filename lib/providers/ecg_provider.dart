@@ -2,22 +2,27 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 
-import 'package:drift/drift.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/widgets.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/ecg.dart';
+
 import '../services/coach_tasks.dart' show ecgClinical, ecgClinicalMode;
+
 import 'package:fjelia_core/services/ecg_analysis.dart';
+
 import '../services/ecg_coach_context.dart';
 import '../services/ecg_ble_service.dart';
 import '../services/ecg_storage_service.dart';
 import '../services/ecg_sleep_staging_service.dart';
 import '../services/ecg_respiration_review.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import '../services/training_ble.dart';
 import '../services/activity_background.dart';
 import 'activity_background_provider.dart';
@@ -28,6 +33,7 @@ import 'device_recording_owner_provider.dart';
 import 'hrv_reminder_provider.dart' show hrvCaptureActiveProvider;
 
 export 'package:fjelia_core/models/ecg.dart';
+
 export 'device_recording_owner_provider.dart';
 export '../services/ecg_storage_service.dart' show EcgImport, decodeEcgImport;
 export '../services/training_ble.dart' show TrainingDevice;
@@ -207,13 +213,10 @@ final ecgChunksProvider = FutureProvider.autoDispose
     );
 final recordingActivitiesProvider =
     FutureProvider.autoDispose<List<ActivityRecord>>(
-      (ref) =>
-          (ref
-                  .watch(databaseProvider)
-                  .select(ref.watch(databaseProvider).activityRecords)
-                ..orderBy([(t) => OrderingTerm.desc(t.startDate)])
-                ..limit(100))
-              .get(),
+      (ref) async =>
+          (await ref.watch(databaseProvider).activitiesWithoutSeries()).reversed
+              .take(100)
+              .toList(),
     );
 
 final ecgActionsProvider = Provider(EcgActions.new);
@@ -419,7 +422,7 @@ class EcgRecorder extends StateNotifier<EcgRecorderState>
       await sensor.start(withAcceleration: withAcceleration);
       if (generation != _generation) return;
       _publish(EcgPhase.recording);
-      _timer = Timer.periodic(const Duration(seconds: 1), (_) => _enqueue());
+      _timer = Timer.periodic(_flushEvery, (_) => _enqueue());
     } catch (e) {
       if (generation != _generation) return;
       await stop(interrupted: true, error: e.toString());
@@ -428,6 +431,11 @@ class EcgRecorder extends StateNotifier<EcgRecorderState>
 
   final _pendingAcceleration = <AccelerationChunk>[];
 
+  /// How often the signal goes to the database: each time is a transaction,
+  /// and everything that lists recordings reads again. Every second of it
+  /// kept the phone's storage awake for a whole workout or night.
+  static const _flushEvery = Duration(seconds: 5);
+
   void _receiveAcceleration(AccelerationFrame frame) {
     if (state.phase != EcgPhase.recording &&
         state.phase != EcgPhase.connecting) {
@@ -435,9 +443,9 @@ class EcgRecorder extends StateNotifier<EcgRecorderState>
     }
     final chunk = _accelerationTimeline?.add(frame, DateTime.now().toUtc());
     if (chunk == null) return;
+    // Shown with the next ECG frame, half a second on at most.
     _pendingAcceleration.add(chunk);
-    _publish(state.phase);
-    if (_pendingAcceleration.length >= 25) _enqueue();
+    if (_pendingAcceleration.length >= 25 * _flushEvery.inSeconds) _enqueue();
   }
 
   void _receive(EcgFrame frame) {
@@ -457,7 +465,9 @@ class EcgRecorder extends StateNotifier<EcgRecorderState>
       _publish(state.phase);
       // BLE delivery wakes iOS even when Dart timers were suspended. Flush
       // on the signal's clock as well, rather than relying on a UI timer.
-      if (_timeline!.durationUs - _lastFlushUs >= 1000000) _enqueue();
+      if (_timeline!.durationUs - _lastFlushUs >= _flushEvery.inMicroseconds) {
+        _enqueue();
+      }
     } catch (e) {
       unawaited(stop(interrupted: true, error: e.toString()));
     }

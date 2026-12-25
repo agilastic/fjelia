@@ -13317,4 +13317,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Saisis de 1 à 600 minutes.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Montre $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia calcule cette valeur à partir de la fréquence cardiaque et de l’allure de $count courses régulières des quatre derniers mois. Plage probable : $low–$high. Fréquence cardiaque maximale utilisée : $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia calcule cette valeur à partir de la fréquence cardiaque et de la puissance mesurée de $count sorties régulières des quatre derniers mois. Plage probable : $low–$high. Fréquence cardiaque maximale utilisée : $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Cette valeur vient de ta montre. Fjelia calcule la sienne dès qu’elle a cinq séances régulières avec fréquence cardiaque, et pour le vélo aussi avec capteur de puissance.';
 }

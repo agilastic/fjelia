@@ -5213,5 +5213,9 @@
   "gymCorrectDuration": "Corriger la durée",
   "gymCorrectDurationHint": "La séance s'est terminée à {time}. Cela ne change pas ; le début est décalé.",
   "gymMinutes": "Minutes",
-  "gymMinutesRange": "Saisis de 1 à 600 minutes."
+  "gymMinutesRange": "Saisis de 1 à 600 minutes.",
+  "vo2maxWatch": "Montre {value}",
+  "vo2maxOwnRuns": "Fjelia calcule cette valeur à partir de la fréquence cardiaque et de l’allure de {count} courses régulières des quatre derniers mois. Plage probable : {low}–{high}. Fréquence cardiaque maximale utilisée : {hr} bpm.",
+  "vo2maxOwnRides": "Fjelia calcule cette valeur à partir de la fréquence cardiaque et de la puissance mesurée de {count} sorties régulières des quatre derniers mois. Plage probable : {low}–{high}. Fréquence cardiaque maximale utilisée : {hr} bpm.",
+  "vo2maxFromWatch": "Cette valeur vient de ta montre. Fjelia calcule la sienne dès qu’elle a cinq séances régulières avec fréquence cardiaque, et pour le vélo aussi avec capteur de puissance."
 }

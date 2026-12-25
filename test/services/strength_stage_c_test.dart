@@ -311,6 +311,33 @@ void main() {
       expect(await repo.openLiveSession(owner), isNull);
     });
 
+    test("a later day's session done today takes today's place", () async {
+      final today = DateTime(start.year, start.month, start.day);
+      final later = DateTime(start.year, start.month, start.day + 4);
+      final s = await db.select(db.trainingSessions).getSingle();
+      await db
+          .into(db.trainingSessions)
+          .insert(
+            s
+                .toCompanion(true)
+                .copyWith(id: const Value('open'), sessionDate: Value(today)),
+          );
+      await (db.update(db.trainingSessions)..where((t) => t.id.equals('s')))
+          .write(TrainingSessionsCompanion(sessionDate: Value(later)));
+      final live = await started();
+      await repo.finishLiveSession(
+        live.activityId,
+        sessionId: 's',
+        now: start.add(const Duration(minutes: 50)),
+      );
+      final days = {
+        for (final x in await db.select(db.trainingSessions).get())
+          x.id: (x.sessionDate, x.status),
+      };
+      expect(days, {'s': (today, 'completed'), 'open': (later, s.status)});
+      expect(await repo.settleEarlySessions(), 0, reason: 'once');
+    });
+
     test('looked at early, the workout begins with its first set', () async {
       final live = await started();
       final first = start.add(const Duration(minutes: 84));

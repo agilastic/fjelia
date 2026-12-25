@@ -4,13 +4,16 @@ import 'dart:math' as math;
 import 'package:drift/drift.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/garmin_data.dart' show LatLng;
 import 'package:fjelia_core/models/heat_acclimation.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import 'global_weather_client.dart';
 import 'heat_acclimation_settings.dart';
 import 'location_service.dart';
 import 'open_meteo_client.dart';
+
 import 'package:fjelia_core/services/activity_decoder.dart';
 
 /// Heat acclimation score (0–100). Decays 6 % per day; outdoor workouts of
@@ -79,8 +82,10 @@ class HeatAcclimationService {
     DateTime day,
     double previousScore,
   ) async {
-    final activities = (await _db.getActivitiesForDate(day)).toList()
-      ..sort((a, b) => a.startDate.compareTo(b.startDate));
+    final activities = (await _db.activitiesWithoutSeries(
+      from: day,
+      before: DateTime(day.year, day.month, day.day + 1),
+    ))..sort((a, b) => a.startDate.compareTo(b.startDate));
 
     final decay = previousScore * _dailyDecay;
     var score = math.max(0.0, previousScore - decay);
@@ -144,8 +149,8 @@ class HeatAcclimationService {
     ActivityRecord a, {
     double? scoreBeforeOverride,
   }) async {
-    final start = _extractStartLocation(a);
-    final outdoor = start != null && _isOutdoorActivity(a);
+    final start = _isOutdoorActivity(a) ? await _startLocation(a) : null;
+    final outdoor = start != null;
     final minutes = a.durationSeconds / 60;
 
     if (!outdoor) {
@@ -304,11 +309,23 @@ class HeatAcclimationService {
     return !indoor.any(type.contains);
   }
 
-  LatLng? _extractStartLocation(ActivityRecord a) {
-    final points = decodeStoredJson(
-      a.gpxJson,
-      what: 'route of ${a.activityId}',
+  /// Where each activity began, once found: two weeks of whole routes were
+  /// unpacked after every sync for these.
+  final _starts = <String, LatLng>{};
+
+  Future<LatLng?> _startLocation(ActivityRecord a) async {
+    final known = _starts[a.activityId];
+    if (known != null) return known;
+    final start = _firstPoint(
+      a.gpxJson ?? await _db.activityRoute(a.activityId),
+      a.activityId,
     );
+    if (start != null) _starts[a.activityId] = start;
+    return start;
+  }
+
+  static LatLng? _firstPoint(String? route, String id) {
+    final points = decodeStoredJson(route, what: 'route of $id');
     if (points is! List || points.isEmpty) return null;
     final first = points.first as Map<String, dynamic>;
     final lat = (first['lat'] as num?)?.toDouble();
@@ -378,19 +395,15 @@ class HeatAcclimationService {
   ) async {
     if (!await isEnabled) return;
     final cutoff = DateTime.now().subtract(const Duration(days: 1));
-    final outdoor = activities
-        .where(
-          (a) =>
-              a.startDate.isBefore(cutoff) &&
-              _isOutdoorActivity(a) &&
-              _extractStartLocation(a) != null,
-        )
-        .toList();
+    final outdoor = <(ActivityRecord, LatLng)>[
+      for (final a in activities)
+        if (a.startDate.isBefore(cutoff) && _isOutdoorActivity(a))
+          if (await _startLocation(a) case final p?) (a, p),
+    ];
 
     // Bucket by ~1 km start location so one hourly request covers several.
     final buckets = <String, List<ActivityRecord>>{};
-    for (final a in outdoor) {
-      final p = _extractStartLocation(a)!;
+    for (final (a, p) in outdoor) {
       final key = '${p.lat.toStringAsFixed(2)}_${p.lng.toStringAsFixed(2)}';
       buckets.putIfAbsent(key, () => []).add(a);
     }
@@ -405,7 +418,7 @@ class HeatAcclimationService {
           .map((a) => a.startDate.add(Duration(seconds: a.durationSeconds)))
           .reduce((a, b) => a.isAfter(b) ? a : b);
       if (end.difference(start).inHours > 24 * 31) continue;
-      final p = _extractStartLocation(acts.first)!;
+      final p = (await _startLocation(acts.first))!;
       if (await _db.getWeatherSnapshotNear(p.lat, p.lng, start) != null)
         continue;
       log(

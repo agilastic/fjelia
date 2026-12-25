@@ -13208,4 +13208,23 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Anna 1–600 minuuttia.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Kello $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia laskee arvon itse sykkeestä ja vauhdista $count tasaisella juoksulla viimeisten neljän kuukauden ajalta. Todennäköinen vaihteluväli: $low–$high. Käytetty maksimisyke: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia laskee arvon itse sykkeestä ja mitatusta tehosta $count tasaisella pyörälenkillä viimeisten neljän kuukauden ajalta. Todennäköinen vaihteluväli: $low–$high. Käytetty maksimisyke: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Tämä arvo tulee kellostasi. Fjelia laskee oman arvonsa, kun sillä on viisi tasaista harjoitusta sykkeen kanssa, pyöräilyssä myös tehomittarilla.';
 }

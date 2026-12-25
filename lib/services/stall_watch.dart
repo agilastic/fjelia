@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_data/series_pack.dart' show onSeriesUnpacked;
@@ -12,7 +13,8 @@ import 'package:fjelia_data/series_pack.dart' show onSeriesUnpacked;
 class StallWatch {
   StallWatch._();
 
-  static Timer? _timer;
+  static AppLifecycleListener? _lifecycle;
+  static final _timers = <Timer>[];
 
   static const tick = Duration(milliseconds: 50);
   static const limit = Duration(milliseconds: 150);
@@ -20,15 +22,7 @@ class StallWatch {
   static final _byCaller = <String, (int, Duration)>{};
 
   static void start() {
-    if (_timer != null) return;
-    final clock = Stopwatch()..start();
-    var last = clock.elapsed;
-    _timer = Timer.periodic(tick, (_) {
-      final now = clock.elapsed;
-      final late = now - last - tick;
-      last = now;
-      if (late >= limit) log('[Stall] UI blocked ${late.inMilliseconds} ms');
-    });
+    if (_lifecycle != null) return;
     // Frames over 16.7 ms, per second: where the time went, the UI's
     // build or the GPU's raster ("[Frames]"); a scroll that lags with an
     // idle UI isolate is the raster's.
@@ -43,7 +37,7 @@ class StallWatch {
         if (raster > worstRaster) worstRaster = raster;
       }
     });
-    Timer.periodic(const Duration(seconds: 1), (_) {
+    void perSecond(Timer _) {
       if (slow > 0) {
         log(
           '[Frames] $slow of $frames slow, worst build $worstBuild ms, '
@@ -51,13 +45,14 @@ class StallWatch {
         );
       }
       frames = slow = worstBuild = worstRaster = 0;
-    });
+    }
+
     onSeriesUnpacked = (took) {
       final caller = _callerOf(StackTrace.current);
       final (n, sum) = _byCaller[caller] ?? (0, Duration.zero);
       _byCaller[caller] = (n + 1, sum + took);
     };
-    Timer.periodic(const Duration(seconds: 10), (_) {
+    void perTenSeconds(Timer _) {
       if (_byCaller.isEmpty) return;
       final top = _byCaller.entries.toList()
         ..sort((a, b) => b.value.$2.compareTo(a.value.$2));
@@ -68,7 +63,38 @@ class StallWatch {
         );
       }
       _byCaller.clear();
-    });
+    }
+
+    // Only in front: a recording keeps the app running with the phone locked
+    // for hours, and twenty wake-ups a second would count as its own use of
+    // the battery.
+    void watch() {
+      if (_timers.isNotEmpty) return;
+      final clock = Stopwatch()..start();
+      var last = clock.elapsed;
+      _timers.addAll([
+        Timer.periodic(tick, (_) {
+          final now = clock.elapsed;
+          final late = now - last - tick;
+          last = now;
+          if (late >= limit) {
+            log('[Stall] UI blocked ${late.inMilliseconds} ms');
+          }
+        }),
+        Timer.periodic(const Duration(seconds: 1), perSecond),
+        Timer.periodic(const Duration(seconds: 10), perTenSeconds),
+      ]);
+    }
+
+    void rest() {
+      for (final t in _timers) {
+        t.cancel();
+      }
+      _timers.clear();
+    }
+
+    _lifecycle = AppLifecycleListener(onShow: watch, onHide: rest);
+    watch();
   }
 
   /// The first frames of app code (not the database's own) in [trace].

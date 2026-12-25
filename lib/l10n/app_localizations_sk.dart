@@ -13233,4 +13233,23 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get gymMinutesRange => 'Zadajte 1 až 600 minút.';
+
+  @override
+  String vo2maxWatch(String value) {
+    return 'Hodinky $value';
+  }
+
+  @override
+  String vo2maxOwnRuns(String count, String low, String high, String hr) {
+    return 'Fjelia túto hodnotu počíta sama z tepu a rýchlosti pri $count rovnomerných behoch za posledné štyri mesiace. Pravdepodobné rozpätie: $low–$high. Použitý maximálny tep: $hr bpm.';
+  }
+
+  @override
+  String vo2maxOwnRides(String count, String low, String high, String hr) {
+    return 'Fjelia túto hodnotu počíta sama z tepu a nameraného výkonu pri $count rovnomerných jazdách za posledné štyri mesiace. Pravdepodobné rozpätie: $low–$high. Použitý maximálny tep: $hr bpm.';
+  }
+
+  @override
+  String get vo2maxFromWatch =>
+      'Táto hodnota pochádza z vašich hodiniek. Fjelia vypočíta vlastnú, keď bude mať päť rovnomerných tréningov s tepom, pri cyklistike aj s meračom výkonu.';
 }

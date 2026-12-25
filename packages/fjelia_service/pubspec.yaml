@@ -14,6 +14,6 @@ dependencies:
   fjelia_service_api:
     git:
       url: https://github.com/agilastic/fjelia-core.git
-      ref: 4b05aabf60f963d8a814d76f164dd4c120dd6820 # v0.22.72
+      ref: 33aeab24a6d97400b0e03db55328d41b987114a2 # v0.22.73
       path: packages/fjelia_service_api
   flutter_secure_storage: ^11.2.0
