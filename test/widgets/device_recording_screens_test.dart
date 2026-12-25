@@ -307,6 +307,84 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('automatic laps and spoken times: chosen per sport, an example '
+      'is said', (tester) async {
+    tester.view.physicalSize = const Size(390, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final said = <String>[];
+    const channel = MethodChannel('fjelia/speech');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      said.add((call.arguments as Map)['text'] as String);
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+    await saveRecordSetups((
+      sport: 'running',
+      bySport: const {'cycling': RecordSetup(autoLapKm: 10)},
+    ));
+    await tester.pumpWidget(app(const ManualActivitySheet()));
+    await tester.pumpAndSettle();
+    bool on(String key) => tester.widget<Switch>(switchOf(key)).value;
+    expect((on('record-autolap'), on('record-spoken')), (false, false));
+    await tester.tap(switchOf('record-autolap'));
+    await tester.pumpAndSettle();
+    expect(find.text('A new lap every 1 km. Tap to change.'), findsOneWidget);
+    await tester.tap(find.text('Automatic laps'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2 km'));
+    await tester.pumpAndSettle();
+    expect(find.text('A new lap every 2 km. Tap to change.'), findsOneWidget);
+    await tester.tap(switchOf('record-spoken'));
+    await tester.pumpAndSettle();
+    expect(said.single, contains('Last kilometre: 5 minutes 42 seconds'));
+    await screenshot(tester, 'record-options');
+    await pickSport(tester, 'Cycling');
+    expect(find.text('A new lap every 10 km. Tap to change.'), findsOneWidget);
+    // Without a distance there is nothing to lap or to say.
+    await tester.tap(switchOf('record-gps'));
+    await tester.pumpAndSettle();
+    expect(find.text('Automatic laps'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('automatic laps like the splits are not shown twice', (
+    tester,
+  ) async {
+    Future<void> show(double meters) => tester.pumpWidget(
+      app(
+        SingleChildScrollView(
+          child: ActivitySplitsView(
+            splits: const [
+              ActivitySplit(index: 0, meters: 1000, seconds: 312),
+              ActivitySplit(index: 1, meters: 1000, seconds: 298),
+            ],
+            laps: [
+              RecordedLap(index: 0, seconds: 312, meters: meters, auto: true),
+              const RecordedLap(index: 1, seconds: 298, meters: 1000),
+            ],
+          ),
+        ),
+      ),
+    );
+    await show(1000);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('activity-splits')), findsOneWidget);
+    expect(find.byKey(const ValueKey('activity-laps')), findsNothing);
+    await show(500);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('activity-laps')), findsOneWidget);
+  });
+
   testWidgets('kilometre times and laps of a run', (tester) async {
     tester.view.physicalSize = const Size(390, 700);
     tester.view.devicePixelRatio = 1;

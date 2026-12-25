@@ -6350,5 +6350,19 @@
   "txSkippedImplausible": "{count} overgeslagen (onaannemelijk)",
   "txWeekView": "Weekweergave",
   "txListView": "Lijstweergave",
-  "txSamples": "{count} meetpunten"
+  "txSamples": "{count} meetpunten",
+  "recAutoLap": "Automatische ronden",
+  "recAutoLapHelp": "Elke {km} km een nieuwe ronde. Tik om te wijzigen.",
+  "recAutoLapOff": "Een nieuwe ronde na een vaste afstand.",
+  "recSpoken": "Gesproken tijden",
+  "recSpokenRun": "Tijd, tempo en hartslag na elke kilometer, ook met vergrendelde telefoon.",
+  "recSpokenRide": "Tijd, snelheid en hartslag elke 5 km, ook met vergrendelde telefoon.",
+  "sayKilometres": "{count, plural, =1{1 kilometer} other{{count} kilometer}}",
+  "sayHours": "{count, plural, other{{count} uur}}",
+  "sayMinutes": "{count, plural, =1{1 minuut} other{{count} minuten}}",
+  "saySeconds": "{count, plural, =1{1 seconde} other{{count} seconden}}",
+  "sayTime": "Tijd: {time}",
+  "sayLastKilometre": "Laatste kilometer: {time}",
+  "saySpeed": "Laatste {km} kilometer: {speed} kilometer per uur",
+  "sayHeartRate": "Hartslag: {bpm}"
 }

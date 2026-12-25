@@ -13158,4 +13158,91 @@ class AppLocalizationsDe extends AppLocalizations {
   String txSamples(String count) {
     return '$count Messpunkte';
   }
+
+  @override
+  String get recAutoLap => 'Automatische Runden';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Alle $km km eine neue Runde. Zum Ändern antippen.';
+  }
+
+  @override
+  String get recAutoLapOff =>
+      'Nach einer festen Strecke beginnt eine neue Runde.';
+
+  @override
+  String get recSpoken => 'Zeiten ansagen';
+
+  @override
+  String get recSpokenRun =>
+      'Zeit, Tempo und Puls nach jedem Kilometer, auch bei gesperrtem Handy.';
+
+  @override
+  String get recSpokenRide =>
+      'Zeit, Geschwindigkeit und Puls alle 5 km, auch bei gesperrtem Handy.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kilometer',
+      one: '1 Kilometer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '1 Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Minuten',
+      one: '1 Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sekunden',
+      one: '1 Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Zeit: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Letzter Kilometer: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Letzte $km Kilometer: $speed Kilometer pro Stunde';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Puls: $bpm';
+  }
 }

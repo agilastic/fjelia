@@ -5187,5 +5187,19 @@
   "txSkippedImplausible": "vynechané: {count} (nepravdepodobné)",
   "txWeekView": "Týždenné zobrazenie",
   "txListView": "Zobrazenie zoznamu",
-  "txSamples": "{count} vzoriek"
+  "txSamples": "{count} vzoriek",
+  "recAutoLap": "Automatické kolá",
+  "recAutoLapHelp": "Nové kolo každých {km} km. Zmeníte ťuknutím.",
+  "recAutoLapOff": "Nové kolo po pevnej vzdialenosti.",
+  "recSpoken": "Hlasové hlásenia",
+  "recSpokenRun": "Čas, tempo a pulz po každom kilometri, aj so zamknutým telefónom.",
+  "recSpokenRide": "Čas, rýchlosť a pulz každých 5 km, aj so zamknutým telefónom.",
+  "sayKilometres": "{count, plural, =1{1 kilometer} few{{count} kilometre} other{{count} kilometrov}}",
+  "sayHours": "{count, plural, =1{1 hodina} few{{count} hodiny} other{{count} hodín}}",
+  "sayMinutes": "{count, plural, =1{1 minúta} few{{count} minúty} other{{count} minút}}",
+  "saySeconds": "{count, plural, =1{1 sekunda} few{{count} sekundy} other{{count} sekúnd}}",
+  "sayTime": "Čas: {time}",
+  "sayLastKilometre": "Posledný kilometer: {time}",
+  "saySpeed": "Posledných {km} kilometrov: {speed} kilometra za hodinu",
+  "sayHeartRate": "Pulz: {bpm}"
 }

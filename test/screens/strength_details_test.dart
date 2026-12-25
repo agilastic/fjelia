@@ -69,9 +69,8 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData.dark(),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
           home: Scaffold(
@@ -394,11 +393,11 @@ void main() {
       (e) => e.variantId == 'back_squat',
     );
     expect(squat.sets.map((s) => s.load?.kg), [70, 70, 70]);
-    expect(
-      squat.sets.map((s) => s.repsText),
-      ['8–10', '8–10', '8–10'],
-      reason: 'history never changes the programme reps',
-    );
+    expect(squat.sets.map((s) => s.repsText), [
+      '8–10',
+      '8–10',
+      '8–10',
+    ], reason: 'history never changes the programme reps');
     final other = saved.plan.exercises.firstWhere(
       (e) => e.variantId == 'deadlift',
     );
@@ -635,6 +634,8 @@ void main() {
       await settle(tester);
       expect(find.text('EXERCISE 1 · SET 1 OF 3'), findsOneWidget);
       expect(find.text('Back squat'), findsOneWidget);
+      // On a phone it is in sight, without scrolling between the sets.
+      expect(tester.getBottomLeft(find.text('Done')).dy, lessThan(860));
       // A rep range starts empty: Done asks for the repetitions.
       await tester.tap(find.text('Done'));
       await settle(tester);
@@ -799,14 +800,20 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 1));
       expect(tester.takeException(), isNull);
-      await tester.scrollUntilVisible(
-        find.text('Finish workout'),
-        300,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(tester.takeException(), isNull);
-      expect(find.text('Done'), findsOneWidget);
+      // The page, not the strip of exercises in it.
+      final page = find
+          .byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical)
+          .last;
+      for (final button in ['Done', 'Finish workout']) {
+        await tester.scrollUntilVisible(
+          find.text(button),
+          300,
+          scrollable: page,
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        expect(find.text(button), findsOneWidget);
+      }
       await tester.pumpWidget(const SizedBox());
     });
 

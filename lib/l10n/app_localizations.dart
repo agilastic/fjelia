@@ -22016,6 +22016,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} samples'**
   String txSamples(String count);
+
+  /// No description provided for @recAutoLap.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic laps'**
+  String get recAutoLap;
+
+  /// No description provided for @recAutoLapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lap every {km} km. Tap to change.'**
+  String recAutoLapHelp(String km);
+
+  /// No description provided for @recAutoLapOff.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lap after a set distance.'**
+  String get recAutoLapOff;
+
+  /// No description provided for @recSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken times'**
+  String get recSpoken;
+
+  /// No description provided for @recSpokenRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, pace and heart rate after every kilometre, also with the phone locked.'**
+  String get recSpokenRun;
+
+  /// No description provided for @recSpokenRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, speed and heart rate every 5 km, also with the phone locked.'**
+  String get recSpokenRide;
+
+  /// No description provided for @sayKilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 kilometre} other{{count} kilometres}}'**
+  String sayKilometres(int count);
+
+  /// No description provided for @sayHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String sayHours(int count);
+
+  /// No description provided for @sayMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String sayMinutes(int count);
+
+  /// No description provided for @saySeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
+  String saySeconds(int count);
+
+  /// No description provided for @sayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}'**
+  String sayTime(String time);
+
+  /// No description provided for @sayLastKilometre.
+  ///
+  /// In en, this message translates to:
+  /// **'Last kilometre: {time}'**
+  String sayLastKilometre(String time);
+
+  /// No description provided for @saySpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {km} kilometres: {speed} kilometres per hour'**
+  String saySpeed(String km, String speed);
+
+  /// No description provided for @sayHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate: {bpm}'**
+  String sayHeartRate(String bpm);
 }
 
 class _AppLocalizationsDelegate

@@ -26,7 +26,9 @@ import '../providers/fjelia_edition_provider.dart';
 import '../providers/indoor_recording_provider.dart';
 import '../providers/live_tracking_provider.dart';
 import '../providers/polar_h10_provider.dart';
+import '../providers/spoken_splits.dart';
 import '../screens/strain/activity_detail_sheet.dart';
+import '../screens/strength/planned_strength_start.dart';
 import '../screens/strain/activity_share_menu.dart' show shareActivity;
 import '../services/record_setup_store.dart';
 import '../theme/activity_colors.dart';
@@ -113,6 +115,15 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
       ? 'running'
       : _sessionSport(widget.session!);
   bool busy = false, showMap = false, withBp = true, autoPause = false;
+  bool spoken = false;
+
+  /// A new lap after this distance; null: only by hand.
+  int? autoLapKm;
+
+  /// A rower and a SkiErg count in 500 m, not in kilometres.
+  bool get byKilometre => type != 'rowing' && type != 'nordic_skiing';
+  int? get autoLapMeters =>
+      byKilometre && autoLapKm != null ? autoLapKm! * 1000 : null;
 
   /// ECG and heart rate as switched here; null: as the sport was last
   /// recorded, and only with a device for it. Without an H10 the ECG used to
@@ -178,7 +189,34 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     if (last == null) return;
     withBp = last.bp;
     autoPause = last.autoPause;
+    autoLapKm = last.autoLapKm;
+    spoken = last.spoken;
     ecgChoice = hrChoice = null;
+  }
+
+  Future<void> chooseLap() async {
+    final km = await showDialog<int>(
+      context: context,
+      builder: (d) => SimpleDialog(
+        title: Text(d.l10n.recAutoLap),
+        children: [
+          for (final km in const [1, 2, 5, 10])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(d, km),
+              child: Text(
+                '$km km',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: km == autoLapKm
+                      ? FontWeight.w800
+                      : FontWeight.w400,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (km != null && mounted) setState(() => autoLapKm = km);
   }
 
   /// Kept once a recording runs, so the next one starts the same way.
@@ -194,6 +232,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           hr: hrChoice ?? last?.hr,
           bp: withBp,
           autoPause: autoPause,
+          autoLapKm: autoLapKm,
+          spoken: spoken,
         ),
       },
     );
@@ -408,6 +448,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     ref.watch(indoorHeartRatePairedProvider);
     final pairedMachine = ref.watch(indoorPairedProvider).valueOrNull;
     final device = h10, hrDevice = this.hrDevice;
+    final cycling = activityKind(type) == ActivityKind.cycling;
     final indoor = _machines.containsKey(type);
     final machineReady =
         indoor &&
@@ -430,6 +471,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           activityType: type == 'nordic_skiing' ? type : null,
           ecgDevice: withEcg ? device : null,
           includeBloodPressure: withBp,
+          autoLapMeters: autoLapMeters,
+          spokenSplits: spoken && byKilometre,
         );
       } else {
         await recorder.startManual(
@@ -440,6 +483,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           recordGps: withGps,
           includeBloodPressure: withBp,
           autoPause: autoPause && withGps,
+          autoLapMeters: autoLapMeters,
+          spokenSplits: spoken && byKilometre,
           cameraSpeed:
               withCamera && type == 'treadmill_running' && session == null,
         );
@@ -462,6 +507,9 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
             ),
           ),
+        // The plan's strength workout has its own guided mode.
+        if (session == null && !widget.asPage && !waiting)
+          const PlannedStrengthStart(),
         if (waiting) const LinearProgressIndicator(),
         if (state.error != null) _ErrorLine(state.error!),
         const SizedBox(height: 12),
@@ -584,6 +632,37 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                     ? null
                     : (v) => setState(() => autoPause = v),
               ),
+            // Both need a distance: from GPS, a machine or the camera.
+            if (byKilometre && (withGps || machineReady || withCamera)) ...[
+              _OptionRow(
+                key: const ValueKey('record-autolap'),
+                icon: Icons.flag_rounded,
+                title: l.recAutoLap,
+                subtitle: autoLapKm == null
+                    ? l.recAutoLapOff
+                    : l.recAutoLapHelp('$autoLapKm'),
+                value: autoLapKm != null,
+                onChanged: waiting
+                    ? null
+                    : (v) => setState(
+                        () => autoLapKm = v ? (cycling ? 5 : 1) : null,
+                      ),
+                onTap: autoLapKm != null && !waiting ? chooseLap : null,
+              ),
+              _OptionRow(
+                key: const ValueKey('record-spoken'),
+                icon: Icons.record_voice_over_rounded,
+                title: l.recSpoken,
+                subtitle: cycling ? l.recSpokenRide : l.recSpokenRun,
+                value: spoken,
+                onChanged: waiting
+                    ? null
+                    : (v) {
+                        setState(() => spoken = v);
+                        if (v) ref.read(spokenSplitsProvider).example(type);
+                      },
+              ),
+            ],
             // Live tracking reads the recording's GPS: outdoors only.
             if (withGps && !indoor) ?_liveRow(context, waiting),
             _OptionRow(
@@ -1740,7 +1819,9 @@ class _LapLineState extends State<_LapLine> {
 
   ActivitySplit? get _lastKm {
     final capture = widget.capture;
-    final km = capture.distanceMeters ~/ 1000;
+    // From the samples: the distance runs up to a second ahead of them, and
+    // the kilometre before would stay on show.
+    final km = (capture.samples.lastOrNull?['d'] ?? 0) ~/ 1000;
     if (km != _km) {
       _km = km;
       _last = activitySplits(

@@ -629,6 +629,42 @@ void main() {
     expect([for (final l in laps) l.seconds], [60, 30]);
   });
 
+  test('automatic laps from GPS are kept with the activity', () async {
+    background.clock = 10000;
+    await recorder.startManual(
+      type: 'running',
+      name: 'Run',
+      recordGps: true,
+      autoLapMeters: 10,
+      spokenSplits: true,
+    );
+    final capture = container.read(indoorRecorderProvider).capture!;
+    expect(capture.spokenSplits, isTrue);
+    // Fixes more than two seconds ahead of the phone's clock are refused, so
+    // the 24 metres are fast; the recording's time is the test's own.
+    for (var i = 0; i <= 6; i++) {
+      background.clock = 10000 + i * 5000;
+      background.fixes.add(
+        ActivityLocation(
+          at: capture.startedAt.add(Duration(milliseconds: i * 300)),
+          latitude: 52 + i * 4 / 111195,
+          longitude: 9,
+          accuracy: 5,
+          speed: 13,
+        ),
+      );
+      await pumpEventQueue();
+      recorder.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpEventQueue();
+    }
+    await recorder.pause();
+    final id = await recorder.finish();
+    final laps = await container.read(recordedLapsProvider(id!).future);
+    expect([for (final l in laps) l.auto], [true, true, false]);
+    expect([for (final l in laps) l.meters.round()], [10, 10, 4]);
+    expect(laps.first.seconds, closeTo(12.5, .1));
+  });
+
   test('a paused outdoor recording stays awake with the phone locked, until '
       'it goes on or ends', () async {
     background.canRestAwake = true;

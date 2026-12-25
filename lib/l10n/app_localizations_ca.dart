@@ -13142,4 +13142,90 @@ class AppLocalizationsCa extends AppLocalizations {
   String txSamples(String count) {
     return '$count mostres';
   }
+
+  @override
+  String get recAutoLap => 'Voltes automàtiques';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Una volta nova cada $km km. Toca per canviar-ho.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Una volta nova després d\'una distància fixa.';
+
+  @override
+  String get recSpoken => 'Avisos de veu';
+
+  @override
+  String get recSpokenRun =>
+      'Temps, ritme i freqüència cardíaca a cada quilòmetre, també amb el mòbil bloquejat.';
+
+  @override
+  String get recSpokenRide =>
+      'Temps, velocitat i freqüència cardíaca cada 5 km, també amb el mòbil bloquejat.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quilòmetres',
+      one: '1 quilòmetre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hores',
+      one: '1 hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuts',
+      one: '1 minut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count segons',
+      one: '1 segon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Temps: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Últim quilòmetre: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Últims $km quilòmetres: $speed quilòmetres per hora';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Freqüència cardíaca: $bpm';
+  }
 }

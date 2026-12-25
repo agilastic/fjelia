@@ -13076,4 +13076,94 @@ class AppLocalizationsSk extends AppLocalizations {
   String txSamples(String count) {
     return '$count vzoriek';
   }
+
+  @override
+  String get recAutoLap => 'Automatické kolá';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Nové kolo každých $km km. Zmeníte ťuknutím.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Nové kolo po pevnej vzdialenosti.';
+
+  @override
+  String get recSpoken => 'Hlasové hlásenia';
+
+  @override
+  String get recSpokenRun =>
+      'Čas, tempo a pulz po každom kilometri, aj so zamknutým telefónom.';
+
+  @override
+  String get recSpokenRide =>
+      'Čas, rýchlosť a pulz každých 5 km, aj so zamknutým telefónom.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilometrov',
+      few: '$count kilometre',
+      one: '1 kilometer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hodín',
+      few: '$count hodiny',
+      one: '1 hodina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minút',
+      few: '$count minúty',
+      one: '1 minúta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sekúnd',
+      few: '$count sekundy',
+      one: '1 sekunda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Čas: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Posledný kilometer: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Posledných $km kilometrov: $speed kilometra za hodinu';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Pulz: $bpm';
+  }
 }

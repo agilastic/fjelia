@@ -13055,4 +13055,90 @@ class AppLocalizationsFi extends AppLocalizations {
   String txSamples(String count) {
     return '$count näytettä';
   }
+
+  @override
+  String get recAutoLap => 'Automaattiset kierrokset';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Uusi kierros $km km:n välein. Muuta napauttamalla.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Uusi kierros tietyn matkan jälkeen.';
+
+  @override
+  String get recSpoken => 'Puhutut väliajat';
+
+  @override
+  String get recSpokenRun =>
+      'Aika, vauhti ja syke joka kilometrin jälkeen, myös puhelin lukittuna.';
+
+  @override
+  String get recSpokenRide =>
+      'Aika, nopeus ja syke 5 km:n välein, myös puhelin lukittuna.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilometriä',
+      one: '1 kilometri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tuntia',
+      one: '1 tunti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuuttia',
+      one: '1 minuutti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sekuntia',
+      one: '1 sekunti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Aika: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Viime kilometri: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Viimeiset $km kilometriä: $speed kilometriä tunnissa';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Syke: $bpm';
+  }
 }

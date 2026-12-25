@@ -5187,5 +5187,19 @@
   "txSkippedImplausible": "ohitettu {count} (epäuskottavia)",
   "txWeekView": "Viikkonäkymä",
   "txListView": "Luettelonäkymä",
-  "txSamples": "{count} näytettä"
+  "txSamples": "{count} näytettä",
+  "recAutoLap": "Automaattiset kierrokset",
+  "recAutoLapHelp": "Uusi kierros {km} km:n välein. Muuta napauttamalla.",
+  "recAutoLapOff": "Uusi kierros tietyn matkan jälkeen.",
+  "recSpoken": "Puhutut väliajat",
+  "recSpokenRun": "Aika, vauhti ja syke joka kilometrin jälkeen, myös puhelin lukittuna.",
+  "recSpokenRide": "Aika, nopeus ja syke 5 km:n välein, myös puhelin lukittuna.",
+  "sayKilometres": "{count, plural, =1{1 kilometri} other{{count} kilometriä}}",
+  "sayHours": "{count, plural, =1{1 tunti} other{{count} tuntia}}",
+  "sayMinutes": "{count, plural, =1{1 minuutti} other{{count} minuuttia}}",
+  "saySeconds": "{count, plural, =1{1 sekunti} other{{count} sekuntia}}",
+  "sayTime": "Aika: {time}",
+  "sayLastKilometre": "Viime kilometri: {time}",
+  "saySpeed": "Viimeiset {km} kilometriä: {speed} kilometriä tunnissa",
+  "sayHeartRate": "Syke: {bpm}"
 }

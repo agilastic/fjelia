@@ -51,6 +51,7 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        SpeechChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         ActivityRecordingService.engine = flutterEngine
         val recordingChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fjelia/activity_recording")
         ActivityRecordingService.channel = recordingChannel

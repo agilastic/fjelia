@@ -5187,5 +5187,19 @@
   "txSkippedImplausible": "{count} omesos (no plausibles)",
   "txWeekView": "Vista de setmana",
   "txListView": "Vista de llista",
-  "txSamples": "{count} mostres"
+  "txSamples": "{count} mostres",
+  "recAutoLap": "Voltes automàtiques",
+  "recAutoLapHelp": "Una volta nova cada {km} km. Toca per canviar-ho.",
+  "recAutoLapOff": "Una volta nova després d'una distància fixa.",
+  "recSpoken": "Avisos de veu",
+  "recSpokenRun": "Temps, ritme i freqüència cardíaca a cada quilòmetre, també amb el mòbil bloquejat.",
+  "recSpokenRide": "Temps, velocitat i freqüència cardíaca cada 5 km, també amb el mòbil bloquejat.",
+  "sayKilometres": "{count, plural, =1{1 quilòmetre} other{{count} quilòmetres}}",
+  "sayHours": "{count, plural, =1{1 hora} other{{count} hores}}",
+  "sayMinutes": "{count, plural, =1{1 minut} other{{count} minuts}}",
+  "saySeconds": "{count, plural, =1{1 segon} other{{count} segons}}",
+  "sayTime": "Temps: {time}",
+  "sayLastKilometre": "Últim quilòmetre: {time}",
+  "saySpeed": "Últims {km} quilòmetres: {speed} quilòmetres per hora",
+  "sayHeartRate": "Freqüència cardíaca: {bpm}"
 }

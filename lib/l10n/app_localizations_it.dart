@@ -13122,4 +13122,90 @@ class AppLocalizationsIt extends AppLocalizations {
   String txSamples(String count) {
     return '$count campioni';
   }
+
+  @override
+  String get recAutoLap => 'Giri automatici';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Un nuovo giro ogni $km km. Tocca per cambiare.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Un nuovo giro dopo una distanza fissa.';
+
+  @override
+  String get recSpoken => 'Annunci vocali';
+
+  @override
+  String get recSpokenRun =>
+      'Tempo, passo e frequenza cardiaca a ogni chilometro, anche a telefono bloccato.';
+
+  @override
+  String get recSpokenRide =>
+      'Tempo, velocità e frequenza cardiaca ogni 5 km, anche a telefono bloccato.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chilometri',
+      one: '1 chilometro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore',
+      one: '1 ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count secondi',
+      one: '1 secondo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Tempo: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Ultimo chilometro: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Ultimi $km chilometri: $speed chilometri orari';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Frequenza cardiaca: $bpm';
+  }
 }

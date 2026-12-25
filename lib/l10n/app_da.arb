@@ -5187,5 +5187,19 @@
   "txSkippedImplausible": "{count} sprunget over (usandsynlige)",
   "txWeekView": "Ugevisning",
   "txListView": "Listevisning",
-  "txSamples": "{count} målepunkter"
+  "txSamples": "{count} målepunkter",
+  "recAutoLap": "Automatiske omgange",
+  "recAutoLapHelp": "En ny omgang for hver {km} km. Tryk for at ændre.",
+  "recAutoLapOff": "En ny omgang efter en fast distance.",
+  "recSpoken": "Oplæsning af tider",
+  "recSpokenRun": "Tid, tempo og puls efter hver kilometer, også med låst telefon.",
+  "recSpokenRide": "Tid, hastighed og puls for hver 5 km, også med låst telefon.",
+  "sayKilometres": "{count, plural, =1{1 kilometer} other{{count} kilometer}}",
+  "sayHours": "{count, plural, =1{1 time} other{{count} timer}}",
+  "sayMinutes": "{count, plural, =1{1 minut} other{{count} minutter}}",
+  "saySeconds": "{count, plural, =1{1 sekund} other{{count} sekunder}}",
+  "sayTime": "Tid: {time}",
+  "sayLastKilometre": "Seneste kilometer: {time}",
+  "saySpeed": "Seneste {km} kilometer: {speed} kilometer i timen",
+  "sayHeartRate": "Puls: {bpm}"
 }

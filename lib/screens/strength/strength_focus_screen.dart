@@ -18,6 +18,8 @@ import '../../services/strength/strength_rest_alert.dart';
 import '../../theme/activity_colors.dart';
 
 import 'package:fjelia_core/utils/decimal.dart';
+import 'package:fjelia_core/utils/log.dart' as fjelia show log;
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../widgets/app_widgets.dart';
 import '../../widgets/info_panel.dart';
@@ -65,6 +67,10 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   String? restFor;
   bool restBuzzed = false;
 
+  /// A set by time being held: since when, and whether its end was told.
+  DateTime? workFrom;
+  bool workBuzzed = false;
+
   /// Seconds the athlete added to or took from the running rest's target.
   int restAdjust = 0;
 
@@ -78,7 +84,9 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   Timer? ticker;
 
   StrengthRepository get repo => ref.read(strengthRepositoryProvider);
-  StrengthRestAlert get restAlert => ref.read(strengthRestAlertProvider);
+
+  /// Read once at the start: dispose still needs it, and has no ref.
+  late final StrengthRestAlert restAlert;
   StrengthFocusStep get step => order[index];
 
   /// Earlier sessions of [e]'s exercise context, newest first; null while
@@ -193,6 +201,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   @override
   void initState() {
     super.initState();
+    restAlert = ref.read(strengthRestAlertProvider);
     _load();
     restAlert.permission().then((p) {
       if (mounted) setState(() => alertPermission = p);
@@ -208,6 +217,15 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         restBuzzed = true;
         HapticFeedback.heavyImpact();
       }
+      final work = workFrom, hold = seconds;
+      if (work != null &&
+          hold != null &&
+          hold > 0 &&
+          !workBuzzed &&
+          DateTime.now().difference(work).inSeconds >= hold) {
+        workBuzzed = true;
+        HapticFeedback.heavyImpact();
+      }
       setState(() {});
     });
   }
@@ -215,6 +233,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   @override
   void dispose() {
     ticker?.cancel();
+    _endWork();
     // Leaving gym mode: no rest runs on, so nothing is to be told.
     if (restFrom != null) unawaited(restAlert.cancel());
     super.dispose();
@@ -264,6 +283,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   }
 
   void _go(int i) => setState(() {
+    _endWork();
     reviewing = true;
     index = i.clamp(0, order.length - 1);
     error = null;
@@ -302,7 +322,50 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     }
   }
 
+  bool _timed(StrengthFocusStep s) =>
+      s.target?.timed ??
+      builtInStrengthVariant(s.exercise.variantId)?.timed ??
+      false;
+
+  void _beginWork() {
+    setState(() {
+      workFrom = DateTime.now();
+      workBuzzed = false;
+    });
+    HapticFeedback.selectionClick();
+    _screenOn(true);
+  }
+
+  void _endWork() {
+    if (workFrom == null) return;
+    workFrom = null;
+    _screenOn(false);
+  }
+
+  /// The countdown has to stay in sight while both hands are busy.
+  void _screenOn(bool on) => unawaited(
+    (on ? WakelockPlus.enable() : WakelockPlus.disable()).catchError(
+      (Object e) => fjelia.log('[Gym] screen: ${e.runtimeType}'),
+    ),
+  );
+
+  /// The first open set of an exercise, else its first.
+  void _goToExercise(String id) {
+    final sets = order.where((o) => o.exercise.id == id);
+    final open = sets
+        .where((o) => o.set.status == StrengthSetStatus.unrecorded)
+        .firstOrNull;
+    _go(order.indexOf(open ?? sets.first));
+    if (open != null) setState(() => reviewing = false);
+  }
+
   Future<void> _record(StrengthSetStatus status) async {
+    // What the clock measured counts; a tap right after the start was not
+    // a set held for a second.
+    final held = workFrom == null
+        ? 0
+        : DateTime.now().difference(workFrom!).inSeconds;
+    if (held >= 3) seconds = held;
     final c = step.exercise.convention;
     final StrengthSetResult next;
     try {
@@ -324,6 +387,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     // A rest still running was never ended by "Start set": its length is
     // not known, so nothing is recorded for it.
     _stopRest();
+    _endWork();
     HapticFeedback.mediumImpact();
     if (!await _save(_replace(next))) return;
     final records = _records(step.exercise)[next.id];
@@ -368,6 +432,10 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     if (from == null || id == null) return;
     final set = log.sets.where((s) => s.id == id).firstOrNull;
     setState(_stopRest);
+    // After the rest the next set begins, its clock with it.
+    if (_timed(step) && step.set.status == StrengthSetStatus.unrecorded) {
+      _beginWork();
+    }
     if (set == null) return;
     HapticFeedback.selectionClick();
     await _save(_replace(withTimedRest(set, DateTime.now().difference(from))));
@@ -754,10 +822,16 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         .where((o) => o.exercise.id == s.exercise.id)
         .toList();
     final setNo = setsOfExercise.indexOf(s) + 1;
-    final timed =
-        s.target?.timed ??
-        builtInStrengthVariant(s.exercise.variantId)?.timed ??
-        false;
+    final timed = _timed(s);
+    final holdOpen =
+        timed &&
+        restFrom == null &&
+        workFrom == null &&
+        s.set.status == StrengthSetStatus.unrecorded;
+    final next = order
+        .skip(index + 1)
+        .where((o) => o.set.status == StrengthSetStatus.unrecorded)
+        .firstOrNull;
     final resting = restFrom != null;
     final rest = resting ? DateTime.now().difference(restFrom!) : Duration.zero;
     final restTarget = _restTarget;
@@ -828,6 +902,12 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                   error!,
                   style: const TextStyle(color: Colors.redAccent),
                 ),
+              ),
+            if (exerciseIds.toSet().length > 1)
+              _ExerciseStrip(
+                order: order,
+                current: showSet ? s.exercise.id : null,
+                onTap: saving ? null : _goToExercise,
               ),
             ?_notesCard(),
             if (allDone && !reviewing) ...[
@@ -968,7 +1048,8 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                     key: ValueKey(s.exercise.variantId),
                     variantId: s.exercise.variantId,
                     name: s.exercise.name,
-                    height: 170,
+                    // Low enough that Done stays in sight without scrolling.
+                    height: 120,
                   ),
                 ),
               if (s.target != null)
@@ -1052,7 +1133,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                     ],
                   ),
                 ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 14),
               if (resting) ...[
                 Semantics(
                   liveRegion: true,
@@ -1145,7 +1226,12 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 ),
                 const SizedBox(height: 12),
               ],
-              if (timed)
+              if (timed && workFrom != null)
+                _WorkClock(
+                  held: DateTime.now().difference(workFrom!),
+                  target: seconds,
+                )
+              else if (timed)
                 _stepper(
                   label: context.l10n.seconds,
                   value: seconds == null
@@ -1181,7 +1267,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                   }),
                 ),
               if (c.loadKind.hasKg) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 _stepper(
                   label: c.loadKind == StrengthLoadKind.assisted
                       ? context.l10n.assistanceName(unit.name)
@@ -1199,12 +1285,33 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                   onTap: enterLoad,
                 ),
               ],
-              const SizedBox(height: 22),
+              const SizedBox(height: 14),
+              if (holdOpen)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: FilledButton.icon(
+                    key: const ValueKey('strength-hold-start'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: strengthColor,
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(0, 56),
+                    ),
+                    onPressed: saving ? null : _beginWork,
+                    icon: const Icon(Icons.timer_outlined),
+                    label: Text(
+                      context.l10n.startSet,
+                      style: const TextStyle(fontSize: 17),
+                    ),
+                  ),
+                ),
               if (!resting)
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: strengthColor,
-                    foregroundColor: Colors.black,
+                    // Second to "Start set" while a clock is still to run.
+                    backgroundColor: holdOpen
+                        ? strengthColor.withValues(alpha: .18)
+                        : strengthColor,
+                    foregroundColor: holdOpen ? fjInk : Colors.black,
                     minimumSize: const Size(0, 56),
                   ),
                   onPressed: saving
@@ -1239,6 +1346,37 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 ],
               ),
             ],
+            if (showSet && next != null)
+              Padding(
+                key: const ValueKey('strength-next'),
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    StrengthThumbnail(
+                      variantId: next.exercise.variantId,
+                      name: next.exercise.name,
+                      size: 44,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        context.l10n.strengthRestOverBody(
+                          [
+                            next.exercise.name,
+                            if (next.target != null)
+                              strengthTargetText(
+                                next.target!,
+                                next.exercise.convention,
+                                unit,
+                              ),
+                          ].join(' · '),
+                        ),
+                        style: TextStyle(fontSize: 13, color: fjInk70),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             const Divider(height: 28),
             Row(
               children: [
@@ -1315,6 +1453,189 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The clock of a set held by time: down to its target, then on.
+class _WorkClock extends StatelessWidget {
+  const _WorkClock({required this.held, this.target});
+  final Duration held;
+  final int? target;
+
+  @override
+  Widget build(BuildContext context) {
+    final goal = target ?? 0;
+    final left = goal - held.inSeconds;
+    final over = goal > 0 && left <= 0;
+    return Semantics(
+      liveRegion: over,
+      child: Column(
+        key: const ValueKey('strength-hold-clock'),
+        children: [
+          Text(
+            goal == 0
+                ? _clock(held)
+                : over
+                ? '+${_clock(Duration(seconds: -left))}'
+                : _clock(Duration(seconds: left)),
+            style: TextStyle(
+              fontSize: 64,
+              fontWeight: FontWeight.w800,
+              fontFeatures: _tabular,
+              color: over ? mint : null,
+            ),
+          ),
+          if (goal > 0)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: (held.inMilliseconds / 1000 / goal).clamp(0, 1),
+                minHeight: 8,
+                color: over ? mint : strengthColor,
+                backgroundColor: fjInk.withValues(alpha: .1),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Every exercise of the workout with its figure and how many of its sets
+/// are recorded; a tap goes there.
+class _ExerciseStrip extends StatefulWidget {
+  const _ExerciseStrip({required this.order, this.current, this.onTap});
+  final List<StrengthFocusStep> order;
+  final String? current;
+  final void Function(String exerciseId)? onTap;
+
+  @override
+  State<_ExerciseStrip> createState() => _ExerciseStripState();
+}
+
+class _ExerciseStripState extends State<_ExerciseStrip> {
+  static const _width = 52.0, _gap = 8.0;
+  final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _follow(jump: true);
+  }
+
+  @override
+  void didUpdateWidget(_ExerciseStrip old) {
+    super.didUpdateWidget(old);
+    if (old.current != widget.current) _follow();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  List<StrengthPerformedExercise> get _exercises => [
+    for (final (i, o) in widget.order.indexed)
+      if (widget.order.indexWhere((x) => x.exercise.id == o.exercise.id) == i)
+        o.exercise,
+  ];
+
+  /// Keeps the current exercise in sight, with the one before it.
+  void _follow({bool jump = false}) {
+    final at = _exercises.indexWhere((e) => e.id == widget.current);
+    if (at < 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final to = ((at - 1) * (_width + _gap)).clamp(
+        0.0,
+        _scroll.position.maxScrollExtent,
+      );
+      if (jump) {
+        _scroll.jumpTo(to);
+      } else {
+        _scroll.animateTo(
+          to,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: SingleChildScrollView(
+      key: const ValueKey('strength-strip'),
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        spacing: _gap,
+        children: [for (final e in _exercises) _tile(e)],
+      ),
+    ),
+  );
+
+  Widget _tile(StrengthPerformedExercise e) {
+    final sets = [
+      for (final o in widget.order)
+        if (o.exercise.id == e.id) o.set,
+    ];
+    final done = sets
+        .where((s) => s.status != StrengthSetStatus.unrecorded)
+        .length;
+    final current = e.id == widget.current, all = done == sets.length;
+    return Semantics(
+      button: true,
+      selected: current,
+      label:
+          '${e.name}, '
+          '${context.l10n.txSetsRecorded('$done', '${sets.length}')}',
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: widget.onTap == null ? null : () => widget.onTap!(e.id),
+        child: SizedBox(
+          width: _width,
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    width: 2,
+                    color: current ? strengthColor : Colors.transparent,
+                  ),
+                ),
+                child: Opacity(
+                  opacity: all && !current ? .45 : 1,
+                  child: StrengthThumbnail(
+                    variantId: e.variantId,
+                    name: e.name,
+                    size: _width - 8,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 2),
+              if (all)
+                const Icon(Icons.check_circle, size: 14, color: mint)
+              else
+                Text(
+                  '$done/${sets.length}',
+                  style: TextStyle(
+                    fontSize: 11,
+                    height: 1.3,
+                    color: current ? strengthColor : muted,
+                    fontFeatures: _tabular,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

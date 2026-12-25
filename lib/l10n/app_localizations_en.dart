@@ -13055,4 +13055,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String txSamples(String count) {
     return '$count samples';
   }
+
+  @override
+  String get recAutoLap => 'Automatic laps';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'A new lap every $km km. Tap to change.';
+  }
+
+  @override
+  String get recAutoLapOff => 'A new lap after a set distance.';
+
+  @override
+  String get recSpoken => 'Spoken times';
+
+  @override
+  String get recSpokenRun =>
+      'Time, pace and heart rate after every kilometre, also with the phone locked.';
+
+  @override
+  String get recSpokenRide =>
+      'Time, speed and heart rate every 5 km, also with the phone locked.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilometres',
+      one: '1 kilometre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds',
+      one: '1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Last kilometre: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Last $km kilometres: $speed kilometres per hour';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Heart rate: $bpm';
+  }
 }

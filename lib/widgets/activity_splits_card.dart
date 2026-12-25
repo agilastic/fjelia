@@ -68,7 +68,17 @@ class ActivitySplitsView extends StatelessWidget {
     final l = context.l10n;
     // A single one is the whole activity, which stands above already.
     final shown = splits.length > 1 ? splits : const <ActivitySplit>[];
-    if (shown.isEmpty && laps.isEmpty) return const SizedBox.shrink();
+    // Automatic laps as long as the splits would be the same table twice.
+    final same =
+        shown.isNotEmpty &&
+        laps.length > 1 &&
+        laps
+            .take(laps.length - 1)
+            .every(
+              (lap) => lap.auto && (lap.meters - shown.first.meters).abs() < 1,
+            );
+    final own = same ? const <RecordedLap>[] : laps;
+    if (shown.isEmpty && own.isEmpty) return const SizedBox.shrink();
     final fastest = [for (final s in shown) s.secondsPerKm]
         .fold(double.infinity, math.min);
     return Column(
@@ -93,14 +103,14 @@ class ActivitySplitsView extends StatelessWidget {
               ],
             ),
           ),
-        if (laps.isNotEmpty)
+        if (own.isNotEmpty)
           SectionCard(
             key: const ValueKey('activity-laps'),
             title: l.lapsTitle,
             accent: const [Color(0xFF38BDF8), Color(0xFF9D7BFF)],
             child: Column(
               children: [
-                for (final lap in laps)
+                for (final lap in own)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(

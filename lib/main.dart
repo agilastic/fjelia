@@ -38,6 +38,7 @@ import 'providers/hrv_training_provider.dart';
 import 'providers/missed_workout_provider.dart';
 import 'providers/plan_proposal_provider.dart';
 import 'providers/recording_live_activity.dart';
+import 'providers/spoken_splits.dart';
 import 'providers/polar_provider.dart' show polarPushServiceProvider;
 import 'services/polar_push_service.dart' show polarPushChannel;
 import 'providers/nutrition_provider.dart';
@@ -217,6 +218,8 @@ class _FjeliaAppState extends ConsumerState<FjeliaApp>
       ref.read(btwopPulseProvider);
       // The running recording on the Lock Screen.
       ref.read(recordingLiveActivityProvider);
+      // Its kilometre times, read aloud.
+      ref.read(spokenSplitsProvider);
     });
   }
 

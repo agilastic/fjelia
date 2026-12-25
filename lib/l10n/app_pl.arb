@@ -6350,5 +6350,19 @@
   "txSkippedImplausible": "pominięte: {count} (niewiarygodne)",
   "txWeekView": "Widok tygodnia",
   "txListView": "Widok listy",
-  "txSamples": "{count} próbek"
+  "txSamples": "{count} próbek",
+  "recAutoLap": "Automatyczne okrążenia",
+  "recAutoLapHelp": "Nowe okrążenie co {km} km. Dotknij, aby zmienić.",
+  "recAutoLapOff": "Nowe okrążenie po stałym dystansie.",
+  "recSpoken": "Komunikaty głosowe",
+  "recSpokenRun": "Czas, tempo i tętno po każdym kilometrze, także przy zablokowanym telefonie.",
+  "recSpokenRide": "Czas, prędkość i tętno co 5 km, także przy zablokowanym telefonie.",
+  "sayKilometres": "{count, plural, =1{1 kilometr} few{{count} kilometry} other{{count} kilometrów}}",
+  "sayHours": "{count, plural, =1{1 godzina} few{{count} godziny} other{{count} godzin}}",
+  "sayMinutes": "{count, plural, =1{1 minuta} few{{count} minuty} other{{count} minut}}",
+  "saySeconds": "{count, plural, =1{1 sekunda} few{{count} sekundy} other{{count} sekund}}",
+  "sayTime": "Czas: {time}",
+  "sayLastKilometre": "Ostatni kilometr: {time}",
+  "saySpeed": "Ostatnie {km} kilometrów: {speed} kilometra na godzinę",
+  "sayHeartRate": "Tętno: {bpm}"
 }

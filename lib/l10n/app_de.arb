@@ -5220,5 +5220,19 @@
   "txSkippedImplausible": "{count} ausgelassen (unplausibel)",
   "txWeekView": "Wochenansicht",
   "txListView": "Listenansicht",
-  "txSamples": "{count} Messpunkte"
+  "txSamples": "{count} Messpunkte",
+  "recAutoLap": "Automatische Runden",
+  "recAutoLapHelp": "Alle {km} km eine neue Runde. Zum Ändern antippen.",
+  "recAutoLapOff": "Nach einer festen Strecke beginnt eine neue Runde.",
+  "recSpoken": "Zeiten ansagen",
+  "recSpokenRun": "Zeit, Tempo und Puls nach jedem Kilometer, auch bei gesperrtem Handy.",
+  "recSpokenRide": "Zeit, Geschwindigkeit und Puls alle 5 km, auch bei gesperrtem Handy.",
+  "sayKilometres": "{count, plural, =1{1 Kilometer} other{{count} Kilometer}}",
+  "sayHours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
+  "sayMinutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
+  "saySeconds": "{count, plural, =1{1 Sekunde} other{{count} Sekunden}}",
+  "sayTime": "Zeit: {time}",
+  "sayLastKilometre": "Letzter Kilometer: {time}",
+  "saySpeed": "Letzte {km} Kilometer: {speed} Kilometer pro Stunde",
+  "sayHeartRate": "Puls: {bpm}"
 }

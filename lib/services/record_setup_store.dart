@@ -12,6 +12,8 @@ class RecordSetup {
     this.hr,
     this.bp = true,
     this.autoPause = false,
+    this.autoLapKm,
+    this.spoken = false,
   });
 
   RecordSetup.fromJson(Map<String, dynamic> j)
@@ -19,9 +21,14 @@ class RecordSetup {
       ecg = j['ecg'] as bool?,
       hr = j['hr'] as bool?,
       bp = j['bp'] as bool? ?? true,
-      autoPause = j['auto_pause'] as bool? ?? false;
+      autoPause = j['auto_pause'] as bool? ?? false,
+      autoLapKm = (j['auto_lap_km'] as num?)?.toInt(),
+      spoken = j['spoken'] as bool? ?? false;
 
-  final bool gps, bp, autoPause;
+  final bool gps, bp, autoPause, spoken;
+
+  /// Null: laps only by hand.
+  final int? autoLapKm;
   final bool? ecg, hr;
 
   Map<String, dynamic> toJson() => {
@@ -30,6 +37,8 @@ class RecordSetup {
     'hr': hr,
     'bp': bp,
     'auto_pause': autoPause,
+    'auto_lap_km': autoLapKm,
+    'spoken': spoken,
   };
 }
 

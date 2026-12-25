@@ -5187,5 +5187,19 @@
   "txSkippedImplausible": "{count} ignorées (invraisemblables)",
   "txWeekView": "Vue semaine",
   "txListView": "Vue liste",
-  "txSamples": "{count} échantillons"
+  "txSamples": "{count} échantillons",
+  "recAutoLap": "Tours automatiques",
+  "recAutoLapHelp": "Un nouveau tour tous les {km} km. Touche pour modifier.",
+  "recAutoLapOff": "Un nouveau tour après une distance fixe.",
+  "recSpoken": "Annonces vocales",
+  "recSpokenRun": "Temps, allure et fréquence cardiaque à chaque kilomètre, même téléphone verrouillé.",
+  "recSpokenRide": "Temps, vitesse et fréquence cardiaque tous les 5 km, même téléphone verrouillé.",
+  "sayKilometres": "{count, plural, =1{1 kilomètre} other{{count} kilomètres}}",
+  "sayHours": "{count, plural, =1{1 heure} other{{count} heures}}",
+  "sayMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "saySeconds": "{count, plural, =1{1 seconde} other{{count} secondes}}",
+  "sayTime": "Temps : {time}",
+  "sayLastKilometre": "Dernier kilomètre : {time}",
+  "saySpeed": "{km} derniers kilomètres : {speed} kilomètres par heure",
+  "sayHeartRate": "Fréquence cardiaque : {bpm}"
 }

@@ -6350,5 +6350,19 @@
   "txSkippedImplausible": "{count} ignoradas (implausíveis)",
   "txWeekView": "Vista de semana",
   "txListView": "Vista de lista",
-  "txSamples": "{count} amostras"
+  "txSamples": "{count} amostras",
+  "recAutoLap": "Voltas automáticas",
+  "recAutoLapHelp": "Uma nova volta a cada {km} km. Toca para alterar.",
+  "recAutoLapOff": "Uma nova volta após uma distância fixa.",
+  "recSpoken": "Avisos de voz",
+  "recSpokenRun": "Tempo, ritmo e frequência cardíaca a cada quilómetro, também com o telemóvel bloqueado.",
+  "recSpokenRide": "Tempo, velocidade e frequência cardíaca a cada 5 km, também com o telemóvel bloqueado.",
+  "sayKilometres": "{count, plural, =1{1 quilómetro} other{{count} quilómetros}}",
+  "sayHours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "sayMinutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",
+  "saySeconds": "{count, plural, =1{1 segundo} other{{count} segundos}}",
+  "sayTime": "Tempo: {time}",
+  "sayLastKilometre": "Último quilómetro: {time}",
+  "saySpeed": "Últimos {km} quilómetros: {speed} quilómetros por hora",
+  "sayHeartRate": "Frequência cardíaca: {bpm}"
 }

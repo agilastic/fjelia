@@ -42,6 +42,9 @@ import shared_preferences_foundation
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RecordingActivityChannel") {
       RecordingActivityChannel.register(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SpeechChannel") {
+      SpeechChannel.shared.register(messenger: registrar.messenger())
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LocalModelChannel") {
       LocalModelChannel.register(messenger: registrar.messenger())
     }

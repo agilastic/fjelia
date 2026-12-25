@@ -13164,4 +13164,90 @@ class AppLocalizationsFr extends AppLocalizations {
   String txSamples(String count) {
     return '$count échantillons';
   }
+
+  @override
+  String get recAutoLap => 'Tours automatiques';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Un nouveau tour tous les $km km. Touche pour modifier.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Un nouveau tour après une distance fixe.';
+
+  @override
+  String get recSpoken => 'Annonces vocales';
+
+  @override
+  String get recSpokenRun =>
+      'Temps, allure et fréquence cardiaque à chaque kilomètre, même téléphone verrouillé.';
+
+  @override
+  String get recSpokenRide =>
+      'Temps, vitesse et fréquence cardiaque tous les 5 km, même téléphone verrouillé.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilomètres',
+      one: '1 kilomètre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count heures',
+      one: '1 heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count secondes',
+      one: '1 seconde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Temps : $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Dernier kilomètre : $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return '$km derniers kilomètres : $speed kilomètres par heure';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Fréquence cardiaque : $bpm';
+  }
 }

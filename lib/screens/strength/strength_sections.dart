@@ -20,7 +20,7 @@ import '../../widgets/exercise_videos.dart';
 import '../../widgets/info_panel.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
-import 'strength_focus_screen.dart';
+import 'planned_strength_start.dart';
 import 'strength_forms.dart';
 import 'strength_exercise_sheet.dart';
 import 'strength_log_editor.dart';
@@ -172,36 +172,19 @@ class PlannedStrengthSection extends ConsumerWidget {
   /// sheet can show a completed session.
   final VoidCallback? onLiveFinished;
 
-  /// Opens gym mode, resuming an unfinished workout of this plan. A plan
-  /// shown from a template is saved for this workout first, so the
-  /// comparison names a revision.
   Future<void> _gym(
     BuildContext context,
     WidgetRef ref,
     StrengthWorkoutPlan plan,
     StoredStrengthPlan? stored,
   ) async {
-    final repo = ref.read(strengthRepositoryProvider);
-    var live = await repo.openLiveSession(owner);
-    if (live == null) {
-      final saved =
-          stored ?? await repo.savePlan(owner, plan, expectedRevision: 0);
-      live = await repo.startLiveSession(
-        stored: saved,
-        title: plan.title ?? tr.strengthTraining,
-      );
-    }
-    final started = await repo.activityStart(live.activityId) ?? DateTime.now();
-    if (!context.mounted) return;
-    await showAppSheet<bool>(
+    await openPlannedStrength(
       context,
-      StrengthFocusScreen(
-        initial: live,
-        startedAt: started,
-        sessionId: owner.kind == 'session' ? owner.key : null,
-      ),
+      ref,
+      owner: owner,
+      plan: plan,
+      stored: stored,
     );
-    invalidateStrength(ref.invalidate);
     onLiveFinished?.call();
   }
 

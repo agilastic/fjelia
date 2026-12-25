@@ -475,6 +475,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     String? activityType,
     TrainingDevice? ecgDevice,
     bool includeBloodPressure = false,
+    int? autoLapMeters,
+    bool spokenSplits = false,
   }) async {
     if (state.phase != IndoorPhase.ready ||
         !state.connected ||
@@ -530,6 +532,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
             : session.plannedDurationMin * 60,
         steps: indoorSteps(planSteps),
         includeBloodPressure: includeBloodPressure,
+        autoLapMeters: autoLapMeters,
+        spokenSplits: spokenSplits,
       );
       _capture!.heartRateDevice = ecgDevice ?? state.heartRateDevice;
       _capture!.preferExternalHeartRate =
@@ -594,6 +598,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     bool includeBloodPressure = false,
     bool cameraSpeed = false,
     bool autoPause = false,
+    int? autoLapMeters,
+    bool spokenSplits = false,
   }) async {
     if (state.active || !_foreground) return;
     if (!{
@@ -667,6 +673,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
               gpsEnabled: recordGps,
               includeBloodPressure: includeBloodPressure,
               autoPause: recordGps && autoPause,
+              autoLapMeters: autoLapMeters,
+              spokenSplits: spokenSplits,
             )
             ..ecgDevice = ecgDevice
             ..heartRateDevice = ecgDevice ?? heartRateDevice

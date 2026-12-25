@@ -28,6 +28,7 @@
 		A3F100000000000000000002 /* RecordingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000002 /* RecordingAttributes.swift */; };
 		A3F100000000000000000003 /* RecordingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000002 /* RecordingAttributes.swift */; };
 		A3F100000000000000000004 /* RecordingActivityChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000004 /* RecordingActivityChannel.swift */; };
+		A3F100000000000000000007 /* SpeechChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000007 /* SpeechChannel.swift */; };
 		A3F100000000000000000006 /* FjeliaLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A3F200000000000000000006 /* FjeliaLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -131,6 +132,7 @@
 		A3F200000000000000000002 /* RecordingAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingAttributes.swift; sourceTree = "<group>"; };
 		A3F200000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A3F200000000000000000004 /* RecordingActivityChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingActivityChannel.swift; sourceTree = "<group>"; };
+		A3F200000000000000000007 /* SpeechChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechChannel.swift; sourceTree = "<group>"; };
 		A3F200000000000000000005 /* FjeliaLive.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FjeliaLive.xcconfig; sourceTree = "<group>"; };
 		A3F200000000000000000006 /* FjeliaLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FjeliaLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -222,6 +224,7 @@
 			isa = PBXGroup;
 			children = (
 				A3F200000000000000000004 /* RecordingActivityChannel.swift */,
+				A3F200000000000000000007 /* SpeechChannel.swift */,
 				A2F200000000000000000001 /* LocalModelChannel.swift */,
 				A2F200000000000000000011 /* BeltSpeedChannel.swift */,
 				A2F200000000000000000010 /* BeltSpeed.swift */,
@@ -521,6 +524,7 @@
 			files = (
 				A3F100000000000000000003 /* RecordingAttributes.swift in Sources */,
 				A3F100000000000000000004 /* RecordingActivityChannel.swift in Sources */,
+				A3F100000000000000000007 /* SpeechChannel.swift in Sources */,
 				A2F100000000000000000002 /* LocalModelChannel.swift in Sources */,
 				A2F100000000000000000011 /* BeltSpeedChannel.swift in Sources */,
 				A2F100000000000000000010 /* BeltSpeed.swift in Sources */,

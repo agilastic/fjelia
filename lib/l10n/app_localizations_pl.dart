@@ -13132,4 +13132,94 @@ class AppLocalizationsPl extends AppLocalizations {
   String txSamples(String count) {
     return '$count próbek';
   }
+
+  @override
+  String get recAutoLap => 'Automatyczne okrążenia';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'Nowe okrążenie co $km km. Dotknij, aby zmienić.';
+  }
+
+  @override
+  String get recAutoLapOff => 'Nowe okrążenie po stałym dystansie.';
+
+  @override
+  String get recSpoken => 'Komunikaty głosowe';
+
+  @override
+  String get recSpokenRun =>
+      'Czas, tempo i tętno po każdym kilometrze, także przy zablokowanym telefonie.';
+
+  @override
+  String get recSpokenRide =>
+      'Czas, prędkość i tętno co 5 km, także przy zablokowanym telefonie.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilometrów',
+      few: '$count kilometry',
+      one: '1 kilometr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count godzin',
+      few: '$count godziny',
+      one: '1 godzina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minut',
+      few: '$count minuty',
+      one: '1 minuta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sekund',
+      few: '$count sekundy',
+      one: '1 sekunda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Czas: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Ostatni kilometr: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Ostatnie $km kilometrów: $speed kilometra na godzinę';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Tętno: $bpm';
+  }
 }

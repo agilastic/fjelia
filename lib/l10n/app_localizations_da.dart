@@ -13035,4 +13035,90 @@ class AppLocalizationsDa extends AppLocalizations {
   String txSamples(String count) {
     return '$count målepunkter';
   }
+
+  @override
+  String get recAutoLap => 'Automatiske omgange';
+
+  @override
+  String recAutoLapHelp(String km) {
+    return 'En ny omgang for hver $km km. Tryk for at ændre.';
+  }
+
+  @override
+  String get recAutoLapOff => 'En ny omgang efter en fast distance.';
+
+  @override
+  String get recSpoken => 'Oplæsning af tider';
+
+  @override
+  String get recSpokenRun =>
+      'Tid, tempo og puls efter hver kilometer, også med låst telefon.';
+
+  @override
+  String get recSpokenRide =>
+      'Tid, hastighed og puls for hver 5 km, også med låst telefon.';
+
+  @override
+  String sayKilometres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kilometer',
+      one: '1 kilometer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count timer',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutter',
+      one: '1 minut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saySeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sekunder',
+      one: '1 sekund',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayTime(String time) {
+    return 'Tid: $time';
+  }
+
+  @override
+  String sayLastKilometre(String time) {
+    return 'Seneste kilometer: $time';
+  }
+
+  @override
+  String saySpeed(String km, String speed) {
+    return 'Seneste $km kilometer: $speed kilometer i timen';
+  }
+
+  @override
+  String sayHeartRate(String bpm) {
+    return 'Puls: $bpm';
+  }
 }
