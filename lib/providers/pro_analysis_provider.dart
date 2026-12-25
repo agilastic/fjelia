@@ -31,13 +31,7 @@ final weekFiguresProvider = FutureProvider.autoDispose
     .family<WeekFigures, DateTime>((ref, start) async {
       final db = ref.watch(databaseProvider);
       final end = DateTime(start.year, start.month, start.day + 7);
-      final rows =
-          await (db.select(db.activityRecords)..where(
-                (t) =>
-                    t.startDate.isBiggerOrEqualValue(start) &
-                    t.startDate.isSmallerThanValue(end),
-              ))
-              .get();
+      final rows = await db.activitiesWithoutSeries(from: start, before: end);
       return (
         sessions: rows.length,
         minutes: rows.fold(0, (a, r) => a + r.durationSeconds ~/ 60),
@@ -52,15 +46,10 @@ final weekMediaProvider = FutureProvider.autoDispose
     .family<List<MediaItem>, DateTime>((ref, start) async {
       final db = ref.watch(databaseProvider);
       final end = DateTime(start.year, start.month, start.day + 7);
-      final activities =
-          await (db.select(db.activityRecords)
-                ..where(
-                  (t) =>
-                      t.startDate.isBiggerOrEqualValue(start) &
-                      t.startDate.isSmallerThanValue(end),
-                )
-                ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-              .get();
+      final activities = await db.activitiesWithoutSeries(
+        from: start,
+        before: end,
+      );
       if (activities.isEmpty) return const [];
       final order = {for (final (i, a) in activities.indexed) a.activityId: i};
       final items =

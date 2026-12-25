@@ -12,6 +12,7 @@ import 'strength_provider.dart';
 import 'day_data_provider.dart';
 import 'training_load_provider.dart';
 
+import 'package:fjelia_core/services/activity_power_estimator.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import 'planner_providers.dart';
@@ -22,8 +23,10 @@ import 'suunto_provider.dart';
 import 'mywhoosh_provider.dart';
 import 'sync_provider.dart';
 
-// Charts need only summary columns. Detail and threshold screens keep
-// loadActivitiesProvider for raw samples and routes.
+// Lists and charts need only summary columns; a year of samples and routes is
+// some 100 MB of text and takes seconds to unpack. Details load the one
+// activity shown ([activityWithSeriesProvider]), and only the threshold
+// screens all of them ([loadActivitiesProvider]), let go when they close.
 final loadSummariesProvider = FutureProvider<List<ActivityRecord>>((ref) async {
   ref.watch(syncStatusListenerProvider);
   final rows = await ref
@@ -34,13 +37,26 @@ final loadSummariesProvider = FutureProvider<List<ActivityRecord>>((ref) async {
   return rows.reversed.toList();
 });
 
-final loadActivitiesProvider = FutureProvider<List<ActivityRecord>>((
-  ref,
-) async {
-  ref.watch(syncStatusListenerProvider);
-  return (await ref.watch(databaseProvider).getActivitiesInRange(365))
-    ..sort((a, b) => b.startDate.compareTo(a.startDate));
-});
+final loadActivitiesProvider = FutureProvider.autoDispose<List<ActivityRecord>>(
+  (ref) async {
+    ref.watch(syncStatusListenerProvider);
+    return (await ref.watch(databaseProvider).getActivitiesInRange(365))
+      ..sort((a, b) => b.startDate.compareTo(a.startDate));
+  },
+);
+
+/// The year's rides with their best 20 minutes, worked out once and not with
+/// every build of the screen that lists them.
+final ridePowersProvider =
+    FutureProvider.autoDispose<List<(ActivityRecord, double?)>>((ref) async {
+      final rows = await ref.watch(loadActivitiesProvider.future);
+      return [
+        for (final a in rows)
+          if (a.type.toLowerCase().contains('cycl') ||
+              a.type.toLowerCase().contains('bik'))
+            (a, best20MinutePower(a.metricsJson)),
+      ];
+    });
 
 /// The day's strain from the activities it still has, without replacing
 /// unrelated daily scores. With none left the old load is no longer known.
@@ -101,9 +117,20 @@ final historyWindowStartProvider = StateProvider<DateTime?>((ref) => null);
 final historyActivitiesProvider =
     FutureProvider.family<List<ActivityRecord>, int>((ref, days) async {
       ref.watch(syncStatusListenerProvider);
-      return (await ref.watch(databaseProvider).getActivitiesInRange(days))
-        ..sort((a, b) => b.startDate.compareTo(a.startDate));
+      final rows = await ref
+          .watch(databaseProvider)
+          .activitiesWithoutSeries(
+            from: DateTime.now().subtract(Duration(days: days)),
+          );
+      return rows.reversed.toList();
     });
+
+/// One activity with its samples and route, for a list that has only the
+/// summary of it.
+final activityWithSeriesProvider = FutureProvider.autoDispose
+    .family<ActivityRecord?, String>(
+      (ref, id) => ref.watch(databaseProvider).getActivityById(id),
+    );
 
 /// The start of the oldest activity, so the list knows when it is complete.
 final oldestActivityProvider = FutureProvider<DateTime?>((ref) async {

@@ -59,7 +59,9 @@ class EnergieCalculator {
     final hrv = await _db.getHrvRange(days);
     final sleep = await _db.getSleepRange(days);
     final wellness = await _db.getWellnessRange(days);
-    final activities = await _db.getActivitiesInRange(days);
+    final activities = await _db.activitiesWithoutSeries(
+      from: DateTime.now().subtract(Duration(days: days)),
+    );
     final load = <DateTime, double>{};
     for (final a in activities) {
       final day = _midnight(a.startDate);

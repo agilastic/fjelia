@@ -145,7 +145,15 @@ class ActivityDetailSheet extends ConsumerWidget {
     final gymTime = ref
         .watch(gymWorkoutTimeProvider(this.activity.activityId))
         .valueOrNull;
-    final activity = this.activity.copyWith(
+    // A list hands over the summary alone; curves and route follow.
+    final whole =
+        this.activity.metricsJson != null || this.activity.gpxJson != null
+        ? this.activity
+        : ref
+                  .watch(activityWithSeriesProvider(this.activity.activityId))
+                  .valueOrNull ??
+              this.activity;
+    final activity = whole.copyWith(
       name: shownName == null || shownName.isEmpty ? null : shownName,
       type: shownSport,
       startDate: gymTime?.start,

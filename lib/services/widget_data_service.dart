@@ -23,7 +23,9 @@ class WidgetDataService {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final monday = today.subtract(Duration(days: today.weekday - 1));
-    final activities = await _db.getActivitiesInRange(14);
+    final activities = await _db.activitiesWithoutSeries(
+      from: now.subtract(const Duration(days: 14)),
+    );
 
     final load = List<double>.filled(7, 0);
     final hours = List<double>.filled(7, 0);

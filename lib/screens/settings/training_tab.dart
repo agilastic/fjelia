@@ -516,7 +516,7 @@ class TrainingTab extends ConsumerWidget {
                   final recent = WeeklyHours.of(
                     [
                       for (final a
-                          in ref.watch(loadActivitiesProvider).valueOrNull ??
+                          in ref.watch(loadSummariesProvider).valueOrNull ??
                               const <ActivityRecord>[])
                         (a.startDate, a.durationSeconds),
                     ],

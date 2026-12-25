@@ -24,10 +24,13 @@ class ActivityCoachContextBuilder {
 
   final AppDatabase _db;
 
-  Future<String> build(ActivityRecord activity) async {
+  Future<String> build(ActivityRecord asked) async {
+    // From a list it comes without its samples, and the pacing needs them.
+    final activity = asked.metricsJson != null
+        ? asked
+        : await _db.getActivityById(asked.activityId) ?? asked;
     final from = DateTime(activity.startDate.year - 1, 1, 1);
-    final days = DateTime.now().difference(from).inDays + 1;
-    final all = await _db.getActivitiesInRange(days);
+    final all = await _db.activitiesWithoutSeries(from: from);
     var nights = await _hrvAround(activity);
     final pair = await _hrvPair(activity);
     // "Unavailable" would contradict a pair that exists.
@@ -166,12 +169,15 @@ class ActivityCoachContextBuilder {
     final episode = snapshot.episode(episodeId);
     final assessment = snapshot.assessments[episodeId];
     if (episode == null || assessment == null) return null;
-    final cohort = const HrvComparisonService()
-        .cohortFor(AssessedEpisode(episode, assessment), [
-          for (final e in snapshot.episodes)
-            if (snapshot.assessments[e.id] != null)
-              AssessedEpisode(e, snapshot.assessments[e.id]!),
-        ], asOf: episode.start);
+    final cohort = const HrvComparisonService().cohortFor(
+      AssessedEpisode(episode, assessment),
+      [
+        for (final e in snapshot.episodes)
+          if (snapshot.assessments[e.id] != null)
+            AssessedEpisode(e, snapshot.assessments[e.id]!),
+      ],
+      asOf: episode.start,
+    );
     final feedback = await service.latestFeedback(episodeId);
     int? rpe = feedback?.rpe;
     if (rpe == null) {

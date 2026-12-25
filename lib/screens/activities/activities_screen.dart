@@ -1,6 +1,8 @@
 import '../../theme/fjelia_style.dart';
 import '../ai_coach/ai_coach_screen.dart' show openCoachTab;
+
 import 'package:fjelia_core/services/activity_decoder.dart';
+
 import '../../models/coach_context_card.dart';
 import '../../widgets/recently_deleted_sheet.dart';
 import '../../widgets/swipe_action_tile.dart';
@@ -24,7 +26,9 @@ import '../../providers/day_data_provider.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/plan_timeline.dart';
 import '../strain/activity_detail_sheet.dart';
+
 import 'package:fjelia_core/utils/week.dart';
+
 import '../../providers/week_start_provider.dart';
 
 class ActivitiesScreen extends ConsumerWidget {
@@ -131,7 +135,7 @@ class _HistoryState extends ConsumerState<ActivityHistory> {
               ? const LinearProgressIndicator()
               : _list(context, _last!, start, end, selected, loading: true),
           error: (e, _) =>
-              DataError(e, retry: () => ref.invalidate(loadActivitiesProvider)),
+              DataError(e, retry: () => ref.invalidate(loadSummariesProvider)),
           data: (rows) {
             if (rolling != null) _last = rows;
             return _list(context, rows, start, end, selected);
@@ -144,7 +148,7 @@ class _HistoryState extends ConsumerState<ActivityHistory> {
   /// The rolling list (Plan) reads as far back as it was scrolled; the
   /// other views stay within the year the rest of the app loads.
   AsyncValue<List<ActivityRecord>> _source(int? rolling, DateTime selected) {
-    if (rolling == null) return ref.watch(loadActivitiesProvider);
+    if (rolling == null) return ref.watch(loadSummariesProvider);
     final int back = DateTime.now()
         .difference(selected)
         .inDays

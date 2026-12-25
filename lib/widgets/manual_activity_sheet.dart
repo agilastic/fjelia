@@ -925,8 +925,9 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           const Color(0xFFFF8A4C),
         ),
     ];
+    // Not every second over a long route while the map is hidden.
     final route = [
-      for (final p in capture.route)
+      for (final p in showMap ? capture.route : const <Map<String, num>>[])
         if (p['lat'] != null && p['lng'] != null)
           LatLng(p['lat']!.toDouble(), p['lng']!.toDouble()),
     ];

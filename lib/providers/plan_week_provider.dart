@@ -2,7 +2,9 @@ import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/garmin_data.dart';
+
 import '../services/post_workout_scorer.dart' show noActivityReason;
 import 'database_provider.dart';
 import 'day_data_provider.dart';
@@ -227,15 +229,7 @@ Future<PlanWeek> loadPlanWeek(AppDatabase db, DateTime start) async {
             )
             ..orderBy([(t) => OrderingTerm.asc(t.sessionDate)]))
           .get();
-  final activities =
-      await (db.select(db.activityRecords)
-            ..where(
-              (t) =>
-                  t.startDate.isBiggerOrEqualValue(start) &
-                  t.startDate.isSmallerThanValue(end),
-            )
-            ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
-          .get();
+  final activities = await db.activitiesWithoutSeries(from: start, before: end);
   final actuals =
       await (db.select(db.sessionActuals)..where(
             (t) =>

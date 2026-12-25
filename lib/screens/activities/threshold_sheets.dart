@@ -12,7 +12,6 @@ import '../../providers/vo2max_provider.dart';
 import '../../providers/ftp_provider.dart';
 import '../../widgets/app_widgets.dart';
 
-import 'package:fjelia_core/services/activity_power_estimator.dart';
 
 import 'load_visuals.dart';
 import 'training_monitor_card.dart' show LoadZonesSheet;
@@ -172,13 +171,7 @@ class FtpDetailSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ftp = ref.watch(ftpProvider).valueOrNull;
     final history = ref.watch(thresholdHistoryProvider).valueOrNull ?? [];
-    final rides = [
-      for (final activity
-          in ref.watch(loadActivitiesProvider).valueOrNull ?? [])
-        if (activity.type.toLowerCase().contains('cycl') ||
-            activity.type.toLowerCase().contains('bik'))
-          (activity, best20MinutePower(activity.metricsJson)),
-    ];
+    final rides = ref.watch(ridePowersProvider).valueOrNull ?? const [];
     return LoadSheet(
       title: context.l10n.ftpCyclingThresholdPower,
       centerTitle: true,

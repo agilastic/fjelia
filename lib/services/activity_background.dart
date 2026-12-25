@@ -123,6 +123,7 @@ class ActivityBackground {
     try {
       await _channel.invokeMethod<void>('configure', {
         'active': _owners.isNotEmpty,
+        'owners': _owners.keys.join(','),
         'gps': _owners.values.any((v) => v.gps),
         // Also those of an athlete standing still, for the auto-pause; else
         // only every few metres.

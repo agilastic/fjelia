@@ -240,6 +240,12 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
   private var recordingGPS = false
   private var keepingAlive = false
 
+  /// Who opened the session that is on, and when; and the last one a killed
+  /// app left behind, to find out why the arrow stayed.
+  private static let openKey = "fjelia.location_session_open"
+  private static let leftKey = "fjelia.location_session_left"
+  private static let recordedKey = "fjelia.location_session_recorded"
+
   func attach(messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "fjelia/activity_recording", binaryMessenger: messenger)
     self.channel = channel
@@ -249,13 +255,25 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
     manager.distanceFilter = 3
     manager.pausesLocationUpdatesAutomatically = false
     manager.showsBackgroundLocationIndicator = true
+    manager.allowsBackgroundLocationUpdates = false
     // A session left open when the app was killed or replaced by an install
     // during a recording stays with iOS, arrow showing, until the app ends
     // it; at launch nothing records yet, and a recording opens a new one.
-    CLBackgroundActivitySession().invalidate()
-    manager.stopUpdatingLocation()
-    manager.allowsBackgroundLocationUpdates = false
-    NSLog("[Fjelia] location: leftover background session ended at launch")
+    // Only then: opening one to end it would itself show the arrow.
+    let defaults = UserDefaults.standard
+    // Versions before this one kept no record: cleaned up once, unseen.
+    let unknown = defaults.bool(forKey: Self.recordedKey) ? nil : "unknown"
+    defaults.set(true, forKey: Self.recordedKey)
+    if let left = defaults.string(forKey: Self.openKey) ?? unknown {
+      CLBackgroundActivitySession().invalidate()
+      manager.stopUpdatingLocation()
+      defaults.removeObject(forKey: Self.openKey)
+      defaults.set(left, forKey: Self.leftKey)
+      NSLog("[Fjelia] location: leftover background session ended at launch (\(left))")
+    }
+    NotificationCenter.default.addObserver(
+      forName: UIApplication.willTerminateNotification, object: nil, queue: .main
+    ) { [weak self] _ in self?.endSession() }
     channel.setMethodCallHandler { [weak self] call, result in
       if call.method == "clock" {
         var info = mach_timebase_info_data_t()
@@ -286,19 +304,29 @@ final class ActivityRecordingChannel: NSObject, CLLocationManagerDelegate {
         if self.session == nil { self.session = CLBackgroundActivitySession() }
         self.recordingGPS = gps
         self.keepingAlive = keepAlive
+        let owners = args["owners"] as? String ?? "?"
+        UserDefaults.standard.set(
+          "\(owners) \(ISO8601DateFormatter().string(from: Date()))", forKey: Self.openKey)
         self.manager.startUpdatingLocation()
         NSLog("[Fjelia] location: background session on (gps \(gps), keepAlive \(keepAlive))")
       } else if !gps && !keepAlive {
-        self.recordingGPS = false
-        self.keepingAlive = false
-        self.manager.stopUpdatingLocation()
-        self.manager.allowsBackgroundLocationUpdates = false
-        if self.session != nil { NSLog("[Fjelia] location: background session off") }
-        self.session?.invalidate()
-        self.session = nil
+        self.endSession()
       }
       result(nil)
     }
+  }
+
+  /// Also when the athlete closes the app: iOS would keep the arrow showing.
+  private func endSession() {
+    recordingGPS = false
+    keepingAlive = false
+    manager.stopUpdatingLocation()
+    manager.allowsBackgroundLocationUpdates = false
+    guard let session else { return }
+    session.invalidate()
+    self.session = nil
+    UserDefaults.standard.removeObject(forKey: Self.openKey)
+    NSLog("[Fjelia] location: background session off")
   }
 
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
