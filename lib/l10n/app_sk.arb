@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} úderov · {artifacts} % artefaktov",
   "dfaArtifactsHigh": "Veľa artefaktov: skontroluj, či hrudný pás pevne sedí a elektródy sú vlhké.",
   "dfaExplainer": "Z údajov úder po údere z hrudného pásu. α1 okolo 1 je ľahké, 0,75 označuje aeróbny prah, 0,5 anaeróbny. Odhad, nie laboratórny test.",
-  "thresholdOrderNote": "Fjelia porovnáva všetky zdroje. Najprv navrhne vlastné testy aplikácie, potom tvoje hodinky, potom DFA α1 z viacerých tréningov a nakoniec profil Polar a vzorce. Nič sa nezmení, kým to nepoužiješ.",
+  "thresholdOrderNote": "Fjelia sama určí LT1 a LT2 z vášho tréningu a porovná všetky zdroje: najprv váš tréning a vlastné testy aplikácie, potom vaše hodinky, potom DFA α1 z viacerých tréningov a nakoniec profil Polar a vzorce. Nič sa nezmení, kým to nepoužijete.",
   "thresholdInUse": "Používa sa: {value}",
   "thresholdProposal": "Návrh: {value} zo zdroja {source}",
   "keepCurrent": "Ponechať",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Hodinky {value}",
   "vo2maxOwnRuns": "Fjelia túto hodnotu počíta sama z tepu a rýchlosti pri {count} rovnomerných behoch za posledné štyri mesiace. Pravdepodobné rozpätie: {low}–{high}. Použitý maximálny tep: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia túto hodnotu počíta sama z tepu a nameraného výkonu pri {count} rovnomerných jazdách za posledné štyri mesiace. Pravdepodobné rozpätie: {low}–{high}. Použitý maximálny tep: {hr} bpm.",
-  "vo2maxFromWatch": "Táto hodnota pochádza z vašich hodiniek. Fjelia vypočíta vlastnú, keď bude mať päť rovnomerných tréningov s tepom, pri cyklistike aj s meračom výkonu."
+  "vo2maxFromWatch": "Táto hodnota pochádza z vašich hodiniek. Fjelia vypočíta vlastnú, keď bude mať päť rovnomerných tréningov s tepom, pri cyklistike aj s meračom výkonu.",
+  "thresholdSourceTraining": "{count, plural, one{Z vášho tréningu, {count} tréning} few{Z vášho tréningu, {count} tréningy} other{Z vášho tréningu, {count} tréningov}}",
+  "thresholdLikelyRange": "Pravdepodobne {low}–{high} bpm",
+  "lt1DriftAbove": "Tep sa pri tomto behu posunul o {drift} %: bol nad LT1. Test potrebuje beh s menej ako 5 %.",
+  "lt1DriftBelow": "Tento beh bol príliš ľahký, aby ukázal LT1. Podľa vášho tréningu je na {low}–{high} bpm."
 }

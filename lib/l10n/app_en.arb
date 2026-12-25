@@ -3650,7 +3650,7 @@
   },
   "dfaArtifactsHigh": "Many artifacts: check that the chest strap sits firmly and the electrodes are moist.",
   "dfaExplainer": "From the beat-to-beat data of a chest strap. α1 near 1 is easy, 0.75 marks the aerobic threshold, 0.5 the anaerobic one. An estimate, not a lab test.",
-  "thresholdOrderNote": "Fjelia compares every source. It suggests the app's own tests first, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.",
+  "thresholdOrderNote": "Fjelia works out LT1 and LT2 from your training by itself and compares every source: first your training and the app's own tests, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.",
   "thresholdInUse": "In use: {value}",
   "@thresholdInUse": {
     "placeholders": {
@@ -6975,5 +6975,13 @@
   "@vo2maxOwnRuns": {"placeholders": {"count": {"type": "String"}, "low": {"type": "String"}, "high": {"type": "String"}, "hr": {"type": "String"}}},
   "vo2maxOwnRides": "Fjelia works this out itself from heart rate and measured power on {count} steady rides of the last four months. Likely range: {low}–{high}. Maximum heart rate used: {hr} bpm.",
   "@vo2maxOwnRides": {"placeholders": {"count": {"type": "String"}, "low": {"type": "String"}, "high": {"type": "String"}, "hr": {"type": "String"}}},
-  "vo2maxFromWatch": "This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter."
+  "vo2maxFromWatch": "This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter.",
+  "thresholdSourceTraining": "{count, plural, one{From your training, {count} session} other{From your training, {count} sessions}}",
+  "@thresholdSourceTraining": {"placeholders": {"count": {"type": "int"}}},
+  "thresholdLikelyRange": "Likely {low}–{high} bpm",
+  "@thresholdLikelyRange": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "lt1DriftAbove": "The heart rate drifted {drift} % in this run: it was above LT1. The test needs a run with less than 5 %.",
+  "@lt1DriftAbove": {"placeholders": {"drift": {"type": "String"}}},
+  "lt1DriftBelow": "This run was too easy to show LT1. Your training places it at {low}–{high} bpm.",
+  "@lt1DriftBelow": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}}
 }

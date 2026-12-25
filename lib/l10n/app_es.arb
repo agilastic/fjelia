@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} latidos · {artifacts} % de artefactos",
   "dfaArtifactsHigh": "Muchos artefactos: comprueba que la banda de pecho esté bien ajustada y los electrodos húmedos.",
   "dfaExplainer": "A partir de los datos latido a latido de una banda de pecho. α1 cerca de 1 es suave, 0,75 marca el umbral aeróbico y 0,5 el anaeróbico. Una estimación, no una prueba de laboratorio.",
-  "thresholdOrderNote": "Fjelia compara todas las fuentes. Primero propone las pruebas de la app, luego tu reloj, luego DFA α1 de varias sesiones, y después el perfil de Polar y las fórmulas. Nada cambia hasta que lo apliques.",
+  "thresholdOrderNote": "Fjelia determina por sí misma LT1 y LT2 a partir de tu entrenamiento y compara todas las fuentes: primero tu entrenamiento y las pruebas de la app, luego tu reloj, luego DFA α1 de varias sesiones, y después el perfil de Polar y las fórmulas. Nada cambia hasta que lo apliques.",
   "thresholdInUse": "En uso: {value}",
   "thresholdProposal": "Propuesta: {value} de {source}",
   "keepCurrent": "Mantener",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Reloj {value}",
   "vo2maxOwnRuns": "Fjelia calcula este valor con el pulso y la velocidad de {count} carreras a ritmo constante de los últimos cuatro meses. Rango probable: {low}–{high}. Pulso máximo utilizado: {hr} ppm.",
   "vo2maxOwnRides": "Fjelia calcula este valor con el pulso y la potencia medida de {count} salidas a ritmo constante de los últimos cuatro meses. Rango probable: {low}–{high}. Pulso máximo utilizado: {hr} ppm.",
-  "vo2maxFromWatch": "Este valor viene de tu reloj. Fjelia calcula el suyo cuando tiene cinco sesiones a ritmo constante con pulso, y en bici también con medidor de potencia."
+  "vo2maxFromWatch": "Este valor viene de tu reloj. Fjelia calcula el suyo cuando tiene cinco sesiones a ritmo constante con pulso, y en bici también con medidor de potencia.",
+  "thresholdSourceTraining": "{count, plural, one{De tu entrenamiento, {count} sesión} other{De tu entrenamiento, {count} sesiones}}",
+  "thresholdLikelyRange": "Probablemente {low}–{high} ppm",
+  "lt1DriftAbove": "En esta carrera el pulso derivó un {drift} %: estaba por encima de LT1. La prueba necesita una carrera con menos del 5 %.",
+  "lt1DriftBelow": "Esta carrera fue demasiado suave para mostrar LT1. Según tu entrenamiento está en {low}–{high} ppm."
 }

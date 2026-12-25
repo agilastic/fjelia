@@ -3612,7 +3612,7 @@
   },
   "dfaArtifactsHigh": "Dużo artefaktów: sprawdź, czy pas piersiowy dobrze przylega, a elektrody są wilgotne.",
   "dfaExplainer": "Z danych uderzenie po uderzeniu z pasa piersiowego. α1 bliskie 1 oznacza lekko, 0,75 wyznacza próg tlenowy, a 0,5 beztlenowy. To szacunek, nie badanie laboratoryjne.",
-  "thresholdOrderNote": "Fjelia porównuje wszystkie źródła. Najpierw proponuje własne testy aplikacji, potem zegarek, potem DFA α1 z kilku treningów, a na końcu profil Polar i wzory. Nic się nie zmienia, dopóki tego nie zastosujesz.",
+  "thresholdOrderNote": "Fjelia sama wyznacza LT1 i LT2 z Twojego treningu i porównuje wszystkie źródła: najpierw Twój trening i własne testy aplikacji, potem zegarek, potem DFA α1 z kilku treningów, a na końcu profil Polar i wzory. Nic się nie zmienia, dopóki tego nie zastosujesz.",
   "thresholdInUse": "W użyciu: {value}",
   "@thresholdInUse": {
     "placeholders": {
@@ -6380,5 +6380,9 @@
   "vo2maxWatch": "Zegarek {value}",
   "vo2maxOwnRuns": "Fjelia sama oblicza tę wartość z tętna i prędkości podczas {count} równych biegów z ostatnich czterech miesięcy. Prawdopodobny zakres: {low}–{high}. Użyte tętno maksymalne: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia sama oblicza tę wartość z tętna i zmierzonej mocy podczas {count} równych jazd z ostatnich czterech miesięcy. Prawdopodobny zakres: {low}–{high}. Użyte tętno maksymalne: {hr} bpm.",
-  "vo2maxFromWatch": "Ta wartość pochodzi z Twojego zegarka. Fjelia obliczy własną, gdy będzie mieć pięć równych treningów z tętnem, a na rowerze także z miernikiem mocy."
+  "vo2maxFromWatch": "Ta wartość pochodzi z Twojego zegarka. Fjelia obliczy własną, gdy będzie mieć pięć równych treningów z tętnem, a na rowerze także z miernikiem mocy.",
+  "thresholdSourceTraining": "{count, plural, one{Z Twojego treningu, {count} sesja} few{Z Twojego treningu, {count} sesje} other{Z Twojego treningu, {count} sesji}}",
+  "thresholdLikelyRange": "Prawdopodobnie {low}–{high} bpm",
+  "lt1DriftAbove": "Tętno wzrosło w tym biegu o {drift} %: było powyżej LT1. Test wymaga biegu z mniej niż 5 %.",
+  "lt1DriftBelow": "Ten bieg był zbyt lekki, by pokazać LT1. Według Twojego treningu wynosi on {low}–{high} bpm."
 }

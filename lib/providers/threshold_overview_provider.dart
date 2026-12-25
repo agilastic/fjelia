@@ -3,12 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../db/database.dart';
 import '../l10n/l10n_ext.dart';
+
 import 'package:fjelia_core/models/threshold_candidate.dart';
+
 import '../services/device_threshold_store.dart';
+
 import 'package:fjelia_core/services/dfa_alpha1.dart' show DfaThreshold;
+
 import '../services/dfa_alpha1_service.dart';
+
 import 'package:fjelia_core/services/ramp_test.dart' show rampTestSubType;
 import 'package:fjelia_core/services/hr_zone_model.dart';
+
 import '../services/threshold_choice_store.dart';
 import 'database_provider.dart';
 import 'ftp_provider.dart';
@@ -18,6 +24,7 @@ import '../services/hr_zone_history.dart' show ZoneMethod;
 import 'lt1_drift_provider.dart';
 import 'lt2_tt_provider.dart';
 import 'planner_providers.dart';
+import 'trained_fitness_provider.dart';
 import 'user_profile_provider.dart';
 
 export 'package:fjelia_core/models/threshold_candidate.dart';
@@ -154,6 +161,29 @@ final thresholdOverviewProvider = FutureProvider.autoDispose<ThresholdOverview>(
       ThresholdKind.ftp:
           thresholds?.ftpWatts ?? thresholds?.estimatedFtp?.round(),
     };
+
+    // What all the training shows, with nothing chosen by hand.
+    final trained = await ref.watch(trainedThresholdsProvider.future);
+    for (final kind in const [
+      ThresholdKind.lt1,
+      ThresholdKind.lt2,
+      ThresholdKind.lt2Bike,
+    ]) {
+      final t = trained[kind.name];
+      if (t == null ||
+          kind != ThresholdKind.lt1 && !trainingShowsLt2(t.bpm, inUse[kind])) {
+        continue;
+      }
+      add(
+        kind,
+        'training',
+        t.bpm,
+        date: t.date,
+        pace: t.paceSecPerKm,
+        sessions: t.sessions,
+        note: tr.thresholdLikelyRange('${t.low}', '${t.high}'),
+      );
+    }
 
     // DFA alpha1: the median of at least three recent sessions that fit
     // the value in use.

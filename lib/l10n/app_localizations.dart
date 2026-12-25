@@ -11456,7 +11456,7 @@ abstract class AppLocalizations {
   /// No description provided for @thresholdOrderNote.
   ///
   /// In en, this message translates to:
-  /// **'Fjelia compares every source. It suggests the app\'s own tests first, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.'**
+  /// **'Fjelia works out LT1 and LT2 from your training by itself and compares every source: first your training and the app\'s own tests, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.'**
   String get thresholdOrderNote;
 
   /// No description provided for @thresholdInUse.
@@ -22196,6 +22196,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter.'**
   String get vo2maxFromWatch;
+
+  /// No description provided for @thresholdSourceTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{From your training, {count} session} other{From your training, {count} sessions}}'**
+  String thresholdSourceTraining(int count);
+
+  /// No description provided for @thresholdLikelyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely {low}–{high} bpm'**
+  String thresholdLikelyRange(String low, String high);
+
+  /// No description provided for @lt1DriftAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'The heart rate drifted {drift} % in this run: it was above LT1. The test needs a run with less than 5 %.'**
+  String lt1DriftAbove(String drift);
+
+  /// No description provided for @lt1DriftBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'This run was too easy to show LT1. Your training places it at {low}–{high} bpm.'**
+  String lt1DriftBelow(String low, String high);
 }
 
 class _AppLocalizationsDelegate

@@ -6546,7 +6546,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get thresholdOrderNote =>
-      'Fjelia porovnáva všetky zdroje. Najprv navrhne vlastné testy aplikácie, potom tvoje hodinky, potom DFA α1 z viacerých tréningov a nakoniec profil Polar a vzorce. Nič sa nezmení, kým to nepoužiješ.';
+      'Fjelia sama určí LT1 a LT2 z vášho tréningu a porovná všetky zdroje: najprv váš tréning a vlastné testy aplikácie, potom vaše hodinky, potom DFA α1 z viacerých tréningov a nakoniec profil Polar a vzorce. Nič sa nezmení, kým to nepoužijete.';
 
   @override
   String thresholdInUse(String value) {
@@ -13252,4 +13252,31 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get vo2maxFromWatch =>
       'Táto hodnota pochádza z vašich hodiniek. Fjelia vypočíta vlastnú, keď bude mať päť rovnomerných tréningov s tepom, pri cyklistike aj s meračom výkonu.';
+
+  @override
+  String thresholdSourceTraining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Z vášho tréningu, $count tréningov',
+      few: 'Z vášho tréningu, $count tréningy',
+      one: 'Z vášho tréningu, $count tréning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String thresholdLikelyRange(String low, String high) {
+    return 'Pravdepodobne $low–$high bpm';
+  }
+
+  @override
+  String lt1DriftAbove(String drift) {
+    return 'Tep sa pri tomto behu posunul o $drift %: bol nad LT1. Test potrebuje beh s menej ako 5 %.';
+  }
+
+  @override
+  String lt1DriftBelow(String low, String high) {
+    return 'Tento beh bol príliš ľahký, aby ukázal LT1. Podľa vášho tréningu je na $low–$high bpm.';
+  }
 }

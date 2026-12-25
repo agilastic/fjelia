@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} battiti · {artifacts} % di artefatti",
   "dfaArtifactsHigh": "Molti artefatti: controlla che la fascia cardio sia ben stretta e gli elettrodi umidi.",
   "dfaExplainer": "Dai dati battito per battito di una fascia cardio. α1 vicino a 1 è facile, 0,75 indica la soglia aerobica, 0,5 quella anaerobica. Una stima, non un test di laboratorio.",
-  "thresholdOrderNote": "Fjelia confronta tutte le fonti. Propone prima i test dell’app, poi il tuo orologio, poi DFA α1 su più sessioni, poi il profilo Polar e le formule. Nulla cambia finché non lo applichi.",
+  "thresholdOrderNote": "Fjelia ricava da sé LT1 e LT2 dal tuo allenamento e confronta tutte le fonti: prima il tuo allenamento e i test dell’app, poi il tuo orologio, poi DFA α1 su più sessioni, poi il profilo Polar e le formule. Nulla cambia finché non lo applichi.",
   "thresholdInUse": "In uso: {value}",
   "thresholdProposal": "Proposta: {value} da {source}",
   "keepCurrent": "Mantieni",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Orologio {value}",
   "vo2maxOwnRuns": "Fjelia calcola questo valore da frequenza cardiaca e velocità di {count} corse regolari degli ultimi quattro mesi. Intervallo probabile: {low}–{high}. Frequenza cardiaca massima usata: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia calcola questo valore da frequenza cardiaca e potenza misurata di {count} uscite regolari degli ultimi quattro mesi. Intervallo probabile: {low}–{high}. Frequenza cardiaca massima usata: {hr} bpm.",
-  "vo2maxFromWatch": "Questo valore viene dal tuo orologio. Fjelia calcola il proprio quando ha cinque sessioni regolari con frequenza cardiaca, per la bici anche con misuratore di potenza."
+  "vo2maxFromWatch": "Questo valore viene dal tuo orologio. Fjelia calcola il proprio quando ha cinque sessioni regolari con frequenza cardiaca, per la bici anche con misuratore di potenza.",
+  "thresholdSourceTraining": "{count, plural, one{Dal tuo allenamento, {count} sessione} other{Dal tuo allenamento, {count} sessioni}}",
+  "thresholdLikelyRange": "Probabilmente {low}–{high} bpm",
+  "lt1DriftAbove": "In questa corsa la frequenza cardiaca è salita del {drift} %: era sopra LT1. Il test richiede una corsa con meno del 5 %.",
+  "lt1DriftBelow": "Questa corsa era troppo facile per mostrare LT1. Secondo il tuo allenamento è a {low}–{high} bpm."
 }

@@ -6504,7 +6504,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thresholdOrderNote =>
-      'Fjelia compares every source. It suggests the app\'s own tests first, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.';
+      'Fjelia works out LT1 and LT2 from your training by itself and compares every source: first your training and the app\'s own tests, then your watch, then DFA α1 over several sessions, then the Polar profile and formulas. Nothing changes until you apply it.';
 
   @override
   String thresholdInUse(String value) {
@@ -13226,4 +13226,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vo2maxFromWatch =>
       'This value comes from your watch. Fjelia works out its own once it has five steady sessions with heart rate, for cycling also with a power meter.';
+
+  @override
+  String thresholdSourceTraining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From your training, $count sessions',
+      one: 'From your training, $count session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String thresholdLikelyRange(String low, String high) {
+    return 'Likely $low–$high bpm';
+  }
+
+  @override
+  String lt1DriftAbove(String drift) {
+    return 'The heart rate drifted $drift % in this run: it was above LT1. The test needs a run with less than 5 %.';
+  }
+
+  @override
+  String lt1DriftBelow(String low, String high) {
+    return 'This run was too easy to show LT1. Your training places it at $low–$high bpm.';
+  }
 }

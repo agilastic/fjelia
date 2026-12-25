@@ -3612,7 +3612,7 @@
   },
   "dfaArtifactsHigh": "Muitos artefactos: verifica se a cinta peitoral está bem ajustada e os elétrodos humedecidos.",
   "dfaExplainer": "A partir dos dados batimento a batimento de uma cinta peitoral. α1 perto de 1 é leve, 0,75 marca o limiar aeróbio e 0,5 o anaeróbio. Uma estimativa, não um teste de laboratório.",
-  "thresholdOrderNote": "A Fjelia compara todas as fontes. Sugere primeiro os testes da própria app, depois o teu relógio, depois o DFA α1 de vários treinos e por fim o perfil Polar e as fórmulas. Nada muda até o aplicares.",
+  "thresholdOrderNote": "A Fjelia determina ela própria o LT1 e o LT2 a partir do teu treino e compara todas as fontes: primeiro o teu treino e os testes da própria app, depois o teu relógio, depois o DFA α1 de vários treinos e por fim o perfil Polar e as fórmulas. Nada muda até o aplicares.",
   "thresholdInUse": "Em uso: {value}",
   "@thresholdInUse": {
     "placeholders": {
@@ -6380,5 +6380,9 @@
   "vo2maxWatch": "Relógio {value}",
   "vo2maxOwnRuns": "A Fjelia calcula este valor a partir do pulso e da velocidade de {count} corridas regulares dos últimos quatro meses. Intervalo provável: {low}–{high}. Pulso máximo usado: {hr} bpm.",
   "vo2maxOwnRides": "A Fjelia calcula este valor a partir do pulso e da potência medida de {count} voltas regulares dos últimos quatro meses. Intervalo provável: {low}–{high}. Pulso máximo usado: {hr} bpm.",
-  "vo2maxFromWatch": "Este valor vem do teu relógio. A Fjelia calcula o seu quando tiver cinco sessões regulares com pulso, no ciclismo também com medidor de potência."
+  "vo2maxFromWatch": "Este valor vem do teu relógio. A Fjelia calcula o seu quando tiver cinco sessões regulares com pulso, no ciclismo também com medidor de potência.",
+  "thresholdSourceTraining": "{count, plural, one{Do teu treino, {count} sessão} other{Do teu treino, {count} sessões}}",
+  "thresholdLikelyRange": "Provavelmente {low}–{high} bpm",
+  "lt1DriftAbove": "O pulso subiu {drift} % nesta corrida: estava acima do LT1. O teste precisa de uma corrida com menos de 5 %.",
+  "lt1DriftBelow": "Esta corrida foi demasiado leve para mostrar o LT1. Segundo o teu treino, está em {low}–{high} bpm."
 }

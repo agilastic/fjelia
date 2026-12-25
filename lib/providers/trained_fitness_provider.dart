@@ -12,12 +12,19 @@ final vo2maxHistoryProvider = FutureProvider.autoDispose
       return vo2maxHistory(ref.watch(databaseProvider), sport);
     });
 
-/// Works the estimate out after a sync brought something new; true when it
-/// changed.
-final vo2maxRefreshProvider = Provider<Future<bool> Function()>(
+/// LT1 and LT2 as all the training shows them, by `ThresholdKind` name.
+final trainedThresholdsProvider =
+    FutureProvider<Map<String, ThresholdEstimate>>((ref) {
+      ref.watch(syncStatusListenerProvider);
+      return loadTrainedThresholds(ref.watch(databaseProvider));
+    });
+
+/// Works VO2max and the thresholds out after a sync brought something new;
+/// true when they changed.
+final trainedFitnessRefreshProvider = Provider<Future<bool> Function()>(
   (ref) => () async {
     final profile = await ref.read(userProfileProvider.future);
-    return refreshVo2max(
+    return refreshTrainedFitness(
       ref.read(databaseProvider),
       ageEstimate: profile.maxHrEstimate,
     );

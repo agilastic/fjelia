@@ -1,4 +1,4 @@
-import '../../providers/vo2max_estimate_provider.dart';
+import '../../providers/trained_fitness_provider.dart';
 
 import 'package:fjelia_views/fjelia_views.dart' show Vo2Sport;
 

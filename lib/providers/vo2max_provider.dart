@@ -28,7 +28,9 @@ class Vo2MaxNotifier extends StateNotifier<AsyncValue<Vo2MaxResult?>> {
 
   /// 5-min max test; returns an error message or null.
   Future<String?> calculate(ActivityRecord activity) async {
-    final metrics = activity.metricsJson;
+    final metrics =
+        activity.metricsJson ??
+        await _ref.read(databaseProvider).activitySamples(activity.activityId);
     final result = metrics == null
         ? null
         : Vo2MaxService.calculate(metrics, activity.activityId);

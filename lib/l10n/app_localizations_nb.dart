@@ -6522,7 +6522,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get thresholdOrderNote =>
-      'Fjelia sammenligner alle kilder. Først foreslår den appens egne tester, så klokken din, så DFA α1 over flere økter, og deretter Polar-profilen og formler. Ingenting endres før du tar det i bruk.';
+      'Fjelia finner selv LT1 og LT2 ut fra treningen din og sammenligner alle kilder: først treningen din og appens egne tester, så klokken din, så DFA α1 over flere økter, og deretter Polar-profilen og formler. Ingenting endres før du tar det i bruk.';
 
   @override
   String thresholdInUse(String value) {
@@ -13210,4 +13210,30 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get vo2maxFromWatch =>
       'Denne verdien kommer fra klokken din. Fjelia beregner sin egen når den har fem jevne økter med puls, for sykling også med wattmåler.';
+
+  @override
+  String thresholdSourceTraining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fra treningen din, $count økter',
+      one: 'Fra treningen din, $count økt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String thresholdLikelyRange(String low, String high) {
+    return 'Sannsynligvis $low–$high bpm';
+  }
+
+  @override
+  String lt1DriftAbove(String drift) {
+    return 'Pulsen drev $drift % på denne løpeturen: den lå over LT1. Testen trenger en tur med under 5 %.';
+  }
+
+  @override
+  String lt1DriftBelow(String low, String high) {
+    return 'Denne løpeturen var for rolig til å vise LT1. Etter treningen din ligger den på $low–$high bpm.';
+  }
 }

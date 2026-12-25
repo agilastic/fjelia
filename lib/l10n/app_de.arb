@@ -3419,7 +3419,7 @@
   "dfaBeats": "{beats} Schläge · {artifacts} % Artefakte",
   "dfaArtifactsHigh": "Viele Artefakte: Prüfe, ob der Brustgurt fest sitzt und die Elektroden feucht sind.",
   "dfaExplainer": "Aus den Schlag-zu-Schlag-Daten eines Brustgurts. α1 um 1 ist locker, 0,75 markiert die aerobe Schwelle, 0,5 die anaerobe. Eine Schätzung, kein Labortest.",
-  "thresholdOrderNote": "Fjelia vergleicht alle Quellen. Zuerst schlägt es die eigenen Tests der App vor, dann deine Uhr, dann DFA α1 über mehrere Einheiten, dann das Polar-Profil und Formeln. Nichts ändert sich, bevor du es übernimmst.",
+  "thresholdOrderNote": "Fjelia ermittelt LT1 und LT2 selbst aus deinem Training und vergleicht alle Quellen: zuerst dein Training und die eigenen Tests der App, dann deine Uhr, dann DFA α1 über mehrere Einheiten, dann das Polar-Profil und Formeln. Nichts ändert sich, bevor du es übernimmst.",
   "thresholdInUse": "Verwendet: {value}",
   "thresholdProposal": "Vorschlag: {value} von {source}",
   "keepCurrent": "Beibehalten",
@@ -5250,5 +5250,9 @@
   "vo2maxWatch": "Uhr {value}",
   "vo2maxOwnRuns": "Fjelia berechnet den Wert selbst aus Puls und Tempo von {count} gleichmäßigen Läufen der letzten vier Monate. Wahrscheinlicher Bereich: {low}–{high}. Verwendeter Maximalpuls: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia berechnet den Wert selbst aus Puls und gemessener Leistung von {count} gleichmäßigen Fahrten der letzten vier Monate. Wahrscheinlicher Bereich: {low}–{high}. Verwendeter Maximalpuls: {hr} bpm.",
-  "vo2maxFromWatch": "Dieser Wert kommt von deiner Uhr. Fjelia berechnet einen eigenen, sobald fünf gleichmäßige Einheiten mit Puls vorliegen, beim Radfahren auch mit Leistungsmesser."
+  "vo2maxFromWatch": "Dieser Wert kommt von deiner Uhr. Fjelia berechnet einen eigenen, sobald fünf gleichmäßige Einheiten mit Puls vorliegen, beim Radfahren auch mit Leistungsmesser.",
+  "thresholdSourceTraining": "{count, plural, one{Aus deinem Training, {count} Einheit} other{Aus deinem Training, {count} Einheiten}}",
+  "thresholdLikelyRange": "Wahrscheinlich {low}–{high} bpm",
+  "lt1DriftAbove": "Der Puls ist bei diesem Lauf um {drift} % gedriftet: Er lag über LT1. Der Test braucht einen Lauf mit weniger als 5 %.",
+  "lt1DriftBelow": "Dieser Lauf war zu locker, um LT1 zu zeigen. Nach deinem Training liegt sie bei {low}–{high} bpm."
 }

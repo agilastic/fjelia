@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} batecs · {artifacts} % d’artefactes",
   "dfaArtifactsHigh": "Molts artefactes: comprova que la banda de pit estigui ben ajustada i els elèctrodes humits.",
   "dfaExplainer": "A partir de les dades batec a batec d’una banda de pit. α1 a prop d’1 és suau, 0,75 marca el llindar aeròbic i 0,5 l’anaeròbic. Una estimació, no una prova de laboratori.",
-  "thresholdOrderNote": "Fjelia compara totes les fonts. Primer proposa les proves de l’app, després el teu rellotge, després DFA α1 de diverses sessions, i després el perfil de Polar i les fórmules. No canvia res fins que ho apliquis.",
+  "thresholdOrderNote": "Fjelia determina per si mateixa LT1 i LT2 a partir del teu entrenament i compara totes les fonts: primer el teu entrenament i les proves de l’app, després el teu rellotge, després DFA α1 de diverses sessions, i després el perfil de Polar i les fórmules. No canvia res fins que ho apliquis.",
   "thresholdInUse": "En ús: {value}",
   "thresholdProposal": "Proposta: {value} de {source}",
   "keepCurrent": "Mantén",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Rellotge {value}",
   "vo2maxOwnRuns": "Fjelia calcula aquest valor amb el pols i la velocitat de {count} curses a ritme constant dels últims quatre mesos. Interval probable: {low}–{high}. Pols màxim utilitzat: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia calcula aquest valor amb el pols i la potència mesurada de {count} sortides a ritme constant dels últims quatre mesos. Interval probable: {low}–{high}. Pols màxim utilitzat: {hr} bpm.",
-  "vo2maxFromWatch": "Aquest valor ve del teu rellotge. Fjelia calcula el seu quan té cinc sessions a ritme constant amb pols, i en bici també amb mesurador de potència."
+  "vo2maxFromWatch": "Aquest valor ve del teu rellotge. Fjelia calcula el seu quan té cinc sessions a ritme constant amb pols, i en bici també amb mesurador de potència.",
+  "thresholdSourceTraining": "{count, plural, one{Del teu entrenament, {count} sessió} other{Del teu entrenament, {count} sessions}}",
+  "thresholdLikelyRange": "Probablement {low}–{high} bpm",
+  "lt1DriftAbove": "En aquesta cursa el pols va derivar un {drift} %: era per sobre de LT1. La prova necessita una cursa amb menys del 5 %.",
+  "lt1DriftBelow": "Aquesta cursa era massa suau per mostrar LT1. Segons el teu entrenament és a {low}–{high} bpm."
 }

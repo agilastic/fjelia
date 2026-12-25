@@ -12,7 +12,6 @@ import '../../providers/vo2max_provider.dart';
 import '../../providers/ftp_provider.dart';
 import '../../widgets/app_widgets.dart';
 
-
 import 'load_visuals.dart';
 import 'training_monitor_card.dart' show LoadZonesSheet;
 import 'lt2_test_sheet.dart';
@@ -71,7 +70,7 @@ class ThresholdSheets extends ConsumerWidget {
           ),
           SectionLabel(context.l10n.calculateFromAnActivity),
           ref
-              .watch(loadActivitiesProvider)
+              .watch(loadSummariesProvider)
               .when(
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) => DataError(e),
@@ -386,11 +385,10 @@ class _ThresholdTestState extends ConsumerState<ThresholdTestSheet> {
     final vo2 = ref.watch(vo2MaxProvider).valueOrNull;
     final drift = ref.watch(lt1DriftProvider).valueOrNull;
     final history = ref.watch(thresholdHistoryProvider).valueOrNull ?? [];
-    final rows = (ref.watch(loadActivitiesProvider).valueOrNull ?? [])
+    final rows = (ref.watch(loadSummariesProvider).valueOrNull ?? [])
         .where(
           (a) =>
               a.type.toLowerCase().contains('run') &&
-              a.metricsJson != null &&
               a.durationSeconds >= (widget.vo2 ? 300 : 2400),
         )
         .toList();

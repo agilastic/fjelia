@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} lyöntiä · {artifacts} % artefakteja",
   "dfaArtifactsHigh": "Paljon artefakteja: tarkista, että sykevyö istuu tiukasti ja elektrodit ovat kosteat.",
   "dfaExplainer": "Sykevyön lyönti lyönniltä -datasta. α1 lähellä 1:tä on kevyttä, 0,75 merkitsee aerobista kynnystä ja 0,5 anaerobista. Arvio, ei laboratoriotesti.",
-  "thresholdOrderNote": "Fjelia vertaa kaikkia lähteitä. Ensin se ehdottaa sovelluksen omia testejä, sitten kelloasi, sitten useamman harjoituksen DFA α1:tä ja lopuksi Polar-profiilia ja kaavoja. Mikään ei muutu ennen kuin otat sen käyttöön.",
+  "thresholdOrderNote": "Fjelia määrittää LT1:n ja LT2:n itse harjoittelustasi ja vertaa kaikkia lähteitä: ensin harjoitteluasi ja sovelluksen omia testejä, sitten kelloasi, sitten useamman harjoituksen DFA α1:tä ja lopuksi Polar-profiilia ja kaavoja. Mikään ei muutu ennen kuin otat sen käyttöön.",
   "thresholdInUse": "Käytössä: {value}",
   "thresholdProposal": "Ehdotus: {value} lähteestä {source}",
   "keepCurrent": "Pidä nykyinen",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Kello {value}",
   "vo2maxOwnRuns": "Fjelia laskee arvon itse sykkeestä ja vauhdista {count} tasaisella juoksulla viimeisten neljän kuukauden ajalta. Todennäköinen vaihteluväli: {low}–{high}. Käytetty maksimisyke: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia laskee arvon itse sykkeestä ja mitatusta tehosta {count} tasaisella pyörälenkillä viimeisten neljän kuukauden ajalta. Todennäköinen vaihteluväli: {low}–{high}. Käytetty maksimisyke: {hr} bpm.",
-  "vo2maxFromWatch": "Tämä arvo tulee kellostasi. Fjelia laskee oman arvonsa, kun sillä on viisi tasaista harjoitusta sykkeen kanssa, pyöräilyssä myös tehomittarilla."
+  "vo2maxFromWatch": "Tämä arvo tulee kellostasi. Fjelia laskee oman arvonsa, kun sillä on viisi tasaista harjoitusta sykkeen kanssa, pyöräilyssä myös tehomittarilla.",
+  "thresholdSourceTraining": "{count, plural, one{Harjoittelustasi ({count} harjoitus)} other{Harjoittelustasi ({count} harjoitusta)}}",
+  "thresholdLikelyRange": "Todennäköisesti {low}–{high} bpm",
+  "lt1DriftAbove": "Syke nousi tällä juoksulla {drift} %: se oli LT1:n yläpuolella. Testi vaatii juoksun, jossa nousu on alle 5 %.",
+  "lt1DriftBelow": "Tämä juoksu oli liian kevyt näyttämään LT1:n. Harjoittelusi mukaan se on {low}–{high} bpm."
 }

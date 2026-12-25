@@ -23,12 +23,11 @@ class _Lt2TestState extends ConsumerState<Lt2TestSheet> {
   @override
   Widget build(BuildContext context) {
     final result = ref.watch(lt2TtProvider).valueOrNull;
-    final candidates = (ref.watch(loadActivitiesProvider).valueOrNull ?? [])
+    final candidates = (ref.watch(loadSummariesProvider).valueOrNull ?? [])
         .where(
           (a) =>
               a.type.toLowerCase().contains('run') &&
-              a.durationSeconds >= (warmup + 30) * 60 &&
-              a.metricsJson != null,
+              a.durationSeconds >= (warmup + 30) * 60,
         )
         .toList();
     final selected = candidates

@@ -1,8 +1,12 @@
 import '../../theme/fjelia_style.dart';
+
 import 'package:flutter/material.dart';
+
 import '../../theme/readable_text.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
+
 import '../body/lab_tests_sheet.dart';
 
 import '../../l10n/l10n_ext.dart';
@@ -63,6 +67,7 @@ String thresholdTitle(ThresholdKind kind) => switch (kind) {
 
 String thresholdSourceLabel(ThresholdCandidate c) => switch (c.source) {
   'tt' => tr.thresholdSourceTt,
+  'training' => tr.thresholdSourceTraining(c.sessions ?? 0),
   'drift' => tr.thresholdSourceDrift,
   'garmin_api' => tr.garmin,
   'coros' => tr.coros2,
@@ -112,6 +117,7 @@ String thresholdValue(ThresholdKind kind, int value, int? pace) => [
 
 IconData _sourceIcon(String source) => switch (source) {
   'tt' || 'drift' => Icons.science_outlined,
+  'training' => Icons.auto_graph,
   'garmin_api' || 'coros' => Icons.watch_outlined,
   'dfa' || 'dfa_ramp' => Icons.monitor_heart_outlined,
   'eftp' => Icons.directions_bike_outlined,
@@ -401,6 +407,7 @@ class _CandidateLine extends StatelessWidget {
                       [
                         if (c.date case final d?)
                           DateFormat.yMMMd().format(d.toLocal()),
+                        if (c.source == 'training') ?c.note,
                         if (stale) context.l10n.thresholdStale,
                       ].join(' · '),
                       style: TextStyle(fontSize: 10, color: muted),

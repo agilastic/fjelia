@@ -6550,7 +6550,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get thresholdOrderNote =>
-      'Fjelia vertaa kaikkia lähteitä. Ensin se ehdottaa sovelluksen omia testejä, sitten kelloasi, sitten useamman harjoituksen DFA α1:tä ja lopuksi Polar-profiilia ja kaavoja. Mikään ei muutu ennen kuin otat sen käyttöön.';
+      'Fjelia määrittää LT1:n ja LT2:n itse harjoittelustasi ja vertaa kaikkia lähteitä: ensin harjoitteluasi ja sovelluksen omia testejä, sitten kelloasi, sitten useamman harjoituksen DFA α1:tä ja lopuksi Polar-profiilia ja kaavoja. Mikään ei muutu ennen kuin otat sen käyttöön.';
 
   @override
   String thresholdInUse(String value) {
@@ -13227,4 +13227,30 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get vo2maxFromWatch =>
       'Tämä arvo tulee kellostasi. Fjelia laskee oman arvonsa, kun sillä on viisi tasaista harjoitusta sykkeen kanssa, pyöräilyssä myös tehomittarilla.';
+
+  @override
+  String thresholdSourceTraining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Harjoittelustasi ($count harjoitusta)',
+      one: 'Harjoittelustasi ($count harjoitus)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String thresholdLikelyRange(String low, String high) {
+    return 'Todennäköisesti $low–$high bpm';
+  }
+
+  @override
+  String lt1DriftAbove(String drift) {
+    return 'Syke nousi tällä juoksulla $drift %: se oli LT1:n yläpuolella. Testi vaatii juoksun, jossa nousu on alle 5 %.';
+  }
+
+  @override
+  String lt1DriftBelow(String low, String high) {
+    return 'Tämä juoksu oli liian kevyt näyttämään LT1:n. Harjoittelusi mukaan se on $low–$high bpm.';
+  }
 }

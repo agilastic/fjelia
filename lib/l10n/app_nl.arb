@@ -3612,7 +3612,7 @@
   },
   "dfaArtifactsHigh": "Veel artefacten: controleer of de borstband stevig zit en de elektroden vochtig zijn.",
   "dfaExplainer": "Uit de slag-tot-slaggegevens van een borstband. α1 rond 1 is rustig, 0,75 markeert de aerobe drempel, 0,5 de anaerobe. Een schatting, geen labtest.",
-  "thresholdOrderNote": "Fjelia vergelijkt alle bronnen. Eerst stelt het de eigen tests van de app voor, dan je horloge, dan DFA α1 over meerdere trainingen, dan het Polar-profiel en formules. Er verandert niets tot je het toepast.",
+  "thresholdOrderNote": "Fjelia bepaalt LT1 en LT2 zelf uit je training en vergelijkt alle bronnen: eerst je training en de eigen tests van de app, dan je horloge, dan DFA α1 over meerdere trainingen, dan het Polar-profiel en formules. Er verandert niets tot je het toepast.",
   "thresholdInUse": "In gebruik: {value}",
   "@thresholdInUse": {
     "placeholders": {
@@ -6380,5 +6380,9 @@
   "vo2maxWatch": "Horloge {value}",
   "vo2maxOwnRuns": "Fjelia berekent deze waarde zelf uit hartslag en snelheid van {count} gelijkmatige loopsessies in de laatste vier maanden. Waarschijnlijk bereik: {low}–{high}. Gebruikte maximale hartslag: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia berekent deze waarde zelf uit hartslag en gemeten vermogen van {count} gelijkmatige ritten in de laatste vier maanden. Waarschijnlijk bereik: {low}–{high}. Gebruikte maximale hartslag: {hr} bpm.",
-  "vo2maxFromWatch": "Deze waarde komt van je horloge. Fjelia berekent een eigen waarde zodra er vijf gelijkmatige sessies met hartslag zijn, voor fietsen ook met vermogensmeter."
+  "vo2maxFromWatch": "Deze waarde komt van je horloge. Fjelia berekent een eigen waarde zodra er vijf gelijkmatige sessies met hartslag zijn, voor fietsen ook met vermogensmeter.",
+  "thresholdSourceTraining": "{count, plural, one{Uit je training, {count} sessie} other{Uit je training, {count} sessies}}",
+  "thresholdLikelyRange": "Waarschijnlijk {low}–{high} bpm",
+  "lt1DriftAbove": "De hartslag liep tijdens deze run {drift} % op: hij lag boven LT1. De test vraagt een run met minder dan 5 %.",
+  "lt1DriftBelow": "Deze run was te rustig om LT1 te tonen. Volgens je training ligt die op {low}–{high} bpm."
 }

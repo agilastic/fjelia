@@ -6,7 +6,7 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/day_data_provider.dart';
-import 'package:fjelia/providers/vo2max_estimate_provider.dart';
+import 'package:fjelia/providers/trained_fitness_provider.dart';
 import 'package:fjelia/screens/activities/load_metric_sheet.dart';
 import 'package:fjelia/screens/activities/training_monitor_card.dart';
 import 'package:fjelia/theme/app_theme.dart';

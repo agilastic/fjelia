@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,10 +12,12 @@ import 'package:fjelia/db/database.dart';
 import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/hr_zones_provider.dart';
+import 'package:fjelia/providers/lt1_drift_provider.dart';
 import 'package:fjelia/providers/planner_providers.dart';
 import 'package:fjelia/providers/threshold_overview_provider.dart';
 import 'package:fjelia/screens/activities/threshold_overview_section.dart';
 import 'package:fjelia/services/threshold_choice_store.dart';
+import 'package:fjelia_views/fjelia_views.dart' show refreshTrainedFitness;
 
 void main() {
   late AppDatabase db;
@@ -45,6 +48,78 @@ void main() {
   tearDown(() async {
     container.dispose();
     await db.close();
+  });
+
+  Future<void> trained(String kind, int bpm) => db.customStatement(
+    'INSERT INTO trained_thresholds VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [
+      kind,
+      bpm,
+      bpm - 4,
+      bpm + 4,
+      12,
+      DateTime.now().millisecondsSinceEpoch,
+      kind == 'lt2' ? 285 : null,
+    ],
+  );
+
+  test('what the training shows comes first; an LT2 below the one in use '
+      'is no news', () async {
+    await refreshTrainedFitness(db);
+    await trained('lt1', 143);
+    await trained('lt2', 169);
+    ThresholdRow row(ThresholdOverview o, ThresholdKind kind) =>
+        o.rows.firstWhere((r) => r.kind == kind);
+    final o = await container.read(thresholdOverviewProvider.future);
+    expect(row(o, ThresholdKind.lt1).proposal!.source, 'training');
+    final lt2 = row(o, ThresholdKind.lt2).proposal!;
+    expect((lt2.source, lt2.value, lt2.paceSecPerKm), ('training', 169, 285));
+    expect(lt2.sessions, 12);
+
+    await container
+        .read(athleteThresholdsServiceProvider)
+        .save(const AthleteThresholdsCompanion(thresholdHrBpm: Value(174)));
+    container.invalidate(thresholdOverviewProvider);
+    final after = await container.read(thresholdOverviewProvider.future);
+    expect(
+      row(
+        after,
+        ThresholdKind.lt2,
+      ).candidates.where((c) => c.source == 'training'),
+      isEmpty,
+    );
+  });
+
+  test('a run too easy, or drifting, sets no LT1', () async {
+    await refreshTrainedFitness(db);
+    await trained('lt1', 143);
+    Future<ActivityRecord> run(String id, double bpm, double rise) async {
+      final start = DateTime.now().subtract(const Duration(days: 1));
+      await db
+          .into(db.activityRecords)
+          .insert(
+            ActivityRecordsCompanion.insert(
+              activityId: id,
+              name: id,
+              type: 'running',
+              startDate: start,
+              durationSeconds: 3600,
+              metricsJson: Value(
+                jsonEncode([
+                  for (var t = 0; t < 3600; t += 5)
+                    {'d': t * 3.0, 'spd': 3.0, 'hr': bpm + rise * t / 3600},
+                ]),
+              ),
+            ),
+          );
+      return (await db.activityWithoutSeries(id))!;
+    }
+
+    final test = container.read(lt1DriftProvider.notifier);
+    expect(await test.calculate(await run('jog', 122, 0)), contains('139'));
+    expect(await test.calculate(await run('race', 150, 40)), contains('%'));
+    expect(await db.select(db.thresholdRecords).get(), isEmpty);
+    expect(await test.calculate(await run('fits', 142, 2)), isNull);
   });
 
   test('a COROS threshold is proposed and applied on confirmation', () async {

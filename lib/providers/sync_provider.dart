@@ -1,4 +1,4 @@
-import 'vo2max_estimate_provider.dart';
+import 'trained_fitness_provider.dart';
 import 'chest_strap_reminder_provider.dart';
 import '../config/build_features.dart';
 import 'pro_analysis_provider.dart' show weeklyReviewSchedulerProvider;
@@ -367,13 +367,13 @@ class SyncState {
   );
 }
 
-Future<void> _refreshVo2max(Ref ref) async {
+Future<void> _refreshTrainedFitness(Ref ref) async {
   try {
-    if (await ref.read(vo2maxRefreshProvider)()) {
+    if (await ref.read(trainedFitnessRefreshProvider)()) {
       ref.read(syncStatusListenerProvider.notifier).update((v) => v + 1);
     }
   } catch (e) {
-    log('[Sync] VO2max not worked out: ${e.runtimeType}');
+    log('[Sync] fitness not worked out: ${e.runtimeType}');
   }
 }
 
@@ -652,7 +652,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       }),
     );
     // The plan below reads it.
-    await _refreshVo2max(_ref);
+    await _refreshTrainedFitness(_ref);
     await _reconcilePlan();
     try {
       await _autoGeneratePlanIfNeeded(_ref);
@@ -1204,7 +1204,7 @@ class HistoricSyncNotifier extends StateNotifier<HistoricSyncState> {
         log('[HistoricSync] template seed error: $e');
       }
       _phase(tr.histPlan);
-      await _refreshVo2max(_ref);
+      await _refreshTrainedFitness(_ref);
       try {
         await _autoGeneratePlanIfNeeded(_ref, afterHistory: true);
       } catch (e) {

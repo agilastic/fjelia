@@ -35,7 +35,9 @@ class Lt2TtNotifier extends StateNotifier<AsyncValue<Lt2TtResult?>> {
     ActivityRecord activity, {
     int? warmupMinutes,
   }) async {
-    final metrics = activity.metricsJson;
+    final metrics =
+        activity.metricsJson ??
+        await _ref.read(databaseProvider).activitySamples(activity.activityId);
     final result = metrics == null
         ? null
         : Lt2TtService.calculate(

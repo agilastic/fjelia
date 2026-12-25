@@ -3412,7 +3412,7 @@
   "dfaBeats": "{beats} slag · {artifacts} % artefakter",
   "dfaArtifactsHigh": "Mange artefakter: tjek at pulsbæltet sidder fast og at elektroderne er fugtige.",
   "dfaExplainer": "Fra slag-til-slag-data fra et pulsbælte. α1 omkring 1 er let, 0,75 markerer den aerobe tærskel og 0,5 den anaerobe. Et estimat, ikke en labtest.",
-  "thresholdOrderNote": "Fjelia sammenligner alle kilder. Først foreslår den appens egne tests, så dit ur, så DFA α1 over flere træninger og derefter Polar-profilen og formler. Intet ændres, før du anvender det.",
+  "thresholdOrderNote": "Fjelia finder selv LT1 og LT2 ud fra din træning og sammenligner alle kilder: først din træning og appens egne tests, så dit ur, så DFA α1 over flere træninger og derefter Polar-profilen og formler. Intet ændres, før du anvender det.",
   "thresholdInUse": "I brug: {value}",
   "thresholdProposal": "Forslag: {value} fra {source}",
   "keepCurrent": "Behold",
@@ -5217,5 +5217,9 @@
   "vo2maxWatch": "Ur {value}",
   "vo2maxOwnRuns": "Fjelia beregner selv værdien ud fra puls og fart på {count} jævne løbeture i de seneste fire måneder. Sandsynligt område: {low}–{high}. Anvendt makspuls: {hr} bpm.",
   "vo2maxOwnRides": "Fjelia beregner selv værdien ud fra puls og målt effekt på {count} jævne cykelture i de seneste fire måneder. Sandsynligt område: {low}–{high}. Anvendt makspuls: {hr} bpm.",
-  "vo2maxFromWatch": "Denne værdi kommer fra dit ur. Fjelia beregner sin egen, når den har fem jævne træninger med puls, for cykling også med wattmåler."
+  "vo2maxFromWatch": "Denne værdi kommer fra dit ur. Fjelia beregner sin egen, når den har fem jævne træninger med puls, for cykling også med wattmåler.",
+  "thresholdSourceTraining": "{count, plural, one{Fra din træning, {count} pas} other{Fra din træning, {count} pas}}",
+  "thresholdLikelyRange": "Sandsynligvis {low}–{high} bpm",
+  "lt1DriftAbove": "Pulsen drev {drift} % på denne løbetur: den lå over LT1. Testen kræver en tur med under 5 %.",
+  "lt1DriftBelow": "Denne løbetur var for rolig til at vise LT1. Efter din træning ligger den på {low}–{high} bpm."
 }
