@@ -41,6 +41,7 @@ import 'activity_blood_pressure_card.dart';
 import 'activity_splits_card.dart';
 import 'indoor_recording_widgets.dart';
 import 'live_publish.dart';
+import 'planned_session_start.dart';
 import 'rowing_recording_dashboard.dart';
 
 /// The sports, outdoor first. Indoor sports record a Bluetooth (FTMS)
@@ -81,8 +82,12 @@ IconData _sportIcon(String sport) => switch (sport) {
   _ => Icons.directions_run_rounded,
 };
 
-/// The indoor sport of a planned session, which needs its machine.
+/// The sport a planned session is recorded as: indoors on its machine,
+/// outdoors with the phone.
 String _sessionSport(TrainingSession s) => switch (activityKind(s.sport)) {
+  ActivityKind.running when !s.indoor => 'running',
+  ActivityKind.walking when !s.indoor => 'walking',
+  ActivityKind.cycling when !s.indoor => 'cycling',
   ActivityKind.cycling => 'indoor_cycling',
   ActivityKind.rowing => 'rowing',
   _ when RegExp('nordic|ski', caseSensitive: false).hasMatch(s.sport) =>
@@ -111,6 +116,9 @@ class ManualActivitySheet extends ConsumerStatefulWidget {
 class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   TrainingDevice? chosen;
   TrainingDevice? chosenHr;
+
+  /// The planned session recorded, given or chosen here.
+  late TrainingSession? session = widget.session;
   late String type = widget.session == null
       ? 'running'
       : _sessionSport(widget.session!);
@@ -169,7 +177,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     setState(() {
       setups = last;
       final sport = last.sport;
-      if (widget.session == null && _sports.contains(sport)) type = sport!;
+      if (session == null && _sports.contains(sport)) type = sport!;
       _useSetup();
     });
     // "Publish by default" switches live tracking on for an outdoor start.
@@ -186,13 +194,28 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   void _useSetup() {
     final last = setups.bySport[type];
     withGps = !_machines.containsKey(type) && (last?.gps ?? true);
+    // With the phone in a pocket its steps are only heard.
+    if (_outdoorPlan) spoken = true;
     if (last == null) return;
     withBp = last.bp;
     autoPause = last.autoPause;
     autoLapKm = last.autoLapKm;
-    spoken = last.spoken;
+    spoken = last.spoken || _outdoorPlan;
     ecgChoice = hrChoice = null;
   }
+
+  bool get _outdoorPlan => session != null && !_machines.containsKey(type);
+
+  /// Records [planned], or with null without a plan.
+  void choosePlan(TrainingSession? planned) => setState(() {
+    session = planned;
+    if (planned == null) {
+      spoken = setups.bySport[type]?.spoken ?? false;
+    } else {
+      type = _sessionSport(planned);
+      _useSetup();
+    }
+  });
 
   Future<void> chooseLap() async {
     final km = await showDialog<int>(
@@ -223,7 +246,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
   void _remember() {
     final last = setups.bySport[type];
     setups = (
-      sport: widget.session == null ? type : setups.sport,
+      sport: session == null ? type : setups.sport,
       bySport: {
         ...setups.bySport,
         type: RecordSetup(
@@ -233,7 +256,8 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
           bp: withBp,
           autoPause: autoPause,
           autoLapKm: autoLapKm,
-          spoken: spoken,
+          // On by itself for a plan: no choice for the next run.
+          spoken: session == null ? spoken : last?.spoken ?? false,
         ),
       },
     );
@@ -442,7 +466,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
     bool waiting,
   ) {
     final l = context.l10n;
-    final session = widget.session;
+    final session = this.session;
     // Read by [h10] and [hrDevice].
     ref.watch(polarH10PairedProvider);
     ref.watch(indoorHeartRatePairedProvider);
@@ -478,6 +502,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
         await recorder.startManual(
           type: type,
           name: label(context, type),
+          session: session,
           ecgDevice: withEcg ? device : null,
           heartRateDevice: withHr && !withEcg ? hrDevice : null,
           recordGps: withGps,
@@ -508,8 +533,18 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
             ),
           ),
         // The plan's strength workout has its own guided mode.
-        if (session == null && !widget.asPage && !waiting)
+        if (session != null && widget.session == null)
+          TextButton(
+            key: const ValueKey('record-without-plan'),
+            onPressed: waiting ? null : () => choosePlan(null),
+            child: Text(l.recPlanWithout),
+          ),
+        // What the plan has for today; its strength workout has its own
+        // guided mode.
+        if (session == null && !widget.asPage && !waiting) ...[
+          PlannedSessionStart(onChosen: choosePlan),
           const PlannedStrengthStart(),
+        ],
         if (waiting) const LinearProgressIndicator(),
         if (state.error != null) _ErrorLine(state.error!),
         const SizedBox(height: 12),
@@ -653,7 +688,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                 key: const ValueKey('record-spoken'),
                 icon: Icons.record_voice_over_rounded,
                 title: l.recSpoken,
-                subtitle: cycling ? l.recSpokenRide : l.recSpokenRun,
+                subtitle: session != null
+                    ? l.recSpokenPlan
+                    : cycling
+                    ? l.recSpokenRide
+                    : l.recSpokenRun,
                 value: spoken,
                 onChanged: waiting
                     ? null
@@ -929,6 +968,11 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               children: [
                 if (state.error != null) _ErrorLine(state.error!),
+                // Outdoors the step at hand comes first.
+                if (capture.isManual && capture.steps.isNotEmpty) ...[
+                  IndoorIntervalCard(waiting: waiting),
+                  const SizedBox(height: 12),
+                ],
                 if (strokeErg)
                   RowingRecordingDashboard(
                     key: ValueKey(capture.id),
@@ -1110,7 +1154,7 @@ class _ManualActivityState extends ConsumerState<ManualActivitySheet> {
                     ),
                   ),
                 const SizedBox(height: 12),
-                IndoorIntervalCard(waiting: waiting),
+                if (!capture.isManual) IndoorIntervalCard(waiting: waiting),
                 const IndoorControlCard(),
                 if (capture.includeBloodPressure)
                   ActivityBloodPressureCard(capture: capture),

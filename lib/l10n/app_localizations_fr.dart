@@ -1127,19 +1127,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get startSet => 'Démarrer la série';
-
-  @override
   String get seconds => 'Secondes';
-
-  @override
-  String get previousSet => 'Série précédente';
-
-  @override
-  String get allSets => 'Toutes les séries';
-
-  @override
-  String get nextSet => 'Série suivante';
 
   @override
   String get everySetIsSavedAs =>
@@ -11753,9 +11741,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get strengthRecordChip => 'RP';
-
-  @override
   String get zwiftExport => 'Exporter pour Zwift, Incyclist, MyWhoosh (.zwo)';
 
   @override
@@ -12902,14 +12887,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String txExerciseSetOf(String exercise, String set, String total) {
-    return 'EXERCICE $exercise · SÉRIE $set SUR $total';
-  }
-
-  @override
-  String get txDontTimeRest => 'Ne pas chronométrer ce repos';
-
-  @override
   String txTarget(String value) {
     return 'objectif $value';
   }
@@ -13250,4 +13227,94 @@ class AppLocalizationsFr extends AppLocalizations {
   String sayHeartRate(String bpm) {
     return 'Fréquence cardiaque : $bpm';
   }
+
+  @override
+  String sayMetres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mètres',
+      one: '1 mètre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHeartRateRange(String low, String high) {
+    return 'Fréquence cardiaque de $low à $high';
+  }
+
+  @override
+  String sayWattRange(String low, String high) {
+    return '$low à $high watts';
+  }
+
+  @override
+  String sayPaceRange(String low, String high) {
+    return 'Allure de $low à $high';
+  }
+
+  @override
+  String sayZone(String zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String sayStepSoon(String seconds, String step) {
+    return 'Dans $seconds secondes : $step';
+  }
+
+  @override
+  String get recSpokenPlan =>
+      'Chaque étape avec son objectif, et chaque kilomètre.';
+
+  @override
+  String get recPlanWithout => 'Enregistrer sans le plan';
+
+  @override
+  String gymExerciseOf(String exercise, String total) {
+    return 'Exercice $exercise sur $total';
+  }
+
+  @override
+  String gymGoal(String target) {
+    return 'Objectif : $target';
+  }
+
+  @override
+  String gymStartSet(String set) {
+    return 'Démarrer la série $set';
+  }
+
+  @override
+  String gymSetDone(String set) {
+    return 'Série $set terminée';
+  }
+
+  @override
+  String gymWhatDone(String set) {
+    return 'Série $set : qu\'as-tu fait ?';
+  }
+
+  @override
+  String gymSkipSet(String set) {
+    return 'Passer la série $set';
+  }
+
+  @override
+  String get gymClockWaits => 'Le chrono démarre avec ta première série';
+
+  @override
+  String get gymCorrectDuration => 'Corriger la durée';
+
+  @override
+  String gymCorrectDurationHint(String time) {
+    return 'La séance s\'est terminée à $time. Cela ne change pas ; le début est décalé.';
+  }
+
+  @override
+  String get gymMinutes => 'Minutes';
+
+  @override
+  String get gymMinutesRange => 'Saisis de 1 à 600 minutes.';
 }

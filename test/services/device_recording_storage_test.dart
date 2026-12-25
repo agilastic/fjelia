@@ -341,6 +341,72 @@ void main() {
     },
   );
 
+  group('a running recording is saved in small lines', () {
+    late Directory journals;
+    IndoorRecordingService app() =>
+        IndoorRecordingService(db, journals: () async => journals);
+    setUp(() => journals = Directory('${dir.path}/recordings'));
+    void ride(IndoorCapture c, int from, int to) {
+      for (var second = from; second <= to; second++) {
+        c.snapshot(c.startedAt.add(Duration(seconds: second)), second * 1000);
+      }
+    }
+
+    test('and whole again after the app was cut off', () async {
+      final c = indoor(), running = app();
+      await running.checkpoint(c, 'recording');
+      final row = (await db.select(db.indoorRecordings).getSingle()).dataJson;
+      ride(c, 41, 45);
+      await running.progress(c);
+      ride(c, 46, 50);
+      await running.progress(c);
+      expect(
+        (await db.select(db.indoorRecordings).getSingle()).dataJson,
+        row,
+        reason: 'not written whole again',
+      );
+      final journal = journals.listSync().single as File;
+      expect(journal.lengthSync(), lessThan(row.length));
+
+      // The next start of the app.
+      final next = app();
+      expect(await next.watchPending().first, hasLength(1));
+      final back = (await next.load(c.id))!;
+      expect(jsonEncode(back.toJson()), jsonEncode(c.toJson()));
+      expect(journals.listSync(), isEmpty);
+    });
+
+    test('and leaves nothing behind once saved or discarded', () async {
+      final c = indoor(), storage = app();
+      await storage.checkpoint(c, 'recording');
+      ride(c, 41, 45);
+      await storage.progress(c);
+      await storage.save(c, zones: [90, 110, 130, 150, 170]);
+      expect(journals.listSync(), isEmpty);
+      final other = AppDatabase(NativeDatabase.memory());
+      addTearDown(other.close);
+      final s = IndoorRecordingService(other, journals: () async => journals);
+      await s.checkpoint(c, 'recording');
+      ride(c, 46, 50);
+      await s.progress(c);
+      expect(journals.listSync(), hasLength(1));
+      await s.discard(c.id);
+      expect(journals.listSync(), isEmpty);
+    });
+
+    test('and in full where no file can be written', () async {
+      final c = indoor();
+      final storage = IndoorRecordingService(
+        db,
+        journals: () async => throw const FileSystemException('full'),
+      );
+      await storage.checkpoint(c, 'recording');
+      ride(c, 41, 45);
+      await storage.progress(c);
+      expect((await storage.load(c.id))!.elapsedMs, 45000);
+    });
+  });
+
   test(
     'schema 62 backups without new recording tables still restore',
     () async {

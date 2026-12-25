@@ -1,4 +1,7 @@
 import 'package:drift/drift.dart';
+
+import '../services/strength/strength_repository.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../db/database.dart';
@@ -8,7 +11,9 @@ import 'nutrition_provider.dart';
 import 'strength_provider.dart';
 import 'day_data_provider.dart';
 import 'training_load_provider.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'planner_providers.dart';
 import 'coros_provider.dart';
 import 'health_connect_provider.dart';
@@ -300,6 +305,27 @@ final renameActivityProvider =
             ? await db.resetActivityTitle(id)
             : await db.renameActivity(id, clean);
         ref.invalidate(activityNameProvider(id));
+        _activitiesChanged(ref);
+      },
+    );
+
+/// When a gym-mode workout began and how long it took; null for any other
+/// activity, whose time is the watch's.
+final gymWorkoutTimeProvider = FutureProvider.autoDispose
+    .family<({DateTime start, int seconds})?, String>((ref, id) async {
+      final a = await ref.watch(databaseProvider).getActivityById(id);
+      return a == null || a.source != StrengthRepository.liveSource
+          ? null
+          : (start: a.startDate, seconds: a.durationSeconds);
+    });
+
+final correctGymDurationProvider =
+    Provider<Future<void> Function(String id, int minutes)>(
+      (ref) => (id, minutes) async {
+        await ref
+            .read(strengthRepositoryProvider)
+            .correctLiveDuration(id, minutes);
+        ref.invalidate(gymWorkoutTimeProvider(id));
         _activitiesChanged(ref);
       },
     );

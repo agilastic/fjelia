@@ -462,6 +462,69 @@ class StrengthRepository {
         );
   }
 
+  /// The workout begins now: with its first set, not when gym mode was
+  /// opened to look at it.
+  Future<void> beginLiveSession(String activityId, DateTime at) =>
+      _setLiveTime(activityId, start: at);
+
+  Future<void> _setLiveTime(
+    String activityId, {
+    required DateTime start,
+    int? seconds,
+  }) => db.transaction(() async {
+    await (db.update(db.activityRecords)..where(
+          (t) => t.activityId.equals(activityId) & t.source.equals(liveSource),
+        ))
+        .write(
+          ActivityRecordsCompanion(
+            startDate: Value(start),
+            durationSeconds: seconds == null
+                ? const Value.absent()
+                : Value(seconds),
+          ),
+        );
+    await (db.update(db.strengthActivityLogs)
+          ..where((t) => t.activityId.equals(activityId)))
+        .write(StrengthActivityLogsCompanion(activityStart: Value(start)));
+  });
+
+  /// When the workout's log was last written; null without one.
+  Future<DateTime?> lastSavedAt(String activityId) async =>
+      (await (db.select(
+            db.strengthActivityLogs,
+          )..where((t) => t.activityId.equals(activityId))).getSingleOrNull())
+          ?.updatedAt;
+
+  /// Corrects how long a finished gym-mode workout took. Its end was
+  /// recorded with the last set and stays; the start moves. The planned
+  /// session it completed follows.
+  Future<void> correctLiveDuration(String activityId, int minutes) =>
+      db.transaction(() async {
+        final a = await db.getActivityById(activityId);
+        if (a == null || a.source != liveSource || a.durationSeconds == 0) {
+          return;
+        }
+        final end = a.startDate.add(Duration(seconds: a.durationSeconds));
+        final start = end.subtract(Duration(minutes: minutes));
+        await _setLiveTime(activityId, start: start, seconds: minutes * 60);
+        final linked = await (db.select(
+          db.sessionActuals,
+        )..where((t) => t.activityId.equals(activityId))).get();
+        for (final row in linked) {
+          await (db.update(db.sessionActuals)
+                ..where((t) => t.sessionId.equals(row.sessionId)))
+              .write(SessionActualsCompanion(startedAt: Value(start)));
+          await (db.update(
+            db.trainingSessions,
+          )..where((t) => t.id.equals(row.sessionId))).write(
+            TrainingSessionsCompanion(
+              actualDurationMin: Value(minutes),
+              dateModified: Value(DateTime.now()),
+            ),
+          );
+        }
+      });
+
   /// Ends a live workout: its duration is the time since it started. When
   /// [sessionId] is given, the planned session is completed by it, unless
   /// the session or the activity is already linked.

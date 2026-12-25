@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fjelia/l10n/app_localizations.dart';
 import 'package:fjelia/models/strength_workout.dart';
 import 'package:fjelia/widgets/strength_demo.dart';
 import 'package:flutter/material.dart';
@@ -67,9 +68,8 @@ void main() {
       );
       if (dir != null) {
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
-        await File(
-          '$dir/strength-demos-$page.png',
-        ).writeAsBytes(png!.buffer.asUint8List());
+        await File('$dir/strength-demos-$page.png')
+            .writeAsBytes(png!.buffer.asUint8List());
       }
     }
   });
@@ -109,4 +109,36 @@ void main() {
       expect(await glowing(const {'quads', 'glutes'}), greaterThan(200));
     },
   );
+
+  testWidgets('the figure shows the movement, then rests until tapped', (
+    tester,
+  ) async {
+    Widget app({bool shown = true}) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: TickerMode(
+        enabled: shown,
+        child: const Scaffold(
+          body: StrengthExerciseDemo(variantId: 'back_squat', name: 'Squat'),
+        ),
+      ),
+    );
+    await tester.pumpWidget(app());
+    await tester.pump(const Duration(milliseconds: 40));
+    expect(tester.binding.hasScheduledFrame, isFalse, reason: 'no 120 Hz');
+    expect(find.byIcon(Icons.replay), findsNothing);
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pump();
+    // Settled for good: nothing is drawn any more.
+    await tester.pump(const Duration(seconds: 5));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    expect(find.byIcon(Icons.replay), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.replay));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byIcon(Icons.replay), findsNothing);
+    // Behind another page it stands still at once.
+    await tester.pumpWidget(app(shown: false));
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.byIcon(Icons.replay), findsNothing);
+  });
 }

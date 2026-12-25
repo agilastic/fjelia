@@ -44,6 +44,7 @@ import '../../widgets/workout_hrv_card.dart';
 import '../../widgets/nutrition_widgets.dart';
 import '../planner/plan_overview_cards.dart';
 import 'activity_share_menu.dart';
+import '../strength/strength_forms.dart';
 import '../strength/strength_sections.dart';
 import '../activities/activities_screen.dart';
 import '../../models/coach_context_card.dart';
@@ -93,6 +94,42 @@ class ActivityDetailSheet extends ConsumerWidget {
     );
   }
 
+  /// Gym mode's own time, wrong when it stayed open before or after.
+  Future<void> _correctDuration(
+    BuildContext context,
+    WidgetRef ref,
+    ({DateTime start, int seconds}) time,
+  ) async {
+    int? minutes(String v) {
+      final n = int.tryParse(v.trim());
+      return n == null || n < 1 || n > 600 ? null : n;
+    }
+
+    final end = time.start.add(Duration(seconds: time.seconds));
+    final l = context.l10n;
+    final values = await showStrengthFieldsDialog(
+      context,
+      title: l.gymCorrectDuration,
+      message: l.gymCorrectDurationHint(DateFormat.Hm().format(end)),
+      fields: [
+        strengthDialogField(
+          l.gymMinutes,
+          initial: '${(time.seconds / 60).round()}',
+        ),
+      ],
+      confirm: l.save,
+      validate: (v) => minutes(v.single) == null ? l.gymMinutesRange : null,
+    );
+    if (values == null || !context.mounted) return;
+    await runUiAction(
+      context,
+      () => ref.read(correctGymDurationProvider)(
+        activity.activityId,
+        minutes(values.single)!,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // The current name and sport, also right after a change: the card above
@@ -105,9 +142,14 @@ class ActivityDetailSheet extends ConsumerWidget {
         .watch(activitySportProvider(this.activity.activityId))
         .valueOrNull
         ?.type;
+    final gymTime = ref
+        .watch(gymWorkoutTimeProvider(this.activity.activityId))
+        .valueOrNull;
     final activity = this.activity.copyWith(
       name: shownName == null || shownName.isEmpty ? null : shownName,
       type: shownSport,
+      startDate: gymTime?.start,
+      durationSeconds: gymTime?.seconds,
     );
     final a = decodeActivityRecord(activity);
     // Strength is chosen before any endurance metric is built: no distance,
@@ -368,6 +410,16 @@ class ActivityDetailSheet extends ConsumerWidget {
                   ),
               ],
             ),
+            if (gymTime != null && gymTime.seconds > 0)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const ValueKey('gym-correct-duration'),
+                  onPressed: () => _correctDuration(context, ref, gymTime),
+                  icon: const Icon(Icons.timer_outlined, size: 18),
+                  label: Text(context.l10n.gymCorrectDuration),
+                ),
+              ),
             const SizedBox(height: 16),
             ActivityNoteCard(activityId: activity.activityId),
             ActivityGearPicker(activityId: activity.activityId),

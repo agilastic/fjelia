@@ -1113,19 +1113,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get startSet => 'Aloita sarja';
-
-  @override
   String get seconds => 'Sekuntia';
-
-  @override
-  String get previousSet => 'Edellinen sarja';
-
-  @override
-  String get allSets => 'Kaikki sarjat';
-
-  @override
-  String get nextSet => 'Seuraava sarja';
 
   @override
   String get everySetIsSavedAs =>
@@ -11693,9 +11681,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get strengthRecordChip => 'PR';
-
-  @override
   String get zwiftExport => 'Vie Zwiftiin, Incyclistiin, MyWhooshiin (.zwo)';
 
   @override
@@ -12812,14 +12797,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String txExerciseSetOf(String exercise, String set, String total) {
-    return 'LIIKE $exercise · SARJA $set/$total';
-  }
-
-  @override
-  String get txDontTimeRest => 'Älä mittaa tätä lepoa';
-
-  @override
   String txTarget(String value) {
     return 'tavoite $value';
   }
@@ -13141,4 +13118,94 @@ class AppLocalizationsFi extends AppLocalizations {
   String sayHeartRate(String bpm) {
     return 'Syke: $bpm';
   }
+
+  @override
+  String sayMetres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count metriä',
+      one: '1 metri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHeartRateRange(String low, String high) {
+    return 'Syke $low–$high';
+  }
+
+  @override
+  String sayWattRange(String low, String high) {
+    return '$low–$high wattia';
+  }
+
+  @override
+  String sayPaceRange(String low, String high) {
+    return 'Vauhti $low – $high';
+  }
+
+  @override
+  String sayZone(String zone) {
+    return 'Alue $zone';
+  }
+
+  @override
+  String sayStepSoon(String seconds, String step) {
+    return '$seconds sekunnin kuluttua: $step';
+  }
+
+  @override
+  String get recSpokenPlan =>
+      'Jokainen vaihe tavoitteineen ja jokainen kilometri.';
+
+  @override
+  String get recPlanWithout => 'Tallenna ilman suunnitelmaa';
+
+  @override
+  String gymExerciseOf(String exercise, String total) {
+    return 'Liike $exercise/$total';
+  }
+
+  @override
+  String gymGoal(String target) {
+    return 'Tavoite: $target';
+  }
+
+  @override
+  String gymStartSet(String set) {
+    return 'Aloita sarja $set';
+  }
+
+  @override
+  String gymSetDone(String set) {
+    return 'Sarja $set valmis';
+  }
+
+  @override
+  String gymWhatDone(String set) {
+    return 'Sarja $set: mitä teit?';
+  }
+
+  @override
+  String gymSkipSet(String set) {
+    return 'Ohita sarja $set';
+  }
+
+  @override
+  String get gymClockWaits => 'Aika alkaa ensimmäisestä sarjasta';
+
+  @override
+  String get gymCorrectDuration => 'Korjaa kesto';
+
+  @override
+  String gymCorrectDurationHint(String time) {
+    return 'Harjoitus päättyi klo $time. Se säilyy; alku siirtyy.';
+  }
+
+  @override
+  String get gymMinutes => 'Minuuttia';
+
+  @override
+  String get gymMinutesRange => 'Anna 1–600 minuuttia.';
 }

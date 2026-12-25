@@ -47,7 +47,12 @@ export 'package:fjelia_core/models/rowing_stroke_average.dart';
 export '../services/training_ble.dart' show TrainingDevice;
 
 final indoorStorageProvider = Provider(
-  (ref) => IndoorRecordingService(ref.watch(databaseProvider)),
+  (ref) => IndoorRecordingService(
+    ref.watch(databaseProvider),
+    journals: () async => Directory(
+      '${(await getApplicationSupportDirectory()).path}/recordings',
+    ),
+  ),
 );
 final indoorPendingProvider = StreamProvider(
   (ref) => ref.watch(indoorStorageProvider).watchPending(),
@@ -282,6 +287,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
   bool _reconnecting = false, _autoBusy = false;
   int? _lastPowerStep;
   Object? _writeError;
+  static const _notSaved =
+      'Could not save a recording checkpoint. Pause and try saving again.';
   Map<String, num> _equipmentLive = {};
 
   /// The iPhone camera measuring a treadmill run's speed.
@@ -444,6 +451,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
       _capture?.clearContinuity();
       _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) => _tick());
       _publish(phase: phase, connected: true, device: device);
+      _sensorLost();
       await ref.read(indoorActionsProvider).remember(device);
     } catch (e) {
       if (generation != _generation) return;
@@ -492,21 +500,16 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     final generation = _generation;
     _publish(phase: IndoorPhase.starting);
     try {
-      List<Map<String, dynamic>> planSteps = [];
-      if (session != null) {
-        if (activityKind(session.sport) !=
-            activityKind(
-              activityType ??
-                  _machine!.activityTypeOverride ??
-                  _machine!.machine!.activityType,
-            )) {
-          throw StateError('Connect equipment that matches the planned sport.');
-        }
-        final prepared = await ref
-            .read(trainingPlanServiceProvider)
-            .prepareWorkout(session.id);
-        planSteps = prepared.steps;
+      if (session != null &&
+          activityKind(session.sport) !=
+              activityKind(
+                activityType ??
+                    _machine!.activityTypeOverride ??
+                    _machine!.machine!.activityType,
+              )) {
+        throw StateError('Connect equipment that matches the planned sport.');
       }
+      final planSteps = await _planSteps(session);
       if (!_foreground) {
         throw StateError('Keep Fjelia open to start recording.');
       }
@@ -588,10 +591,19 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     }
   }
 
-  /// A phone-recorded activity with optional GPS, ECG and HR. No watch needed.
+  Future<List<Map<String, dynamic>>> _planSteps(
+    TrainingSession? session,
+  ) async => session == null
+      ? const []
+      : (await ref.read(trainingPlanServiceProvider).prepareWorkout(session.id))
+            .steps;
+
+  /// A phone-recorded activity with optional GPS, ECG and HR. No watch
+  /// needed. With a [session] it follows the planned steps and completes it.
   Future<void> startManual({
     required String type,
     required String name,
+    TrainingSession? session,
     TrainingDevice? ecgDevice,
     TrainingDevice? heartRateDevice,
     bool recordGps = false,
@@ -629,6 +641,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     _lastExternal = null;
     _publish(phase: IndoorPhase.starting, connected: false);
     try {
+      final planSteps = await _planSteps(session);
+      if (generation != _generation) return;
       await _closeDevices();
       if (generation != _generation) return;
       await _background.prepare(
@@ -669,7 +683,13 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
                   : FtmsMachine.treadmill,
               dataProtocol: 'manual',
               activityTypeOverride: type,
-              name: name,
+              name: session?.title ?? name,
+              sessionId: session?.id,
+              plannedStepsJson: session == null ? null : jsonEncode(planSteps),
+              plannedDurationSeconds: session == null
+                  ? null
+                  : session.plannedDurationMin * 60,
+              steps: indoorSteps(planSteps),
               gpsEnabled: recordGps,
               includeBloodPressure: includeBloodPressure,
               autoPause: recordGps && autoPause,
@@ -811,11 +831,13 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
           current.heartRateAt!,
           contact: current.contact,
         );
+        if (current.phase == EcgPhase.recording) _sensorTries = 0;
       }
       _publish(
         hrConnected: current.phase == EcgPhase.recording,
         error: current.error,
       );
+      if (!current.active) _sensorLost();
       unawaited(_tick());
     });
     await recorder.start(device, parentOwner: 'indoor');
@@ -852,9 +874,64 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         state.phase != IndoorPhase.recording) {
       return;
     }
-    await _stopActivityEcg();
-    await _startActivityEcg(capture.ecgDevice!);
-    _checkpoint('recording');
+    _sensorRetry?.cancel();
+    _sensorRetry = null;
+    try {
+      await _stopActivityEcg();
+      // Paused meanwhile: going on brings it back.
+      if (_capture != capture || state.phase != IndoorPhase.recording) return;
+      await _startActivityEcg(capture.ecgDevice!);
+      _checkpoint('recording');
+    } finally {
+      _sensorLost();
+    }
+  }
+
+  /// How long to wait before each new try for a lost sensor; the last one
+  /// repeats until the recording ends or the sensor is back.
+  static const _sensorWaits = [2, 5, 10, 20, 30];
+  Timer? _sensorRetry;
+  int _sensorTries = 0;
+  bool _sensorBusy = false;
+
+  bool get _sensorMissing {
+    final capture = _capture;
+    return mounted &&
+        capture != null &&
+        (capture.ecgDevice ?? capture.heartRateDevice) != null &&
+        state.phase == IndoorPhase.recording &&
+        !state.heartRateConnected;
+  }
+
+  /// The heart rate or ECG sensor of a running recording is gone: it is
+  /// connected again by itself, also with the phone locked. It used to stay
+  /// away until the athlete saw it (25 Dec 2026). Nothing while it is there.
+  void _sensorLost() {
+    if (_sensorRetry != null || _sensorBusy || !_sensorMissing) return;
+    final wait = _sensorWaits[_sensorTries.clamp(0, _sensorWaits.length - 1)];
+    _sensorTries++;
+    _sensorRetry = Timer(Duration(seconds: wait), () async {
+      _sensorRetry = null;
+      await _connectSensor();
+    });
+  }
+
+  Future<void> _connectSensor() async {
+    if (_sensorBusy || !_sensorMissing) return;
+    _sensorBusy = true;
+    final capture = _capture!;
+    try {
+      if (capture.ecgDevice != null) {
+        await restartActivityEcg();
+      } else {
+        await connectHeartRate(capture.heartRateDevice!);
+      }
+    } catch (e) {
+      log('[Record] sensor not back yet: ${e.runtimeType}');
+    } finally {
+      _sensorBusy = false;
+    }
+    _sensorLost();
   }
 
   void manualDistance(double? meters) {
@@ -979,7 +1056,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         capture.snapshot(DateTime.now().toUtc(), elapsed);
         if (capture.elapsedMs - _lastCheckpoint >= 5000) {
           _lastCheckpoint = capture.elapsedMs;
-          _checkpoint('recording');
+          _checkpoint('recording', progress: true);
         }
         if (state.automaticPower &&
             state.authorized &&
@@ -988,23 +1065,34 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         }
       }
       _publish(
-        error: _writeError == null ? state.error : 'Could not save a recording checkpoint. Pause and try saving again.',
+        error: _writeError != null
+            ? _notSaved
+            // A later save went through: it holds everything.
+            : state.error == _notSaved
+            ? null
+            : state.error,
       );
     } finally {
       _tickBusy = false;
     }
   }
 
-  void _checkpoint(String status) {
+  /// Saves all of the recording; with [progress] only what is new, for the
+  /// saves every few seconds.
+  void _checkpoint(String status, {bool progress = false}) {
     final capture = _capture;
     if (capture == null) return;
     _writes = _writes
-        .then(
-          (_) => ref.read(indoorStorageProvider).checkpoint(capture, status),
-        )
-        .catchError((Object e) {
-          _writeError = e;
-        });
+        .then((_) {
+          final storage = ref.read(indoorStorageProvider);
+          return progress
+              ? storage.progress(capture)
+              : storage.checkpoint(capture, status);
+        })
+        .then<void>(
+          (_) => _writeError = null,
+          onError: (Object e) => _writeError = e,
+        );
   }
 
   Future<void> _disconnected() async {
@@ -1075,6 +1163,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     }
     _autoPaused = false;
     _auto = null;
+    _sensorRetry?.cancel();
+    _sensorRetry = null;
     manualOverride();
     _publish(phase: IndoorPhase.paused);
     await _rest();
@@ -1144,14 +1234,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     _awake?.cancel();
     if (generation != _generation || _capture != capture) return;
     try {
-      if (_capture!.isManual) {
-        final ecg = _capture!.ecgDevice;
-        if (ecg != null) {
-          await _startActivityEcg(ecg);
-        } else if (_capture!.heartRateDevice != null) {
-          await connectHeartRate(_capture!.heartRateDevice!);
-        }
-      } else if (!state.connected) {
+      if (!_capture!.isManual && !state.connected) {
         await connect(_capture!.device, preferred: _capture!.machine);
         if (_capture != capture) return;
         if (!state.connected) {
@@ -1160,16 +1243,14 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         }
         generation = _generation;
       }
-      // A machine recording with an H10 restarts its ECG like a manual one.
-      if (!_capture!.isManual && _capture!.ecgDevice != null) {
-        await _startActivityEcg(_capture!.ecgDevice!);
-      }
-      if (generation != _generation) return;
       _capture!.clearContinuity();
       _capture!.event('resume', DateTime.now().toUtc());
       if (!await _startClock(generation)) return;
       _publish(phase: IndoorPhase.recording, automaticPower: false);
       _checkpoint('recording');
+      // Time runs first: a sensor out of reach must not hold up the run.
+      _sensorTries = 0;
+      unawaited(_connectSensor());
     } catch (_) {
       await _background.stop('activity');
       await _stopActivityEcg();
@@ -1208,15 +1289,20 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         (owner != null && owner != 'indoor')) {
       throw StateError('Finish the other device measurement first.');
     }
+    _sensorRetry?.cancel();
+    _sensorRetry = null;
+    final running = state.phase == IndoorPhase.recording;
     await _hrPackets?.cancel();
     await _heartRate?.dispose();
+    // Paused or ended meanwhile: going on brings it back.
+    if (!mounted || running && state.phase != IndoorPhase.recording) return;
     final sensor = ref.read(indoorHeartRateFactoryProvider)();
     _heartRate = sensor;
     _hrPackets = sensor.packets.listen(
       (packet) {
-        if (!mounted || generation != _generation || _heartRate != sensor) {
-          return;
-        }
+        // Not the generation: that also changes when a machine reconnects.
+        if (!mounted || _heartRate != sensor) return;
+        _sensorTries = 0;
         _lastExternal = (
           bpm: packet.bpm,
           at: DateTime.now().toUtc(),
@@ -1231,21 +1317,23 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
         unawaited(_tick());
       },
       onError: (Object error) {
+        if (!mounted || _heartRate != sensor) return;
         _lastExternal = null;
         _capture?.clearExternalHeartRate();
         _publish(hrConnected: false, error: error.toString());
+        _sensorLost();
       },
     );
     try {
       await sensor.connect(device);
-      if (generation != _generation) {
+      if (generation != _generation || _heartRate != sensor) {
         await sensor.dispose();
         return;
       }
       final preferred = await const FlutterSecureStorage().read(
         key: 'ftms_prefer_external_hr',
       );
-      if (generation != _generation) {
+      if (generation != _generation || _heartRate != sensor) {
         await sensor.dispose();
         return;
       }
@@ -1265,6 +1353,7 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
     } catch (_) {
       await sensor.dispose();
       if (_heartRate == sensor) _heartRate = null;
+      _sensorLost();
       rethrow;
     }
   }
@@ -1445,6 +1534,8 @@ class IndoorRecorder extends StateNotifier<IndoorRecorderState>
 
   Future<void> _closeDevices({bool stopEcg = true}) async {
     _awake?.cancel();
+    _sensorRetry?.cancel();
+    _sensorRetry = null;
     _auto = null;
     _autoPaused = false;
     await _background.stop('activity');

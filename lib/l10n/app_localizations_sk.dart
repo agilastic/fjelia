@@ -1121,19 +1121,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get startSet => 'Začať sériu';
-
-  @override
   String get seconds => 'Sekundy';
-
-  @override
-  String get previousSet => 'Predchádzajúca séria';
-
-  @override
-  String get allSets => 'Všetky série';
-
-  @override
-  String get nextSet => 'Ďalšia séria';
 
   @override
   String get everySetIsSavedAs =>
@@ -11710,9 +11698,6 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get strengthRecordChip => 'PR';
-
-  @override
   String get zwiftExport => 'Exportovať pre Zwift, Incyclist, MyWhoosh (.zwo)';
 
   @override
@@ -12834,14 +12819,6 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String txExerciseSetOf(String exercise, String set, String total) {
-    return 'CVIK $exercise · SÉRIA $set Z $total';
-  }
-
-  @override
-  String get txDontTimeRest => 'Tento odpočinok nemerať';
-
-  @override
   String txTarget(String value) {
     return 'cieľ $value';
   }
@@ -13166,4 +13143,94 @@ class AppLocalizationsSk extends AppLocalizations {
   String sayHeartRate(String bpm) {
     return 'Pulz: $bpm';
   }
+
+  @override
+  String sayMetres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count metrov',
+      few: '$count metre',
+      one: '1 meter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHeartRateRange(String low, String high) {
+    return 'Tep $low až $high';
+  }
+
+  @override
+  String sayWattRange(String low, String high) {
+    return '$low až $high wattov';
+  }
+
+  @override
+  String sayPaceRange(String low, String high) {
+    return 'Tempo od $low do $high';
+  }
+
+  @override
+  String sayZone(String zone) {
+    return 'Zóna $zone';
+  }
+
+  @override
+  String sayStepSoon(String seconds, String step) {
+    return 'O $seconds sekúnd: $step';
+  }
+
+  @override
+  String get recSpokenPlan => 'Každý krok s cieľom a každý kilometer.';
+
+  @override
+  String get recPlanWithout => 'Zaznamenať bez plánu';
+
+  @override
+  String gymExerciseOf(String exercise, String total) {
+    return 'Cvik $exercise z $total';
+  }
+
+  @override
+  String gymGoal(String target) {
+    return 'Cieľ: $target';
+  }
+
+  @override
+  String gymStartSet(String set) {
+    return 'Začať sériu $set';
+  }
+
+  @override
+  String gymSetDone(String set) {
+    return 'Séria $set hotová';
+  }
+
+  @override
+  String gymWhatDone(String set) {
+    return 'Séria $set: Čo ste zvládli?';
+  }
+
+  @override
+  String gymSkipSet(String set) {
+    return 'Vynechať sériu $set';
+  }
+
+  @override
+  String get gymClockWaits => 'Čas začne bežať prvou sériou';
+
+  @override
+  String get gymCorrectDuration => 'Opraviť trvanie';
+
+  @override
+  String gymCorrectDurationHint(String time) {
+    return 'Tréning sa skončil o $time. To zostáva; posunie sa začiatok.';
+  }
+
+  @override
+  String get gymMinutes => 'Minúty';
+
+  @override
+  String get gymMinutesRange => 'Zadajte 1 až 600 minút.';
 }

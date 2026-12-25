@@ -19,7 +19,8 @@ final class SpeechChannel: NSObject, AVSpeechSynthesizerDelegate {
         return
       }
       do {
-        try self?.speak(text, language: args["language"] as? String)
+        try self?.speak(
+          text, language: args["language"] as? String, now: args["now"] as? Bool ?? false)
         result(nil)
       } catch {
         result(FlutterError(code: "speech", message: error.localizedDescription, details: nil))
@@ -27,7 +28,8 @@ final class SpeechChannel: NSObject, AVSpeechSynthesizerDelegate {
     }
   }
 
-  private func speak(_ text: String, language: String?) throws {
+  /// With `now` it is said at once, in place of what is being read.
+  private func speak(_ text: String, language: String?, now: Bool) throws {
     let session = AVAudioSession.sharedInstance()
     try session.setCategory(
       .playback, mode: .voicePrompt,
@@ -35,6 +37,7 @@ final class SpeechChannel: NSObject, AVSpeechSynthesizerDelegate {
     try session.setActive(true)
     let utterance = AVSpeechUtterance(string: text)
     utterance.voice = language.flatMap { AVSpeechSynthesisVoice(language: $0) }
+    if now { voice.stopSpeaking(at: .immediate) }
     voice.speak(utterance)
   }
 

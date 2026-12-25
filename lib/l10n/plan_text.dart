@@ -51,6 +51,17 @@ String stepRoleLabel(AppLocalizations l, String role) => switch (role) {
   _ => role,
 };
 
+/// The name of a recording's step, from its kind in the workout.
+String recordedStepLabel(AppLocalizations l, String kind) =>
+    stepRoleLabel(l, switch (kind) {
+      'warmup' => 'Warm-up',
+      'cooldown' => 'Cool-down',
+      'recovery' => 'Recovery',
+      'rest' => 'Rest',
+      'interval' => 'Interval',
+      _ => 'Workout',
+    });
+
 /// The amount of a step: `4× repeat`, `30 sec`, `5 min 30 sec`, `Open-ended`.
 String stepAmountLabel(AppLocalizations l, String amount) {
   if (_english(l)) return amount;
@@ -149,15 +160,13 @@ String planUnmetLabel(
       _goal(minutes[3]!, goalNames),
     );
   }
-  final hours = RegExp(
-    r'^The week holds ([\d.]+) h, too little for (.+)\.$',
-  ).firstMatch(text);
+  final hours = RegExp(r'^The week holds ([\d.]+) h, too little for (.+)\.$')
+      .firstMatch(text);
   if (hours != null) {
     return l.unmetWeekHours(hours[1]!, objective(hours[2]!));
   }
-  final days = RegExp(
-    r'^Not enough training days for (.+)\.$',
-  ).firstMatch(text);
+  final days = RegExp(r'^Not enough training days for (.+)\.$')
+      .firstMatch(text);
   if (days != null) return l.unmetTrainingDays(objective(days[1]!));
   return text;
 }

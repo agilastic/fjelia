@@ -85,12 +85,18 @@ class _Treadmill extends FtmsDeviceService {
 }
 
 class _Hr extends IndoorHeartRateService {
+  /// Out of reach for this many more tries.
+  static int away = 0;
   final data = StreamController<H10HeartRatePacket>.broadcast();
   bool closed = false;
   @override
   Stream<H10HeartRatePacket> get packets => data.stream;
   @override
   Future<void> connect(TrainingDevice device) async {
+    if (away > 0) {
+      away--;
+      throw StateError('Out of reach.');
+    }
     data.add(const H10HeartRatePacket(151, [], true));
   }
 
@@ -130,6 +136,7 @@ void main() {
   _H10? next;
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
+    _Hr.away = 0;
     db = AppDatabase(NativeDatabase.memory());
     sensors.clear();
     hrSensors.clear();
@@ -306,6 +313,8 @@ void main() {
       await recorder.pause();
       expect(container.read(ecgRecorderProvider).active, isFalse);
       await recorder.resume();
+      // Time goes on at once, the sensor follows.
+      await Future<void>.delayed(const Duration(milliseconds: 40));
       expect(container.read(ecgRecorderProvider).active, isTrue);
       treadmills.last.data.add({'spd': 3.0, 'machine_distance': 500});
       treadmills.last.data.add({'spd': 3.0, 'machine_distance': 900});
@@ -752,6 +761,74 @@ void main() {
       expect(await db.select(db.ecgRecordings).get(), isEmpty);
     },
   );
+  group('a sensor that drops out comes back by itself', () {
+    IndoorRecorderState state() => container.read(indoorRecorderProvider);
+    Future<void> seconds(double s) =>
+        Future<void>.delayed(Duration(milliseconds: (s * 1000).round()));
+
+    test('the heart rate, tried again until it is in reach', () async {
+      await recorder.startManual(
+        type: 'running',
+        name: 'Run',
+        heartRateDevice: strap,
+      );
+      _Hr.away = 1;
+      hrSensors.single.data.addError(StateError('Disconnected'));
+      await seconds(.1);
+      expect(state().heartRateConnected, isFalse);
+      expect(state().phase, IndoorPhase.recording);
+      await seconds(2.2);
+      expect(hrSensors, hasLength(2), reason: 'the first try fails');
+      expect(state().heartRateConnected, isFalse);
+      await seconds(5.2);
+      expect(hrSensors, hasLength(3));
+      expect(state().heartRateConnected, isTrue);
+      expect(state().live['hr'], 151);
+    });
+
+    test('the ECG, as a new segment of the same activity', () async {
+      await recorder.startManual(
+        type: 'running',
+        name: 'Run',
+        ecgDevice: strap,
+      );
+      sensors.single.data.addError(StateError('Disconnected'));
+      await seconds(2.3);
+      expect(sensors, hasLength(2));
+      expect(container.read(ecgRecorderProvider).active, isTrue);
+      expect(state().capture!.ecgRecordingIds, hasLength(2));
+    });
+
+    test('not while paused', () async {
+      await recorder.startManual(
+        type: 'running',
+        name: 'Run',
+        heartRateDevice: strap,
+      );
+      hrSensors.single.data.addError(StateError('Disconnected'));
+      await seconds(.1);
+      await recorder.pause();
+      await seconds(2.3);
+      expect(hrSensors, hasLength(1));
+    });
+
+    test(
+      'a run goes on without a sensor out of reach, which follows',
+      () async {
+        await recorder.startManual(
+          type: 'running',
+          name: 'Run',
+          heartRateDevice: strap,
+        );
+        await recorder.pause();
+        _Hr.away = 1;
+        await recorder.resume();
+        expect(state().phase, IndoorPhase.recording);
+        await seconds(2.3);
+        expect(state().heartRateConnected, isTrue);
+      },
+    );
+  });
   test(
     'Stop waits for an already-running Pause to flush ECG before saving',
     () async {

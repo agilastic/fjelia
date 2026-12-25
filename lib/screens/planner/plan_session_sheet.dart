@@ -65,6 +65,7 @@ import 'workout_delivery_setup.dart';
 import '../../providers/media_provider.dart';
 import '../../widgets/media_gallery.dart';
 import '../../widgets/manual_activity_sheet.dart';
+import '../../providers/planned_session_provider.dart' show canRecordPlanned;
 import 'session_comments.dart';
 
 class PlanSessionSheet extends ConsumerStatefulWidget {
@@ -504,12 +505,7 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
               ),
             ),
           if (!strength) ...[
-            if (editable &&
-                s.indoor &&
-                (sport.contains('run') ||
-                    sport.contains('cycl') ||
-                    sport.contains('bik') ||
-                    sport.contains('row')))
+            if (editable && s.stepsJson != null && canRecordPlanned(s))
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: FilledButton.icon(
@@ -519,7 +515,9 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                           context,
                           ManualActivitySheet(session: s),
                         ),
-                  icon: const Icon(Icons.bluetooth),
+                  icon: Icon(
+                    s.indoor ? Icons.bluetooth : Icons.play_arrow_rounded,
+                  ),
                   label: Text(context.l10n.manualRecordTitle),
                 ),
               ),

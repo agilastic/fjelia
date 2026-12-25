@@ -311,6 +311,62 @@ void main() {
       expect(await repo.openLiveSession(owner), isNull);
     });
 
+    test('looked at early, the workout begins with its first set', () async {
+      final live = await started();
+      final first = start.add(const Duration(minutes: 84));
+      await repo.beginLiveSession(live.activityId, first);
+      await doFirstSet(live);
+      await repo.finishLiveSession(
+        live.activityId,
+        sessionId: 's',
+        now: first.add(const Duration(minutes: 35)),
+      );
+      final a = (await db.getActivityById(live.activityId))!;
+      expect(a.startDate, first);
+      expect(a.durationSeconds, 35 * 60);
+      expect(
+        (await db.select(db.strengthActivityLogs).getSingle()).activityStart,
+        first,
+      );
+    });
+
+    test('a wrong duration is corrected: the end stays', () async {
+      final live = await started();
+      final end = start.add(const Duration(minutes: 118));
+      await repo.finishLiveSession(live.activityId, sessionId: 's', now: end);
+      await repo.correctLiveDuration(live.activityId, 35);
+      final a = (await db.getActivityById(live.activityId))!;
+      final begin = end.subtract(const Duration(minutes: 35));
+      expect(a.startDate, begin);
+      expect(a.durationSeconds, 35 * 60);
+      final actual = await db.select(db.sessionActuals).getSingle();
+      expect(actual.startedAt, begin);
+      expect(actual.completedAt, end);
+      final s = await db.select(db.trainingSessions).getSingle();
+      expect(s.actualDurationMin, 35);
+      expect(s.status, 'completed');
+    });
+
+    test('a watch activity keeps its own time', () async {
+      await db
+          .into(db.activityRecords)
+          .insert(
+            ActivityRecordsCompanion.insert(
+              activityId: 'g',
+              name: 'Strength',
+              type: 'strength_training',
+              startDate: start,
+              durationSeconds: 3000,
+              source: const Value('garmin_api'),
+            ),
+          );
+      await repo.correctLiveDuration('g', 10);
+      await repo.beginLiveSession('g', start.add(const Duration(hours: 1)));
+      final a = (await db.getActivityById('g'))!;
+      expect(a.durationSeconds, 3000);
+      expect(a.startDate, start);
+    });
+
     test('finish without completing leaves the session open', () async {
       final live = await started();
       await repo.finishLiveSession(

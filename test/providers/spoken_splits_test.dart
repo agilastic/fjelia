@@ -64,6 +64,51 @@ void main() {
     );
   });
 
+  test('a planned step: its name, amount and target; ahead without target', () {
+    const step = IndoorStep(
+      label: 'interval',
+      seconds: 270,
+      target: 'heart.rate.zone',
+      low: 160,
+      high: 170,
+      zone: 4,
+    );
+    final en = AppLocalizationsEn(), de = AppLocalizationsDe();
+    expect(
+      spokenStepText((step: step, soon: false), en),
+      'Interval. 4 minutes 30 seconds. Heart rate 160 to 170.',
+    );
+    expect(
+      spokenStepText((step: step, soon: true), de),
+      'In 10 Sekunden: Intervall. 4 Minuten 30 Sekunden.',
+    );
+    expect(
+      spokenStepText((
+        step: const IndoorStep(label: 'recovery', meters: 400, zone: 1),
+        soon: false,
+      ), en),
+      'Recovery. 400 metres. Zone 1.',
+    );
+    expect(
+      spokenStepText((
+        step: const IndoorStep(
+          label: 'interval',
+          meters: 2000,
+          target: 'pace.zone',
+          low: 3.7037,
+          high: 4,
+        ),
+        soon: false,
+      ), en),
+      'Interval. 2 kilometres. '
+      'Pace from 4 minutes 30 seconds to 4 minutes 10 seconds.',
+    );
+    expect(
+      spokenStepText((step: null, soon: false), en),
+      'Planned intervals complete.',
+    );
+  });
+
   test('said once a kilometre, only while recording and switched on', () async {
     const channel = MethodChannel('fjelia/test_speech');
     final said = <String>[];

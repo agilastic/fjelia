@@ -35,13 +35,18 @@ class SpeechChannel(private val context: Context, messenger: BinaryMessenger) {
             if (call.method != "speak" || text == null) {
                 result.notImplemented()
             } else {
-                speak(text, call.argument<String>("language") ?: "en-GB")
+                speak(
+                    text,
+                    call.argument<String>("language") ?: "en-GB",
+                    call.argument<Boolean>("now") ?: false,
+                )
                 result.success(null)
             }
         }
     }
 
-    private fun speak(text: String, language: String) {
+    /** With [now] it is said at once, in place of what is being read. */
+    private fun speak(text: String, language: String, now: Boolean = false) {
         if (!ready) {
             waiting = text to language
             if (tts == null) start()
@@ -50,7 +55,7 @@ class SpeechChannel(private val context: Context, messenger: BinaryMessenger) {
         val voice = tts ?: return
         voice.language = Locale.forLanguageTag(language)
         audio.requestAudioFocus(focus)
-        if (voice.speak(text, TextToSpeech.QUEUE_ADD, null, "split") != TextToSpeech.SUCCESS) done()
+        if (voice.speak(text, if (now) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "split") != TextToSpeech.SUCCESS) done()
     }
 
     private fun start() {

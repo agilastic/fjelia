@@ -22,7 +22,6 @@ import 'package:fjelia_core/utils/log.dart' as fjelia show log;
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../widgets/app_widgets.dart';
-import '../../widgets/info_panel.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_exercise_sheet.dart';
@@ -36,9 +35,10 @@ String _clock(Duration d) {
   return '${h > 0 ? '$h:' : ''}$mm:${s.toString().padLeft(2, '0')}';
 }
 
-/// Gym mode: one set at a time, large controls, every confirmed set saved
-/// at once. Rest is timed from a set's end to the next set's start and
-/// stored as measured; the planned rest is only a target on screen.
+/// Gym mode, one set at a time, in the order things happen: before a set its
+/// goal and the weight; after it, while the rest runs, what was done. Every
+/// change is saved. Rest is timed from a set's end to the next set's start
+/// and stored as measured; the planned rest is only a target on screen.
 class StrengthFocusScreen extends ConsumerStatefulWidget {
   const StrengthFocusScreen({
     super.key,
@@ -78,12 +78,36 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   NotificationPermission? alertPermission;
   bool saving = false;
 
+  /// When the first set started; null until then. Opening gym mode to look
+  /// at the plan is not training yet.
+  late DateTime? began =
+      log.sets.any((s) => s.status != StrengthSetStatus.unrecorded)
+      ? widget.startedAt
+      : null;
+
+  /// The set on screen was just done: its values are asked for now.
+  bool entering = false;
+
+  /// A changed value still to be saved: a tap on "+" is not a save each.
+  Timer? editing;
+  bool closed = false;
+
+  /// Saves run one after the other.
+  Future<void> _saves = Future.value();
+
+  /// Moves the clocks each second, without building the whole screen.
+  final tick = ValueNotifier(0);
+
   /// Looking back at sets after every set was recorded.
   bool reviewing = false;
   String? error;
+
+  /// What the set just done still lacks.
+  String? ask;
   Timer? ticker;
 
-  StrengthRepository get repo => ref.read(strengthRepositoryProvider);
+  /// Read once at the start, as [restAlert].
+  late final StrengthRepository repo;
 
   /// Read once at the start: dispose still needs it, and has no ref.
   late final StrengthRestAlert restAlert;
@@ -201,6 +225,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
   @override
   void initState() {
     super.initState();
+    repo = ref.read(strengthRepositoryProvider);
     restAlert = ref.read(strengthRestAlertProvider);
     _load();
     restAlert.permission().then((p) {
@@ -226,17 +251,21 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         workBuzzed = true;
         HapticFeedback.heavyImpact();
       }
-      setState(() {});
+      tick.value++;
     });
   }
 
   @override
   void dispose() {
+    closed = true;
     ticker?.cancel();
+    tick.dispose();
     _endWork();
     // Leaving gym mode: no rest runs on, so nothing is to be told.
     if (restFrom != null) unawaited(restAlert.cancel());
     super.dispose();
+    // The last value changed, when closed right after it.
+    unawaited(_flush());
   }
 
   /// The planned rest after the resting set; null when none is planned.
@@ -282,13 +311,17 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     if (t?.isRange ?? false) reps = previous?.reps ?? last?.reps;
   }
 
-  void _go(int i) => setState(() {
-    _endWork();
-    reviewing = true;
-    index = i.clamp(0, order.length - 1);
-    error = null;
-    _load();
-  });
+  void _go(int i) {
+    unawaited(_flush());
+    setState(() {
+      _endWork();
+      reviewing = true;
+      entering = false;
+      index = i.clamp(0, order.length - 1);
+      error = ask = null;
+      _load();
+    });
+  }
 
   StrengthActivityLog _replace(StrengthSetResult set) => log.copyWith(
     exercises: [
@@ -297,19 +330,32 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     ],
   );
 
-  Future<bool> _save(StrengthActivityLog next) async {
-    setState(() {
-      saving = true;
-      error = null;
-    });
-    try {
-      final saved = await repo.saveLog(next);
-      if (!mounted) return true;
+  /// [next] is on screen at once; a failed save is told, and the next one
+  /// writes everything again.
+  Future<bool> _save(StrengthActivityLog next) {
+    editing?.cancel();
+    editing = null;
+    log = next;
+    order = strengthFocusOrder(next);
+    // Still [mounted] while it is being disposed of.
+    if (!closed) {
       setState(() {
-        log = saved;
-        order = strengthFocusOrder(saved);
-        saving = false;
+        saving = true;
+        error = null;
       });
+    }
+    final done = _saves.then((_) => _write());
+    _saves = done;
+    return done;
+  }
+
+  Future<bool> _write() async {
+    try {
+      final saved = await repo.saveLog(log);
+      // Values may have changed meanwhile; they are saved next.
+      log = log.copyWith(revision: saved.revision);
+      order = strengthFocusOrder(log);
+      if (mounted) setState(() => saving = false);
       return true;
     } on Object catch (e) {
       if (mounted) {
@@ -317,9 +363,16 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
           saving = false;
           error = errorText(e);
         });
+      } else {
+        fjelia.log('[Gym] last change not saved: ${e.runtimeType}');
       }
       return false;
     }
+  }
+
+  /// Saves a value changed a moment ago.
+  Future<void> _flush() async {
+    if (editing != null) await _save(log);
   }
 
   bool _timed(StrengthFocusStep s) =>
@@ -359,86 +412,159 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     if (open != null) setState(() => reviewing = false);
   }
 
-  Future<void> _record(StrengthSetStatus status) async {
-    // What the clock measured counts; a tap right after the start was not
-    // a set held for a second.
-    final held = workFrom == null
-        ? 0
-        : DateTime.now().difference(workFrom!).inSeconds;
-    if (held >= 3) seconds = held;
-    final c = step.exercise.convention;
-    final StrengthSetResult next;
+  /// "Start set 1": the workout's time runs from here.
+  Future<void> _begin() async {
+    if (began != null) return;
+    final now = DateTime.now();
+    setState(() => began = now);
     try {
-      next = recordFocusSet(
-        step.set,
-        status,
+      await repo.beginLiveSession(log.activityId, now);
+    } on Object catch (e) {
+      if (mounted) setState(() => error = errorText(e));
+    }
+  }
+
+  int get _firstOpen =>
+      order.indexWhere((s) => s.set.status == StrengthSetStatus.unrecorded);
+
+  /// The set "Start" leads to: the one on screen while it is still to do,
+  /// else the first open one. -1 when nothing is left.
+  int get _upNext {
+    if (!entering && step.set.status == StrengthSetStatus.unrecorded) {
+      return index;
+    }
+    return order.indexWhere(
+      (s) =>
+          s.set.status == StrengthSetStatus.unrecorded &&
+          s.set.id != step.set.id,
+    );
+  }
+
+  /// The values on screen as the set's result; null while they do not say
+  /// enough yet. No repetition done is a failed set, not a completed one.
+  StrengthSetResult? _result([StrengthSetStatus? status]) {
+    final set = step.set, c = step.exercise.convention;
+    final none = reps == 0 && seconds == null;
+    final as =
+        status ??
+        (none
+            ? StrengthSetStatus.failed
+            : switch (set.status) {
+                StrengthSetStatus.partial => StrengthSetStatus.partial,
+                StrengthSetStatus.failed when set.reps != 0 =>
+                  StrengthSetStatus.failed,
+                _ => StrengthSetStatus.completed,
+              });
+    try {
+      return recordFocusSet(
+        set,
+        as,
         reps: reps,
         seconds: seconds,
         load: kg == null || !c.loadKind.hasKg
             ? null
-            : step.set.load != null && (step.set.load!.kg - kg!).abs() < 1e-9
-            ? step.set.load
+            : set.load != null && (set.load!.kg - kg!).abs() < 1e-9
+            ? set.load
             : StrengthLoad(kg!, unit: ref.read(massUnitProvider)),
       );
-    } on StrengthValidationException catch (e) {
-      setState(() => error = e.message);
-      return;
-    }
-    // A rest still running was never ended by "Start set": its length is
-    // not known, so nothing is recorded for it.
-    _stopRest();
-    _endWork();
-    HapticFeedback.mediumImpact();
-    if (!await _save(_replace(next))) return;
-    final records = _records(step.exercise)[next.id];
-    if (records != null && mounted) {
-      HapticFeedback.heavyImpact();
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        InfoPanel(
-          key: const ValueKey('strength-record-snack'),
-          content: Text(
-            '🏆 ${context.l10n.strengthRecordNew(_recordText(records))}',
-          ),
-        ),
-      );
-    }
-    final last = index == order.length - 1;
-    var rest = false;
-    if (!last && status != StrengthSetStatus.skipped) {
-      restFrom = DateTime.now();
-      restFor = next.id;
-      restBuzzed = false;
-      restAdjust = 0;
-      rest = true;
-    }
-    final open = order.indexWhere(
-      (s) => s.set.status == StrengthSetStatus.unrecorded,
-    );
-    if (open >= 0) {
-      _go(open);
-      setState(() => reviewing = false);
-      if (rest) _scheduleRestAlert();
-    } else {
-      // Every set is recorded: the screen offers to finish.
-      setState(() {
-        reviewing = false;
-        _stopRest();
-      });
+    } on StrengthValidationException {
+      return null;
     }
   }
 
-  Future<void> _startSet() async {
-    final from = restFrom, id = restFor;
-    if (from == null || id == null) return;
-    final set = log.sets.where((s) => s.id == id).firstOrNull;
+  /// A value was changed. After the set it is written down; before, it is
+  /// only what is planned to be lifted.
+  void _change(VoidCallback apply) {
+    setState(() {
+      apply();
+      error = ask = null;
+      if (!entering && step.set.status == StrengthSetStatus.unrecorded) return;
+      final next = _result();
+      if (next == null) return;
+      log = _replace(next);
+      order = strengthFocusOrder(log);
+      editing?.cancel();
+      editing = Timer(
+        const Duration(milliseconds: 600),
+        () => unawaited(_flush()),
+      );
+    });
+  }
+
+  /// The set is over: the rest runs, and what was done can be put right
+  /// meanwhile.
+  Future<void> _setDone() async {
+    // What the clock measured counts; a tap right after the start was not
+    // a set held for a second.
+    final now = DateTime.now();
+    final held = workFrom == null ? 0 : now.difference(workFrom!).inSeconds;
+    if (held >= 3) seconds = held;
+    final next = _result(reps == 0 ? null : StrengthSetStatus.completed);
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _stopRest();
+      _endWork();
+      entering = true;
+      reviewing = true;
+      error = null;
+      if (_upNext >= 0) {
+        restFrom = now;
+        restFor = step.set.id;
+        restBuzzed = false;
+        restAdjust = 0;
+      }
+    });
+    if (restFrom != null) _scheduleRestAlert();
+    unawaited(_begin());
+    if (next != null) await _save(_replace(next));
+  }
+
+  Future<void> _skip() async {
     setState(_stopRest);
-    // After the rest the next set begins, its clock with it.
-    if (_timed(step) && step.set.status == StrengthSetStatus.unrecorded) {
-      _beginWork();
+    _endWork();
+    HapticFeedback.mediumImpact();
+    await _save(_replace(recordFocusSet(step.set, StrengthSetStatus.skipped)));
+    if (!mounted) return;
+    final open = _firstOpen;
+    if (open >= 0) _go(open);
+    // Every set is recorded: the screen offers to finish.
+    setState(() => reviewing = false);
+  }
+
+  /// A just finished set still without its repetitions; says so.
+  bool _missing() {
+    if (!entering || step.set.status != StrengthSetStatus.unrecorded) {
+      return false;
     }
-    if (set == null) return;
+    setState(
+      () => ask = _timed(step)
+          ? context.l10n.enterHowLongTheSet
+          : context.l10n.enterTheRepetitionsDone,
+    );
+    return true;
+  }
+
+  /// Ends the rest, if one runs, and goes to the next set; a set by time
+  /// starts its clock with it.
+  Future<void> _startSet() async {
+    if (_missing()) return;
+    final to = _upNext, from = restFrom;
+    if (to < 0) return;
+    final rested = from == null ? null : DateTime.now().difference(from);
+    final set = log.sets.where((s) => s.id == restFor).firstOrNull;
     HapticFeedback.selectionClick();
-    await _save(_replace(withTimedRest(set, DateTime.now().difference(from))));
+    unawaited(_begin());
+    // Longer than that something else was done in between.
+    if (set != null &&
+        rested != null &&
+        rested < const Duration(minutes: 30) &&
+        set.status.attempted) {
+      unawaited(_save(_replace(withTimedRest(set, rested))));
+    }
+    setState(_stopRest);
+    _go(to);
+    setState(() => reviewing = false);
+    if (_timed(step)) _beginWork();
   }
 
   Future<void> _enter(
@@ -451,10 +577,16 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
       title: label,
       fields: [strengthDialogField(label, initial: current ?? '')],
     );
-    if (values != null && mounted) setState(() => apply(values.single));
+    if (values != null && mounted) _change(() => apply(values.single));
   }
 
   Future<void> _finish() async {
+    if (_missing()) return;
+    // Left open after the last set: the workout ended with that one.
+    final last = await repo.lastSavedAt(log.activityId);
+    await _flush();
+    if (!mounted) return;
+    final before = log.status;
     var next = log.copyWith(status: StrengthLogStatus.finished);
     final open = log.unrecordedSets;
     if (open > 0) {
@@ -476,11 +608,22 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         context.l10n.marksThePlannedSessionAs,
       );
     }
-    if (!await _save(next)) return;
+    if (began == null) await _begin();
+    if (!await _save(next)) {
+      log = log.copyWith(status: before);
+      return;
+    }
     _stopRest();
+    final now = DateTime.now();
     try {
       await repo.finishLiveSession(
         log.activityId,
+        now:
+            last != null &&
+                last.isAfter(began!) &&
+                now.difference(last) > const Duration(minutes: 20)
+            ? last
+            : now,
         sessionId: complete ? widget.sessionId : null,
       );
     } on Object catch (e) {
@@ -552,6 +695,12 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     setState(() => reviewing = false);
   }
 
+  /// Partial or failed, for a set the numbers alone do not tell.
+  void _mark(StrengthSetStatus status) {
+    final next = _result(status);
+    if (next != null) unawaited(_save(_replace(next)));
+  }
+
   Future<String?> _note(String title, String? current) async {
     final values = await showStrengthFieldsDialog(
       context,
@@ -587,6 +736,10 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
 
   void _menu(String v) {
     switch (v) {
+      case 'partial':
+        _mark(StrengthSetStatus.partial);
+      case 'failed':
+        _mark(StrengthSetStatus.failed);
       case 'discard':
         _discard();
       case 'addExercise':
@@ -625,6 +778,16 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     return [
       item('addExercise', Icons.add, l.addExercise),
       if (order.isNotEmpty) ...[
+        if (step.set.status.attempted)
+          for (final st in const [
+            StrengthSetStatus.partial,
+            StrengthSetStatus.failed,
+          ])
+            item(
+              st.name,
+              strengthStatusStyle(st).$1,
+              l.labelValue(l.setLabel, st.label),
+            ),
         item('addSet', Icons.playlist_add, l.addSet),
         item('exerciseNote', Icons.edit_note, l.exerciseNoteToday),
         item('pin', Icons.push_pin_outlined, l.pinnedNote),
@@ -736,6 +899,204 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     ),
   );
 
+  Widget _ticking(Widget Function() build) => ValueListenableBuilder(
+    valueListenable: tick,
+    builder: (_, _, _) => build(),
+  );
+
+  Widget _mainButton(
+    IconData icon,
+    String label,
+    VoidCallback onPressed, {
+    Key? key,
+  }) => FilledButton.icon(
+    key: key,
+    style: FilledButton.styleFrom(
+      backgroundColor: strengthColor,
+      foregroundColor: Colors.black,
+      minimumSize: const Size(0, 56),
+    ),
+    onPressed: onPressed,
+    icon: Icon(icon),
+    label: Text(
+      label,
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 17),
+    ),
+  );
+
+  /// Before a set: how it goes, its goal, and what was lifted last time.
+  List<Widget> _before(
+    StrengthFocusStep s,
+    MassUnit unit,
+    ({DateTime date, StrengthSetResult set})? lastTime,
+  ) {
+    final c = s.exercise.convention;
+    return [
+      if (StrengthExerciseDemo.has(s.exercise.variantId))
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: StrengthExerciseDemo(
+            key: ValueKey(s.exercise.variantId),
+            variantId: s.exercise.variantId,
+            name: s.exercise.name,
+            // Low enough that the button stays in sight without scrolling.
+            height: 110,
+          ),
+        ),
+      if (s.target != null)
+        Text(
+          '${context.l10n.gymGoal(strengthTargetText(s.target!, c, unit))}'
+          '${s.target!.effort == null ? '' : ' · ${s.target!.effort!.text}'}',
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        ),
+      if (lastTime != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: InkWell(
+            key: const ValueKey('strength-last-time'),
+            borderRadius: BorderRadius.circular(8),
+            // Takes last time's values for this set.
+            onTap: () => setState(() {
+              reps = lastTime.set.reps ?? reps;
+              seconds = lastTime.set.durationSeconds ?? seconds;
+              kg = lastTime.set.load?.kg ?? kg;
+            }),
+            child: Row(
+              children: [
+                Icon(Icons.history, size: 16, color: muted),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    context.l10n.strengthLastTime(
+                      dayText(lastTime.date.toLocal()),
+                      strengthResultText(lastTime.set, c, unit),
+                    ),
+                    style: TextStyle(fontSize: 14, color: fjInk70),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      const SizedBox(height: 12),
+    ];
+  }
+
+  /// After a set: the question its numbers answer, and a record if it was
+  /// one.
+  List<Widget> _after(
+    StrengthFocusStep s,
+    String setNo,
+    Set<StrengthRecordKind>? record,
+  ) => [
+    Text(
+      context.l10n.gymWhatDone(setNo),
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+    ),
+    if (const {
+      StrengthSetStatus.partial,
+      StrengthSetStatus.failed,
+      StrengthSetStatus.skipped,
+    }.contains(s.set.status))
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Center(child: StrengthStatusChip(s.set.status)),
+      ),
+    if (record != null)
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(
+          '🏆 ${context.l10n.strengthRecordNew(_recordText(record))}',
+          key: const ValueKey('strength-record-chip'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.amber,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    const SizedBox(height: 12),
+  ];
+
+  /// The running rest: its clock beside its target.
+  Widget _rest() {
+    final target = _restTarget;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: panel,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Text(
+            context.l10n.rest,
+            style: TextStyle(fontSize: 11, color: muted, letterSpacing: 1),
+          ),
+          _ticking(() {
+            final rest = DateTime.now().difference(restFrom!);
+            return Semantics(
+              label: '${context.l10n.stepRest} ${_clock(rest)}',
+              excludeSemantics: true,
+              child: Text(
+                _clock(rest),
+                style: TextStyle(
+                  fontSize: 40,
+                  height: 1.15,
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: _tabular,
+                  color: target != null && rest.inSeconds >= target
+                      ? mint
+                      : null,
+                ),
+              ),
+            );
+          }),
+          if (target != null)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  key: const ValueKey('strength-rest-less'),
+                  tooltip: context.l10n.strengthRestLess,
+                  onPressed: target == 0
+                      ? null
+                      : () => _adjustRest(-strengthRestStepSeconds),
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+                Text(
+                  _plannedRest != null && restAdjust == 0
+                      ? context.l10n.plannedResttarget(
+                          formatStrengthSeconds(target),
+                        )
+                      : context.l10n.strengthRestTarget(
+                          formatStrengthSeconds(target),
+                        ),
+                  key: const ValueKey('strength-rest-target'),
+                  style: TextStyle(color: muted),
+                ),
+                IconButton(
+                  key: const ValueKey('strength-rest-more'),
+                  tooltip: context.l10n.strengthRestMore,
+                  onPressed: () => _adjustRest(strengthRestStepSeconds),
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
+            ),
+          if (alertPermission == NotificationPermission.notDetermined)
+            TextButton.icon(
+              key: const ValueKey('strength-rest-notify'),
+              onPressed: _askForAlerts,
+              icon: const Icon(Icons.notifications_active_outlined),
+              label: Text(context.l10n.strengthRestNotify),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final unit = ref.watch(massUnitProvider);
@@ -815,26 +1176,27 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
         .watch(strengthIncrementProvider(s.exercise.contextKey))
         .valueOrNull;
     final stepKg = step0?.kg ?? unit.toKg(unit == MassUnit.kg ? 2.5 : 5);
-    final elapsed = DateTime.now().difference(widget.startedAt);
-    final exerciseIds = [for (final o in order) o.exercise.id];
-    final exerciseNo = exerciseIds.toSet().toList().indexOf(s.exercise.id) + 1;
-    final setsOfExercise = order
-        .where((o) => o.exercise.id == s.exercise.id)
-        .toList();
-    final setNo = setsOfExercise.indexOf(s) + 1;
+    final exerciseIds = {for (final o in order) o.exercise.id}.toList();
+    final setsOfExercise = [
+      for (final o in order)
+        if (o.exercise.id == s.exercise.id) o,
+    ];
+    final setNo = '${setsOfExercise.indexOf(s) + 1}';
     final timed = _timed(s);
-    final holdOpen =
-        timed &&
-        restFrom == null &&
-        workFrom == null &&
-        s.set.status == StrengthSetStatus.unrecorded;
+    final open = !entering && s.set.status == StrengthSetStatus.unrecorded;
     final next = order
-        .skip(index + 1)
-        .where((o) => o.set.status == StrengthSetStatus.unrecorded)
+        .where(
+          (o) =>
+              o.set.status == StrengthSetStatus.unrecorded &&
+              o.set.id != s.set.id,
+        )
         .firstOrNull;
     final resting = restFrom != null;
-    final rest = resting ? DateTime.now().difference(restFrom!) : Duration.zero;
-    final restTarget = _restTarget;
+    final toStart = _upNext < 0 ? null : order[_upNext];
+    // Before a set, "Start" while something runs up to it: the workout's
+    // own start, a rest, or the clock of a set by time.
+    final starts =
+        !open || began == null || resting || (timed && workFrom == null);
     final done = log.sets
         .where((x) => x.status != StrengthSetStatus.unrecorded)
         .length;
@@ -868,12 +1230,24 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
               children: [
                 Icon(Icons.timer_outlined, size: 16, color: muted),
                 const SizedBox(width: 6),
-                Text(
-                  _clock(elapsed),
-                  style: TextStyle(color: muted, fontFeatures: _tabular),
-                ),
+                if (began == null)
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      context.l10n.gymClockWaits,
+                      style: TextStyle(color: muted, fontSize: 12),
+                    ),
+                  )
+                else
+                  _ticking(
+                    () => Text(
+                      _clock(DateTime.now().difference(began!)),
+                      style: TextStyle(color: muted, fontFeatures: _tabular),
+                    ),
+                  ),
                 const SizedBox(width: 12),
                 Expanded(
+                  flex: 2,
                   child: Semantics(
                     liveRegion: true,
                     child: Text(
@@ -903,7 +1277,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                   style: const TextStyle(color: Colors.redAccent),
                 ),
               ),
-            if (exerciseIds.toSet().length > 1)
+            if (exerciseIds.length > 1)
               _ExerciseStrip(
                 order: order,
                 current: showSet ? s.exercise.id : null,
@@ -983,13 +1357,14 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
             if (showSet) ...[
               const SizedBox(height: 14),
               Text(
-                '${context.l10n.txExerciseSetOf('$exerciseNo', '$setNo', '${setsOfExercise.length}')}'
-                '${s.set.kind == StrengthSetKind.working ? '' : ' · ${s.set.kind.label.toUpperCase()}'}',
+                context.l10n.gymExerciseOf(
+                  '${exerciseIds.indexOf(s.exercise.id) + 1}',
+                  '${exerciseIds.length}',
+                ),
                 style: const TextStyle(
                   color: strengthColor,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: .8,
                 ),
               ),
               const SizedBox(height: 4),
@@ -1041,195 +1416,32 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                     style: TextStyle(fontSize: 12, color: fjInk70),
                   ),
                 ),
-              if (StrengthExerciseDemo.has(s.exercise.variantId))
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: StrengthExerciseDemo(
-                    key: ValueKey(s.exercise.variantId),
-                    variantId: s.exercise.variantId,
-                    name: s.exercise.name,
-                    // Low enough that Done stays in sight without scrolling.
-                    height: 120,
-                  ),
-                ),
-              if (s.target != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    '${context.l10n.plannedUnit(strengthTargetText(s.target!, c, unit))}'
-                    '${s.target!.effort == null ? '' : ' · ${s.target!.effort!.text}'}',
-                    style: TextStyle(fontSize: 15, color: fjInk70),
-                  ),
-                ),
-              if (lastTime != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: InkWell(
-                    key: const ValueKey('strength-last-time'),
-                    borderRadius: BorderRadius.circular(8),
-                    // Takes last time's values for this set.
-                    onTap: s.set.status != StrengthSetStatus.unrecorded
-                        ? null
-                        : () => setState(() {
-                            reps = lastTime.set.reps ?? reps;
-                            seconds = lastTime.set.durationSeconds ?? seconds;
-                            kg = lastTime.set.load?.kg ?? kg;
-                          }),
-                    child: Row(
-                      children: [
-                        Icon(Icons.history, size: 16, color: muted),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            context.l10n.strengthLastTime(
-                              dayText(lastTime.date.toLocal()),
-                              strengthResultText(lastTime.set, c, unit),
-                            ),
-                            style: TextStyle(fontSize: 14, color: fjInk70),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              if (s.set.status != StrengthSetStatus.unrecorded)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Row(
-                    children: [
-                      StrengthStatusChip(s.set.status),
-                      if (records[s.set.id] case final r?) ...[
-                        const SizedBox(width: 8),
-                        Tooltip(
-                          message: _recordText(r),
-                          child: Container(
-                            key: const ValueKey('strength-record-chip'),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.amber.withValues(alpha: .18),
-                              borderRadius: BorderRadius.circular(99),
-                            ),
-                            child: Text(
-                              '🏆 ${context.l10n.strengthRecordChip}',
-                              style: const TextStyle(
-                                color: Colors.amber,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          strengthResultText(s.set, c, unit),
-                          style: TextStyle(color: fjInk70),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              const SizedBox(height: 12),
+              _SetTiles(
+                sets: setsOfExercise,
+                current: s.set.id,
+                unit: unit,
+                records: records.keys.toSet(),
+                onTap: (id) {
+                  if (id == s.set.id) return;
+                  final i = order.indexWhere((o) => o.set.id == id);
+                  final isOpen =
+                      order[i].set.status == StrengthSetStatus.unrecorded;
+                  _go(i);
+                  if (isOpen) setState(() => reviewing = false);
+                },
+              ),
               const SizedBox(height: 14),
-              if (resting) ...[
-                Semantics(
-                  liveRegion: true,
-                  label:
-                      '${context.l10n.stepRest} ${_clock(rest)}'
-                      '${restTarget == null ? '' : ' / ${formatStrengthSeconds(restTarget)}'}',
-                  child: Column(
-                    children: [
-                      Text(
-                        context.l10n.rest,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: muted,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      Text(
-                        _clock(rest),
-                        style: TextStyle(
-                          fontSize: 56,
-                          fontWeight: FontWeight.w800,
-                          fontFeatures: _tabular,
-                          color:
-                              restTarget != null && rest.inSeconds >= restTarget
-                              ? mint
-                              : null,
-                        ),
-                      ),
-                      if (restTarget != null)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconButton(
-                              key: const ValueKey('strength-rest-less'),
-                              tooltip: context.l10n.strengthRestLess,
-                              onPressed: restTarget == 0
-                                  ? null
-                                  : () => _adjustRest(-strengthRestStepSeconds),
-                              icon: const Icon(Icons.remove_circle_outline),
-                            ),
-                            Text(
-                              _plannedRest != null && restAdjust == 0
-                                  ? context.l10n.plannedResttarget(
-                                      formatStrengthSeconds(restTarget),
-                                    )
-                                  : context.l10n.strengthRestTarget(
-                                      formatStrengthSeconds(restTarget),
-                                    ),
-                              key: const ValueKey('strength-rest-target'),
-                              style: TextStyle(color: muted),
-                            ),
-                            IconButton(
-                              key: const ValueKey('strength-rest-more'),
-                              tooltip: context.l10n.strengthRestMore,
-                              onPressed: () =>
-                                  _adjustRest(strengthRestStepSeconds),
-                              icon: const Icon(Icons.add_circle_outline),
-                            ),
-                          ],
-                        ),
-                      if (alertPermission ==
-                          NotificationPermission.notDetermined)
-                        TextButton.icon(
-                          key: const ValueKey('strength-rest-notify'),
-                          onPressed: _askForAlerts,
-                          icon: const Icon(Icons.notifications_active_outlined),
-                          label: Text(context.l10n.strengthRestNotify),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: strengthColor,
-                    foregroundColor: Colors.black,
-                    minimumSize: const Size(0, 56),
-                  ),
-                  onPressed: saving ? null : _startSet,
-                  icon: const Icon(Icons.play_arrow),
-                  label: Text(
-                    context.l10n.startSet,
-                    style: TextStyle(fontSize: 17),
-                  ),
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
-                  onPressed: () => setState(_stopRest),
-                  child: Text(context.l10n.txDontTimeRest),
-                ),
-                const SizedBox(height: 12),
-              ],
+              if (open)
+                ..._before(s, unit, lastTime)
+              else
+                ..._after(s, setNo, records[s.set.id]),
               if (timed && workFrom != null)
-                _WorkClock(
-                  held: DateTime.now().difference(workFrom!),
-                  target: seconds,
+                _ticking(
+                  () => _WorkClock(
+                    held: DateTime.now().difference(workFrom!),
+                    target: seconds,
+                  ),
                 )
               else if (timed)
                 _stepper(
@@ -1239,16 +1451,17 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                       : formatStrengthSeconds(seconds!),
                   onMinus: (seconds ?? 0) <= 0
                       ? null
-                      : () => setState(
+                      : () => _change(
                           () => seconds = (seconds! - 5).clamp(0, 36000),
                         ),
-                  onPlus: () => setState(() => seconds = (seconds ?? 0) + 5),
+                  onPlus: () => _change(() => seconds = (seconds ?? 0) + 5),
                   onTap: () =>
                       _enter(context.l10n.seconds, seconds?.toString(), (v) {
                         seconds = int.tryParse(v.trim());
                       }),
                 )
-              else
+              else if (!open)
+                // Repetitions are known only after the set.
                 _stepper(
                   label: c.side == StrengthSide.unilateral
                       ? context.l10n.repsPerSide
@@ -1256,8 +1469,8 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                   value: reps?.toString() ?? '—',
                   onMinus: (reps ?? 0) <= 0
                       ? null
-                      : () => setState(() => reps = reps! - 1),
-                  onPlus: () => setState(
+                      : () => _change(() => reps = reps! - 1),
+                  onPlus: () => _change(
                     () => reps = reps == null
                         ? (s.target?.repMin ?? 1)
                         : reps! + 1,
@@ -1277,76 +1490,77 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                       : formatStrengthLoad(kg!, unit).split(' ').first,
                   onMinus: kg == null || kg! - stepKg < -1e-9
                       ? null
-                      : () => setState(() => kg = kg! - stepKg),
+                      : () => _change(() => kg = kg! - stepKg),
                   // No load yet: "+" asks for it rather than inventing one.
                   onPlus: kg == null
                       ? enterLoad
-                      : () => setState(() => kg = kg! + stepKg),
+                      : () => _change(() => kg = kg! + stepKg),
                   onTap: enterLoad,
                 ),
               ],
+              if (resting) ...[const SizedBox(height: 14), _rest()],
               const SizedBox(height: 14),
-              if (holdOpen)
+              if (ask != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: FilledButton.icon(
-                    key: const ValueKey('strength-hold-start'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: strengthColor,
-                      foregroundColor: Colors.black,
-                      minimumSize: const Size(0, 56),
-                    ),
-                    onPressed: saving ? null : _beginWork,
-                    icon: const Icon(Icons.timer_outlined),
-                    label: Text(
-                      context.l10n.startSet,
-                      style: const TextStyle(fontSize: 17),
-                    ),
+                  child: Text(
+                    ask!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.redAccent),
                   ),
                 ),
-              if (!resting)
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    // Second to "Start set" while a clock is still to run.
-                    backgroundColor: holdOpen
-                        ? strengthColor.withValues(alpha: .18)
-                        : strengthColor,
-                    foregroundColor: holdOpen ? fjInk : Colors.black,
-                    minimumSize: const Size(0, 56),
-                  ),
-                  onPressed: saving
-                      ? null
-                      : () => _record(StrengthSetStatus.completed),
-                  icon: const Icon(Icons.check),
-                  label: Text(
-                    context.l10n.done,
-                    style: TextStyle(fontSize: 17),
-                  ),
+              if (toStart == null)
+                _mainButton(Icons.flag, context.l10n.finishWorkout, _finish)
+              else if (starts)
+                _mainButton(
+                  timed && open ? Icons.timer_outlined : Icons.play_arrow,
+                  toStart.exercise.id == s.exercise.id
+                      ? context.l10n.gymStartSet(
+                          '${setsOfExercise.indexOf(toStart) + 1}',
+                        )
+                      : context.l10n.strengthRestOverBody(
+                          toStart.exercise.name,
+                        ),
+                  _startSet,
+                  key: const ValueKey('strength-start-set'),
+                )
+              else
+                _mainButton(
+                  Icons.check,
+                  context.l10n.gymSetDone(setNo),
+                  _setDone,
+                  key: const ValueKey('strength-set-done'),
                 ),
-              Wrap(
-                alignment: WrapAlignment.center,
-                children: [
-                  for (final st in const [
-                    StrengthSetStatus.partial,
-                    StrengthSetStatus.failed,
-                    StrengthSetStatus.skipped,
-                  ])
+              if (open)
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    // Held without the clock.
+                    if (timed && starts && began != null && !resting)
+                      TextButton.icon(
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(0, 48),
+                        ),
+                        onPressed: _setDone,
+                        icon: const Icon(Icons.check, size: 18),
+                        label: Text(context.l10n.gymSetDone(setNo)),
+                      ),
                     TextButton.icon(
                       style: TextButton.styleFrom(
                         minimumSize: const Size(0, 48),
                       ),
-                      onPressed: saving ? null : () => _record(st),
-                      icon: Icon(strengthStatusStyle(st).$1, size: 18),
-                      label: Text(
-                        st == StrengthSetStatus.skipped
-                            ? context.l10n.skip
-                            : st.label,
+                      onPressed: _skip,
+                      icon: Icon(
+                        strengthStatusStyle(StrengthSetStatus.skipped).$1,
+                        size: 18,
                       ),
+                      label: Text(context.l10n.gymSkipSet(setNo)),
                     ),
-                ],
-              ),
+                  ],
+                ),
             ],
-            if (showSet && next != null)
+            // Another exercise needs other equipment: worth knowing early.
+            if (showSet && next != null && next.exercise.id != s.exercise.id)
               Padding(
                 key: const ValueKey('strength-next'),
                 padding: const EdgeInsets.only(top: 10),
@@ -1378,66 +1592,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
                 ),
               ),
             const Divider(height: 28),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: context.l10n.previousSet,
-                  onPressed: index == 0 ? null : () => _go(index - 1),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Expanded(
-                  child: TextButton(
-                    style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
-                    onPressed: () async {
-                      final i = await showModalBottomSheet<int>(
-                        context: context,
-                        builder: (_) => ListView(
-                          children: [
-                            for (var j = 0; j < order.length; j++)
-                              ListTile(
-                                selected: j == index,
-                                leading: Icon(
-                                  strengthStatusStyle(order[j].set.status).$1,
-                                ),
-                                title: Text(order[j].exercise.name),
-                                subtitle: Text(
-                                  order[j].set.status ==
-                                              StrengthSetStatus.unrecorded &&
-                                          order[j].target != null
-                                      ? context.l10n.plannedUnit(
-                                          strengthTargetText(
-                                            order[j].target!,
-                                            order[j].exercise.convention,
-                                            unit,
-                                          ),
-                                        )
-                                      : strengthResultText(
-                                          order[j].set,
-                                          order[j].exercise.convention,
-                                          unit,
-                                        ),
-                                ),
-                                onTap: () => Navigator.pop(context, j),
-                              ),
-                          ],
-                        ),
-                      );
-                      if (i != null) _go(i);
-                    },
-                    child: Text(context.l10n.allSets),
-                  ),
-                ),
-                IconButton(
-                  tooltip: context.l10n.nextSet,
-                  onPressed: index >= order.length - 1
-                      ? null
-                      : () => _go(index + 1),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            ),
-            if (showSet) ...[
-              const SizedBox(height: 8),
+            if (showSet && toStart != null) ...[
               OutlinedButton(
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                 onPressed: saving ? null : _finish,
@@ -1625,13 +1780,27 @@ class _ExerciseStripState extends State<_ExerciseStrip> {
               if (all)
                 const Icon(Icons.check_circle, size: 14, color: mint)
               else
-                Text(
-                  '$done/${sets.length}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    height: 1.3,
-                    color: current ? strengthColor : muted,
-                    fontFeatures: _tabular,
+                // One dot per set, filled when done.
+                SizedBox(
+                  height: 14,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      spacing: 3,
+                      children: [
+                        for (var i = 0; i < sets.length; i++)
+                          Container(
+                            width: 6,
+                            height: 6,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i < done
+                                  ? mint
+                                  : fjInk.withValues(alpha: .25),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
             ],
@@ -1640,4 +1809,117 @@ class _ExerciseStripState extends State<_ExerciseStrip> {
       ),
     );
   }
+}
+
+/// The sets of the current exercise side by side: what was done, or the
+/// goal. A tap opens one, also to put a finished one right.
+class _SetTiles extends StatelessWidget {
+  const _SetTiles({
+    required this.sets,
+    required this.current,
+    required this.unit,
+    required this.records,
+    required this.onTap,
+  });
+  final List<StrengthFocusStep> sets;
+  final String current;
+  final MassUnit unit;
+
+  /// Sets that hold a personal record.
+  final Set<String> records;
+  final void Function(String setId) onTap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      const gap = 6.0;
+      final n = sets.length;
+      final width = ((box.maxWidth - gap * (n - 1)) / n).clamp(72.0, 140.0);
+      return SingleChildScrollView(
+        key: const ValueKey('strength-sets'),
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: gap,
+          children: [
+            for (final (i, s) in sets.indexed) _tile(context, i, s, width),
+          ],
+        ),
+      );
+    },
+  );
+
+  Widget _tile(BuildContext context, int i, StrengthFocusStep s, double width) {
+    final c = s.exercise.convention, open = !_recorded(s);
+    final name = s.set.kind == StrengthSetKind.warmup
+        ? s.set.kind.label
+        : '${context.l10n.setLabel} ${i + 1}';
+    final text = !open
+        ? strengthResultText(s.set, c, unit)
+        : s.target == null
+        ? '—'
+        : strengthTargetText(s.target!, c, unit);
+    final shown = s.set.id == current;
+    return Semantics(
+      button: true,
+      selected: shown,
+      label: context.l10n.labelValue(name, text),
+      excludeSemantics: true,
+      child: InkWell(
+        key: ValueKey('strength-set-tile-${i + 1}'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => onTap(s.set.id),
+        child: Container(
+          width: width,
+          height: 52,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          decoration: BoxDecoration(
+            color: shown ? strengthColor.withValues(alpha: .16) : panel,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              width: 1.5,
+              color: shown ? strengthColor : Colors.transparent,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    if (!open) ...[
+                      Icon(
+                        strengthStatusStyle(s.set.status).$1,
+                        size: 13,
+                        color: strengthStatusStyle(s.set.status).$2,
+                      ),
+                      const SizedBox(width: 3),
+                    ],
+                    Text(name, style: TextStyle(fontSize: 11, color: muted)),
+                    if (records.contains(s.set.id))
+                      const Text(' 🏆', style: TextStyle(fontSize: 10)),
+                  ],
+                ),
+              ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  text,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: open ? FontWeight.w400 : FontWeight.w700,
+                    color: open ? fjInk70 : fjInk,
+                    fontFeatures: _tabular,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  static bool _recorded(StrengthFocusStep s) =>
+      s.set.status != StrengthSetStatus.unrecorded;
 }

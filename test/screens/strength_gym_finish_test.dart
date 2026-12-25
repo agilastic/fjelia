@@ -91,27 +91,32 @@ void main() {
         await frames(tester);
       }
 
+      Finder key(String k) => find.byKey(ValueKey(k), skipOffstage: false);
+      Future<void> tapKey(String k) async {
+        await tester.ensureVisible(key(k));
+        await frames(tester, 3);
+        await tester.tap(key(k));
+        await frames(tester);
+      }
+
       for (var i = 0; i < total - 1; i++) {
-        if (has('Start set')) await tapText('Start set');
-        // Ranges start empty: give reps and a load where needed.
-        if (has('—') &&
-            find
-                .byTooltip('More Reps', skipOffstage: false)
-                .evaluate()
-                .isNotEmpty) {
-          await tester.ensureVisible(
-            find.byTooltip('More Reps', skipOffstage: false),
-          );
+        await tapKey('strength-start-set');
+        await tapKey('strength-set-done');
+        // Ranges start empty: give the repetitions.
+        final more = find.byTooltip('More Reps', skipOffstage: false);
+        if (has('—') && more.evaluate().isNotEmpty) {
+          await tester.ensureVisible(more);
           await frames(tester, 3);
-          await tester.tap(find.byTooltip('More Reps'));
+          await tester.tap(more);
           await frames(tester, 2);
         }
-        await tapText('Done');
       }
-      if (has("Don't time this rest")) {
-        await tapText("Don't time this rest");
-      }
-      await tapText('Skip');
+      await tapKey('strength-start-set');
+      final skip = find.textContaining('Skip set', skipOffstage: false);
+      await tester.ensureVisible(skip);
+      await frames(tester, 3);
+      await tester.tap(skip);
+      await frames(tester);
       expect(
         find.textContaining(
           '$total of $total sets recorded',
@@ -121,7 +126,7 @@ void main() {
       );
       // Device review: after the last set nothing said how to finish.
       expect(find.text('All sets recorded'), findsOneWidget);
-      expect(find.text('Done'), findsNothing);
+      expect(find.byKey(const ValueKey('strength-set-done')), findsNothing);
       expect(find.text('Finish workout', skipOffstage: false), findsOneWidget);
       await tapText('Finish workout');
       expect(tester.takeException(), isNull);

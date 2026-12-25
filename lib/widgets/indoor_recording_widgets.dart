@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/formats.dart' show paceText;
 import '../l10n/l10n_ext.dart';
 import '../l10n/plan_text.dart';
 import '../providers/indoor_recording_provider.dart';
@@ -107,7 +108,12 @@ class IndoorIntervalCard extends ConsumerWidget {
                     )
                   : capture.remainingMeters != null
                   ? '${capture.remainingMeters!.round()} m'
-                  : l.recordingNext,
+                  : l.stepOpenEnded,
+              style: const TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.w800,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
             ),
             if (capture.stepIndex + 1 < capture.steps.length)
               Text(
@@ -291,20 +297,14 @@ String _targetLabel(BuildContext context, FtmsTarget target) =>
       FtmsTarget.power => context.l10n.recordingPower,
     };
 String _stepLabel(BuildContext context, String label) =>
-    stepRoleLabel(context.l10n, switch (label) {
-      'warmup' => 'Warm-up',
-      'cooldown' => 'Cool-down',
-      'recovery' => 'Recovery',
-      'rest' => 'Rest',
-      'interval' => 'Interval',
-      _ => 'Workout',
-    });
+    recordedStepLabel(context.l10n, label);
+
 String _stepTarget(IndoorStep step) {
-  if (step.low == null) return step.zone == null ? '—' : 'Z${step.zone}';
-  final unit = step.target?.contains('power') ?? false
-      ? 'W'
-      : step.target?.contains('heart') ?? false
-      ? 'bpm'
-      : 'm/s';
-  return '${step.low!.toStringAsFixed(1)}${step.high == null ? '' : '–${step.high!.toStringAsFixed(1)}'} $unit';
+  final low = step.low, high = step.high, target = step.target ?? '';
+  if (low == null) return step.zone == null ? '—' : 'Z${step.zone}';
+  if (target.contains('pace') || target.contains('speed')) {
+    return '${paceText(low)}${high == null ? '' : '–${paceText(high)}'} /km';
+  }
+  return '${low.round()}${high == null ? '' : '–${high.round()}'} '
+      '${target.contains('power') ? 'W' : 'bpm'}';
 }

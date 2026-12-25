@@ -124,19 +124,17 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('8'), findsOneWidget);
       expect(find.text('60'), findsOneWidget);
+      await tester.tap(find.text('Start set 1'));
+      await frames(tester);
 
       // 62.5 kg × 8: a record.
       await tester.tap(find.byTooltip('More Load (kg)'));
       await frames(tester, 2);
       expect(find.text('62.5'), findsOneWidget);
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.text('Set 1 done'));
       await frames(tester);
-      expect(
-        find.byKey(const ValueKey('strength-record-snack')),
-        findsOneWidget,
-      );
+      expect(find.text('8'), findsOneWidget);
       expect(
         find.textContaining('New personal record: heaviest weight'),
         findsOneWidget,
@@ -172,12 +170,12 @@ void main() {
       expect(gateway.scheduled.last.at.difference(scheduled.at).inSeconds, 15);
 
       // Starting the next set ends the rest: the notification goes.
-      await tester.tap(find.text('Start set'));
+      await tester.tap(find.text('Start set 2'));
       await frames(tester);
       expect(gateway.cancelled, contains(strengthRestAlertId));
 
       // The record stays marked on its set.
-      await tester.tap(find.byTooltip('Previous set'));
+      await tester.tap(find.byKey(const ValueKey('strength-set-tile-1')));
       await frames(tester, 3);
       expect(
         find.byKey(const ValueKey('strength-record-chip')),

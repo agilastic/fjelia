@@ -210,11 +210,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('planned-strength-start')));
     await frames(20);
 
-    expect(find.text('EXERCISE 1 · SET 1 OF 2'), findsOneWidget);
-    expect(find.text('0/2'), findsOneWidget);
-    expect(find.byKey(const ValueKey('strength-next')), findsOneWidget);
+    expect(find.text('Exercise 1 of 2'), findsOneWidget);
+    expect(find.text('The time starts with your first set'), findsOneWidget);
     await shot('strength-gym');
-    await tester.tap(find.byKey(const ValueKey('strength-hold-start')));
+    await tester.tap(find.byKey(const ValueKey('strength-start-set')));
     await frames(2);
     expect(find.byKey(const ValueKey('strength-hold-clock')), findsOneWidget);
     // The clock is the real one: held for three seconds, two were planned.
@@ -224,27 +223,28 @@ void main() {
     await frames();
     expect(find.textContaining('+0:0'), findsOneWidget);
     await shot('strength-hold');
-    await tester.ensureVisible(find.text('Done'));
+    await tester.ensureVisible(find.text('Set 1 done'));
     await frames(3);
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.text('Set 1 done'));
     await frames();
     final repo = StrengthRepository(db);
     final owner = StrengthPlanOwner.session('s');
     var log = (await repo.openLiveSession(owner))!;
     expect(log.sets.first.durationSeconds, inInclusiveRange(3, 5));
-    expect(find.text('1/2'), findsOneWidget);
+    expect(find.text('Set 1: what did you do?'), findsOneWidget);
+    await shot('strength-after');
     expect(find.byKey(const ValueKey('strength-hold-clock')), findsNothing);
 
     // The next set's clock starts as the rest ends.
-    await tester.ensureVisible(find.text('Start set'));
+    await tester.ensureVisible(find.text('Start set 2'));
     await frames(3);
-    await tester.tap(find.text('Start set'));
+    await tester.tap(find.text('Start set 2'));
     await frames();
     expect(find.byKey(const ValueKey('strength-hold-clock')), findsOneWidget);
     // Done at once: the planned time stands, not a second or none.
-    await tester.ensureVisible(find.text('Done'));
+    await tester.ensureVisible(find.text('Set 2 done'));
     await frames(3);
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.text('Set 2 done'));
     await frames();
     log = (await repo.openLiveSession(owner))!;
     expect(log.sets.elementAt(1).durationSeconds, 45);
@@ -252,7 +252,7 @@ void main() {
     // The strip leads to any exercise.
     await tester.tap(find.bySemanticsLabel(RegExp('^Plank, 2 of 2')));
     await frames();
-    expect(find.text('EXERCISE 1 · SET 1 OF 2'), findsOneWidget);
+    expect(find.text('Exercise 1 of 2'), findsOneWidget);
     expect(tester.takeException(), isNull);
     // Left in the middle of the rest: no error, and no word of its end.
     await tester.pumpWidget(const SizedBox());

@@ -632,22 +632,30 @@ void main() {
       await frames(tester);
       await tester.tap(find.text('Start workout'));
       await settle(tester);
-      expect(find.text('EXERCISE 1 · SET 1 OF 3'), findsOneWidget);
+      expect(find.textContaining('Exercise 1 of '), findsOneWidget);
+      // The goal comes first; repetitions are asked for after the set.
+      expect(find.byTooltip('More Reps'), findsNothing);
+      await tester.tap(find.text('Start set 1'));
+      await settle(tester);
       expect(find.text('Back squat'), findsOneWidget);
       // On a phone it is in sight, without scrolling between the sets.
-      expect(tester.getBottomLeft(find.text('Done')).dy, lessThan(860));
-      // A rep range starts empty: Done asks for the repetitions.
-      await tester.tap(find.text('Done'));
+      expect(tester.getBottomLeft(find.text('Set 1 done')).dy, lessThan(860));
+      await tester.tap(find.text('Set 1 done'));
+      await settle(tester);
+      expect(find.text('REST'), findsOneWidget);
+      // A rep range starts empty: they are not guessed.
+      expect(find.text('Set 1: what did you do?'), findsOneWidget);
+      await tester.ensureVisible(find.text('Start set 2'));
+      await tester.tap(find.text('Start set 2'));
       await settle(tester);
       expect(find.text('Enter the repetitions done.'), findsOneWidget);
       await tester.tap(find.byTooltip('More Reps'));
       await settle(tester);
       expect(find.text('8'), findsOneWidget);
-      await tester.tap(find.text('Done'));
-      await settle(tester);
-      expect(find.text('REST'), findsOneWidget);
+      expect(find.text('Enter the repetitions done.'), findsNothing);
       expect(find.text('Planned 2:00'), findsOneWidget);
-      await tester.tap(find.text('Start set'));
+      await tester.ensureVisible(find.text('Start set 2'));
+      await tester.tap(find.text('Start set 2'));
       await settle(tester);
       final repo = StrengthRepository(db);
       final live = (await repo.openLiveSession(owner))!;
@@ -663,7 +671,7 @@ void main() {
             .every((s) => s.status == StrengthSetStatus.unrecorded),
         isTrue,
       );
-      expect(find.text('EXERCISE 1 · SET 2 OF 3'), findsOneWidget);
+      expect(find.text('Set 2 done'), findsOneWidget);
       // Leaving keeps the workout open to resume.
       await tester.tap(find.byTooltip('Back'));
       await settle(tester);
@@ -804,7 +812,7 @@ void main() {
       final page = find
           .byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical)
           .last;
-      for (final button in ['Done', 'Finish workout']) {
+      for (final button in ['Start set 1', 'Finish workout']) {
         await tester.scrollUntilVisible(
           find.text(button),
           300,

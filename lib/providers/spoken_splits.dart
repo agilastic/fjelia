@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fjelia_core/services/activity_splits.dart' show ActivitySplit;
 import 'package:fjelia_core/services/split_announcer.dart';
+import 'package:fjelia_core/services/step_announcer.dart';
 import 'package:fjelia_core/utils/log.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/formats.dart';
 import '../l10n/l10n_ext.dart' show tr;
+import '../l10n/plan_text.dart' show recordedStepLabel;
 import '../theme/activity_colors.dart';
 import 'indoor_recording_provider.dart';
 
@@ -31,6 +33,46 @@ String spokenSplitText(
         : l.sayLastKilometre(_spokenTime(split.secondsPerKm, l)),
     if (hr != null) l.sayHeartRate('${hr.round()}'),
   ].map((s) => '$s.').join(' ');
+}
+
+/// "Interval. 4 minutes. Heart rate 160 to 170."; ahead of time "In 10
+/// seconds: Interval. 4 minutes."
+String spokenStepText(StepAnnouncement said, AppLocalizations l) {
+  final step = said.step;
+  if (step == null) return '${l.indoorPlanComplete}.';
+  final name = recordedStepLabel(l, step.label), meters = step.meters?.round();
+  return [
+    said.soon ? l.sayStepSoon('$stepNoticeSeconds', name) : name,
+    if (step.seconds != null)
+      _spokenTime(step.seconds!, l)
+    else if (meters != null)
+      meters % 1000 == 0
+          ? l.sayKilometres(meters ~/ 1000)
+          : l.sayMetres(meters),
+    if (!said.soon) ?_spokenTarget(step, l),
+  ].map((s) => '$s.').join(' ');
+}
+
+String? _spokenTarget(IndoorStep step, AppLocalizations l) {
+  final zone = step.zone, target = step.target ?? '';
+  final low = step.low, high = step.high ?? low;
+  if (low == null || high == null) {
+    return zone == null ? null : l.sayZone('$zone');
+  }
+  if (target.contains('heart')) {
+    return l.sayHeartRateRange('${low.round()}', '${high.round()}');
+  }
+  if (target.contains('power')) {
+    return l.sayWattRange('${low.round()}', '${high.round()}');
+  }
+  if (target.contains('pace') || target.contains('speed')) {
+    // Metres per second; the slower pace first.
+    return l.sayPaceRange(
+      _spokenTime(1000 / low, l),
+      _spokenTime(1000 / high, l),
+    );
+  }
+  return null;
 }
 
 String _spokenTime(double seconds, AppLocalizations l) {
@@ -59,7 +101,8 @@ String _voice(String locale) => switch (locale.split('_').first) {
   _ => 'en-GB',
 };
 
-/// Reads the kilometre times of a recording aloud, when switched on for it.
+/// Reads the kilometre times and the planned steps of a recording aloud,
+/// when switched on for it.
 class SpokenSplits {
   SpokenSplits(
     this._ref, {
@@ -74,6 +117,7 @@ class SpokenSplits {
   final Ref _ref;
   final MethodChannel channel;
   final _announcer = SplitAnnouncer();
+  final _steps = StepAnnouncer();
 
   void _changed(IndoorRecorderState state) {
     final capture = state.capture;
@@ -82,6 +126,9 @@ class SpokenSplits {
         state.phase != IndoorPhase.recording) {
       return;
     }
+    // A step begins now: it does not wait for a kilometre time being read.
+    final step = _steps.observe(capture);
+    if (step != null) _say(spokenStepText(step, tr), now: !step.soon);
     final mark = _announcer.observe(capture);
     if (mark != null) _say(spokenSplitText(mark, capture.activityType, tr));
   }
@@ -114,11 +161,12 @@ class SpokenSplits {
     );
   }
 
-  void _say(String text) => unawaited(
+  void _say(String text, {bool now = false}) => unawaited(
     channel
         .invokeMethod<Object?>('speak', {
           'text': text,
           'language': _voice(tr.localeName),
+          'now': now,
         })
         .then<void>(
           (_) {},

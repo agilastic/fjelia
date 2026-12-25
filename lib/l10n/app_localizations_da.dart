@@ -1101,19 +1101,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get startSet => 'Start sæt';
-
-  @override
   String get seconds => 'Sekunder';
-
-  @override
-  String get previousSet => 'Forrige sæt';
-
-  @override
-  String get allSets => 'Alle sæt';
-
-  @override
-  String get nextSet => 'Næste sæt';
 
   @override
   String get everySetIsSavedAs =>
@@ -11647,9 +11635,6 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get strengthRecordChip => 'PR';
-
-  @override
   String get zwiftExport => 'Eksportér til Zwift, Incyclist, MyWhoosh (.zwo)';
 
   @override
@@ -12774,14 +12759,6 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String txExerciseSetOf(String exercise, String set, String total) {
-    return 'ØVELSE $exercise · SÆT $set AF $total';
-  }
-
-  @override
-  String get txDontTimeRest => 'Tag ikke tid på denne hvil';
-
-  @override
   String txTarget(String value) {
     return 'mål $value';
   }
@@ -13121,4 +13098,93 @@ class AppLocalizationsDa extends AppLocalizations {
   String sayHeartRate(String bpm) {
     return 'Puls: $bpm';
   }
+
+  @override
+  String sayMetres(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meter',
+      one: '1 meter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sayHeartRateRange(String low, String high) {
+    return 'Puls $low til $high';
+  }
+
+  @override
+  String sayWattRange(String low, String high) {
+    return '$low til $high watt';
+  }
+
+  @override
+  String sayPaceRange(String low, String high) {
+    return 'Tempo fra $low til $high';
+  }
+
+  @override
+  String sayZone(String zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String sayStepSoon(String seconds, String step) {
+    return 'Om $seconds sekunder: $step';
+  }
+
+  @override
+  String get recSpokenPlan => 'Hvert trin med sit mål og hver kilometer.';
+
+  @override
+  String get recPlanWithout => 'Optag uden planen';
+
+  @override
+  String gymExerciseOf(String exercise, String total) {
+    return 'Øvelse $exercise af $total';
+  }
+
+  @override
+  String gymGoal(String target) {
+    return 'Mål: $target';
+  }
+
+  @override
+  String gymStartSet(String set) {
+    return 'Start sæt $set';
+  }
+
+  @override
+  String gymSetDone(String set) {
+    return 'Sæt $set færdigt';
+  }
+
+  @override
+  String gymWhatDone(String set) {
+    return 'Sæt $set: Hvad klarede du?';
+  }
+
+  @override
+  String gymSkipSet(String set) {
+    return 'Spring sæt $set over';
+  }
+
+  @override
+  String get gymClockWaits => 'Tiden starter med dit første sæt';
+
+  @override
+  String get gymCorrectDuration => 'Ret varighed';
+
+  @override
+  String gymCorrectDurationHint(String time) {
+    return 'Træningen sluttede kl. $time. Det står fast; starten flyttes.';
+  }
+
+  @override
+  String get gymMinutes => 'Minutter';
+
+  @override
+  String get gymMinutesRange => 'Indtast 1 til 600 minutter.';
 }

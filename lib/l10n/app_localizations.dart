@@ -2028,35 +2028,11 @@ abstract class AppLocalizations {
   /// **'Planned {restTarget}'**
   String plannedResttarget(Object restTarget);
 
-  /// No description provided for @startSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Start set'**
-  String get startSet;
-
   /// No description provided for @seconds.
   ///
   /// In en, this message translates to:
   /// **'Seconds'**
   String get seconds;
-
-  /// No description provided for @previousSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous set'**
-  String get previousSet;
-
-  /// No description provided for @allSets.
-  ///
-  /// In en, this message translates to:
-  /// **'All sets'**
-  String get allSets;
-
-  /// No description provided for @nextSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Next set'**
-  String get nextSet;
 
   /// No description provided for @everySetIsSavedAs.
   ///
@@ -19911,12 +19887,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 personal record} other{{count} personal records}}'**
   String strengthRecordCount(int count);
 
-  /// No description provided for @strengthRecordChip.
-  ///
-  /// In en, this message translates to:
-  /// **'PR'**
-  String get strengthRecordChip;
-
   /// No description provided for @zwiftExport.
   ///
   /// In en, this message translates to:
@@ -21638,18 +21608,6 @@ abstract class AppLocalizations {
   /// **'{done} of {total} sets recorded'**
   String txSetsRecorded(String done, String total);
 
-  /// No description provided for @txExerciseSetOf.
-  ///
-  /// In en, this message translates to:
-  /// **'EXERCISE {exercise} · SET {set} OF {total}'**
-  String txExerciseSetOf(String exercise, String set, String total);
-
-  /// No description provided for @txDontTimeRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t time this rest'**
-  String get txDontTimeRest;
-
   /// No description provided for @txTarget.
   ///
   /// In en, this message translates to:
@@ -22100,6 +22058,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heart rate: {bpm}'**
   String sayHeartRate(String bpm);
+
+  /// No description provided for @sayMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 metre} other{{count} metres}}'**
+  String sayMetres(int count);
+
+  /// No description provided for @sayHeartRateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate {low} to {high}'**
+  String sayHeartRateRange(String low, String high);
+
+  /// No description provided for @sayWattRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} watts'**
+  String sayWattRange(String low, String high);
+
+  /// No description provided for @sayPaceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace from {low} to {high}'**
+  String sayPaceRange(String low, String high);
+
+  /// No description provided for @sayZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone}'**
+  String sayZone(String zone);
+
+  /// No description provided for @sayStepSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'In {seconds} seconds: {step}'**
+  String sayStepSoon(String seconds, String step);
+
+  /// No description provided for @recSpokenPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Each step with its target, and every kilometre.'**
+  String get recSpokenPlan;
+
+  /// No description provided for @recPlanWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Record without the plan'**
+  String get recPlanWithout;
+
+  /// No description provided for @gymExerciseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {exercise} of {total}'**
+  String gymExerciseOf(String exercise, String total);
+
+  /// No description provided for @gymGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {target}'**
+  String gymGoal(String target);
+
+  /// No description provided for @gymStartSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start set {set}'**
+  String gymStartSet(String set);
+
+  /// No description provided for @gymSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {set} done'**
+  String gymSetDone(String set);
+
+  /// No description provided for @gymWhatDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {set}: what did you do?'**
+  String gymWhatDone(String set);
+
+  /// No description provided for @gymSkipSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip set {set}'**
+  String gymSkipSet(String set);
+
+  /// No description provided for @gymClockWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'The time starts with your first set'**
+  String get gymClockWaits;
+
+  /// No description provided for @gymCorrectDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct duration'**
+  String get gymCorrectDuration;
+
+  /// No description provided for @gymCorrectDurationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The workout ended at {time}. That stays; the start moves.'**
+  String gymCorrectDurationHint(String time);
+
+  /// No description provided for @gymMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get gymMinutes;
+
+  /// No description provided for @gymMinutesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 600 minutes.'**
+  String get gymMinutesRange;
 }
 
 class _AppLocalizationsDelegate

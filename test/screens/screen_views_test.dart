@@ -2965,7 +2965,11 @@ void main() {
     // The sheet says what happened and why.
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await tester.scrollUntilVisible(
+      find.text('SKIPPED · TRAVEL'),
+      -300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     expect(find.text('SKIPPED · TRAVEL'), findsOneWidget);
     // The skip can be undone.
