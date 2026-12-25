@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/error_text.dart';
 import '../l10n/l10n_ext.dart';
+import 'info_panel.dart';
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -886,7 +887,7 @@ Future<void> runUiAction(
     log('[UI] action failed: $e');
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(errorText(e))));
+          .showSnackBar(InfoPanel(content: Text(errorText(e))));
     }
   }
 }

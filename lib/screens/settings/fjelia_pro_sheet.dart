@@ -11,6 +11,7 @@ import '../../providers/fjelia_pro_provider.dart';
 import '../../services/ai_coach_settings.dart';
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../ai_coach/ai_coach_screen.dart' show coachGradient;
 
 /// The AI coach's colours, so Pro reads as part of the coach.
@@ -39,9 +40,8 @@ class _FjeliaProSheetState extends ConsumerState<FjeliaProSheet> {
     ref.listen(fjeliaProProvider, (before, now) {
       final clock = ref.read(proClockProvider);
       if (before?.activeAt(clock()) != true && now.activeAt(clock())) {
-        ScaffoldMessenger.maybeOf(
-          context,
-        )?.showSnackBar(SnackBar(content: Text(l.proWelcome)));
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(InfoPanel(content: Text(l.proWelcome)));
       }
     });
     return SheetPage(

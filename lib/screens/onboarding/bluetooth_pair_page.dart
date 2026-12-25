@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/info_panel.dart';
 import '../../widgets/unofficial_notice.dart';
 
 import '../../l10n/l10n_ext.dart';
@@ -81,7 +82,7 @@ class _BluetoothPairPageState extends State<BluetoothPairPage> {
       if (name != null) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(context.l10n.namePaired(name))));
+        ).showSnackBar(InfoPanel(content: Text(context.l10n.namePaired(name))));
       }
     } on NothingFound {
       if (mounted) {

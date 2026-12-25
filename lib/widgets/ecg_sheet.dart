@@ -27,6 +27,7 @@ import '../services/ecg_sleep_staging_service.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import 'app_widgets.dart';
+import 'info_panel.dart';
 import 'swipe_action_tile.dart';
 import 'sleep_stages.dart'
     show SleepStageBreakdown, SleepStagesChart, sleepStageOrder;
@@ -426,7 +427,7 @@ class _EcgDetailSheetState extends ConsumerState<EcgDetailSheet> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.sleepEcgStagesFailed)),
+          InfoPanel(content: Text(context.l10n.sleepEcgStagesFailed)),
         );
       }
     } finally {
@@ -454,7 +455,7 @@ class _EcgDetailSheetState extends ConsumerState<EcgDetailSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(errorText(e))));
+            .showSnackBar(InfoPanel(content: Text(errorText(e))));
       }
     } finally {
       if (mounted) setState(() => _savingNote = false);
@@ -1402,7 +1403,7 @@ void deleteEcgWithUndo(BuildContext context, EcgRecording r) {
       log('[Ecg] delete failed: $e');
       show();
       messenger?.showSnackBar(
-        SnackBar(content: Text(l.deletingFailedFailure(errorText(e)))),
+        InfoPanel(content: Text(l.deletingFailedFailure(errorText(e)))),
       );
     }
   }
@@ -1414,12 +1415,8 @@ void deleteEcgWithUndo(BuildContext context, EcgRecording r) {
   messenger.hideCurrentSnackBar();
   final closed = messenger
       .showSnackBar(
-        SnackBar(
+        InfoPanel(
           content: Text(l.activityDeleted(l.ecgTitle)),
-          // A snack bar with an action stays until dismissed; this one has
-          // to pass, or the recording would never be deleted.
-          persist: false,
-          duration: const Duration(seconds: 5),
           action: SnackBarAction(label: l.undo, onPressed: () {}),
         ),
       )

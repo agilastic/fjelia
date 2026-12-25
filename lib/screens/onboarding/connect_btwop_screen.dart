@@ -6,6 +6,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/btwop_pulse_schedule_provider.dart';
 import '../../providers/btwop_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import 'onboarding_widgets.dart';
 import '../../widgets/unofficial_notice.dart';
 
@@ -135,7 +136,7 @@ class _ConnectBtwopScreenState extends ConsumerState<ConnectBtwopScreen> {
     if (mounted && !failed) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.btwopDeletedOlder(removed))));
+      ).showSnackBar(InfoPanel(content: Text(l10n.btwopDeletedOlder(removed))));
     }
   }
 

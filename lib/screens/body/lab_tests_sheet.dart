@@ -8,6 +8,7 @@ import '../../providers/body_views_provider.dart';
 import '../../providers/day_data_provider.dart' show syncStatusListenerProvider;
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 
 const _accent = [Color(0xFFFF4D8D), Color(0xFFFFB13D)];
 
@@ -105,9 +106,8 @@ class _TestCard extends ConsumerWidget {
                     // The threshold overview reads its history again.
                     ref.read(syncStatusListenerProvider.notifier).state++;
                     if (context.mounted) {
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l.labUsed)));
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(InfoPanel(content: Text(l.labUsed)));
                     }
                   },
                   child: Text(l.labUse),

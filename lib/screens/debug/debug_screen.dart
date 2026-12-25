@@ -6,6 +6,7 @@ import '../../providers/missed_workout_provider.dart';
 import '../../services/debug_log.dart';
 import '../../services/missed_workout_reminder_service.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../planner/missed_workout_sheet.dart';
 import 'briefing_check_sheet.dart';
 
@@ -22,7 +23,7 @@ class DebugScreen extends ConsumerWidget {
     if (choice == 'push') {
       final day = await ref.read(missedWorkoutReminderProvider).scheduleTest();
       messenger.showSnackBar(
-        SnackBar(
+        InfoPanel(
           content: Text(
             'Reminder for ${day.day}.${day.month}. in 10 s — '
             'lock the phone or leave the app.',

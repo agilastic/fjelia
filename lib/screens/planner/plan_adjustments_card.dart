@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/planner_providers.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 
 /// What the app changed in the plan by itself in the last two days, each
 /// decision with its reason and a way back.
@@ -52,7 +53,7 @@ class PlanAdjustmentsCard extends ConsumerWidget {
                     final messenger = ScaffoldMessenger.maybeOf(context);
                     await ref.read(undoPlanAdjustmentProvider)(g.id);
                     messenger?.showSnackBar(
-                      SnackBar(content: Text(l.planAdjUndone)),
+                      InfoPanel(content: Text(l.planAdjUndone)),
                     );
                   },
                 ),

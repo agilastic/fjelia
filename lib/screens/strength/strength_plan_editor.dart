@@ -13,6 +13,7 @@ import '../../services/strength/strength_repository.dart';
 import '../../services/strength/strength_statistics.dart';
 import '../../theme/activity_colors.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_forms.dart';
 
@@ -36,7 +37,8 @@ class StrengthPlanEditor extends ConsumerStatefulWidget {
   ConsumerState<StrengthPlanEditor> createState() => _PlanEditorState();
 }
 
-class _PlanEditorState extends ConsumerState<StrengthPlanEditor> {
+class _PlanEditorState extends ConsumerState<StrengthPlanEditor>
+    with UndoPanel {
   late StrengthWorkoutPlan plan = widget.initial;
   late int revision = widget.expectedRevision;
   bool dirty = false, saving = false;
@@ -56,17 +58,7 @@ class _PlanEditorState extends ConsumerState<StrengthPlanEditor> {
     final before = plan;
     edit(next);
     HapticFeedback.mediumImpact();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.whatRemoved(what)),
-          action: SnackBarAction(
-            label: context.l10n.undo,
-            onPressed: () => edit(before),
-          ),
-        ),
-      );
+    showUndo(context.l10n.whatRemoved(what), () => edit(before));
   }
 
   Future<void> save() async {
@@ -159,7 +151,7 @@ class _PlanEditorState extends ConsumerState<StrengthPlanEditor> {
       ref.invalidate(strengthTemplatesProvider);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.savedTitleAsATemplate(title))),
+          InfoPanel(content: Text(context.l10n.savedTitleAsATemplate(title))),
         );
       }
     });

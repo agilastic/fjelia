@@ -7,6 +7,7 @@ import '../providers/hrv_reminder_provider.dart';
 import '../providers/hrv_training_provider.dart';
 import '../theme/hrv_colors.dart';
 import 'app_widgets.dart';
+import 'info_panel.dart';
 
 /// Offered while a before-training reading waits for its workout and the
 /// reminder is on: a workout that is not imported in time can be reported as
@@ -97,7 +98,7 @@ class HrvFinishPrompt extends ConsumerWidget {
         to.isAfter(now.add(const Duration(minutes: 2))) ||
         from.isBefore(preEnd)) {
       messenger.showSnackBar(
-        SnackBar(content: Text(context.l10n.theWorkoutMustStartAfter)),
+        InfoPanel(content: Text(context.l10n.theWorkoutMustStartAfter)),
       );
       return;
     }

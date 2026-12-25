@@ -195,7 +195,7 @@ void main() {
       await tapVisible(t, find.text('Take photo'));
       await tapVisible(t, find.text('Save'));
       expect(await db.select(db.activityRecords).get(), isEmpty);
-      await t.pump(const Duration(seconds: 5));
+      await t.pump(const Duration(seconds: 8));
       await t.pumpAndSettle();
       final dropdown = find.byType(DropdownButtonFormField<GymDistanceUnit>);
       await tapVisible(t, dropdown);

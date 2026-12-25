@@ -1,4 +1,5 @@
 import '../theme/fjelia_style.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,8 +11,11 @@ import 'package:video_player/video_player.dart';
 import '../db/database.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/media_provider.dart';
+
 import 'package:fjelia_core/utils/log.dart';
+
 import 'app_widgets.dart';
+import 'info_panel.dart';
 import 'media_share_card.dart';
 
 /// Photos and videos of an activity, race goal or planned session: a strip
@@ -87,9 +91,8 @@ class _MediaGalleryState extends ConsumerState<MediaGallery> {
     } catch (e) {
       log('[Media] picker failed: $e');
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.mediaAddFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(InfoPanel(content: Text(l10n.mediaAddFailed)));
       }
       return;
     }
@@ -107,9 +110,8 @@ class _MediaGalleryState extends ConsumerState<MediaGallery> {
     if (!mounted) return;
     setState(() => progress = null);
     if (added < files.length) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.mediaAddFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(InfoPanel(content: Text(l10n.mediaAddFailed)));
     }
   }
 

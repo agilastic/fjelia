@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/person_avatar.dart';
 import 'add_coach_screen.dart';
 import 'profile_identity.dart' show showNewRecoveryCode;
@@ -101,7 +102,7 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     if (!mounted) return;
     if (answer == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        InfoPanel(
           content: Text(switch (problem) {
             InviteProblem.ownInvite => l10n.coachingOwnInvite,
             InviteProblem.coachUnknown => l10n.coachingCoachUnknown,
@@ -112,9 +113,8 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
       );
       return;
     }
-    final sent = await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute(builder: (_) => _ConsentScreen(answer)));
+    final sent = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => _ConsentScreen(answer)));
     if (sent == true) await _load();
   }
 
@@ -173,9 +173,8 @@ class _CoachingScreenState extends ConsumerState<CoachingScreen> {
     ref.listen(messagesProvider.select((s) => s.version), (_, _) => _load());
     final rows = _rows;
     final day = DateFormat.yMMMd(Localizations.localeOf(context).toString());
-    final stamp = DateFormat.yMMMd(
-      Localizations.localeOf(context).toString(),
-    ).add_Hm();
+    final stamp = DateFormat.yMMMd(Localizations.localeOf(context).toString())
+        .add_Hm();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.coachingMyCoaches)),
       body: rows == null
@@ -407,9 +406,8 @@ class _ConsentScreenState extends ConsumerState<_ConsentScreen> {
     if (!mounted) return;
     if (!ok) {
       setState(() => _sending = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.coachingNotInvite)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(InfoPanel(content: Text(l10n.coachingNotInvite)));
       return;
     }
     await showDialog<void>(

@@ -8,6 +8,7 @@ import '../../theme/fjelia_style.dart';
 import '../../providers/live_tracking_provider.dart';
 import '../../services/location_service.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/live_publish.dart';
 
 /// Settings → Live Tracking Profile: how the athlete appears on
@@ -317,7 +318,7 @@ class _LiveTrackingPageState extends ConsumerState<LiveTrackingPage> {
                       if (context.mounted) {
                         ScaffoldMessenger.of(
                           context,
-                        ).showSnackBar(SnackBar(content: Text(l.liveDeleted)));
+                        ).showSnackBar(InfoPanel(content: Text(l.liveDeleted)));
                       }
                     }),
                   ),

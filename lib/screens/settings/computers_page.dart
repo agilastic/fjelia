@@ -9,6 +9,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/nearby_sync_provider.dart';
 import '../../providers/relay_own_devices_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/settings_widgets.dart';
 
 /// Settings → Connections → Computers: the computers this phone syncs with, and
@@ -131,7 +132,7 @@ class ComputersPage extends ConsumerWidget {
     final problem = await ref.read(nearbySyncProvider.notifier).pair(offer);
     if (problem != null && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(problemText(context.l10n, problem))),
+        InfoPanel(content: Text(problemText(context.l10n, problem))),
       );
     }
   }

@@ -1,4 +1,5 @@
 import '../theme/fjelia_style.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -9,6 +10,7 @@ import '../l10n/l10n_ext.dart';
 import '../providers/activity_history_provider.dart';
 import '../theme/activity_colors.dart';
 import 'app_widgets.dart';
+import 'info_panel.dart';
 import 'strength_widgets.dart' show strengthSourceLabel;
 
 /// Deletes [activity] and offers to undo it. The snack bar outlives the
@@ -24,7 +26,7 @@ Future<void> deleteActivityWithUndo(
   messenger
     ?..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(
+      InfoPanel(
         content: Text(l10n.activityDeleted(activity.name)),
         action: SnackBarAction(
           label: l10n.undo,
@@ -49,7 +51,7 @@ Future<void> restoreDeletedActivity(
   if (a == null) return;
   final complete = a.metricsJson != null || a.gpxJson != null;
   messenger?.showSnackBar(
-    SnackBar(
+    InfoPanel(
       content: Text(
         complete
             ? l10n.activityRestored(a.name)

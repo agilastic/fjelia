@@ -39,6 +39,7 @@ import '../../theme/activity_colors.dart';
 import 'package:fjelia_core/utils/log.dart';
 
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/rain_nowcast_line.dart';
 
 enum _Coach { idle, asking, done, failed }
@@ -251,9 +252,8 @@ class _MissedWorkoutSheetState extends ConsumerState<MissedWorkoutSheet> {
       if (!mounted) return;
       Navigator.of(context).pop();
       messenger.showSnackBar(
-        SnackBar(
+        InfoPanel(
           content: Text(l10n.planUpdated),
-          duration: const Duration(seconds: 6),
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () async {
@@ -266,7 +266,7 @@ class _MissedWorkoutSheetState extends ConsumerState<MissedWorkoutSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      messenger.showSnackBar(SnackBar(content: Text(errorText(e))));
+      messenger.showSnackBar(InfoPanel(content: Text(errorText(e))));
     }
   }
 
@@ -359,7 +359,7 @@ class _MissedWorkoutSheetState extends ConsumerState<MissedWorkoutSheet> {
               final p = fittingMove(c, d);
               if (p == null) {
                 ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(l10n.dayDoesNotFit)));
+                    .showSnackBar(InfoPanel(content: Text(l10n.dayDoesNotFit)));
                 return;
               }
               setState(() {

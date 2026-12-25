@@ -17,6 +17,7 @@ import '../../services/strength/strength_statistics.dart';
 import '../../theme/activity_colors.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/exercise_videos.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_focus_screen.dart';
@@ -624,7 +625,7 @@ class CompletedStrengthSection extends ConsumerWidget {
     if (!context.mounted) return;
     if (templates.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.noSavedStrengthTemplatesYet)),
+        InfoPanel(content: Text(context.l10n.noSavedStrengthTemplatesYet)),
       );
       return;
     }

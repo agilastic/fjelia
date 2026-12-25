@@ -20,6 +20,7 @@ import '../../theme/activity_colors.dart';
 import 'package:fjelia_core/utils/decimal.dart';
 
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/strength_demo.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_exercise_sheet.dart';
@@ -329,7 +330,7 @@ class _FocusState extends ConsumerState<StrengthFocusScreen> {
     if (records != null && mounted) {
       HapticFeedback.heavyImpact();
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
+        InfoPanel(
           key: const ValueKey('strength-record-snack'),
           content: Text(
             '🏆 ${context.l10n.strengthRecordNew(_recordText(records))}',

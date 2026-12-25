@@ -7,6 +7,7 @@ import '../providers/ecg_provider.dart';
 import '../providers/polar_h10_provider.dart';
 import 'app_widgets.dart';
 import 'ecg_sheet.dart' show chooseTrainingDevice;
+import 'info_panel.dart';
 
 /// Overnight H10 capture. This records raw ECG and motion only; it does not
 /// infer sleep stages, breathing rate, or a medical finding.
@@ -41,7 +42,7 @@ class _SleepEcgRecordingSheetState
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(errorText(error))));
+            .showSnackBar(InfoPanel(content: Text(errorText(error))));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -57,12 +58,12 @@ class _SleepEcgRecordingSheetState
       final state = ref.read(ecgRecorderProvider);
       if (mounted && state.phase == EcgPhase.failed && state.error != null) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(errorText(state.error!))));
+            .showSnackBar(InfoPanel(content: Text(errorText(state.error!))));
       }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(errorText(error))));
+            .showSnackBar(InfoPanel(content: Text(errorText(error))));
       }
     } finally {
       if (mounted) setState(() => busy = false);

@@ -11,6 +11,7 @@ import '../../providers/media_provider.dart';
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart';
 import '../../widgets/ecg_sheet.dart' show shareRecordingFile;
+import '../../widgets/info_panel.dart';
 import '../../widgets/media_share_card.dart';
 
 enum _ShareChoice { card, fitFile, garmin }
@@ -143,7 +144,7 @@ Future<void> showActivityShareMenu(
         final result = await share.sendToGarmin(id);
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          InfoPanel(
             content: Text(
               result == GarminSendResult.sent
                   ? l10n.sentToGarmin

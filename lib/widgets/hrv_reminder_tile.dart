@@ -7,6 +7,7 @@ import '../providers/hrv_reminder_provider.dart';
 import '../services/notifications/local_notification_gateway.dart';
 import '../theme/hrv_colors.dart';
 import 'app_widgets.dart';
+import 'info_panel.dart';
 
 /// The optional post-training HRV reminder. Off until the athlete turns it
 /// on; the system permission is asked for only then.
@@ -60,7 +61,7 @@ class _HrvReminderTileState extends ConsumerState<HrvReminderTile> {
                   final permission = await actions.setEnabled(on);
                   if (on && !permission.allowed) {
                     messenger.showSnackBar(
-                      SnackBar(content: Text(tr.notificationsAreOffYouCan)),
+                      InfoPanel(content: Text(tr.notificationsAreOffYouCan)),
                     );
                   }
                 }

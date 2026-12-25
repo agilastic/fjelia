@@ -17,6 +17,7 @@ import 'package:fjelia_core/utils/decimal.dart';
 
 import 'app_widgets.dart';
 import 'drink_mix_sheet.dart';
+import 'info_panel.dart';
 
 String _v(double? value) => value == null ? '—' : value.round().toString();
 
@@ -1433,7 +1434,7 @@ class NutritionPreferencesTile extends ConsumerWidget {
             });
             if (!context.mounted) return;
             ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-              SnackBar(
+              InfoPanel(
                 content: Text(
                   context.l10n.mixBottleSaved(
                     _field(carbs),
@@ -1465,7 +1466,7 @@ class NutritionPreferencesTile extends ConsumerWidget {
               if (!permission.allowed) {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
+                    InfoPanel(
                       content: Text(context.l10n.reminderNeedsNotifications),
                     ),
                   );

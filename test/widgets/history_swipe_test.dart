@@ -243,7 +243,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('ECG deleted'), findsOneWidget);
       // The snack bar times out.
-      await tester.pump(const Duration(seconds: 6));
+      await tester.pump(const Duration(seconds: 8));
       await tester.pumpAndSettle();
       await tester.runAsync(
         () => Future.delayed(const Duration(milliseconds: 100)),
@@ -267,7 +267,7 @@ void main() {
       await tester.drag(ecgTile(), const Offset(-300, 0));
       await tester.pumpAndSettle();
       expect(find.text('ECG · Polar H10'), findsNothing);
-      await tester.pump(const Duration(seconds: 6));
+      await tester.pump(const Duration(seconds: 8));
       await tester.pumpAndSettle();
       await tester.runAsync(
         () => Future.delayed(const Duration(milliseconds: 50)),

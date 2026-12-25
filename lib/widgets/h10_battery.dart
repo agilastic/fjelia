@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../l10n/l10n_ext.dart';
 import '../providers/polar_h10_provider.dart';
 import 'app_widgets.dart';
+import 'info_panel.dart';
 
 /// Below this the coin cell should be replaced soon.
 const h10BatteryLow = 20;
@@ -86,7 +87,7 @@ class _PolarH10BatteryTileState extends ConsumerState<PolarH10BatteryTile> {
     setState(() => _checking = false);
     if (level == null) {
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.h10BatteryUnreachable)),
+        InfoPanel(content: Text(l10n.h10BatteryUnreachable)),
       );
     }
   }

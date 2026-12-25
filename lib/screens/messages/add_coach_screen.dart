@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/person_avatar.dart';
 
 import 'package:fjelia_core/services/sync/sync_tables.dart' show SyncCategory;
@@ -448,11 +449,11 @@ class _Profile extends ConsumerWidget {
                           .read(messagesProvider.notifier)
                           .reportCoach(c.person, 'reported in the app');
                       messenger.showSnackBar(
-                        SnackBar(content: Text(l10n.findCoachReported)),
+                        InfoPanel(content: Text(l10n.findCoachReported)),
                       );
                     } on Object {
                       messenger.showSnackBar(
-                        SnackBar(content: Text(l10n.addCoachUnreachable)),
+                        InfoPanel(content: Text(l10n.addCoachUnreachable)),
                       );
                     }
                   },

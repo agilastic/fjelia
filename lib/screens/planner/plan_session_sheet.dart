@@ -25,9 +25,13 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../db/database.dart';
 import '../../models/coach_context_card.dart';
+
 import 'package:fjelia_core/models/planned_workout_presentation.dart';
+
 import '../../models/strength_workout.dart';
+
 import 'package:fjelia_core/models/workout_profile.dart';
+
 import '../../providers/ftp_provider.dart';
 import '../../providers/hr_zones_provider.dart';
 import '../../providers/planner_providers.dart';
@@ -38,9 +42,12 @@ import '../../providers/workout_push_provider.dart';
 import '../../providers/day_data_provider.dart';
 import '../../services/plan_session_actions.dart';
 import '../../services/zwift_export.dart';
+
 import 'package:fjelia_core/services/season/goal_set.dart' show DayLoad;
 import 'package:fjelia_core/utils/target_time.dart';
+
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/plan_timeline.dart' show planGradient;
 import '../../widgets/move_workout_card.dart';
 import '../../widgets/workout_profile_bar.dart';
@@ -50,7 +57,9 @@ import '../../models/workout_nutrition.dart';
 import '../ai_coach/ai_coach_screen.dart';
 import '../strength/strength_sections.dart';
 import '../../services/strength/strength_repository.dart';
+
 import 'package:fjelia_core/services/strength/strength_templates.dart';
+
 import 'plan_week_agenda.dart' show sportLabel;
 import 'workout_delivery_setup.dart';
 import '../../providers/media_provider.dart';
@@ -197,7 +206,7 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
       final event = goals?.eventBlocking(day);
       if (event != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          InfoPanel(
             content: Text(
               '${DateFormat.MMMMEEEEd().format(day)} belongs to '
               '${event.name}. Pick another day.',
@@ -209,7 +218,7 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
       final away = absenceOn(absences, day);
       if (away != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          InfoPanel(
             content: Text(
               context.l10n.moveIntoAbsence(
                 absenceKindLabel(context.l10n, away.kind),
@@ -234,8 +243,8 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
         return;
       }
       final previous = s.sessionDate;
-      final onWatch =
-          (await ref.read(workoutProvidersProvider).deliveredTo(s)).isNotEmpty;
+      final onWatch = (await ref.read(workoutProvidersProvider).deliveredTo(s))
+          .isNotEmpty;
       await perform(() async {
         await actions.moveToDate(s, day);
       });
@@ -858,9 +867,8 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                 if (!context.mounted || !buttonContext.mounted) return;
                 final box = buttonContext.findRenderObject() as RenderBox?;
                 if (why != null) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(why)));
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(InfoPanel(content: Text(why)));
                 }
                 await SharePlus.instance.share(
                   ShareParams(
@@ -916,7 +924,7 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                                     : const <String>[];
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
+                                    InfoPanel(
                                       content: Text(
                                         omitted.isEmpty
                                             ? context.l10n.workoutSentToLabel(
@@ -1027,9 +1035,8 @@ class _SessionState extends ConsumerState<PlanSessionSheet> {
                   );
                 } on ZwiftUnsupportedWorkout catch (e) {
                   if (context.mounted) {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text(e.reason)));
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(InfoPanel(content: Text(e.reason)));
                   }
                   return;
                 }

@@ -10,7 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/plan_schedule_provider.dart';
 
 import '../../db/database.dart';
+
 import 'package:fjelia_core/models/weekly_hours.dart';
+
 import '../../providers/activity_history_provider.dart';
 import '../../providers/user_profile_provider.dart';
 import '../../providers/week_start_provider.dart';
@@ -28,9 +30,12 @@ import '../../providers/pro_analysis_provider.dart';
 import '../../services/weekly_review_scheduler.dart' show WeeklyReviewSettings;
 import '../../services/hr_zone_change_notice.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/settings_widgets.dart' show SettingsGroup, SettingsIcon;
 import '../../widgets/nutrition_widgets.dart';
+
 import 'package:fjelia_core/utils/target_time.dart';
+
 import 'missed_workout_settings_card.dart';
 import 'race_goal_editor.dart';
 import '../strength/strength_sections.dart';
@@ -694,7 +699,7 @@ Future<void> generateTrainingPlan(BuildContext context, WidgetRef ref) async {
   final count = await ref.read(workoutGenerationProvider.notifier).generate();
   if (context.mounted && count != null) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      InfoPanel(
         content: Text(context.l10n.countUpcomingWorkoutsGenerated(count)),
       ),
     );
@@ -950,7 +955,7 @@ Future<void> _deleteAll(BuildContext context, WidgetRef ref) async {
       : removed.isNotEmpty
       ? tr.allPlannedWorkoutsDeletedRemoved(removed)
       : tr.allPlannedWorkoutsDeleted;
-  messenger.showSnackBar(SnackBar(content: Text(message)));
+  messenger.showSnackBar(InfoPanel(content: Text(message)));
 }
 
 /// Settings → Training → reminders: the notice when the watch changes the

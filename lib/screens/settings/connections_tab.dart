@@ -8,7 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../providers/source_priority_provider.dart';
+
 import 'package:fjelia_core/services/data_providers.dart';
+
 import '../../providers/health_connect_provider.dart';
 import '../../providers/hilo_sync_provider.dart';
 import '../../providers/coros_provider.dart';
@@ -23,6 +25,7 @@ import '../../providers/workout_destination_provider.dart'
 import '../../widgets/app_widgets.dart';
 import '../../widgets/connection_card.dart';
 import '../../widgets/garmin_push_status.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/scale_pairing_tile.dart';
 import '../../widgets/bp_monitors.dart' show BpConnectionTiles;
 import '../onboarding/connect_aktiia_screen.dart';
@@ -116,9 +119,9 @@ class _MenuEntry extends StatelessWidget {
       leading: Icon(icon, color: mint),
       title: Text(title),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => page)),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => page)),
     ),
   );
 }
@@ -413,7 +416,7 @@ class _WorkoutAutoSend extends ConsumerWidget {
                   );
               if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l.workoutSendWeekDone(sent))),
+                InfoPanel(content: Text(l.workoutSendWeekDone(sent))),
               );
             }),
           ),

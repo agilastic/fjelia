@@ -10,6 +10,7 @@ import '../../providers/strength_provider.dart';
 import '../../services/strength/strength_repository.dart';
 import '../../theme/activity_colors.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/strength_widgets.dart';
 import 'strength_exercise_sheet.dart';
 import 'strength_forms.dart';
@@ -26,7 +27,7 @@ class StrengthLogEditor extends ConsumerStatefulWidget {
   ConsumerState<StrengthLogEditor> createState() => _LogEditorState();
 }
 
-class _LogEditorState extends ConsumerState<StrengthLogEditor> {
+class _LogEditorState extends ConsumerState<StrengthLogEditor> with UndoPanel {
   late StrengthActivityLog log = widget.initial;
   _SaveState state = _SaveState.idle;
   String? error;
@@ -170,17 +171,10 @@ class _LogEditorState extends ConsumerState<StrengthLogEditor> {
   Future<void> removeWithUndo(StrengthActivityLog next, String what) async {
     final before = log;
     if (!await persist(next) || !mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.whatRemoved(what)),
-          action: SnackBarAction(
-            label: context.l10n.undo,
-            onPressed: () => persist(before.copyWith(revision: log.revision)),
-          ),
-        ),
-      );
+    showUndo(
+      context.l10n.whatRemoved(what),
+      () => persist(before.copyWith(revision: log.revision)),
+    );
   }
 
   Future<void> finish() async {

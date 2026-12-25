@@ -11,6 +11,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../theme/fjelia_style.dart';
 import '../../widgets/app_widgets.dart' show mint;
+import '../../widgets/info_panel.dart';
 import '../../widgets/person_avatar.dart';
 import 'messages_screen.dart' show RelayProblemNote;
 
@@ -136,7 +137,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
         final messenger = ScaffoldMessenger.of(context);
         final saved = await fjeliaSaveImageToGallery(bytes);
         messenger.showSnackBar(
-          SnackBar(
+          InfoPanel(
             content: Text(
               saved ? l10n.messagesPhotoSaved : l10n.messagesPhotoNotSaved,
             ),
@@ -318,9 +319,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                                       s.event.sender != me)
                                     Text(
                                       nameOf(s.event.sender),
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.labelSmall,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
                                     ),
                                   if (s.event.photo case final photo?)
                                     Padding(

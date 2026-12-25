@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../providers/messages_provider.dart';
 import '../../widgets/app_widgets.dart';
+import '../../widgets/info_panel.dart';
 import '../../widgets/person_avatar.dart';
 
 /// Continues this phone as the person of a recovery code.
@@ -23,7 +24,7 @@ Future<void> showRestoreDialog(BuildContext context, WidgetRef ref) async {
   final problem = await ref.read(messagesProvider.notifier).restore(code);
   if (!context.mounted || problem == null) return;
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
+    InfoPanel(
       content: Text(
         problem == RestoreProblem.unreachable
             ? l10n.messagesRecoveryUnreachable
@@ -67,7 +68,7 @@ Future<void> showNewRecoveryCode(BuildContext context, WidgetRef ref) async {
   if (code == null) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(l10n.messagesRecoveryUnreachable)));
+    ).showSnackBar(InfoPanel(content: Text(l10n.messagesRecoveryUnreachable)));
     return;
   }
   await showDialog<void>(

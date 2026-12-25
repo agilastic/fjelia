@@ -1,3 +1,4 @@
+import '../../widgets/info_panel.dart';
 import '../../widgets/strava_import_sheet.dart';
 import '../../config/build_features.dart';
 import '../../providers/plan_proposal_provider.dart';
@@ -175,7 +176,7 @@ class _WipeTile extends ConsumerWidget {
     if (!context.mounted || sure != true) return;
     if (ref.read(deviceRecordingOwnerProvider) != null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.wipeRecordingActive)));
+          .showSnackBar(InfoPanel(content: Text(l.wipeRecordingActive)));
       return;
     }
     showDialog<void>(
@@ -238,7 +239,7 @@ class DeveloperPage extends ConsumerWidget {
                   .testMorning();
               if (!context.mounted) return;
               ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(result)));
+                  .showSnackBar(InfoPanel(content: Text(result)));
             }),
           ),
           ListTile(
@@ -549,7 +550,7 @@ class _ExportState extends ConsumerState<DataExportPage> {
                 ref.invalidate(userProfileProvider);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
+                    InfoPanel(
                       content: Text(context.l10n.backupRestoredRestartTheApp),
                     ),
                   );
