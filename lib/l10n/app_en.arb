@@ -6983,5 +6983,13 @@
   "lt1DriftAbove": "The heart rate drifted {drift} % in this run: it was above LT1. The test needs a run with less than 5 %.",
   "@lt1DriftAbove": {"placeholders": {"drift": {"type": "String"}}},
   "lt1DriftBelow": "This run was too easy to show LT1. Your training places it at {low}–{high} bpm.",
-  "@lt1DriftBelow": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}}
+  "@lt1DriftBelow": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "bpMeasureOrder": "First {devices} at rest, then the cuff: it presses the arm shut and would disturb the signal.",
+  "@bpMeasureOrder": {"placeholders": {"devices": {"type": "String"}}},
+  "bpMeasureStrapQuiet": "WHOOP records your pulse: {seconds} s left. Keep still.",
+  "@bpMeasureStrapQuiet": {"placeholders": {"seconds": {"type": "String"}}},
+  "bpMeasureCuffAfter": "The cuff comes after this, don't start it yet.",
+  "bpMeasureCuffRunning": "The cuff measures. Don't move or talk.",
+  "bpMeasureCuffFailed": "The cuff gave no reading. Switch it on, keep it close and try again.",
+  "bpMeasurePodConnecting": "Connecting the pod…"
 }

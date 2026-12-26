@@ -6384,5 +6384,11 @@
   "thresholdSourceTraining": "{count, plural, one{Do teu treino, {count} sessão} other{Do teu treino, {count} sessões}}",
   "thresholdLikelyRange": "Provavelmente {low}–{high} bpm",
   "lt1DriftAbove": "O pulso subiu {drift} % nesta corrida: estava acima do LT1. O teste precisa de uma corrida com menos de 5 %.",
-  "lt1DriftBelow": "Esta corrida foi demasiado leve para mostrar o LT1. Segundo o teu treino, está em {low}–{high} bpm."
+  "lt1DriftBelow": "Esta corrida foi demasiado leve para mostrar o LT1. Segundo o teu treino, está em {low}–{high} bpm.",
+  "bpMeasureOrder": "Primeiro {devices} em repouso, depois a braçadeira: comprime o braço e perturbaria o sinal.",
+  "bpMeasureStrapQuiet": "O WHOOP regista o teu pulso: faltam {seconds} s. Fica quieto.",
+  "bpMeasureCuffAfter": "A braçadeira vem a seguir, não a inicies ainda.",
+  "bpMeasureCuffRunning": "A braçadeira está a medir. Não te mexas nem fales.",
+  "bpMeasureCuffFailed": "A braçadeira não deu nenhum valor. Liga-a, mantém-na por perto e tenta de novo.",
+  "bpMeasurePodConnecting": "A ligar o pod…"
 }

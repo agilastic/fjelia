@@ -13343,4 +13343,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String lt1DriftBelow(String low, String high) {
     return 'Esta corrida foi demasiado leve para mostrar o LT1. Segundo o teu treino, está em $low–$high bpm.';
   }
+
+  @override
+  String bpMeasureOrder(String devices) {
+    return 'Primeiro $devices em repouso, depois a braçadeira: comprime o braço e perturbaria o sinal.';
+  }
+
+  @override
+  String bpMeasureStrapQuiet(String seconds) {
+    return 'O WHOOP regista o teu pulso: faltam $seconds s. Fica quieto.';
+  }
+
+  @override
+  String get bpMeasureCuffAfter =>
+      'A braçadeira vem a seguir, não a inicies ainda.';
+
+  @override
+  String get bpMeasureCuffRunning =>
+      'A braçadeira está a medir. Não te mexas nem fales.';
+
+  @override
+  String get bpMeasureCuffFailed =>
+      'A braçadeira não deu nenhum valor. Liga-a, mantém-na por perto e tenta de novo.';
+
+  @override
+  String get bpMeasurePodConnecting => 'A ligar o pod…';
 }

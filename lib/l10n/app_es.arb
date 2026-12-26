@@ -5221,5 +5221,11 @@
   "thresholdSourceTraining": "{count, plural, one{De tu entrenamiento, {count} sesión} other{De tu entrenamiento, {count} sesiones}}",
   "thresholdLikelyRange": "Probablemente {low}–{high} ppm",
   "lt1DriftAbove": "En esta carrera el pulso derivó un {drift} %: estaba por encima de LT1. La prueba necesita una carrera con menos del 5 %.",
-  "lt1DriftBelow": "Esta carrera fue demasiado suave para mostrar LT1. Según tu entrenamiento está en {low}–{high} ppm."
+  "lt1DriftBelow": "Esta carrera fue demasiado suave para mostrar LT1. Según tu entrenamiento está en {low}–{high} ppm.",
+  "bpMeasureOrder": "Primero {devices} en reposo, luego el manguito: comprime el brazo y alteraría la señal.",
+  "bpMeasureStrapQuiet": "WHOOP registra tu pulso: quedan {seconds} s. No te muevas.",
+  "bpMeasureCuffAfter": "El manguito viene después, no lo inicies todavía.",
+  "bpMeasureCuffRunning": "El manguito está midiendo. No te muevas ni hables.",
+  "bpMeasureCuffFailed": "El manguito no dio ningún valor. Enciéndelo, mantenlo cerca e inténtalo de nuevo.",
+  "bpMeasurePodConnecting": "Conectando el pod…"
 }

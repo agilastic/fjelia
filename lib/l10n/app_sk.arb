@@ -5221,5 +5221,11 @@
   "thresholdSourceTraining": "{count, plural, one{Z vášho tréningu, {count} tréning} few{Z vášho tréningu, {count} tréningy} other{Z vášho tréningu, {count} tréningov}}",
   "thresholdLikelyRange": "Pravdepodobne {low}–{high} bpm",
   "lt1DriftAbove": "Tep sa pri tomto behu posunul o {drift} %: bol nad LT1. Test potrebuje beh s menej ako 5 %.",
-  "lt1DriftBelow": "Tento beh bol príliš ľahký, aby ukázal LT1. Podľa vášho tréningu je na {low}–{high} bpm."
+  "lt1DriftBelow": "Tento beh bol príliš ľahký, aby ukázal LT1. Podľa vášho tréningu je na {low}–{high} bpm.",
+  "bpMeasureOrder": "Najprv {devices} v pokoji, potom manžeta: stláča ruku a rušila by signál.",
+  "bpMeasureStrapQuiet": "WHOOP zaznamenáva váš pulz: ešte {seconds} s. Nehýbte sa.",
+  "bpMeasureCuffAfter": "Manžeta nasleduje potom, ešte ju nespúšťajte.",
+  "bpMeasureCuffRunning": "Manžeta meria. Nehýbte sa a nerozprávajte.",
+  "bpMeasureCuffFailed": "Manžeta neposlala žiadnu hodnotu. Zapnite ju, majte ju nablízku a skúste to znova.",
+  "bpMeasurePodConnecting": "Pripája sa pod…"
 }

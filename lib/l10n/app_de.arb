@@ -5254,5 +5254,11 @@
   "thresholdSourceTraining": "{count, plural, one{Aus deinem Training, {count} Einheit} other{Aus deinem Training, {count} Einheiten}}",
   "thresholdLikelyRange": "Wahrscheinlich {low}–{high} bpm",
   "lt1DriftAbove": "Der Puls ist bei diesem Lauf um {drift} % gedriftet: Er lag über LT1. Der Test braucht einen Lauf mit weniger als 5 %.",
-  "lt1DriftBelow": "Dieser Lauf war zu locker, um LT1 zu zeigen. Nach deinem Training liegt sie bei {low}–{high} bpm."
+  "lt1DriftBelow": "Dieser Lauf war zu locker, um LT1 zu zeigen. Nach deinem Training liegt sie bei {low}–{high} bpm.",
+  "bpMeasureOrder": "Erst {devices} in Ruhe, dann die Manschette: Sie drückt den Arm ab und würde das Signal stören.",
+  "bpMeasureStrapQuiet": "WHOOP nimmt deinen Puls auf: noch {seconds} s. Halte still.",
+  "bpMeasureCuffAfter": "Die Manschette kommt danach, noch nicht starten.",
+  "bpMeasureCuffRunning": "Die Manschette misst. Nicht bewegen, nicht sprechen.",
+  "bpMeasureCuffFailed": "Die Manschette hat keinen Wert geliefert. Schalte sie ein, halte sie in der Nähe und versuche es erneut.",
+  "bpMeasurePodConnecting": "Pod wird verbunden…"
 }

@@ -6384,5 +6384,11 @@
   "thresholdSourceTraining": "{count, plural, one{Uit je training, {count} sessie} other{Uit je training, {count} sessies}}",
   "thresholdLikelyRange": "Waarschijnlijk {low}–{high} bpm",
   "lt1DriftAbove": "De hartslag liep tijdens deze run {drift} % op: hij lag boven LT1. De test vraagt een run met minder dan 5 %.",
-  "lt1DriftBelow": "Deze run was te rustig om LT1 te tonen. Volgens je training ligt die op {low}–{high} bpm."
+  "lt1DriftBelow": "Deze run was te rustig om LT1 te tonen. Volgens je training ligt die op {low}–{high} bpm.",
+  "bpMeasureOrder": "Eerst {devices} in rust, dan de manchet: die knelt de arm af en zou het signaal verstoren.",
+  "bpMeasureStrapQuiet": "WHOOP neemt je hartslag op: nog {seconds} s. Blijf stil zitten.",
+  "bpMeasureCuffAfter": "De manchet komt hierna, start die nog niet.",
+  "bpMeasureCuffRunning": "De manchet meet. Niet bewegen of praten.",
+  "bpMeasureCuffFailed": "De manchet gaf geen waarde. Zet hem aan, houd hem dichtbij en probeer het opnieuw.",
+  "bpMeasurePodConnecting": "Pod wordt verbonden…"
 }

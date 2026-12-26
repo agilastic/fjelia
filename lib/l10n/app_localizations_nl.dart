@@ -13324,4 +13324,28 @@ class AppLocalizationsNl extends AppLocalizations {
   String lt1DriftBelow(String low, String high) {
     return 'Deze run was te rustig om LT1 te tonen. Volgens je training ligt die op $low–$high bpm.';
   }
+
+  @override
+  String bpMeasureOrder(String devices) {
+    return 'Eerst $devices in rust, dan de manchet: die knelt de arm af en zou het signaal verstoren.';
+  }
+
+  @override
+  String bpMeasureStrapQuiet(String seconds) {
+    return 'WHOOP neemt je hartslag op: nog $seconds s. Blijf stil zitten.';
+  }
+
+  @override
+  String get bpMeasureCuffAfter =>
+      'De manchet komt hierna, start die nog niet.';
+
+  @override
+  String get bpMeasureCuffRunning => 'De manchet meet. Niet bewegen of praten.';
+
+  @override
+  String get bpMeasureCuffFailed =>
+      'De manchet gaf geen waarde. Zet hem aan, houd hem dichtbij en probeer het opnieuw.';
+
+  @override
+  String get bpMeasurePodConnecting => 'Pod wordt verbonden…';
 }

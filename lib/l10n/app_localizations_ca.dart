@@ -13339,4 +13339,29 @@ class AppLocalizationsCa extends AppLocalizations {
   String lt1DriftBelow(String low, String high) {
     return 'Aquesta cursa era massa suau per mostrar LT1. Segons el teu entrenament és a $low–$high bpm.';
   }
+
+  @override
+  String bpMeasureOrder(String devices) {
+    return 'Primer $devices en repòs, després el manegot: comprimeix el braç i alteraria el senyal.';
+  }
+
+  @override
+  String bpMeasureStrapQuiet(String seconds) {
+    return 'WHOOP registra el teu pols: queden $seconds s. No et moguis.';
+  }
+
+  @override
+  String get bpMeasureCuffAfter =>
+      'El manegot ve després, no l\'iniciïs encara.';
+
+  @override
+  String get bpMeasureCuffRunning =>
+      'El manegot està mesurant. No et moguis ni parlis.';
+
+  @override
+  String get bpMeasureCuffFailed =>
+      'El manegot no ha donat cap valor. Encén-lo, mantén-lo a prop i torna-ho a provar.';
+
+  @override
+  String get bpMeasurePodConnecting => 'Connectant el pod…';
 }

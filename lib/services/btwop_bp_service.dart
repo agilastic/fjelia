@@ -82,9 +82,7 @@ Future<int> _updatePulseWindows(
       : null;
   if (mark != null && mark.algoVersion != btwopPulseWindowsVersion) {
     final gone = await db.forgetPulseWindows(_source, DateTime.utc(9999));
-    log(
-      '[BtwopBP] $gone pulse windows of version ${mark.algoVersion} removed',
-    );
+    log('[BtwopBP] $gone pulse windows of version ${mark.algoVersion} removed');
   }
   final files = [
     for (final f in await db.archiveFilesOf(_source))
@@ -114,9 +112,9 @@ Future<int> _updatePulseWindows(
     for (final path in paths) {
       final file = File(path);
       if (!file.existsSync()) continue;
-      final doc =
-          jsonDecode(utf8.decode(gzip.decode(file.readAsBytesSync())))
-              as Map<String, dynamic>;
+      final doc = jsonDecode(
+        utf8.decode(gzip.decode(file.readAsBytesSync())),
+      ) as Map<String, dynamic>;
       if (doc['family'] != 'whoop5') continue;
       for (final encoded in doc['frames'] as List) {
         frames.add(base64Decode(encoded as String));
@@ -196,6 +194,11 @@ Future<Map<String, List<BpRecording>>> loadBtwopBpWindows(
   return bySlot;
 }
 
+/// A monitor stamps its reading when the cuff is done. While it is inflated,
+/// a strap on that arm has no usable pulse wave, so such a reading is held
+/// against the strap this long before: at rest, just before it inflated.
+const btwopMonitorLead = Duration(seconds: 75);
+
 /// The bracelet's readings (the pod's own and the offline estimate) and the
 /// cuff readings (any cuff in the readings, and the Hilo cuff's rounds the
 /// bracelet's archive keeps) since [since]: what the strap's fit learns from.
@@ -219,7 +222,16 @@ Future<({List<BpReading> teacher, List<BpReading> cuff})> btwopBpReferences(
     if (r.measurementType == bpOfflineType || r.measurementType == 'POD') {
       teacher.add(BpReading(r.measuredAt, v));
     } else if (bpCuffTypes.contains(r.measurementType)) {
-      cuff.add(BpReading(r.measuredAt, v));
+      final monitor = const {
+        'OMRON',
+        'BLE_STANDARD',
+      }.contains(r.measurementType);
+      cuff.add(
+        BpReading(
+          monitor ? r.measuredAt.subtract(btwopMonitorLead) : r.measuredAt,
+          v,
+        ),
+      );
     }
   }
   for (final c in archiveCuffs) {

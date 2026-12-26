@@ -22220,6 +22220,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This run was too easy to show LT1. Your training places it at {low}–{high} bpm.'**
   String lt1DriftBelow(String low, String high);
+
+  /// No description provided for @bpMeasureOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'First {devices} at rest, then the cuff: it presses the arm shut and would disturb the signal.'**
+  String bpMeasureOrder(String devices);
+
+  /// No description provided for @bpMeasureStrapQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'WHOOP records your pulse: {seconds} s left. Keep still.'**
+  String bpMeasureStrapQuiet(String seconds);
+
+  /// No description provided for @bpMeasureCuffAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'The cuff comes after this, don\'t start it yet.'**
+  String get bpMeasureCuffAfter;
+
+  /// No description provided for @bpMeasureCuffRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'The cuff measures. Don\'t move or talk.'**
+  String get bpMeasureCuffRunning;
+
+  /// No description provided for @bpMeasureCuffFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The cuff gave no reading. Switch it on, keep it close and try again.'**
+  String get bpMeasureCuffFailed;
+
+  /// No description provided for @bpMeasurePodConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting the pod…'**
+  String get bpMeasurePodConnecting;
 }
 
 class _AppLocalizationsDelegate

@@ -50,6 +50,15 @@ void main() {
       );
       expect(refs.teacher.map((x) => x.value.systolic), [121, 122]);
       expect(refs.cuff.map((x) => x.value.systolic), [130, 131, 132, 133, 135]);
+      // A monitor's own stamp is the end of its measurement: held against
+      // the strap from before the cuff inflated. The others stay as they are.
+      expect(refs.cuff.map((x) => x.at.difference(t).inSeconds), [
+        20 * 60,
+        30 * 60 - 75,
+        40 * 60,
+        50 * 60 - 75,
+        70 * 60,
+      ]);
     },
   );
 }

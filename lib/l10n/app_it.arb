@@ -5221,5 +5221,11 @@
   "thresholdSourceTraining": "{count, plural, one{Dal tuo allenamento, {count} sessione} other{Dal tuo allenamento, {count} sessioni}}",
   "thresholdLikelyRange": "Probabilmente {low}–{high} bpm",
   "lt1DriftAbove": "In questa corsa la frequenza cardiaca è salita del {drift} %: era sopra LT1. Il test richiede una corsa con meno del 5 %.",
-  "lt1DriftBelow": "Questa corsa era troppo facile per mostrare LT1. Secondo il tuo allenamento è a {low}–{high} bpm."
+  "lt1DriftBelow": "Questa corsa era troppo facile per mostrare LT1. Secondo il tuo allenamento è a {low}–{high} bpm.",
+  "bpMeasureOrder": "Prima {devices} a riposo, poi il bracciale: comprime il braccio e disturberebbe il segnale.",
+  "bpMeasureStrapQuiet": "WHOOP registra il tuo battito: ancora {seconds} s. Resta fermo.",
+  "bpMeasureCuffAfter": "Il bracciale viene dopo, non avviarlo ancora.",
+  "bpMeasureCuffRunning": "Il bracciale misura. Non muoverti e non parlare.",
+  "bpMeasureCuffFailed": "Il bracciale non ha fornito valori. Accendilo, tienilo vicino e riprova.",
+  "bpMeasurePodConnecting": "Connessione del pod…"
 }

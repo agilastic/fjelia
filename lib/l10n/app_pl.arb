@@ -6384,5 +6384,11 @@
   "thresholdSourceTraining": "{count, plural, one{Z Twojego treningu, {count} sesja} few{Z Twojego treningu, {count} sesje} other{Z Twojego treningu, {count} sesji}}",
   "thresholdLikelyRange": "Prawdopodobnie {low}–{high} bpm",
   "lt1DriftAbove": "Tętno wzrosło w tym biegu o {drift} %: było powyżej LT1. Test wymaga biegu z mniej niż 5 %.",
-  "lt1DriftBelow": "Ten bieg był zbyt lekki, by pokazać LT1. Według Twojego treningu wynosi on {low}–{high} bpm."
+  "lt1DriftBelow": "Ten bieg był zbyt lekki, by pokazać LT1. Według Twojego treningu wynosi on {low}–{high} bpm.",
+  "bpMeasureOrder": "Najpierw {devices} w spoczynku, potem mankiet: uciska ramię i zakłócałby sygnał.",
+  "bpMeasureStrapQuiet": "WHOOP rejestruje twój puls: jeszcze {seconds} s. Nie ruszaj się.",
+  "bpMeasureCuffAfter": "Mankiet będzie potem, jeszcze go nie uruchamiaj.",
+  "bpMeasureCuffRunning": "Mankiet mierzy. Nie ruszaj się i nie mów.",
+  "bpMeasureCuffFailed": "Mankiet nie podał wyniku. Włącz go, trzymaj blisko i spróbuj ponownie.",
+  "bpMeasurePodConnecting": "Łączenie z podem…"
 }

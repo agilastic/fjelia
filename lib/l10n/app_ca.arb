@@ -5221,5 +5221,11 @@
   "thresholdSourceTraining": "{count, plural, one{Del teu entrenament, {count} sessió} other{Del teu entrenament, {count} sessions}}",
   "thresholdLikelyRange": "Probablement {low}–{high} bpm",
   "lt1DriftAbove": "En aquesta cursa el pols va derivar un {drift} %: era per sobre de LT1. La prova necessita una cursa amb menys del 5 %.",
-  "lt1DriftBelow": "Aquesta cursa era massa suau per mostrar LT1. Segons el teu entrenament és a {low}–{high} bpm."
+  "lt1DriftBelow": "Aquesta cursa era massa suau per mostrar LT1. Segons el teu entrenament és a {low}–{high} bpm.",
+  "bpMeasureOrder": "Primer {devices} en repòs, després el manegot: comprimeix el braç i alteraria el senyal.",
+  "bpMeasureStrapQuiet": "WHOOP registra el teu pols: queden {seconds} s. No et moguis.",
+  "bpMeasureCuffAfter": "El manegot ve després, no l'iniciïs encara.",
+  "bpMeasureCuffRunning": "El manegot està mesurant. No et moguis ni parlis.",
+  "bpMeasureCuffFailed": "El manegot no ha donat cap valor. Encén-lo, mantén-lo a prop i torna-ho a provar.",
+  "bpMeasurePodConnecting": "Connectant el pod…"
 }

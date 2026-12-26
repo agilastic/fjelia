@@ -5,13 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../db/database.dart';
+
 import 'package:fjelia_core/models/device_connection.dart';
+
 import '../services/renpho_ble_scale_service.dart';
 import 'database_provider.dart';
 import 'day_data_provider.dart';
 import 'hilo_sync_provider.dart';
 import 'user_profile_provider.dart';
 import 'body_measurements_provider.dart';
+
 export 'package:fjelia_core/models/device_connection.dart';
 
 final deviceActionsProvider = Provider<DeviceActions>(
@@ -194,13 +197,15 @@ class DeviceActions {
   }
 
   /// Measures with a Hilo cuff, persists the reading, and returns the values
-  /// for the immediate result screen.
-  Future<({int systolic, int diastolic, int heartRate})>
-  measureCuffAndSave() async {
+  /// for the immediate result screen. [at]: when the wearables recorded
+  /// before it, the time the reading is paired with their pulse waves by.
+  Future<({int systolic, int diastolic, int heartRate})> measureCuffAndSave({
+    DateTime? at,
+  }) async {
     final m = await ref.read(hiloBleServiceProvider).triggerCuffMeasurement();
     await ref.read(databaseProvider).insertBpMeasurements([
       BpMeasurementsCompanion.insert(
-        measuredAt: DateTime.now(),
+        measuredAt: at ?? DateTime.now(),
         systolic: m.systolic,
         diastolic: m.diastolic,
         heartRate: m.heartRate,

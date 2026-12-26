@@ -13279,4 +13279,29 @@ class AppLocalizationsSk extends AppLocalizations {
   String lt1DriftBelow(String low, String high) {
     return 'Tento beh bol príliš ľahký, aby ukázal LT1. Podľa vášho tréningu je na $low–$high bpm.';
   }
+
+  @override
+  String bpMeasureOrder(String devices) {
+    return 'Najprv $devices v pokoji, potom manžeta: stláča ruku a rušila by signál.';
+  }
+
+  @override
+  String bpMeasureStrapQuiet(String seconds) {
+    return 'WHOOP zaznamenáva váš pulz: ešte $seconds s. Nehýbte sa.';
+  }
+
+  @override
+  String get bpMeasureCuffAfter =>
+      'Manžeta nasleduje potom, ešte ju nespúšťajte.';
+
+  @override
+  String get bpMeasureCuffRunning =>
+      'Manžeta meria. Nehýbte sa a nerozprávajte.';
+
+  @override
+  String get bpMeasureCuffFailed =>
+      'Manžeta neposlala žiadnu hodnotu. Zapnite ju, majte ju nablízku a skúste to znova.';
+
+  @override
+  String get bpMeasurePodConnecting => 'Pripája sa pod…';
 }

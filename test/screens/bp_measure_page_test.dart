@@ -8,6 +8,7 @@ import 'package:fjelia/providers/database_provider.dart';
 import 'package:fjelia/providers/health_connect_provider.dart'
     show BoolToggleNotifier;
 import 'package:fjelia/providers/hilo_calibration_provider.dart';
+import 'package:fjelia/providers/hilo_sync_provider.dart';
 import 'package:fjelia/providers/offline_bp_provider.dart';
 import 'package:fjelia/providers/omron_ble_provider.dart';
 import 'package:fjelia/services/bp_monitor_registry.dart';
@@ -23,12 +24,13 @@ import 'package:fjelia/services/hilo_research_series.dart';
 import 'package:fjelia/services/offline_bp_service.dart';
 import 'package:fjelia_core/services/btwop_device_family.dart';
 import 'package:fjelia_core/services/btwop_protocol.dart' show BtwopDevice;
+import 'package:fjelia_service_api/fjelia_service_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'hilo_calibration_page_test.dart' show FakeCalibration;
+import 'hilo_calibration_page_test.dart' show FakeBle, FakeCalibration;
 
 /// "Measure blood pressure": any cuff, typed in, with the wearables chosen
 /// measuring along.
@@ -50,6 +52,8 @@ void main() {
     bool optical = true,
     BtwopBpProgress? progress,
     List<String>? windows,
+    _Cuff? hiloCuff,
+    Future<void> Function(Duration)? delay,
   }) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1200, 6000);
@@ -91,6 +95,8 @@ void main() {
               ),
             ),
           ),
+          if (hiloCuff != null)
+            hiloBleServiceProvider.overrideWithValue(hiloCuff),
           if (omron != null) omronBleServiceProvider.overrideWithValue(omron),
           btwopOpticalExperimentProvider.overrideWith(
             (_) => BoolToggleNotifier(btwopOpticalExperimentKey, optical),
@@ -103,7 +109,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
-          home: HiloMeasureNowPage(delay: (_) async {}),
+          home: HiloMeasureNowPage(delay: delay ?? (_) async {}),
         ),
       ),
     );
@@ -422,6 +428,121 @@ void main() {
     expect(rows.map((r) => r.measurementType).toSet(), {'OMRON'});
   });
 
+  testWidgets('Hilo cuff, pod and strap: the wearables first, then the cuff, '
+      'paired by the time the pod recorded', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final order = <String>[];
+    service.events.stream.listen((s) {
+      if (s.phase == HiloCalibrationPhase.complete) order.add('pod');
+    });
+    final cuff = _Cuff(order);
+    final db = await pump(
+      tester,
+      service,
+      devices: (pod: 'Hilo 1234', cuff: 'Hilo Cuff'),
+      paired: strap,
+      hiloCuff: cuff,
+    );
+    expect(
+      find.textContaining('First Hilo 1234 + WHOOP at rest, then the cuff'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    for (var round = 1; round <= 3; round++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      expect(
+        find.byKey(const ValueKey('bp-measure-cuff-running')),
+        findsOneWidget,
+      );
+      cuff.answer.complete((
+        systolic: 120 + round,
+        diastolic: 80,
+        heartRate: 60,
+      ));
+      cuff.answer = Completer();
+    }
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(order, ['pod', 'cuff', 'pod', 'cuff', 'pod', 'cuff']);
+    expect(service.researchStarts, 0, reason: 'never both at once');
+    final rows = await tester.runAsync(
+      () => db.select(db.bpMeasurements).get(),
+    );
+    expect(rows!.map((r) => r.systolic), [121, 122, 123]);
+    // Kept by itself, the pod's estimate still finds it.
+    final others = await tester.runAsync(
+      () => otherCuffReadings(db, DateTime.now()),
+    );
+    expect(others, hasLength(3));
+  });
+
+  testWidgets('without the strap, pod and Hilo cuff measure together', (
+    tester,
+  ) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    await pump(
+      tester,
+      service,
+      devices: (pod: 'Hilo 1234', cuff: 'Hilo Cuff'),
+      paired: strap,
+    );
+    await tester.tap(find.byKey(const ValueKey('bp-measure-strap')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('bp-measure-order')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.pump();
+    expect(service.researchStarts, 1);
+    expect(service.podStarts, 0);
+  });
+
+  testWidgets('strap and cuff only: the strap records at rest first, and a '
+      'cuff without a reading says so', (tester) async {
+    final service = FakeCalibration();
+    addTearDown(service.events.close);
+    final order = <String>[];
+    final cuff = _Cuff(order);
+    final quiet = Completer<void>();
+    final waits = <Duration>[];
+    await pump(
+      tester,
+      service,
+      devices: (pod: null, cuff: 'Hilo Cuff'),
+      paired: strap,
+      hiloCuff: cuff,
+      delay: (d) {
+        waits.add(d);
+        return quiet.future;
+      },
+    );
+    await tester.tap(find.byKey(const ValueKey('hilo-research-start')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(waits, [strapQuiet]);
+    expect(find.byKey(const ValueKey('bp-measure-quiet')), findsOneWidget);
+    expect(order, isEmpty);
+    quiet.complete();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(order, ['cuff']);
+    cuff.answer.completeError(StateError('Cuff not found'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    expect(find.textContaining('The cuff gave no reading'), findsOneWidget);
+  });
+
   testWidgets('one device alone measures once: the pod, or a cuff', (
     tester,
   ) async {
@@ -451,6 +572,18 @@ void main() {
     );
     expect(rows!.single.systolic, 128);
   });
+}
+
+class _Cuff extends FakeBle {
+  _Cuff(this.order) : super(cuff: 'Hilo Cuff');
+  final List<String> order;
+  var answer = Completer<({int systolic, int diastolic, int heartRate})>();
+  @override
+  Future<({int diastolic, int heartRate, int systolic})>
+  triggerCuffMeasurement() {
+    order.add('cuff');
+    return answer.future;
+  }
 }
 
 class _Monitor extends OmronBleService {

@@ -371,9 +371,9 @@ OfflineBp _fit(
   );
 }
 
-/// The cuff readings of the last [days] days not from the Hilo cuff (whose
-/// rounds the archive keeps with their session): Omron, a standard
-/// Bluetooth monitor, a reading typed in.
+/// The cuff readings of the last [days] days the bracelet's archive does not
+/// keep with their session: Omron, a standard Bluetooth monitor, a reading
+/// typed in, and the Hilo cuff measured by itself from this phone.
 Future<List<OtherCuffReading>> otherCuffReadings(
   AppDatabase db,
   DateTime now, {
@@ -383,7 +383,8 @@ Future<List<OtherCuffReading>> otherCuffReadings(
     now.subtract(Duration(days: days)),
     now.add(const Duration(minutes: 1)),
   ))
-    if (const {'OMRON', 'BLE_STANDARD', 'MANUAL'}.contains(r.measurementType))
+    if (const {'OMRON', 'BLE_STANDARD', 'MANUAL'}.contains(r.measurementType) ||
+        (r.measurementType == 'CUFF' && r.source == 'hilo_ble'))
       (
         at: r.measuredAt,
         systolic: r.systolic,

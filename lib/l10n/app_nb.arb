@@ -5221,5 +5221,11 @@
   "thresholdSourceTraining": "{count, plural, one{Fra treningen din, {count} økt} other{Fra treningen din, {count} økter}}",
   "thresholdLikelyRange": "Sannsynligvis {low}–{high} bpm",
   "lt1DriftAbove": "Pulsen drev {drift} % på denne løpeturen: den lå over LT1. Testen trenger en tur med under 5 %.",
-  "lt1DriftBelow": "Denne løpeturen var for rolig til å vise LT1. Etter treningen din ligger den på {low}–{high} bpm."
+  "lt1DriftBelow": "Denne løpeturen var for rolig til å vise LT1. Etter treningen din ligger den på {low}–{high} bpm.",
+  "bpMeasureOrder": "Først {devices} i ro, så mansjetten: den klemmer armen og ville forstyrret signalet.",
+  "bpMeasureStrapQuiet": "WHOOP registrerer pulsen din: {seconds} s igjen. Sitt stille.",
+  "bpMeasureCuffAfter": "Mansjetten kommer etterpå, ikke start den ennå.",
+  "bpMeasureCuffRunning": "Mansjetten måler. Ikke beveg deg eller snakk.",
+  "bpMeasureCuffFailed": "Mansjetten ga ingen verdi. Slå den på, hold den i nærheten og prøv igjen.",
+  "bpMeasurePodConnecting": "Kobler til poden…"
 }

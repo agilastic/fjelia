@@ -13253,4 +13253,28 @@ class AppLocalizationsFi extends AppLocalizations {
   String lt1DriftBelow(String low, String high) {
     return 'Tämä juoksu oli liian kevyt näyttämään LT1:n. Harjoittelusi mukaan se on $low–$high bpm.';
   }
+
+  @override
+  String bpMeasureOrder(String devices) {
+    return 'Ensin $devices levossa, sitten mansetti: se puristaa käsivartta ja häiritsisi signaalia.';
+  }
+
+  @override
+  String bpMeasureStrapQuiet(String seconds) {
+    return 'WHOOP tallentaa sykettäsi: $seconds s jäljellä. Pysy paikallasi.';
+  }
+
+  @override
+  String get bpMeasureCuffAfter =>
+      'Mansetti tulee tämän jälkeen, älä käynnistä sitä vielä.';
+
+  @override
+  String get bpMeasureCuffRunning => 'Mansetti mittaa. Älä liiku tai puhu.';
+
+  @override
+  String get bpMeasureCuffFailed =>
+      'Mansetti ei antanut arvoa. Kytke se päälle, pidä se lähellä ja yritä uudelleen.';
+
+  @override
+  String get bpMeasurePodConnecting => 'Yhdistetään podiin…';
 }
