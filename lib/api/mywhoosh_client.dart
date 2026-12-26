@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+
+import '../services/sync_network.dart';
+
 import 'package:uuid/uuid.dart';
 
 /// The MyWhoosh account was refused or the session ended.
@@ -98,7 +101,8 @@ int? parseRideDuration(Object? v) {
 /// MyWhoosh's own app interface (undocumented): sign-in, the activity list
 /// and the FIT file of a ride.
 class MyWhooshClient {
-  MyWhooshClient({http.Client? client}) : _http = client ?? http.Client();
+  MyWhooshClient({http.Client? client})
+    : _http = client ?? TimeLimitedClient('MyWhoosh');
 
   final http.Client _http;
 

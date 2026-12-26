@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Manžeta nasleduje potom, ešte ju nespúšťajte.",
   "bpMeasureCuffRunning": "Manžeta meria. Nehýbte sa a nehovorte.",
   "bpMeasureCuffFailed": "Manžeta neposlala žiadnu hodnotu. Zapnite ju, majte ju nablízku a skúste to znova.",
-  "bpMeasurePodConnecting": "Pripája sa pod…"
+  "bpMeasurePodConnecting": "Pripája sa pod…",
+  "syncWeakConnection": "{platforms}: žiadna odpoveď včas, pripojenie bolo príliš slabé. Fjelia to skúsi znova pri ďalšej synchronizácii."
 }

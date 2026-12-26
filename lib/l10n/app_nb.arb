@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Mansjetten kommer etterpå, ikke start den ennå.",
   "bpMeasureCuffRunning": "Mansjetten måler. Ikke beveg deg, ikke snakk.",
   "bpMeasureCuffFailed": "Mansjetten ga ingen verdi. Slå den på, hold den i nærheten og prøv igjen.",
-  "bpMeasurePodConnecting": "Kobler til poden…"
+  "bpMeasurePodConnecting": "Kobler til poden…",
+  "syncWeakConnection": "{platforms}: ikke noe svar i tide, tilkoblingen var for svak. Fjelia prøver igjen ved neste synkronisering."
 }

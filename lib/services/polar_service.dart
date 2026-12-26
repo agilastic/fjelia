@@ -4,6 +4,8 @@ import 'package:drift/drift.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import 'sync_network.dart';
+
 import '../api/polar_flow_web_client.dart';
 import '../config/secrets.dart';
 import '../db/database.dart';
@@ -66,7 +68,7 @@ class PolarService {
     this._db, {
     http.Client? client,
     PolarFlowWebClient Function()? flowClientFactory,
-  }) : _http = client ?? http.Client(),
+  }) : _http = client ?? TimeLimitedClient('Polar'),
        _flowClientFactory = flowClientFactory ?? PolarFlowWebClient.new;
 
   final AppDatabase _db;

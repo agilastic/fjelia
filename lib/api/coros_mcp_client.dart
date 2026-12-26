@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
+import '../services/sync_network.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 
 /// Fjelia's sign-in to COROS's official MCP service (`mcp.coros.com`):
@@ -72,7 +74,10 @@ class CorosMcpException implements Exception {
 }
 
 class CorosMcpClient {
-  CorosMcpClient({http.Client? client}) : _http = client ?? http.Client();
+  CorosMcpClient({http.Client? client})
+    : _http =
+          client ??
+          TimeLimitedClient('COROS', limit: const Duration(seconds: 45));
 
   final http.Client _http;
 

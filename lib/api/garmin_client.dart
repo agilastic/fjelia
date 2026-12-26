@@ -9,11 +9,15 @@ import 'package:cupertino_http/cupertino_http.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 
+import '../services/sync_network.dart';
+
 import 'package:fjelia_core/models/device_hr_zones.dart';
 import 'package:fjelia_core/models/garmin_data.dart';
 import 'package:fjelia_core/models/heart_rate.dart';
+
 import '../services/background_keychain.dart';
 import '../services/device_threshold_store.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 import 'package:fjelia_core/services/wear_timeline.dart' show wearSlotOf;
 
@@ -132,7 +136,14 @@ class GarminClient {
   /// On iOS/macOS the requests go through the system's URLSession. Cookies
   /// are managed by hand (SSO flow), so URLSession's cookie handling is
   /// switched off.
-  http.Client get _http => _client ??= _createClient();
+  ///
+  /// What changes something at Garmin is not given up half way: sent again
+  /// it would be there twice.
+  http.Client get _http => _client ??= TimeLimitedClient(
+    'Garmin',
+    inner: _createClient(),
+    seeThrough: (r) => r.method != 'GET',
+  );
 
   static http.Client _createClient() {
     final native =
@@ -208,8 +219,7 @@ class GarminClient {
   }
 
   Map<String, String> get _ssoHeaders => {
-    'User-Agent':
-        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
     'Accept': 'application/json, text/plain, */*',
     'Content-Type': 'application/json',
     'Origin': 'https://sso.garmin.com',
@@ -448,8 +458,7 @@ class GarminClient {
         body: {
           'client_id': clientId,
           'service_ticket': ticket,
-          'grant_type':
-              'https://connectapi.garmin.com/di-oauth2-service/oauth/grant/service_ticket',
+          'grant_type': 'https://connectapi.garmin.com/di-oauth2-service/oauth/grant/service_ticket',
           'service_url': _serviceUrl,
         },
       );
@@ -552,8 +561,7 @@ class GarminClient {
   Map<String, String> _nativeHeaders([Map<String, String>? extra]) {
     final headers = <String, String>{};
     headers['User-Agent'] = 'GCM-Android-5.23';
-    headers['X-Garmin-User-Agent'] =
-        'com.garmin.android.apps.connectmobile/5.23; ; Google/sdk_gphone64_arm64/google; Android/33; Dalvik/2.1.0';
+    headers['X-Garmin-User-Agent'] = 'com.garmin.android.apps.connectmobile/5.23; ; Google/sdk_gphone64_arm64/google; Android/33; Dalvik/2.1.0';
     headers['X-Garmin-Paired-App-Version'] = '10861';
     headers['X-Garmin-Client-Platform'] = 'Android';
     headers['X-App-Ver'] = '10861';
@@ -618,9 +626,10 @@ class GarminClient {
         },
       );
     } catch (e) {
-      throw GarminAuthException(
-        'Something went wrong refreshing your session. Please log in again.',
-      );
+      // No answer says nothing about the login. As an auth error it signed
+      // the athlete out of Garmin.
+      log('[Garmin] refresh: no answer: ${e.runtimeType}');
+      rethrow;
     }
     log(
       '[Garmin] refresh: → ${response.statusCode} '
@@ -660,8 +669,9 @@ class GarminClient {
       '[Garmin] refresh: failed body: '
       '${body.length > 600 ? body.substring(0, 600) : body}',
     );
-    throw GarminAuthException(
-      'Could not refresh your session. Please log in again.',
+    // Garmin itself has a problem (5xx, too many requests): the login stays.
+    throw GarminApiException(
+      'API error ${response.statusCode} while renewing the session',
     );
   }
 
@@ -1698,6 +1708,8 @@ class GarminClient {
         }
       } catch (e) {
         log('[Garmin] getScheduledWorkouts calendar ERROR: $e');
+        // An empty calendar would take the stored workouts away.
+        if (isNoAnswer(e)) rethrow;
       }
     }
 

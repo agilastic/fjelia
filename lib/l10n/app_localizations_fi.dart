@@ -13277,4 +13277,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Yhdistetään podia…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: vastausta ei saatu ajoissa, yhteys oli liian heikko. Fjelia yrittää uudelleen seuraavassa synkronoinnissa.';
+  }
 }

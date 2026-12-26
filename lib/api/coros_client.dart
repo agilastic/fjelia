@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
+import '../services/sync_network.dart';
+
 import 'package:fjelia_core/utils/log.dart';
 
 import 'coros_workout.dart';
@@ -93,7 +95,7 @@ class CorosAuth {
 /// to `CorosService`.
 class CorosClient {
   CorosClient({http.Client? client, this.trace, this._auth})
-    : _http = client ?? http.Client();
+    : _http = client ?? TimeLimitedClient('COROS', limit: _timeout);
 
   final http.Client _http;
 
@@ -438,9 +440,8 @@ class CorosClient {
     final responses = await Future.wait([
       _http
           .get(
-            Uri.parse(
-              '$base/analyse/dayDetail/query',
-            ).replace(queryParameters: range),
+            Uri.parse('$base/analyse/dayDetail/query')
+                .replace(queryParameters: range),
             headers: headers,
           )
           .timeout(_timeout),

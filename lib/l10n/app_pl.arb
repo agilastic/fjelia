@@ -6390,5 +6390,6 @@
   "bpMeasureCuffAfter": "Potem będzie mankiet. Jeszcze go nie uruchamiaj.",
   "bpMeasureCuffRunning": "Mankiet mierzy. Nie ruszaj się i nie mów.",
   "bpMeasureCuffFailed": "Mankiet nie podał wyniku. Włącz go, trzymaj blisko i spróbuj ponownie.",
-  "bpMeasurePodConnecting": "Łączenie z podem…"
+  "bpMeasurePodConnecting": "Łączenie z podem…",
+  "syncWeakConnection": "{platforms}: brak odpowiedzi na czas, połączenie było zbyt słabe. Fjelia spróbuje ponownie przy następnej synchronizacji."
 }

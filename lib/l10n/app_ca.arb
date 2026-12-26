@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "El maniguet ve després. No l’iniciïs encara.",
   "bpMeasureCuffRunning": "El maniguet està mesurant. No et moguis ni parlis.",
   "bpMeasureCuffFailed": "El maniguet no ha donat cap valor. Encén-lo, mantén-lo a prop i torna-ho a provar.",
-  "bpMeasurePodConnecting": "Connectant el pod…"
+  "bpMeasurePodConnecting": "Connectant el pod…",
+  "syncWeakConnection": "{platforms}: sense resposta a temps, la connexió era massa feble. Fjelia ho tornarà a provar a la pròxima sincronització."
 }

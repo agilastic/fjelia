@@ -1,14 +1,18 @@
 import '../config/secrets.dart';
+
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+
+import 'sync_network.dart';
 
 import 'global_weather_client.dart';
 import 'open_meteo_client.dart';
 
 /// Pirate Weather (Dark Sky–compatible API).
 class PirateWeatherClient extends GlobalWeatherClient {
-  PirateWeatherClient({http.Client? client}) : _http = client ?? http.Client();
+  PirateWeatherClient({http.Client? client})
+    : _http = client ?? TimeLimitedClient('PirateWeather');
 
   final http.Client _http;
 

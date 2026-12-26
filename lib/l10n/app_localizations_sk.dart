@@ -13303,4 +13303,9 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Pripája sa pod…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: žiadna odpoveď včas, pripojenie bolo príliš slabé. Fjelia to skúsi znova pri ďalšej synchronizácii.';
+  }
 }

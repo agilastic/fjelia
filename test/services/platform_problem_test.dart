@@ -32,6 +32,19 @@ void main() {
   });
   tearDown(() => db.close());
 
+  test('the platforms without an answer are told once, together', () {
+    final polar = l.syncSignInAgain('Polar');
+    final lines = syncErrorLines(
+      l,
+      ['Garmin sync error: x', 'Activity sync error: y', polar],
+      silent: {'BrightSky', 'Renpho', 'Garmin'},
+    );
+    expect(lines, [l.syncWeakConnection('Garmin, Renpho'), polar]);
+    // Also when the calls themselves reported nothing.
+    expect(syncErrorLines(l, const [], silent: {'Suunto'}), hasLength(1));
+    expect(syncErrorLines(l, const [], silent: {'BrightSky'}), isEmpty);
+  });
+
   test('one value missing is not reported, nothing at all is', () {
     expect(platformProblem(l, 'X', error: 'sleep: 404', got: 3), isNull);
     expect(platformProblem(l, 'X', error: 'HTTP 500'), contains('X'));

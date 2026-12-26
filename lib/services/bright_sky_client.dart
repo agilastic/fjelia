@@ -3,12 +3,15 @@ import 'dart:math' as math;
 
 import 'package:http/http.dart' as http;
 
+import 'sync_network.dart';
+
 import 'global_weather_client.dart';
 import 'open_meteo_client.dart';
 
 /// Bright Sky — free JSON API over Deutscher Wetterdienst (DWD) data.
 class BrightSkyClient extends GlobalWeatherClient {
-  BrightSkyClient({http.Client? client}) : _http = client ?? http.Client();
+  BrightSkyClient({http.Client? client})
+    : _http = client ?? TimeLimitedClient('BrightSky');
 
   final http.Client _http;
 

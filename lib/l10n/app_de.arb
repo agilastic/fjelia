@@ -5260,5 +5260,6 @@
   "bpMeasureCuffAfter": "Danach kommt die Manschette. Starte sie noch nicht.",
   "bpMeasureCuffRunning": "Die Manschette misst. Nicht bewegen, nicht sprechen.",
   "bpMeasureCuffFailed": "Die Manschette hat keinen Wert geliefert. Schalte sie ein, halte sie in der Nähe und versuche es erneut.",
-  "bpMeasurePodConnecting": "Pod wird verbunden…"
+  "bpMeasurePodConnecting": "Pod wird verbunden…",
+  "syncWeakConnection": "{platforms}: keine rechtzeitige Antwort, die Verbindung war zu schwach. Fjelia versucht es beim nächsten Sync erneut."
 }

@@ -6991,5 +6991,7 @@
   "bpMeasureCuffAfter": "The cuff comes next. Don't start it yet.",
   "bpMeasureCuffRunning": "The cuff is measuring. Don't move or talk.",
   "bpMeasureCuffFailed": "The cuff gave no reading. Switch it on, keep it close and try again.",
-  "bpMeasurePodConnecting": "Connecting the pod…"
+  "bpMeasurePodConnecting": "Connecting the pod…",
+  "syncWeakConnection": "{platforms}: no answer in time because the connection was too weak. Fjelia tries again with the next sync.",
+  "@syncWeakConnection": {"placeholders": {"platforms": {"type": "String"}}}
 }

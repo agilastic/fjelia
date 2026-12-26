@@ -22256,6 +22256,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connecting the pod…'**
   String get bpMeasurePodConnecting;
+
+  /// No description provided for @syncWeakConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'{platforms}: no answer in time because the connection was too weak. Fjelia tries again with the next sync.'**
+  String syncWeakConnection(String platforms);
 }
 
 class _AppLocalizationsDelegate

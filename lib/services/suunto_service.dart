@@ -7,6 +7,8 @@ import 'package:fjelia_service_api/fjelia_service_api.dart'
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import 'sync_network.dart';
+
 import '../db/database.dart';
 
 import 'package:fjelia_core/models/heart_rate.dart';
@@ -72,7 +74,7 @@ class _SuuntoAuth {
 /// secret salted with the account identifier.
 class SuuntoService {
   SuuntoService(this._db, {http.Client? client, SuuntoRequestSigner? signer})
-    : _http = client ?? http.Client(),
+    : _http = client ?? TimeLimitedClient('Suunto'),
       _signer = signer ?? createSuuntoSigner();
 
   final AppDatabase _db;

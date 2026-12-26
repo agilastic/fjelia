@@ -7,6 +7,8 @@ import 'package:encrypt/encrypt.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../services/sync_network.dart';
+
 import 'package:fjelia_core/models/renpho_data.dart';
 import 'package:fjelia_core/utils/log.dart';
 
@@ -35,7 +37,7 @@ class _FlutterSecureRenphoStorage implements RenphoStorage {
 /// and response payloads are AES-128/ECB encrypted JSON.
 class RenphoClient {
   RenphoClient({http.Client? client})
-    : _http = client ?? http.Client(),
+    : _http = client ?? TimeLimitedClient('Renpho'),
       _store = const _FlutterSecureRenphoStorage(FlutterSecureStorage());
 
   final http.Client _http;

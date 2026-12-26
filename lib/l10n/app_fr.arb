@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Le brassard vient ensuite. Ne le démarre pas encore.",
   "bpMeasureCuffRunning": "Le brassard mesure. Ne bouge pas, ne parle pas.",
   "bpMeasureCuffFailed": "Le brassard n’a donné aucune valeur. Allume-le, garde-le à proximité et réessaie.",
-  "bpMeasurePodConnecting": "Connexion du pod…"
+  "bpMeasurePodConnecting": "Connexion du pod…",
+  "syncWeakConnection": "{platforms} : pas de réponse à temps, la connexion était trop faible. Fjelia réessaiera à la prochaine synchronisation."
 }

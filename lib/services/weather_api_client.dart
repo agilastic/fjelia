@@ -1,14 +1,18 @@
 import '../config/secrets.dart';
+
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+
+import 'sync_network.dart';
 
 import 'global_weather_client.dart';
 import 'open_meteo_client.dart';
 
 /// weatherapi.com (forecast and history endpoints).
 class WeatherApiClient extends GlobalWeatherClient {
-  WeatherApiClient({http.Client? client}) : _http = client ?? http.Client();
+  WeatherApiClient({http.Client? client})
+    : _http = client ?? TimeLimitedClient('WeatherAPI');
 
   final http.Client _http;
 
@@ -67,19 +71,18 @@ class WeatherApiClient extends GlobalWeatherClient {
     final today = DateTime(now.year, now.month, now.day);
     final historic = start.isBefore(today);
     final uri =
-        Uri.parse(
-          '$_baseUrl/${historic ? 'history.json' : 'forecast.json'}',
-        ).replace(
-          queryParameters: {
-            'key': _apiKey,
-            'q': '$latitude,$longitude',
-            'dt': dayKey(start),
-            if (!historic)
-              'days': '${(end.difference(start).inDays + 1).clamp(1, 3)}',
-            'aqi': 'no',
-            'alerts': 'no',
-          },
-        );
+        Uri.parse('$_baseUrl/${historic ? 'history.json' : 'forecast.json'}')
+            .replace(
+              queryParameters: {
+                'key': _apiKey,
+                'q': '$latitude,$longitude',
+                'dt': dayKey(start),
+                if (!historic)
+                  'days': '${(end.difference(start).inDays + 1).clamp(1, 3)}',
+                'aqi': 'no',
+                'alerts': 'no',
+              },
+            );
     final response = await _http.get(uri);
     if (response.statusCode != 200) {
       throw Exception(

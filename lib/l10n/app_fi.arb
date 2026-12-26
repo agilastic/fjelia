@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Mansetti tulee tämän jälkeen, älä käynnistä sitä vielä.",
   "bpMeasureCuffRunning": "Mansetti mittaa. Älä liiku äläkä puhu.",
   "bpMeasureCuffFailed": "Mansetti ei antanut arvoa. Kytke se päälle, pidä se lähellä ja yritä uudelleen.",
-  "bpMeasurePodConnecting": "Yhdistetään podia…"
+  "bpMeasurePodConnecting": "Yhdistetään podia…",
+  "syncWeakConnection": "{platforms}: vastausta ei saatu ajoissa, yhteys oli liian heikko. Fjelia yrittää uudelleen seuraavassa synkronoinnissa."
 }

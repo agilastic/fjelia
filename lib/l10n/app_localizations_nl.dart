@@ -13349,4 +13349,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Pod wordt verbonden…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: niet op tijd antwoord, de verbinding was te zwak. Fjelia probeert het bij de volgende synchronisatie opnieuw.';
+  }
 }

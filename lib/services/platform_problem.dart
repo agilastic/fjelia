@@ -41,6 +41,34 @@ String syncErrorText(AppLocalizations l, String error) {
       : '$platform: $text';
 }
 
+/// The errors of a sync, each once. The platforms that did not answer
+/// ([silent]) are told together instead, as what is wrong is the connection.
+List<String> syncErrorLines(
+  AppLocalizations l,
+  Iterable<String> errors, {
+  Set<String> silent = const {},
+}) {
+  final platforms = [
+    for (final p in const [
+      'Garmin',
+      'Renpho',
+      'Polar',
+      'Suunto',
+      'COROS',
+      'MyWhoosh',
+    ])
+      if (silent.contains(p)) p,
+  ];
+  bool told(String e) => platforms.any(
+    (p) => e.startsWith(p) || p == 'Garmin' && e.startsWith('Activity'),
+  );
+  return {
+    if (platforms.isNotEmpty) l.syncWeakConnection(platforms.join(', ')),
+    for (final e in errors)
+      if (!told(e)) syncErrorText(l, e),
+  }.toList();
+}
+
 String? polarProblem(AppLocalizations l, PolarSyncResult r) => platformProblem(
   l,
   'Polar',

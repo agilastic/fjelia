@@ -1,12 +1,17 @@
 import '../config/secrets.dart';
+
+import 'dart:async' show TimeoutException;
 import 'dart:io' show SocketException;
 import 'dart:math';
 
 import 'package:fjelia_core/models/heat_acclimation.dart';
 import 'package:fjelia_core/utils/log.dart';
+
 import 'bright_sky_client.dart';
 import 'open_meteo_client.dart';
+
 export 'package:fjelia_views/weather/open_meteo.dart' show GlobalWeatherClient;
+
 import 'pirate_weather_client.dart';
 import 'weather_cache.dart';
 import 'weather_api_client.dart';
@@ -19,7 +24,7 @@ export 'package:fjelia_core/models/heat_acclimation.dart'
 /// Whether [error] says the phone had no network (no name lookup, no
 /// connection), not that the weather service failed.
 bool weatherOffline(Object error) {
-  if (error is SocketException) return true;
+  if (error is SocketException || error is TimeoutException) return true;
   final text = error.toString();
   return text.contains('SocketException') ||
       text.contains('Failed host lookup') ||

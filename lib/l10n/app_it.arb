@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Il bracciale viene dopo. Non avviarlo ancora.",
   "bpMeasureCuffRunning": "Il bracciale sta misurando. Non muoverti e non parlare.",
   "bpMeasureCuffFailed": "Il bracciale non ha fornito valori. Accendilo, tienilo vicino e riprova.",
-  "bpMeasurePodConnecting": "Connessione del pod…"
+  "bpMeasurePodConnecting": "Connessione del pod…",
+  "syncWeakConnection": "{platforms}: nessuna risposta in tempo, la connessione era troppo debole. Fjelia riproverà alla prossima sincronizzazione."
 }

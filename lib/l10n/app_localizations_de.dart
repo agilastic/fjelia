@@ -13381,4 +13381,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Pod wird verbunden…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: keine rechtzeitige Antwort, die Verbindung war zu schwach. Fjelia versucht es beim nächsten Sync erneut.';
+  }
 }

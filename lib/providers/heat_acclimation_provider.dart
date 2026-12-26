@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fjelia_core/models/heat_acclimation.dart';
+
 import '../services/bright_sky_client.dart';
 import '../services/global_weather_client.dart';
 import '../services/heat_acclimation_service.dart';
@@ -9,13 +10,14 @@ import '../services/heat_acclimation_settings.dart';
 import '../services/location_service.dart';
 import '../services/open_meteo_client.dart';
 import '../services/pirate_weather_client.dart';
+import '../services/sync_network.dart';
 import '../services/weather_api_client.dart';
 import 'database_provider.dart';
 
 final weatherRouterProvider = Provider<WeatherRouter>(
   (ref) => WeatherRouter(
     clients: [
-      OpenMeteoClient(),
+      OpenMeteoClient(client: TimeLimitedClient('OpenMeteo')),
       PirateWeatherClient(),
       BrightSkyClient(),
       WeatherApiClient(),

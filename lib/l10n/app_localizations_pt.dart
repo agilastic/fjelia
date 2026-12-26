@@ -13368,4 +13368,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'A ligar o pod…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: sem resposta a tempo, a ligação estava demasiado fraca. A Fjelia tenta novamente na próxima sincronização.';
+  }
 }

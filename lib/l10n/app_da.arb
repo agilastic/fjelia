@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "Manchetten kommer bagefter, start den ikke endnu.",
   "bpMeasureCuffRunning": "Manchetten måler. Bevæg dig ikke, og tal ikke.",
   "bpMeasureCuffFailed": "Manchetten gav ingen værdi. Tænd den, hold den tæt på, og prøv igen.",
-  "bpMeasurePodConnecting": "Forbinder podden…"
+  "bpMeasurePodConnecting": "Forbinder podden…",
+  "syncWeakConnection": "{platforms}: intet svar i tide, forbindelsen var for svag. Fjelia prøver igen ved næste synkronisering."
 }

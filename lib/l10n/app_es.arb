@@ -5227,5 +5227,6 @@
   "bpMeasureCuffAfter": "El manguito viene después, no lo inicies todavía.",
   "bpMeasureCuffRunning": "El manguito está midiendo. No te muevas ni hables.",
   "bpMeasureCuffFailed": "El manguito no dio ningún valor. Enciéndelo, mantenlo cerca e inténtalo de nuevo.",
-  "bpMeasurePodConnecting": "Conectando el pod…"
+  "bpMeasurePodConnecting": "Conectando el pod…",
+  "syncWeakConnection": "{platforms}: sin respuesta a tiempo, la conexión era demasiado débil. Fjelia lo intentará de nuevo en la próxima sincronización."
 }

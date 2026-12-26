@@ -6390,5 +6390,6 @@
   "bpMeasureCuffAfter": "Daarna komt de manchet. Start die nog niet.",
   "bpMeasureCuffRunning": "De manchet meet. Niet bewegen, niet praten.",
   "bpMeasureCuffFailed": "De manchet gaf geen waarde. Zet hem aan, houd hem dichtbij en probeer het opnieuw.",
-  "bpMeasurePodConnecting": "Pod wordt verbonden…"
+  "bpMeasurePodConnecting": "Pod wordt verbonden…",
+  "syncWeakConnection": "{platforms}: niet op tijd antwoord, de verbinding was te zwak. Fjelia probeert het bij de volgende synchronisatie opnieuw."
 }

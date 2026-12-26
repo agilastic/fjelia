@@ -13261,4 +13261,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Kobler til poden…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: ikke noe svar i tide, tilkoblingen var for svak. Fjelia prøver igjen ved neste synkronisering.';
+  }
 }

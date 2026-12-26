@@ -13360,4 +13360,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get bpMeasurePodConnecting => 'Łączenie z podem…';
+
+  @override
+  String syncWeakConnection(String platforms) {
+    return '$platforms: brak odpowiedzi na czas, połączenie było zbyt słabe. Fjelia spróbuje ponownie przy następnej synchronizacji.';
+  }
 }

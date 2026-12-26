@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../services/load_log.dart';
+import '../services/sync_network.dart';
 import 'activity_background_provider.dart';
 import 'ecg_provider.dart';
 import 'indoor_recording_provider.dart';
@@ -23,7 +24,8 @@ final loadLogProvider = Provider<LoadLog?>((ref) {
         if (recorder.active)
           'rec:${recorder.capture?.activityType}/${recorder.phase.name}',
         if (ref.read(ecgRecorderProvider).active) 'ecg',
-        if (ref.read(syncProvider).status == SyncStatus.syncing) 'sync',
+        ...SyncNetwork.takeLog(),
+        if (ref.read(historicSyncProvider).running) 'history',
         if (ref.read(activityBackgroundProvider).activeOwners case final owners
             when owners.isNotEmpty)
           'bg:${owners.join('+')}',

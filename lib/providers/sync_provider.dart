@@ -20,6 +20,7 @@ import '../services/briefing_consent.dart';
 import '../services/health_connect_service.dart' show HealthAccess;
 import '../services/online_check.dart';
 import '../services/platform_problem.dart';
+import '../services/sync_network.dart';
 import '../services/sync_service.dart';
 import '../services/workout_background.dart';
 import '../services/widget_data_service.dart';
@@ -405,7 +406,8 @@ class SyncNotifier extends StateNotifier<SyncState> {
       clearError: true,
     );
     try {
-      await _doSync();
+      final network = SyncNetwork();
+      await network.run(() => _doSync(network));
     } catch (e) {
       log('[Sync] EXCEPTION — $e');
       _bump(syncStatusListenerProvider);
@@ -426,7 +428,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
   }
 
-  Future<void> _doSync() async {
+  Future<void> _doSync(SyncNetwork network) async {
     // Strap history is local and can take longer than the API sync. Its own
     // progress and errors stay visible in Connections, including while offline.
     unawaited(
@@ -439,6 +441,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // go on as usual.
     final online = await hasInternet();
     log('[Sync] internet: $online');
+    network.online = online;
+    // From here to the end of the platforms below.
+    network.startBudget();
     final hilo = activeHiloBleService;
     final plan = syncPlan(
       online: online,
@@ -450,7 +455,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       log('[Sync] online — fetching all APIs');
       result = await _service.syncDay(today);
       log('[Sync] API done — garmin=${result.garmin} renpho=${result.renpho}');
-      _handleAuthErrors(result);
+      _handleAuthErrors(result, unreachable: network.unreachable);
     } else {
       log('[Sync] offline — skipping the online services, devices go on');
     }
@@ -479,6 +484,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
         // must cost this platform only, not the whole sync.
         if (!await s.isConnected) return;
         final r = await s.sync(days: 7);
+        if (network.unreachable.contains('Polar')) r.authError = false;
         tell(polarProblem(tr, r));
       } catch (e) {
         failed('Polar', e);
@@ -506,6 +512,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       try {
         if (!await s.isConnected) return;
         final r = await s.sync(days: 7);
+        if (network.unreachable.contains('MyWhoosh')) r.authError = false;
         state = state.copyWith(myWhooshAuthError: r.authError);
         tell(myWhooshProblem(tr, r));
       } catch (e) {
@@ -518,6 +525,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       try {
         if (!await s.isConnected && !await s.healthConnected) return;
         final r = await s.sync(days: 7);
+        if (network.unreachable.contains('COROS')) r.authError = false;
         tell(corosProblem(tr, r));
       } catch (e) {
         failed('COROS', e);
@@ -586,6 +594,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
       ],
       if (plan.appleHealth) health(),
     ]);
+    network.endBudget();
     state = state.copyWith(progress: 70);
     // A workout Apple Health delivered in the background comes again from its
     // own platform now; the platform's copy stays, the reminder follows it.
@@ -677,7 +686,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
     } catch (e) {
       log('[Sync] history check later: $e');
     }
-    _finish(result);
+    _finish(result, silent: network.silent);
   }
 
   /// Places workouts done on another day than planned, or in place of a
@@ -759,7 +768,9 @@ class SyncNotifier extends StateNotifier<SyncState> {
   Future<void> _syncAktiiaDirect() async {
     try {
       log('[Sync] Aktiia direct fetch (no BLE upload)');
-      final result = await _service.syncAktiiaDay(DateTime.now());
+      final result = await _service
+          .syncAktiiaDay(DateTime.now())
+          .timeout(const Duration(seconds: 40));
       log('[Sync] Aktiia direct done — bp=${result.bp}');
       _handleAuthErrors(result);
       _bump(syncStatusListenerProvider);
@@ -795,8 +806,15 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
   }
 
-  void _handleAuthErrors(SyncResult result) {
+  /// Signs out where a service refused the login. Not for the [unreachable]
+  /// ones: there a renewal may only have stayed without an answer.
+  void _handleAuthErrors(
+    SyncResult result, {
+    Set<String> unreachable = const {},
+  }) {
     final auth = _ref.read(authProvider.notifier);
+    if (unreachable.contains('Garmin')) result.garminAuthError = false;
+    if (unreachable.contains('Renpho')) result.renphoAuthError = false;
     if (result.garminAuthError) {
       log('[Sync] Garmin auth error detected — marking disconnected');
       auth.markGarminDisconnected();
@@ -811,7 +829,7 @@ class SyncNotifier extends StateNotifier<SyncState> {
     }
   }
 
-  void _finish(SyncResult result) {
+  void _finish(SyncResult result, {Set<String> silent = const {}}) {
     if (!mounted) return;
     state = state.copyWith(status: SyncStatus.idle, progress: 100);
     unawaited(
@@ -859,14 +877,14 @@ class SyncNotifier extends StateNotifier<SyncState> {
     // The paired computers get what this sync brought in.
     unawaited(_ref.read(nearbySyncProvider.notifier).syncAfterOtherSyncs());
     // Each problem once, in words: Garmin's calls all fail together.
-    final errors = {for (final e in result.errors) syncErrorText(tr, e)}
-        .join('\n');
+    final lines = syncErrorLines(tr, result.errors, silent: silent);
+    final failed = lines.isNotEmpty;
     state = state.copyWith(
-      status: result.hasErrors ? SyncStatus.error : SyncStatus.done,
+      status: failed ? SyncStatus.error : SyncStatus.done,
       lastSync: DateTime.now(),
       progress: 100,
-      errorMessage: result.hasErrors ? errors : null,
-      clearError: !result.hasErrors,
+      errorMessage: failed ? lines.join('\n') : null,
+      clearError: !failed,
       garminAuthError: result.garminAuthError,
       aktiiaAuthError: result.aktiiaAuthError,
       renphoAuthError: result.renphoAuthError,

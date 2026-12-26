@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+import 'sync_network.dart';
+
 import 'package:fjelia_core/models/gym_workout.dart';
 
 /// Original interoperability code based on the supplied Matrix Home build's
@@ -68,7 +70,10 @@ class MatrixXidBatch {
 }
 
 class MatrixXidClient {
-  MatrixXidClient({http.Client? client}) : _http = client ?? http.Client();
+  MatrixXidClient({http.Client? client})
+    : _http =
+          client ??
+          TimeLimitedClient('Matrix', limit: const Duration(seconds: 25));
   final http.Client _http;
   void close() => _http.close();
 
@@ -78,8 +83,7 @@ class MatrixXidClient {
       'Accept': 'application/json',
       'X-NP-API-Version': '1.5',
       'User-Agent': 'Fjelia',
-      'X-NP-User-Agent':
-          'clientType=MOBILE_DEVICE; applicationName=Fjelia; applicationVersion=1.6.0',
+      'X-NP-User-Agent': 'clientType=MOBILE_DEVICE; applicationName=Fjelia; applicationVersion=1.6.0',
     });
     try {
       return await (() async {

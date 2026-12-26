@@ -38,6 +38,7 @@ import 'package:fjelia_views/coach/sleep_orientation_reader.dart';
 import 'package:fjelia_core/services/strength/garmin_strength.dart';
 
 import 'strength/strength_repository.dart';
+import 'sync_network.dart';
 
 /// Top level, so the isolate's closure holds only the bytes.
 Future<FitActivityData?> _parseFitInBackground(Uint8List bytes) =>
@@ -156,6 +157,8 @@ class SyncService {
     if (!await _garmin.isLoggedIn) return;
     try {
       final workouts = await _garmin.getScheduledWorkouts();
+      // Without all the answers steps are missing: the stored ones stay.
+      SyncNetwork.check('Garmin');
       final ids = <String>[];
       for (final w in workouts) {
         ids.add(w.scheduleId);
@@ -463,6 +466,8 @@ class SyncService {
       final sleep = await _garmin.getSleep(day);
       final wellness = await _garmin.getWellness(day);
       final spo2 = await _garmin.getDailySpo2(day);
+      // The calls above give null for no answer too: nothing half is stored.
+      SyncNetwork.check('Garmin');
 
       if (hrv != null || sleep?.restingHeartRate != null || wellness != null) {
         await _db.upsertHrv(
@@ -549,6 +554,7 @@ class SyncService {
         final run = await _garmin.getVo2MaxRunning();
         final bike = await _garmin.getVo2MaxCycling();
         final age = await _garmin.getFitnessAge(day);
+        SyncNetwork.check('Garmin');
         log('[Sync] VO2max running=$run cycling=$bike fitnessAge=$age');
         await _db.updateWellnessVo2max(
           day,
@@ -585,6 +591,8 @@ class SyncService {
       } catch (e) {
         log('[Sync] timestamped Garmin HR unavailable: $e');
       }
+      // The later calls may have stayed without an answer.
+      SyncNetwork.check('Garmin');
       result.garmin++;
     } on GarminAuthException catch (e) {
       result.garminAuthError = true;
@@ -737,6 +745,14 @@ class SyncService {
             );
             gpsPatched++;
             log('[Garmin] GPS patched: ${a.id} (${a.name})');
+          }
+          // Stored while the details did not come.
+          if (row.hrZonesJson == null && zones.isNotEmpty) {
+            await (_db.update(
+              _db.activityRecords,
+            )..where((t) => t.activityId.equals(a.id))).write(
+              ActivityRecordsCompanion(hrZonesJson: Value(jsonEncode(zones))),
+            );
           }
           if (row.trainingLoad == null) {
             final load = _trimpLoad(a);
