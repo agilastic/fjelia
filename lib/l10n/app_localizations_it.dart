@@ -11396,7 +11396,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Ogni misurazione richiede entrambi: il pod registra l’onda del polso, il bracciale misura la pressione. Insieme fissano il livello della stima offline.';
+      'Il pod registra l’onda del polso, il bracciale misura la pressione. Insieme fissano il livello della stima offline.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11437,7 +11437,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Hilo richiede un altro passaggio. Apri l’app Hilo per le istruzioni.';
 
   @override
-  String get hiloCalibrationStopped => 'Calibrazione interrotta.';
+  String get hiloCalibrationStopped => 'Misurazione interrotta.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11457,7 +11457,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Impossibile completare la calibrazione. Controlla Bluetooth, la connessione internet ed entrambi i dispositivi, poi riprova.';
+      'La misurazione non è riuscita. Controlla Bluetooth e i dispositivi, poi riprova.';
 
   @override
   String get hiloResearchTitle => 'Misurazione della pressione 24 h (offline)';
@@ -12110,7 +12110,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get otherCuffSave => 'Salva valore';
 
   @override
-  String get otherCuffOptical => 'WHOOP: dati ottici (consuma batteria)';
+  String get otherCuffOptical => 'Dati ottici (consuma batteria)';
 
   @override
   String get bpMeasureCuff => 'Bracciale';
@@ -13328,16 +13328,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP registra il tuo battito: ancora $seconds s. Resta fermo.';
+    return 'WHOOP registra il tuo polso: mancano $seconds s. Non muoverti.';
   }
 
   @override
   String get bpMeasureCuffAfter =>
-      'Il bracciale viene dopo, non avviarlo ancora.';
+      'Il bracciale viene dopo. Non avviarlo ancora.';
 
   @override
   String get bpMeasureCuffRunning =>
-      'Il bracciale misura. Non muoverti e non parlare.';
+      'Il bracciale sta misurando. Non muoverti e non parlare.';
 
   @override
   String get bpMeasureCuffFailed =>

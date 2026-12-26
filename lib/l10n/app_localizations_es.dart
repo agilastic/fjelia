@@ -11407,7 +11407,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Cada medición necesita los dos: el pod registra la onda del pulso y el manguito mide la presión. Juntos fijan el nivel de la estimación sin conexión.';
+      'El pod registra la onda del pulso y el manguito mide la presión. Juntos fijan el nivel de la estimación sin conexión.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11448,7 +11448,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hilo solicita otro paso. Abre la app Hilo para ver las instrucciones.';
 
   @override
-  String get hiloCalibrationStopped => 'Calibración detenida.';
+  String get hiloCalibrationStopped => 'Medición detenida.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11468,7 +11468,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'No se pudo completar la calibración. Comprueba Bluetooth, la conexión a internet y ambos dispositivos e inténtalo de nuevo.';
+      'La medición ha fallado. Comprueba el Bluetooth y los dispositivos e inténtalo de nuevo.';
 
   @override
   String get hiloResearchTitle => 'Medición de presión de 24 h (sin conexión)';
@@ -12121,7 +12121,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherCuffSave => 'Guardar valor';
 
   @override
-  String get otherCuffOptical => 'WHOOP: datos ópticos (gasta batería)';
+  String get otherCuffOptical => 'Datos ópticos (gasta batería)';
 
   @override
   String get bpMeasureCuff => 'Manguito';

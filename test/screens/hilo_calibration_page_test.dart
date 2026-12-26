@@ -177,9 +177,8 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: home,
@@ -248,7 +247,7 @@ void main() {
       );
       expect(
         find.textContaining(
-          'the pod records the pulse wave, the cuff '
+          'The pod records the pulse wave, the cuff '
           'measures the pressure',
         ),
         findsOneWidget,

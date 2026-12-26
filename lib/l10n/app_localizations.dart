@@ -19446,7 +19446,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloDevicesRole.
   ///
   /// In en, this message translates to:
-  /// **'Every measurement needs both: the pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.'**
+  /// **'The pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.'**
   String get hiloDevicesRole;
 
   /// No description provided for @hiloCalibrationSubtitle.
@@ -19512,7 +19512,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloCalibrationStopped.
   ///
   /// In en, this message translates to:
-  /// **'Calibration stopped.'**
+  /// **'Measurement stopped.'**
   String get hiloCalibrationStopped;
 
   /// No description provided for @hiloCalibrationUnavailable.
@@ -19542,7 +19542,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiloCalibrationError.
   ///
   /// In en, this message translates to:
-  /// **'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.'**
+  /// **'The measurement failed. Check Bluetooth and the devices, then try again.'**
   String get hiloCalibrationError;
 
   /// No description provided for @hiloResearchTitle.
@@ -20556,7 +20556,7 @@ abstract class AppLocalizations {
   /// No description provided for @otherCuffOptical.
   ///
   /// In en, this message translates to:
-  /// **'WHOOP optical data (uses battery)'**
+  /// **'Optical data (uses battery)'**
   String get otherCuffOptical;
 
   /// No description provided for @bpMeasureCuff.
@@ -20580,7 +20580,7 @@ abstract class AppLocalizations {
   /// No description provided for @bpMeasureAlong.
   ///
   /// In en, this message translates to:
-  /// **'Measuring along'**
+  /// **'Also measuring'**
   String get bpMeasureAlong;
 
   /// No description provided for @bpMeasureCuffNone.
@@ -22224,7 +22224,7 @@ abstract class AppLocalizations {
   /// No description provided for @bpMeasureOrder.
   ///
   /// In en, this message translates to:
-  /// **'First {devices} at rest, then the cuff: it presses the arm shut and would disturb the signal.'**
+  /// **'First {devices} at rest, then the cuff: it squeezes the arm and would disturb the signal.'**
   String bpMeasureOrder(String devices);
 
   /// No description provided for @bpMeasureStrapQuiet.
@@ -22236,13 +22236,13 @@ abstract class AppLocalizations {
   /// No description provided for @bpMeasureCuffAfter.
   ///
   /// In en, this message translates to:
-  /// **'The cuff comes after this, don\'t start it yet.'**
+  /// **'The cuff comes next. Don\'t start it yet.'**
   String get bpMeasureCuffAfter;
 
   /// No description provided for @bpMeasureCuffRunning.
   ///
   /// In en, this message translates to:
-  /// **'The cuff measures. Don\'t move or talk.'**
+  /// **'The cuff is measuring. Don\'t move or talk.'**
   String get bpMeasureCuffRunning;
 
   /// No description provided for @bpMeasureCuffFailed.

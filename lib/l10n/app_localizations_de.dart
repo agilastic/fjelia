@@ -11431,7 +11431,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Jede Messung braucht beide: Der Pod zeichnet die Pulswelle auf, die Manschette misst den Druck. Zusammen legen sie das Niveau der Offline-Schätzung fest.';
+      'Der Pod zeichnet die Pulswelle auf, die Manschette misst den Druck. Zusammen legen sie das Niveau der Offline-Schätzung fest.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11472,7 +11472,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hilo fordert einen weiteren Schritt an. Öffne die Hilo-App für die Anleitung.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibrierung gestoppt.';
+  String get hiloCalibrationStopped => 'Messung gestoppt.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11492,7 +11492,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Die Kalibrierung konnte nicht abgeschlossen werden. Prüfe Bluetooth, die Internetverbindung und beide Geräte und versuche es erneut.';
+      'Die Messung hat nicht geklappt. Prüfe Bluetooth und die Geräte und versuche es erneut.';
 
   @override
   String get hiloResearchTitle => '24-h-Blutdruckmessung (offline)';
@@ -12144,7 +12144,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get otherCuffSave => 'Wert speichern';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optische Daten (braucht Akku)';
+  String get otherCuffOptical => 'Optische Daten (braucht Akku)';
 
   @override
   String get bpMeasureCuff => 'Manschette';
@@ -12156,7 +12156,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bpMeasureCuffOther => 'Andere (Wert eintragen)';
 
   @override
-  String get bpMeasureAlong => 'Messen mit';
+  String get bpMeasureAlong => 'Zusätzlich messen';
 
   @override
   String get bpMeasureCuffNone => 'Keine';
@@ -13369,7 +13369,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bpMeasureCuffAfter =>
-      'Die Manschette kommt danach, noch nicht starten.';
+      'Danach kommt die Manschette. Starte sie noch nicht.';
 
   @override
   String get bpMeasureCuffRunning =>

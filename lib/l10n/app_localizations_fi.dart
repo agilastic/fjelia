@@ -11371,7 +11371,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Jokainen mittaus tarvitsee molemmat: pod tallentaa pulssiaallon, mansetti mittaa paineen. Yhdessä ne asettavat offline-arvion tason.';
+      'Pod tallentaa pulssiaallon, mansetti mittaa paineen. Yhdessä ne asettavat offline-arvion tason.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11412,7 +11412,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Hilo pyytää lisävaihetta. Avaa Hilo-sovellus ja katso ohjeet.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibrointi pysäytetty.';
+  String get hiloCalibrationStopped => 'Mittaus pysäytetty.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11432,7 +11432,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Kalibrointia ei voitu viimeistellä. Tarkista Bluetooth, internetyhteys ja molemmat laitteet ja yritä uudelleen.';
+      'Mittaus epäonnistui. Tarkista Bluetooth ja laitteet ja yritä uudelleen.';
 
   @override
   String get hiloResearchTitle => '24 h verenpaineen mittaus (offline)';
@@ -12080,7 +12080,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get otherCuffSave => 'Tallenna arvo';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optinen data (kuluttaa akkua)';
+  String get otherCuffOptical => 'Optinen data (kuluttaa akkua)';
 
   @override
   String get bpMeasureCuff => 'Mansetti';
@@ -13261,7 +13261,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP tallentaa sykettäsi: $seconds s jäljellä. Pysy paikallasi.';
+    return 'WHOOP tallentaa pulssiasi: $seconds s jäljellä. Pysy paikallasi.';
   }
 
   @override
@@ -13269,12 +13269,12 @@ class AppLocalizationsFi extends AppLocalizations {
       'Mansetti tulee tämän jälkeen, älä käynnistä sitä vielä.';
 
   @override
-  String get bpMeasureCuffRunning => 'Mansetti mittaa. Älä liiku tai puhu.';
+  String get bpMeasureCuffRunning => 'Mansetti mittaa. Älä liiku äläkä puhu.';
 
   @override
   String get bpMeasureCuffFailed =>
       'Mansetti ei antanut arvoa. Kytke se päälle, pidä se lähellä ja yritä uudelleen.';
 
   @override
-  String get bpMeasurePodConnecting => 'Yhdistetään podiin…';
+  String get bpMeasurePodConnecting => 'Yhdistetään podia…';
 }

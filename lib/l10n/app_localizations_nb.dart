@@ -11329,7 +11329,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Hver måling trenger begge: poden registrerer pulsbølgen, mansjetten måler trykket. Sammen fastsetter de nivået for offline-estimatet.';
+      'Poden registrerer pulsbølgen, mansjetten måler trykket. Sammen fastsetter de nivået for offline-estimatet.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11370,7 +11370,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Hilo ber om et nytt trinn. Åpne Hilo-appen for instruksjoner.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibrering stoppet.';
+  String get hiloCalibrationStopped => 'Måling stoppet.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11390,7 +11390,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Kalibreringen kunne ikke fullføres. Kontroller Bluetooth, internettforbindelsen og begge enhetene, og prøv igjen.';
+      'Målingen mislyktes. Sjekk Bluetooth og enhetene, og prøv igjen.';
 
   @override
   String get hiloResearchTitle => '24-timers blodtrykksmåling (offline)';
@@ -12039,7 +12039,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get otherCuffSave => 'Lagre verdi';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optiske data (bruker batteri)';
+  String get otherCuffOptical => 'Optiske data (bruker batteri)';
 
   @override
   String get bpMeasureCuff => 'Mansjett';
@@ -13239,12 +13239,12 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'Først $devices i ro, så mansjetten: den klemmer armen og ville forstyrret signalet.';
+    return 'Først $devices i ro, så mansjetten: Den klemmer armen og ville forstyrre signalet.';
   }
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP registrerer pulsen din: $seconds s igjen. Sitt stille.';
+    return 'WHOOP registrerer pulsen din: $seconds s igjen. Hold deg i ro.';
   }
 
   @override
@@ -13253,7 +13253,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get bpMeasureCuffRunning =>
-      'Mansjetten måler. Ikke beveg deg eller snakk.';
+      'Mansjetten måler. Ikke beveg deg, ikke snakk.';
 
   @override
   String get bpMeasureCuffFailed =>

@@ -759,7 +759,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbIndoorTile => 'Bluetooth · Concept2, rems, bicis';
 
   @override
-  String get cloudCuffData => 'Núvol · dades del braçalet';
+  String get cloudCuffData => 'Núvol · dades del maniguet';
 
   @override
   String get apiSync => 'Sincronització per API';
@@ -1517,14 +1517,14 @@ class AppLocalizationsCa extends AppLocalizations {
   String get pairedReadyToMeasure => '✓ Vinculat: a punt per mesurar';
 
   @override
-  String get chooseHiloCuff => 'Tria el braçalet Hilo';
+  String get chooseHiloCuff => 'Tria el maniguet Hilo';
 
   @override
   String get noCuffFoundWakeYour =>
-      'No s\'ha trobat cap braçalet. Desperta el braçalet i torna a cercar.';
+      'No s\'ha trobat cap maniguet. Desperta el maniguet i torna a cercar.';
 
   @override
-  String get hiloCuffAktiiaC => 'Braçalet Hilo (AKTIIA C…)';
+  String get hiloCuffAktiiaC => 'Maniguet Hilo (AKTIIA C…)';
 
   @override
   String get onDemandBloodPressureVia =>
@@ -2352,7 +2352,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get change => 'Canvia';
 
   @override
-  String get noCuffPaired => 'Cap braçalet vinculat';
+  String get noCuffPaired => 'Cap maniguet vinculat';
 
   @override
   String get noPolarH10FoundWear =>
@@ -3304,7 +3304,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get renphoBodyScale => 'Renpho (bàscula corporal)';
 
   @override
-  String get hiloPodCuff => 'Hilo Pod / braçalet';
+  String get hiloPodCuff => 'Hilo Pod / maniguet';
 
   @override
   String disconnectLabel(Object label) {
@@ -3439,7 +3439,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get addHiloBpReportPdf => 'Afegeix un informe de pressió Hilo (PDF)';
 
   @override
-  String get hiloCuffBle => 'Braçalet Hilo (BLE)';
+  String get hiloCuffBle => 'Maniguet Hilo (BLE)';
 
   @override
   String get typeSpo2 => 'SpO₂ / pulsioxímetre';
@@ -11410,28 +11410,28 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hiloDevicePod => 'Pod';
 
   @override
-  String get hiloDeviceCuff => 'Braçalet';
+  String get hiloDeviceCuff => 'Maniguet';
 
   @override
   String get hiloDeviceNotPaired => 'No vinculat';
 
   @override
   String get hiloDevicesRole =>
-      'Cada mesura necessita tots dos: el pod registra l’ona del pols i el braçalet mesura la pressió. Junts fixen el nivell de l’estimació sense connexió.';
+      'El pod registra l’ona del pols i el maniguet mesura la pressió. Junts fixen el nivell de l’estimació sense connexió.';
 
   @override
   String get hiloCalibrationSubtitle =>
-      'Pod i braçalet junts, es desa en aquest telèfon';
+      'Pod i maniguet junts, es desa en aquest telèfon';
 
   @override
   String get hiloCalibrationRequired =>
-      'Primer vincula el pod i el braçalet a Connexions.';
+      'Primer vincula el pod i el maniguet a Connexions.';
 
   @override
   String get hiloCalibrationReady => 'A punt per calibrar';
 
   @override
-  String get hiloCalibrationPreparing => 'Connectant el pod i el braçal…';
+  String get hiloCalibrationPreparing => 'Connectant el pod i el maniguet…';
 
   @override
   String get hiloCalibrationQuality => 'Comprovant el senyal del pod…';
@@ -11458,7 +11458,7 @@ class AppLocalizationsCa extends AppLocalizations {
       'Hilo demana un altre pas. Obre l’app Hilo per veure les instruccions.';
 
   @override
-  String get hiloCalibrationStopped => 'Calibratge aturat.';
+  String get hiloCalibrationStopped => 'Mesura aturada.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11466,7 +11466,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloCalibrationUnsupportedCuff =>
-      'El braçal ha retornat un format de mesurament no compatible. Calibra amb l’app Hilo.';
+      'El maniguet ha retornat un format de mesurament no compatible. Calibra amb l’app Hilo.';
 
   @override
   String get hiloCalibrationBusy =>
@@ -11478,7 +11478,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'No s’ha pogut completar el calibratge. Comprova el Bluetooth, la connexió a internet i tots dos dispositius i torna-ho a provar.';
+      'La mesura ha fallat. Comprova el Bluetooth i els dispositius i torna-ho a provar.';
 
   @override
   String get hiloResearchTitle => 'Mesura de pressió de 24 h (sense connexió)';
@@ -11496,7 +11496,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchSeries =>
-      'Automàtica: una mesura cada hora durant 24 hores. Continua amb la pantalla bloquejada o en una altra app: mentre dura, Fjelia manté oberta una sessió d’ubicació aproximada (indicador blau; no s’utilitza cap posició). Deixa el telèfon a prop del pod i el braçalet, millor carregant.';
+      'Automàtica: una mesura cada hora durant 24 hores. Continua amb la pantalla bloquejada o en una altra app: mentre dura, Fjelia manté oberta una sessió d’ubicació aproximada (indicador blau; no s’utilitza cap posició). Deixa el telèfon a prop del pod i el maniguet, millor carregant.';
 
   @override
   String hiloResearchSeriesActive(String time) {
@@ -11521,7 +11521,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hiloResearchSubtitle =>
-      'Pod i braçalet cada hora durant 24 hores, es desa en aquest telèfon';
+      'Pod i maniguet cada hora durant 24 hores, es desa en aquest telèfon';
 
   @override
   String hiloAutoNextIn(String time) {
@@ -12132,7 +12132,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get otherCuffSave => 'Desa el valor';
 
   @override
-  String get otherCuffOptical => 'WHOOP: dades òptiques (gasta bateria)';
+  String get otherCuffOptical => 'Dades òptiques (gasta bateria)';
 
   @override
   String get bpMeasureCuff => 'Maniguet';
@@ -13342,7 +13342,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'Primer $devices en repòs, després el manegot: comprimeix el braç i alteraria el senyal.';
+    return 'Primer $devices en repòs, després el maniguet: comprimeix el braç i alteraria el senyal.';
   }
 
   @override
@@ -13352,15 +13352,15 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get bpMeasureCuffAfter =>
-      'El manegot ve després, no l\'iniciïs encara.';
+      'El maniguet ve després. No l’iniciïs encara.';
 
   @override
   String get bpMeasureCuffRunning =>
-      'El manegot està mesurant. No et moguis ni parlis.';
+      'El maniguet està mesurant. No et moguis ni parlis.';
 
   @override
   String get bpMeasureCuffFailed =>
-      'El manegot no ha donat cap valor. Encén-lo, mantén-lo a prop i torna-ho a provar.';
+      'El maniguet no ha donat cap valor. Encén-lo, mantén-lo a prop i torna-ho a provar.';
 
   @override
   String get bpMeasurePodConnecting => 'Connectant el pod…';

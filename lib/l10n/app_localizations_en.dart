@@ -11339,7 +11339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Every measurement needs both: the pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.';
+      'The pod records the pulse wave, the cuff measures the pressure. Together they set the level of the offline estimate.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11380,7 +11380,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hilo requests another step. Open the Hilo app for instructions.';
 
   @override
-  String get hiloCalibrationStopped => 'Calibration stopped.';
+  String get hiloCalibrationStopped => 'Measurement stopped.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11400,7 +11400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Calibration could not finish. Check Bluetooth, your internet connection and both devices, then try again.';
+      'The measurement failed. Check Bluetooth and the devices, then try again.';
 
   @override
   String get hiloResearchTitle => '24 h BP measurement (offline)';
@@ -12049,7 +12049,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherCuffSave => 'Save reading';
 
   @override
-  String get otherCuffOptical => 'WHOOP optical data (uses battery)';
+  String get otherCuffOptical => 'Optical data (uses battery)';
 
   @override
   String get bpMeasureCuff => 'Cuff';
@@ -12061,7 +12061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bpMeasureCuffOther => 'Other cuff (type in)';
 
   @override
-  String get bpMeasureAlong => 'Measuring along';
+  String get bpMeasureAlong => 'Also measuring';
 
   @override
   String get bpMeasureCuffNone => 'None';
@@ -13255,7 +13255,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'First $devices at rest, then the cuff: it presses the arm shut and would disturb the signal.';
+    return 'First $devices at rest, then the cuff: it squeezes the arm and would disturb the signal.';
   }
 
   @override
@@ -13264,11 +13264,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bpMeasureCuffAfter =>
-      'The cuff comes after this, don\'t start it yet.';
+  String get bpMeasureCuffAfter => 'The cuff comes next. Don\'t start it yet.';
 
   @override
-  String get bpMeasureCuffRunning => 'The cuff measures. Don\'t move or talk.';
+  String get bpMeasureCuffRunning =>
+      'The cuff is measuring. Don\'t move or talk.';
 
   @override
   String get bpMeasureCuffFailed =>

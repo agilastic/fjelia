@@ -11341,7 +11341,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloMeasureNowSubtitle =>
-      'Vyber manžetu a nositeľné zariadenia; tri kolá s minútovým odstupom, zostáva v tomto telefóne';
+      'Vyberte manžetu a nositeľné zariadenia; tri kolá s minútovým odstupom, zostáva v tomto telefóne';
 
   @override
   String get hiloMeasureReady => 'Pripravené na meranie.';
@@ -11353,7 +11353,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String hiloMeasurePause(int seconds) {
-    return 'Ďalšie meranie o $seconds s. Seď pokojne, ruka uvoľnená.';
+    return 'Ďalšie meranie o $seconds s. Seďte pokojne, ruka uvoľnená.';
   }
 
   @override
@@ -11380,7 +11380,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Každé meranie potrebuje obe: pod zaznamenáva pulzovú vlnu, manžeta meria tlak. Spolu určujú úroveň offline odhadu.';
+      'Pod zaznamenáva pulzovú vlnu, manžeta meria tlak. Spolu určujú úroveň offline odhadu.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11388,7 +11388,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloCalibrationRequired =>
-      'Najprv spáruj pod a manžetu v Pripojeniach.';
+      'Najprv spárujte pod a manžetu v Pripojeniach.';
 
   @override
   String get hiloCalibrationReady => 'Pripravené na kalibráciu';
@@ -11421,7 +11421,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Hilo vyžaduje ďalší krok. Otvor aplikáciu Hilo a pozri si pokyny.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibrácia zastavená.';
+  String get hiloCalibrationStopped => 'Meranie zastavené.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11429,19 +11429,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hiloCalibrationUnsupportedCuff =>
-      'Manžeta vrátila nepodporovaný formát merania. Kalibruj pomocou aplikácie Hilo.';
+      'Manžeta vrátila nepodporovaný formát merania. Kalibrujte pomocou aplikácie Hilo.';
 
   @override
   String get hiloCalibrationBusy =>
-      'Už prebieha operácia Hilo. Počkaj na jej dokončenie.';
+      'Už prebieha operácia Hilo. Počkajte na jej dokončenie.';
 
   @override
   String get hiloCalibrationSignal =>
-      'Zistený pohyb alebo slabý signál. Skontroluj nasadenie, nehýb sa a skús to znova.';
+      'Zistený pohyb alebo slabý signál. Skontrolujte nasadenie, nehýbte sa a skúste to znova.';
 
   @override
   String get hiloCalibrationError =>
-      'Kalibráciu sa nepodarilo dokončiť. Skontroluj Bluetooth, internetové pripojenie a obe zariadenia a skús to znova.';
+      'Meranie sa nepodarilo. Skontrolujte Bluetooth a zariadenia a skúste to znova.';
 
   @override
   String get hiloResearchTitle => '24-hodinové meranie tlaku (offline)';
@@ -11496,22 +11496,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String hiloStepRecording(int seconds) {
-    return 'Pod zaznamenáva tvoj pulz: zostáva $seconds s. Nehýb sa.';
+    return 'Pod zaznamenáva váš pulz: zostáva $seconds s. Nehýbte sa.';
   }
 
   @override
   String hiloStepCountdown(int round, int seconds) {
-    return 'Meranie $round z 3 začne o $seconds s. Seď pokojne, ruka uvoľnená.';
+    return 'Meranie $round z 3 začne o $seconds s. Seďte pokojne, ruka uvoľnená.';
   }
 
   @override
   String hiloStepCountdownSingle(int seconds) {
-    return 'Meranie začne o $seconds s. Seď pokojne, ruka uvoľnená.';
+    return 'Meranie začne o $seconds s. Seďte pokojne, ruka uvoľnená.';
   }
 
   @override
   String hiloStepMeasuring(int seconds) {
-    return 'Manžeta sa nafukuje, kým pod meria: zostáva asi $seconds s. Nehýb sa a nehovor.';
+    return 'Manžeta sa nafukuje, kým pod meria: zostáva asi $seconds s. Nehýbte sa a nehovorte.';
   }
 
   @override
@@ -12093,16 +12093,16 @@ class AppLocalizationsSk extends AppLocalizations {
       'Správy o firmvéri WHOOP 5.0 / MG 50.43.1.0 a 50.43.2.0 opisujú zablokovaný prístup k údajom. Bluetooth sa stále dokáže pripojiť. OpenStrap nedokáže vydať token členstva podpísaný WHOOP, ktorý odomyká dotknuté náramky. Na riešení sa pracuje, ale zatiaľ žiadne nie je.';
 
   @override
-  String get otherCuffMeasureNow => 'Teraz meraj svojou manžetou';
+  String get otherCuffMeasureNow => 'Teraz merajte svojou manžetou';
 
   @override
-  String get otherCuffEnter => 'Zadaj hodnotu manžety';
+  String get otherCuffEnter => 'Zadajte hodnotu manžety';
 
   @override
   String get otherCuffSave => 'Uložiť hodnotu';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optické dáta (spotrebúva batériu)';
+  String get otherCuffOptical => 'Optické dáta (spotrebúva batériu)';
 
   @override
   String get bpMeasureCuff => 'Manžeta';
@@ -12121,7 +12121,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String bpMeasureWith(String device) {
-    return 'Teraz meraj zariadením $device';
+    return 'Teraz merajte zariadením $device';
   }
 
   @override
@@ -12131,7 +12131,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get bpMeasureFetchNone =>
-      'Na zariadení ešte nie je nová hodnota. Zmeraj a skús znova.';
+      'Na zariadení ešte nie je nová hodnota. Zmerajte a skúste znova.';
 
   @override
   String get bpBtwopTitle => 'Kalibrácia WHOOP';
@@ -13282,12 +13282,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'Najprv $devices v pokoji, potom manžeta: stláča ruku a rušila by signál.';
+    return 'Najprv $devices v pokoji, potom manžeta: stláča rameno a rušila by signál.';
   }
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP zaznamenáva váš pulz: ešte $seconds s. Nehýbte sa.';
+    return 'WHOOP zaznamenáva váš pulz: zostáva $seconds s. Nehýbte sa.';
   }
 
   @override
@@ -13295,8 +13295,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Manžeta nasleduje potom, ešte ju nespúšťajte.';
 
   @override
-  String get bpMeasureCuffRunning =>
-      'Manžeta meria. Nehýbte sa a nerozprávajte.';
+  String get bpMeasureCuffRunning => 'Manžeta meria. Nehýbte sa a nehovorte.';
 
   @override
   String get bpMeasureCuffFailed =>

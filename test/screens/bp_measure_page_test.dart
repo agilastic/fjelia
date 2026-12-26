@@ -445,7 +445,7 @@ void main() {
       hiloCuff: cuff,
     );
     expect(
-      find.textContaining('First Hilo 1234 + WHOOP at rest, then the cuff'),
+      find.textContaining('First Pod + WHOOP at rest, then the cuff'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('hilo-research-start')));

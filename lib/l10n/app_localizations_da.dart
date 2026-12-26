@@ -11326,7 +11326,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Hver måling kræver begge: poden optager pulsbølgen, manchetten måler trykket. Sammen fastlægger de niveauet for offline-estimatet.';
+      'Podden optager pulsbølgen, manchetten måler trykket. Sammen fastlægger de niveauet for offline-estimatet.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11366,7 +11366,7 @@ class AppLocalizationsDa extends AppLocalizations {
       'Hilo beder om et ekstra trin. Åbn Hilo-appen for at se instruktionerne.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibrering stoppet.';
+  String get hiloCalibrationStopped => 'Måling stoppet.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11386,7 +11386,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Kalibreringen kunne ikke afsluttes. Kontroller Bluetooth, internetforbindelsen og begge enheder, og prøv igen.';
+      'Målingen mislykkedes. Kontroller Bluetooth og enhederne, og prøv igen.';
 
   @override
   String get hiloResearchTitle => '24-timers blodtryksmåling (offline)';
@@ -11441,7 +11441,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String hiloStepRecording(int seconds) {
-    return 'Pod\'en optager din puls: $seconds s tilbage. Hold dig i ro.';
+    return 'Podden optager din puls: $seconds s tilbage. Hold dig i ro.';
   }
 
   @override
@@ -11456,7 +11456,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String hiloStepMeasuring(int seconds) {
-    return 'Manchetten pumpes op, mens pod\'en måler: ca. $seconds s tilbage. Bevæg dig ikke, og tal ikke.';
+    return 'Manchetten pumpes op, mens podden måler: ca. $seconds s tilbage. Bevæg dig ikke, og tal ikke.';
   }
 
   @override
@@ -12034,7 +12034,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get otherCuffSave => 'Gem værdi';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optiske data (bruger batteri)';
+  String get otherCuffOptical => 'Optiske data (bruger batteri)';
 
   @override
   String get bpMeasureCuff => 'Manchet';
@@ -13235,12 +13235,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'Først $devices i ro, så manchetten: den klemmer armen og ville forstyrre signalet.';
+    return 'Først $devices i ro, så manchetten: Den klemmer armen og ville forstyrre signalet.';
   }
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP registrerer din puls: $seconds s tilbage. Sid stille.';
+    return 'WHOOP optager din puls: $seconds s tilbage. Hold dig i ro.';
   }
 
   @override
@@ -13249,12 +13249,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get bpMeasureCuffRunning =>
-      'Manchetten måler. Undgå at bevæge dig eller tale.';
+      'Manchetten måler. Bevæg dig ikke, og tal ikke.';
 
   @override
   String get bpMeasureCuffFailed =>
       'Manchetten gav ingen værdi. Tænd den, hold den tæt på, og prøv igen.';
 
   @override
-  String get bpMeasurePodConnecting => 'Forbinder til poden…';
+  String get bpMeasurePodConnecting => 'Forbinder podden…';
 }

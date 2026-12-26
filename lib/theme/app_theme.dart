@@ -97,6 +97,10 @@ abstract class AppTheme {
           borderSide: const BorderSide(color: AppColors.blue),
         ),
       ),
+      // Else the track takes the secondary green and every bar looks full.
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        linearTrackColor: AppColors.surfaceVariant,
+      ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected)

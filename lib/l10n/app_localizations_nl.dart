@@ -11407,7 +11407,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Elke meting heeft beide nodig: de pod registreert de polsgolf, de manchet meet de druk. Samen bepalen ze het niveau van de offline schatting.';
+      'De pod registreert de polsgolf, de manchet meet de druk. Samen bepalen ze het niveau van de offline schatting.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11448,7 +11448,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Hilo vraagt om een volgende stap. Open de Hilo-app voor instructies.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibratie gestopt.';
+  String get hiloCalibrationStopped => 'Meting gestopt.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11468,7 +11468,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'De kalibratie kon niet worden voltooid. Controleer Bluetooth, je internetverbinding en beide apparaten en probeer opnieuw.';
+      'De meting is mislukt. Controleer Bluetooth en de apparaten en probeer het opnieuw.';
 
   @override
   String get hiloResearchTitle => '24-uurs bloeddrukmeting (offline)';
@@ -11523,7 +11523,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String hiloStepRecording(int seconds) {
-    return 'De pod registreert je pols: nog $seconds s. Blijf stil.';
+    return 'De pod registreert je hartslag: nog $seconds s. Blijf stilzitten.';
   }
 
   @override
@@ -12118,7 +12118,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get otherCuffSave => 'Waarde opslaan';
 
   @override
-  String get otherCuffOptical => 'WHOOP: optische gegevens (kost batterij)';
+  String get otherCuffOptical => 'Optische gegevens (kost batterij)';
 
   @override
   String get bpMeasureCuff => 'Manchet';
@@ -13332,15 +13332,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP neemt je hartslag op: nog $seconds s. Blijf stil zitten.';
+    return 'WHOOP registreert je hartslag: nog $seconds s. Blijf stilzitten.';
   }
 
   @override
   String get bpMeasureCuffAfter =>
-      'De manchet komt hierna, start die nog niet.';
+      'Daarna komt de manchet. Start die nog niet.';
 
   @override
-  String get bpMeasureCuffRunning => 'De manchet meet. Niet bewegen of praten.';
+  String get bpMeasureCuffRunning =>
+      'De manchet meet. Niet bewegen, niet praten.';
 
   @override
   String get bpMeasureCuffFailed =>

@@ -11436,7 +11436,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Każdy pomiar wymaga obu: pod rejestruje falę tętna, mankiet mierzy ciśnienie. Razem ustalają poziom szacunku offline.';
+      'Pod rejestruje falę tętna, mankiet mierzy ciśnienie. Razem ustalają poziom szacunku offline.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11477,7 +11477,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Hilo wymaga kolejnego kroku. Otwórz aplikację Hilo, aby zobaczyć instrukcje.';
 
   @override
-  String get hiloCalibrationStopped => 'Kalibracja zatrzymana.';
+  String get hiloCalibrationStopped => 'Pomiar zatrzymany.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11497,7 +11497,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Nie udało się zakończyć kalibracji. Sprawdź Bluetooth, połączenie z internetem i oba urządzenia, a następnie spróbuj ponownie.';
+      'Pomiar się nie udał. Sprawdź Bluetooth i urządzenia i spróbuj ponownie.';
 
   @override
   String get hiloResearchTitle => '24-godzinny pomiar ciśnienia (offline)';
@@ -12156,7 +12156,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get otherCuffSave => 'Zapisz wynik';
 
   @override
-  String get otherCuffOptical => 'WHOOP: dane optyczne (zużywa baterię)';
+  String get otherCuffOptical => 'Dane optyczne (zużywa baterię)';
 
   @override
   String get bpMeasureCuff => 'Mankiet';
@@ -13343,12 +13343,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'WHOOP rejestruje twój puls: jeszcze $seconds s. Nie ruszaj się.';
+    return 'WHOOP rejestruje Twój puls: zostało $seconds s. Nie ruszaj się.';
   }
 
   @override
   String get bpMeasureCuffAfter =>
-      'Mankiet będzie potem, jeszcze go nie uruchamiaj.';
+      'Potem będzie mankiet. Jeszcze go nie uruchamiaj.';
 
   @override
   String get bpMeasureCuffRunning =>

@@ -375,6 +375,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       _pauseUntil = null;
       _quietUntil = null;
       _cuffRunning = false;
+      _preparingStrap = false;
       _round = null;
     });
     if (measuring) await service.cancelCalibration();
@@ -432,7 +433,8 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
       'hilo' => cuffPaired && (!pod || service.calibrationAvailable),
       _ => !pod || service.calibrationAvailable,
     };
-    final choosing = _round == null && !state.running;
+    final busy = _round != null || _preparingStrap;
+    final choosing = !busy && !state.running;
     final auto = ref.watch(hiloAutoProvider);
     final count = ref.watch(hiloResearchCountProvider).valueOrNull;
     final l10n = context.l10n;
@@ -442,7 +444,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
     final waiting = _retryAt != null;
     final pausing = _pauseUntil != null;
     final quiet = _quietUntil != null;
-    final single = (_round != null || measuring || waiting) && !auto.active;
+    final single = (busy || measuring || waiting) && !auto.active;
     int left(DateTime t, Duration most) =>
         t.difference(DateTime.now()).inSeconds.clamp(0, most.inSeconds);
     final average = _results.length < 2
@@ -473,72 +475,76 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            SectionCard(
-              key: const ValueKey('bp-measure-devices'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.bpMeasureCuff, style: theme.titleSmall),
-                  RadioGroup<String>(
-                    groupValue: cuff,
-                    onChanged: (v) {
-                      if (choosing && v != null) setState(() => _cuff = v);
-                    },
-                    child: Column(
-                      children: [
-                        for (final (value, label) in [
-                          ('none', l10n.bpMeasureCuffNone),
-                          if (cuffPaired) ('hilo', l10n.bpMeasureCuffHilo),
-                          for (final m in monitors) (m.id, m.name),
-                          ('other', l10n.bpMeasureCuffOther),
-                        ])
-                          RadioListTile<String>(
-                            key: ValueKey('bp-measure-cuff-$value'),
-                            contentPadding: EdgeInsets.zero,
-                            dense: true,
-                            title: Text(label),
-                            value: value,
-                            enabled: choosing,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (podPaired || strapPaired) ...[
-                    const SizedBox(height: 12),
-                    Text(l10n.bpMeasureAlong, style: theme.titleSmall),
-                  ],
-                  if (podPaired)
-                    SwitchListTile(
-                      key: const ValueKey('bp-measure-pod'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(devices?.pod ?? 'Hilo'),
-                      value: pod,
-                      onChanged: choosing
-                          ? (v) => setState(() => _usePod = v)
-                          : null,
-                    ),
-                  if (strapPaired)
-                    SwitchListTile(
-                      key: const ValueKey('bp-measure-strap'),
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('WHOOP'),
-                      subtitle: Text(l10n.otherCuffOptical),
-                      value: strap,
-                      onChanged: choosing
-                          ? (v) => setState(() => _useStrap = v)
-                          : null,
-                    ),
-                  if (strap && cuff != 'none')
-                    Text(
-                      l10n.bpMeasureOrder(
-                        pod ? '${devices?.pod ?? 'Hilo'} + WHOOP' : 'WHOOP',
+            // Out of the way while it measures: the step and Cancel on top.
+            if (!busy) ...[
+              SectionCard(
+                key: const ValueKey('bp-measure-devices'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(l10n.bpMeasureCuff, style: theme.titleSmall),
+                    RadioGroup<String>(
+                      groupValue: cuff,
+                      onChanged: (v) {
+                        if (choosing && v != null) setState(() => _cuff = v);
+                      },
+                      child: Column(
+                        children: [
+                          for (final (value, label) in [
+                            ('none', l10n.bpMeasureCuffNone),
+                            if (cuffPaired) ('hilo', l10n.bpMeasureCuffHilo),
+                            for (final m in monitors) (m.id, m.name),
+                            ('other', l10n.bpMeasureCuffOther),
+                          ])
+                            RadioListTile<String>(
+                              key: ValueKey('bp-measure-cuff-$value'),
+                              contentPadding: EdgeInsets.zero,
+                              dense: true,
+                              title: Text(label),
+                              value: value,
+                              enabled: choosing,
+                            ),
+                        ],
                       ),
-                      key: const ValueKey('bp-measure-order'),
                     ),
-                ],
+                    if (podPaired || strapPaired) ...[
+                      const SizedBox(height: 12),
+                      Text(l10n.bpMeasureAlong, style: theme.titleSmall),
+                    ],
+                    if (podPaired)
+                      SwitchListTile(
+                        key: const ValueKey('bp-measure-pod'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l10n.hiloDevicePod),
+                        subtitle: Text(devices?.pod ?? 'Hilo'),
+                        value: pod,
+                        onChanged: choosing
+                            ? (v) => setState(() => _usePod = v)
+                            : null,
+                      ),
+                    if (strapPaired)
+                      SwitchListTile(
+                        key: const ValueKey('bp-measure-strap'),
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('WHOOP'),
+                        subtitle: Text(l10n.otherCuffOptical),
+                        value: strap,
+                        onChanged: choosing
+                            ? (v) => setState(() => _useStrap = v)
+                            : null,
+                      ),
+                    if (strap && cuff != 'none')
+                      Text(
+                        l10n.bpMeasureOrder(
+                          pod ? '${l10n.hiloDevicePod} + WHOOP' : 'WHOOP',
+                        ),
+                        key: const ValueKey('bp-measure-order'),
+                      ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
+            ],
             SectionCard(
               key: const ValueKey('hilo-now-status'),
               child: HiloTicker(
@@ -651,6 +657,13 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(l10n.bpMeasureCuffAfter),
+                      const SizedBox(height: 12),
+                      LinearProgressIndicator(
+                        value:
+                            1 -
+                            left(_quietUntil!, strapQuiet) /
+                                strapQuiet.inSeconds,
+                      ),
                     ] else if (measuring) ...[
                       Text(
                         _podAlone &&
@@ -717,7 +730,8 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                         key: const ValueKey('hilo-now-average'),
                         style: theme.headlineSmall,
                       ),
-                    if (count != null) ...[
+                    // Counts only pod and Hilo cuff measured together.
+                    if (count != null && cuff == 'hilo' && pod && !strap) ...[
                       const SizedBox(height: 8),
                       Text(
                         l10n.hiloResearchCount(count),
@@ -743,10 +757,7 @@ class _HiloMeasureNowPageState extends ConsumerState<HiloMeasureNowPage> {
                     FilledButton(
                       key: const ValueKey('hilo-research-start'),
                       onPressed:
-                          ready &&
-                              !state.running &&
-                              !auto.active &&
-                              _round == null
+                          ready && !state.running && !auto.active && !busy
                           ? () => _measure(
                               service,
                               cuff: monitor == null ? cuff : 'monitor',

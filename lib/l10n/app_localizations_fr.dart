@@ -11432,7 +11432,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Chaque mesure a besoin des deux : le pod enregistre l’onde de pouls, le brassard mesure la pression. Ensemble, ils fixent le niveau de l’estimation hors ligne.';
+      'Le pod enregistre l’onde de pouls, le brassard mesure la pression. Ensemble, ils fixent le niveau de l’estimation hors ligne.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11472,7 +11472,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Hilo demande une étape supplémentaire. Ouvre l’app Hilo pour les instructions.';
 
   @override
-  String get hiloCalibrationStopped => 'Étalonnage arrêté.';
+  String get hiloCalibrationStopped => 'Mesure arrêtée.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11492,7 +11492,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'L’étalonnage n’a pas pu aboutir. Vérifie Bluetooth, la connexion internet et les deux appareils, puis réessaie.';
+      'La mesure a échoué. Vérifie Bluetooth et les appareils, puis réessaie.';
 
   @override
   String get hiloResearchTitle => 'Mesure de tension sur 24 h (hors ligne)';
@@ -12148,8 +12148,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherCuffSave => 'Enregistrer la valeur';
 
   @override
-  String get otherCuffOptical =>
-      'WHOOP : données optiques (consomme la batterie)';
+  String get otherCuffOptical => 'Données optiques (consomme la batterie)';
 
   @override
   String get bpMeasureCuff => 'Brassard';
@@ -13365,7 +13364,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bpMeasureOrder(String devices) {
-    return 'D\'abord $devices au repos, puis le brassard : il comprime le bras et perturberait le signal.';
+    return 'D’abord $devices au repos, puis le brassard : il comprime le bras et perturberait le signal.';
   }
 
   @override
@@ -13375,7 +13374,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bpMeasureCuffAfter =>
-      'Le brassard vient ensuite, ne le démarre pas encore.';
+      'Le brassard vient ensuite. Ne le démarre pas encore.';
 
   @override
   String get bpMeasureCuffRunning =>
@@ -13383,7 +13382,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bpMeasureCuffFailed =>
-      'Le brassard n\'a donné aucune valeur. Allume-le, garde-le à proximité et réessaie.';
+      'Le brassard n’a donné aucune valeur. Allume-le, garde-le à proximité et réessaie.';
 
   @override
   String get bpMeasurePodConnecting => 'Connexion du pod…';

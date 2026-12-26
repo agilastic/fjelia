@@ -11418,7 +11418,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiloDevicesRole =>
-      'Cada medição precisa dos dois: o pod regista a onda de pulso, a braçadeira mede a pressão. Juntos fixam o nível da estimativa offline.';
+      'O pod regista a onda de pulso, a braçadeira mede a pressão. Juntos fixam o nível da estimativa offline.';
 
   @override
   String get hiloCalibrationSubtitle =>
@@ -11459,7 +11459,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'A Hilo pede outro passo. Abre a aplicação Hilo para veres as instruções.';
 
   @override
-  String get hiloCalibrationStopped => 'Calibração parada.';
+  String get hiloCalibrationStopped => 'Medição parada.';
 
   @override
   String get hiloCalibrationUnavailable =>
@@ -11479,7 +11479,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiloCalibrationError =>
-      'Não foi possível concluir a calibração. Verifica o Bluetooth, a ligação à internet e ambos os dispositivos e tenta novamente.';
+      'A medição falhou. Verifica o Bluetooth e os dispositivos e tenta de novo.';
 
   @override
   String get hiloResearchTitle => 'Medição da pressão de 24 h (offline)';
@@ -12133,7 +12133,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get otherCuffSave => 'Guardar valor';
 
   @override
-  String get otherCuffOptical => 'WHOOP: dados óticos (gasta bateria)';
+  String get otherCuffOptical => 'Dados óticos (gasta bateria)';
 
   @override
   String get bpMeasureCuff => 'Braçadeira';
@@ -13351,12 +13351,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String bpMeasureStrapQuiet(String seconds) {
-    return 'O WHOOP regista o teu pulso: faltam $seconds s. Fica quieto.';
+    return 'O WHOOP regista o teu pulso: faltam $seconds s. Não te mexas.';
   }
 
   @override
   String get bpMeasureCuffAfter =>
-      'A braçadeira vem a seguir, não a inicies ainda.';
+      'A braçadeira vem a seguir. Não a inicies ainda.';
 
   @override
   String get bpMeasureCuffRunning =>
